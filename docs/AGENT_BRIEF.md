@@ -61,3 +61,15 @@ and that block differ, this brief wins (it reflects what this build machine can 
 When done, write `docs/handoff/<area>.md`: what you built, file list, how to run/see it, what you verified
 (commands + result), known problems, anything the lead must merge (settings, actions, autoloads, strings).
 Your final message to the lead: a short summary of the same.
+
+## Parallel work (important)
+Several agents run at the same time. Do NOT run Godot inside `/home/user/brothers-game` (concurrent imports
+corrupt `.godot/`). Instead:
+1. `mkdir -p /tmp/<area> && cp -r /home/user/brothers-game /tmp/<area>/proj && rm -rf /tmp/<area>/proj/.git`
+2. Work, import, test, screenshot inside `/tmp/<area>/proj`.
+3. When done, copy ONLY the folders/files you own back into `/home/user/brothers-game` (plus your
+   `localization/parts/<area>.csv` and `docs/handoff/<area>.md`, and screenshots into `docs/screenshots/<area>_*.png`).
+   Never overwrite files you don't own there.
+Hard deadline: run `date -u`; your hand-off must be copied back by 01:00 UTC. Plan your work to fit, keep it
+working and tested at each step, and stop adding features in time to verify and copy back.
+Read `docs/handoff/foundation.md` for the exact APIs (autoloads, input action names, buses, shader globals, constants).
