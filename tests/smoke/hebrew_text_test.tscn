@@ -1,0 +1,111 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/smoke/hebrew_text_test.gd" id="1_hebrew"]
+
+[node name="HebrewTextTest" type="Control"]
+auto_translate_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hebrew")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.039, 0.059, 0.11, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 32
+
+[node name="Column" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Margin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "GAME_TITLE"
+
+[node name="SubtitleLabel" type="Label" parent="Margin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "GAME_SUBTITLE_STAGE0"
+
+[node name="DigitsLabel" type="Label" parent="Margin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "TEST_HEBREW_DIGITS"
+
+[node name="MixedLabel" type="Label" parent="Margin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "TEST_MIXED"
+
+[node name="VoiceLabel" type="Label" parent="Margin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "VOICE_LINE_DISPATCH_TEST"
+
+[node name="SpeedLabel" type="Label" parent="Margin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+text = "HUD_SPEED_KMH"
+
+[node name="Signs" type="HBoxContainer" parent="Margin/Column"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="StreetSign" type="PanelContainer" parent="Margin/Column/Signs"]
+layout_mode = 2
+
+[node name="StreetSignLabel" type="Label" parent="Margin/Column/Signs/StreetSign"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SIGN_STREET_4"
+
+[node name="ShopSign" type="PanelContainer" parent="Margin/Column/Signs"]
+layout_mode = 2
+
+[node name="ShopSignLabel" type="Label" parent="Margin/Column/Signs/ShopSign"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SIGN_SHAUL_GROCERY"
+
+[node name="Buttons" type="HBoxContainer" parent="Margin/Column"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="FirstButton" type="Button" parent="Margin/Column/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "MENU_FREE_DRIVE"
+
+[node name="SecondButton" type="Button" parent="Margin/Column/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "MENU_AUTO_BENCHMARK"
+
+[node name="ThirdButton" type="Button" parent="Margin/Column/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "MENU_EXIT"

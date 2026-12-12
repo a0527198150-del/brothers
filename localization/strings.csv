@@ -1,0 +1,142 @@
+keys,he
+GAME_TITLE,משטרת טרומדוור
+GAME_SUBTITLE_STAGE0,שלב 0 – בדיקת חומרה
+GAME_VERSION_LABEL,גרסה {version}
+MENU_FREE_DRIVE,נסיעה חופשית
+MENU_AUTO_BENCHMARK,בדיקה אוטומטית
+MENU_VOICE,קול
+MENU_EXIT,יציאה
+MENU_EXIT_CONFIRM,לצאת מהמשחק?
+MENU_NOT_READY,המסך הזה עוד בבנייה
+MENU_BACK_TO_MENU,חזרה לתפריט
+MENU_PAUSE_TITLE,הפסקה
+MENU_RESUME,להמשיך
+COMMON_YES,כן
+COMMON_NO,לא
+COMMON_OK,אישור
+COMMON_BACK,חזרה
+COMMON_CANCEL,ביטול
+COMMON_CLOSE,סגירה
+COMMON_START,התחלה
+COMMON_ON,פועל
+COMMON_OFF,כבוי
+COMMON_ERROR,שגיאה
+COMMON_UNKNOWN,לא ידוע
+LOADING,טוען...
+TOGGLES_TITLE,מתגים לבדיקה
+TOGGLE_DAY_NIGHT,לילה / יום
+TOGGLE_NIGHT,לילה
+TOGGLE_DAY,יום
+TOGGLE_RAIN,גשם
+TOGGLE_FOG,ערפל
+TOGGLE_SHADOWS,צללים
+TOGGLE_OCCLUSION,הסתרת עצמים
+TOGGLE_SCALE,קנה מידה
+TOGGLE_CAMERA_SCREEN,מסך מצלמה
+TOGGLE_HELP,עזרה
+SCALE_60,60%
+SCALE_80,80%
+SCALE_100,100%
+SCALE_FORMAT,קנה מידה: {percent}%
+QUALITY_LOW,נמוך
+QUALITY_MEDIUM,בינוני
+QUALITY_HIGH,גבוה
+QUALITY_LABEL,איכות: {level}
+REPORT_TITLE,דוח בדיקה
+REPORT_COPY,העתק דוח
+REPORT_COPIED,הדוח הועתק
+REPORT_SAVED,הדוח נשמר בקובץ: {path}
+REPORT_SAVE_FAILED,לא הצלחנו לשמור את הדוח
+SIGN_STREET_4,רחוב 4
+SIGN_SHAUL_GROCERY,המכולת של שאול
+VOICE_LINE_DISPATCH_TEST,"כאן שלום מהמוקד. ניידת אחת, קיבלת?"
+BENCH_TITLE,בדיקה אוטומטית
+BENCH_INTRO,"שלוש נסיעות של {seconds} שניות: נמוך, בינוני, גבוה. לא צריך לגעת בכלום."
+BENCH_RUNNING,בודק...
+BENCH_RUN_X_OF_Y,ריצה {index} מתוך {count}
+BENCH_SECONDS_LEFT,עוד {seconds} שניות
+BENCH_PRESS_TO_STOP,{key} – עצירה
+BENCH_RESULTS_TITLE,תוצאות
+BENCH_LEVEL,רמה
+BENCH_AVG_FPS,ממוצע FPS
+BENCH_LOW_1,1% נמוכים
+BENCH_FRAME_TIME_MAX,הפריים האיטי ביותר (מ״ש)
+BENCH_DRAW_CALLS,קריאות ציור (draw calls)
+BENCH_RAM,זיכרון בשימוש (MB)
+BENCH_VRAM,זיכרון כרטיס מסך (MB)
+BENCH_GPU,כרטיס מסך
+BENCH_CPU,מעבד
+BENCH_SYSTEM_RAM,זיכרון במחשב
+BENCH_OS,מערכת הפעלה
+BENCH_RESOLUTION,רזולוציה
+BENCH_RENDERER,מנוע תצוגה
+BENCH_DONE,הבדיקה הסתיימה
+BENCH_RUN_AGAIN,לבדוק שוב
+BENCH_RECOMMENDED,הרמה המומלצת: {level}
+VOICE_TITLE,בדיקת קול
+VOICE_SCANNING,מחפש קולות...
+VOICE_LIST_OLD,קולות ברשימה הישנה (System.Speech)
+VOICE_LIST_NEW,קולות ברשימה החדשה (מנוע הדיבור החדש)
+VOICE_LIST_EMPTY,לא נמצאו קולות
+VOICE_HEBREW_MARK,עברית
+VOICE_CREATE_LINE,ליצור משפט
+VOICE_TRY_ALT,לנסות דרך חלופית
+VOICE_PLAY_AGAIN,להשמיע שוב
+VOICE_STATUS_WORKING,יוצר קול...
+VOICE_STATUS_SUCCESS,הקול נוצר בהצלחה
+VOICE_STATUS_FAILED,יצירת הקול נכשלה
+VOICE_NO_HEBREW,לא נמצא קול עברי במחשב
+VOICE_METHOD_USED,הדרך שהצליחה: {method}
+VOICE_METHOD_OLD,הדרך הרגילה (System.Speech)
+VOICE_METHOD_NEW,הדרך החלופית (המנוע החדש)
+VOICE_TIME_TAKEN,זמן: {seconds} שניות
+VOICE_ERROR,שגיאה: {error}
+VOICE_NOT_WINDOWS,יצירת קול עובדת רק בווינדוס
+VOICE_PLAYING,מנגן בקשר...
+VOICE_NO_SOUND_REASON,אין קול: {reason}
+PROMPT_FORMAT,{key} – {action}
+HINT_TITLE,מקשים
+ACTION_THROTTLE,גז
+ACTION_BRAKE,בלם / רוורס
+ACTION_STEER,הגה
+ACTION_HANDBRAKE,בלם יד
+ACTION_SIREN_TOGGLE,סירנה ואורות
+ACTION_SIREN_TONE,החלפת צליל סירנה
+ACTION_HORN,צופר
+ACTION_PLATE_CHECK,בדיקת לוחית
+ACTION_VEHICLE_CAMERA,החלפת מצלמה
+ACTION_LOOK_BACK,מבט לאחור
+ACTION_EXIT_VEHICLE,יציאה מהרכב
+ACTION_PAUSE,תפריט
+HUD_SPEED_KMH,{speed} קמ״ש
+HUD_SIREN_ON,סירנה פועלת
+HUD_FPS,FPS: {fps}
+HUD_TIME,שעה {time}
+CAMERA_SCREEN_TITLE,מצלמה 1 – הצומת
+CAMERA_LABEL_FORMAT,מצלמה {number}
+CAMERA_LIVE,שידור חי
+CAMERA_NO_SIGNAL,אין אות
+INPUT_KEYBOARD,מקלדת ועכבר
+INPUT_GAMEPAD,שלט
+INPUT_KEY_SPACE,רווח
+INPUT_KEY_LEFT,חץ שמאלה
+INPUT_KEY_RIGHT,חץ ימינה
+INPUT_KEY_UP,חץ למעלה
+INPUT_KEY_DOWN,חץ למטה
+INPUT_MOUSE_LEFT,לחצן שמאלי
+INPUT_MOUSE_RIGHT,לחצן ימני
+INPUT_MOUSE_MIDDLE,לחצן אמצעי
+INPUT_MOUSE_WHEEL_UP,גלגלת למעלה
+INPUT_MOUSE_WHEEL_DOWN,גלגלת למטה
+INPUT_PAD_DPAD_UP,לחצן כיוון למעלה
+INPUT_PAD_DPAD_DOWN,לחצן כיוון למטה
+INPUT_PAD_DPAD_LEFT,לחצן כיוון שמאלה
+INPUT_PAD_DPAD_RIGHT,לחצן כיוון ימינה
+INPUT_PAD_LEFT_STICK,סטיק שמאלי
+INPUT_PAD_RIGHT_STICK,סטיק ימני
+INPUT_PAD_LEFT_STICK_PRESS,לחיצה על סטיק שמאלי
+INPUT_PAD_RIGHT_STICK_PRESS,לחיצה על סטיק ימני
+DEFAULT_PLAYER_FIRST_NAME,יוסף חיים
+DEFAULT_PLAYER_FAMILY_NAME,שגיא
+TEST_HEBREW_DIGITS,רחוב 4 – בדיקה 123
+TEST_MIXED,"ניידת 12 בדרך לרחוב 4. קיבלת? (FPS 60, 25.5 קמ״ש)"

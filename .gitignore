@@ -1,0 +1,15 @@
+# Godot 4 cache and generated import data
+.godot/
+
+# Build output and delivery zips (never committed)
+build/
+dist/
+/android/
+
+# Temporary files (save files are written as .tmp and then renamed)
+*.tmp
+
+# Python cache from tools/*.py
+__pycache__/
+*.pyc
+

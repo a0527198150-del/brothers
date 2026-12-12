@@ -1,0 +1,63 @@
+# Brief for every build agent – "משטרת טרומדוור" (Trumdor Police)
+
+Read this whole file before you touch anything.
+
+## What we are building
+A 3D open-world police game in Hebrew for Windows, built in Godot 4.7.2 (Compatibility renderer).
+The full design is in `docs/plan/` (Hebrew). The technical rules are the ```markdown block at the end of
+`docs/plan/partG-tech-build.md` (section "הוראות בנייה ל-Claude Code") – it becomes CLAUDE.md. Where this brief
+and that block differ, this brief wins (it reflects what this build machine can do).
+
+## Machine and tools
+- Repo working copy: `/home/user/brothers-game` (git; the lead commits – you do NOT commit or push).
+- Godot: `/usr/local/bin/godot` = Godot 4.7.2 stable official, Linux x86_64. Export templates for
+  windows_release_x86_64 and web (nothreads + threads) are installed.
+- Headless check: `cd /home/user/brothers-game && godot --headless --path . --import` (first time / after new
+  assets), then `godot --headless --path . --quit-after 120 res://path/scene.tscn` or a test script with
+  `godot --headless --path . -s res://tests/run_tests.gd`. Read ALL errors and warnings in the output and fix them.
+- Screenshots (real rendering via Mesa llvmpipe, slow but works):
+  `xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3 res://some_scene.tscn`
+  plus a small script that waits N frames, saves `get_viewport().get_texture().get_image().save_png(...)`
+  and quits. Look at your PNGs with the Read tool. Expect low fps on this machine; that is fine.
+- No network downloads of assets: kenney.nl, polyhaven, ambientcg, fonts.google.com and GitHub raw are blocked
+  here. Do not try other hosts to get around that. Everything visual is built procedurally in code (meshes,
+  materials, shaders, noise textures) or drawn by Python (PIL is NOT guaranteed; plain Python can write
+  PNG/WAV with zlib/struct/wave). Sounds are synthesized (Python `wave` + math) into `audio/`.
+- Do not install anything (no apt, no pip, no npm), do not change system settings.
+- Only files in the repo. Never write outside `/home/user/brothers-game` except temp files in `/tmp/<yourname>/`.
+
+## Content rules (absolute)
+- All player-facing text Hebrew, via `tr("KEY")` with keys in `localization/strings.csv` (columns `keys,he`).
+  Never hard-code Hebrew in code or scenes.
+- Men and boys only. No women or girls of any age anywhere: models, crowds, drivers, pictures, posters, names,
+  voices, text. A person in text is always masculine.
+- No blood, no gore, no death shown. Kids never harmed and never in the line of fire.
+- No religious content or houses of worship, no gambling/casino/lottery (not even the words), no drugs,
+  no alcohol emphasis, no hostages, no real brands/logos/company names. Instrumental music only.
+- Haredi-family tone. Game name "משטרת טרומדוור". Police emblem: silver badge, police cap on top,
+  crossed pistol and rifle in their own colours, text "משטרת טרומדוור".
+
+## Code conventions (from the plan, enforced)
+- GDScript only, static typing everywhere (`var x: float = 0.0`, `func f(a: int) -> void:`).
+- snake_case files/folders, PascalCase `class_name`, UPPER_SNAKE constants, past-tense signals.
+- No magic numbers: gameplay numbers in `core/constants.gd` or Resources under `data/`.
+- Signals between systems; children never call parents. Composition over inheritance.
+- Autoloads hold data/ids only, never world Nodes.
+- Short `_process`; heavy work on timers/staggered.
+- Scenes: keep `.tscn` files small and valid; prefer building node trees in code from a tiny root scene when
+  that is simpler and safer. Every `.tscn`/`.tres` you write by hand must load without errors headless.
+- Performance target: old Intel iGPU, 8 GB RAM, 30 fps. Compatibility renderer only. No SSAO, SSR, SDFGI,
+  VoxelGI, volumetric fog, Decals, compute shaders. Few draw calls (MultiMesh for repeated props),
+  few lights (night: emissive materials + max 8 point lights near camera), no shadows for point lights.
+
+## Shared files – ownership
+- `project.godot`, `autoload/*` stubs, `core/constants.gd`, `localization/strings.csv`: owned by the lead.
+  If you need a new autoload, project setting, input action or constant, DO NOT edit those files – put it in
+  your hand-off note (see below) and, for strings, write your rows to `localization/parts/<area>.csv`
+  (same `keys,he` header). The lead merges them. Exception: the foundation agent creates these files.
+- Each agent owns only its own folders (named in its task).
+
+## Hand-off note
+When done, write `docs/handoff/<area>.md`: what you built, file list, how to run/see it, what you verified
+(commands + result), known problems, anything the lead must merge (settings, actions, autoloads, strings).
+Your final message to the lead: a short summary of the same.

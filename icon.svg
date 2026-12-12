@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Trumdor Police project icon: silver badge, police cap on top, crossed pistol and rifle. Drawn by hand, no external assets. -->
+  <defs>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f9fb"/>
+      <stop offset="0.45" stop-color="#c9d0d8"/>
+      <stop offset="0.7" stop-color="#e4e8ec"/>
+      <stop offset="1" stop-color="#8e98a3"/>
+    </linearGradient>
+    <linearGradient id="silver_inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe4e9"/>
+      <stop offset="1" stop-color="#aeb7c1"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c4275"/>
+      <stop offset="1" stop-color="#16244a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- badge (shield) -->
+  <path d="M20,44 Q42,40 64,33 Q86,40 108,44 L108,74 Q108,104 64,123 Q20,104 20,74 Z"
+        fill="url(#silver)" stroke="#3f4852" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M28,50 Q46,46.5 64,41 Q82,46.5 100,50 L100,74 Q100,98 64,114 Q28,98 28,74 Z"
+        fill="url(#silver_inner)" stroke="#7d8792" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- rifle: dark steel action and barrel, brown wooden stock (stock lower-left, muzzle upper-right) -->
+  <g transform="translate(64,80) rotate(-40)">
+    <path d="M-46,-2 L-21,-4.5 L-21,5 L-29,5.5 L-46,11 Z" fill="#8a5a2b" stroke="#4b2e12" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M-15,4 L-8.5,4 L-11,12.5 L-16.5,11.5 Z" fill="#8a5a2b" stroke="#4b2e12" stroke-width="1.1" stroke-linejoin="round"/>
+    <rect x="-21" y="-4.5" width="27" height="9" rx="1.5" fill="#3a4047" stroke="#1d2126" stroke-width="1.3"/>
+    <rect x="-4.5" y="3.5" width="5.5" height="11" rx="1" fill="#2c3137" stroke="#1d2126" stroke-width="1.1"/>
+    <rect x="6" y="-3.6" width="16" height="7.2" rx="1.5" fill="#8a5a2b" stroke="#4b2e12" stroke-width="1.2"/>
+    <rect x="22" y="-2.2" width="23" height="3.4" rx="0.8" fill="#3a4047" stroke="#1d2126" stroke-width="1"/>
+    <rect x="41" y="-6" width="2.2" height="4" fill="#3a4047" stroke="#1d2126" stroke-width="0.6"/>
+  </g>
+
+  <!-- pistol: dark steel slide, brown wooden grip (muzzle upper-left, grip lower-right) -->
+  <g transform="translate(64,80) rotate(40) scale(-1,1)">
+    <rect x="-20" y="-5" width="38" height="8.5" rx="1.6" fill="#3a4047" stroke="#1d2126" stroke-width="1.3"/>
+    <rect x="17" y="-3" width="5" height="4.6" rx="0.8" fill="#2c3137" stroke="#1d2126" stroke-width="1"/>
+    <rect x="-8" y="3" width="21" height="3.2" fill="#2c3137" stroke="#1d2126" stroke-width="1"/>
+    <path d="M-19,2.5 L-8,2.5 L-10.5,19 L-20.5,18 Z" fill="#8a5a2b" stroke="#4b2e12" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M-7.5,5.5 Q-2,14 4,6" fill="none" stroke="#1d2126" stroke-width="1.6"/>
+  </g>
+
+  <!-- small center rivet where the weapons cross -->
+  <circle cx="64" cy="80" r="3" fill="#e9edf1" stroke="#3f4852" stroke-width="1.2"/>
+
+  <!-- police cap on top of the badge -->
+  <ellipse cx="64" cy="14" rx="40" ry="9" fill="url(#cap)" stroke="#0d1630" stroke-width="2"/>
+  <path d="M26,16 L102,16 L91,33 L37,33 Z" fill="url(#cap)" stroke="#0d1630" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="37" y="28" width="54" height="6" fill="#0f1830"/>
+  <path d="M38,29.5 L90,29.5" stroke="#c9d0d8" stroke-width="1.4"/>
+  <path d="M33,34 Q64,46 95,34 L92,39.5 Q64,51 36,39.5 Z" fill="#0b0f18" stroke="#05070c" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M64,17 L66.2,21.6 L71.2,22 L67.4,25.2 L68.6,30 L64,27.4 L59.4,30 L60.6,25.2 L56.8,22 L61.8,21.6 Z"
+        fill="#e4e8ec" stroke="#5c6670" stroke-width="0.8" stroke-linejoin="round"/>
+</svg>
