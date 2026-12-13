@@ -1,6 +1,6 @@
 class_name Stage0Street
 extends Node3D
-## Stage-0 test street (CLAUDE.md 8.1): ~300 m South-Quarter street (Street 4, key SIGN_STREET_4, along X) crossing an
+## Stage-0 test street (CLAUDE.md 8.1): ~300 m South-Quarter street (Street 3 – the grocery's street, key SIGN_STREET_3, along X) crossing an
 ## avenue along Z, one intersection with a hanging traffic light, sidewalks, 20 modular buildings,
 ## street lamps in MultiMesh, Hebrew signs, 10 traffic cars and 15 pedestrians (men).
 ## Everything is generated in code from this tiny scene. API for the menu / benchmark agents:
@@ -30,10 +30,10 @@ const GROCERY_KEY: String = "SIGN_SHAUL_GROCERY"
 ## The VEHICLE agent's traffic car (Node3D, front +Z). When it is missing, CarKit meshes are used.
 const TRAFFIC_CAR_SCENE_PATH: String = "res://vehicles/traffic_car.tscn"
 const TRAFFIC_CAR_VARIANT_TAXI: int = 1
-const STREET_SIGN_KEY: String = "SIGN_STREET_4"
+const STREET_SIGN_KEY: String = "SIGN_STREET_3"
 const AVENUE_SIGN_KEY: String = "WORLD_SIGN_LIBERTY_AVE"
 
-## Start pose of the free-fly debug camera: above the parking lane of Street 4, looking at the junction.
+## Start pose of the free-fly debug camera: above the parking lane of Street 3, looking at the junction.
 const DEBUG_CAMERA_FROM: Vector3 = Vector3(-48.0, 7.0, 3.8)
 const DEBUG_CAMERA_TARGET: Vector3 = Vector3(4.0, 2.5, -2.0)
 
@@ -109,7 +109,7 @@ func set_occlusion(enabled: bool) -> void:
 		o.visible = enabled
 
 
-## Where the police car starts: parking lane of Street 4, west of the intersection.
+## Where the police car starts: parking lane of Street 3, west of the intersection.
 ## basis.z points along the driving direction (+X world); see get_spawn_driving_direction().
 func get_spawn_transform() -> Transform3D:
 	var dir: Vector3 = get_spawn_driving_direction()

@@ -7,11 +7,18 @@ extends CharacterBody3D
 const GRAVITY: float = 9.8
 const CAPSULE_RADIUS: float = 0.32
 const TURN_RATE: float = 8.0
-const NAME_FONT_SIZE: int = 56
-const NAME_PIXEL_SIZE: float = 0.0065
-const NAME_OUTLINE: int = 0
+const NAME_FONT_SIZE: int = 48
+## World size of one font pixel: 48 px x 0.0034 = about 0.16 m of text, about the size of a head.
+const NAME_PIXEL_SIZE: float = 0.0034
+const NAME_OUTLINE: int = 10
 const NAME_COLOR: Color = Color(1.0, 0.93, 0.7)
-const NAME_HIDE_CLOSER_THAN_M: float = 3.5
+## The name shows only between these camera distances (no giant name up close, no names far away).
+const NAME_HIDE_CLOSER_THAN_M: float = 1.6
+const NAME_SHOW_WITHIN_M: float = 12.0
+## How often the name checks its distance and line of sight (seconds).
+const NAME_CHECK_INTERVAL_S: float = 0.12
+## Height of the name above the head (m).
+const NAME_ABOVE_HEAD_M: float = 0.28
 
 ## Mission id of this person (&"rafi", &"meir", &"buddy").
 @export var person_id: StringName = &""
@@ -30,6 +37,7 @@ var talk_point: Interactable
 var name_label: Label3D
 
 var _facing_yaw: float = 0.0
+var _name_check_left_s: float = 0.0
 
 
 func _ready() -> void:
@@ -71,12 +79,12 @@ func _ready() -> void:
 		name_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		name_label.modulate = NAME_COLOR
 		name_label.outline_modulate = Color(0.0, 0.0, 0.0, 0.9)
-		# Depth-tested (station agent): names no longer show through the station walls.
-		name_label.no_depth_test = false
-		# Hidden when the camera is right next to the person (no giant name across the screen indoors).
-		name_label.visibility_range_begin = NAME_HIDE_CLOSER_THAN_M
-		name_label.render_priority = 1
-		name_label.position = Vector3(0.0, look.height_m + 0.35, 0.0)
+		# Drawn whole on top (never cut by a counter, a wall edge or another name); walls are handled by
+		# the line-of-sight check in _update_name_visibility(): a name behind a wall is not drawn at all.
+		name_label.no_depth_test = true
+		name_label.render_priority = 2
+		name_label.position = Vector3(0.0, look.height_m + NAME_ABOVE_HEAD_M, 0.0)
+		name_label.visible = false
 		add_child(name_label)
 
 
@@ -105,3 +113,35 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	model.move_speed = Vector2(velocity.x, velocity.z).length()
 	model.rotation.y = lerp_angle(model.rotation.y, _facing_yaw, 1.0 - exp(-TURN_RATE * delta))
+	if name_label != null:
+		_name_check_left_s -= delta
+		if _name_check_left_s <= 0.0:
+			_name_check_left_s = NAME_CHECK_INTERVAL_S
+			_update_name_visibility()
+
+
+## Shows the name only when the active camera is 1.6–12 m away and no wall (world collision) stands
+## between the camera and the name. The label has no depth test, so when it shows it is never cut.
+func _update_name_visibility() -> void:
+	name_label.visible = should_show_name()
+
+
+## True when the name over the head should be drawn now (distance and line of sight from the camera).
+func should_show_name() -> bool:
+	if name_label == null or not is_inside_tree():
+		return false
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	if camera == null:
+		return false
+	var from: Vector3 = camera.global_position
+	var to: Vector3 = name_label.global_position
+	var distance: float = from.distance_to(to)
+	if distance < NAME_HIDE_CLOSER_THAN_M or distance > NAME_SHOW_WITHIN_M:
+		return false
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	if space == null:
+		return true
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, to, Constants.PHYSICS_LAYER_WORLD)
+	query.collide_with_areas = false
+	query.hit_from_inside = false
+	return space.intersect_ray(query).is_empty()

@@ -27,3 +27,8 @@ Godot Engine 4.7.2 – MIT license. Copyright (c) 2014-present Godot Engine cont
 The MIT license asks that the notice ships with the game: a later stage adds a credits / licenses screen
 that shows `Engine.get_license_text()` and the third-party notices from `Engine.get_copyright_info()`,
 plus the font licenses above.
+
+## Sounds (original)
+All sounds in `audio/sfx/`, `audio/ambience/` and `actors/kids/whistle.wav` (sirens יבבה/יאפ/היי-לו/רועם, horn, air horn, engine loops,
+tire skid, radio clicks and static, doors, rain, city night, whistle) are synthesized for this project by
+`tools/audio_synth/synth_vehicle_audio.py` and the LIFE agent's generator. No external audio.

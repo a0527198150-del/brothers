@@ -31,6 +31,8 @@ var log_rows: VBoxContainer = null
 var log_scroll: ScrollContainer = null
 var log_filter: OptionButton = null
 var notice_label: Label = null
+static var _space_before_number: RegEx = null
+static var _number_then_mark: RegEx = null
 
 var _feed_lines: Array[Dictionary] = []
 var _wheel_pressed_s: float = -1.0
@@ -330,7 +332,19 @@ func format_line(speaker_id: StringName, text: String, time_text: String = "") -
 
 
 func _escape(text: String) -> String:
-	return text.replace("[", "[lb]")
+	return bidi_safe(text).replace("[", "[lb]")
+
+
+## Keeps numbers in a Hebrew (RTL) line in place (brief: "Hebrew with numbers"): the space before a number
+## becomes a no-break space, so a wrapped line never starts with the number ("Street 3!" stays together),
+## and a right-to-left mark (U+200F) goes between a number and the punctuation mark that ends its phrase,
+## so the mark stays on the number's left. Times and amounts inside the text ("12:01", "5,000") are left alone.
+static func bidi_safe(text: String) -> String:
+	if _space_before_number == null:
+		_space_before_number = RegEx.create_from_string("(?<=\\S) (?=\\d)")
+		_number_then_mark = RegEx.create_from_string("(\\d)([!?.,;:])(?=\\s|$)")
+	var result: String = _space_before_number.sub(text, char(0x00A0), true)
+	return _number_then_mark.sub(result, "$1" + char(0x200F) + "$2", true)
 
 
 # --- RadioSystem events ------------------------------------------------------------------------------------
