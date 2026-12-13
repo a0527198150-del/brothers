@@ -1,0 +1,7145 @@
+[gd_resource type="Resource" script_class="DistrictLayout" format=3]
+
+[ext_resource type="Script" path="res://data/districts/layout/district_layout.gd" id="1_pm456"]
+
+[resource]
+script = ExtResource("1_pm456")
+district_id = &"south_quarter"
+seed = 4242
+chunks = Array[Vector2i]([Vector2i(2, 3), Vector2i(3, 3), Vector2i(2, 4), Vector2i(3, 4)])
+bounds = Rect2(1000, 1500, 1000, 1000)
+streets = Array[Dictionary]([{
+"axis": 0,
+"coord": 1545.0,
+"from": 1000.0,
+"half_road": 7.0,
+"id": &"street_1",
+"name_key": "DISTRICT_STREET_1",
+"to": 2000.0
+}, {
+"axis": 0,
+"coord": 1627.0,
+"from": 1000.0,
+"half_road": 7.0,
+"id": &"street_2",
+"name_key": "DISTRICT_STREET_2",
+"to": 2000.0
+}, {
+"axis": 0,
+"coord": 1709.0,
+"from": 1000.0,
+"half_road": 7.0,
+"id": &"street_3",
+"name_key": "DISTRICT_STREET_3",
+"to": 2000.0
+}, {
+"axis": 0,
+"coord": 1791.0,
+"from": 1000.0,
+"half_road": 7.0,
+"id": &"street_4",
+"name_key": "DISTRICT_STREET_4",
+"to": 2000.0
+}, {
+"axis": 0,
+"coord": 1873.0,
+"from": 1000.0,
+"half_road": 7.0,
+"id": &"street_5",
+"name_key": "DISTRICT_STREET_5",
+"to": 2000.0
+}, {
+"axis": 0,
+"coord": 1955.0,
+"from": 1000.0,
+"half_road": 7.0,
+"id": &"street_6",
+"name_key": "DISTRICT_STREET_6",
+"to": 2000.0
+}, {
+"axis": 0,
+"coord": 2037.0,
+"from": 1000.0,
+"half_road": 7.0,
+"id": &"street_7",
+"name_key": "DISTRICT_STREET_7",
+"to": 2000.0
+}, {
+"axis": 0,
+"coord": 2119.0,
+"from": 1000.0,
+"half_road": 7.0,
+"id": &"street_8",
+"name_key": "DISTRICT_STREET_8",
+"to": 2000.0
+}, {
+"axis": 0,
+"coord": 2201.0,
+"from": 1000.0,
+"half_road": 7.0,
+"id": &"street_9",
+"name_key": "DISTRICT_STREET_9",
+"to": 2000.0
+}, {
+"axis": 0,
+"coord": 2283.0,
+"from": 1000.0,
+"half_road": 7.0,
+"id": &"street_10",
+"name_key": "DISTRICT_STREET_10",
+"to": 2000.0
+}, {
+"axis": 0,
+"coord": 2365.0,
+"from": 1000.0,
+"half_road": 7.0,
+"id": &"street_11",
+"name_key": "DISTRICT_STREET_11",
+"to": 2000.0
+}, {
+"axis": 0,
+"coord": 2447.0,
+"from": 1000.0,
+"half_road": 7.0,
+"id": &"street_12",
+"name_key": "DISTRICT_STREET_12",
+"to": 2000.0
+}, {
+"axis": 1,
+"coord": 1060.0,
+"from": 1500.0,
+"half_road": 7.0,
+"id": &"ave_oaks",
+"name_key": "DISTRICT_AVE_OAKS",
+"to": 2500.0
+}, {
+"axis": 1,
+"coord": 1300.0,
+"from": 1500.0,
+"half_road": 7.0,
+"id": &"ave_cypress",
+"name_key": "DISTRICT_AVE_CYPRESS",
+"to": 2500.0
+}, {
+"axis": 1,
+"coord": 1560.0,
+"from": 1500.0,
+"half_road": 7.0,
+"id": &"ave_liberty",
+"name_key": "DISTRICT_AVE_LIBERTY",
+"to": 2500.0
+}, {
+"axis": 1,
+"coord": 1820.0,
+"from": 1500.0,
+"half_road": 7.0,
+"id": &"ave_cedars",
+"name_key": "DISTRICT_AVE_CEDARS",
+"to": 2500.0
+}])
+lots = Array[Dictionary]([{
+"facing": 0.0,
+"floors_max": 3,
+"floors_min": 3,
+"id": &"lot_station",
+"kind": &"station",
+"rect": Rect2(1577, 1744, 44, 36)
+}, {
+"facing": 0.0,
+"floors_max": 0,
+"floors_min": 0,
+"id": &"lot_station_yard",
+"kind": &"yard",
+"rect": Rect2(1577, 1720, 44, 24)
+}, {
+"facing": 0.0,
+"floors_max": 2,
+"floors_min": 2,
+"id": &"lot_club",
+"kind": &"club",
+"rect": Rect2(1625, 1754, 26, 26)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 4,
+"floors_min": 4,
+"id": &"lot_grocery",
+"kind": &"grocery",
+"rect": Rect2(1522, 1720, 20, 22)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 0,
+"floors_min": 0,
+"id": &"lot_court",
+"kind": &"court",
+"rect": Rect2(1400, 1886, 40, 28)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 9,
+"floors_min": 9,
+"id": &"lot_tower_a",
+"kind": &"tower",
+"rect": Rect2(1330, 1968, 24, 24)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 9,
+"floors_min": 9,
+"id": &"lot_tower_b",
+"kind": &"tower",
+"rect": Rect2(1395, 1968, 24, 24)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 9,
+"floors_min": 9,
+"id": &"lot_tower_c",
+"kind": &"tower",
+"rect": Rect2(1460, 1968, 24, 24)
+}, {
+"facing": 0.0,
+"floors_max": 0,
+"floors_min": 0,
+"id": &"lot_tower_yard",
+"kind": &"yard",
+"rect": Rect2(1320, 1992, 180, 32)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 2,
+"floors_min": 2,
+"id": &"lot_warehouse_st9",
+"kind": &"warehouse",
+"rect": Rect2(1430, 2214, 50, 32)
+}, {
+"facing": 0.0,
+"floors_max": 0,
+"floors_min": 0,
+"id": &"lot_warehouse_yard",
+"kind": &"yard",
+"rect": Rect2(1430, 2246, 50, 24)
+}, {
+"facing": 0.0,
+"floors_max": 5,
+"floors_min": 5,
+"id": &"lot_lookout_st9",
+"kind": &"lookout",
+"rect": Rect2(1440, 2164, 22, 26)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 1,
+"floors_min": 1,
+"id": &"lot_garage_st11",
+"kind": &"garage",
+"rect": Rect2(1313, 2378, 24, 20)
+}, {
+"facing": 0.0,
+"floors_max": 0,
+"floors_min": 0,
+"id": &"lot_tunnel",
+"kind": &"tunnel",
+"rect": Rect2(1745, 1558, 30, 58)
+}, {
+"block": 0,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_0_0_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 1556, 15.804277, 21.906433)
+}, {
+"block": 0,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_0_0_1",
+"kind": &"building",
+"rect": Rect2(1018.7043, 1556, 29.995722, 23.706326)
+}, {
+"block": 0,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_0_1_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 1595.4065, 23.081247, 20.593538)
+}, {
+"block": 0,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_0_1_1",
+"kind": &"building",
+"rect": Rect2(1025.9812, 1592.7599, 22.718752, 23.240084)
+}, {
+"block": 1,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_1_0_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 1556, 24.272947, 24.331955)
+}, {
+"block": 1,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_1_0_1",
+"kind": &"building",
+"rect": Rect2(1096.173, 1556, 16.62739, 21.999702)
+}, {
+"block": 1,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_1_0_2",
+"kind": &"building",
+"rect": Rect2(1113.4004, 1556, 20.521921, 21.34544)
+}, {
+"block": 1,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_1_0_3",
+"kind": &"building",
+"rect": Rect2(1134.5222, 1556, 24.73129, 20.5671)
+}, {
+"block": 1,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_1_0_4",
+"kind": &"building",
+"rect": Rect2(1159.8535, 1556, 25.29857, 22.085743)
+}, {
+"block": 1,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_1_0_5",
+"kind": &"building",
+"rect": Rect2(1185.7521, 1556, 25.814505, 20.722263)
+}, {
+"block": 1,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_1_0_6",
+"kind": &"building",
+"rect": Rect2(1212.1666, 1556, 22.36928, 21.762077)
+}, {
+"block": 1,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_1_0_7",
+"kind": &"building",
+"rect": Rect2(1235.1359, 1556, 17.122427, 22.825766)
+}, {
+"block": 1,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_1_0_8",
+"kind": &"building",
+"rect": Rect2(1252.8583, 1556, 35.841667, 20.10553)
+}, {
+"block": 1,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_1_1_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 1593.8059, 21.238455, 22.19412)
+}, {
+"block": 1,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_1_1_1",
+"kind": &"building",
+"rect": Rect2(1093.1384, 1591.2916, 15.56863, 24.708408)
+}, {
+"block": 1,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_1_1_2",
+"kind": &"building",
+"rect": Rect2(1109.3071, 1595.366, 19.990557, 20.634048)
+}, {
+"block": 1,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_1_1_3",
+"kind": &"building",
+"rect": Rect2(1129.8976, 1593.2985, 15.50905, 22.701532)
+}, {
+"block": 1,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_1_1_4",
+"kind": &"building",
+"rect": Rect2(1146.0067, 1590.04, 20.847803, 25.959969)
+}, {
+"block": 1,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_1_1_5",
+"kind": &"building",
+"rect": Rect2(1167.4545, 1592.7524, 17.651587, 23.247583)
+}, {
+"block": 1,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_1_1_6",
+"kind": &"building",
+"rect": Rect2(1185.706, 1591.9109, 17.36124, 24.089115)
+}, {
+"block": 1,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_1_1_7",
+"kind": &"building",
+"rect": Rect2(1203.6674, 1590.0814, 21.563282, 25.9186)
+}, {
+"block": 1,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_1_1_8",
+"kind": &"building",
+"rect": Rect2(1225.8306, 1593.4025, 21.382383, 22.597565)
+}, {
+"block": 1,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_1_1_9",
+"kind": &"building",
+"rect": Rect2(1247.813, 1591.5227, 18.932926, 24.477238)
+}, {
+"block": 1,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_1_1_10",
+"kind": &"building",
+"rect": Rect2(1267.346, 1592.6667, 21.354082, 23.333258)
+}, {
+"block": 2,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_0_0",
+"kind": &"building",
+"rect": Rect2(1311.3, 1556, 16.598547, 23.723381)
+}, {
+"block": 2,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_0_1",
+"kind": &"building",
+"rect": Rect2(1328.4985, 1556, 24.95726, 21.911034)
+}, {
+"block": 2,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_0_2",
+"kind": &"building",
+"rect": Rect2(1354.0558, 1556, 20.64725, 22.248293)
+}, {
+"block": 2,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_0_3",
+"kind": &"building",
+"rect": Rect2(1375.3031, 1556, 22.79424, 22.319962)
+}, {
+"block": 2,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_0_4",
+"kind": &"building",
+"rect": Rect2(1398.6973, 1556, 16.68002, 23.69032)
+}, {
+"block": 2,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_0_5",
+"kind": &"building",
+"rect": Rect2(1415.9773, 1556, 19.506819, 20.919006)
+}, {
+"block": 2,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_0_6",
+"kind": &"building",
+"rect": Rect2(1436.0841, 1556, 24.409048, 22.37464)
+}, {
+"block": 2,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_0_7",
+"kind": &"building",
+"rect": Rect2(1461.0931, 1556, 16.028797, 23.716743)
+}, {
+"block": 2,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_0_8",
+"kind": &"building",
+"rect": Rect2(1477.7219, 1556, 21.438072, 22.075912)
+}, {
+"block": 2,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_0_9",
+"kind": &"building",
+"rect": Rect2(1499.76, 1556, 21.512428, 20.017439)
+}, {
+"block": 2,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_0_10",
+"kind": &"building",
+"rect": Rect2(1521.8724, 1556, 26.827515, 21.619287)
+}, {
+"block": 2,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_1_0",
+"kind": &"building",
+"rect": Rect2(1311.3, 1591.8167, 21.68043, 24.183348)
+}, {
+"block": 2,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_1_1",
+"kind": &"building",
+"rect": Rect2(1333.5804, 1593.0422, 18.479979, 22.95777)
+}, {
+"block": 2,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_1_2",
+"kind": &"building",
+"rect": Rect2(1352.6604, 1590.6538, 16.143494, 25.346205)
+}, {
+"block": 2,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_1_3",
+"kind": &"building",
+"rect": Rect2(1369.4039, 1590.3269, 23.501194, 25.673077)
+}, {
+"block": 2,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_1_4",
+"kind": &"building",
+"rect": Rect2(1393.5051, 1591.4495, 22.444708, 24.55053)
+}, {
+"block": 2,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_1_5",
+"kind": &"building",
+"rect": Rect2(1416.5498, 1590.5894, 17.778414, 25.410622)
+}, {
+"block": 2,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_1_6",
+"kind": &"building",
+"rect": Rect2(1434.9282, 1591.9849, 23.951738, 24.01514)
+}, {
+"block": 2,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_1_7",
+"kind": &"building",
+"rect": Rect2(1459.48, 1591.745, 22.706259, 24.255035)
+}, {
+"block": 2,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_1_8",
+"kind": &"building",
+"rect": Rect2(1482.7863, 1593.6106, 18.633682, 22.389374)
+}, {
+"block": 2,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_1_9",
+"kind": &"building",
+"rect": Rect2(1502.0199, 1592.6053, 25.935707, 23.394642)
+}, {
+"block": 2,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_2_1_10",
+"kind": &"building",
+"rect": Rect2(1528.5557, 1590.6622, 20.144392, 25.337715)
+}, {
+"block": 3,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_3_0_0",
+"kind": &"building",
+"rect": Rect2(1571.3, 1556, 15.602308, 23.453926)
+}, {
+"block": 3,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_3_0_1",
+"kind": &"building",
+"rect": Rect2(1587.5023, 1556, 16.113161, 21.731766)
+}, {
+"block": 3,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_3_0_2",
+"kind": &"building",
+"rect": Rect2(1604.2155, 1556, 20.671926, 24.56522)
+}, {
+"block": 3,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_3_0_3",
+"kind": &"building",
+"rect": Rect2(1625.4874, 1556, 16.07659, 25.583546)
+}, {
+"block": 3,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_3_0_4",
+"kind": &"building",
+"rect": Rect2(1642.164, 1556, 27.112223, 24.759735)
+}, {
+"block": 3,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_3_0_5",
+"kind": &"building",
+"rect": Rect2(1669.8762, 1556, 18.706188, 23.581919)
+}, {
+"block": 3,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_3_0_6",
+"kind": &"building",
+"rect": Rect2(1689.1824, 1556, 18.479696, 23.192513)
+}, {
+"block": 3,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_3_0_7",
+"kind": &"building",
+"rect": Rect2(1708.2621, 1556, 23.821321, 24.61385)
+}, {
+"block": 3,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_3_0_10",
+"kind": &"building",
+"rect": Rect2(1782.3961, 1556, 26.303896, 25.750307)
+}, {
+"block": 3,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_3_1_0",
+"kind": &"building",
+"rect": Rect2(1571.3, 1591.8632, 22.228722, 24.136852)
+}, {
+"block": 3,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_3_1_1",
+"kind": &"building",
+"rect": Rect2(1594.1287, 1590.653, 23.89584, 25.346996)
+}, {
+"block": 3,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_3_1_2",
+"kind": &"building",
+"rect": Rect2(1618.6245, 1591.98, 25.47996, 24.019981)
+}, {
+"block": 3,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_3_1_3",
+"kind": &"building",
+"rect": Rect2(1644.7045, 1595.1676, 20.752573, 20.832384)
+}, {
+"block": 3,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_3_1_4",
+"kind": &"building",
+"rect": Rect2(1666.0571, 1593.1141, 22.673113, 22.885859)
+}, {
+"block": 3,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_3_1_5",
+"kind": &"building",
+"rect": Rect2(1689.3302, 1590.6777, 15.55084, 25.322235)
+}, {
+"block": 3,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_3_1_6",
+"kind": &"building",
+"rect": Rect2(1705.4811, 1595.0914, 24.272703, 20.908592)
+}, {
+"block": 3,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_3_1_10",
+"kind": &"building",
+"rect": Rect2(1789.4016, 1595.4703, 19.29839, 20.529604)
+}, {
+"block": 4,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_4_0_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 1556, 17.77659, 23.662556)
+}, {
+"block": 4,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_4_0_1",
+"kind": &"building",
+"rect": Rect2(1849.6766, 1556, 24.152443, 24.629766)
+}, {
+"block": 4,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_4_0_2",
+"kind": &"building",
+"rect": Rect2(1874.4291, 1556, 15.541468, 25.30661)
+}, {
+"block": 4,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_4_0_3",
+"kind": &"building",
+"rect": Rect2(1890.5706, 1556, 18.189613, 23.173462)
+}, {
+"block": 4,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_4_0_4",
+"kind": &"building",
+"rect": Rect2(1909.3601, 1556, 26.30351, 20.031246)
+}, {
+"block": 4,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_4_0_5",
+"kind": &"building",
+"rect": Rect2(1936.2637, 1556, 26.842512, 25.290356)
+}, {
+"block": 4,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_4_0_6",
+"kind": &"building",
+"rect": Rect2(1963.7062, 1556, 16.411524, 23.227976)
+}, {
+"block": 4,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_4_0_7",
+"kind": &"building",
+"rect": Rect2(1980.7177, 1556, 16.982336, 23.923958)
+}, {
+"block": 4,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_4_1_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 1590.2317, 18.52728, 25.768286)
+}, {
+"block": 4,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_4_1_1",
+"kind": &"building",
+"rect": Rect2(1850.4272, 1591.8572, 22.767397, 24.14279)
+}, {
+"block": 4,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_4_1_2",
+"kind": &"building",
+"rect": Rect2(1873.7947, 1595.8933, 17.435144, 20.106728)
+}, {
+"block": 4,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_4_1_3",
+"kind": &"building",
+"rect": Rect2(1891.8298, 1593.2955, 21.5293, 22.704464)
+}, {
+"block": 4,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_4_1_4",
+"kind": &"building",
+"rect": Rect2(1913.9591, 1591.3322, 15.670618, 24.667858)
+}, {
+"block": 4,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_4_1_5",
+"kind": &"building",
+"rect": Rect2(1930.2297, 1592.3417, 23.75755, 23.658363)
+}, {
+"block": 4,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_4_1_6",
+"kind": &"building",
+"rect": Rect2(1954.5873, 1595.7556, 16.99336, 20.244371)
+}, {
+"block": 4,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_4_1_7",
+"kind": &"building",
+"rect": Rect2(1972.1807, 1595.3058, 25.519346, 20.694252)
+}, {
+"block": 5,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_5_0_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 1638, 26.66422, 22.279526)
+}, {
+"block": 5,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_5_0_1",
+"kind": &"building",
+"rect": Rect2(1029.5642, 1638, 19.135778, 24.742933)
+}, {
+"block": 5,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_5_1_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 1673.7458, 16.858639, 24.254198)
+}, {
+"block": 5,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_5_1_1",
+"kind": &"building",
+"rect": Rect2(1019.75867, 1676.1313, 28.94136, 21.868639)
+}, {
+"block": 6,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_6_0_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 1638, 26.86022, 20.87272)
+}, {
+"block": 6,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_6_0_1",
+"kind": &"building",
+"rect": Rect2(1098.7603, 1638, 19.303963, 23.656948)
+}, {
+"block": 6,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_6_0_2",
+"kind": &"building",
+"rect": Rect2(1118.6642, 1638, 19.523798, 23.544168)
+}, {
+"block": 6,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_6_0_3",
+"kind": &"building",
+"rect": Rect2(1138.788, 1638, 21.01567, 20.31854)
+}, {
+"block": 6,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_6_0_4",
+"kind": &"building",
+"rect": Rect2(1160.4037, 1638, 25.671515, 24.061583)
+}, {
+"block": 6,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_6_0_5",
+"kind": &"building",
+"rect": Rect2(1186.6752, 1638, 15.417072, 25.294731)
+}, {
+"block": 6,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_6_0_6",
+"kind": &"building",
+"rect": Rect2(1202.6923, 1638, 24.602018, 22.47868)
+}, {
+"block": 6,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_6_0_7",
+"kind": &"building",
+"rect": Rect2(1227.8943, 1638, 20.921188, 24.571854)
+}, {
+"block": 6,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_6_0_8",
+"kind": &"building",
+"rect": Rect2(1249.4154, 1638, 15.572235, 25.51879)
+}, {
+"block": 6,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_6_0_9",
+"kind": &"building",
+"rect": Rect2(1265.5876, 1638, 23.112316, 22.275105)
+}, {
+"block": 6,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_6_1_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 1672.6681, 17.911701, 25.331947)
+}, {
+"block": 6,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_6_1_1",
+"kind": &"building",
+"rect": Rect2(1089.8116, 1673.5565, 23.14234, 24.443428)
+}, {
+"block": 6,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_6_1_2",
+"kind": &"building",
+"rect": Rect2(1113.5541, 1675.5443, 17.882385, 22.45573)
+}, {
+"block": 6,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_6_1_3",
+"kind": &"building",
+"rect": Rect2(1132.0364, 1675.989, 24.369066, 22.010973)
+}, {
+"block": 6,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_6_1_4",
+"kind": &"building",
+"rect": Rect2(1157.0055, 1677.6025, 21.014044, 20.397505)
+}, {
+"block": 6,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_6_1_5",
+"kind": &"building",
+"rect": Rect2(1178.6195, 1674.3466, 16.840006, 23.653404)
+}, {
+"block": 6,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_6_1_6",
+"kind": &"building",
+"rect": Rect2(1196.0596, 1677.8954, 26.879534, 20.104593)
+}, {
+"block": 6,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_6_1_7",
+"kind": &"building",
+"rect": Rect2(1223.5391, 1676.4098, 16.428297, 21.590157)
+}, {
+"block": 6,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_6_1_8",
+"kind": &"building",
+"rect": Rect2(1240.5674, 1676.9712, 24.1442, 21.028759)
+}, {
+"block": 6,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_6_1_9",
+"kind": &"building",
+"rect": Rect2(1265.3115, 1676.7317, 23.388424, 21.26834)
+}, {
+"block": 7,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_7_0_0",
+"kind": &"building",
+"rect": Rect2(1311.3, 1638, 20.162243, 21.74001)
+}, {
+"block": 7,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_7_0_1",
+"kind": &"building",
+"rect": Rect2(1332.0623, 1638, 17.321257, 20.825731)
+}, {
+"block": 7,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_7_0_2",
+"kind": &"building",
+"rect": Rect2(1349.9835, 1638, 17.68279, 23.76014)
+}, {
+"block": 7,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_7_0_3",
+"kind": &"building",
+"rect": Rect2(1368.2662, 1638, 18.866661, 21.372711)
+}, {
+"block": 7,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_7_0_4",
+"kind": &"building",
+"rect": Rect2(1387.7329, 1638, 20.422112, 25.810816)
+}, {
+"block": 7,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_7_0_5",
+"kind": &"building",
+"rect": Rect2(1408.755, 1638, 19.93307, 25.217237)
+}, {
+"block": 7,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_7_0_6",
+"kind": &"building",
+"rect": Rect2(1429.2881, 1638, 22.96632, 22.18218)
+}, {
+"block": 7,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_7_0_7",
+"kind": &"building",
+"rect": Rect2(1452.8545, 1638, 18.901457, 24.89667)
+}, {
+"block": 7,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_7_0_8",
+"kind": &"building",
+"rect": Rect2(1472.356, 1638, 25.194311, 21.49953)
+}, {
+"block": 7,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_7_0_9",
+"kind": &"building",
+"rect": Rect2(1498.1503, 1638, 22.771864, 24.135696)
+}, {
+"block": 7,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_7_0_10",
+"kind": &"building",
+"rect": Rect2(1521.5221, 1638, 27.177912, 22.182522)
+}, {
+"block": 7,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_7_1_0",
+"kind": &"building",
+"rect": Rect2(1311.3, 1677.5536, 22.66554, 20.44645)
+}, {
+"block": 7,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_7_1_1",
+"kind": &"building",
+"rect": Rect2(1334.5656, 1675.5146, 18.285229, 22.48533)
+}, {
+"block": 7,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_7_1_2",
+"kind": &"building",
+"rect": Rect2(1353.4508, 1677.2382, 17.51703, 20.76189)
+}, {
+"block": 7,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_7_1_3",
+"kind": &"building",
+"rect": Rect2(1371.5677, 1673.2346, 26.06233, 24.765417)
+}, {
+"block": 7,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_7_1_4",
+"kind": &"building",
+"rect": Rect2(1398.2301, 1674.0408, 25.093023, 23.959284)
+}, {
+"block": 7,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_7_1_5",
+"kind": &"building",
+"rect": Rect2(1423.9231, 1672.8353, 20.671148, 25.164661)
+}, {
+"block": 7,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_7_1_6",
+"kind": &"building",
+"rect": Rect2(1445.1943, 1672.4257, 20.384798, 25.574398)
+}, {
+"block": 7,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_7_1_7",
+"kind": &"building",
+"rect": Rect2(1466.1791, 1672.7573, 23.54866, 25.242697)
+}, {
+"block": 7,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_7_1_8",
+"kind": &"building",
+"rect": Rect2(1490.3278, 1675.4114, 25.94935, 22.588581)
+}, {
+"block": 7,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_7_1_9",
+"kind": &"building",
+"rect": Rect2(1516.8771, 1677.4626, 31.822886, 20.537361)
+}, {
+"block": 8,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_8_0_0",
+"kind": &"building",
+"rect": Rect2(1571.3, 1638, 15.524456, 24.284494)
+}, {
+"block": 8,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_8_0_1",
+"kind": &"building",
+"rect": Rect2(1587.4244, 1638, 20.048346, 23.251348)
+}, {
+"block": 8,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_8_0_2",
+"kind": &"building",
+"rect": Rect2(1608.0728, 1638, 23.945406, 20.798061)
+}, {
+"block": 8,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_8_0_3",
+"kind": &"building",
+"rect": Rect2(1632.6182, 1638, 27.200264, 23.844135)
+}, {
+"block": 8,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_8_0_4",
+"kind": &"building",
+"rect": Rect2(1660.4185, 1638, 18.567047, 21.761711)
+}, {
+"block": 8,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_8_0_5",
+"kind": &"building",
+"rect": Rect2(1679.5856, 1638, 21.965471, 22.181868)
+}, {
+"block": 8,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_8_0_6",
+"kind": &"building",
+"rect": Rect2(1702.151, 1638, 26.159101, 20.555777)
+}, {
+"block": 8,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_8_0_7",
+"kind": &"building",
+"rect": Rect2(1728.91, 1638, 16.393034, 20.104916)
+}, {
+"block": 8,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_8_0_8",
+"kind": &"building",
+"rect": Rect2(1745.9031, 1638, 19.717802, 22.117954)
+}, {
+"block": 8,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_8_0_9",
+"kind": &"building",
+"rect": Rect2(1766.221, 1638, 24.861101, 22.18803)
+}, {
+"block": 8,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_8_0_10",
+"kind": &"building",
+"rect": Rect2(1791.682, 1638, 17.017967, 24.451916)
+}, {
+"block": 8,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_8_1_0",
+"kind": &"building",
+"rect": Rect2(1571.3, 1674.106, 22.402708, 23.894056)
+}, {
+"block": 8,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_8_1_1",
+"kind": &"building",
+"rect": Rect2(1594.3027, 1675.1769, 24.803228, 22.82312)
+}, {
+"block": 8,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_8_1_2",
+"kind": &"building",
+"rect": Rect2(1619.7059, 1672.014, 25.879261, 25.98594)
+}, {
+"block": 8,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_8_1_3",
+"kind": &"building",
+"rect": Rect2(1646.1852, 1674.5636, 19.460634, 23.436409)
+}, {
+"block": 8,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_8_1_4",
+"kind": &"building",
+"rect": Rect2(1666.2458, 1676.5416, 25.775148, 21.4584)
+}, {
+"block": 8,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_8_1_5",
+"kind": &"building",
+"rect": Rect2(1692.621, 1676.6139, 17.367275, 21.38614)
+}, {
+"block": 8,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_8_1_6",
+"kind": &"building",
+"rect": Rect2(1710.5883, 1676.2909, 24.300966, 21.709118)
+}, {
+"block": 8,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_8_1_7",
+"kind": &"building",
+"rect": Rect2(1735.4893, 1674.4692, 19.409887, 23.530722)
+}, {
+"block": 8,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_8_1_8",
+"kind": &"building",
+"rect": Rect2(1755.4991, 1677.0298, 26.178072, 20.970163)
+}, {
+"block": 8,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_8_1_9",
+"kind": &"building",
+"rect": Rect2(1782.2772, 1673.0261, 26.422815, 24.973919)
+}, {
+"block": 9,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_9_0_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 1638, 22.446733, 23.26976)
+}, {
+"block": 9,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_9_0_1",
+"kind": &"building",
+"rect": Rect2(1854.3467, 1638, 17.261385, 24.80107)
+}, {
+"block": 9,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_9_0_2",
+"kind": &"building",
+"rect": Rect2(1872.2081, 1638, 25.219261, 20.587036)
+}, {
+"block": 9,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_9_0_3",
+"kind": &"building",
+"rect": Rect2(1898.0273, 1638, 21.866041, 20.085392)
+}, {
+"block": 9,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_9_0_4",
+"kind": &"building",
+"rect": Rect2(1920.4934, 1638, 16.288307, 24.87248)
+}, {
+"block": 9,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_9_0_5",
+"kind": &"building",
+"rect": Rect2(1937.3817, 1638, 19.151484, 23.69966)
+}, {
+"block": 9,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_9_0_6",
+"kind": &"building",
+"rect": Rect2(1957.1332, 1638, 20.951206, 25.125607)
+}, {
+"block": 9,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_9_0_7",
+"kind": &"building",
+"rect": Rect2(1978.6844, 1638, 19.01558, 25.638779)
+}, {
+"block": 9,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_9_1_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 1672.8002, 17.322216, 25.199873)
+}, {
+"block": 9,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_9_1_1",
+"kind": &"building",
+"rect": Rect2(1849.2222, 1674.8846, 25.106117, 23.115377)
+}, {
+"block": 9,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_9_1_2",
+"kind": &"building",
+"rect": Rect2(1874.9283, 1675.0468, 21.923128, 22.953297)
+}, {
+"block": 9,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_9_1_3",
+"kind": &"building",
+"rect": Rect2(1897.4514, 1676.7963, 25.82336, 21.203703)
+}, {
+"block": 9,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_9_1_4",
+"kind": &"building",
+"rect": Rect2(1923.8749, 1673.0763, 19.602262, 24.923742)
+}, {
+"block": 9,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_9_1_5",
+"kind": &"building",
+"rect": Rect2(1944.077, 1677.5052, 21.12852, 20.494741)
+}, {
+"block": 9,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_9_1_6",
+"kind": &"building",
+"rect": Rect2(1965.8057, 1674.8201, 31.894394, 23.179943)
+}, {
+"block": 10,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_10_0_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 1720, 16.383244, 20.80478)
+}, {
+"block": 10,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_10_0_1",
+"kind": &"building",
+"rect": Rect2(1019.28326, 1720, 29.416756, 23.903172)
+}, {
+"block": 10,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_10_1_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 1755.8154, 24.663315, 24.18456)
+}, {
+"block": 10,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_10_1_1",
+"kind": &"building",
+"rect": Rect2(1027.5634, 1754.164, 21.136684, 25.836117)
+}, {
+"block": 11,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_11_0_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 1720, 19.331593, 25.271322)
+}, {
+"block": 11,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_11_0_1",
+"kind": &"building",
+"rect": Rect2(1091.2316, 1720, 24.852596, 21.001844)
+}, {
+"block": 11,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_11_0_2",
+"kind": &"building",
+"rect": Rect2(1116.6842, 1720, 17.109308, 22.671583)
+}, {
+"block": 11,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_11_0_3",
+"kind": &"building",
+"rect": Rect2(1134.3936, 1720, 22.651203, 25.762026)
+}, {
+"block": 11,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_11_0_4",
+"kind": &"building",
+"rect": Rect2(1157.6447, 1720, 19.69914, 23.379023)
+}, {
+"block": 11,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_11_0_5",
+"kind": &"building",
+"rect": Rect2(1177.9438, 1720, 22.149315, 23.296793)
+}, {
+"block": 11,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_11_0_6",
+"kind": &"building",
+"rect": Rect2(1200.6931, 1720, 15.779188, 22.272139)
+}, {
+"block": 11,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_11_0_7",
+"kind": &"building",
+"rect": Rect2(1217.0724, 1720, 25.645914, 21.376247)
+}, {
+"block": 11,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_11_0_8",
+"kind": &"building",
+"rect": Rect2(1243.3182, 1720, 24.21808, 23.626083)
+}, {
+"block": 11,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_11_0_9",
+"kind": &"building",
+"rect": Rect2(1268.1364, 1720, 20.563658, 20.423328)
+}, {
+"block": 11,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_11_1_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 1754.2146, 24.995092, 25.785343)
+}, {
+"block": 11,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_11_1_1",
+"kind": &"building",
+"rect": Rect2(1096.8951, 1754.5408, 18.666992, 25.459248)
+}, {
+"block": 11,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_11_1_2",
+"kind": &"building",
+"rect": Rect2(1116.1621, 1754.7777, 27.120367, 25.222328)
+}, {
+"block": 11,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_11_1_3",
+"kind": &"building",
+"rect": Rect2(1143.8824, 1757.9688, 21.391575, 22.031284)
+}, {
+"block": 11,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_11_1_4",
+"kind": &"building",
+"rect": Rect2(1165.874, 1758.4397, 26.30936, 21.56032)
+}, {
+"block": 11,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_11_1_5",
+"kind": &"building",
+"rect": Rect2(1192.7834, 1754.0927, 20.563128, 25.90737)
+}, {
+"block": 11,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_11_1_6",
+"kind": &"building",
+"rect": Rect2(1213.9465, 1754.9893, 18.74935, 25.010796)
+}, {
+"block": 11,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_11_1_7",
+"kind": &"building",
+"rect": Rect2(1233.2959, 1757.926, 16.154488, 22.073973)
+}, {
+"block": 11,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_11_1_8",
+"kind": &"building",
+"rect": Rect2(1250.0504, 1755.862, 21.945498, 24.13799)
+}, {
+"block": 11,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_11_1_9",
+"kind": &"building",
+"rect": Rect2(1272.5958, 1756.4918, 16.104147, 23.508146)
+}, {
+"block": 12,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_12_0_0",
+"kind": &"building",
+"rect": Rect2(1311.3, 1720, 17.943113, 25.553057)
+}, {
+"block": 12,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_12_0_1",
+"kind": &"building",
+"rect": Rect2(1329.8431, 1720, 15.574297, 25.009485)
+}, {
+"block": 12,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_12_0_2",
+"kind": &"building",
+"rect": Rect2(1346.0175, 1720, 23.432209, 24.639761)
+}, {
+"block": 12,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_12_0_3",
+"kind": &"building",
+"rect": Rect2(1370.0496, 1720, 22.433887, 20.116135)
+}, {
+"block": 12,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_12_0_4",
+"kind": &"building",
+"rect": Rect2(1393.0835, 1720, 18.278347, 24.144627)
+}, {
+"block": 12,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_12_0_5",
+"kind": &"building",
+"rect": Rect2(1411.9619, 1720, 17.822067, 22.599947)
+}, {
+"block": 12,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_12_0_6",
+"kind": &"building",
+"rect": Rect2(1430.3839, 1720, 21.264284, 22.626534)
+}, {
+"block": 12,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_12_0_7",
+"kind": &"building",
+"rect": Rect2(1452.2482, 1720, 16.435795, 24.249777)
+}, {
+"block": 12,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_12_0_8",
+"kind": &"building",
+"rect": Rect2(1469.284, 1720, 22.949274, 22.710838)
+}, {
+"block": 12,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_12_0_9",
+"kind": &"building",
+"rect": Rect2(1492.8333, 1720, 25.156942, 22.642256)
+}, {
+"block": 12,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_12_1_0",
+"kind": &"building",
+"rect": Rect2(1311.3, 1757.6052, 25.056906, 22.394798)
+}, {
+"block": 12,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_12_1_1",
+"kind": &"building",
+"rect": Rect2(1336.9569, 1759.2296, 23.354063, 20.770428)
+}, {
+"block": 12,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_12_1_2",
+"kind": &"building",
+"rect": Rect2(1360.911, 1755.0153, 20.828379, 24.98471)
+}, {
+"block": 12,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_12_1_3",
+"kind": &"building",
+"rect": Rect2(1382.3394, 1754.2622, 19.527998, 25.73778)
+}, {
+"block": 12,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_12_1_4",
+"kind": &"building",
+"rect": Rect2(1402.4674, 1755.4747, 25.2232, 24.525215)
+}, {
+"block": 12,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_12_1_5",
+"kind": &"building",
+"rect": Rect2(1428.2905, 1756.1786, 25.588833, 23.82147)
+}, {
+"block": 12,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_12_1_6",
+"kind": &"building",
+"rect": Rect2(1454.4794, 1758.1876, 22.591558, 21.812346)
+}, {
+"block": 12,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_12_1_7",
+"kind": &"building",
+"rect": Rect2(1477.6709, 1754.5223, 16.603733, 25.477629)
+}, {
+"block": 12,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_12_1_8",
+"kind": &"building",
+"rect": Rect2(1494.8746, 1758.8462, 26.267065, 21.153782)
+}, {
+"block": 12,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_12_1_9",
+"kind": &"building",
+"rect": Rect2(1521.7417, 1755.694, 26.958261, 24.305977)
+}, {
+"block": 13,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_13_0_3",
+"kind": &"building",
+"rect": Rect2(1631.2523, 1720, 16.695738, 24.350855)
+}, {
+"block": 13,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_13_0_4",
+"kind": &"building",
+"rect": Rect2(1648.5481, 1720, 25.0521, 25.568672)
+}, {
+"block": 13,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_13_0_5",
+"kind": &"building",
+"rect": Rect2(1674.2002, 1720, 17.218699, 21.918274)
+}, {
+"block": 13,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_13_0_6",
+"kind": &"building",
+"rect": Rect2(1692.0189, 1720, 21.334547, 20.57948)
+}, {
+"block": 13,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_13_0_7",
+"kind": &"building",
+"rect": Rect2(1713.9535, 1720, 19.398483, 25.259993)
+}, {
+"block": 13,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_13_0_8",
+"kind": &"building",
+"rect": Rect2(1733.9519, 1720, 21.954288, 23.22607)
+}, {
+"block": 13,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_13_0_9",
+"kind": &"building",
+"rect": Rect2(1756.5062, 1720, 21.06437, 21.712849)
+}, {
+"block": 13,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_13_0_10",
+"kind": &"building",
+"rect": Rect2(1778.1707, 1720, 30.529402, 23.093096)
+}, {
+"block": 13,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_13_1_4",
+"kind": &"building",
+"rect": Rect2(1658.5842, 1759.1945, 15.682781, 20.805489)
+}, {
+"block": 13,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_13_1_5",
+"kind": &"building",
+"rect": Rect2(1674.8671, 1758.894, 19.142696, 21.105925)
+}, {
+"block": 13,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_13_1_6",
+"kind": &"building",
+"rect": Rect2(1694.6097, 1757.7288, 18.036041, 22.27122)
+}, {
+"block": 13,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_13_1_7",
+"kind": &"building",
+"rect": Rect2(1713.2458, 1757.5099, 23.116617, 22.490099)
+}, {
+"block": 13,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_13_1_8",
+"kind": &"building",
+"rect": Rect2(1736.9624, 1757.586, 25.934877, 22.413916)
+}, {
+"block": 13,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_13_1_9",
+"kind": &"building",
+"rect": Rect2(1763.4973, 1759.6282, 21.613337, 20.371765)
+}, {
+"block": 13,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_13_1_10",
+"kind": &"building",
+"rect": Rect2(1785.7106, 1759.003, 22.98937, 20.996983)
+}, {
+"block": 14,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_14_0_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 1720, 16.240297, 24.867306)
+}, {
+"block": 14,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_14_0_1",
+"kind": &"building",
+"rect": Rect2(1848.1403, 1720, 23.836668, 20.043043)
+}, {
+"block": 14,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_14_0_2",
+"kind": &"building",
+"rect": Rect2(1872.577, 1720, 26.706976, 22.159122)
+}, {
+"block": 14,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_14_0_3",
+"kind": &"building",
+"rect": Rect2(1899.8839, 1720, 17.682638, 25.186024)
+}, {
+"block": 14,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_14_0_4",
+"kind": &"building",
+"rect": Rect2(1918.1666, 1720, 26.207594, 23.982296)
+}, {
+"block": 14,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_14_0_5",
+"kind": &"building",
+"rect": Rect2(1944.9741, 1720, 15.593672, 24.49207)
+}, {
+"block": 14,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_14_0_6",
+"kind": &"building",
+"rect": Rect2(1961.1678, 1720, 36.532154, 22.173794)
+}, {
+"block": 14,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_14_1_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 1758.092, 23.10237, 21.90793)
+}, {
+"block": 14,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_14_1_1",
+"kind": &"building",
+"rect": Rect2(1855.0023, 1756.9663, 24.710989, 23.033743)
+}, {
+"block": 14,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_14_1_2",
+"kind": &"building",
+"rect": Rect2(1880.3134, 1758.9381, 22.86146, 21.0619)
+}, {
+"block": 14,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_14_1_3",
+"kind": &"building",
+"rect": Rect2(1903.7748, 1757.9219, 23.28152, 22.0781)
+}, {
+"block": 14,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_14_1_4",
+"kind": &"building",
+"rect": Rect2(1927.6564, 1758.7737, 20.775152, 21.22633)
+}, {
+"block": 14,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_14_1_5",
+"kind": &"building",
+"rect": Rect2(1949.0315, 1754.4104, 17.22203, 25.589643)
+}, {
+"block": 14,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_14_1_6",
+"kind": &"building",
+"rect": Rect2(1966.8535, 1755.5504, 30.846476, 24.449572)
+}, {
+"block": 15,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_15_0_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 1802, 23.960611, 24.640497)
+}, {
+"block": 15,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_15_0_1",
+"kind": &"building",
+"rect": Rect2(1026.8606, 1802, 21.839388, 22.71742)
+}, {
+"block": 15,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_15_1_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 1841.8888, 18.77093, 20.111164)
+}, {
+"block": 15,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_15_1_1",
+"kind": &"building",
+"rect": Rect2(1021.67096, 1837.4015, 27.02907, 24.598564)
+}, {
+"block": 16,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_16_0_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 1802, 18.516054, 20.75161)
+}, {
+"block": 16,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_16_0_1",
+"kind": &"building",
+"rect": Rect2(1090.416, 1802, 19.42888, 22.668312)
+}, {
+"block": 16,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_16_0_2",
+"kind": &"building",
+"rect": Rect2(1110.445, 1802, 22.96671, 21.93365)
+}, {
+"block": 16,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_16_0_3",
+"kind": &"building",
+"rect": Rect2(1134.0116, 1802, 27.083342, 25.880661)
+}, {
+"block": 16,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_16_0_4",
+"kind": &"building",
+"rect": Rect2(1161.695, 1802, 21.940393, 21.88738)
+}, {
+"block": 16,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_16_0_5",
+"kind": &"building",
+"rect": Rect2(1184.2354, 1802, 17.383514, 21.399864)
+}, {
+"block": 16,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_16_0_6",
+"kind": &"building",
+"rect": Rect2(1202.2189, 1802, 24.072002, 20.653196)
+}, {
+"block": 16,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_16_0_7",
+"kind": &"building",
+"rect": Rect2(1226.8909, 1802, 25.237165, 23.326874)
+}, {
+"block": 16,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_16_0_8",
+"kind": &"building",
+"rect": Rect2(1252.728, 1802, 35.971935, 23.070644)
+}, {
+"block": 16,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_16_1_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 1839.8099, 26.555033, 22.190115)
+}, {
+"block": 16,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_16_1_1",
+"kind": &"building",
+"rect": Rect2(1098.4551, 1841.5067, 15.746834, 20.493229)
+}, {
+"block": 16,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_16_1_2",
+"kind": &"building",
+"rect": Rect2(1114.8019, 1839.036, 18.643991, 22.964048)
+}, {
+"block": 16,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_16_1_3",
+"kind": &"building",
+"rect": Rect2(1134.0459, 1837.8942, 20.43156, 24.105892)
+}, {
+"block": 16,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_16_1_4",
+"kind": &"building",
+"rect": Rect2(1155.0774, 1837.0404, 20.036524, 24.95962)
+}, {
+"block": 16,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_16_1_5",
+"kind": &"building",
+"rect": Rect2(1175.714, 1836.0374, 23.961918, 25.962671)
+}, {
+"block": 16,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_16_1_6",
+"kind": &"building",
+"rect": Rect2(1200.2759, 1837.5681, 25.653196, 24.43194)
+}, {
+"block": 16,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_16_1_7",
+"kind": &"building",
+"rect": Rect2(1226.529, 1841.7797, 18.764854, 20.220387)
+}, {
+"block": 16,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_16_1_8",
+"kind": &"building",
+"rect": Rect2(1245.8939, 1840.734, 25.355288, 21.266022)
+}, {
+"block": 16,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_16_1_9",
+"kind": &"building",
+"rect": Rect2(1271.8492, 1836.045, 16.850798, 25.954906)
+}, {
+"block": 17,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_17_0_0",
+"kind": &"building",
+"rect": Rect2(1311.3, 1802, 21.322512, 25.079563)
+}, {
+"block": 17,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_17_0_1",
+"kind": &"building",
+"rect": Rect2(1333.2225, 1802, 26.945194, 24.75242)
+}, {
+"block": 17,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_17_0_2",
+"kind": &"building",
+"rect": Rect2(1360.7677, 1802, 22.2015, 22.453182)
+}, {
+"block": 17,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_17_0_3",
+"kind": &"building",
+"rect": Rect2(1383.5692, 1802, 21.410227, 22.367105)
+}, {
+"block": 17,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_17_0_4",
+"kind": &"building",
+"rect": Rect2(1405.5795, 1802, 17.825602, 20.808756)
+}, {
+"block": 17,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_17_0_5",
+"kind": &"building",
+"rect": Rect2(1424.005, 1802, 24.090757, 21.68811)
+}, {
+"block": 17,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_17_0_6",
+"kind": &"building",
+"rect": Rect2(1448.6958, 1802, 18.265707, 20.002949)
+}, {
+"block": 17,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_17_0_7",
+"kind": &"building",
+"rect": Rect2(1467.5615, 1802, 17.827597, 22.126753)
+}, {
+"block": 17,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_17_0_8",
+"kind": &"building",
+"rect": Rect2(1485.9891, 1802, 18.430202, 23.471235)
+}, {
+"block": 17,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_17_0_9",
+"kind": &"building",
+"rect": Rect2(1505.0193, 1802, 20.440384, 22.2846)
+}, {
+"block": 17,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_17_0_10",
+"kind": &"building",
+"rect": Rect2(1526.0597, 1802, 22.640314, 23.529354)
+}, {
+"block": 17,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_17_1_0",
+"kind": &"building",
+"rect": Rect2(1311.3, 1839.5292, 24.815382, 22.470852)
+}, {
+"block": 17,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_17_1_1",
+"kind": &"building",
+"rect": Rect2(1336.7153, 1837.3187, 22.41302, 24.681293)
+}, {
+"block": 17,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_17_1_2",
+"kind": &"building",
+"rect": Rect2(1359.7284, 1838.8429, 22.605639, 23.157087)
+}, {
+"block": 17,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_17_1_3",
+"kind": &"building",
+"rect": Rect2(1382.9341, 1836.5527, 19.46457, 25.447279)
+}, {
+"block": 17,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_17_1_4",
+"kind": &"building",
+"rect": Rect2(1402.9987, 1838.5836, 21.285114, 23.416431)
+}, {
+"block": 17,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_17_1_5",
+"kind": &"building",
+"rect": Rect2(1424.8837, 1840.9517, 18.318005, 21.048313)
+}, {
+"block": 17,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_17_1_6",
+"kind": &"building",
+"rect": Rect2(1443.8018, 1838.4482, 26.680061, 23.551699)
+}, {
+"block": 17,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_17_1_7",
+"kind": &"building",
+"rect": Rect2(1471.0818, 1840.8304, 24.156, 21.169497)
+}, {
+"block": 17,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_17_1_8",
+"kind": &"building",
+"rect": Rect2(1495.8378, 1840.4156, 26.350063, 21.584293)
+}, {
+"block": 17,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_17_1_9",
+"kind": &"building",
+"rect": Rect2(1522.7878, 1837.6517, 25.912144, 24.348248)
+}, {
+"block": 18,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_18_0_0",
+"kind": &"building",
+"rect": Rect2(1571.3, 1802, 25.711527, 25.547705)
+}, {
+"block": 18,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_18_0_1",
+"kind": &"building",
+"rect": Rect2(1597.6116, 1802, 16.539948, 21.6556)
+}, {
+"block": 18,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_18_0_2",
+"kind": &"building",
+"rect": Rect2(1614.7515, 1802, 26.417446, 20.675156)
+}, {
+"block": 18,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_18_0_3",
+"kind": &"building",
+"rect": Rect2(1641.7689, 1802, 25.28572, 21.615406)
+}, {
+"block": 18,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_18_0_4",
+"kind": &"building",
+"rect": Rect2(1667.6547, 1802, 19.898993, 20.72321)
+}, {
+"block": 18,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_18_0_5",
+"kind": &"building",
+"rect": Rect2(1688.1537, 1802, 24.576958, 23.96284)
+}, {
+"block": 18,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_18_0_6",
+"kind": &"building",
+"rect": Rect2(1713.3306, 1802, 17.672358, 24.74572)
+}, {
+"block": 18,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_18_0_7",
+"kind": &"building",
+"rect": Rect2(1731.6029, 1802, 23.904787, 21.546654)
+}, {
+"block": 18,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_18_0_8",
+"kind": &"building",
+"rect": Rect2(1756.1078, 1802, 16.367458, 22.851908)
+}, {
+"block": 18,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_18_0_9",
+"kind": &"building",
+"rect": Rect2(1773.0752, 1802, 35.6248, 20.547607)
+}, {
+"block": 18,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_18_1_0",
+"kind": &"building",
+"rect": Rect2(1571.3, 1839.6259, 20.759893, 22.37415)
+}, {
+"block": 18,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_18_1_1",
+"kind": &"building",
+"rect": Rect2(1592.6599, 1836.309, 22.061209, 25.691076)
+}, {
+"block": 18,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_18_1_2",
+"kind": &"building",
+"rect": Rect2(1615.321, 1836.8442, 26.514359, 25.155725)
+}, {
+"block": 18,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_18_1_3",
+"kind": &"building",
+"rect": Rect2(1642.4354, 1838.854, 26.495821, 23.146027)
+}, {
+"block": 18,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_18_1_4",
+"kind": &"building",
+"rect": Rect2(1669.5313, 1839.6434, 23.33481, 22.35651)
+}, {
+"block": 18,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_18_1_5",
+"kind": &"building",
+"rect": Rect2(1693.4661, 1841.9224, 19.55073, 20.077578)
+}, {
+"block": 18,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_18_1_6",
+"kind": &"building",
+"rect": Rect2(1713.6168, 1837.8711, 16.052921, 24.12892)
+}, {
+"block": 18,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_18_1_7",
+"kind": &"building",
+"rect": Rect2(1730.2698, 1840.7225, 17.272604, 21.277443)
+}, {
+"block": 18,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_18_1_8",
+"kind": &"building",
+"rect": Rect2(1748.1423, 1837.1149, 26.743553, 24.885183)
+}, {
+"block": 18,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_18_1_9",
+"kind": &"building",
+"rect": Rect2(1775.486, 1840.7771, 33.214096, 21.222961)
+}, {
+"block": 19,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_19_0_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 1802, 27.002691, 22.05698)
+}, {
+"block": 19,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_19_0_1",
+"kind": &"building",
+"rect": Rect2(1858.9027, 1802, 21.073063, 21.05252)
+}, {
+"block": 19,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_19_0_2",
+"kind": &"building",
+"rect": Rect2(1880.5758, 1802, 15.787338, 23.524677)
+}, {
+"block": 19,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_19_0_3",
+"kind": &"building",
+"rect": Rect2(1896.9631, 1802, 21.770075, 23.80586)
+}, {
+"block": 19,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_19_0_4",
+"kind": &"building",
+"rect": Rect2(1919.3331, 1802, 21.335838, 23.314013)
+}, {
+"block": 19,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_19_0_5",
+"kind": &"building",
+"rect": Rect2(1941.269, 1802, 17.346537, 25.576172)
+}, {
+"block": 19,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_19_0_6",
+"kind": &"building",
+"rect": Rect2(1959.2156, 1802, 38.484455, 21.11641)
+}, {
+"block": 19,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_19_1_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 1836.2533, 17.47517, 25.746664)
+}, {
+"block": 19,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_19_1_1",
+"kind": &"building",
+"rect": Rect2(1849.3751, 1839.0166, 21.138752, 22.983429)
+}, {
+"block": 19,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_19_1_2",
+"kind": &"building",
+"rect": Rect2(1871.1139, 1837.0818, 17.998276, 24.91821)
+}, {
+"block": 19,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_19_1_3",
+"kind": &"building",
+"rect": Rect2(1889.7122, 1839.427, 26.41787, 22.57299)
+}, {
+"block": 19,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_19_1_4",
+"kind": &"building",
+"rect": Rect2(1916.7301, 1836.4513, 25.227427, 25.548668)
+}, {
+"block": 19,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_19_1_5",
+"kind": &"building",
+"rect": Rect2(1942.5575, 1840.9661, 27.281675, 21.033983)
+}, {
+"block": 19,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_19_1_6",
+"kind": &"building",
+"rect": Rect2(1970.4392, 1841.4287, 27.260828, 20.571274)
+}, {
+"block": 20,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_20_0_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 1884, 24.533068, 23.794147)
+}, {
+"block": 20,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_20_0_1",
+"kind": &"building",
+"rect": Rect2(1027.4331, 1884, 21.266932, 21.797321)
+}, {
+"block": 20,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_20_1_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 1919.0497, 25.706938, 24.950293)
+}, {
+"block": 20,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_20_1_1",
+"kind": &"building",
+"rect": Rect2(1028.6069, 1922.074, 20.093061, 21.926043)
+}, {
+"block": 21,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_21_0_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 1884, 18.33214, 23.321798)
+}, {
+"block": 21,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_21_0_1",
+"kind": &"building",
+"rect": Rect2(1090.2322, 1884, 19.403296, 24.194761)
+}, {
+"block": 21,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_21_0_2",
+"kind": &"building",
+"rect": Rect2(1110.2355, 1884, 17.551779, 21.821766)
+}, {
+"block": 21,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_21_0_3",
+"kind": &"building",
+"rect": Rect2(1128.3872, 1884, 18.396349, 20.018883)
+}, {
+"block": 21,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_21_0_4",
+"kind": &"building",
+"rect": Rect2(1147.3835, 1884, 18.144026, 23.958677)
+}, {
+"block": 21,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_21_0_5",
+"kind": &"building",
+"rect": Rect2(1166.1276, 1884, 22.398151, 22.406963)
+}, {
+"block": 21,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_21_0_6",
+"kind": &"building",
+"rect": Rect2(1189.1257, 1884, 23.287214, 24.043388)
+}, {
+"block": 21,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_21_0_7",
+"kind": &"building",
+"rect": Rect2(1213.013, 1884, 19.52252, 22.405256)
+}, {
+"block": 21,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_21_0_8",
+"kind": &"building",
+"rect": Rect2(1233.1355, 1884, 21.810865, 21.17236)
+}, {
+"block": 21,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_21_0_9",
+"kind": &"building",
+"rect": Rect2(1255.5464, 1884, 33.153656, 20.009857)
+}, {
+"block": 21,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_21_1_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 1922.0415, 23.384363, 21.958487)
+}, {
+"block": 21,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_21_1_1",
+"kind": &"building",
+"rect": Rect2(1095.2844, 1919.2166, 16.390911, 24.783455)
+}, {
+"block": 21,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_21_1_2",
+"kind": &"building",
+"rect": Rect2(1112.2753, 1922.9338, 16.90307, 21.066187)
+}, {
+"block": 21,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_21_1_3",
+"kind": &"building",
+"rect": Rect2(1129.7783, 1923.0243, 25.208174, 20.97575)
+}, {
+"block": 21,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_21_1_4",
+"kind": &"building",
+"rect": Rect2(1155.5865, 1923.9841, 26.162592, 20.015808)
+}, {
+"block": 21,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_21_1_5",
+"kind": &"building",
+"rect": Rect2(1182.3491, 1920.4867, 22.999243, 23.513353)
+}, {
+"block": 21,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_21_1_6",
+"kind": &"building",
+"rect": Rect2(1205.9484, 1920.7229, 17.969193, 23.277126)
+}, {
+"block": 21,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_21_1_7",
+"kind": &"building",
+"rect": Rect2(1224.5176, 1922.4137, 19.36055, 21.586254)
+}, {
+"block": 21,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_21_1_8",
+"kind": &"building",
+"rect": Rect2(1244.4781, 1923.6482, 24.776329, 20.351795)
+}, {
+"block": 21,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_21_1_9",
+"kind": &"building",
+"rect": Rect2(1269.8544, 1920.1208, 18.845572, 23.879156)
+}, {
+"block": 22,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_22_0_0",
+"kind": &"building",
+"rect": Rect2(1311.3, 1884, 20.530254, 24.914112)
+}, {
+"block": 22,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_22_0_1",
+"kind": &"building",
+"rect": Rect2(1332.4303, 1884, 25.072365, 25.50787)
+}, {
+"block": 22,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_22_0_2",
+"kind": &"building",
+"rect": Rect2(1358.1027, 1884, 24.543232, 23.674065)
+}, {
+"block": 22,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_22_0_6",
+"kind": &"building",
+"rect": Rect2(1452.9496, 1884, 21.267336, 22.723711)
+}, {
+"block": 22,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_22_0_7",
+"kind": &"building",
+"rect": Rect2(1474.8169, 1884, 16.53551, 20.370838)
+}, {
+"block": 22,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_22_0_8",
+"kind": &"building",
+"rect": Rect2(1491.9525, 1884, 25.218307, 22.269262)
+}, {
+"block": 22,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_22_0_9",
+"kind": &"building",
+"rect": Rect2(1517.7708, 1884, 30.929237, 22.351244)
+}, {
+"block": 22,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_22_1_0",
+"kind": &"building",
+"rect": Rect2(1311.3, 1918.6901, 18.655445, 25.309898)
+}, {
+"block": 22,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_22_1_1",
+"kind": &"building",
+"rect": Rect2(1330.5554, 1919.5703, 24.846287, 24.42974)
+}, {
+"block": 22,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_22_1_2",
+"kind": &"building",
+"rect": Rect2(1356.0017, 1920.5173, 23.95328, 23.482616)
+}, {
+"block": 22,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_22_1_3",
+"kind": &"building",
+"rect": Rect2(1380.555, 1920.4545, 16.622692, 23.545582)
+}, {
+"block": 22,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_22_1_4",
+"kind": &"building",
+"rect": Rect2(1397.7777, 1921.3969, 27.208963, 22.60309)
+}, {
+"block": 22,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_22_1_5",
+"kind": &"building",
+"rect": Rect2(1425.5867, 1922.002, 26.599316, 21.998041)
+}, {
+"block": 22,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_22_1_6",
+"kind": &"building",
+"rect": Rect2(1452.786, 1923.318, 24.482065, 20.682035)
+}, {
+"block": 22,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_22_1_7",
+"kind": &"building",
+"rect": Rect2(1477.868, 1918.0441, 24.28245, 25.955917)
+}, {
+"block": 22,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_22_1_8",
+"kind": &"building",
+"rect": Rect2(1502.7505, 1919.0187, 17.598265, 24.98135)
+}, {
+"block": 22,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_22_1_9",
+"kind": &"building",
+"rect": Rect2(1520.9487, 1918.5873, 27.751234, 25.4127)
+}, {
+"block": 23,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_23_0_0",
+"kind": &"building",
+"rect": Rect2(1571.3, 1884, 17.258184, 24.953938)
+}, {
+"block": 23,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_23_0_1",
+"kind": &"building",
+"rect": Rect2(1589.1582, 1884, 26.01758, 23.49969)
+}, {
+"block": 23,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_23_0_2",
+"kind": &"building",
+"rect": Rect2(1615.7758, 1884, 22.587683, 23.947145)
+}, {
+"block": 23,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_23_0_3",
+"kind": &"building",
+"rect": Rect2(1638.9635, 1884, 17.582724, 21.477968)
+}, {
+"block": 23,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_23_0_4",
+"kind": &"building",
+"rect": Rect2(1657.1461, 1884, 25.355494, 20.147514)
+}, {
+"block": 23,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_23_0_5",
+"kind": &"building",
+"rect": Rect2(1683.1017, 1884, 21.330128, 22.626173)
+}, {
+"block": 23,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_23_0_6",
+"kind": &"building",
+"rect": Rect2(1705.0317, 1884, 26.010468, 24.098637)
+}, {
+"block": 23,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_23_0_7",
+"kind": &"building",
+"rect": Rect2(1731.6422, 1884, 23.982738, 23.207443)
+}, {
+"block": 23,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_23_0_8",
+"kind": &"building",
+"rect": Rect2(1756.225, 1884, 21.782053, 22.47447)
+}, {
+"block": 23,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_23_0_9",
+"kind": &"building",
+"rect": Rect2(1778.607, 1884, 30.092945, 22.182775)
+}, {
+"block": 23,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_23_1_0",
+"kind": &"building",
+"rect": Rect2(1571.3, 1918.1309, 25.668627, 25.869081)
+}, {
+"block": 23,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_23_1_1",
+"kind": &"building",
+"rect": Rect2(1597.5686, 1918.416, 16.902122, 25.584026)
+}, {
+"block": 23,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_23_1_2",
+"kind": &"building",
+"rect": Rect2(1615.0708, 1921.598, 22.10723, 22.401936)
+}, {
+"block": 23,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_23_1_3",
+"kind": &"building",
+"rect": Rect2(1637.778, 1920.829, 26.228098, 23.170975)
+}, {
+"block": 23,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_23_1_4",
+"kind": &"building",
+"rect": Rect2(1664.6061, 1918.6648, 23.239536, 25.33515)
+}, {
+"block": 23,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_23_1_5",
+"kind": &"building",
+"rect": Rect2(1688.4456, 1921.4686, 22.946693, 22.531334)
+}, {
+"block": 23,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_23_1_6",
+"kind": &"building",
+"rect": Rect2(1711.9923, 1919.2378, 27.29964, 24.762217)
+}, {
+"block": 23,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_23_1_7",
+"kind": &"building",
+"rect": Rect2(1739.892, 1923.8048, 25.751892, 20.195206)
+}, {
+"block": 23,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_23_1_8",
+"kind": &"building",
+"rect": Rect2(1766.2439, 1920.6969, 25.664593, 23.303135)
+}, {
+"block": 23,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_23_1_9",
+"kind": &"building",
+"rect": Rect2(1792.5084, 1920.3796, 16.191565, 23.620323)
+}, {
+"block": 24,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_24_0_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 1884, 16.623894, 25.297855)
+}, {
+"block": 24,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_24_0_1",
+"kind": &"building",
+"rect": Rect2(1848.5239, 1884, 19.196892, 22.10216)
+}, {
+"block": 24,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_24_0_2",
+"kind": &"building",
+"rect": Rect2(1868.3208, 1884, 22.58644, 25.37367)
+}, {
+"block": 24,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_24_0_3",
+"kind": &"building",
+"rect": Rect2(1891.5072, 1884, 17.103838, 22.236656)
+}, {
+"block": 24,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_24_0_4",
+"kind": &"building",
+"rect": Rect2(1909.211, 1884, 23.620878, 22.987219)
+}, {
+"block": 24,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_24_0_5",
+"kind": &"building",
+"rect": Rect2(1933.4319, 1884, 16.264402, 20.417986)
+}, {
+"block": 24,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_24_0_6",
+"kind": &"building",
+"rect": Rect2(1950.2964, 1884, 25.813524, 20.902206)
+}, {
+"block": 24,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_24_0_7",
+"kind": &"building",
+"rect": Rect2(1976.7098, 1884, 20.99013, 23.740273)
+}, {
+"block": 24,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_24_1_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 1919.3239, 23.237803, 24.676184)
+}, {
+"block": 24,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_24_1_1",
+"kind": &"building",
+"rect": Rect2(1855.1378, 1919.4249, 24.407646, 24.575075)
+}, {
+"block": 24,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_24_1_2",
+"kind": &"building",
+"rect": Rect2(1880.1455, 1919.329, 17.16294, 24.671078)
+}, {
+"block": 24,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_24_1_3",
+"kind": &"building",
+"rect": Rect2(1897.9084, 1921.4985, 22.801249, 22.501446)
+}, {
+"block": 24,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_24_1_4",
+"kind": &"building",
+"rect": Rect2(1921.3097, 1919.0087, 24.337551, 24.991385)
+}, {
+"block": 24,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_24_1_5",
+"kind": &"building",
+"rect": Rect2(1946.2472, 1919.4703, 17.302782, 24.529652)
+}, {
+"block": 24,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_24_1_6",
+"kind": &"building",
+"rect": Rect2(1964.15, 1922.6226, 33.55003, 21.377392)
+}, {
+"block": 25,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_25_0_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 1966, 20.789833, 20.905504)
+}, {
+"block": 25,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_25_0_1",
+"kind": &"building",
+"rect": Rect2(1023.6898, 1966, 25.010166, 22.075241)
+}, {
+"block": 25,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_25_1_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 2000.4133, 16.176756, 25.586662)
+}, {
+"block": 25,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_25_1_1",
+"kind": &"building",
+"rect": Rect2(1019.0768, 2005.5394, 29.623243, 20.460577)
+}, {
+"block": 26,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_26_0_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 1966, 26.392832, 25.337866)
+}, {
+"block": 26,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_26_0_1",
+"kind": &"building",
+"rect": Rect2(1098.2928, 1966, 16.816376, 23.328648)
+}, {
+"block": 26,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_26_0_2",
+"kind": &"building",
+"rect": Rect2(1115.7092, 1966, 20.61424, 20.654873)
+}, {
+"block": 26,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_26_0_3",
+"kind": &"building",
+"rect": Rect2(1136.9235, 1966, 21.40242, 22.33099)
+}, {
+"block": 26,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_26_0_4",
+"kind": &"building",
+"rect": Rect2(1158.9259, 1966, 27.141039, 22.987225)
+}, {
+"block": 26,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_26_0_5",
+"kind": &"building",
+"rect": Rect2(1186.6669, 1966, 16.18459, 20.508808)
+}, {
+"block": 26,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_26_0_6",
+"kind": &"building",
+"rect": Rect2(1203.4515, 1966, 16.594597, 21.68295)
+}, {
+"block": 26,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_26_0_7",
+"kind": &"building",
+"rect": Rect2(1220.6461, 1966, 23.366688, 23.126738)
+}, {
+"block": 26,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_26_0_8",
+"kind": &"building",
+"rect": Rect2(1244.6128, 1966, 21.021242, 21.412994)
+}, {
+"block": 26,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_26_0_9",
+"kind": &"building",
+"rect": Rect2(1266.234, 1966, 22.465973, 24.5039)
+}, {
+"block": 26,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_26_1_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 2005.0182, 26.695206, 20.981863)
+}, {
+"block": 26,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_26_1_1",
+"kind": &"building",
+"rect": Rect2(1098.5952, 2004.0154, 19.018513, 21.98465)
+}, {
+"block": 26,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_26_1_2",
+"kind": &"building",
+"rect": Rect2(1118.2137, 2003.5311, 24.243607, 22.468903)
+}, {
+"block": 26,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_26_1_3",
+"kind": &"building",
+"rect": Rect2(1143.0574, 2004.4548, 22.534111, 21.545176)
+}, {
+"block": 26,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_26_1_4",
+"kind": &"building",
+"rect": Rect2(1166.1914, 2002.8829, 23.177168, 23.117046)
+}, {
+"block": 26,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_26_1_5",
+"kind": &"building",
+"rect": Rect2(1189.9686, 2004.6415, 23.153858, 21.358555)
+}, {
+"block": 26,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_26_1_6",
+"kind": &"building",
+"rect": Rect2(1213.7224, 2002.4103, 27.017473, 23.589678)
+}, {
+"block": 26,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_26_1_7",
+"kind": &"building",
+"rect": Rect2(1241.34, 2003.1362, 26.439207, 22.863811)
+}, {
+"block": 26,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_26_1_8",
+"kind": &"building",
+"rect": Rect2(1268.3792, 2000.2671, 20.320854, 25.732874)
+}, {
+"block": 27,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_27_0_2",
+"kind": &"building",
+"rect": Rect2(1358.1965, 1966, 26.864355, 23.36304)
+}, {
+"block": 27,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_27_0_5",
+"kind": &"building",
+"rect": Rect2(1420.1472, 1966, 20.885466, 22.09732)
+}, {
+"block": 27,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_27_0_6",
+"kind": &"building",
+"rect": Rect2(1441.6327, 1966, 16.638668, 22.230858)
+}, {
+"block": 27,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_27_0_8",
+"kind": &"building",
+"rect": Rect2(1485.912, 1966, 16.46748, 22.582245)
+}, {
+"block": 27,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_27_0_9",
+"kind": &"building",
+"rect": Rect2(1502.9795, 1966, 17.181322, 25.192577)
+}, {
+"block": 27,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_27_0_10",
+"kind": &"building",
+"rect": Rect2(1520.7607, 1966, 27.939205, 21.354958)
+}, {
+"block": 27,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_27_1_10",
+"kind": &"building",
+"rect": Rect2(1519.2231, 2000.1855, 29.476889, 25.814442)
+}, {
+"block": 28,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_28_0_0",
+"kind": &"building",
+"rect": Rect2(1571.3, 1966, 18.986925, 22.686523)
+}, {
+"block": 28,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_28_0_1",
+"kind": &"building",
+"rect": Rect2(1590.887, 1966, 16.320513, 21.76199)
+}, {
+"block": 28,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_28_0_2",
+"kind": &"building",
+"rect": Rect2(1607.8075, 1966, 23.363703, 24.956867)
+}, {
+"block": 28,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_28_0_3",
+"kind": &"building",
+"rect": Rect2(1631.7711, 1966, 26.963476, 20.06625)
+}, {
+"block": 28,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_28_0_4",
+"kind": &"building",
+"rect": Rect2(1659.3346, 1966, 15.405437, 20.047792)
+}, {
+"block": 28,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_28_0_5",
+"kind": &"building",
+"rect": Rect2(1675.3401, 1966, 20.997198, 21.628384)
+}, {
+"block": 28,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_28_0_6",
+"kind": &"building",
+"rect": Rect2(1696.9373, 1966, 26.083338, 21.533607)
+}, {
+"block": 28,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_28_0_7",
+"kind": &"building",
+"rect": Rect2(1723.6206, 1966, 24.726267, 22.225994)
+}, {
+"block": 28,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_28_0_8",
+"kind": &"building",
+"rect": Rect2(1748.9469, 1966, 21.027805, 24.019558)
+}, {
+"block": 28,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_28_0_9",
+"kind": &"building",
+"rect": Rect2(1770.5747, 1966, 19.325087, 20.685257)
+}, {
+"block": 28,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_28_0_10",
+"kind": &"building",
+"rect": Rect2(1790.4998, 1966, 18.200247, 20.501942)
+}, {
+"block": 28,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_28_1_0",
+"kind": &"building",
+"rect": Rect2(1571.3, 2002.7947, 17.127737, 23.205309)
+}, {
+"block": 28,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_28_1_1",
+"kind": &"building",
+"rect": Rect2(1589.0277, 2005.63, 17.024069, 20.370018)
+}, {
+"block": 28,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_28_1_2",
+"kind": &"building",
+"rect": Rect2(1606.6519, 2001.4088, 19.673899, 24.591246)
+}, {
+"block": 28,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_28_1_3",
+"kind": &"building",
+"rect": Rect2(1626.9257, 2001.7596, 18.936506, 24.240305)
+}, {
+"block": 28,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_28_1_4",
+"kind": &"building",
+"rect": Rect2(1646.4622, 2002.9764, 26.944567, 23.023575)
+}, {
+"block": 28,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_28_1_5",
+"kind": &"building",
+"rect": Rect2(1674.0068, 2004.0547, 16.268003, 21.945362)
+}, {
+"block": 28,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_28_1_6",
+"kind": &"building",
+"rect": Rect2(1690.8748, 2004.1367, 26.294489, 21.863245)
+}, {
+"block": 28,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_28_1_7",
+"kind": &"building",
+"rect": Rect2(1717.7693, 2005.4683, 26.312065, 20.531736)
+}, {
+"block": 28,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_28_1_8",
+"kind": &"building",
+"rect": Rect2(1744.6814, 2002.5955, 23.997501, 23.40453)
+}, {
+"block": 28,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_28_1_9",
+"kind": &"building",
+"rect": Rect2(1769.2788, 2001.964, 39.42116, 24.035961)
+}, {
+"block": 29,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_29_0_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 1966, 19.235151, 21.430252)
+}, {
+"block": 29,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_29_0_1",
+"kind": &"building",
+"rect": Rect2(1851.1351, 1966, 19.434156, 24.602018)
+}, {
+"block": 29,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_29_0_2",
+"kind": &"building",
+"rect": Rect2(1871.1693, 1966, 17.442808, 20.177578)
+}, {
+"block": 29,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_29_0_3",
+"kind": &"building",
+"rect": Rect2(1889.2122, 1966, 16.262169, 22.272797)
+}, {
+"block": 29,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_29_0_4",
+"kind": &"building",
+"rect": Rect2(1906.0743, 1966, 25.618006, 20.413052)
+}, {
+"block": 29,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_29_0_5",
+"kind": &"building",
+"rect": Rect2(1932.2922, 1966, 23.84609, 22.227007)
+}, {
+"block": 29,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_29_0_6",
+"kind": &"building",
+"rect": Rect2(1956.7384, 1966, 40.961617, 21.808289)
+}, {
+"block": 29,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_29_1_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 2001.4268, 27.144005, 24.573269)
+}, {
+"block": 29,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_29_1_1",
+"kind": &"building",
+"rect": Rect2(1859.044, 2005.7697, 23.679314, 20.230297)
+}, {
+"block": 29,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_29_1_2",
+"kind": &"building",
+"rect": Rect2(1883.3234, 2001.5929, 20.43389, 24.407076)
+}, {
+"block": 29,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_29_1_3",
+"kind": &"building",
+"rect": Rect2(1904.3572, 2003.6625, 19.344503, 22.337584)
+}, {
+"block": 29,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_29_1_4",
+"kind": &"building",
+"rect": Rect2(1924.3018, 2001.0339, 24.963501, 24.966045)
+}, {
+"block": 29,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_29_1_5",
+"kind": &"building",
+"rect": Rect2(1949.8652, 2000.0754, 23.002928, 25.924616)
+}, {
+"block": 29,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_29_1_6",
+"kind": &"building",
+"rect": Rect2(1973.4681, 2004.2028, 24.231857, 21.797216)
+}, {
+"block": 30,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_30_0_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 2048, 23.386091, 23.341105)
+}, {
+"block": 30,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_30_0_1",
+"kind": &"building",
+"rect": Rect2(1026.2861, 2048, 22.413908, 24.82727)
+}, {
+"block": 30,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_30_1_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 2086.4512, 17.534134, 21.548765)
+}, {
+"block": 30,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_30_1_1",
+"kind": &"building",
+"rect": Rect2(1020.43414, 2083.2185, 28.265865, 24.781548)
+}, {
+"block": 31,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_31_0_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 2048, 24.524494, 20.311466)
+}, {
+"block": 31,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_31_0_1",
+"kind": &"building",
+"rect": Rect2(1096.4244, 2048, 18.7054, 24.947056)
+}, {
+"block": 31,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_31_0_2",
+"kind": &"building",
+"rect": Rect2(1115.7299, 2048, 16.195158, 25.663975)
+}, {
+"block": 31,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_31_0_3",
+"kind": &"building",
+"rect": Rect2(1132.525, 2048, 22.024637, 22.881088)
+}, {
+"block": 31,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_31_0_4",
+"kind": &"building",
+"rect": Rect2(1155.1497, 2048, 18.884762, 23.557281)
+}, {
+"block": 31,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_31_0_5",
+"kind": &"building",
+"rect": Rect2(1174.6344, 2048, 19.207071, 25.559114)
+}, {
+"block": 31,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_31_0_6",
+"kind": &"building",
+"rect": Rect2(1194.4415, 2048, 20.799555, 22.623745)
+}, {
+"block": 31,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_31_0_7",
+"kind": &"building",
+"rect": Rect2(1215.8411, 2048, 25.706343, 21.742977)
+}, {
+"block": 31,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_31_0_8",
+"kind": &"building",
+"rect": Rect2(1242.1475, 2048, 16.614395, 24.200188)
+}, {
+"block": 31,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_31_0_9",
+"kind": &"building",
+"rect": Rect2(1259.3618, 2048, 29.33818, 21.731491)
+}, {
+"block": 31,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_31_1_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 2082.982, 19.987843, 25.018103)
+}, {
+"block": 31,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_31_1_1",
+"kind": &"building",
+"rect": Rect2(1091.8878, 2085.747, 15.690866, 22.252876)
+}, {
+"block": 31,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_31_1_2",
+"kind": &"building",
+"rect": Rect2(1108.1787, 2086.316, 26.009321, 21.683989)
+}, {
+"block": 31,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_31_1_3",
+"kind": &"building",
+"rect": Rect2(1134.7881, 2087.7332, 21.243088, 20.26695)
+}, {
+"block": 31,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_31_1_4",
+"kind": &"building",
+"rect": Rect2(1156.6311, 2087.8071, 26.608206, 20.192932)
+}, {
+"block": 31,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_31_1_5",
+"kind": &"building",
+"rect": Rect2(1183.8394, 2084.5256, 18.350372, 23.474321)
+}, {
+"block": 31,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_31_1_6",
+"kind": &"building",
+"rect": Rect2(1202.7897, 2085.2288, 18.574408, 22.77121)
+}, {
+"block": 31,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_31_1_7",
+"kind": &"building",
+"rect": Rect2(1221.9641, 2086.0305, 22.475157, 21.969418)
+}, {
+"block": 31,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_31_1_8",
+"kind": &"building",
+"rect": Rect2(1245.0393, 2086.496, 22.339981, 21.503925)
+}, {
+"block": 31,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_31_1_9",
+"kind": &"building",
+"rect": Rect2(1267.9792, 2083.9983, 20.720755, 24.001707)
+}, {
+"block": 32,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_32_0_0",
+"kind": &"building",
+"rect": Rect2(1311.3, 2048, 16.11048, 25.732845)
+}, {
+"block": 32,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_32_0_1",
+"kind": &"building",
+"rect": Rect2(1328.0105, 2048, 16.961838, 24.873203)
+}, {
+"block": 32,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_32_0_2",
+"kind": &"building",
+"rect": Rect2(1345.5723, 2048, 16.924648, 24.853758)
+}, {
+"block": 32,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_32_0_3",
+"kind": &"building",
+"rect": Rect2(1363.0969, 2048, 26.204348, 20.831005)
+}, {
+"block": 32,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_32_0_4",
+"kind": &"building",
+"rect": Rect2(1389.9014, 2048, 26.139254, 23.433586)
+}, {
+"block": 32,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_32_0_5",
+"kind": &"building",
+"rect": Rect2(1416.6406, 2048, 26.977411, 25.266167)
+}, {
+"block": 32,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_32_0_6",
+"kind": &"building",
+"rect": Rect2(1444.218, 2048, 26.923447, 20.449673)
+}, {
+"block": 32,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_32_0_7",
+"kind": &"building",
+"rect": Rect2(1471.7415, 2048, 22.362064, 25.625568)
+}, {
+"block": 32,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_32_0_8",
+"kind": &"building",
+"rect": Rect2(1494.7035, 2048, 18.786188, 21.84791)
+}, {
+"block": 32,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_32_0_9",
+"kind": &"building",
+"rect": Rect2(1514.0897, 2048, 34.61032, 22.85712)
+}, {
+"block": 32,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_32_1_0",
+"kind": &"building",
+"rect": Rect2(1311.3, 2086.5586, 22.713469, 21.441448)
+}, {
+"block": 32,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_32_1_1",
+"kind": &"building",
+"rect": Rect2(1334.6135, 2087.1313, 21.154562, 20.868769)
+}, {
+"block": 32,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_32_1_2",
+"kind": &"building",
+"rect": Rect2(1356.368, 2087.4106, 22.16184, 20.589424)
+}, {
+"block": 32,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_32_1_3",
+"kind": &"building",
+"rect": Rect2(1379.1299, 2085.9656, 23.435822, 22.034437)
+}, {
+"block": 32,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_32_1_4",
+"kind": &"building",
+"rect": Rect2(1403.1656, 2085.1824, 16.124397, 22.81771)
+}, {
+"block": 32,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_32_1_5",
+"kind": &"building",
+"rect": Rect2(1419.8901, 2083.2307, 17.755161, 24.769213)
+}, {
+"block": 32,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_32_1_6",
+"kind": &"building",
+"rect": Rect2(1438.2452, 2085.4045, 20.450022, 22.595337)
+}, {
+"block": 32,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_32_1_7",
+"kind": &"building",
+"rect": Rect2(1459.2953, 2087.4612, 27.062494, 20.53883)
+}, {
+"block": 32,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_32_1_8",
+"kind": &"building",
+"rect": Rect2(1486.9578, 2082.1035, 17.072275, 25.89657)
+}, {
+"block": 32,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_32_1_9",
+"kind": &"building",
+"rect": Rect2(1504.63, 2083.4314, 21.845465, 24.568516)
+}, {
+"block": 32,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_32_1_10",
+"kind": &"building",
+"rect": Rect2(1527.0756, 2083.7756, 21.624489, 24.224447)
+}, {
+"block": 33,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_0_0",
+"kind": &"building",
+"rect": Rect2(1571.3, 2048, 26.741915, 25.004883)
+}, {
+"block": 33,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_0_1",
+"kind": &"building",
+"rect": Rect2(1598.642, 2048, 25.448961, 25.096909)
+}, {
+"block": 33,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_0_2",
+"kind": &"building",
+"rect": Rect2(1624.6909, 2048, 16.245409, 23.2257)
+}, {
+"block": 33,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_0_3",
+"kind": &"building",
+"rect": Rect2(1641.5363, 2048, 21.867458, 20.589104)
+}, {
+"block": 33,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_0_4",
+"kind": &"building",
+"rect": Rect2(1664.0038, 2048, 20.426544, 23.674751)
+}, {
+"block": 33,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_0_5",
+"kind": &"building",
+"rect": Rect2(1685.0303, 2048, 17.520828, 25.8002)
+}, {
+"block": 33,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_0_6",
+"kind": &"building",
+"rect": Rect2(1703.1511, 2048, 20.835348, 22.498034)
+}, {
+"block": 33,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_0_7",
+"kind": &"building",
+"rect": Rect2(1724.5864, 2048, 16.686502, 25.183622)
+}, {
+"block": 33,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_0_8",
+"kind": &"building",
+"rect": Rect2(1741.8729, 2048, 19.917927, 22.692448)
+}, {
+"block": 33,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_0_9",
+"kind": &"building",
+"rect": Rect2(1762.3909, 2048, 25.858946, 23.391575)
+}, {
+"block": 33,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_0_10",
+"kind": &"building",
+"rect": Rect2(1788.8499, 2048, 19.850157, 24.233788)
+}, {
+"block": 33,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_1_0",
+"kind": &"building",
+"rect": Rect2(1571.3, 2083.2124, 20.630947, 24.787481)
+}, {
+"block": 33,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_1_1",
+"kind": &"building",
+"rect": Rect2(1592.531, 2085.941, 15.809238, 22.05911)
+}, {
+"block": 33,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_1_2",
+"kind": &"building",
+"rect": Rect2(1608.9402, 2086.1904, 21.814919, 21.809643)
+}, {
+"block": 33,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_1_3",
+"kind": &"building",
+"rect": Rect2(1631.3551, 2083.5522, 22.054844, 24.44777)
+}, {
+"block": 33,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_1_4",
+"kind": &"building",
+"rect": Rect2(1654.01, 2085.708, 22.819918, 22.292109)
+}, {
+"block": 33,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_1_5",
+"kind": &"building",
+"rect": Rect2(1677.4298, 2085.9797, 22.967272, 22.020271)
+}, {
+"block": 33,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_1_6",
+"kind": &"building",
+"rect": Rect2(1700.9972, 2083.8645, 23.61781, 24.135464)
+}, {
+"block": 33,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_1_7",
+"kind": &"building",
+"rect": Rect2(1725.215, 2085.6099, 22.93719, 22.390108)
+}, {
+"block": 33,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_1_8",
+"kind": &"building",
+"rect": Rect2(1748.7522, 2084.3318, 18.410164, 23.66825)
+}, {
+"block": 33,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_1_9",
+"kind": &"building",
+"rect": Rect2(1767.7623, 2086.2678, 22.756098, 21.732298)
+}, {
+"block": 33,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_33_1_10",
+"kind": &"building",
+"rect": Rect2(1791.1184, 2087.0198, 17.581598, 20.980305)
+}, {
+"block": 34,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_34_0_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 2048, 18.46624, 22.31912)
+}, {
+"block": 34,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_34_0_1",
+"kind": &"building",
+"rect": Rect2(1850.3662, 2048, 25.505568, 22.428556)
+}, {
+"block": 34,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_34_0_2",
+"kind": &"building",
+"rect": Rect2(1876.4718, 2048, 25.285702, 25.568579)
+}, {
+"block": 34,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_34_0_3",
+"kind": &"building",
+"rect": Rect2(1902.3575, 2048, 19.797453, 25.521101)
+}, {
+"block": 34,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_34_0_4",
+"kind": &"building",
+"rect": Rect2(1922.755, 2048, 21.167768, 23.947144)
+}, {
+"block": 34,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_34_0_5",
+"kind": &"building",
+"rect": Rect2(1944.5227, 2048, 17.671635, 23.540655)
+}, {
+"block": 34,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_34_0_6",
+"kind": &"building",
+"rect": Rect2(1962.7943, 2048, 34.905632, 21.910969)
+}, {
+"block": 34,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_34_1_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 2086.7021, 16.73806, 21.297745)
+}, {
+"block": 34,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_34_1_1",
+"kind": &"building",
+"rect": Rect2(1848.6381, 2086.8962, 26.48209, 21.103731)
+}, {
+"block": 34,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_34_1_2",
+"kind": &"building",
+"rect": Rect2(1875.7201, 2087.9736, 21.787048, 20.026398)
+}, {
+"block": 34,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_34_1_3",
+"kind": &"building",
+"rect": Rect2(1898.1072, 2084.413, 24.40922, 23.58699)
+}, {
+"block": 34,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_34_1_4",
+"kind": &"building",
+"rect": Rect2(1923.1165, 2087.8545, 20.588999, 20.145386)
+}, {
+"block": 34,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_34_1_5",
+"kind": &"building",
+"rect": Rect2(1944.3054, 2083.0085, 16.970947, 24.991508)
+}, {
+"block": 34,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_34_1_6",
+"kind": &"building",
+"rect": Rect2(1961.8763, 2083.8777, 16.681313, 24.122366)
+}, {
+"block": 34,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_34_1_7",
+"kind": &"building",
+"rect": Rect2(1979.1577, 2082.043, 18.54232, 25.956968)
+}, {
+"block": 35,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_35_0_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 2130, 24.73953, 22.325613)
+}, {
+"block": 35,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_35_0_1",
+"kind": &"building",
+"rect": Rect2(1027.6395, 2130, 21.060469, 21.744078)
+}, {
+"block": 35,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_35_1_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 2168.8252, 24.903778, 21.174818)
+}, {
+"block": 35,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_35_1_1",
+"kind": &"building",
+"rect": Rect2(1027.8038, 2169.1924, 20.896221, 20.807703)
+}, {
+"block": 36,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_0_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 2130, 21.527094, 25.04702)
+}, {
+"block": 36,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_0_1",
+"kind": &"building",
+"rect": Rect2(1093.4271, 2130, 26.36767, 22.87114)
+}, {
+"block": 36,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_0_2",
+"kind": &"building",
+"rect": Rect2(1120.3948, 2130, 16.93415, 25.626852)
+}, {
+"block": 36,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_0_3",
+"kind": &"building",
+"rect": Rect2(1137.929, 2130, 16.855808, 23.194046)
+}, {
+"block": 36,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_0_4",
+"kind": &"building",
+"rect": Rect2(1155.3848, 2130, 16.556854, 23.040749)
+}, {
+"block": 36,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_0_5",
+"kind": &"building",
+"rect": Rect2(1172.5416, 2130, 16.68007, 20.912905)
+}, {
+"block": 36,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_0_6",
+"kind": &"building",
+"rect": Rect2(1189.8217, 2130, 24.451208, 25.759779)
+}, {
+"block": 36,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_0_7",
+"kind": &"building",
+"rect": Rect2(1214.8728, 2130, 15.816036, 22.340828)
+}, {
+"block": 36,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_0_8",
+"kind": &"building",
+"rect": Rect2(1231.289, 2130, 21.009024, 23.924898)
+}, {
+"block": 36,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_0_9",
+"kind": &"building",
+"rect": Rect2(1252.898, 2130, 17.73606, 20.238989)
+}, {
+"block": 36,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_0_10",
+"kind": &"building",
+"rect": Rect2(1271.234, 2130, 17.46602, 25.9552)
+}, {
+"block": 36,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_1_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 2169.06, 16.34733, 20.939833)
+}, {
+"block": 36,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_1_1",
+"kind": &"building",
+"rect": Rect2(1088.2473, 2169.9695, 19.933126, 20.030613)
+}, {
+"block": 36,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_1_2",
+"kind": &"building",
+"rect": Rect2(1108.7805, 2168.8403, 17.880705, 21.159649)
+}, {
+"block": 36,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_1_3",
+"kind": &"building",
+"rect": Rect2(1127.2611, 2168.9749, 17.4997, 21.025162)
+}, {
+"block": 36,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_1_4",
+"kind": &"building",
+"rect": Rect2(1145.3608, 2167.4636, 22.195175, 22.536392)
+}, {
+"block": 36,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_1_5",
+"kind": &"building",
+"rect": Rect2(1168.156, 2165.5193, 18.806786, 24.480824)
+}, {
+"block": 36,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_1_6",
+"kind": &"building",
+"rect": Rect2(1187.5629, 2166.0464, 19.122293, 23.953691)
+}, {
+"block": 36,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_1_7",
+"kind": &"building",
+"rect": Rect2(1207.2852, 2166.3643, 23.681702, 23.63576)
+}, {
+"block": 36,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_1_8",
+"kind": &"building",
+"rect": Rect2(1231.5668, 2168.2756, 16.25089, 21.724308)
+}, {
+"block": 36,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_1_9",
+"kind": &"building",
+"rect": Rect2(1248.4177, 2169.93, 17.204313, 20.070084)
+}, {
+"block": 36,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_36_1_10",
+"kind": &"building",
+"rect": Rect2(1266.222, 2164.6924, 22.477974, 25.307688)
+}, {
+"block": 37,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_37_0_0",
+"kind": &"building",
+"rect": Rect2(1311.3, 2130, 26.187431, 20.54549)
+}, {
+"block": 37,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_37_0_1",
+"kind": &"building",
+"rect": Rect2(1338.0874, 2130, 24.678976, 21.10468)
+}, {
+"block": 37,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_37_0_2",
+"kind": &"building",
+"rect": Rect2(1363.3665, 2130, 20.861738, 23.826845)
+}, {
+"block": 37,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_37_0_3",
+"kind": &"building",
+"rect": Rect2(1384.8281, 2130, 22.122799, 21.653622)
+}, {
+"block": 37,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_37_0_4",
+"kind": &"building",
+"rect": Rect2(1407.5509, 2130, 26.792418, 24.693747)
+}, {
+"block": 37,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_37_0_5",
+"kind": &"building",
+"rect": Rect2(1434.9434, 2130, 18.095404, 21.293453)
+}, {
+"block": 37,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_37_0_6",
+"kind": &"building",
+"rect": Rect2(1453.6388, 2130, 26.651506, 23.036928)
+}, {
+"block": 37,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_37_0_7",
+"kind": &"building",
+"rect": Rect2(1480.8903, 2130, 26.677694, 22.43909)
+}, {
+"block": 37,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_37_0_8",
+"kind": &"building",
+"rect": Rect2(1508.168, 2130, 24.029833, 23.920193)
+}, {
+"block": 37,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_37_0_9",
+"kind": &"building",
+"rect": Rect2(1532.7979, 2130, 15.902197, 25.094217)
+}, {
+"block": 37,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_37_1_0",
+"kind": &"building",
+"rect": Rect2(1311.3, 2169.8901, 22.330992, 20.10994)
+}, {
+"block": 37,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_37_1_1",
+"kind": &"building",
+"rect": Rect2(1334.231, 2166.721, 20.840132, 23.278957)
+}, {
+"block": 37,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_37_1_2",
+"kind": &"building",
+"rect": Rect2(1355.6711, 2168.6929, 25.342663, 21.30704)
+}, {
+"block": 37,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_37_1_3",
+"kind": &"building",
+"rect": Rect2(1381.6138, 2167.4326, 23.603998, 22.567373)
+}, {
+"block": 37,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_37_1_4",
+"kind": &"building",
+"rect": Rect2(1405.8177, 2166.1921, 27.32466, 23.807802)
+}, {
+"block": 37,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_37_1_7",
+"kind": &"building",
+"rect": Rect2(1477.8822, 2165.2917, 27.244371, 24.70821)
+}, {
+"block": 37,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_37_1_8",
+"kind": &"building",
+"rect": Rect2(1505.7266, 2164.1567, 25.59635, 25.843212)
+}, {
+"block": 37,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_37_1_9",
+"kind": &"building",
+"rect": Rect2(1531.923, 2165.2878, 16.777075, 24.712141)
+}, {
+"block": 38,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_38_0_0",
+"kind": &"building",
+"rect": Rect2(1571.3, 2130, 25.643278, 24.7607)
+}, {
+"block": 38,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_38_0_1",
+"kind": &"building",
+"rect": Rect2(1597.5433, 2130, 21.323978, 24.512997)
+}, {
+"block": 38,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_38_0_2",
+"kind": &"building",
+"rect": Rect2(1619.4673, 2130, 15.507364, 22.101606)
+}, {
+"block": 38,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_38_0_3",
+"kind": &"building",
+"rect": Rect2(1635.5746, 2130, 20.899317, 22.593615)
+}, {
+"block": 38,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_38_0_4",
+"kind": &"building",
+"rect": Rect2(1657.074, 2130, 26.84265, 25.403215)
+}, {
+"block": 38,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_38_0_5",
+"kind": &"building",
+"rect": Rect2(1684.5166, 2130, 26.313133, 24.407703)
+}, {
+"block": 38,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_38_0_6",
+"kind": &"building",
+"rect": Rect2(1711.4297, 2130, 20.108143, 25.273521)
+}, {
+"block": 38,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_38_0_7",
+"kind": &"building",
+"rect": Rect2(1732.1378, 2130, 21.176779, 23.409138)
+}, {
+"block": 38,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_38_0_8",
+"kind": &"building",
+"rect": Rect2(1753.9147, 2130, 25.433512, 23.41519)
+}, {
+"block": 38,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_38_0_9",
+"kind": &"building",
+"rect": Rect2(1779.9481, 2130, 28.751842, 22.703745)
+}, {
+"block": 38,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_38_1_0",
+"kind": &"building",
+"rect": Rect2(1571.3, 2165.5352, 20.674505, 24.464773)
+}, {
+"block": 38,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_38_1_1",
+"kind": &"building",
+"rect": Rect2(1592.5745, 2167.7185, 18.484013, 22.281458)
+}, {
+"block": 38,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_38_1_2",
+"kind": &"building",
+"rect": Rect2(1611.6586, 2165.6375, 18.152842, 24.3625)
+}, {
+"block": 38,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_38_1_3",
+"kind": &"building",
+"rect": Rect2(1630.4114, 2165.0728, 18.731308, 24.927267)
+}, {
+"block": 38,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_38_1_4",
+"kind": &"building",
+"rect": Rect2(1649.7427, 2166.2954, 16.697428, 23.704702)
+}, {
+"block": 38,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_38_1_5",
+"kind": &"building",
+"rect": Rect2(1667.04, 2168.6584, 22.514566, 21.341522)
+}, {
+"block": 38,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_38_1_6",
+"kind": &"building",
+"rect": Rect2(1690.1547, 2167.9548, 20.93876, 22.045202)
+}, {
+"block": 38,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_38_1_7",
+"kind": &"building",
+"rect": Rect2(1711.6935, 2168.1409, 24.90186, 21.85906)
+}, {
+"block": 38,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_38_1_8",
+"kind": &"building",
+"rect": Rect2(1737.1953, 2165.877, 17.378094, 24.122929)
+}, {
+"block": 38,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_38_1_9",
+"kind": &"building",
+"rect": Rect2(1755.1733, 2164.1892, 21.705687, 25.810757)
+}, {
+"block": 38,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_38_1_10",
+"kind": &"building",
+"rect": Rect2(1777.4791, 2167.172, 31.220934, 22.827765)
+}, {
+"block": 39,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_39_0_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 2130, 16.700544, 22.419382)
+}, {
+"block": 39,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_39_0_1",
+"kind": &"building",
+"rect": Rect2(1848.6006, 2130, 16.031544, 25.653461)
+}, {
+"block": 39,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_39_0_2",
+"kind": &"building",
+"rect": Rect2(1865.232, 2130, 19.621513, 23.501415)
+}, {
+"block": 39,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_39_0_3",
+"kind": &"building",
+"rect": Rect2(1885.4536, 2130, 17.217072, 23.927715)
+}, {
+"block": 39,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_39_0_4",
+"kind": &"building",
+"rect": Rect2(1903.2706, 2130, 15.737837, 23.209457)
+}, {
+"block": 39,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_39_0_5",
+"kind": &"building",
+"rect": Rect2(1919.6085, 2130, 21.482496, 23.7981)
+}, {
+"block": 39,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_39_0_6",
+"kind": &"building",
+"rect": Rect2(1941.691, 2130, 24.972307, 20.796541)
+}, {
+"block": 39,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_39_0_7",
+"kind": &"building",
+"rect": Rect2(1967.2633, 2130, 30.436684, 20.336567)
+}, {
+"block": 39,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_39_1_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 2164.2568, 26.498774, 25.7432)
+}, {
+"block": 39,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_39_1_1",
+"kind": &"building",
+"rect": Rect2(1858.3988, 2166.4504, 23.503748, 23.549477)
+}, {
+"block": 39,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_39_1_2",
+"kind": &"building",
+"rect": Rect2(1882.5026, 2164.549, 24.994116, 25.451021)
+}, {
+"block": 39,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_39_1_3",
+"kind": &"building",
+"rect": Rect2(1908.0967, 2166.984, 18.61835, 23.01601)
+}, {
+"block": 39,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_39_1_4",
+"kind": &"building",
+"rect": Rect2(1927.315, 2165.2454, 23.275635, 24.754694)
+}, {
+"block": 39,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_39_1_5",
+"kind": &"building",
+"rect": Rect2(1951.1907, 2165.4077, 22.868582, 24.592302)
+}, {
+"block": 39,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_39_1_6",
+"kind": &"building",
+"rect": Rect2(1974.6592, 2169.9653, 23.040794, 20.03478)
+}, {
+"block": 40,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_40_0_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 2212, 17.01718, 22.630453)
+}, {
+"block": 40,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_40_0_1",
+"kind": &"building",
+"rect": Rect2(1019.9172, 2212, 28.78282, 24.360044)
+}, {
+"block": 40,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_40_1_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 2248.6877, 26.68427, 23.312277)
+}, {
+"block": 40,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_40_1_1",
+"kind": &"building",
+"rect": Rect2(1029.5842, 2249.8064, 19.115728, 22.193546)
+}, {
+"block": 41,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_41_0_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 2212, 25.394922, 20.81462)
+}, {
+"block": 41,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_41_0_1",
+"kind": &"building",
+"rect": Rect2(1097.2949, 2212, 26.406982, 21.000622)
+}, {
+"block": 41,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_41_0_2",
+"kind": &"building",
+"rect": Rect2(1124.3019, 2212, 21.129957, 20.740685)
+}, {
+"block": 41,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_41_0_3",
+"kind": &"building",
+"rect": Rect2(1146.0319, 2212, 22.349194, 25.700539)
+}, {
+"block": 41,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_41_0_4",
+"kind": &"building",
+"rect": Rect2(1168.9811, 2212, 26.265726, 21.717808)
+}, {
+"block": 41,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_41_0_5",
+"kind": &"building",
+"rect": Rect2(1195.8468, 2212, 15.703293, 23.602)
+}, {
+"block": 41,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_41_0_6",
+"kind": &"building",
+"rect": Rect2(1212.15, 2212, 17.536543, 22.353014)
+}, {
+"block": 41,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_41_0_7",
+"kind": &"building",
+"rect": Rect2(1230.2866, 2212, 21.333513, 25.201384)
+}, {
+"block": 41,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_41_0_8",
+"kind": &"building",
+"rect": Rect2(1252.2201, 2212, 17.90617, 21.382505)
+}, {
+"block": 41,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_41_0_9",
+"kind": &"building",
+"rect": Rect2(1270.7263, 2212, 17.973696, 21.232536)
+}, {
+"block": 41,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_41_1_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 2250.1365, 25.229996, 21.863474)
+}, {
+"block": 41,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_41_1_1",
+"kind": &"building",
+"rect": Rect2(1097.13, 2248.7693, 15.812704, 23.230738)
+}, {
+"block": 41,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_41_1_2",
+"kind": &"building",
+"rect": Rect2(1113.5427, 2246.2192, 19.164896, 25.780725)
+}, {
+"block": 41,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_41_1_3",
+"kind": &"building",
+"rect": Rect2(1133.3076, 2251.3545, 25.618988, 20.645435)
+}, {
+"block": 41,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_41_1_4",
+"kind": &"building",
+"rect": Rect2(1159.5266, 2246.9275, 19.21265, 25.072458)
+}, {
+"block": 41,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_41_1_5",
+"kind": &"building",
+"rect": Rect2(1179.3392, 2249.4348, 27.179445, 22.5651)
+}, {
+"block": 41,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_41_1_6",
+"kind": &"building",
+"rect": Rect2(1207.1187, 2251.0317, 25.378794, 20.968157)
+}, {
+"block": 41,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_41_1_7",
+"kind": &"building",
+"rect": Rect2(1233.0975, 2248.5234, 23.357847, 23.476555)
+}, {
+"block": 41,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_41_1_8",
+"kind": &"building",
+"rect": Rect2(1257.0553, 2248.708, 31.644676, 23.292002)
+}, {
+"block": 42,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_42_0_0",
+"kind": &"building",
+"rect": Rect2(1311.3, 2212, 23.881641, 21.526321)
+}, {
+"block": 42,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_42_0_1",
+"kind": &"building",
+"rect": Rect2(1335.7816, 2212, 17.62876, 20.932205)
+}, {
+"block": 42,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_42_0_2",
+"kind": &"building",
+"rect": Rect2(1354.0104, 2212, 24.088177, 21.827576)
+}, {
+"block": 42,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_42_0_3",
+"kind": &"building",
+"rect": Rect2(1378.6986, 2212, 20.869928, 20.364954)
+}, {
+"block": 42,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_42_0_4",
+"kind": &"building",
+"rect": Rect2(1400.1685, 2212, 19.146984, 24.774336)
+}, {
+"block": 42,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_42_0_8",
+"kind": &"building",
+"rect": Rect2(1487.5223, 2212, 17.256424, 20.274887)
+}, {
+"block": 42,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_42_0_9",
+"kind": &"building",
+"rect": Rect2(1505.3788, 2212, 25.709784, 25.98341)
+}, {
+"block": 42,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_42_0_10",
+"kind": &"building",
+"rect": Rect2(1531.6885, 2212, 17.01149, 20.505802)
+}, {
+"block": 42,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_42_1_0",
+"kind": &"building",
+"rect": Rect2(1311.3, 2246.342, 21.14508, 25.657864)
+}, {
+"block": 42,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_42_1_1",
+"kind": &"building",
+"rect": Rect2(1333.045, 2246.2031, 16.72507, 25.796774)
+}, {
+"block": 42,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_42_1_2",
+"kind": &"building",
+"rect": Rect2(1350.3701, 2249.8647, 18.287672, 22.135315)
+}, {
+"block": 42,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_42_1_3",
+"kind": &"building",
+"rect": Rect2(1369.2578, 2251.5603, 21.965757, 20.439604)
+}, {
+"block": 42,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_42_1_4",
+"kind": &"building",
+"rect": Rect2(1391.8236, 2251.8809, 25.034924, 20.119156)
+}, {
+"block": 42,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_42_1_8",
+"kind": &"building",
+"rect": Rect2(1492.6272, 2248.2468, 23.284075, 23.753277)
+}, {
+"block": 42,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_42_1_9",
+"kind": &"building",
+"rect": Rect2(1516.5114, 2249.2092, 32.1887, 22.790653)
+}, {
+"block": 43,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_0_0",
+"kind": &"building",
+"rect": Rect2(1571.3, 2212, 16.223858, 21.710253)
+}, {
+"block": 43,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_0_1",
+"kind": &"building",
+"rect": Rect2(1588.1239, 2212, 25.464588, 25.120106)
+}, {
+"block": 43,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_0_2",
+"kind": &"building",
+"rect": Rect2(1614.1885, 2212, 17.951216, 20.111406)
+}, {
+"block": 43,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_0_3",
+"kind": &"building",
+"rect": Rect2(1632.7396, 2212, 18.012186, 21.521448)
+}, {
+"block": 43,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_0_4",
+"kind": &"building",
+"rect": Rect2(1651.3518, 2212, 21.586031, 23.47242)
+}, {
+"block": 43,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_0_5",
+"kind": &"building",
+"rect": Rect2(1673.5378, 2212, 18.599394, 23.321638)
+}, {
+"block": 43,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_0_6",
+"kind": &"building",
+"rect": Rect2(1692.7373, 2212, 20.144114, 21.273169)
+}, {
+"block": 43,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_0_7",
+"kind": &"building",
+"rect": Rect2(1713.4814, 2212, 24.009825, 22.534555)
+}, {
+"block": 43,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_0_8",
+"kind": &"building",
+"rect": Rect2(1738.0912, 2212, 16.820679, 25.857397)
+}, {
+"block": 43,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_0_9",
+"kind": &"building",
+"rect": Rect2(1755.5118, 2212, 18.663982, 23.910099)
+}, {
+"block": 43,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_0_10",
+"kind": &"building",
+"rect": Rect2(1774.7759, 2212, 17.679138, 24.148499)
+}, {
+"block": 43,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_0_11",
+"kind": &"building",
+"rect": Rect2(1793.055, 2212, 15.644985, 20.963963)
+}, {
+"block": 43,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_1_0",
+"kind": &"building",
+"rect": Rect2(1571.3, 2246.903, 22.024065, 25.096954)
+}, {
+"block": 43,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_1_1",
+"kind": &"building",
+"rect": Rect2(1593.9241, 2249.796, 17.793665, 22.20412)
+}, {
+"block": 43,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_1_2",
+"kind": &"building",
+"rect": Rect2(1612.3177, 2249.1035, 25.885057, 22.896418)
+}, {
+"block": 43,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_1_3",
+"kind": &"building",
+"rect": Rect2(1638.8027, 2248.9043, 21.677626, 23.095818)
+}, {
+"block": 43,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_1_4",
+"kind": &"building",
+"rect": Rect2(1661.0804, 2249.0173, 24.524181, 22.982628)
+}, {
+"block": 43,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_1_5",
+"kind": &"building",
+"rect": Rect2(1686.2046, 2246.3333, 16.930931, 25.666714)
+}, {
+"block": 43,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_1_6",
+"kind": &"building",
+"rect": Rect2(1703.7355, 2247.4824, 17.21327, 24.517563)
+}, {
+"block": 43,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_1_7",
+"kind": &"building",
+"rect": Rect2(1721.5488, 2246.9397, 19.689814, 25.060387)
+}, {
+"block": 43,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_1_8",
+"kind": &"building",
+"rect": Rect2(1741.8386, 2247.622, 26.794186, 24.377811)
+}, {
+"block": 43,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_1_9",
+"kind": &"building",
+"rect": Rect2(1769.2328, 2247.398, 17.808153, 24.602165)
+}, {
+"block": 43,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_43_1_10",
+"kind": &"building",
+"rect": Rect2(1787.641, 2246.4795, 21.059048, 25.520521)
+}, {
+"block": 44,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_44_0_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 2212, 25.999956, 22.310705)
+}, {
+"block": 44,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_44_0_1",
+"kind": &"building",
+"rect": Rect2(1857.8999, 2212, 22.31708, 23.530603)
+}, {
+"block": 44,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_44_0_2",
+"kind": &"building",
+"rect": Rect2(1880.817, 2212, 25.149508, 23.928795)
+}, {
+"block": 44,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_44_0_3",
+"kind": &"building",
+"rect": Rect2(1906.5665, 2212, 16.255186, 23.630693)
+}, {
+"block": 44,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_44_0_4",
+"kind": &"building",
+"rect": Rect2(1923.4218, 2212, 17.323503, 22.743443)
+}, {
+"block": 44,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_44_0_5",
+"kind": &"building",
+"rect": Rect2(1941.3452, 2212, 26.54437, 21.241745)
+}, {
+"block": 44,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_44_0_6",
+"kind": &"building",
+"rect": Rect2(1968.4896, 2212, 29.210394, 20.44762)
+}, {
+"block": 44,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_44_1_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 2251.883, 19.75192, 20.116936)
+}, {
+"block": 44,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_44_1_1",
+"kind": &"building",
+"rect": Rect2(1851.652, 2248.6611, 21.133385, 23.338858)
+}, {
+"block": 44,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_44_1_2",
+"kind": &"building",
+"rect": Rect2(1873.3853, 2246.9802, 17.98113, 25.01976)
+}, {
+"block": 44,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_44_1_3",
+"kind": &"building",
+"rect": Rect2(1891.9664, 2246.0654, 20.364477, 25.934635)
+}, {
+"block": 44,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_44_1_4",
+"kind": &"building",
+"rect": Rect2(1912.9309, 2250.6934, 21.717844, 21.30663)
+}, {
+"block": 44,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_44_1_5",
+"kind": &"building",
+"rect": Rect2(1935.2488, 2246.4915, 16.722698, 25.508472)
+}, {
+"block": 44,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_44_1_6",
+"kind": &"building",
+"rect": Rect2(1952.5714, 2247.3655, 19.665525, 24.634619)
+}, {
+"block": 44,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_44_1_7",
+"kind": &"building",
+"rect": Rect2(1972.837, 2247.7617, 24.863016, 24.23818)
+}, {
+"block": 45,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_45_0_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 2294, 18.033419, 20.921013)
+}, {
+"block": 45,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_45_0_1",
+"kind": &"building",
+"rect": Rect2(1020.9334, 2294, 27.76658, 20.767368)
+}, {
+"block": 45,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_45_1_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 2333.9795, 19.699594, 20.020603)
+}, {
+"block": 45,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_45_1_1",
+"kind": &"building",
+"rect": Rect2(1022.5996, 2333.3555, 26.100405, 20.644623)
+}, {
+"block": 46,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_46_0_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 2294, 24.691236, 25.205774)
+}, {
+"block": 46,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_46_0_1",
+"kind": &"building",
+"rect": Rect2(1096.5912, 2294, 20.851599, 22.561102)
+}, {
+"block": 46,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_46_0_2",
+"kind": &"building",
+"rect": Rect2(1118.0428, 2294, 17.836073, 22.137459)
+}, {
+"block": 46,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_46_0_3",
+"kind": &"building",
+"rect": Rect2(1136.4789, 2294, 18.924469, 20.183277)
+}, {
+"block": 46,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_46_0_4",
+"kind": &"building",
+"rect": Rect2(1156.0034, 2294, 17.949001, 24.525045)
+}, {
+"block": 46,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_46_0_5",
+"kind": &"building",
+"rect": Rect2(1174.5524, 2294, 17.282797, 25.36453)
+}, {
+"block": 46,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_46_0_6",
+"kind": &"building",
+"rect": Rect2(1192.4352, 2294, 25.578125, 22.522371)
+}, {
+"block": 46,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_46_0_7",
+"kind": &"building",
+"rect": Rect2(1218.6133, 2294, 22.39144, 20.445534)
+}, {
+"block": 46,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_46_0_8",
+"kind": &"building",
+"rect": Rect2(1241.6047, 2294, 26.614727, 23.922504)
+}, {
+"block": 46,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_46_0_9",
+"kind": &"building",
+"rect": Rect2(1268.8195, 2294, 19.88053, 23.402243)
+}, {
+"block": 46,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_46_1_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 2330.193, 20.932795, 23.80677)
+}, {
+"block": 46,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_46_1_1",
+"kind": &"building",
+"rect": Rect2(1092.8328, 2328.7805, 21.337915, 25.219557)
+}, {
+"block": 46,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_46_1_2",
+"kind": &"building",
+"rect": Rect2(1114.7708, 2331.3071, 17.028952, 22.692953)
+}, {
+"block": 46,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_46_1_3",
+"kind": &"building",
+"rect": Rect2(1132.3997, 2330.17, 20.619017, 23.830141)
+}, {
+"block": 46,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_46_1_4",
+"kind": &"building",
+"rect": Rect2(1153.6187, 2332.5278, 22.08241, 21.472095)
+}, {
+"block": 46,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_46_1_5",
+"kind": &"building",
+"rect": Rect2(1176.3011, 2329.0212, 24.178356, 24.978704)
+}, {
+"block": 46,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_46_1_6",
+"kind": &"building",
+"rect": Rect2(1201.0795, 2330.673, 20.727114, 23.326956)
+}, {
+"block": 46,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_46_1_7",
+"kind": &"building",
+"rect": Rect2(1222.4066, 2331.2896, 17.793009, 22.710358)
+}, {
+"block": 46,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_46_1_8",
+"kind": &"building",
+"rect": Rect2(1240.7996, 2331.812, 18.741148, 22.18803)
+}, {
+"block": 46,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_46_1_9",
+"kind": &"building",
+"rect": Rect2(1260.1407, 2330.3508, 28.55928, 23.649231)
+}, {
+"block": 47,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_47_0_0",
+"kind": &"building",
+"rect": Rect2(1311.3, 2294, 17.58499, 25.131845)
+}, {
+"block": 47,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_47_0_1",
+"kind": &"building",
+"rect": Rect2(1329.485, 2294, 22.2572, 21.430103)
+}, {
+"block": 47,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_47_0_2",
+"kind": &"building",
+"rect": Rect2(1352.3422, 2294, 16.50493, 23.75914)
+}, {
+"block": 47,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_47_0_3",
+"kind": &"building",
+"rect": Rect2(1369.4471, 2294, 24.876844, 23.364716)
+}, {
+"block": 47,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_47_0_4",
+"kind": &"building",
+"rect": Rect2(1394.924, 2294, 26.49421, 24.517765)
+}, {
+"block": 47,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_47_0_5",
+"kind": &"building",
+"rect": Rect2(1422.0182, 2294, 23.249392, 20.861633)
+}, {
+"block": 47,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_47_0_6",
+"kind": &"building",
+"rect": Rect2(1445.8676, 2294, 17.966969, 22.016846)
+}, {
+"block": 47,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_47_0_7",
+"kind": &"building",
+"rect": Rect2(1464.4346, 2294, 16.701302, 21.884007)
+}, {
+"block": 47,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_47_0_8",
+"kind": &"building",
+"rect": Rect2(1481.7358, 2294, 26.289011, 24.941315)
+}, {
+"block": 47,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_47_0_9",
+"kind": &"building",
+"rect": Rect2(1508.6249, 2294, 40.07515, 22.886349)
+}, {
+"block": 47,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_47_1_0",
+"kind": &"building",
+"rect": Rect2(1311.3, 2332.1543, 16.750446, 21.845642)
+}, {
+"block": 47,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_47_1_1",
+"kind": &"building",
+"rect": Rect2(1328.6504, 2329.7705, 25.438246, 24.22938)
+}, {
+"block": 47,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_47_1_2",
+"kind": &"building",
+"rect": Rect2(1354.6887, 2328.784, 23.5711, 25.2161)
+}, {
+"block": 47,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_47_1_3",
+"kind": &"building",
+"rect": Rect2(1378.8597, 2329.654, 23.854406, 24.345877)
+}, {
+"block": 47,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_47_1_4",
+"kind": &"building",
+"rect": Rect2(1403.3142, 2331.1567, 16.61123, 22.84326)
+}, {
+"block": 47,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_47_1_5",
+"kind": &"building",
+"rect": Rect2(1420.5254, 2331.6523, 20.501974, 22.347654)
+}, {
+"block": 47,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_47_1_6",
+"kind": &"building",
+"rect": Rect2(1441.6274, 2329.1846, 27.365555, 24.815443)
+}, {
+"block": 47,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_47_1_7",
+"kind": &"building",
+"rect": Rect2(1469.593, 2332.482, 15.798878, 21.518106)
+}, {
+"block": 47,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_47_1_8",
+"kind": &"building",
+"rect": Rect2(1485.9918, 2331.832, 16.229296, 22.167889)
+}, {
+"block": 47,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_47_1_9",
+"kind": &"building",
+"rect": Rect2(1502.8212, 2329.4158, 19.054995, 24.584143)
+}, {
+"block": 47,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_47_1_10",
+"kind": &"building",
+"rect": Rect2(1522.4761, 2333.2998, 26.22387, 20.700253)
+}, {
+"block": 48,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_48_0_0",
+"kind": &"building",
+"rect": Rect2(1571.3, 2294, 19.311588, 25.59287)
+}, {
+"block": 48,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_48_0_1",
+"kind": &"building",
+"rect": Rect2(1591.2115, 2294, 27.249105, 22.570143)
+}, {
+"block": 48,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_48_0_2",
+"kind": &"building",
+"rect": Rect2(1619.0607, 2294, 23.60452, 24.160664)
+}, {
+"block": 48,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_48_0_3",
+"kind": &"building",
+"rect": Rect2(1643.2653, 2294, 24.141222, 23.684662)
+}, {
+"block": 48,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_48_0_4",
+"kind": &"building",
+"rect": Rect2(1668.0065, 2294, 24.38894, 20.764109)
+}, {
+"block": 48,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_48_0_5",
+"kind": &"building",
+"rect": Rect2(1692.9954, 2294, 23.792948, 20.953255)
+}, {
+"block": 48,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_48_0_6",
+"kind": &"building",
+"rect": Rect2(1717.3883, 2294, 21.425085, 22.069662)
+}, {
+"block": 48,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_48_0_7",
+"kind": &"building",
+"rect": Rect2(1739.4135, 2294, 15.88653, 20.522537)
+}, {
+"block": 48,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_48_0_8",
+"kind": &"building",
+"rect": Rect2(1755.8999, 2294, 26.726421, 24.70815)
+}, {
+"block": 48,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_48_0_9",
+"kind": &"building",
+"rect": Rect2(1783.2263, 2294, 25.473635, 22.053045)
+}, {
+"block": 48,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_48_1_0",
+"kind": &"building",
+"rect": Rect2(1571.3, 2328.1462, 19.604328, 25.853657)
+}, {
+"block": 48,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_48_1_1",
+"kind": &"building",
+"rect": Rect2(1591.5043, 2329.2146, 18.374804, 24.785357)
+}, {
+"block": 48,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_48_1_2",
+"kind": &"building",
+"rect": Rect2(1610.4791, 2331.0232, 23.985939, 22.976742)
+}, {
+"block": 48,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_48_1_3",
+"kind": &"building",
+"rect": Rect2(1635.0651, 2331.094, 16.918003, 22.905893)
+}, {
+"block": 48,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_48_1_4",
+"kind": &"building",
+"rect": Rect2(1652.5831, 2332.8938, 17.766424, 21.106228)
+}, {
+"block": 48,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_48_1_5",
+"kind": &"building",
+"rect": Rect2(1670.9495, 2329.345, 20.841139, 24.654907)
+}, {
+"block": 48,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_48_1_6",
+"kind": &"building",
+"rect": Rect2(1692.3906, 2331.2905, 24.621517, 22.709585)
+}, {
+"block": 48,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_48_1_7",
+"kind": &"building",
+"rect": Rect2(1717.6122, 2330.537, 22.317099, 23.462904)
+}, {
+"block": 48,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_48_1_8",
+"kind": &"building",
+"rect": Rect2(1740.5293, 2331.4492, 27.373846, 22.550755)
+}, {
+"block": 48,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_48_1_9",
+"kind": &"building",
+"rect": Rect2(1768.503, 2328.418, 19.379414, 25.581957)
+}, {
+"block": 48,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_48_1_10",
+"kind": &"building",
+"rect": Rect2(1788.4825, 2331.3499, 20.217484, 22.650248)
+}, {
+"block": 49,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_49_0_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 2294, 18.380856, 25.467497)
+}, {
+"block": 49,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_49_0_1",
+"kind": &"building",
+"rect": Rect2(1850.2809, 2294, 17.042482, 22.491137)
+}, {
+"block": 49,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_49_0_2",
+"kind": &"building",
+"rect": Rect2(1867.9233, 2294, 26.969942, 23.512238)
+}, {
+"block": 49,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_49_0_3",
+"kind": &"building",
+"rect": Rect2(1895.4933, 2294, 17.33705, 23.764633)
+}, {
+"block": 49,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_49_0_4",
+"kind": &"building",
+"rect": Rect2(1913.4303, 2294, 16.936941, 24.505281)
+}, {
+"block": 49,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_49_0_5",
+"kind": &"building",
+"rect": Rect2(1930.9673, 2294, 15.992905, 21.989674)
+}, {
+"block": 49,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_49_0_6",
+"kind": &"building",
+"rect": Rect2(1947.5602, 2294, 15.590305, 20.706554)
+}, {
+"block": 49,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_49_0_7",
+"kind": &"building",
+"rect": Rect2(1963.7505, 2294, 33.949516, 23.410318)
+}, {
+"block": 49,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_49_1_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 2329.398, 17.60246, 24.60196)
+}, {
+"block": 49,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_49_1_1",
+"kind": &"building",
+"rect": Rect2(1849.5024, 2333.663, 20.269758, 20.336899)
+}, {
+"block": 49,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_49_1_2",
+"kind": &"building",
+"rect": Rect2(1870.3722, 2330.2922, 19.879663, 23.70768)
+}, {
+"block": 49,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_49_1_3",
+"kind": &"building",
+"rect": Rect2(1890.8519, 2332.9558, 22.724943, 21.044289)
+}, {
+"block": 49,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_49_1_4",
+"kind": &"building",
+"rect": Rect2(1914.1769, 2328.1394, 25.394213, 25.860508)
+}, {
+"block": 49,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_49_1_5",
+"kind": &"building",
+"rect": Rect2(1940.171, 2330.0886, 16.35768, 23.911259)
+}, {
+"block": 49,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_49_1_6",
+"kind": &"building",
+"rect": Rect2(1957.1287, 2332.071, 20.405724, 21.929073)
+}, {
+"block": 49,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_49_1_7",
+"kind": &"building",
+"rect": Rect2(1978.1344, 2329.555, 19.565556, 24.444984)
+}, {
+"block": 50,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_50_0_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 2376, 21.417128, 25.19891)
+}, {
+"block": 50,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_50_0_1",
+"kind": &"building",
+"rect": Rect2(1024.3171, 2376, 24.382872, 20.916447)
+}, {
+"block": 50,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_50_1_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 2414.2354, 26.703182, 21.764559)
+}, {
+"block": 50,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_50_1_1",
+"kind": &"building",
+"rect": Rect2(1029.6031, 2411.648, 19.096817, 24.351934)
+}, {
+"block": 51,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_51_0_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 2376, 15.772186, 23.364073)
+}, {
+"block": 51,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_51_0_1",
+"kind": &"building",
+"rect": Rect2(1087.6722, 2376, 27.132982, 21.595741)
+}, {
+"block": 51,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_51_0_2",
+"kind": &"building",
+"rect": Rect2(1115.4052, 2376, 16.504202, 24.783419)
+}, {
+"block": 51,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_51_0_3",
+"kind": &"building",
+"rect": Rect2(1132.5094, 2376, 18.094093, 24.00168)
+}, {
+"block": 51,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_51_0_4",
+"kind": &"building",
+"rect": Rect2(1151.2035, 2376, 26.70973, 24.188164)
+}, {
+"block": 51,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_51_0_5",
+"kind": &"building",
+"rect": Rect2(1178.5132, 2376, 15.886425, 21.55178)
+}, {
+"block": 51,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_51_0_6",
+"kind": &"building",
+"rect": Rect2(1194.9996, 2376, 26.960379, 25.411818)
+}, {
+"block": 51,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_51_0_7",
+"kind": &"building",
+"rect": Rect2(1222.56, 2376, 20.830406, 25.61503)
+}, {
+"block": 51,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_51_0_8",
+"kind": &"building",
+"rect": Rect2(1243.9904, 2376, 22.7895, 24.851908)
+}, {
+"block": 51,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_51_0_9",
+"kind": &"building",
+"rect": Rect2(1267.3799, 2376, 21.320093, 22.628147)
+}, {
+"block": 51,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_51_1_0",
+"kind": &"building",
+"rect": Rect2(1071.3, 2415.9775, 15.909052, 20.022537)
+}, {
+"block": 51,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_51_1_1",
+"kind": &"building",
+"rect": Rect2(1087.8091, 2415.922, 21.720436, 20.078)
+}, {
+"block": 51,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_51_1_2",
+"kind": &"building",
+"rect": Rect2(1110.1295, 2411.047, 25.411154, 24.952799)
+}, {
+"block": 51,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_51_1_3",
+"kind": &"building",
+"rect": Rect2(1136.1406, 2414.0051, 18.19459, 21.994814)
+}, {
+"block": 51,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_51_1_4",
+"kind": &"building",
+"rect": Rect2(1154.9352, 2410.5947, 27.04447, 25.405256)
+}, {
+"block": 51,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_51_1_5",
+"kind": &"building",
+"rect": Rect2(1182.5797, 2410.291, 19.510592, 25.709095)
+}, {
+"block": 51,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_51_1_6",
+"kind": &"building",
+"rect": Rect2(1202.6903, 2412.93, 23.720072, 23.069984)
+}, {
+"block": 51,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_51_1_7",
+"kind": &"building",
+"rect": Rect2(1227.0104, 2413.2837, 21.000694, 22.716238)
+}, {
+"block": 51,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_51_1_8",
+"kind": &"building",
+"rect": Rect2(1248.6111, 2412.2622, 20.683367, 23.737698)
+}, {
+"block": 51,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_51_1_9",
+"kind": &"building",
+"rect": Rect2(1269.8944, 2415.6018, 18.80557, 20.398136)
+}, {
+"block": 52,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_52_0_2",
+"kind": &"building",
+"rect": Rect2(1351.1111, 2376, 23.031567, 20.846867)
+}, {
+"block": 52,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_52_0_3",
+"kind": &"building",
+"rect": Rect2(1374.7427, 2376, 17.180153, 23.32072)
+}, {
+"block": 52,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_52_0_4",
+"kind": &"building",
+"rect": Rect2(1392.5228, 2376, 20.679169, 25.76587)
+}, {
+"block": 52,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_52_0_5",
+"kind": &"building",
+"rect": Rect2(1413.802, 2376, 26.476263, 23.408413)
+}, {
+"block": 52,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_52_0_6",
+"kind": &"building",
+"rect": Rect2(1440.8783, 2376, 18.633862, 25.322487)
+}, {
+"block": 52,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_52_0_7",
+"kind": &"building",
+"rect": Rect2(1460.1122, 2376, 17.573435, 21.128695)
+}, {
+"block": 52,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_52_0_8",
+"kind": &"building",
+"rect": Rect2(1478.2855, 2376, 24.185162, 24.015589)
+}, {
+"block": 52,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_52_0_9",
+"kind": &"building",
+"rect": Rect2(1503.0707, 2376, 17.849068, 21.116486)
+}, {
+"block": 52,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_52_0_10",
+"kind": &"building",
+"rect": Rect2(1521.5198, 2376, 27.180195, 25.296207)
+}, {
+"block": 52,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_52_1_0",
+"kind": &"building",
+"rect": Rect2(1311.3, 2413.908, 24.936253, 22.092144)
+}, {
+"block": 52,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_52_1_1",
+"kind": &"building",
+"rect": Rect2(1336.8363, 2415.5369, 21.129028, 20.46315)
+}, {
+"block": 52,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_52_1_2",
+"kind": &"building",
+"rect": Rect2(1358.5653, 2410.2327, 19.97344, 25.76742)
+}, {
+"block": 52,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_52_1_3",
+"kind": &"building",
+"rect": Rect2(1379.1387, 2411.9543, 19.519754, 24.045597)
+}, {
+"block": 52,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_52_1_4",
+"kind": &"building",
+"rect": Rect2(1399.2584, 2412.514, 27.35911, 23.486052)
+}, {
+"block": 52,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_52_1_5",
+"kind": &"building",
+"rect": Rect2(1427.2175, 2414.5151, 24.62504, 21.484936)
+}, {
+"block": 52,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_52_1_6",
+"kind": &"building",
+"rect": Rect2(1452.4426, 2415.752, 25.591349, 20.248085)
+}, {
+"block": 52,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_52_1_7",
+"kind": &"building",
+"rect": Rect2(1478.634, 2410.0164, 16.356768, 25.98352)
+}, {
+"block": 52,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_52_1_8",
+"kind": &"building",
+"rect": Rect2(1495.5907, 2411.8826, 18.53819, 24.11745)
+}, {
+"block": 52,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_52_1_9",
+"kind": &"building",
+"rect": Rect2(1514.7289, 2412.979, 33.971066, 23.0211)
+}, {
+"block": 53,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_53_0_0",
+"kind": &"building",
+"rect": Rect2(1571.3, 2376, 22.447126, 21.463257)
+}, {
+"block": 53,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_53_0_1",
+"kind": &"building",
+"rect": Rect2(1594.3472, 2376, 26.350145, 22.122795)
+}, {
+"block": 53,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_53_0_2",
+"kind": &"building",
+"rect": Rect2(1621.2972, 2376, 23.766468, 24.010551)
+}, {
+"block": 53,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_53_0_3",
+"kind": &"building",
+"rect": Rect2(1645.6637, 2376, 17.117659, 25.0085)
+}, {
+"block": 53,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_53_0_4",
+"kind": &"building",
+"rect": Rect2(1663.3813, 2376, 27.069, 22.469917)
+}, {
+"block": 53,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_53_0_5",
+"kind": &"building",
+"rect": Rect2(1691.0504, 2376, 24.666502, 22.620651)
+}, {
+"block": 53,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_53_0_6",
+"kind": &"building",
+"rect": Rect2(1716.3169, 2376, 25.179356, 24.812721)
+}, {
+"block": 53,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_53_0_7",
+"kind": &"building",
+"rect": Rect2(1742.0963, 2376, 24.81421, 22.525951)
+}, {
+"block": 53,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_53_0_8",
+"kind": &"building",
+"rect": Rect2(1767.5105, 2376, 25.060331, 21.71073)
+}, {
+"block": 53,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_53_0_9",
+"kind": &"building",
+"rect": Rect2(1793.1708, 2376, 15.529198, 22.288174)
+}, {
+"block": 53,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_53_1_0",
+"kind": &"building",
+"rect": Rect2(1571.3, 2413.6133, 24.918268, 22.386625)
+}, {
+"block": 53,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_53_1_1",
+"kind": &"building",
+"rect": Rect2(1596.8182, 2415.1252, 23.466541, 20.874676)
+}, {
+"block": 53,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_53_1_2",
+"kind": &"building",
+"rect": Rect2(1620.8848, 2410.7087, 19.111858, 25.291153)
+}, {
+"block": 53,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_53_1_3",
+"kind": &"building",
+"rect": Rect2(1640.5967, 2415.654, 19.438768, 20.346033)
+}, {
+"block": 53,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_53_1_4",
+"kind": &"building",
+"rect": Rect2(1660.6355, 2411.324, 17.051785, 24.676111)
+}, {
+"block": 53,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_53_1_5",
+"kind": &"building",
+"rect": Rect2(1678.2872, 2413.5576, 25.687796, 22.442453)
+}, {
+"block": 53,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_53_1_6",
+"kind": &"building",
+"rect": Rect2(1704.5751, 2412.442, 24.525387, 23.558186)
+}, {
+"block": 53,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_53_1_7",
+"kind": &"building",
+"rect": Rect2(1729.7004, 2414.9573, 19.261889, 21.042828)
+}, {
+"block": 53,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_53_1_8",
+"kind": &"building",
+"rect": Rect2(1749.5623, 2412.086, 21.36286, 23.914078)
+}, {
+"block": 53,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_53_1_9",
+"kind": &"building",
+"rect": Rect2(1771.5251, 2413.1082, 37.174847, 22.891956)
+}, {
+"block": 54,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_54_0_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 2376, 17.222864, 24.508707)
+}, {
+"block": 54,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_54_0_1",
+"kind": &"building",
+"rect": Rect2(1849.1229, 2376, 19.32861, 23.649319)
+}, {
+"block": 54,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_54_0_2",
+"kind": &"building",
+"rect": Rect2(1869.0515, 2376, 17.129196, 24.934185)
+}, {
+"block": 54,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_54_0_3",
+"kind": &"building",
+"rect": Rect2(1886.7806, 2376, 17.433264, 24.51367)
+}, {
+"block": 54,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_54_0_4",
+"kind": &"building",
+"rect": Rect2(1904.814, 2376, 15.884174, 24.677227)
+}, {
+"block": 54,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_54_0_5",
+"kind": &"building",
+"rect": Rect2(1921.2981, 2376, 20.837152, 22.789597)
+}, {
+"block": 54,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_54_0_6",
+"kind": &"building",
+"rect": Rect2(1942.7352, 2376, 20.579542, 24.979776)
+}, {
+"block": 54,
+"facing": 3.141592653589793,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_54_0_7",
+"kind": &"building",
+"rect": Rect2(1963.9148, 2376, 33.785194, 20.604534)
+}, {
+"block": 54,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_54_1_0",
+"kind": &"building",
+"rect": Rect2(1831.3, 2410.7869, 24.333689, 25.213055)
+}, {
+"block": 54,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_54_1_1",
+"kind": &"building",
+"rect": Rect2(1856.2336, 2413.481, 22.122576, 22.519045)
+}, {
+"block": 54,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_54_1_2",
+"kind": &"building",
+"rect": Rect2(1878.9563, 2410.7498, 20.779806, 25.250319)
+}, {
+"block": 54,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_54_1_3",
+"kind": &"building",
+"rect": Rect2(1900.336, 2413.0776, 20.010208, 22.922316)
+}, {
+"block": 54,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_54_1_4",
+"kind": &"building",
+"rect": Rect2(1920.9463, 2415.737, 17.259693, 20.262836)
+}, {
+"block": 54,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_54_1_5",
+"kind": &"building",
+"rect": Rect2(1938.806, 2411.5977, 16.278654, 24.402412)
+}, {
+"block": 54,
+"facing": 0.0,
+"floors_max": 6,
+"floors_min": 3,
+"id": &"b_54_1_6",
+"kind": &"building",
+"rect": Rect2(1955.6846, 2411.5908, 42.015373, 24.409204)
+}])
+cameras = Array[Dictionary]([{
+"fov_deg": 62.0,
+"id": &"south_station_entrance",
+"position": Vector3(1584, 6.5, 1800),
+"target": Vector3(1599, 1.5, 1781)
+}, {
+"fov_deg": 62.0,
+"id": &"south_grocery_corner",
+"position": Vector3(1518, 6, 1700),
+"target": Vector3(1532, 1.2, 1720)
+}, {
+"fov_deg": 62.0,
+"id": &"south_basketball_court",
+"position": Vector3(1420, 6, 1864),
+"target": Vector3(1420, 0.5, 1899)
+}, {
+"fov_deg": 62.0,
+"id": &"south_street_9",
+"position": Vector3(1490, 6, 2192),
+"target": Vector3(1455, 1.5, 2213)
+}, {
+"fov_deg": 62.0,
+"id": &"south_rail_bridge",
+"position": Vector3(1316, 5.5, 2046),
+"target": Vector3(1300, 1, 2021)
+}, {
+"fov_deg": 62.0,
+"id": &"south_tunnel_entrance",
+"position": Vector3(1790, 6, 1636),
+"target": Vector3(1760, 1, 1615)
+}])
+locations = Array[Dictionary]([{
+"id": &"loc_station_door",
+"position": Vector3(1599, 0, 1781.5),
+"provided_by": "district"
+}, {
+"id": &"loc_station_garage",
+"position": Vector3(1610, 0, 1732),
+"provided_by": "district"
+}, {
+"id": &"loc_station_staff_room",
+"position": Vector3(1588, 0, 1766),
+"provided_by": "station"
+}, {
+"id": &"loc_station_cells",
+"position": Vector3(1612, 0, 1758),
+"provided_by": "station"
+}, {
+"id": &"loc_station_basement",
+"position": Vector3(1600, 0, 1752),
+"provided_by": "station"
+}, {
+"id": &"loc_monitor_corner",
+"position": Vector3(1596, 0, 1772),
+"provided_by": "station"
+}, {
+"id": &"loc_grocery",
+"position": Vector3(1532, 0, 1718.5),
+"provided_by": "district"
+}, {
+"id": &"loc_grocery_inside",
+"position": Vector3(1532, 0, 1726),
+"provided_by": "district"
+}, {
+"id": &"loc_noam_home",
+"position": Vector3(1407, 0, 1966.5),
+"provided_by": "district"
+}, {
+"id": &"loc_warehouse_st9_back",
+"position": Vector3(1455, 0, 2256),
+"provided_by": "district"
+}, {
+"id": &"loc_fire_escape_st9",
+"position": Vector3(1446, 0, 2191.5),
+"provided_by": "district"
+}, {
+"id": &"loc_roof_st9",
+"position": Vector3(1451, 17.1, 2182),
+"provided_by": "district"
+}, {
+"id": &"loc_garage_st11",
+"position": Vector3(1325, 0, 2376.5),
+"provided_by": "district"
+}, {
+"id": &"loc_garage_st11_inside",
+"position": Vector3(1325, 0, 2388),
+"provided_by": "district"
+}, {
+"id": &"loc_court",
+"position": Vector3(1420, 0, 1900),
+"provided_by": "district"
+}, {
+"id": &"loc_club",
+"position": Vector3(1638, 0, 1781.5),
+"provided_by": "district"
+}, {
+"id": &"loc_tunnel_entrance",
+"position": Vector3(1760, 0, 1614),
+"provided_by": "district"
+}])
+elevated = Array[Dictionary]([{
+"from": Vector3(1300, 0, 1500),
+"to": Vector3(1300, 0, 2000)
+}, {
+"from": Vector3(1300, 0, 2000),
+"to": Vector3(1300, 0, 2500)
+}])

@@ -40,6 +40,11 @@ const DEMO_CUFF_STEP_S: float = 1.0 / 30.0
 
 var settings: SliceSettings
 var street: Stage0Street
+## The enterable station (station agent). Set before setup(): the tour rooms, the people and the weapons locker
+## are then the real rooms of StationBuilding; null = the old marked spots on the north sidewalk.
+var station: StationBuilding = null
+const SHALOM_NAME_KEY: String = "RADIO_NAME_SHALOM"
+var shalom: SlicePartner
 var player: PlayerController
 var rafi: SlicePartner
 var meir: SlicePartner
@@ -99,10 +104,17 @@ func _compute_places() -> void:
 		grocery_x = grocery.global_position.x
 		front_z = grocery.global_position.z
 	grocery_point = Vector3(grocery_x, 0.0, front_z + layout.sidewalk_width * 0.5)
+	_locations[LOC_GROCERY] = grocery_point
+	if station != null:
+		# The real station: start in the lobby facing Rafi; the tour goes through its rooms.
+		player_start = station.get_player_start()
+		_locations[LOC_STAFF_ROOM] = station.get_room_point(StationBuilding.ROOM_STAFF)
+		_locations[LOC_CELLS] = station.get_room_point(StationBuilding.ROOM_CELLS)
+		_locations[LOC_GARAGE] = station.get_room_point(StationBuilding.ROOM_GARAGE)
+		return
 	var start_pos: Vector3 = grocery_point + Vector3(settings.player_start_offset_x, 0.0, 0.0)
 	# Face west along the sidewalk, toward the grocery and the station spots.
 	player_start = Transform3D(Basis(Vector3.UP, PI * 0.5), start_pos)
-	_locations[LOC_GROCERY] = grocery_point
 	_locations[LOC_STAFF_ROOM] = sidewalk_point(settings.staff_room_x, 1.0)
 	_locations[LOC_CELLS] = sidewalk_point(settings.cells_x, 1.0)
 	_locations[LOC_GARAGE] = sidewalk_point(settings.garage_x, 1.0)
@@ -161,7 +173,8 @@ func _build_markers() -> void:
 			label.position.y = settings.marker_label_height_m
 			marker.add_child(label)
 		_markers[location_id] = marker
-	_build_station_label()
+	if station == null:
+		_build_station_label()
 
 
 ## A big "station" name over the stand-in rooms, so the player finds them from the grocery.
@@ -182,6 +195,9 @@ func _build_station_label() -> void:
 
 
 func _build_people() -> void:
+	if station != null:
+		_build_station_people()
+		return
 	rafi = _make_person(&"rafi", HumanLook.partner_rafi(), player_start.origin + settings.partner_start_offset)
 	rafi.follow_target = player
 	rafi.following = true
@@ -195,10 +211,32 @@ func _build_people() -> void:
 	buddy.face_point(garage + Vector3.BACK * 4.0)
 
 
-func _make_person(person_id: StringName, person_look: HumanLook, at: Vector3) -> SlicePartner:
+## People in the real station: Rafi in the lobby facing the officer, Meir in the staff room, Buddy in the
+## garage, Shalom behind his dispatch desk (no talk point in 0.1; his lines come over the radio).
+func _build_station_people() -> void:
+	rafi = _make_person(&"rafi", HumanLook.partner_rafi(), station.get_spot(StationBuilding.SPOT_RAFI))
+	rafi.face_point(player_start.origin)
+	rafi.follow_target = player
+	rafi.following = true
+	meir = _make_person(&"meir", HumanLook.partner_meir(), station.get_spot(StationBuilding.SPOT_MEIR))
+	meir.face_point(station.get_room_point(StationBuilding.ROOM_STAFF))
+	var buddy_rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	buddy_rng.seed = BUDDY_LOOK_SEED
+	buddy = _make_person(&"buddy", HumanLook.random_civilian(buddy_rng), station.get_spot(StationBuilding.SPOT_BUDDY))
+	buddy.face_point(station.get_room_point(StationBuilding.ROOM_GARAGE))
+	var shalom_rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	shalom_rng.seed = BUDDY_LOOK_SEED + 1
+	shalom = _make_person(&"shalom", HumanLook.police_officer(shalom_rng), station.get_spot(StationBuilding.SPOT_SHALOM),
+			SHALOM_NAME_KEY)
+	shalom.face_point(station.get_room_point(StationBuilding.ROOM_LOBBY))
+	shalom.talk_point.enabled = false
+
+
+func _make_person(person_id: StringName, person_look: HumanLook, at: Vector3, label_key: String = "") -> SlicePartner:
 	var person: SlicePartner = SlicePartner.new()
 	person.name = String(person_id).capitalize()
 	person.person_id = person_id
+	person.name_key = label_key
 	person.look = person_look
 	person.settings = settings
 	add_child(person)
@@ -208,6 +246,11 @@ func _make_person(person_id: StringName, person_look: HumanLook, at: Vector3) ->
 
 
 func _build_locker() -> void:
+	if station != null:
+		# The empty weapons locker in the station's armory.
+		locker = station.weapons_locker
+		locker.set_meta(META_MISSION_ID, LOCKER_ID)
+		return
 	var cells: Vector3 = sidewalk_point(settings.locker_x, 1.0)
 	var body: StaticBody3D = StaticBody3D.new()
 	body.name = "WeaponsLocker"
@@ -397,7 +440,10 @@ func _demo_do_step(step: MissionStep) -> void:
 					player.interaction_completed.emit(person.talk_point)
 		&"interact":
 			if step.target_id == LOCKER_ID:
-				_teleport_player(locker.global_position + Vector3(0.0, -1.0, -1.4))
+				if station != null:
+					_teleport_player(station.get_room_point(StationBuilding.ROOM_ARMORY))
+				else:
+					_teleport_player(locker.global_position + Vector3(0.0, -1.0, -1.4))
 				player.interaction_completed.emit(locker)
 			else:
 				MissionManager.report_event(&"interacted", step.target_id)

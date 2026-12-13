@@ -28,7 +28,13 @@ func _ready() -> void:
 	_apply()
 
 
+## When true the light keeps its phase (tests, cut-scenes).
+var hold_phase: bool = false
+
+
 func _process(delta: float) -> void:
+	if hold_phase:
+		return
 	_timer -= delta
 	if _timer <= 0.0:
 		_phase = (_phase + 1) % 6
@@ -50,6 +56,16 @@ func get_state(axis: int) -> int:
 		4:
 			z_state = LightState.YELLOW
 	return x_state if axis == StreetKit.AXIS_X else z_state
+
+
+## Jumps to [param phase] (0 X green, 1 X yellow, 2 all red, 3 Z green, 4 Z yellow, 5 all red).
+## [param hold] keeps it there until hold_phase is cleared.
+func force_phase(phase: int, hold: bool = false) -> void:
+	_phase = clampi(phase, 0, 5)
+	_timer = _phase_length(_phase)
+	hold_phase = hold
+	if is_inside_tree():
+		_apply()
 
 
 func is_go(axis: int) -> bool:

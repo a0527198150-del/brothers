@@ -16,6 +16,7 @@ const STREET_SCENE_PATH: String = "res://world/test/stage0_street.tscn"
 const PLAYER_SCENE_PATH: String = "res://actors/player/player.tscn"
 const POLICE_CAR_SCENE_PATH: String = "res://vehicles/police_car.tscn"
 const MAIN_MENU_SCENE_PATH: String = "res://ui/menus/main_menu.tscn"
+const PAUSE_MENU_SCENE: String = "res://ui/menus/pause_menu.tscn"
 const CAR_ID: StringName = &"police_car"
 const FAST_TIME_SCALE: float = 3.0
 const SHOT_SETTLE_FRAMES: int = 40
@@ -41,6 +42,11 @@ var player: PlayerController
 var car: PoliceCar
 var car_door: Interactable
 var director: Mission01Director
+## The enterable station on the north-west corner of Street 4 and Liberty Avenue (station agent).
+var station: StationBuilding
+var monitor_seat: StationMonitorSeat
+## The pause menu of the menus agent (Esc when the mouse is free / in the car); it pauses the tree.
+var pause_menu: PauseMenu
 var prompts: PromptsHud
 var radio_hud: RadioHud
 var tracker: MissionTracker
@@ -69,15 +75,24 @@ func _ready() -> void:
 	TimeWeather.set_clock_paused(false)
 	_build_world()
 	_build_ui()
+	_build_pause_menu()
 	director = Mission01Director.new()
 	director.name = "Mission01"
+	director.station = station
 	add_child(director)
 	director.setup(street, player, settings)
+	monitor_seat = StationMonitorSeat.new()
+	monitor_seat.name = "MonitorSeat"
+	monitor_seat.recapture_mouse = capture_mouse
+	add_child(monitor_seat)
+	monitor_seat.setup(station, player, self)
+	monitor_seat.sat_down.connect(_on_monitor_sat_down)
+	monitor_seat.stood_up.connect(_on_monitor_stood_up)
 	player.global_transform = director.player_start
 	player.set_facing_yaw(director.player_start.basis.get_euler().y)
 	director.demo_finished.connect(_on_demo_finished)
 	director.briefing_wanted.connect(_on_briefing_wanted)
-	# First look: the grocery front from the sidewalk.
+	# First look: Rafi in the lobby, the counter and the dispatch desk behind him.
 	player.set_view(START_VIEW_YAW, START_VIEW_PITCH)
 	MissionManager.register_player(player)
 	SaveSystem.autosave_enabled = enable_autosave and not auto_demo and _shot.is_empty()
@@ -116,6 +131,7 @@ func _build_world() -> void:
 	street.name = "Street"
 	street.debug_camera_enabled = false
 	add_child(street)
+	_build_station()
 	player = (load(PLAYER_SCENE_PATH) as PackedScene).instantiate() as PlayerController
 	player.name = "Player"
 	player.look = HumanLook.cadet()
@@ -136,6 +152,78 @@ func _build_world() -> void:
 	car.add_child(car_door)
 	player.vehicle_enter_requested.connect(_on_vehicle_enter_requested)
 	car.exit_requested.connect(_on_car_exit_requested)
+
+
+## The real station replaces the corner building(s) of the north-west block (front on Street 4, corner side on
+## Liberty Avenue): the plot is cleared (buildings, their occluders and collision boxes), then StationBuilding.
+func _build_station() -> void:
+	station = StationBuilding.new()
+	station.name = "Station"
+	var front: float = street.layout.half_road + street.layout.sidewalk_width
+	station.position = Vector3(-(front + StationBuilding.WIDTH * 0.5), 0.0, front)
+	station.rotation.y = PI
+	add_child(station)
+	clear_plot(street, station.get_footprint_world())
+
+
+## Removes the street's buildings (meshes, occluders, collision boxes) that stand on [param plot] (x / z).
+static func clear_plot(street_node: Stage0Street, plot: Rect2) -> int:
+	var holder: Node = street_node.get_node_or_null(^"Buildings")
+	if holder == null:
+		return 0
+	var removed_x: Array[Vector2] = []
+	for child: Node in holder.get_children():
+		var occ: OccluderInstance3D = child as OccluderInstance3D
+		if occ == null or not (occ.occluder is BoxOccluder3D):
+			continue
+		var size: Vector3 = (occ.occluder as BoxOccluder3D).size / Vector3(0.94, 0.96, 0.9)
+		var r: Rect2 = Rect2(Vector2(occ.position.x - size.x * 0.5, occ.position.z - size.z * 0.5), Vector2(size.x, size.z))
+		if r.intersects(plot):
+			removed_x.append(Vector2(r.position.x, r.end.x))
+			occ.queue_free()
+			holder.remove_child(occ)
+	var count: int = 0
+	for child: Node in holder.get_children():
+		var b: Node3D = child as Node3D
+		if b == null or not b.name.begins_with("Building"):
+			continue
+		for range_x: Vector2 in removed_x:
+			if b.position.x > range_x.x and b.position.x < range_x.y and signf(b.position.z) == signf(plot.get_center().y):
+				holder.remove_child(b)
+				b.queue_free()
+				count += 1
+				break
+	for child: Node in street_node.collision.get_children():
+		var cs: CollisionShape3D = child as CollisionShape3D
+		if cs == null or not (cs.shape is BoxShape3D):
+			continue
+		var p: Vector2 = Vector2(cs.position.x, cs.position.z)
+		if plot.grow(0.5).has_point(p) or _inside_any(p, removed_x, plot):
+			street_node.collision.remove_child(cs)
+			cs.queue_free()
+	return count
+
+
+static func _inside_any(p: Vector2, ranges: Array[Vector2], plot: Rect2) -> bool:
+	for r: Vector2 in ranges:
+		if p.x > r.x and p.x < r.y and p.y > plot.position.y and p.y < plot.end.y + 10.0:
+			return true
+	return false
+
+
+func _on_monitor_sat_down() -> void:
+	radio_hud.set_process_unhandled_input(false)
+
+
+func _on_monitor_stood_up() -> void:
+	radio_hud.set_process_unhandled_input(true)
+
+
+func _build_pause_menu() -> void:
+	pause_menu = (load(PAUSE_MENU_SCENE) as PackedScene).instantiate() as PauseMenu
+	pause_menu.handle_pause_action = false
+	add_child(pause_menu)
+	pause_menu.quit_to_menu_requested.connect(leave_to_menu)
 
 
 func _build_ui() -> void:
@@ -265,15 +353,25 @@ func _process(delta: float) -> void:
 		_shot_tick()
 
 
-## Esc / Menu: the first press frees a captured mouse (PlayerController does that), the next one goes back
-## to the main menu. While driving, or with a free mouse, one press goes back at once.
+## Esc / Menu: the first press frees a captured mouse (PlayerController does that), the next one opens the
+## pause menu (resume / save / load / settings / back to the main menu). While driving, or with a free mouse,
+## one press opens it at once. Not while sitting at the monitor wall (Esc stands up there).
 func _input(event: InputEvent) -> void:
 	if not event.is_action_pressed(&"pause") or briefing.visible or radio_hud.wheel.is_open:
+		return
+	# Esc while sitting at the monitor wall is the wall's "stand up" (wall_stand), not the pause / menu.
+	if monitor_seat != null and monitor_seat.blocks_pause():
+		return
+	# The open pause menu closes itself on Esc.
+	if pause_menu != null and pause_menu.is_open():
 		return
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not driving:
 		return
 	get_viewport().set_input_as_handled()
-	leave_to_menu()
+	if pause_menu != null:
+		pause_menu.open()
+	else:
+		leave_to_menu()
 
 
 ## Back to the main menu. A running mission is left (it stays available, partC) and the radio goes quiet,
@@ -342,6 +440,8 @@ func _stage_shot() -> bool:
 			player.set_view(atan2(-to_thief.x, -to_thief.z) + 0.9, -0.28)
 			player.hold_progressed.emit(cuff_ratio)
 			return true
+		"station_lobby", "station_monitors", "station_exterior":
+			return _stage_station_shot()
 		"driving":
 			if not driving:
 				_cooldown_s = 0.0
@@ -349,6 +449,49 @@ func _stage_shot() -> bool:
 				return false
 			car.set_drive_input(0.55, 0.0, 0.0, false)
 			return car.get_speed_kmh() > 25.0
+	return true
+
+
+## Station screenshots: a fixed eye-level camera (lobby, monitor corner, street front), the officer's input off,
+## and the graphics-level label in the corner.
+func _stage_station_shot() -> bool:
+	player.input_enabled = false
+	var view: Dictionary = station.get_lobby_view()
+	if _shot == "station_monitors":
+		# Staged as after mission 0.4 (the corner is handed out at its end); the officer stands by the chair.
+		if not MissionManager.completed_missions.has(&"m_0_4"):
+			MissionManager.completed_missions.append(&"m_0_4")
+		CameraSystem.claim_monitor_corner()
+		monitor_seat.refresh_unlocked()
+		player.global_position = station.to_global(StationBuilding.MONITOR_CHAIR_POS + Vector3(0.75, 0.05, 1.05))
+		player.set_facing_yaw(station.global_rotation.y - PI * 0.5)
+		view = station.get_monitor_view()
+	elif _shot == "station_exterior":
+		view = station.get_exterior_view()
+	var cam: Camera3D = Camera3D.new()
+	cam.name = "ShotCamera"
+	cam.fov = 62.0
+	cam.far = 600.0
+	add_child(cam)
+	var from: Vector3 = view["from"]
+	var to: Vector3 = view["to"]
+	cam.look_at_from_position(from, to, Vector3.UP)
+	cam.current = true
+	var layer: CanvasLayer = CanvasLayer.new()
+	layer.layer = 50
+	add_child(layer)
+	var label: Label = Label.new()
+	label.text = tr("STATION_SHOT_LABEL")
+	label.add_theme_font_size_override(&"font_size", 22)
+	label.add_theme_color_override(&"font_color", Color(1.0, 1.0, 1.0, 0.9))
+	label.add_theme_color_override(&"font_shadow_color", Color(0.0, 0.0, 0.0, 0.8))
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	layer.add_child(label)
+	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	label.offset_right = -24.0
+	label.offset_left = 24.0
+	label.offset_bottom = -14.0
 	return true
 
 

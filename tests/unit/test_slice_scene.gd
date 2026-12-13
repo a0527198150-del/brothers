@@ -67,8 +67,9 @@ func test_slice_builds_world_and_mission_props() -> void:
 	assert_not_null(slice.director.rafi, "Rafi")
 	assert_true(MissionManager.has_location(&"loc_grocery"), "grocery registered")
 	assert_true(MissionManager.has_location(&"loc_station_staff_room"), "staff room registered")
-	var grocery: Vector3 = MissionManager.get_location_position(&"loc_grocery")
-	assert_true(slice.player.global_position.distance_to(grocery) < 8.0, "player starts by the grocery")
+	# Station agent: a new game starts inside the station lobby, facing Rafi (was: by the grocery).
+	var lobby: Vector3 = slice.station.get_room_point(StationBuilding.ROOM_LOBBY)
+	assert_true(slice.player.global_position.distance_to(lobby) < 4.0, "player starts in the station lobby")
 	assert_true(slice.player.input_enabled, "player has input")
 	assert_false(slice.car.is_controlled(), "car parked")
 	assert_false(slice.director.thief.visible, "no thief in the street before the dispatcher's call")

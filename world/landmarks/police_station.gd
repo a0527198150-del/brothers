@@ -18,7 +18,9 @@ const SIGN_KEY: String = "WORLD_SIGN_POLICE_STATION"
 const STEP_TOP: float = 0.48
 
 
-static func build(node_name: String) -> Node3D:
+## [param open_entrance] (station agent): leave the doorway under the arch open (no door leaves, no door glass), for
+## the enterable station (StationBuilding builds the interior behind it). Default false = the closed facade as before.
+static func build(node_name: String, open_entrance: bool = false) -> Node3D:
 	var root: Node3D = Node3D.new()
 	root.name = node_name
 	var mb: WorldMeshBuilder = WorldMeshBuilder.new()
@@ -42,7 +44,7 @@ static func build(node_name: String) -> Node3D:
 	var gcol: Color = Color(0.5, 0.5, 1.0, 0.61)
 	_wall(mb, Vector3(-hw, 0.0, 0.0), Vector3(ex0, 0.0, 0.0), GROUND_H, Vector3.BACK, 3.0, 1.0, gcol)
 	_wall(mb, Vector3(ex1, 0.0, 0.0), Vector3(hw, 0.0, 0.0), GROUND_H, Vector3.BACK, 3.0, 1.0, gcol)
-	_entrance(mb, ex0, ex1, root)
+	_entrance(mb, ex0, ex1, root, open_entrance)
 	# Corner side (avenue) and the other sides.
 	var side_cols: float = 6.0
 	_wall(mb, Vector3(-hw, GROUND_H, -DEPTH), Vector3(-hw, GROUND_H, 0.0), top - GROUND_H, Vector3.LEFT,
@@ -115,7 +117,7 @@ static func _wall(mb: WorldMeshBuilder, a: Vector3, b: Vector3, height: float, n
 	BuildingKit._wall(mb, FACADE, a, b, height, normal, cols, rows, color)
 
 
-static func _entrance(mb: WorldMeshBuilder, ex0: float, ex1: float, root: Node3D) -> void:
+static func _entrance(mb: WorldMeshBuilder, ex0: float, ex1: float, root: Node3D, open_entrance: bool = false) -> void:
 	var plain: Color = Color(0.5, 0.5, 0.0, 0.37)
 	var hw_e: float = ENTRANCE_W * 0.5
 	var recess: float = 0.9
@@ -153,8 +155,9 @@ static func _entrance(mb: WorldMeshBuilder, ex0: float, ex1: float, root: Node3D
 				Vector3(sx * hw_e, ARCH_SPRING, -recess), Vector3(sx * hw_e, ARCH_SPRING, 0.0), Vector3(-sx, 0.0, 0.0))
 		mb.add_box(&"trim_stone", _at(Vector3(sx * (hw_e + 0.2), ARCH_SPRING * 0.5, 0.06)), Vector3(0.4, ARCH_SPRING, 0.14))
 	# Door wall inside the recess: double door, fanlight in the arch.
-	mb.add_quad_auto(&"door_wood", Vector3(-hw_e, STEP_TOP, -recess), Vector3(hw_e, STEP_TOP, -recess),
-			Vector3(hw_e, ARCH_SPRING, -recess), Vector3(-hw_e, ARCH_SPRING, -recess), Vector3.BACK)
+	if not open_entrance:
+		mb.add_quad_auto(&"door_wood", Vector3(-hw_e, STEP_TOP, -recess), Vector3(hw_e, STEP_TOP, -recess),
+				Vector3(hw_e, ARCH_SPRING, -recess), Vector3(-hw_e, ARCH_SPRING, -recess), Vector3.BACK)
 	for k: int in segs:
 		var a0: float = PI * float(k) / float(segs)
 		var a1: float = PI * float(k + 1) / float(segs)
@@ -163,8 +166,9 @@ static func _entrance(mb: WorldMeshBuilder, ex0: float, ex1: float, root: Node3D
 		var p1: Vector3 = c + Vector3(cos(a1), sin(a1), 0.0) * hw_e
 		var uvz: PackedVector2Array = PackedVector2Array([Vector2.ZERO, Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)])
 		mb.add_quad(&"shop_glass_lit", c, p0, p1, c, Vector3.BACK, uvz, uvz)
-	mb.add_box(&"shop_glass_lit", _at(Vector3(-0.42, 1.55, -recess + 0.03)), Vector3(0.5, 1.6, 0.02))
-	mb.add_box(&"shop_glass_lit", _at(Vector3(0.42, 1.55, -recess + 0.03)), Vector3(0.5, 1.6, 0.02))
+	if not open_entrance:
+		mb.add_box(&"shop_glass_lit", _at(Vector3(-0.42, 1.55, -recess + 0.03)), Vector3(0.5, 1.6, 0.02))
+		mb.add_box(&"shop_glass_lit", _at(Vector3(0.42, 1.55, -recess + 0.03)), Vector3(0.5, 1.6, 0.02))
 	mb.add_box(&"metal_dark", _at(Vector3(0.0, ARCH_SPRING + 0.02, -recess + 0.04)), Vector3(ENTRANCE_W, 0.1, 0.06))
 	mb.add_quad_auto(&"trim_stone", Vector3(-hw_e, STEP_TOP, 0.0), Vector3(hw_e, STEP_TOP, 0.0), Vector3(hw_e, STEP_TOP, -recess),
 			Vector3(-hw_e, STEP_TOP, -recess), Vector3.UP)

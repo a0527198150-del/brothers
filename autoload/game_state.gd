@@ -47,10 +47,15 @@ var render_scale: float = Constants.QUALITY_SCALE_3D[Constants.QUALITY_DEFAULT]
 var added_actions: Array[StringName] = []
 
 
+## Difficulty: 0 easy, 1 normal, 2 hard (filled from settings).
+var difficulty: int = 1
+
+
 func _ready() -> void:
 	TranslationServer.set_locale(Constants.GAME_LOCALE)
 	build_input_map()
 	apply_quality_level(quality_level)
+	GameSettings.boot.call_deferred(get_tree())
 
 
 func _input(event: InputEvent) -> void:

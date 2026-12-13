@@ -11,6 +11,7 @@ const NAME_FONT_SIZE: int = 56
 const NAME_PIXEL_SIZE: float = 0.0065
 const NAME_OUTLINE: int = 0
 const NAME_COLOR: Color = Color(1.0, 0.93, 0.7)
+const NAME_HIDE_CLOSER_THAN_M: float = 3.5
 
 ## Mission id of this person (&"rafi", &"meir", &"buddy").
 @export var person_id: StringName = &""
@@ -20,6 +21,8 @@ const NAME_COLOR: Color = Color(1.0, 0.93, 0.7)
 @export var look: HumanLook
 ## Shows the name above the head (from RadioSystem.get_speaker_name).
 @export var show_name: bool = true
+## Translation key of the name over the head; empty = the radio speaker name of person_id.
+@export var name_key: String = ""
 @export var settings: SliceSettings
 
 var model: HumanModel
@@ -60,7 +63,7 @@ func _ready() -> void:
 	if show_name and person_id != &"":
 		name_label = Label3D.new()
 		name_label.name = "Name"
-		name_label.text = RadioSystem.get_speaker_name(person_id)
+		name_label.text = tr(name_key) if not name_key.is_empty() else RadioSystem.get_speaker_name(person_id)
 		name_label.font = UIManager.get_font(&"ui_bold")
 		name_label.font_size = NAME_FONT_SIZE
 		name_label.pixel_size = NAME_PIXEL_SIZE
@@ -68,8 +71,10 @@ func _ready() -> void:
 		name_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		name_label.modulate = NAME_COLOR
 		name_label.outline_modulate = Color(0.0, 0.0, 0.0, 0.9)
-		# Names stay readable under awnings and behind posts.
-		name_label.no_depth_test = true
+		# Depth-tested (station agent): names no longer show through the station walls.
+		name_label.no_depth_test = false
+		# Hidden when the camera is right next to the person (no giant name across the screen indoors).
+		name_label.visibility_range_begin = NAME_HIDE_CLOSER_THAN_M
 		name_label.render_priority = 1
 		name_label.position = Vector3(0.0, look.height_m + 0.35, 0.0)
 		add_child(name_label)

@@ -1,0 +1,159 @@
+keys,he
+MENUS_SETTINGS_TITLE,הגדרות
+MENUS_TAB_GRAPHICS,גרפיקה
+MENUS_TAB_AUDIO,שמע
+MENUS_TAB_SUBTITLES,כתוביות ונגישות
+MENUS_TAB_CONTROLS,שליטה
+MENUS_TAB_GAME,משחק
+MENUS_TAB_VOICE,קול הקשר
+MENUS_DEFAULTS,ברירת מחדל
+MENUS_SETTINGS_HINT,מעבר בין לשוניות: LB / RB. חזרה: Esc / B.
+MENUS_QUALITY,איכות
+MENUS_QUALITY_AUTO,"אוטומטי, לפי בדיקת המחשב"
+MENUS_QUALITY_LOW,נמוך
+MENUS_QUALITY_MEDIUM,בינוני
+MENUS_QUALITY_HIGH,גבוה
+MENUS_RENDER_SCALE,קנה מידה של התמונה
+MENUS_SCALE_60,60%
+MENUS_SCALE_80,80%
+MENUS_SCALE_100,100%
+MENUS_SHADOWS,צללים
+MENUS_FPS_CAP,הגבלת פריימים
+MENUS_FPS_30,30
+MENUS_FPS_60,60
+MENUS_VSYNC,סנכרון אנכי
+MENUS_FULLSCREEN,מסך מלא
+MENUS_GRAPHICS_NOTE,"במחשב חלש, קנה המידה הוא הכלי הכי חזק: התמונה מצוירת קטנה יותר, והממשק נשאר חד."
+MENUS_VOLUME_MASTER,עוצמה ראשית
+MENUS_VOLUME_MUSIC,מוזיקה
+MENUS_VOLUME_SFX,אפקטים
+MENUS_VOLUME_RADIO,קשר
+MENUS_VOLUME_VOICE,דיבור
+MENUS_VOLUME_AMBIENCE,סביבה
+MENUS_SPEECH_SPEED,מהירות הדיבור בקשר
+MENUS_SPEECH_SLOW,איטי
+MENUS_SPEECH_NORMAL,רגיל
+MENUS_SPEECH_FAST,מהיר
+MENUS_SPEECH_SPEED_NOTE,"המהירות נקבעת בזמן הכנת הקולות, ולכן שינוי מכין אותם מחדש ברקע. בינתיים הקשר בכתוביות."
+MENUS_SUB_SIZE,גודל כתוביות
+MENUS_SUB_SIZE_SMALL,קטן
+MENUS_SUB_SIZE_MEDIUM,בינוני
+MENUS_SUB_SIZE_LARGE,גדול
+MENUS_SUB_SIZE_HUGE,ענק
+MENUS_SUB_BG,רקע כהה מאחורי הכתוביות
+MENUS_SUB_BG_OFF,כבוי
+MENUS_SUB_BG_HALF,חצי שקוף
+MENUS_SUB_BG_FULL,מלא
+MENUS_SUB_PREVIEW,"שלום: כאן המוקד. ניידת אחת, קיבלת?"
+MENUS_REDUCED_FLASHING,הפחתת הבהובים
+MENUS_REDUCED_FLASHING_NOTE,"אורות הסירנה, ברקים והבזקי אור מהבהבים לאט יותר ובעוצמה נמוכה יותר."
+MENUS_CAMERA_SHAKE,רעידות מצלמה
+MENUS_SHAKE_FULL,מלא
+MENUS_SHAKE_WEAK,חלש
+MENUS_SHAKE_OFF,כבוי
+MENUS_MOUSE_SENSITIVITY,רגישות עכבר
+MENUS_INVERT_Y,היפוך ציר אנכי
+MENUS_KEYS_HEADER,מקשים
+MENUS_KEYS_NOTE,לוחצים על המקש ברשימה ואז על המקש החדש. מקש Esc מבטל. בשלט הסידור קבוע.
+MENUS_KEYS_COL_ACTION,פעולה
+MENUS_KEYS_COL_KEYBOARD,מקלדת ועכבר
+MENUS_KEYS_COL_PAD,שלט
+MENUS_KEYS_RESET,להחזיר את כל המקשים לברירת המחדל
+MENUS_KEYS_RESET_DONE,המקשים חזרו לברירת המחדל.
+MENUS_KEY_CLASH,שים לב: המקש הזה משמש גם ל{action}. אפשר לבחור מקש אחר.
+MENUS_KEY_SAVED,המקש נשמר.
+MENUS_PRESS_KEY,לחץ מקש...
+MENUS_KEY_MOVE_FORWARD,הליכה קדימה
+MENUS_KEY_MOVE_BACK,הליכה אחורה
+MENUS_KEY_MOVE_LEFT,הליכה שמאלה
+MENUS_KEY_MOVE_RIGHT,הליכה ימינה
+MENUS_KEY_SPRINT,ריצה
+MENUS_KEY_JUMP,קפיצה וטיפוס
+MENUS_KEY_CROUCH,התכופפות
+MENUS_KEY_COVER,מחסה
+MENUS_KEY_AIM,כיוון
+MENUS_KEY_FIRE,ירי
+MENUS_KEY_RELOAD,טעינת נשק
+MENUS_KEY_INTERACT,פעולה
+MENUS_KEY_TAKEDOWN_CUFF,הפלה ואזיקה
+MENUS_KEY_SHOUT,צעקה
+MENUS_KEY_RADIO_WHEEL,גלגל קשר
+MENUS_KEY_MARK,סימון
+MENUS_KEY_RADIO_YES,אישור בקשה
+MENUS_KEY_RADIO_NO,דחיית בקשה
+MENUS_KEY_RADIO_LOG,יומן קשר
+MENUS_KEY_TABLET,טאבלט
+MENUS_KEY_MAP,מפה
+MENUS_KEY_EVIDENCE_CAMERA,מצלמת ראיות
+MENUS_KEY_FORENSIC,זיהוי פלילי
+MENUS_KEY_BINOCULARS,משקפת
+MENUS_KEY_FLASHLIGHT,פנס
+MENUS_KEY_SHOULDER_SWAP,החלפת כתף
+MENUS_KEY_SHOW_HUD,הצגת ממשק
+MENUS_KEY_FREE_TEXT,"כתיבה חופשית, רק עם אונליין"
+MENUS_KEY_PAUSE,תפריט
+MENUS_KEY_PHOTO_MODE,מצב צילום
+MENUS_KEY_THROTTLE,ברכב: גז
+MENUS_KEY_BRAKE,ברכב: בלם ורוורס
+MENUS_KEY_STEER_LEFT,ברכב: הגה שמאלה
+MENUS_KEY_STEER_RIGHT,ברכב: הגה ימינה
+MENUS_KEY_HANDBRAKE,ברכב: בלם יד
+MENUS_KEY_SIREN_TOGGLE,ברכב: סירנה ואורות
+MENUS_KEY_SIREN_TONE,ברכב: צליל סירנה
+MENUS_KEY_HORN,ברכב: צופר
+MENUS_KEY_PLATE_CHECK,ברכב: בדיקת לוחית
+MENUS_KEY_VEHICLE_CAMERA,ברכב: החלפת מצלמה
+MENUS_KEY_LOOK_BACK,ברכב: מבט לאחור
+MENUS_KEY_EXIT_VEHICLE,ברכב: יציאה מהרכב
+MENUS_DIFFICULTY,רמת קושי
+MENUS_DIFFICULTY_EASY,קל
+MENUS_DIFFICULTY_NORMAL,רגיל
+MENUS_DIFFICULTY_HARD,קשה
+MENUS_DIFFICULTY_EASY_HINT,"פחות נזק, חשודים מתעייפים מהר, יותר נקודות ביקורת. השותף מגיע להרים אותך תוך 60 שניות, ובית החולים בחינם."
+MENUS_DIFFICULTY_NORMAL_HINT,האיזון הרגיל של המשחק. השותף מגיע להרים אותך תוך 30 שניות.
+MENUS_DIFFICULTY_HARD_HINT,"חשודים מהירים ומדויקים יותר, פחות נקודות ביקורת. השותף מגיע תוך 15 שניות."
+MENUS_EASY_FULL_PAUSE,ברמה קלה: גלגל הקשר עוצר את המשחק
+MENUS_EASY_FULL_PAUSE_NOTE,"כשהאפשרות כבויה, או ברמה אחרת, המשחק רק מאט כשגלגל הקשר פתוח."
+MENUS_DIFFICULTY_NOTE,בכל הרמות מקבלים אותו XP ואותו כסף. אפשר לשנות את הרמה בכל רגע.
+MENUS_VOICE_STATUS,מצב קולות הקשר
+MENUS_VOICE_STATUS_READY,מוכנים
+MENUS_VOICE_STATUS_PREPARING,בהכנה ברקע
+MENUS_VOICE_STATUS_NO_HEBREW,לא נמצא קול עברי במחשב
+MENUS_VOICE_STATUS_FAILED,ההכנה לא הצליחה. יש כתוביות
+MENUS_VOICE_STATUS_NOT_WINDOWS,הכנת קולות אפשרית רק בווינדוס. יש כתוביות
+MENUS_VOICE_STATUS_NO_BANK,עוד לא פעיל בגרסה הזו. יש כתוביות
+MENUS_VOICE_STATUS_UNKNOWN,עוד לא נבדק
+MENUS_VOICE_NOTE,"בהפעלה הראשונה המשחק מכין את קולות הקשר מהקול העברי של ווינדוס. תמיד יש כתוביות, והמשחק שלם גם בלי קול."
+MENUS_VOICE_HOW_TO,איך מתקינים קול עברי
+MENUS_VOICE_HOW_TITLE,התקנת קול עברי בווינדוס
+MENUS_VOICE_HOW_1,פותחים את ההגדרות של ווינדוס: מקש ווינדוס יחד עם האות I.
+MENUS_VOICE_HOW_2,"בוחרים: זמן ושפה, ואחר כך: שפה ואזור."
+MENUS_VOICE_HOW_3,"מוסיפים שפה: עברית. אם יש אפשרות לסמן דיבור, מסמנים אותה."
+MENUS_VOICE_HOW_4,אם עברית כבר מותקנת: נכנסים לאפשרויות של עברית ומורידים את חבילת הדיבור.
+MENUS_VOICE_HOW_5,מפעילים מחדש את המחשב ואת המשחק. המשחק יכין את הקולות ברקע. בלי קול עברי הכל עובד עם כתוביות.
+MENUS_PAUSE_TITLE,המשחק עצור
+MENUS_PAUSE_RESUME,המשך
+MENUS_PAUSE_SAVE,שמירה
+MENUS_PAUSE_SAVE_BLOCKED,"אפשר לשמור רק בסיור חופשי, לא באמצע משימה."
+MENUS_PAUSE_LOAD,טעינה
+MENUS_PAUSE_SETTINGS,הגדרות
+MENUS_PAUSE_QUIT,יציאה לתפריט
+MENUS_PAUSE_QUIT_CONFIRM,לצאת לתפריט הראשי? מה שלא נשמר יאבד.
+MENUS_PAUSE_QUIT_YES,"כן, לצאת לתפריט"
+MENUS_SAVE_TITLE,שמירת משחק
+MENUS_LOAD_TITLE,טעינת משחק
+MENUS_SAVE_HINT,בוחרים מקום לשמירה. שמירה על מקום תפוס מחליפה את מה שהיה בו.
+MENUS_LOAD_HINT,"שתי שמירות אוטומטיות מתחלפות. מוצגת החדשה, ואם היא פגומה נטענת הקודמת."
+MENUS_SAVE_OVERWRITE_CONFIRM,להחליף את השמירה הזאת בשמירה חדשה? השמירה הקודמת תימחק.
+MENUS_LOAD_CONFIRM,לטעון את השמירה? מה שלא נשמר במשחק הנוכחי יאבד.
+MENUS_SAVE_DONE,המשחק נשמר.
+MENUS_SAVE_FAILED,השמירה לא הצליחה. נסה מקום אחר.
+MENUS_LOAD_FAILED,הטעינה לא הצליחה. השמירה פגומה או חדשה מדי.
+MENUS_SLOT_AUTOSAVE,שמירה אוטומטית
+MENUS_SLOT_MANUAL,שמירה {slot}
+MENUS_SLOT_PLAY_TIME,זמן משחק:
+MENUS_SLOT_DAY,יום
+MENUS_SLOT_CORRUPT,השמירה פגומה ואי אפשר לטעון אותה
+MENUS_SLOT_EMPTY,ריק
+MENUS_SLOT_SAVE_HERE,לשמור כאן
+MENUS_SLOT_LOAD,לטעון
