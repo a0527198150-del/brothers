@@ -1,7 +1,7 @@
 # מה נשאר לקלוד קוד (במחשב Windows של אלחנן)
 
 עודכן 13.12.2026. קראו קודם את `CLAUDE.md`, `docs/AGENT_BRIEF.md` ו-`docs/STATUS.md`.
-המאגר: `a0527198150-del/brothers-game`, ענף **`main`**. הענף `claude/project-thread-zviiuf` שמור ושווה ל-main.
+המאגר: `a0527198150-del/brothers` (לשעבר brothers-game), ענף **`main`**. הענף `claude/project-thread-zviiuf` שמור ושווה ל-main.
 כללי התוכן של CLAUDE.md §2 חלים על כל דבר כאן, במיוחד: דמויות של גברים ובנים בלבד.
 
 ## 0. אתר או הורדה חסומים
