@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DispatchCallType" format=3]
+
+[ext_resource type="Script" path="res://data/dispatch/dispatch_call_type.gd" id="1_dctyp"]
+
+[resource]
+script = ExtResource("1_dctyp")
+id = &"smuggling_handoff"
+name_key = "DISPATCH_TYPE_SMUGGLING_HANDOFF"
+announce_key = "DISPATCH_ANNOUNCE_SMUGGLING_HANDOFF"
+camera_what_key = "DISPATCH_WHAT_SMUGGLING_HANDOFF"
+detail_key = "DISPATCH_DETAIL_SMUGGLING_HANDOFF"
+xp_min = 150
+xp_max = 220
+money_min = 250
+money_max = 400
+suspects_min = 2
+suspects_max = 2
+suspect_type = &"gang_member"
+surrender_chance = 0.35
+armed_chance = 0.3
+armed_min_rank = 3
+min_rank = 2
+kid_call = false
+flee_on_arrival = false
+base_weight = 0.7
+time_weights = Array[float]([0.3, 0.8, 1.5, 0.9])
+tier_weights = Array[float]([1.0, 0.9, 0.6, 0.2, 0.0])
+time_limit_s = 240.0
+place_kinds = Array[StringName]([&"warehouse", &"yard", &"tunnel", &"garage"])
+partner_line_keys = Array[String](["DISPATCH_PARTNER_SMUGGLING_HANDOFF_1", "DISPATCH_PARTNER_SMUGGLING_HANDOFF_2"])
+partner_speakers = Array[StringName]([&"meir", &"rafi"])

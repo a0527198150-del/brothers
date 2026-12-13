@@ -32,7 +32,9 @@ const VOICE_STATUS_KEYS: Dictionary = {
 	&"ready": "MENUS_VOICE_STATUS_READY", &"preparing": "MENUS_VOICE_STATUS_PREPARING",
 	&"no_hebrew_voice": "MENUS_VOICE_STATUS_NO_HEBREW", &"failed": "MENUS_VOICE_STATUS_FAILED",
 	&"not_windows": "MENUS_VOICE_STATUS_NOT_WINDOWS", &"no_bank": "MENUS_VOICE_STATUS_NO_BANK",
+	&"disabled": "AUDIO_VOICE_STATUS_DISABLED",
 }
+const MUSIC_MODE_KEYS: Array[String] = ["AUDIO_MUSIC_MODE_ALL", "AUDIO_MUSIC_MODE_ACTION", "AUDIO_MUSIC_MODE_OFF"]
 ## Actions shown in the key list (partF §5): on foot, then in the car.
 const KEY_LIST_ACTIONS: Array[StringName] = [
 	&"move_forward", &"move_back", &"move_left", &"move_right", &"sprint", &"jump", &"crouch", &"cover",
@@ -77,6 +79,7 @@ var quality_option: OptionButton
 var scale_option: OptionButton
 var voice_status_label: Label
 var install_panel: PanelContainer
+var voice_progress_label: Label
 var subtitle_preview: Label
 var subtitle_preview_box: PanelContainer
 var key_note: Label
@@ -351,6 +354,8 @@ func _build_audio_tab(rows: VBoxContainer) -> void:
 	_add_option(rows, "MENUS_SPEECH_SPEED", SPEED_KEYS, settings.get_int(GameSettings.SECTION_AUDIO, "speech_speed"),
 			func(index: int) -> void: settings.set_value(GameSettings.SECTION_AUDIO, "speech_speed", index))
 	SettingsKit.add_note(rows, "MENUS_SPEECH_SPEED_NOTE")
+	_add_option(rows, "AUDIO_MUSIC_MODE", MUSIC_MODE_KEYS, settings.get_int(GameSettings.SECTION_AUDIO, "music_mode"),
+			func(index: int) -> void: settings.set_value(GameSettings.SECTION_AUDIO, "music_mode", index))
 
 
 func _build_subtitles_tab(rows: VBoxContainer) -> void:
@@ -432,6 +437,18 @@ func _build_voice_tab(rows: VBoxContainer) -> void:
 	_update_voice_status(AudioDirector.voice_status)
 	if not AudioDirector.voice_status_changed.is_connected(_update_voice_status):
 		AudioDirector.voice_status_changed.connect(_update_voice_status)
+	_add_check(rows, "AUDIO_VOICES_ON", settings.get_bool(GameSettings.SECTION_AUDIO, "voices"),
+			func(on: bool) -> void: settings.set_value(GameSettings.SECTION_AUDIO, "voices", on))
+	var progress_row: HBoxContainer = _row(rows, "AUDIO_VOICE_PROGRESS_LABEL")
+	voice_progress_label = SettingsKit.add_label(progress_row, "", SettingsKit.TEXT_SIZE)
+	voice_progress_label.custom_minimum_size = Vector2(CONTROL_WIDTH, 0.0)
+	if not AudioDirector.voice_progress.is_connected(_update_voice_progress):
+		AudioDirector.voice_progress.connect(_update_voice_progress)
+	var progress: Vector2i = AudioDirector.get_voice_progress()
+	_update_voice_progress(progress.x, progress.y)
+	var remake: Button = SettingsKit.add_button(rows, "AUDIO_VOICE_REMAKE", 0.0, 22)
+	remake.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	remake.pressed.connect(func() -> void: AudioDirector.regenerate_voices())
 	SettingsKit.add_note(rows, "MENUS_VOICE_NOTE")
 	var how: Button = SettingsKit.add_button(rows, "MENUS_VOICE_HOW_TO", 0.0, 22)
 	how.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -443,7 +460,8 @@ func _build_voice_tab(rows: VBoxContainer) -> void:
 	text_box.add_theme_constant_override(&"separation", 6)
 	install_panel.add_child(text_box)
 	SettingsKit.add_label(text_box, "MENUS_VOICE_HOW_TITLE", 24, &"ui_bold", SettingsKit.GOLD)
-	for key: String in ["MENUS_VOICE_HOW_1", "MENUS_VOICE_HOW_2", "MENUS_VOICE_HOW_3", "MENUS_VOICE_HOW_4", "MENUS_VOICE_HOW_5"]:
+	for key: String in ["MENUS_VOICE_HOW_1", "MENUS_VOICE_HOW_2", "MENUS_VOICE_HOW_3", "MENUS_VOICE_HOW_4", "MENUS_VOICE_HOW_5",
+			"AUDIO_VOICE_HOW_6", "AUDIO_VOICE_HOW_7"]:
 		var line: Label = SettingsKit.add_label(text_box, key, 20)
 		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
@@ -557,6 +575,12 @@ func _update_voice_status(status: StringName) -> void:
 	if voice_status_label == null:
 		return
 	voice_status_label.text = tr(StringName(str(VOICE_STATUS_KEYS.get(status, "MENUS_VOICE_STATUS_UNKNOWN"))))
+
+
+func _update_voice_progress(done: int, total: int) -> void:
+	if voice_progress_label == null:
+		return
+	voice_progress_label.text = tr(&"AUDIO_VOICE_PROGRESS").format({"done": done, "total": total}) if total > 0 else tr(&"AUDIO_VOICE_PROGRESS_NONE")
 
 
 func _toggle_install_help() -> void:

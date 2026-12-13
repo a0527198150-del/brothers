@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DispatchCallType" format=3]
+
+[ext_resource type="Script" path="res://data/dispatch/dispatch_call_type.gd" id="1_dctyp"]
+
+[resource]
+script = ExtResource("1_dctyp")
+id = &"illegal_weapon"
+name_key = "DISPATCH_TYPE_ILLEGAL_WEAPON"
+announce_key = "DISPATCH_ANNOUNCE_ILLEGAL_WEAPON"
+camera_what_key = "DISPATCH_WHAT_ILLEGAL_WEAPON"
+detail_key = "DISPATCH_DETAIL_ILLEGAL_WEAPON"
+xp_min = 150
+xp_max = 200
+money_min = 200
+money_max = 350
+suspects_min = 1
+suspects_max = 1
+suspect_type = &"armed_soldier"
+surrender_chance = 0.5
+armed_chance = 1.0
+armed_min_rank = 3
+min_rank = 3
+kid_call = false
+flee_on_arrival = false
+base_weight = 0.7
+time_weights = Array[float]([0.6, 1.0, 1.3, 0.5])
+tier_weights = Array[float]([1.0, 0.9, 0.6, 0.2, 0.0])
+time_limit_s = 240.0
+place_kinds = Array[StringName]([&"building", &"tunnel", &"yard"])
+partner_line_keys = Array[String](["DISPATCH_PARTNER_ILLEGAL_WEAPON_1", "DISPATCH_PARTNER_ILLEGAL_WEAPON_2"])
+partner_speakers = Array[StringName]([&"rafi", &"rafi"])

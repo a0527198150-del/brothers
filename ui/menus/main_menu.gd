@@ -5,7 +5,9 @@ extends Control
 
 const SCREEN_NAME: StringName = &"main_menu"
 const NEW_GAME_SCENE_PATH: String = "res://ui/menus/new_game.tscn"
-const SLICE_SCENE_PATH: String = "res://world/slice/slice_main.tscn"
+## The playable world (GameWorld.SCENE_PATH): "continue" loads the save, then opens it (GameWorld puts the
+## officer back from the save's world state).
+const GAME_WORLD_SCENE_PATH: String = "res://world/game/game_world.tscn"
 const BADGE_SVG_PATH: String = "res://icon.svg"
 const BADGE_SVG_SCALE: float = 1.6
 const BACKGROUND_SHADER_PATH: String = "res://ui/menus/menu_background.gdshader"
@@ -182,7 +184,7 @@ func _on_continue() -> void:
 	if slot_number < 0 or not SaveSystem.load_from_slot(slot_number):
 		status_label.text = tr(&"SLICE_MENU_LOAD_FAILED")
 		return
-	get_tree().change_scene_to_file(SLICE_SCENE_PATH)
+	get_tree().change_scene_to_file(GAME_WORLD_SCENE_PATH)
 
 
 func _on_hardware() -> void:

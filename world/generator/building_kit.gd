@@ -17,6 +17,16 @@ const DOOR_WIDTH: float = 1.1
 const DOOR_HEIGHT: float = 2.4
 const FIRE_ESCAPE_DEPTH: float = 1.25
 const RAIL_HEIGHT: float = 0.95
+## Window air conditioners: share of upper front windows that have one, and the unit's size.
+const AC_CHANCE: float = 0.1
+const AC_SIZE: Vector3 = Vector3(0.62, 0.4, 0.52)
+## Small balconies on buildings without a fire escape: share of upper front windows, depth.
+const BALCONY_CHANCE: float = 0.12
+const BALCONY_DEPTH: float = 0.85
+const BALCONY_WALL_HEIGHT: float = 0.95
+## Downpipe at one front corner (most buildings), with a hopper under the cornice.
+const DOWNPIPE_CHANCE: float = 0.7
+const DOWNPIPE_SIZE: float = 0.09
 
 
 ## Everything that describes one building. Fill it and call BuildingKit.build().
@@ -129,6 +139,14 @@ static func build(spec: Spec, node_name: String) -> Node3D:
 			var y_lintel: float = y_sill + spec.window_height * fh
 			mb.add_box(&"trim_stone", _at(Vector3(cx, y_sill - 0.05, 0.07)), Vector3(ww + 0.3, 0.1, 0.16))
 			mb.add_box(&"trim_stone", _at(Vector3(cx, y_lintel + 0.12, 0.04)), Vector3(ww + 0.36, 0.22, 0.1))
+	_window_units(mb, spec, cols, cell_w, upper)
+	if not (spec.has_fire_escape and upper >= 2):
+		_balconies(mb, spec, cols, cell_w, upper)
+	if _hash01(spec.random_value, -1, -1) < DOWNPIPE_CHANCE:
+		var px: float = (hw - 0.14) * (1.0 if spec.random_value > 0.5 else -1.0)
+		mb.add_box(&"metal_dark", _at(Vector3(px, top * 0.5, 0.07)), Vector3(DOWNPIPE_SIZE, top, DOWNPIPE_SIZE))
+		mb.add_box(&"metal_dark", _at(Vector3(px, top - 0.9, 0.09)), Vector3(0.2, 0.22, 0.16))
+		mb.add_box(&"metal_dark", _at(Vector3(px, 0.12, 0.16)), Vector3(0.14, 0.08, 0.26))
 	# Ground floor.
 	if spec.has_shop:
 		_shop_front(mb, spec, root)
@@ -145,6 +163,52 @@ static func build(spec: Spec, node_name: String) -> Node3D:
 	var mi: MeshInstance3D = mb.commit_instance("Mesh")
 	root.add_child(mi)
 	return root
+
+
+## Deterministic 0..1 value for window (floor [param f], column [param k]) of a building.
+static func _hash01(seed_value: float, f: int, k: int) -> float:
+	return fposmod(sin(float(f) * 12.9898 + float(k) * 78.233 + seed_value * 437.585) * 43758.5453, 1.0)
+
+
+## Window air conditioners on some upper front windows (not behind the fire escape).
+static func _window_units(mb: WorldMeshBuilder, spec: Spec, cols: int, cell_w: float, upper: int) -> void:
+	var hw: float = spec.width * 0.5
+	var fe0: int = clampi(spec.fire_escape_column, 0, maxi(cols - 2, 0))
+	var fe1: int = fe0 + (2 if cols >= 2 else 1)
+	var escape: bool = spec.has_fire_escape and upper >= 2
+	for f: int in upper:
+		for k: int in cols:
+			if escape and k >= fe0 and k < fe1:
+				continue
+			if _hash01(spec.random_value, f, k) >= AC_CHANCE:
+				continue
+			var cx: float = -hw + (float(k) + 0.5) * cell_w
+			var ww: float = cell_w * spec.window_width
+			var y_sill: float = spec.ground_floor_height + (float(f) + WINDOW_TOP_OFFSET) * spec.floor_height
+			var size: Vector3 = Vector3(minf(AC_SIZE.x, ww * 0.9), AC_SIZE.y, AC_SIZE.z)
+			mb.add_box(&"metal_grey", _at(Vector3(cx, y_sill + size.y * 0.5 + 0.02, size.z * 0.5 - 0.12)), size,
+					Color.WHITE, false)
+			mb.add_box(&"metal_dark", _at(Vector3(cx, y_sill - 0.06, size.z * 0.5 - 0.05)),
+					Vector3(size.x * 0.8, 0.04, size.z * 0.8))
+
+
+## Small balconies (stone slab, solid metal front and sides) under some upper front windows.
+static func _balconies(mb: WorldMeshBuilder, spec: Spec, cols: int, cell_w: float, upper: int) -> void:
+	var hw: float = spec.width * 0.5
+	for f: int in range(1, upper):
+		for k: int in cols:
+			if _hash01(spec.random_value + 0.37, f, k) >= BALCONY_CHANCE:
+				continue
+			var cx: float = -hw + (float(k) + 0.5) * cell_w
+			var bw: float = minf(cell_w * 0.78, cell_w * spec.window_width + 1.0)
+			var y: float = spec.ground_floor_height + float(f) * spec.floor_height + 0.02
+			var d: float = BALCONY_DEPTH
+			mb.add_box(&"trim_stone", _at(Vector3(cx, y, d * 0.5)), Vector3(bw + 0.1, 0.16, d), Color.WHITE, false)
+			var wy: float = y + 0.08 + BALCONY_WALL_HEIGHT * 0.5
+			mb.add_box(&"metal_dark", _at(Vector3(cx, wy, d - 0.03)), Vector3(bw, BALCONY_WALL_HEIGHT, 0.04))
+			for side: float in [-1.0, 1.0]:
+				mb.add_box(&"metal_dark", _at(Vector3(cx + side * (bw * 0.5 - 0.02), wy, d * 0.5)),
+						Vector3(0.04, BALCONY_WALL_HEIGHT, d))
 
 
 ## Box transform helper (translation only).

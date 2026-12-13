@@ -1,10 +1,12 @@
 extends Control
 ## New-game screen (CLAUDE.md §8 stage-1 list): the officer's first name (default SLICE_NEWGAME_DEFAULT_FIRST,
 ## Yosef Chaim) and family name (default SLICE_NEWGAME_DEFAULT_FAMILY, Sagi), stored in GameState; "start" resets the game systems to a new game and opens the
-## first playable slice. Same look as the menus (partF), right-to-left, keyboard and gamepad navigable.
+## playable world (GameWorld: the South Quarter, start in the station lobby). Same look as the menus (partF),
+## right-to-left, keyboard and gamepad navigable.
 
 const SCREEN_NAME: StringName = &"new_game"
-const SLICE_SCENE_PATH: String = "res://world/slice/slice_main.tscn"
+## The playable world (GameWorld.SCENE_PATH).
+const GAME_WORLD_SCENE_PATH: String = "res://world/game/game_world.tscn"
 const MAIN_MENU_SCENE_PATH: String = "res://ui/menus/main_menu.tscn"
 const BACKGROUND_SHADER_PATH: String = "res://ui/menus/menu_background.gdshader"
 const SILVER: Color = Color(0.753, 0.776, 0.808)
@@ -78,10 +80,10 @@ func get_family_name() -> String:
 	return text if not text.is_empty() else default_family_name()
 
 
-## Stores the names, resets every game system to a new game and opens the slice scene.
+## Stores the names, resets every game system to a new game and opens the playable world.
 func start_game() -> void:
 	apply_new_game(get_first_name(), get_family_name())
-	get_tree().change_scene_to_file(SLICE_SCENE_PATH)
+	get_tree().change_scene_to_file(GAME_WORLD_SCENE_PATH)
 
 
 ## New-game state: names in GameState, chapter 0, no flags, rank / money / crime / missions / radio from

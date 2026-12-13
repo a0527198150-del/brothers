@@ -9,6 +9,7 @@ salary_base = 500
 salary_per_rank = 150
 salary_period_days = 7
 salary_first_day = 7
+salary_mode = &"weekly"
 pay_hour = 8.0
 weekly_budget_per_rank = 500
 weekly_budget_after_mission = &"m_0_4"

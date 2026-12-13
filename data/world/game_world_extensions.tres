@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="GameWorldExtensions" format=3]
+
+[ext_resource type="Script" path="res://data/world/game_world_extensions.gd" id="1_gwext"]
+
+[resource]
+script = ExtResource("1_gwext")
+scenes = Array[String](["res://actors/officers/ai_world_link.tscn", "res://audio/world/audio_world_link.tscn", "res://missions/dispatch/dispatch_director.tscn", "res://ui/tablet/tablet.tscn", "res://ui/map/city_map.tscn"])

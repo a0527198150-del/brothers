@@ -2,8 +2,9 @@ class_name PoliceCarBuilder
 extends RefCounted
 ## Procedural look of the black-and-white American police sedan (partA: black-and-white cruisers).
 ## Car faces +Z, +X is the driver's (left) side, origin = ground under the middle of the car.
-## Black hood, fenders and trunk; white doors and roof; dark glass; push bar; roof light bar
-## (red on the driver side, blue on the passenger side); silver door badge drawn into a texture.
+## Rounded body panels (CarShapeBuilder): black hood, fenders and trunk; white doors and roof; tinted glass;
+## push bar; roof light bar (red on the driver side, blue on the passenger side); the silver police badge
+## (drawn into a texture) on both front doors and on the trunk; steel wheels with chrome hubcaps.
 ## The body mesh is cached and shared; every car gets its own materials (lights animate per car).
 
 const BODY_LENGTH_M: float = 5.3
@@ -17,13 +18,15 @@ const WHEEL_X: float = 0.8
 const WHEEL_FRONT_Z: float = 1.45
 const WHEEL_REAR_Z: float = -1.48
 const WHEEL_REST_Y: float = 0.36
+## Segments around the police car wheel (tire and hubcap).
+const WHEEL_SEGMENTS: int = 16
 const ARCH_RADIUS: float = 0.44
 const ARCH_STEPS: int = 9
 const WHEEL_WIDTH_M: float = 0.25
 const HUBCAP_RADIUS_M: float = 0.235
 const DOOR_FRONT_Z: Vector2 = Vector2(0.97, -0.16)
 const DOOR_REAR_Z: Vector2 = Vector2(-0.18, -1.0)
-const DOOR_Y: Vector2 = Vector2(0.4, 0.975)
+const DOOR_Y: Vector2 = Vector2(0.42, 0.915)
 const LIGHT_BAR_Y: float = 1.5
 const LIGHT_BAR_Z: float = -0.32
 const BAR_MODULE_X: Array[float] = [0.565, 0.345, 0.125, -0.125, -0.345, -0.565]
@@ -33,6 +36,14 @@ const TAILLIGHT_POS: Vector3 = Vector3(0.6, 0.8, -2.655)
 const BADGE_SIZE_PX: int = 128
 const BADGE_SIZE_M: float = 0.36
 const BADGE_POS: Vector3 = Vector3(0.0, 0.74, 0.5)
+## Trunk badge: centred on the rear panel between the tail lamps, facing back.
+const TRUNK_BADGE_SIZE_M: float = 0.2
+const TRUNK_BADGE_POS: Vector3 = Vector3(0.0, 0.815, -2.672)
+const BODY_EDGE_RADIUS: float = 0.075
+const GLASS_EDGE_RADIUS: float = 0.05
+const ROOF_EDGE_RADIUS: float = 0.04
+## The wheel arch dips a little below the axle so the sill sits lower than the wheel centre.
+const ARCH_EXTRA_RAD: float = 0.2
 const DOOR_TEXT_Y: float = 0.54
 ## Door text centre z per side, chosen so the door seam falls between the two words (the right-to-left
 ## text runs front-to-back on one side and back-to-front on the other).
@@ -43,7 +54,7 @@ const DOOR_TEXT_PIXEL_SIZE: float = 0.0021
 const DOOR_TEXT_COLOR: Color = Color(0.05, 0.07, 0.14)
 const COLOR_BLACK_PAINT: Color = Color(0.025, 0.026, 0.03)
 const COLOR_WHITE_PAINT: Color = Color(0.92, 0.93, 0.94)
-const COLOR_GLASS: Color = Color(0.09, 0.12, 0.16)
+const COLOR_GLASS: Color = Color(0.035, 0.05, 0.07)
 const COLOR_TRIM: Color = Color(0.018, 0.018, 0.02)
 const COLOR_CHROME: Color = Color(0.78, 0.79, 0.81)
 const COLOR_HEAD: Color = Color(1.0, 0.96, 0.86)
@@ -79,7 +90,9 @@ static func make_materials() -> Dictionary[StringName, StandardMaterial3D]:
 	var mats: Dictionary[StringName, StandardMaterial3D] = {}
 	mats[&"black"] = _paint(COLOR_BLACK_PAINT, 0.35, 0.22)
 	mats[&"white"] = _paint(COLOR_WHITE_PAINT, 0.05, 0.3)
-	mats[&"glass"] = _paint(COLOR_GLASS, 0.75, 0.06)
+	# Dielectric tinted glass: strong Fresnel reflections of the sky at grazing angles.
+	mats[&"glass"] = _paint(COLOR_GLASS, 0.0, 0.05)
+	mats[&"glass"].metallic_specular = 1.0
 	mats[&"trim"] = _paint(COLOR_TRIM, 0.0, 0.7)
 	mats[&"chrome"] = _paint(COLOR_CHROME, 0.9, 0.18)
 	mats[&"head"] = _light(COLOR_HEAD, COLOR_HEAD)
@@ -104,7 +117,7 @@ static func get_body_mesh(surface_ids: Array[StringName]) -> ArrayMesh:
 	var mesh: ArrayMesh = VehicleCache.get_value(CACHE_BODY)
 	if mesh == null:
 		var ids: Array[StringName] = []
-		mesh = _build_body(ids)
+		mesh = CarShapeBuilder.with_lods(_build_body(ids))
 		VehicleCache.set_value(CACHE_BODY, mesh)
 		VehicleCache.set_value(CACHE_BODY_IDS, ids)
 		surface_ids.assign(ids)
@@ -114,18 +127,17 @@ static func get_body_mesh(surface_ids: Array[StringName]) -> ArrayMesh:
 	return mesh
 
 
-## Shared wheel mesh (tire + silver hubcap), axis along X, centred on the wheel.
+## Shared wheel mesh (rounded tire + chrome hubcap on both faces), axis along X, centred on the wheel.
+## Surface 0 = tire (trim), surface 1 = hubcap (chrome).
 static func get_wheel_mesh() -> ArrayMesh:
 	var cached: ArrayMesh = VehicleCache.get_value(CACHE_WHEEL)
 	if cached != null:
 		return cached
 	var kit: VehicleMeshKit = VehicleMeshKit.new()
-	var axis_x: Basis = Basis(Vector3.BACK, PI * 0.5)
-	kit.add_cylinder(&"trim", WHEEL_REST_Y, WHEEL_WIDTH_M, Transform3D(axis_x, Vector3.ZERO), 22)
-	kit.add_cylinder(&"chrome", HUBCAP_RADIUS_M, WHEEL_WIDTH_M + 0.012, Transform3D(axis_x, Vector3.ZERO), 18)
-	kit.add_cylinder(&"trim", 0.05, WHEEL_WIDTH_M + 0.02, Transform3D(axis_x, Vector3.ZERO), 8)
+	CarShapeBuilder.add_wheel(kit, &"trim", &"chrome", Vector3.ZERO, 1.0, WHEEL_REST_Y, WHEEL_WIDTH_M,
+			HUBCAP_RADIUS_M / WHEEL_REST_Y, CarShapeBuilder.RimStyle.HUBCAP, true, WHEEL_SEGMENTS)
 	var ids: Array[StringName] = []
-	var mesh: ArrayMesh = kit.build({}, ids)
+	var mesh: ArrayMesh = CarShapeBuilder.with_lods(kit.build({}, ids))
 	VehicleCache.set_value(CACHE_WHEEL, mesh)
 	return mesh
 
@@ -243,7 +255,7 @@ static func _light(lens: Color, glow: Color) -> StandardMaterial3D:
 
 static func _arch(points: PackedVector2Array, centre_z: float) -> void:
 	for i: int in ARCH_STEPS + 1:
-		var a: float = PI - PI * float(i) / float(ARCH_STEPS)
+		var a: float = PI + ARCH_EXTRA_RAD - (PI + 2.0 * ARCH_EXTRA_RAD) * float(i) / float(ARCH_STEPS)
 		points.append(Vector2(centre_z + ARCH_RADIUS * cos(a), WHEEL_REST_Y + ARCH_RADIUS * sin(a)))
 
 
@@ -257,14 +269,20 @@ static func _build_body(surface_ids: Array[StringName]) -> ArrayMesh:
 		Vector2(-2.6, 0.36)])
 	_arch(lower, WHEEL_REAR_Z)
 	_arch(lower, WHEEL_FRONT_Z)
-	kit.add_profile(&"black", lower, BODY_HALF_WIDTH_BOTTOM, BODY_HALF_WIDTH_TOP)
-	# Greenhouse (dark glass) and white roof slab on top of it.
+	var liner: ArrayMesh = CarShapeBuilder.arch_liner(ARCH_RADIUS - 0.02, BODY_HALF_WIDTH_BOTTOM - 0.06)
+	for z: float in [WHEEL_FRONT_Z, WHEEL_REAR_Z]:
+		kit.append_mesh(&"trim", liner, Transform3D(Basis.IDENTITY, Vector3(0.0, WHEEL_REST_Y, z)))
+	kit.append_mesh(&"black", CarShapeBuilder.rounded_extrusion(lower, BODY_HALF_WIDTH_BOTTOM, BODY_HALF_WIDTH_TOP,
+			BODY_EDGE_RADIUS), Transform3D.IDENTITY)
+	# Greenhouse (tinted glass) and the white roof on top of it.
 	var glass: PackedVector2Array = PackedVector2Array([
-		Vector2(1.08, 0.97), Vector2(0.22, 1.4), Vector2(-0.95, 1.42), Vector2(-1.58, 0.97)])
-	kit.add_profile(&"glass", glass, GLASS_HALF_WIDTH_BOTTOM, GLASS_HALF_WIDTH_TOP)
+		Vector2(1.1, 0.93), Vector2(0.22, 1.4), Vector2(-0.95, 1.42), Vector2(-1.6, 0.93)])
+	kit.append_mesh(&"glass", CarShapeBuilder.rounded_extrusion(glass, GLASS_HALF_WIDTH_BOTTOM, GLASS_HALF_WIDTH_TOP,
+			GLASS_EDGE_RADIUS, 3, 1), Transform3D.IDENTITY)
 	var roof: PackedVector2Array = PackedVector2Array([
 		Vector2(0.3, 1.375), Vector2(0.2, 1.45), Vector2(-0.97, 1.465), Vector2(-1.08, 1.4)])
-	kit.add_profile(&"white", roof, 0.775, 0.745)
+	kit.append_mesh(&"white", CarShapeBuilder.rounded_extrusion(roof, 0.775, 0.745, ROOF_EDGE_RADIUS, 2, 1),
+			Transform3D.IDENTITY)
 	var tilt: float = side_tilt()
 	var glass_tilt: float = atan((GLASS_HALF_WIDTH_BOTTOM - GLASS_HALF_WIDTH_TOP) / (1.42 - 0.97))
 	for side: float in [1.0, -1.0]:
@@ -287,19 +305,28 @@ static func _build_body(surface_ids: Array[StringName]) -> ArrayMesh:
 		var glass_basis: Basis = Basis(Vector3.BACK, glass_tilt * side)
 		kit.add_box(&"trim", Vector3(0.02, 0.46, 0.1),
 			Transform3D(glass_basis, Vector3((GLASS_HALF_WIDTH_BOTTOM + GLASS_HALF_WIDTH_TOP) * 0.5 * side + 0.012 * side, 1.19, -0.17)))
-		kit.add_box(&"trim", Vector3(0.06, 0.12, 0.2), Transform3D(Basis.IDENTITY, Vector3(1.02 * side, 1.06, 0.9)))
-		kit.add_box(&"trim", Vector3(0.12, 0.04, 0.06), Transform3D(Basis.IDENTITY, Vector3(0.95 * side, 1.03, 0.92)))
-		# Lights: head (front), tail and reverse (rear).
-		kit.add_box(&"head", Vector3(0.42, 0.14, 0.04), Transform3D(Basis.IDENTITY, Vector3(HEADLIGHT_POS.x * side, HEADLIGHT_POS.y, HEADLIGHT_POS.z)))
-		kit.add_box(&"tail", Vector3(0.5, 0.17, 0.04), Transform3D(Basis.IDENTITY, Vector3(TAILLIGHT_POS.x * side, TAILLIGHT_POS.y, TAILLIGHT_POS.z)))
-		kit.add_box(&"reverse", Vector3(0.12, 0.08, 0.04), Transform3D(Basis.IDENTITY, Vector3(0.25 * side, 0.8, -2.66)))
+		kit.append_mesh(&"trim", CarShapeBuilder.rounded_box(Vector3(0.07, 0.12, 0.2), 0.035),
+				Transform3D(Basis.IDENTITY, Vector3(1.0 * side, 1.07, 0.9)))
+		kit.add_box(&"trim", Vector3(0.12, 0.04, 0.06), Transform3D(Basis.IDENTITY, Vector3(0.93 * side, 1.03, 0.92)))
+		# Lights: head (front), tail and reverse (rear), with chrome bezels.
+		var lamp_round: float = 0.03
+		kit.append_mesh(&"head", CarShapeBuilder.rounded_box(Vector3(0.42, 0.14, 0.06), lamp_round),
+				Transform3D(Basis.IDENTITY, Vector3(HEADLIGHT_POS.x * side, HEADLIGHT_POS.y, HEADLIGHT_POS.z)))
+		kit.append_mesh(&"chrome", CarShapeBuilder.rounded_box(Vector3(0.45, 0.17, 0.04), lamp_round),
+				Transform3D(Basis.IDENTITY, Vector3(HEADLIGHT_POS.x * side, HEADLIGHT_POS.y, HEADLIGHT_POS.z - 0.02)))
+		kit.append_mesh(&"tail", CarShapeBuilder.rounded_box(Vector3(0.5, 0.17, 0.06), lamp_round),
+				Transform3D(Basis.IDENTITY, Vector3(TAILLIGHT_POS.x * side, TAILLIGHT_POS.y, TAILLIGHT_POS.z)))
+		kit.append_mesh(&"reverse", CarShapeBuilder.rounded_box(Vector3(0.12, 0.08, 0.05), 0.02),
+				Transform3D(Basis.IDENTITY, Vector3(0.25 * side, 0.8, -2.655)))
 		# Push bar uprights and their mounts.
 		kit.add_box(&"trim", Vector3(0.07, 0.6, 0.07), Transform3D(Basis.IDENTITY, Vector3(0.36 * side, 0.63, 2.8)))
 		kit.add_box(&"trim", Vector3(0.06, 0.06, 0.16), Transform3D(Basis.IDENTITY, Vector3(0.36 * side, 0.45, 2.73)))
 	# Bumpers, grille, plates, push-bar crossbars.
-	kit.add_box(&"trim", Vector3(1.92, 0.2, 0.12), Transform3D(Basis.IDENTITY, Vector3(0.0, 0.46, 2.66)))
-	kit.add_box(&"trim", Vector3(1.92, 0.2, 0.12), Transform3D(Basis.IDENTITY, Vector3(0.0, 0.46, -2.66)))
-	kit.add_box(&"trim", Vector3(0.66, 0.15, 0.04), Transform3D(Basis.IDENTITY, Vector3(0.0, 0.7, 2.66)))
+	var bumper: ArrayMesh = CarShapeBuilder.rounded_box(Vector3(1.94, 0.21, 0.16), 0.06)
+	kit.append_mesh(&"trim", bumper, Transform3D(Basis.IDENTITY, Vector3(0.0, 0.46, 2.66)))
+	kit.append_mesh(&"trim", bumper, Transform3D(Basis.IDENTITY, Vector3(0.0, 0.46, -2.66)))
+	kit.append_mesh(&"trim", CarShapeBuilder.rounded_box(Vector3(0.66, 0.15, 0.05), 0.02),
+			Transform3D(Basis.IDENTITY, Vector3(0.0, 0.7, 2.66)))
 	kit.add_box(&"chrome", Vector3(0.7, 0.02, 0.045), Transform3D(Basis.IDENTITY, Vector3(0.0, 0.785, 2.655)))
 	kit.add_box(&"white", Vector3(0.5, 0.11, 0.015), Transform3D(Basis.IDENTITY, Vector3(0.0, 0.45, 2.725)))
 	kit.add_box(&"white", Vector3(0.5, 0.12, 0.015), Transform3D(Basis.IDENTITY, Vector3(0.0, 0.64, -2.675)))
@@ -309,15 +336,26 @@ static func _build_body(surface_ids: Array[StringName]) -> ArrayMesh:
 	kit.add_cylinder(&"trim", 0.065, 0.17, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(0.97, 1.1, 0.98)), 10)
 	kit.add_cylinder(&"chrome", 0.055, 0.02, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(0.97, 1.1, 1.07)), 10)
 	kit.add_cylinder(&"trim", 0.006, 0.7, Transform3D(Basis.IDENTITY, Vector3(0.0, 1.32, -2.1)), 4)
-	# Roof light bar: black base, red modules on the driver side, blue on the passenger side.
-	kit.add_box(&"trim", Vector3(1.38, 0.07, 0.3), Transform3D(Basis.IDENTITY, Vector3(0.0, LIGHT_BAR_Y, LIGHT_BAR_Z)))
+	# Roof light bar: rounded black base on two feet, chrome end caps, red modules on the driver side and
+	# blue on the passenger side.
+	kit.append_mesh(&"trim", CarShapeBuilder.rounded_box(Vector3(1.4, 0.07, 0.31), 0.03),
+			Transform3D(Basis.IDENTITY, Vector3(0.0, LIGHT_BAR_Y, LIGHT_BAR_Z)))
+	for side: float in [1.0, -1.0]:
+		kit.add_box(&"trim", Vector3(0.06, 0.06, 0.24), Transform3D(Basis.IDENTITY,
+				Vector3(0.62 * side, LIGHT_BAR_Y - 0.055, LIGHT_BAR_Z)))
+		kit.append_mesh(&"chrome", CarShapeBuilder.rounded_box(Vector3(0.05, 0.11, 0.28), 0.025),
+				Transform3D(Basis.IDENTITY, Vector3(0.69 * side, LIGHT_BAR_Y + 0.085, LIGHT_BAR_Z)))
+	var module: ArrayMesh = CarShapeBuilder.rounded_box(Vector3(0.205, 0.1, 0.27), 0.03)
 	for i: int in BAR_MODULE_X.size():
-		kit.add_box(BAR_MODULE_IDS[i], Vector3(0.205, 0.1, 0.27),
+		kit.append_mesh(BAR_MODULE_IDS[i], module,
 			Transform3D(Basis.IDENTITY, Vector3(BAR_MODULE_X[i], LIGHT_BAR_Y + 0.085, LIGHT_BAR_Z)))
-	# Door badges (one quad per side, front doors).
+	# Badges: one quad per front door and one on the trunk's rear panel.
 	var quad: QuadMesh = QuadMesh.new()
 	quad.size = Vector2(BADGE_SIZE_M, BADGE_SIZE_M)
 	for side: float in [1.0, -1.0]:
 		var basis: Basis = Basis(Vector3.BACK, tilt * side) * Basis(Vector3.UP, PI * 0.5 * side)
 		kit.append_mesh(&"badge", quad, Transform3D(basis, Vector3((side_x(BADGE_POS.y) + 0.016) * side, BADGE_POS.y, BADGE_POS.z)))
+	var trunk_quad: QuadMesh = QuadMesh.new()
+	trunk_quad.size = Vector2(TRUNK_BADGE_SIZE_M, TRUNK_BADGE_SIZE_M)
+	kit.append_mesh(&"badge", trunk_quad, Transform3D(Basis(Vector3.UP, PI), TRUNK_BADGE_POS))
 	return kit.build({}, surface_ids)

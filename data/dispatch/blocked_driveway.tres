@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DispatchCallType" format=3]
+
+[ext_resource type="Script" path="res://data/dispatch/dispatch_call_type.gd" id="1_dctyp"]
+
+[resource]
+script = ExtResource("1_dctyp")
+id = &"blocked_driveway"
+name_key = "DISPATCH_TYPE_BLOCKED_DRIVEWAY"
+announce_key = "DISPATCH_ANNOUNCE_BLOCKED_DRIVEWAY"
+camera_what_key = "DISPATCH_WHAT_BLOCKED_DRIVEWAY"
+detail_key = "DISPATCH_DETAIL_BLOCKED_DRIVEWAY"
+xp_min = 50
+xp_max = 50
+money_min = 100
+money_max = 100
+suspects_min = 0
+suspects_max = 0
+suspect_type = &"petty"
+surrender_chance = 1.0
+armed_chance = 0.0
+armed_min_rank = 3
+min_rank = 1
+kid_call = false
+flee_on_arrival = false
+base_weight = 0.5
+time_weights = Array[float]([1.0, 0.6, 0.2, 0.5])
+tier_weights = Array[float]([0.2, 0.3, 0.5, 1.0, 1.0])
+time_limit_s = 300.0
+place_kinds = Array[StringName]([&"building"])
+partner_line_keys = Array[String](["DISPATCH_PARTNER_BLOCKED_DRIVEWAY_1"])
+partner_speakers = Array[StringName]([&"rafi"])

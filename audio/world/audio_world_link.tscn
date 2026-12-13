@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://audio/world/audio_world_link.gd" id="1_link"]
+
+[node name="AudioWorldLink" type="Node"]
+script = ExtResource("1_link")

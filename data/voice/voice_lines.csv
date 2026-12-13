@@ -1,102 +1,322 @@
-line_id,text_key,speak_text,speaker
-dlg_m01_staff_room_1,DLG_M01_STAFF_ROOM_1,"זה חדר הצוות. פעם היו פה עשרים שוטרים. עכשיו יש אותי, את רפי ואת רעם.",meir
-dlg_m01_cells_1,DLG_M01_CELLS_1,תאי המעצר. ריקים כבר חֲמֵשׁ־עֶשְׂרֵה שנה. לפחות הם נקיים.,meir
-dlg_m01_buddy_1,DLG_M01_BUDDY_1,אתה הבן של שמעון? ברוך הבא. אני באדי.,buddy
-dlg_m01_buddy_2,DLG_M01_BUDDY_2,"המוסך שלי, והניידת הזקנה שלי. היא עוד תיסע – תן לי זמן.",buddy
-dlg_m01_rafi_1,DLG_M01_RAFI_1,רפי. אני עובר על התיקים הישנים.,rafi
-dlg_m01_rafi_2,DLG_M01_RAFI_2,אבא שלך כתב פה הכל בכתב יד. כדאי שתקרא.,rafi
-dlg_m01_meir_1,DLG_M01_MEIR_1,מאיר! וזה רעם. הוא לא נושך – רק את הרעים.,meir
-dlg_m01_meir_2,DLG_M01_MEIR_2,"בוא, אני אראה לך את ארון הנשק. תתכונן להפתעה.",meir
-dlg_m01_locker_1,DLG_M01_LOCKER_1,ריק. רק אבק.,meir
-dlg_m01_locker_2,DLG_M01_LOCKER_2,יש פה פתק: תודה – הַנָּחָשׁ.,rafi
-dlg_m01_locker_3,DLG_M01_LOCKER_3,הם לקחו לנו הכל. אפילו את האזיקים.,meir
-dlg_m01_call_1,DLG_M01_CALL_1,"נשר אחת, כאן מוֹקֵד. גנב במכולת של שָׁאוּל, רחוב שלוש! הוא בורח לכיוון מגרש הכדורסל. עֲבוֹר.",dispatch
-dlg_m01_call_2,DLG_M01_CALL_2,"זה שלך, חדש. רוץ! אני מגיע אחריך.",meir
-dlg_m01_chase_1,DLG_M01_CHASE_1,"נשר אחת, כאן נשר שתיים. הוא קופץ מעל הגדר של המגרש. אל תאבד אותו.",rafi
-dlg_m01_cuffs_1,DLG_M01_CUFFS_1,"הבאתי אזיקים ישנים מהבית. ככה, לאט. לא צריך נשק בשביל זה.",meir
-dlg_m01_water_yes_3,DLG_M01_WATER_YES_3,רחוב תשע. שמעתי.,rafi
-dlg_m01_water_no_2,DLG_M01_WATER_NO_2,בסדר. בתחנה יהיה לו זמן לחשוב.,meir
-dlg_m01_outro_1,DLG_M01_OUTRO_1,"נשר אחת, כאן מוֹקֵד. יום ראשון ומעצר ראשון. כל הכבוד. סוף.",dispatch
-dlg_m02_intro_1,DLG_M02_INTRO_1,"נשר אחת, כאן נשר שתיים. אני על הגג של השיכון מול המחסן ברחוב תשע. תעלה במדרגות החירום. בשקט.",rafi
-dlg_m02_binoculars_1,DLG_M02_BINOCULARS_1,"קח. המשקפת הפרטית שלי. ישנה, אבל רואה רחוק.",rafi
-dlg_m02_binoculars_2,DLG_M02_BINOCULARS_2,"תספור את השומרים: כמה בכניסה, כמה על הגג, ומתי הם מתחלפים. סמן כל אחד.",rafi
-dlg_m02_back_door_1,DLG_M02_BACK_DOOR_1,דלת אחורית עם מנעול ישן.,rafi
-dlg_m02_back_door_2,DLG_M02_BACK_DOOR_2,את זה אני פותח.,rafi
-dlg_m02_report_1,DLG_M02_REPORT_1,קִיבַּלְתִּי. רשמתי הכל. הלילה נכנסים.,rafi
-dlg_m02_outro_1,DLG_M02_OUTRO_1,"נשר אחת, כאן מוֹקֵד. רפי אומר שעבדת יפה על הגג. תנוחו – הלילה מתחילים.",dispatch
-dlg_m03_intro_1,DLG_M03_INTRO_1,"נשר אחת, כאן נשר שלוש. אני ורעם מאחורי המחסן, רפי איתנו. הולכים ברגל, בלי אורות.",meir
-dlg_m03_lock_1,DLG_M03_LOCK_1,"פתוח. תיכנס אחריי, לאט.",rafi
-dlg_m03_raam_1,DLG_M03_RAAM_1,רעם עוצר... הוא מריח מישהו מאחורי הארגזים.,meir
-dlg_m03_raam_2,DLG_M03_RAAM_2,יש שם שׁוֹמֵר שמסתתר. תיזהר.,meir
-dlg_m03_gear_1,DLG_M03_GEAR_1,"אקדחים, אלות, אזיקים, אפודים, מכשירי קשר... זה הציוד שלנו!",meir
-dlg_m03_gear_2,DLG_M03_GEAR_2,"רגע. מה זה? מדבקות של המחסן של המטה הראשי, עם תאריך.",meir
-dlg_m03_gear_3,DLG_M03_GEAR_3,זה אחרי שסגרו את התחנה.,meir
-dlg_m03_gear_4,DLG_M03_GEAR_4,מצלם את המדבקות ושותק,rafi
-dlg_m03_load_1,DLG_M03_LOAD_1,תעמיסו מהר. הטנדר הישן לא אוהב לחכות.,buddy
-dlg_m03_eddie_1,DLG_M03_EDDIE_1,רכב מגיע! פנסים!,meir
-dlg_m03_eddie_2,DLG_M03_EDDIE_2,"זה אדי ציפס וולש, מנהל המחסן. הוא ראה את הטנדר – הוא בורח.",rafi
-dlg_m03_eddie_3,DLG_M03_EDDIE_3,לא רודפים. הטנדר עמוס.,meir
-dlg_m03_eddie_4,DLG_M03_EDDIE_4,רשמתי את הלוחית.,rafi
-dlg_m03_outro_1,DLG_M03_OUTRO_1,"נשר אחת, כאן מוֹקֵד. הציוד חזר הביתה. מחר מדליקים את האורות. סוף.",dispatch
-dlg_m04_intro_1,DLG_M04_INTRO_1,"בוא למרתף. אם נחבר את לוח החשמל, התחנה תתעורר.",buddy
-dlg_m04_lights_1,DLG_M04_LIGHTS_1,הנה! קומה ראשונה... שנייה... שלישית!,buddy
-dlg_m04_lights_2,DLG_M04_LIGHTS_2,תסתכל החוצה – השלט בחזית דולק.,buddy
-dlg_m04_dispatch_1,DLG_M04_DISPATCH_1,כאן מוֹקֵד טרומדוור. התחנה בשידור.,dispatch
-dlg_m04_dispatch_2,DLG_M04_DISPATCH_2,"לכל היחידות: אחרי חֲמֵשׁ־עֶשְׂרֵה שנה, אנחנו חוזרים לעבודה.",dispatch
-dlg_m04_locker_1,DLG_M04_LOCKER_1,הציוד בארון. מה שמונפק לך נקבע לפי הדרגה. אל תדאג – עוד תעלה.,rafi
-dlg_m04_monitors_1,DLG_M04_MONITORS_1,"שב, נשר אחת. זה קיר המסכים. ארבע מצלמות עובדות כבר עכשיו: כניסת התחנה, פינת המכולת של שָׁאוּל, מגרש הכדורסל, ורחוב תשע ליד המחסן.",dispatch
-dlg_m04_monitors_2,DLG_M04_MONITORS_2,בוחרים מסך ומקרבים. מצלמות נוספות נקנה לפי שכונה.,dispatch
-dlg_m04_cruiser_1,DLG_M04_CRUISER_1,הזקנה מתניעה! שמעת את המנוע? היא שלך. תשמור עליה.,buddy
-dlg_m04_first_call_1,DLG_M04_FIRST_CALL_1,"נשר אחת, כאן מוֹקֵד. קריאה ראשונה: רכב חוסם כניסה ברחוב שש. אתה לוקח? עֲבוֹר.",dispatch
-dlg_m04_outro_1,DLG_M04_OUTRO_1,"מוֹקֵד לכל היחידות: הרובע הדרומי, אנחנו כאן.",dispatch
-dlg_m04_outro_2,DLG_M04_OUTRO_2,הַנָּחָשׁ יודע שחזרנו. פרק 1 מתחיל.,rafi
-dlg_m11_intro_1,DLG_M11_INTRO_1,"נשר אחת, כאן מוֹקֵד. תושב מרחוב אחת־עשרה מדווח על רעש של מכונות בלילה, מהמוסך הנטוש ליד כביש הטבעת. תבדוק? עֲבוֹר.",dispatch
-dlg_m11_kids_1,DLG_M11_KIDS_1,ילדי גרפיטי! הם בורחים הביתה.,meir
-dlg_m11_kids_2,DLG_M11_KIDS_2,תן להם ללכת. הם ילדים. נדבר עם גבריאל מהמועדון.,rafi
-dlg_m11_inside_1,DLG_M11_INSIDE_1,שלושה מבוגרים מפרקים רכב! משטרה!,meir
-dlg_m11_inside_2,DLG_M11_INSIDE_2,המנוע של הרכב המפורק עוד חַם. הם היו כאן לפני עשר דקות.,rafi
-dlg_m11_inside_3,DLG_M11_INSIDE_3,עקבות צמיגים טריים מובילים לסמטה.,rafi
-dlg_m11_chase_1,DLG_M11_CHASE_1,"נשר אחת, כאן נשר שלוש. אחד בורח ברכב המפורק! הגלגל השמאלי שלו מתנדנד – הוא לא יגיע רחוק.",meir
-dlg_m11_notebook_1,DLG_M11_NOTEBOOK_1,תראה מה מצאתי. מחברת שחורה.,rafi
-dlg_m11_notebook_2,DLG_M11_NOTEBOOK_2,"רשימה של חנויות ותשלומים. המכולת של שָׁאוּל כאן, ועוד הרבה.",rafi
-dlg_m11_outro_1,DLG_M11_OUTRO_1,"נשר אחת, כאן מוֹקֵד. שלושה עצורים ומחברת אחת. יום טוב לתחנה. סוף.",dispatch
-dlg_m12_intro_1,DLG_M12_INTRO_1,"נשר אחת, כאן מוֹקֵד. תבוא לפינת המוניטורים. יש לי משהו להראות לך.",dispatch
-dlg_m12_monitor_1,DLG_M12_MONITOR_1,"ביום חמישי שעבר, במצלמת פינת המכולת: שני גברים נכנסים לשאול ויוצאים אחרי דקה.",dispatch
-dlg_m12_monitor_2,DLG_M12_MONITOR_2,תסתכל על הראשון. זה אדי וולש – זה שברח לנו ליד המחסן.,dispatch
-dlg_m12_shaul_3,DLG_M12_SHAUL_3,השם שלך מופיע במחברת השחורה. זה מאשר את הטיפ.,rafi
-dlg_m12_plan_1,DLG_M12_PLAN_1,"התוכנית: אתה בפנים, בבגדים רגילים. אני עם מצלמה בחלון ממול.",rafi
-dlg_m12_plan_2,DLG_M12_PLAN_2,"אני ורעם בניידת לא מסומנת, מעבר לפינה של רחוב חמש.",meir
-dlg_m12_plan_3,DLG_M12_PLAN_3,ואני מול המסך בתחנה. אגיד לכם כשהם מתקרבים.,dispatch
-dlg_m12_plan_4,DLG_M12_PLAN_4,"וזכור: מחכים שהכסף המסומן יעבור ידיים. בלי כסף ביד, אין תיק.",rafi
-dlg_m12_coming_1,DLG_M12_COMING_1,"נשר אחת, הם בפינה. שניים. אחד גבוה עם מעיל ירוק. עֲבוֹר.",dispatch
-dlg_m12_alley_1,DLG_M12_ALLEY_1,השני בורח לסמטה! הוא פונה שמאלה...,dispatch
-dlg_m12_alley_2,DLG_M12_ALLEY_2,יצא מהתמונה. איבדתי אותו. לא נורא – את אדי יש לנו.,dispatch
-dlg_m12_money_1,DLG_M12_MONEY_1,הכסף המסומן אצלי. התיק נגד אדי וולש חזק.,rafi
-dlg_m12_outro_1,DLG_M12_OUTRO_1,"נשר אחת, כאן מוֹקֵד. שָׁאוּל התקשר. הוא אומר תודה – ושהוא יספר לנו כל מה שהוא שומע. סוף.",dispatch
-dlg_m13_intro_1,DLG_M13_INTRO_1,"נשר אחת, כאן מוֹקֵד. יש נער שעומד ליד דלת התחנה כבר רבע שעה ולא נכנס. אולי תצא אליו?",dispatch
-dlg_m13_outro_1,DLG_M13_OUTRO_1,"נשר אחת, כאן נשר שתיים. מעכשיו יגיעו דוחות קצרים בטאבלט. נועם ישמור על עצמו – ואנחנו נשמור עליו.",rafi
-radio_ack_onway,RADIO_ACK_ONWAY,"נשר אחת, קִיבַּלְתִּי, בדרך.",rafi
-radio_ack_coming,RADIO_ACK_COMING,"נשר אחת, קִיבַּלְתִּי, בא אליך.",rafi
-radio_ack_guarding,RADIO_ACK_GUARDING,"קִיבַּלְתִּי, שׁוֹמֵר על המקום.",rafi
-radio_ack_holding,RADIO_ACK_HOLDING,"קִיבַּלְתִּי, ממתין במקום.",rafi
-radio_ack_pursuing,RADIO_ACK_PURSUING,"קִיבַּלְתִּי, אני עליו.",rafi
-radio_ack_quiet_follow,RADIO_ACK_QUIET_FOLLOW,"קִיבַּלְתִּי. נשאר מאחור, בלי אורות.",rafi
-radio_ack_breach,RADIO_ACK_BREACH,דלת? בשביל זה יש לי כתף.,meir
-radio_ack_pick_lock,RADIO_ACK_PICK_LOCK,את זה אני פותח. תן לי כמה שניות.,rafi
-radio_ack_covering,RADIO_ACK_COVERING,מכסה אותך! תתקדם!,rafi
-radio_ack_wait_signal,RADIO_ACK_WAIT_SIGNAL,קִיבַּלְתִּי. לא זז עד הסימן שלך.,rafi
-radio_ack_neutralize,RADIO_ACK_NEUTRALIZE,קִיבַּלְתִּי. ניגש אליו בשקט.,rafi
-radio_ack_arrest,RADIO_ACK_ARREST,קִיבַּלְתִּי. ניגש לעצור אותו.,rafi
-radio_ack_distract,RADIO_ACK_DISTRACT,קִיבַּלְתִּי. עושה קצת רעש בצד.,rafi
-radio_ack_hold_fire,RADIO_ACK_HOLD_FIRE,קִיבַּלְתִּי. אף אחד לא יורה בלי פקודה.,rafi
-radio_ack_plate_check,RADIO_ACK_PLATE_CHECK,"נשר אחת, כאן מוֹקֵד. בודק את הלוחית, רגע.",dispatch
-radio_ack_return_patrol,RADIO_ACK_RETURN_PATROL,"קִיבַּלְתִּי, חוזר לסיור.",rafi
-radio_ack_return_station,RADIO_ACK_RETURN_STATION,"קִיבַּלְתִּי, חוזר לתחנה.",rafi
-radio_ack_thanks,RADIO_ACK_THANKS,"תודה, המפקד! ממשיכים.",rafi
-radio_ack_backup_sent,RADIO_ACK_BACKUP_SENT,קִיבַּלְתִּי. שולח תגבורת.,dispatch
-radio_ack_k9,RADIO_ACK_K9,"נשר אחת, כאן נשר שלוש. רעם ואני בדרך.",meir
-radio_ack_ambulance,RADIO_ACK_AMBULANCE,"נשר אחת, כאן מוֹקֵד. אמבולנס בדרך.",dispatch
-radio_ack_officer_down,RADIO_ACK_OFFICER_DOWN,כל היחידות: שוטר נפגע! אמבולנס יוצא.,dispatch
-radio_no_units,RADIO_NO_UNITS,"נשר אחת, כאן מוֹקֵד. אין לי יחידות פנויות. עֲבוֹר.",dispatch
-radio_ack_executing,RADIO_ACK_EXECUTING,"קִיבַּלְתִּי, מבצע.",rafi
-radio_ack_continue_patrol,RADIO_ACK_CONTINUE_PATROL,"קִיבַּלְתִּי, ממשיך בסיור.",rafi
+line_id,text_key,speak_text,speaker,speak_override
+player_shout_kneel,PLAYER_SHOUT_KNEEL,על הברכיים!,nesher_1,
+player_shout_police,PLAYER_SHOUT_POLICE,משטרה! לא לזוז!,nesher_1,
+dlg_m01_staff_room_1,DLG_M01_STAFF_ROOM_1,"זה חדר הצוות. פעם היו פה עשרים שוטרים. עכשיו יש אותי, את רפי ואת רעם.",meir,
+dlg_m01_cells_1,DLG_M01_CELLS_1,תאי המעצר. ריקים כבר חמש־עשרה שנה. לפחות הם נקיים.,meir,תאי המעצר. ריקים כבר חֲמֵשׁ־עֶשְׂרֵה שנה. לפחות הם נקיים.
+dlg_m01_buddy_1,DLG_M01_BUDDY_1,אתה הבן של שמעון? ברוך הבא. אני באדי.,buddy,
+dlg_m01_buddy_2,DLG_M01_BUDDY_2,"המוסך שלי, והניידת הזקנה שלי. היא עוד תיסע – תן לי זמן.",buddy,
+dlg_m01_rafi_1,DLG_M01_RAFI_1,רפי. אני עובר על התיקים הישנים.,rafi,
+dlg_m01_rafi_2,DLG_M01_RAFI_2,אבא שלך כתב פה הכל בכתב יד. כדאי שתקרא.,rafi,
+dlg_m01_meir_1,DLG_M01_MEIR_1,מאיר! וזה רעם. הוא לא נושך – רק את הרעים.,meir,
+dlg_m01_meir_2,DLG_M01_MEIR_2,"בוא, אני אראה לך את ארון הנשק. תתכונן להפתעה.",meir,
+dlg_m01_locker_1,DLG_M01_LOCKER_1,ריק. רק אבק.,meir,
+dlg_m01_locker_2,DLG_M01_LOCKER_2,יש פה פתק: תודה – הנחש.,rafi,יש פה פתק: תודה – הַנָּחָשׁ.
+dlg_m01_locker_3,DLG_M01_LOCKER_3,הם לקחו לנו הכל. אפילו את האזיקים.,meir,
+dlg_m01_call_1,DLG_M01_CALL_1,"נשר אחת, כאן מוֹקֵד. גנב במכולת של שאול, רחוב שלוש! הוא בורח לכיוון מגרש הכדורסל. עֲבוֹר.",dispatch,"נשר אחת, כאן מוֹקֵד. גנב במכולת של שָׁאוּל, רחוב שלוש! הוא בורח לכיוון מגרש הכדורסל. עֲבוֹר."
+dlg_m01_call_2,DLG_M01_CALL_2,"זה שלך, חדש. רוץ! אני מגיע אחריך.",meir,
+dlg_m01_chase_1,DLG_M01_CHASE_1,"נשר אחת, כאן נשר שתיים. הוא קופץ מעל הגדר של המגרש. אל תאבד אותו.",rafi,
+dlg_m01_cuffs_1,DLG_M01_CUFFS_1,"הבאתי אזיקים ישנים מהבית. ככה, לאט. לא צריך נשק בשביל זה.",meir,
+dlg_m01_water_yes_1,DLG_M01_WATER_YES_1,"תודה, אתם בסדר.",thief,
+dlg_m01_water_yes_2,DLG_M01_WATER_YES_2,תקשיבו. המחסן ברחוב תשע – הוא מלא בדברים של המשטרה.,thief,
+dlg_m01_water_yes_3,DLG_M01_WATER_YES_3,רחוב תשע. שמעתי.,rafi,
+dlg_m01_water_no_1,DLG_M01_WATER_NO_1,אני לא אומר כלום.,thief,
+dlg_m01_water_no_2,DLG_M01_WATER_NO_2,בסדר. בתחנה יהיה לו זמן לחשוב.,meir,
+dlg_m01_outro_1,DLG_M01_OUTRO_1,"נשר אחת, כאן מוֹקֵד. יום ראשון ומעצר ראשון. כל הכבוד. סוף.",dispatch,
+dlg_m02_intro_1,DLG_M02_INTRO_1,"נשר אחת, כאן נשר שתיים. אני על הגג של השיכון מול המחסן ברחוב תשע. תעלה במדרגות החירום. בשקט.",rafi,
+dlg_m02_binoculars_1,DLG_M02_BINOCULARS_1,"קח. המשקפת הפרטית שלי. ישנה, אבל רואה רחוק.",rafi,
+dlg_m02_binoculars_2,DLG_M02_BINOCULARS_2,"תספור את השומרים: כמה בכניסה, כמה על הגג, ומתי הם מתחלפים. סמן כל אחד.",rafi,
+dlg_m02_back_door_1,DLG_M02_BACK_DOOR_1,דלת אחורית עם מנעול ישן.,rafi,
+dlg_m02_back_door_2,DLG_M02_BACK_DOOR_2,את זה אני פותח.,rafi,
+dlg_m02_report_1,DLG_M02_REPORT_1,קיבלתי. רשמתי הכל. הלילה נכנסים.,rafi,קִיבַּלְתִּי. רשמתי הכל. הלילה נכנסים.
+dlg_m02_outro_1,DLG_M02_OUTRO_1,"נשר אחת, כאן מוֹקֵד. רפי אומר שעבדת יפה על הגג. תנוחו – הלילה מתחילים.",dispatch,
+dlg_m03_intro_1,DLG_M03_INTRO_1,"נשר אחת, כאן נשר שלוש. אני ורעם מאחורי המחסן, רפי איתנו. הולכים ברגל, בלי אורות.",meir,
+dlg_m03_lock_1,DLG_M03_LOCK_1,"פתוח. תיכנס אחריי, לאט.",rafi,
+dlg_m03_raam_1,DLG_M03_RAAM_1,"רעם עוצר, הוא מריח מישהו מאחורי הארגזים.",meir,רעם עוצר... הוא מריח מישהו מאחורי הארגזים.
+dlg_m03_raam_2,DLG_M03_RAAM_2,יש שם שומר שמסתתר. תיזהר.,meir,יש שם שׁוֹמֵר שמסתתר. תיזהר.
+dlg_m03_gear_1,DLG_M03_GEAR_1,"אקדחים, אלות, אזיקים, אפודים, מכשירי קשר, זה הציוד שלנו!",meir,"אקדחים, אלות, אזיקים, אפודים, מכשירי קשר... זה הציוד שלנו!"
+dlg_m03_gear_2,DLG_M03_GEAR_2,"רגע. מה זה? מדבקות של המחסן של המטה הראשי, עם תאריך.",meir,
+dlg_m03_gear_3,DLG_M03_GEAR_3,זה אחרי שסגרו את התחנה.,meir,
+dlg_m03_gear_4,DLG_M03_GEAR_4,מצלם את המדבקות ושותק,rafi,
+dlg_m03_load_1,DLG_M03_LOAD_1,תעמיסו מהר. הטנדר הישן לא אוהב לחכות.,buddy,
+dlg_m03_eddie_1,DLG_M03_EDDIE_1,רכב מגיע! פנסים!,meir,
+dlg_m03_eddie_2,DLG_M03_EDDIE_2,"זה אדי ציפס וולש, מנהל המחסן. הוא ראה את הטנדר – הוא בורח.",rafi,
+dlg_m03_eddie_3,DLG_M03_EDDIE_3,לא רודפים. הטנדר עמוס.,meir,
+dlg_m03_eddie_4,DLG_M03_EDDIE_4,רשמתי את הלוחית.,rafi,
+dlg_m03_outro_1,DLG_M03_OUTRO_1,"נשר אחת, כאן מוֹקֵד. הציוד חזר הביתה. מחר מדליקים את האורות. סוף.",dispatch,
+dlg_m04_intro_1,DLG_M04_INTRO_1,"בוא למרתף. אם נחבר את לוח החשמל, התחנה תתעורר.",buddy,
+dlg_m04_lights_1,DLG_M04_LIGHTS_1,"הנה! קומה ראשונה, שנייה, שלישית!",buddy,הנה! קומה ראשונה... שנייה... שלישית!
+dlg_m04_lights_2,DLG_M04_LIGHTS_2,תסתכל החוצה – השלט בחזית דולק.,buddy,
+dlg_m04_dispatch_1,DLG_M04_DISPATCH_1,כאן מוֹקֵד טרומדוור. התחנה בשידור.,dispatch,
+dlg_m04_dispatch_2,DLG_M04_DISPATCH_2,"לכל היחידות: אחרי חמש־עשרה שנה, אנחנו חוזרים לעבודה.",dispatch,"לכל היחידות: אחרי חֲמֵשׁ־עֶשְׂרֵה שנה, אנחנו חוזרים לעבודה."
+dlg_m04_locker_1,DLG_M04_LOCKER_1,הציוד בארון. מה שמונפק לך נקבע לפי הדרגה. אל תדאג – עוד תעלה.,rafi,
+dlg_m04_monitors_1,DLG_M04_MONITORS_1,"שב, נשר אחת. זה קיר המסכים. ארבע מצלמות עובדות כבר עכשיו: כניסת התחנה, פינת המכולת של שאול, מגרש הכדורסל, ורחוב תשע ליד המחסן.",dispatch,"שב, נשר אחת. זה קיר המסכים. ארבע מצלמות עובדות כבר עכשיו: כניסת התחנה, פינת המכולת של שָׁאוּל, מגרש הכדורסל, ורחוב תשע ליד המחסן."
+dlg_m04_monitors_2,DLG_M04_MONITORS_2,בוחרים מסך ומקרבים. מצלמות נוספות נקנה לפי שכונה.,dispatch,
+dlg_m04_cruiser_1,DLG_M04_CRUISER_1,הזקנה מתניעה! שמעת את המנוע? היא שלך. תשמור עליה.,buddy,
+dlg_m04_first_call_1,DLG_M04_FIRST_CALL_1,"נשר אחת, כאן מוֹקֵד. קריאה ראשונה: רכב חוסם כניסה ברחוב שש. אתה לוקח? עֲבוֹר.",dispatch,
+dlg_m04_outro_1,DLG_M04_OUTRO_1,"מוֹקֵד לכל היחידות: הרובע הדרומי, אנחנו כאן.",dispatch,
+dlg_m04_outro_2,DLG_M04_OUTRO_2,הנחש יודע שחזרנו. פרק 1 מתחיל.,rafi,הַנָּחָשׁ יודע שחזרנו. פרק 1 מתחיל.
+radio_ack_ambulance,RADIO_ACK_AMBULANCE,"נשר אחת, כאן מוֹקֵד. אמבולנס בדרך.",dispatch,
+radio_ack_backup_sent,RADIO_ACK_BACKUP_SENT,קיבלתי. שולח תגבורת.,dispatch,קִיבַּלְתִּי. שולח תגבורת.
+radio_ack_breach,RADIO_ACK_BREACH,דלת? בשביל זה יש לי כתף.,meir,
+radio_ack_k9,RADIO_ACK_K9,"נשר אחת, כאן נשר שלוש. רעם ואני בדרך.",meir,
+radio_ack_officer_down,RADIO_ACK_OFFICER_DOWN,כל היחידות: שוטר נפגע! אמבולנס יוצא.,dispatch,
+radio_ack_pick_lock,RADIO_ACK_PICK_LOCK,את זה אני פותח. תן לי כמה שניות.,rafi,
+radio_ack_plate_check,RADIO_ACK_PLATE_CHECK,"נשר אחת, כאן מוֹקֵד. בודק את הלוחית, רגע.",dispatch,
+radio_ack_quiet_follow,RADIO_ACK_QUIET_FOLLOW,"קיבלתי. נשאר מאחור, בלי אורות.",rafi,"קִיבַּלְתִּי. נשאר מאחור, בלי אורות."
+radio_no_units,RADIO_NO_UNITS,"נשר אחת, כאן מוֹקֵד. אין לי יחידות פנויות. עֲבוֹר.",dispatch,
+ai_kid_taken_to_club__meir,AI_KID_TAKEN_TO_CLUB,"זה ילד, בן שתים-עשרה בערך. אני לוקח אותו בחזרה למועדון לגבריאל.",meir,
+ai_kid_taken_to_club__rafi,AI_KID_TAKEN_TO_CLUB,"זה ילד, בן שתים-עשרה בערך. אני לוקח אותו בחזרה למועדון לגבריאל.",rafi,
+ai_kid_taken_to_club,AI_KID_TAKEN_TO_CLUB,"זה ילד, בן שתים-עשרה בערך. אני לוקח אותו בחזרה למועדון לגבריאל.",officer,
+ai_partner_at_station__meir,AI_PARTNER_AT_STATION,"נשר אחת, הגעתי לתחנה.",meir,
+ai_partner_at_station__rafi,AI_PARTNER_AT_STATION,"נשר אחת, הגעתי לתחנה.",rafi,
+ai_partner_at_station,AI_PARTNER_AT_STATION,"נשר אחת, הגעתי לתחנה.",officer,
+ai_partner_back__meir,AI_PARTNER_BACK,"אני בסדר, חוזר לעבודה.",meir,
+ai_partner_back__rafi,AI_PARTNER_BACK,"אני בסדר, חוזר לעבודה.",rafi,
+ai_partner_back,AI_PARTNER_BACK,"אני בסדר, חוזר לעבודה.",officer,
+ai_partner_building_clear__meir,AI_PARTNER_BUILDING_CLEAR,"נשר אחת, סרקתי מסביב לבניין. נקי.",meir,
+ai_partner_building_clear__rafi,AI_PARTNER_BUILDING_CLEAR,"נשר אחת, סרקתי מסביב לבניין. נקי.",rafi,
+ai_partner_building_clear,AI_PARTNER_BUILDING_CLEAR,"נשר אחת, סרקתי מסביב לבניין. נקי.",officer,
+ai_partner_chasing_alone__meir,AI_PARTNER_CHASING_ALONE,"הוא בורח, אני אחריו!",meir,
+ai_partner_chasing_alone__rafi,AI_PARTNER_CHASING_ALONE,"הוא בורח, אני אחריו!",rafi,
+ai_partner_chasing_alone,AI_PARTNER_CHASING_ALONE,"הוא בורח, אני אחריו!",officer,
+ai_partner_cuffed__meir,AI_PARTNER_CUFFED,"נשר אחת, החשוד אזוק.",meir,
+ai_partner_cuffed__rafi,AI_PARTNER_CUFFED,"נשר אחת, החשוד אזוק.",rafi,
+ai_partner_cuffed,AI_PARTNER_CUFFED,"נשר אחת, החשוד אזוק.",officer,
+ai_partner_door_breached__meir,AI_PARTNER_DOOR_BREACHED,"הדלת פתוחה, נכנסים.",meir,
+ai_partner_door_breached__rafi,AI_PARTNER_DOOR_BREACHED,"הדלת פתוחה, נכנסים.",rafi,
+ai_partner_door_breached,AI_PARTNER_DOOR_BREACHED,"הדלת פתוחה, נכנסים.",officer,
+ai_partner_guard_down__meir,AI_PARTNER_GUARD_DOWN,"נשר אחת, השומר מנוטרל ואזוק.",meir,
+ai_partner_guard_down__rafi,AI_PARTNER_GUARD_DOWN,"נשר אחת, השומר מנוטרל ואזוק.",rafi,
+ai_partner_guard_down,AI_PARTNER_GUARD_DOWN,"נשר אחת, השומר מנוטרל ואזוק.",officer,
+ai_partner_hit__meir,AI_PARTNER_HIT,"נפגעתי קל, אני בסדר. צריך רגע!",meir,
+ai_partner_hit__rafi,AI_PARTNER_HIT,"נפגעתי קל, אני בסדר. צריך רגע!",rafi,
+ai_partner_hit,AI_PARTNER_HIT,"נפגעתי קל, אני בסדר. צריך רגע!",officer,
+ai_partner_in_position__meir,AI_PARTNER_IN_POSITION,"נשר אחת, אני בעמדה.",meir,
+ai_partner_in_position__rafi,AI_PARTNER_IN_POSITION,"נשר אחת, אני בעמדה.",rafi,
+ai_partner_in_position,AI_PARTNER_IN_POSITION,"נשר אחת, אני בעמדה.",officer,
+ai_partner_lock_open__meir,AI_PARTNER_LOCK_OPEN,"המנעול פתוח, בשקט.",meir,
+ai_partner_lock_open__rafi,AI_PARTNER_LOCK_OPEN,"המנעול פתוח, בשקט.",rafi,
+ai_partner_lock_open,AI_PARTNER_LOCK_OPEN,"המנעול פתוח, בשקט.",officer,
+ai_partner_noise_made__meir,AI_PARTNER_NOISE_MADE,"עושה רעש בצד, הוא מסתכל אליי.",meir,
+ai_partner_noise_made__rafi,AI_PARTNER_NOISE_MADE,"עושה רעש בצד, הוא מסתכל אליי.",rafi,
+ai_partner_noise_made,AI_PARTNER_NOISE_MADE,"עושה רעש בצד, הוא מסתכל אליי.",officer,
+ai_partner_no_line_kids__meir,AI_PARTNER_NO_LINE_KIDS,"אין קו ירי, יש ילדים בקו. לא יורה!",meir,
+ai_partner_no_line_kids__rafi,AI_PARTNER_NO_LINE_KIDS,"אין קו ירי, יש ילדים בקו. לא יורה!",rafi,
+ai_partner_no_line_kids,AI_PARTNER_NO_LINE_KIDS,"אין קו ירי, יש ילדים בקו. לא יורה!",officer,
+ai_partner_no_line_people__meir,AI_PARTNER_NO_LINE_PEOPLE,"אין קו ירי, יש אנשים בקו.",meir,
+ai_partner_no_line_people__rafi,AI_PARTNER_NO_LINE_PEOPLE,"אין קו ירי, יש אנשים בקו.",rafi,
+ai_partner_no_line_people,AI_PARTNER_NO_LINE_PEOPLE,"אין קו ירי, יש אנשים בקו.",officer,
+ai_partner_on_patrol__meir,AI_PARTNER_ON_PATROL,חוזר לסיור שגרתי.,meir,
+ai_partner_on_patrol__rafi,AI_PARTNER_ON_PATROL,חוזר לסיור שגרתי.,rafi,
+ai_partner_on_patrol,AI_PARTNER_ON_PATROL,חוזר לסיור שגרתי.,officer,
+ai_partner_reviving__meir,AI_PARTNER_REVIVING,"אני איתך, נשר אחת! תחזיק מעמד, מרים אותך.",meir,
+ai_partner_reviving__rafi,AI_PARTNER_REVIVING,"אני איתך, נשר אחת! תחזיק מעמד, מרים אותך.",rafi,
+ai_partner_reviving,AI_PARTNER_REVIVING,"אני איתך, נשר אחת! תחזיק מעמד, מרים אותך.",officer,
+ai_partner_suspect_loaded__meir,AI_PARTNER_SUSPECT_LOADED,"נשר אחת, החשוד בניידת.",meir,
+ai_partner_suspect_loaded__rafi,AI_PARTNER_SUSPECT_LOADED,"נשר אחת, החשוד בניידת.",rafi,
+ai_partner_suspect_loaded,AI_PARTNER_SUSPECT_LOADED,"נשר אחת, החשוד בניידת.",officer,
+ai_partner_tailing__meir,AI_PARTNER_TAILING,"במעקב שקט, שומר מרחק.",meir,
+ai_partner_tailing__rafi,AI_PARTNER_TAILING,"במעקב שקט, שומר מרחק.",rafi,
+ai_partner_tailing,AI_PARTNER_TAILING,"במעקב שקט, שומר מרחק.",officer,
+ai_req_chase__meir,AI_REQ_CHASE,"נשר אחת, החשוד בורח! לרדוף אחריו? עֲבוֹר.",meir,
+ai_req_chase__rafi,AI_REQ_CHASE,"נשר אחת, החשוד בורח! לרדוף אחריו? עֲבוֹר.",rafi,
+ai_req_chase,AI_REQ_CHASE,"נשר אחת, החשוד בורח! לרדוף אחריו? עֲבוֹר.",officer,
+radio_ack_arrest__meir,RADIO_ACK_ARREST,קיבלתי. ניגש לעצור אותו.,meir,קִיבַּלְתִּי. ניגש לעצור אותו.
+radio_ack_arrest__rafi,RADIO_ACK_ARREST,קיבלתי. ניגש לעצור אותו.,rafi,קִיבַּלְתִּי. ניגש לעצור אותו.
+radio_ack_arrest,RADIO_ACK_ARREST,קיבלתי. ניגש לעצור אותו.,officer,קִיבַּלְתִּי. ניגש לעצור אותו.
+radio_ack_coming__meir,RADIO_ACK_COMING,"נשר אחת, קיבלתי, בא אליך.",meir,"נשר אחת, קִיבַּלְתִּי, בא אליך."
+radio_ack_coming__rafi,RADIO_ACK_COMING,"נשר אחת, קיבלתי, בא אליך.",rafi,"נשר אחת, קִיבַּלְתִּי, בא אליך."
+radio_ack_coming,RADIO_ACK_COMING,"נשר אחת, קיבלתי, בא אליך.",officer,"נשר אחת, קִיבַּלְתִּי, בא אליך."
+radio_ack_continue_patrol__meir,RADIO_ACK_CONTINUE_PATROL,"קיבלתי, ממשיך בסיור.",meir,"קִיבַּלְתִּי, ממשיך בסיור."
+radio_ack_continue_patrol__rafi,RADIO_ACK_CONTINUE_PATROL,"קיבלתי, ממשיך בסיור.",rafi,"קִיבַּלְתִּי, ממשיך בסיור."
+radio_ack_continue_patrol,RADIO_ACK_CONTINUE_PATROL,"קיבלתי, ממשיך בסיור.",officer,"קִיבַּלְתִּי, ממשיך בסיור."
+radio_ack_covering__meir,RADIO_ACK_COVERING,מכסה אותך! תתקדם!,meir,
+radio_ack_covering__rafi,RADIO_ACK_COVERING,מכסה אותך! תתקדם!,rafi,
+radio_ack_covering,RADIO_ACK_COVERING,מכסה אותך! תתקדם!,officer,
+radio_ack_distract__meir,RADIO_ACK_DISTRACT,קיבלתי. עושה קצת רעש בצד.,meir,קִיבַּלְתִּי. עושה קצת רעש בצד.
+radio_ack_distract__rafi,RADIO_ACK_DISTRACT,קיבלתי. עושה קצת רעש בצד.,rafi,קִיבַּלְתִּי. עושה קצת רעש בצד.
+radio_ack_distract,RADIO_ACK_DISTRACT,קיבלתי. עושה קצת רעש בצד.,officer,קִיבַּלְתִּי. עושה קצת רעש בצד.
+radio_ack_executing__meir,RADIO_ACK_EXECUTING,"קיבלתי, מבצע.",meir,"קִיבַּלְתִּי, מבצע."
+radio_ack_executing__rafi,RADIO_ACK_EXECUTING,"קיבלתי, מבצע.",rafi,"קִיבַּלְתִּי, מבצע."
+radio_ack_executing,RADIO_ACK_EXECUTING,"קיבלתי, מבצע.",officer,"קִיבַּלְתִּי, מבצע."
+radio_ack_guarding__meir,RADIO_ACK_GUARDING,"קיבלתי, שומר על המקום.",meir,"קִיבַּלְתִּי, שׁוֹמֵר על המקום."
+radio_ack_guarding__rafi,RADIO_ACK_GUARDING,"קיבלתי, שומר על המקום.",rafi,"קִיבַּלְתִּי, שׁוֹמֵר על המקום."
+radio_ack_guarding,RADIO_ACK_GUARDING,"קיבלתי, שומר על המקום.",officer,"קִיבַּלְתִּי, שׁוֹמֵר על המקום."
+radio_ack_holding__meir,RADIO_ACK_HOLDING,"קיבלתי, ממתין במקום.",meir,"קִיבַּלְתִּי, ממתין במקום."
+radio_ack_holding__rafi,RADIO_ACK_HOLDING,"קיבלתי, ממתין במקום.",rafi,"קִיבַּלְתִּי, ממתין במקום."
+radio_ack_holding,RADIO_ACK_HOLDING,"קיבלתי, ממתין במקום.",officer,"קִיבַּלְתִּי, ממתין במקום."
+radio_ack_hold_fire__meir,RADIO_ACK_HOLD_FIRE,קיבלתי. אף אחד לא יורה בלי פקודה.,meir,קִיבַּלְתִּי. אף אחד לא יורה בלי פקודה.
+radio_ack_hold_fire__rafi,RADIO_ACK_HOLD_FIRE,קיבלתי. אף אחד לא יורה בלי פקודה.,rafi,קִיבַּלְתִּי. אף אחד לא יורה בלי פקודה.
+radio_ack_hold_fire,RADIO_ACK_HOLD_FIRE,קיבלתי. אף אחד לא יורה בלי פקודה.,officer,קִיבַּלְתִּי. אף אחד לא יורה בלי פקודה.
+radio_ack_neutralize__meir,RADIO_ACK_NEUTRALIZE,קיבלתי. ניגש אליו בשקט.,meir,קִיבַּלְתִּי. ניגש אליו בשקט.
+radio_ack_neutralize__rafi,RADIO_ACK_NEUTRALIZE,קיבלתי. ניגש אליו בשקט.,rafi,קִיבַּלְתִּי. ניגש אליו בשקט.
+radio_ack_neutralize,RADIO_ACK_NEUTRALIZE,קיבלתי. ניגש אליו בשקט.,officer,קִיבַּלְתִּי. ניגש אליו בשקט.
+radio_ack_onway__meir,RADIO_ACK_ONWAY,"נשר אחת, קיבלתי, בדרך.",meir,"נשר אחת, קִיבַּלְתִּי, בדרך."
+radio_ack_onway__rafi,RADIO_ACK_ONWAY,"נשר אחת, קיבלתי, בדרך.",rafi,"נשר אחת, קִיבַּלְתִּי, בדרך."
+radio_ack_onway,RADIO_ACK_ONWAY,"נשר אחת, קיבלתי, בדרך.",officer,"נשר אחת, קִיבַּלְתִּי, בדרך."
+radio_ack_pursuing__meir,RADIO_ACK_PURSUING,"קיבלתי, אני עליו.",meir,"קִיבַּלְתִּי, אני עליו."
+radio_ack_pursuing__rafi,RADIO_ACK_PURSUING,"קיבלתי, אני עליו.",rafi,"קִיבַּלְתִּי, אני עליו."
+radio_ack_pursuing,RADIO_ACK_PURSUING,"קיבלתי, אני עליו.",officer,"קִיבַּלְתִּי, אני עליו."
+radio_ack_return_patrol__meir,RADIO_ACK_RETURN_PATROL,"קיבלתי, חוזר לסיור.",meir,"קִיבַּלְתִּי, חוזר לסיור."
+radio_ack_return_patrol__rafi,RADIO_ACK_RETURN_PATROL,"קיבלתי, חוזר לסיור.",rafi,"קִיבַּלְתִּי, חוזר לסיור."
+radio_ack_return_patrol,RADIO_ACK_RETURN_PATROL,"קיבלתי, חוזר לסיור.",officer,"קִיבַּלְתִּי, חוזר לסיור."
+radio_ack_return_station__meir,RADIO_ACK_RETURN_STATION,"קיבלתי, חוזר לתחנה.",meir,"קִיבַּלְתִּי, חוזר לתחנה."
+radio_ack_return_station__rafi,RADIO_ACK_RETURN_STATION,"קיבלתי, חוזר לתחנה.",rafi,"קִיבַּלְתִּי, חוזר לתחנה."
+radio_ack_return_station,RADIO_ACK_RETURN_STATION,"קיבלתי, חוזר לתחנה.",officer,"קִיבַּלְתִּי, חוזר לתחנה."
+radio_ack_thanks__meir,RADIO_ACK_THANKS,"תודה, המפקד! ממשיכים.",meir,
+radio_ack_thanks__rafi,RADIO_ACK_THANKS,"תודה, המפקד! ממשיכים.",rafi,
+radio_ack_thanks,RADIO_ACK_THANKS,"תודה, המפקד! ממשיכים.",officer,
+radio_ack_wait_signal__meir,RADIO_ACK_WAIT_SIGNAL,קיבלתי. לא זז עד הסימן שלך.,meir,קִיבַּלְתִּי. לא זז עד הסימן שלך.
+radio_ack_wait_signal__rafi,RADIO_ACK_WAIT_SIGNAL,קיבלתי. לא זז עד הסימן שלך.,rafi,קִיבַּלְתִּי. לא זז עד הסימן שלך.
+radio_ack_wait_signal,RADIO_ACK_WAIT_SIGNAL,קיבלתי. לא זז עד הסימן שלך.,officer,קִיבַּלְתִּי. לא זז עד הסימן שלך.
+dlg_m11_intro_1,DLG_M11_INTRO_1,"נשר אחת, כאן מוֹקֵד. תושב מרחוב אחת־עשרה מדווח על רעש של מכונות בלילה, מהמוסך הנטוש ליד כביש הטבעת. תבדוק? עֲבוֹר.",dispatch,
+dlg_m11_kids_1,DLG_M11_KIDS_1,ילדי גרפיטי! הם בורחים הביתה.,meir,
+dlg_m11_kids_2,DLG_M11_KIDS_2,תן להם ללכת. הם ילדים. נדבר עם גבריאל מהמועדון.,rafi,
+dlg_m11_inside_1,DLG_M11_INSIDE_1,שלושה מבוגרים מפרקים רכב! משטרה!,meir,
+dlg_m11_inside_2,DLG_M11_INSIDE_2,המנוע של הרכב המפורק עוד חם. הם היו כאן לפני עשר דקות.,rafi,המנוע של הרכב המפורק עוד חַם. הם היו כאן לפני עשר דקות.
+dlg_m11_inside_3,DLG_M11_INSIDE_3,עקבות צמיגים טריים מובילים לסמטה.,rafi,
+dlg_m11_chase_1,DLG_M11_CHASE_1,"נשר אחת, כאן נשר שלוש. אחד בורח ברכב המפורק! הגלגל השמאלי שלו מתנדנד – הוא לא יגיע רחוק.",meir,
+dlg_m11_notebook_1,DLG_M11_NOTEBOOK_1,תראה מה מצאתי. מחברת שחורה.,rafi,
+dlg_m11_notebook_2,DLG_M11_NOTEBOOK_2,"רשימה של חנויות ותשלומים. המכולת של שאול כאן, ועוד הרבה.",rafi,"רשימה של חנויות ותשלומים. המכולת של שָׁאוּל כאן, ועוד הרבה."
+dlg_m11_outro_1,DLG_M11_OUTRO_1,"נשר אחת, כאן מוֹקֵד. שלושה עצורים ומחברת אחת. יום טוב לתחנה. סוף.",dispatch,
+dlg_m12_intro_1,DLG_M12_INTRO_1,"נשר אחת, כאן מוֹקֵד. תבוא לפינת המוניטורים. יש לי משהו להראות לך.",dispatch,
+dlg_m12_monitor_1,DLG_M12_MONITOR_1,"ביום חמישי שעבר, במצלמת פינת המכולת: שני גברים נכנסים לשאול ויוצאים אחרי דקה.",dispatch,
+dlg_m12_monitor_2,DLG_M12_MONITOR_2,תסתכל על הראשון. זה אדי וולש – זה שברח לנו ליד המחסן.,dispatch,
+dlg_m12_shaul_1,DLG_M12_SHAUL_1,"בוא, נדבר במחסן האחורי. בשקט.",shaul,
+dlg_m12_shaul_2,DLG_M12_SHAUL_2,כל חמישי הם באים לקחת דמי חסות. מי שלא משלם – שוברים לו את החלון.,shaul,
+dlg_m12_shaul_3,DLG_M12_SHAUL_3,השם שלך מופיע במחברת השחורה. זה מאשר את הטיפ.,rafi,
+dlg_m12_plan_1,DLG_M12_PLAN_1,"התוכנית: אתה בפנים, בבגדים רגילים. אני עם מצלמה בחלון ממול.",rafi,
+dlg_m12_plan_2,DLG_M12_PLAN_2,"אני ורעם בניידת לא מסומנת, מעבר לפינה של רחוב חמש.",meir,
+dlg_m12_plan_3,DLG_M12_PLAN_3,ואני מול המסך בתחנה. אגיד לכם כשהם מתקרבים.,dispatch,
+dlg_m12_plan_4,DLG_M12_PLAN_4,"וזכור: מחכים שהכסף המסומן יעבור ידיים. בלי כסף ביד, אין תיק.",rafi,
+dlg_m12_coming_1,DLG_M12_COMING_1,"נשר אחת, הם בפינה. שניים. אחד גבוה עם מעיל ירוק. עֲבוֹר.",dispatch,
+dlg_m12_alley_1,DLG_M12_ALLEY_1,"השני בורח לסמטה! הוא פונה שמאלה,",dispatch,השני בורח לסמטה! הוא פונה שמאלה...
+dlg_m12_alley_2,DLG_M12_ALLEY_2,יצא מהתמונה. איבדתי אותו. לא נורא – את אדי יש לנו.,dispatch,
+dlg_m12_money_1,DLG_M12_MONEY_1,הכסף המסומן אצלי. התיק נגד אדי וולש חזק.,rafi,
+dlg_m12_outro_1,DLG_M12_OUTRO_1,"נשר אחת, כאן מוֹקֵד. שאול התקשר. הוא אומר תודה – ושהוא יספר לנו כל מה שהוא שומע. סוף.",dispatch,"נשר אחת, כאן מוֹקֵד. שָׁאוּל התקשר. הוא אומר תודה – ושהוא יספר לנו כל מה שהוא שומע. סוף."
+dlg_m13_intro_1,DLG_M13_INTRO_1,"נשר אחת, כאן מוֹקֵד. יש נער שעומד ליד דלת התחנה כבר רבע שעה ולא נכנס. אולי תצא אליו?",dispatch,
+dlg_m13_noam_1,DLG_M13_NOAM_1,אתה השוטר החדש? אני נועם.,noam,
+dlg_m13_noam_2,DLG_M13_NOAM_2,הגובים משאירים אופנועים בחצר של השיכון. אני מכיר כל קיצור דרך פה.,noam,
+dlg_m13_gavriel_1,DLG_M13_GAVRIEL_1,נועם! הנה אתה.,gavriel,
+dlg_m13_gavriel_2,DLG_M13_GAVRIEL_2,"אני גבריאל, המאמן מהמועדון. אם הוא רוצה לעזור – רק בזהירות, ורק אחרי שנדבר עם אבא שלו.",gavriel,
+dlg_m13_route_1,DLG_M13_ROUTE_1,"תלווה אותו הביתה ברגל, בדרך עוקפת. שאף אחד לא יקשר אותו לשוטרים.",gavriel,
+dlg_m13_father_1,DLG_M13_FATHER_1,אז אתה השוטר.,noam_father,
+dlg_m13_father_2,DLG_M13_FATHER_2,"אני מסכים, בתנאי אחד: רק ביום, רק מרחוק, ותמיד הביתה לפני החושך.",noam_father,
+dlg_m13_father_3,DLG_M13_FATHER_3,"אני מבטיח, אבא.",noam,
+dlg_m13_outro_1,DLG_M13_OUTRO_1,"נשר אחת, כאן נשר שתיים. מעכשיו יגיעו דוחות קצרים בטאבלט. נועם ישמור על עצמו – ואנחנו נשמור עליו.",rafi,
+dispatch_announce_blocked_driveway,DISPATCH_ANNOUNCE_BLOCKED_DRIVEWAY,"נשר אחת, כאן מוֹקֵד. תושב מדווח על רכב שחוסם לו את הכניסה לחניה.",dispatch,
+dispatch_partner_blocked_driveway_1,DISPATCH_PARTNER_BLOCKED_DRIVEWAY_1,קריאה ראשונה. בוא נראה לשכונה שהמשטרה חזרה.,rafi,
+dispatch_announce_shoplifting,DISPATCH_ANNOUNCE_SHOPLIFTING,"נשר אחת, כאן מוֹקֵד. בעל חנות מדווח על גניבה. החשוד עוד בסביבה.",dispatch,
+dispatch_partner_shoplifting_1,DISPATCH_PARTNER_SHOPLIFTING_1,"גנב חנויות בורח מהר. אם הוא רץ, אל תוותר עליו.",rafi,
+dispatch_partner_shoplifting_2,DISPATCH_PARTNER_SHOPLIFTING_2,תסתכל על הידיים שלו. מה שהוא לקח עוד אצלו.,meir,
+dispatch_announce_street_fight,DISPATCH_ANNOUNCE_STREET_FIGHT,"נשר אחת, כאן מוֹקֵד. דיווח על קטטה. שני בחורים מתקוטטים על המדרכה.",dispatch,
+dispatch_partner_street_fight_1,DISPATCH_PARTNER_STREET_FIGHT_1,"קטטה. קודם מפרידים, אחר כך שואלים מי התחיל.",meir,
+dispatch_partner_street_fight_2,DISPATCH_PARTNER_STREET_FIGHT_2,תצעק חזק. בקטטה אף אחד לא שומע בפעם הראשונה.,rafi,
+dispatch_announce_car_theft,DISPATCH_ANNOUNCE_CAR_THEFT,"נשר אחת, כאן מוֹקֵד. מישהו מנסה לפרוץ לרכב חונה.",dispatch,
+dispatch_partner_car_theft_1,DISPATCH_PARTNER_CAR_THEFT_1,גנבי רכב לא מחכים. סע מהר.,meir,
+dispatch_partner_car_theft_2,DISPATCH_PARTNER_CAR_THEFT_2,תתקרב מהצד. שלא יראה אותך מגיע.,rafi,
+dispatch_announce_burglary,DISPATCH_ANNOUNCE_BURGLARY,"נשר אחת, כאן מוֹקֵד. פריצה בזמן אמת. שכן שמע זכוכית נשברת.",dispatch,
+dispatch_partner_burglary_1,DISPATCH_PARTNER_BURGLARY_1,פריצה. נכנסים לאט ובודקים כל פינה.,rafi,
+dispatch_partner_burglary_2,DISPATCH_PARTNER_BURGLARY_2,"שקט עכשיו. אם הם ישמעו אותנו, הם יברחו.",meir,
+dispatch_announce_illegal_weapon,DISPATCH_ANNOUNCE_ILLEGAL_WEAPON,"נשר אחת, כאן מוֹקֵד. עובר אורח ראה אדם עם נשק מתחת למעיל. זהירות.",dispatch,
+dispatch_partner_illegal_weapon_1,DISPATCH_PARTNER_ILLEGAL_WEAPON_1,"נשק. לא מתקרבים בריצה. מדברים מרחוק, בקול ברור.",rafi,
+dispatch_partner_illegal_weapon_2,DISPATCH_PARTNER_ILLEGAL_WEAPON_2,קודם הידיים שלו בגלוי. רק אז מתקרבים.,rafi,
+dispatch_announce_counterfeit_sale,DISPATCH_ANNOUNCE_COUNTERFEIT_SALE,"נשר אחת, כאן מוֹקֵד. מוכרים סחורה מזויפת על המדרכה.",dispatch,
+dispatch_partner_counterfeit_sale_1,DISPATCH_PARTNER_COUNTERFEIT_SALE_1,סחורה מזויפת. מישהו גדול עומד מאחורי זה.,rafi,
+dispatch_partner_counterfeit_sale_2,DISPATCH_PARTNER_COUNTERFEIT_SALE_2,תשמור על הסחורה. זאת ראיה.,meir,
+dispatch_announce_smuggling_handoff,DISPATCH_ANNOUNCE_SMUGGLING_HANDOFF,"נשר אחת, כאן מוֹקֵד. דיווח על העברה של ארגזים חשודים מרכב לרכב.",dispatch,
+dispatch_partner_smuggling_handoff_1,DISPATCH_PARTNER_SMUGGLING_HANDOFF_1,"העברה בין רכבים. אם נגיע מהר, נתפוס את שניהם.",meir,
+dispatch_partner_smuggling_handoff_2,DISPATCH_PARTNER_SMUGGLING_HANDOFF_2,תסתכל על לוחיות הרישוי. נרשום אותן.,rafi,
+dispatch_announce_graffiti_kid,DISPATCH_ANNOUNCE_GRAFFITI_KID,"נשר אחת, כאן מוֹקֵד. ילד מרסס על קיר. לא עוצרים אותו, רק מדברים איתו.",dispatch,
+dispatch_partner_graffiti_kid_1,DISPATCH_PARTNER_GRAFFITI_KID_1,ילד עם ספריי. בלי צעקות ובלי אזיקים. רק מדברים.,rafi,
+dispatch_partner_graffiti_kid_2,DISPATCH_PARTNER_GRAFFITI_KID_2,תגיד לו שבמועדון יש קיר שמותר לצייר עליו.,meir,
+dispatch_announce_suspicious_vehicle,DISPATCH_ANNOUNCE_SUSPICIOUS_VEHICLE,"נשר אחת, כאן מוֹקֵד. רכב חשוד עומד כבר שעה עם המנוע דולק.",dispatch,
+dispatch_partner_suspicious_vehicle_1,DISPATCH_PARTNER_SUSPICIOUS_VEHICLE_1,"רכב חשוד. אולי זה כלום, אולי זה משהו. בודקים.",meir,
+dispatch_partner_suspicious_vehicle_2,DISPATCH_PARTNER_SUSPICIOUS_VEHICLE_2,"תתקרב מאחור, בצד של הנהג.",rafi,
+dispatch_announce_protection_money,DISPATCH_ANNOUNCE_PROTECTION_MONEY,"נשר אחת, כאן מוֹקֵד. בעל עסק מדווח ששני בריונים דורשים ממנו דמי חסות.",dispatch,
+dispatch_partner_protection_money_1,DISPATCH_PARTNER_PROTECTION_MONEY_1,דמי חסות. בעלי העסקים פה מפחדים כבר שנים. הגיע הזמן.,rafi,
+dispatch_partner_protection_money_2,DISPATCH_PARTNER_PROTECTION_MONEY_2,"אם נעצור אותם עכשיו, אולי בעל החנות יסכים לדבר.",meir,
+dispatch_announce_store_robbery,DISPATCH_ANNOUNCE_STORE_ROBBERY,"נשר אחת, כאן מוֹקֵד. שוד בחנות, עכשיו! ייתכן שהחשודים חמושים. זהירות.",dispatch,
+dispatch_partner_store_robbery_1,DISPATCH_PARTNER_STORE_ROBBERY_1,שוד. אל תיכנס בריצה. קודם מבינים איפה הם.,rafi,
+dispatch_partner_store_robbery_2,DISPATCH_PARTNER_STORE_ROBBERY_2,זהירות. קודם נותנים להם הזדמנות להיכנע.,meir,
+dispatch_at_street_1,DISPATCH_AT_STREET_1,בִּרְחוֹב אחת. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_at_street_2,DISPATCH_AT_STREET_2,בִּרְחוֹב שתיים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_at_street_3,DISPATCH_AT_STREET_3,בִּרְחוֹב שלוש. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_at_street_4,DISPATCH_AT_STREET_4,בִּרְחוֹב ארבע. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_at_street_5,DISPATCH_AT_STREET_5,בִּרְחוֹב חמש. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_at_street_6,DISPATCH_AT_STREET_6,בִּרְחוֹב שש. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_at_street_7,DISPATCH_AT_STREET_7,בִּרְחוֹב שבע. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_at_street_8,DISPATCH_AT_STREET_8,בִּרְחוֹב שמונה. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_at_street_9,DISPATCH_AT_STREET_9,בִּרְחוֹב תשע. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_at_street_10,DISPATCH_AT_STREET_10,בִּרְחוֹב עשר. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_at_street_11,DISPATCH_AT_STREET_11,בִּרְחוֹב אחת־עשרה. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_at_street_12,DISPATCH_AT_STREET_12,בִּרְחוֹב שתים־עשרה. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_at_ave_oaks,DISPATCH_AT_AVE_OAKS,בִּשדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_at_ave_cypress,DISPATCH_AT_AVE_CYPRESS,בִּשדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_at_ave_liberty,DISPATCH_AT_AVE_LIBERTY,בִּשדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_at_ave_cedars,DISPATCH_AT_AVE_CEDARS,בִּשדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_1_ave_oaks,DISPATCH_CORNER_STREET_1_AVE_OAKS,בְּפִנַּת רחוב אחת ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_1_ave_cypress,DISPATCH_CORNER_STREET_1_AVE_CYPRESS,בְּפִנַּת רחוב אחת ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_1_ave_liberty,DISPATCH_CORNER_STREET_1_AVE_LIBERTY,בְּפִנַּת רחוב אחת ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_1_ave_cedars,DISPATCH_CORNER_STREET_1_AVE_CEDARS,בְּפִנַּת רחוב אחת ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_2_ave_oaks,DISPATCH_CORNER_STREET_2_AVE_OAKS,בְּפִנַּת רחוב שתיים ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_2_ave_cypress,DISPATCH_CORNER_STREET_2_AVE_CYPRESS,בְּפִנַּת רחוב שתיים ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_2_ave_liberty,DISPATCH_CORNER_STREET_2_AVE_LIBERTY,בְּפִנַּת רחוב שתיים ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_2_ave_cedars,DISPATCH_CORNER_STREET_2_AVE_CEDARS,בְּפִנַּת רחוב שתיים ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_3_ave_oaks,DISPATCH_CORNER_STREET_3_AVE_OAKS,בְּפִנַּת רחוב שלוש ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_3_ave_cypress,DISPATCH_CORNER_STREET_3_AVE_CYPRESS,בְּפִנַּת רחוב שלוש ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_3_ave_liberty,DISPATCH_CORNER_STREET_3_AVE_LIBERTY,בְּפִנַּת רחוב שלוש ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_3_ave_cedars,DISPATCH_CORNER_STREET_3_AVE_CEDARS,בְּפִנַּת רחוב שלוש ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_4_ave_oaks,DISPATCH_CORNER_STREET_4_AVE_OAKS,בְּפִנַּת רחוב ארבע ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_4_ave_cypress,DISPATCH_CORNER_STREET_4_AVE_CYPRESS,בְּפִנַּת רחוב ארבע ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_4_ave_liberty,DISPATCH_CORNER_STREET_4_AVE_LIBERTY,בְּפִנַּת רחוב ארבע ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_4_ave_cedars,DISPATCH_CORNER_STREET_4_AVE_CEDARS,בְּפִנַּת רחוב ארבע ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_5_ave_oaks,DISPATCH_CORNER_STREET_5_AVE_OAKS,בְּפִנַּת רחוב חמש ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_5_ave_cypress,DISPATCH_CORNER_STREET_5_AVE_CYPRESS,בְּפִנַּת רחוב חמש ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_5_ave_liberty,DISPATCH_CORNER_STREET_5_AVE_LIBERTY,בְּפִנַּת רחוב חמש ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_5_ave_cedars,DISPATCH_CORNER_STREET_5_AVE_CEDARS,בְּפִנַּת רחוב חמש ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_6_ave_oaks,DISPATCH_CORNER_STREET_6_AVE_OAKS,בְּפִנַּת רחוב שש ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_6_ave_cypress,DISPATCH_CORNER_STREET_6_AVE_CYPRESS,בְּפִנַּת רחוב שש ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_6_ave_liberty,DISPATCH_CORNER_STREET_6_AVE_LIBERTY,בְּפִנַּת רחוב שש ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_6_ave_cedars,DISPATCH_CORNER_STREET_6_AVE_CEDARS,בְּפִנַּת רחוב שש ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_7_ave_oaks,DISPATCH_CORNER_STREET_7_AVE_OAKS,בְּפִנַּת רחוב שבע ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_7_ave_cypress,DISPATCH_CORNER_STREET_7_AVE_CYPRESS,בְּפִנַּת רחוב שבע ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_7_ave_liberty,DISPATCH_CORNER_STREET_7_AVE_LIBERTY,בְּפִנַּת רחוב שבע ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_7_ave_cedars,DISPATCH_CORNER_STREET_7_AVE_CEDARS,בְּפִנַּת רחוב שבע ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_8_ave_oaks,DISPATCH_CORNER_STREET_8_AVE_OAKS,בְּפִנַּת רחוב שמונה ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_8_ave_cypress,DISPATCH_CORNER_STREET_8_AVE_CYPRESS,בְּפִנַּת רחוב שמונה ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_8_ave_liberty,DISPATCH_CORNER_STREET_8_AVE_LIBERTY,בְּפִנַּת רחוב שמונה ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_8_ave_cedars,DISPATCH_CORNER_STREET_8_AVE_CEDARS,בְּפִנַּת רחוב שמונה ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_9_ave_oaks,DISPATCH_CORNER_STREET_9_AVE_OAKS,בְּפִנַּת רחוב תשע ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_9_ave_cypress,DISPATCH_CORNER_STREET_9_AVE_CYPRESS,בְּפִנַּת רחוב תשע ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_9_ave_liberty,DISPATCH_CORNER_STREET_9_AVE_LIBERTY,בְּפִנַּת רחוב תשע ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_9_ave_cedars,DISPATCH_CORNER_STREET_9_AVE_CEDARS,בְּפִנַּת רחוב תשע ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_10_ave_oaks,DISPATCH_CORNER_STREET_10_AVE_OAKS,בְּפִנַּת רחוב עשר ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_10_ave_cypress,DISPATCH_CORNER_STREET_10_AVE_CYPRESS,בְּפִנַּת רחוב עשר ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_10_ave_liberty,DISPATCH_CORNER_STREET_10_AVE_LIBERTY,בְּפִנַּת רחוב עשר ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_10_ave_cedars,DISPATCH_CORNER_STREET_10_AVE_CEDARS,בְּפִנַּת רחוב עשר ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_11_ave_oaks,DISPATCH_CORNER_STREET_11_AVE_OAKS,בְּפִנַּת רחוב אחת־עשרה ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_11_ave_cypress,DISPATCH_CORNER_STREET_11_AVE_CYPRESS,בְּפִנַּת רחוב אחת־עשרה ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_11_ave_liberty,DISPATCH_CORNER_STREET_11_AVE_LIBERTY,בְּפִנַּת רחוב אחת־עשרה ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_11_ave_cedars,DISPATCH_CORNER_STREET_11_AVE_CEDARS,בְּפִנַּת רחוב אחת־עשרה ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_12_ave_oaks,DISPATCH_CORNER_STREET_12_AVE_OAKS,בְּפִנַּת רחוב שתים־עשרה ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_12_ave_cypress,DISPATCH_CORNER_STREET_12_AVE_CYPRESS,בְּפִנַּת רחוב שתים־עשרה ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_12_ave_liberty,DISPATCH_CORNER_STREET_12_AVE_LIBERTY,בְּפִנַּת רחוב שתים־עשרה ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_corner_street_12_ave_cedars,DISPATCH_CORNER_STREET_12_AVE_CEDARS,בְּפִנַּת רחוב שתים־עשרה ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch,
+dispatch_player_accept,DISPATCH_PLAYER_ACCEPT,"כאן נשר אחת. לוקח, בדרך.",nesher_1,
+dispatch_decline_ack,DISPATCH_DECLINE_ACK,"קיבלתי, נשר אחת. אעביר את זה לניידת אחרת.",dispatch,
+dispatch_call_gone,DISPATCH_CALL_GONE,"נשר אחת, הקריאה הזאת כבר נסגרה. תודה.",dispatch,
+dispatch_player_on_scene,DISPATCH_PLAYER_ON_SCENE,כאן נשר אחת. הגעתי למקום.,nesher_1,
+dispatch_transport_offer,DISPATCH_TRANSPORT_OFFER,"נשר אחת, יפה. תביא את העצורים לתחנה בעצמך, או שניידת אחרת תאסוף אותם.",dispatch,
+dispatch_transport_other_unit,DISPATCH_TRANSPORT_OTHER_UNIT,"קיבלתי. ניידת אחרת אוספת את העצורים. תודה, נשר אחת.",dispatch,
+dispatch_player_transport,DISPATCH_PLAYER_TRANSPORT,"כאן נשר אחת. העצורים אצלי, בדרך לתחנה.",nesher_1,
+dispatch_tutorial_again,DISPATCH_TUTORIAL_AGAIN,"נשר אחת, הרכב ברחוב שש עדיין חוסם את הכניסה. אתה לוקח? עֲבוֹר.",dispatch,
+dispatch_result_clean,DISPATCH_RESULT_CLEAN,"עבודה נקייה, נשר אחת. כל הכבוד. סוף.",dispatch,
+dispatch_result_arrested,DISPATCH_RESULT_ARRESTED,"קיבלתי, נשר אחת. רשמתי את המעצר. סוף.",dispatch,
+dispatch_result_partial,DISPATCH_RESULT_PARTIAL,"קיבלתי. חלק מהם ברחו, אבל לא חזרת בידיים ריקות. סוף.",dispatch,
+dispatch_result_escaped,DISPATCH_RESULT_ESCAPED,קיבלתי. הם ברחו. אעביר את התיאור לכל הניידות. סוף.,dispatch,
+dispatch_result_expired,DISPATCH_RESULT_EXPIRED,"נשר אחת, הקריאה נסגרה. לא הגענו בזמן, והם כבר לא שם.",dispatch,
+dispatch_result_kid,DISPATCH_RESULT_KID,"יפה, נשר אחת. הילד חזר למועדון. ככה בונים שכונה. סוף.",dispatch,
+dispatch_result_no_suspects,DISPATCH_RESULT_NO_SUSPECTS,"תודה, נשר אחת. הבעיה נפתרה. סוף.",dispatch,
+dispatch_result_cancelled,DISPATCH_RESULT_CANCELLED,"נשר אחת, עזוב את הקריאה. יש משהו חשוב יותר.",dispatch,
+dispatch_result_kid_home,DISPATCH_RESULT_KID_HOME,"נשר אחת, כאן מוֹקֵד. הילד כבר הלך הביתה. סוגרים את הקריאה. סוף.",dispatch,

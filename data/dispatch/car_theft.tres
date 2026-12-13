@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DispatchCallType" format=3]
+
+[ext_resource type="Script" path="res://data/dispatch/dispatch_call_type.gd" id="1_dctyp"]
+
+[resource]
+script = ExtResource("1_dctyp")
+id = &"car_theft"
+name_key = "DISPATCH_TYPE_CAR_THEFT"
+announce_key = "DISPATCH_ANNOUNCE_CAR_THEFT"
+camera_what_key = "CAM_WHAT_CAR_BREAK_IN"
+detail_key = "DISPATCH_DETAIL_CAR_THEFT"
+xp_min = 100
+xp_max = 150
+money_min = 150
+money_max = 250
+suspects_min = 1
+suspects_max = 1
+suspect_type = &"gang_member"
+surrender_chance = 0.3
+armed_chance = 0.0
+armed_min_rank = 3
+min_rank = 1
+kid_call = false
+flee_on_arrival = true
+base_weight = 1.0
+time_weights = Array[float]([0.6, 0.9, 1.4, 0.6])
+tier_weights = Array[float]([1.0, 1.0, 0.8, 0.4, 0.0])
+time_limit_s = 180.0
+place_kinds = Array[StringName]([&"building", &"garage"])
+partner_line_keys = Array[String](["DISPATCH_PARTNER_CAR_THEFT_1", "DISPATCH_PARTNER_CAR_THEFT_2"])
+partner_speakers = Array[StringName]([&"meir", &"rafi"])

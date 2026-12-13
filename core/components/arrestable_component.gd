@@ -41,6 +41,9 @@ const GROUP: StringName = &"arrestable"
 
 ## Current state.
 var state: State = State.FREE
+## Optional (AI suspects): decides the first shout instead of [member surrender_chance] / [member threat].
+## func() -> bool, true = surrender. Empty = the old behaviour.
+var surrender_decider: Callable = Callable()
 ## Random source (tests may replace it with a seeded one).
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
@@ -196,6 +199,8 @@ func is_arrested() -> bool:
 
 
 func _decide_surrender() -> bool:
+	if surrender_decider.is_valid():
+		return bool(surrender_decider.call())
 	if threat != null:
 		var response: ThreatComponent.Response = threat.choose_response(threat.compute_surrender_score(), true)
 		return response == ThreatComponent.Response.SURRENDER

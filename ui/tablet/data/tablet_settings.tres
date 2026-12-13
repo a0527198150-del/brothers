@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TabletSettings" format=3]
+
+[ext_resource type="Script" path="res://ui/tablet/tablet_settings.gd" id="1_tabset"]
+
+[resource]
+script = ExtResource("1_tabset")
+open_time_scale = 0.25
+speed_lock_kmh = 20.0
+speed_lock_scope = &"all"
+radio_log_lines = 40
+refresh_interval_s = 0.5
+notice_seconds = 3.0

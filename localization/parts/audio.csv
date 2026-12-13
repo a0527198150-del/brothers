@@ -1,0 +1,34 @@
+keys,he
+AUDIO_VOICES_ON,קולות בקשר
+AUDIO_VOICE_STATUS_DISABLED,כבויים. יש כתוביות
+AUDIO_VOICE_PROGRESS_LABEL,משפטים מוכנים
+AUDIO_VOICE_PROGRESS,{done} מתוך {total}
+AUDIO_VOICE_PROGRESS_NONE,אין עדיין
+AUDIO_VOICE_REMAKE,להכין את הקולות מחדש
+AUDIO_VOICE_HOW_6,"בווינדוס 11 אפשר גם כך: זמן ושפה, אחר כך דיבור, ואז הוספת קולות. בוחרים עברית ומתקינים."
+AUDIO_VOICE_HOW_7,"אחרי ההתקנה חוזרים לכאן ולוחצים: להכין את הקולות מחדש."
+AUDIO_MUSIC_MODE,מתי יש מוזיקה
+AUDIO_MUSIC_MODE_ALL,כל המוזיקה
+AUDIO_MUSIC_MODE_ACTION,רק ברגעי מתח ומרדף
+AUDIO_MUSIC_MODE_OFF,בלי מוזיקה
+AUDIO_DEMO_TITLE,הדגמת שמע
+AUDIO_DEMO_MUSIC,מוזיקה
+AUDIO_DEMO_AMBIENCE,אווירה בעיר
+AUDIO_DEMO_RADIO,קשר
+AUDIO_DEMO_STATE_OFF,שקט
+AUDIO_DEMO_STATE_MENU,תפריט
+AUDIO_DEMO_STATE_STATION,בתחנה
+AUDIO_DEMO_STATE_CALM_DAY,סיור ביום
+AUDIO_DEMO_STATE_CALM_NIGHT,סיור בלילה
+AUDIO_DEMO_STATE_TENSION,מתח
+AUDIO_DEMO_STATE_CHASE,מרדף
+AUDIO_DEMO_STING,סיום משימה
+AUDIO_DEMO_NIGHT,לילה
+AUDIO_DEMO_RAIN,גשם
+AUDIO_DEMO_INSIDE,בתוך התחנה
+AUDIO_DEMO_IN_CAR,בתוך הניידת
+AUDIO_DEMO_RADIO_SOUNDS,פתיחה וסגירה של הקשר
+AUDIO_DEMO_SPY_BEEP,צפצוף במקום קול של מרגל
+AUDIO_DEMO_NOW,עכשיו מתנגן: {state}
+AUDIO_DEMO_VOICES,קולות הקשר: {status}
+AUDIO_DEMO_BACK,חזרה

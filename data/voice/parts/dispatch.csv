@@ -1,0 +1,117 @@
+line_id,text_key,speak_text,speaker
+dispatch_announce_blocked_driveway,DISPATCH_ANNOUNCE_BLOCKED_DRIVEWAY,"נשר אחת, כאן מוֹקֵד. תושב מדווח על רכב שחוסם לו את הכניסה לחניה.",dispatch
+dispatch_partner_blocked_driveway_1,DISPATCH_PARTNER_BLOCKED_DRIVEWAY_1,קריאה ראשונה. בוא נראה לשכונה שהמשטרה חזרה.,rafi
+dispatch_announce_shoplifting,DISPATCH_ANNOUNCE_SHOPLIFTING,"נשר אחת, כאן מוֹקֵד. בעל חנות מדווח על גניבה. החשוד עוד בסביבה.",dispatch
+dispatch_partner_shoplifting_1,DISPATCH_PARTNER_SHOPLIFTING_1,"גנב חנויות בורח מהר. אם הוא רץ, אל תוותר עליו.",rafi
+dispatch_partner_shoplifting_2,DISPATCH_PARTNER_SHOPLIFTING_2,תסתכל על הידיים שלו. מה שהוא לקח עוד אצלו.,meir
+dispatch_announce_street_fight,DISPATCH_ANNOUNCE_STREET_FIGHT,"נשר אחת, כאן מוֹקֵד. דיווח על קטטה. שני בחורים מתקוטטים על המדרכה.",dispatch
+dispatch_partner_street_fight_1,DISPATCH_PARTNER_STREET_FIGHT_1,"קטטה. קודם מפרידים, אחר כך שואלים מי התחיל.",meir
+dispatch_partner_street_fight_2,DISPATCH_PARTNER_STREET_FIGHT_2,תצעק חזק. בקטטה אף אחד לא שומע בפעם הראשונה.,rafi
+dispatch_announce_car_theft,DISPATCH_ANNOUNCE_CAR_THEFT,"נשר אחת, כאן מוֹקֵד. מישהו מנסה לפרוץ לרכב חונה.",dispatch
+dispatch_partner_car_theft_1,DISPATCH_PARTNER_CAR_THEFT_1,גנבי רכב לא מחכים. סע מהר.,meir
+dispatch_partner_car_theft_2,DISPATCH_PARTNER_CAR_THEFT_2,תתקרב מהצד. שלא יראה אותך מגיע.,rafi
+dispatch_announce_burglary,DISPATCH_ANNOUNCE_BURGLARY,"נשר אחת, כאן מוֹקֵד. פריצה בזמן אמת. שכן שמע זכוכית נשברת.",dispatch
+dispatch_partner_burglary_1,DISPATCH_PARTNER_BURGLARY_1,פריצה. נכנסים לאט ובודקים כל פינה.,rafi
+dispatch_partner_burglary_2,DISPATCH_PARTNER_BURGLARY_2,"שקט עכשיו. אם הם ישמעו אותנו, הם יברחו.",meir
+dispatch_announce_illegal_weapon,DISPATCH_ANNOUNCE_ILLEGAL_WEAPON,"נשר אחת, כאן מוֹקֵד. עובר אורח ראה אדם עם נשק מתחת למעיל. זהירות.",dispatch
+dispatch_partner_illegal_weapon_1,DISPATCH_PARTNER_ILLEGAL_WEAPON_1,"נשק. לא מתקרבים בריצה. מדברים מרחוק, בקול ברור.",rafi
+dispatch_partner_illegal_weapon_2,DISPATCH_PARTNER_ILLEGAL_WEAPON_2,קודם הידיים שלו בגלוי. רק אז מתקרבים.,rafi
+dispatch_announce_counterfeit_sale,DISPATCH_ANNOUNCE_COUNTERFEIT_SALE,"נשר אחת, כאן מוֹקֵד. מוכרים סחורה מזויפת על המדרכה.",dispatch
+dispatch_partner_counterfeit_sale_1,DISPATCH_PARTNER_COUNTERFEIT_SALE_1,סחורה מזויפת. מישהו גדול עומד מאחורי זה.,rafi
+dispatch_partner_counterfeit_sale_2,DISPATCH_PARTNER_COUNTERFEIT_SALE_2,תשמור על הסחורה. זאת ראיה.,meir
+dispatch_announce_smuggling_handoff,DISPATCH_ANNOUNCE_SMUGGLING_HANDOFF,"נשר אחת, כאן מוֹקֵד. דיווח על העברה של ארגזים חשודים מרכב לרכב.",dispatch
+dispatch_partner_smuggling_handoff_1,DISPATCH_PARTNER_SMUGGLING_HANDOFF_1,"העברה בין רכבים. אם נגיע מהר, נתפוס את שניהם.",meir
+dispatch_partner_smuggling_handoff_2,DISPATCH_PARTNER_SMUGGLING_HANDOFF_2,תסתכל על לוחיות הרישוי. נרשום אותן.,rafi
+dispatch_announce_graffiti_kid,DISPATCH_ANNOUNCE_GRAFFITI_KID,"נשר אחת, כאן מוֹקֵד. ילד מרסס על קיר. לא עוצרים אותו, רק מדברים איתו.",dispatch
+dispatch_partner_graffiti_kid_1,DISPATCH_PARTNER_GRAFFITI_KID_1,ילד עם ספריי. בלי צעקות ובלי אזיקים. רק מדברים.,rafi
+dispatch_partner_graffiti_kid_2,DISPATCH_PARTNER_GRAFFITI_KID_2,תגיד לו שבמועדון יש קיר שמותר לצייר עליו.,meir
+dispatch_announce_suspicious_vehicle,DISPATCH_ANNOUNCE_SUSPICIOUS_VEHICLE,"נשר אחת, כאן מוֹקֵד. רכב חשוד עומד כבר שעה עם המנוע דולק.",dispatch
+dispatch_partner_suspicious_vehicle_1,DISPATCH_PARTNER_SUSPICIOUS_VEHICLE_1,"רכב חשוד. אולי זה כלום, אולי זה משהו. בודקים.",meir
+dispatch_partner_suspicious_vehicle_2,DISPATCH_PARTNER_SUSPICIOUS_VEHICLE_2,"תתקרב מאחור, בצד של הנהג.",rafi
+dispatch_announce_protection_money,DISPATCH_ANNOUNCE_PROTECTION_MONEY,"נשר אחת, כאן מוֹקֵד. בעל עסק מדווח ששני בריונים דורשים ממנו דמי חסות.",dispatch
+dispatch_partner_protection_money_1,DISPATCH_PARTNER_PROTECTION_MONEY_1,דמי חסות. בעלי העסקים פה מפחדים כבר שנים. הגיע הזמן.,rafi
+dispatch_partner_protection_money_2,DISPATCH_PARTNER_PROTECTION_MONEY_2,"אם נעצור אותם עכשיו, אולי בעל החנות יסכים לדבר.",meir
+dispatch_announce_store_robbery,DISPATCH_ANNOUNCE_STORE_ROBBERY,"נשר אחת, כאן מוֹקֵד. שוד בחנות, עכשיו! ייתכן שהחשודים חמושים. זהירות.",dispatch
+dispatch_partner_store_robbery_1,DISPATCH_PARTNER_STORE_ROBBERY_1,שוד. אל תיכנס בריצה. קודם מבינים איפה הם.,rafi
+dispatch_partner_store_robbery_2,DISPATCH_PARTNER_STORE_ROBBERY_2,זהירות. קודם נותנים להם הזדמנות להיכנע.,meir
+dispatch_at_street_1,DISPATCH_AT_STREET_1,בִּרְחוֹב אחת. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_at_street_2,DISPATCH_AT_STREET_2,בִּרְחוֹב שתיים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_at_street_3,DISPATCH_AT_STREET_3,בִּרְחוֹב שלוש. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_at_street_4,DISPATCH_AT_STREET_4,בִּרְחוֹב ארבע. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_at_street_5,DISPATCH_AT_STREET_5,בִּרְחוֹב חמש. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_at_street_6,DISPATCH_AT_STREET_6,בִּרְחוֹב שש. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_at_street_7,DISPATCH_AT_STREET_7,בִּרְחוֹב שבע. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_at_street_8,DISPATCH_AT_STREET_8,בִּרְחוֹב שמונה. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_at_street_9,DISPATCH_AT_STREET_9,בִּרְחוֹב תשע. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_at_street_10,DISPATCH_AT_STREET_10,בִּרְחוֹב עשר. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_at_street_11,DISPATCH_AT_STREET_11,בִּרְחוֹב אחת־עשרה. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_at_street_12,DISPATCH_AT_STREET_12,בִּרְחוֹב שתים־עשרה. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_at_ave_oaks,DISPATCH_AT_AVE_OAKS,בִּשדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_at_ave_cypress,DISPATCH_AT_AVE_CYPRESS,בִּשדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_at_ave_liberty,DISPATCH_AT_AVE_LIBERTY,בִּשדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_at_ave_cedars,DISPATCH_AT_AVE_CEDARS,בִּשדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_1_ave_oaks,DISPATCH_CORNER_STREET_1_AVE_OAKS,בְּפִנַּת רחוב אחת ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_1_ave_cypress,DISPATCH_CORNER_STREET_1_AVE_CYPRESS,בְּפִנַּת רחוב אחת ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_1_ave_liberty,DISPATCH_CORNER_STREET_1_AVE_LIBERTY,בְּפִנַּת רחוב אחת ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_1_ave_cedars,DISPATCH_CORNER_STREET_1_AVE_CEDARS,בְּפִנַּת רחוב אחת ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_2_ave_oaks,DISPATCH_CORNER_STREET_2_AVE_OAKS,בְּפִנַּת רחוב שתיים ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_2_ave_cypress,DISPATCH_CORNER_STREET_2_AVE_CYPRESS,בְּפִנַּת רחוב שתיים ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_2_ave_liberty,DISPATCH_CORNER_STREET_2_AVE_LIBERTY,בְּפִנַּת רחוב שתיים ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_2_ave_cedars,DISPATCH_CORNER_STREET_2_AVE_CEDARS,בְּפִנַּת רחוב שתיים ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_3_ave_oaks,DISPATCH_CORNER_STREET_3_AVE_OAKS,בְּפִנַּת רחוב שלוש ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_3_ave_cypress,DISPATCH_CORNER_STREET_3_AVE_CYPRESS,בְּפִנַּת רחוב שלוש ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_3_ave_liberty,DISPATCH_CORNER_STREET_3_AVE_LIBERTY,בְּפִנַּת רחוב שלוש ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_3_ave_cedars,DISPATCH_CORNER_STREET_3_AVE_CEDARS,בְּפִנַּת רחוב שלוש ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_4_ave_oaks,DISPATCH_CORNER_STREET_4_AVE_OAKS,בְּפִנַּת רחוב ארבע ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_4_ave_cypress,DISPATCH_CORNER_STREET_4_AVE_CYPRESS,בְּפִנַּת רחוב ארבע ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_4_ave_liberty,DISPATCH_CORNER_STREET_4_AVE_LIBERTY,בְּפִנַּת רחוב ארבע ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_4_ave_cedars,DISPATCH_CORNER_STREET_4_AVE_CEDARS,בְּפִנַּת רחוב ארבע ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_5_ave_oaks,DISPATCH_CORNER_STREET_5_AVE_OAKS,בְּפִנַּת רחוב חמש ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_5_ave_cypress,DISPATCH_CORNER_STREET_5_AVE_CYPRESS,בְּפִנַּת רחוב חמש ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_5_ave_liberty,DISPATCH_CORNER_STREET_5_AVE_LIBERTY,בְּפִנַּת רחוב חמש ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_5_ave_cedars,DISPATCH_CORNER_STREET_5_AVE_CEDARS,בְּפִנַּת רחוב חמש ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_6_ave_oaks,DISPATCH_CORNER_STREET_6_AVE_OAKS,בְּפִנַּת רחוב שש ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_6_ave_cypress,DISPATCH_CORNER_STREET_6_AVE_CYPRESS,בְּפִנַּת רחוב שש ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_6_ave_liberty,DISPATCH_CORNER_STREET_6_AVE_LIBERTY,בְּפִנַּת רחוב שש ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_6_ave_cedars,DISPATCH_CORNER_STREET_6_AVE_CEDARS,בְּפִנַּת רחוב שש ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_7_ave_oaks,DISPATCH_CORNER_STREET_7_AVE_OAKS,בְּפִנַּת רחוב שבע ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_7_ave_cypress,DISPATCH_CORNER_STREET_7_AVE_CYPRESS,בְּפִנַּת רחוב שבע ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_7_ave_liberty,DISPATCH_CORNER_STREET_7_AVE_LIBERTY,בְּפִנַּת רחוב שבע ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_7_ave_cedars,DISPATCH_CORNER_STREET_7_AVE_CEDARS,בְּפִנַּת רחוב שבע ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_8_ave_oaks,DISPATCH_CORNER_STREET_8_AVE_OAKS,בְּפִנַּת רחוב שמונה ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_8_ave_cypress,DISPATCH_CORNER_STREET_8_AVE_CYPRESS,בְּפִנַּת רחוב שמונה ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_8_ave_liberty,DISPATCH_CORNER_STREET_8_AVE_LIBERTY,בְּפִנַּת רחוב שמונה ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_8_ave_cedars,DISPATCH_CORNER_STREET_8_AVE_CEDARS,בְּפִנַּת רחוב שמונה ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_9_ave_oaks,DISPATCH_CORNER_STREET_9_AVE_OAKS,בְּפִנַּת רחוב תשע ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_9_ave_cypress,DISPATCH_CORNER_STREET_9_AVE_CYPRESS,בְּפִנַּת רחוב תשע ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_9_ave_liberty,DISPATCH_CORNER_STREET_9_AVE_LIBERTY,בְּפִנַּת רחוב תשע ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_9_ave_cedars,DISPATCH_CORNER_STREET_9_AVE_CEDARS,בְּפִנַּת רחוב תשע ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_10_ave_oaks,DISPATCH_CORNER_STREET_10_AVE_OAKS,בְּפִנַּת רחוב עשר ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_10_ave_cypress,DISPATCH_CORNER_STREET_10_AVE_CYPRESS,בְּפִנַּת רחוב עשר ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_10_ave_liberty,DISPATCH_CORNER_STREET_10_AVE_LIBERTY,בְּפִנַּת רחוב עשר ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_10_ave_cedars,DISPATCH_CORNER_STREET_10_AVE_CEDARS,בְּפִנַּת רחוב עשר ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_11_ave_oaks,DISPATCH_CORNER_STREET_11_AVE_OAKS,בְּפִנַּת רחוב אחת־עשרה ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_11_ave_cypress,DISPATCH_CORNER_STREET_11_AVE_CYPRESS,בְּפִנַּת רחוב אחת־עשרה ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_11_ave_liberty,DISPATCH_CORNER_STREET_11_AVE_LIBERTY,בְּפִנַּת רחוב אחת־עשרה ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_11_ave_cedars,DISPATCH_CORNER_STREET_11_AVE_CEDARS,בְּפִנַּת רחוב אחת־עשרה ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_12_ave_oaks,DISPATCH_CORNER_STREET_12_AVE_OAKS,בְּפִנַּת רחוב שתים־עשרה ושדרת האלונים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_12_ave_cypress,DISPATCH_CORNER_STREET_12_AVE_CYPRESS,בְּפִנַּת רחוב שתים־עשרה ושדרת הברושים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_12_ave_liberty,DISPATCH_CORNER_STREET_12_AVE_LIBERTY,בְּפִנַּת רחוב שתים־עשרה ושדרת החירות. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_corner_street_12_ave_cedars,DISPATCH_CORNER_STREET_12_AVE_CEDARS,בְּפִנַּת רחוב שתים־עשרה ושדרת הארזים. אתה לוֹקֵחַ? עֲבוֹר.,dispatch
+dispatch_player_accept,DISPATCH_PLAYER_ACCEPT,"כאן נשר אחת. לוקח, בדרך.",nesher_1
+dispatch_decline_ack,DISPATCH_DECLINE_ACK,"קיבלתי, נשר אחת. אעביר את זה לניידת אחרת.",dispatch
+dispatch_call_gone,DISPATCH_CALL_GONE,"נשר אחת, הקריאה הזאת כבר נסגרה. תודה.",dispatch
+dispatch_player_on_scene,DISPATCH_PLAYER_ON_SCENE,כאן נשר אחת. הגעתי למקום.,nesher_1
+dispatch_transport_offer,DISPATCH_TRANSPORT_OFFER,"נשר אחת, יפה. תביא את העצורים לתחנה בעצמך, או שניידת אחרת תאסוף אותם.",dispatch
+dispatch_transport_other_unit,DISPATCH_TRANSPORT_OTHER_UNIT,"קיבלתי. ניידת אחרת אוספת את העצורים. תודה, נשר אחת.",dispatch
+dispatch_player_transport,DISPATCH_PLAYER_TRANSPORT,"כאן נשר אחת. העצורים אצלי, בדרך לתחנה.",nesher_1
+dispatch_tutorial_again,DISPATCH_TUTORIAL_AGAIN,"נשר אחת, הרכב ברחוב שש עדיין חוסם את הכניסה. אתה לוקח? עֲבוֹר.",dispatch
+dispatch_result_clean,DISPATCH_RESULT_CLEAN,"עבודה נקייה, נשר אחת. כל הכבוד. סוף.",dispatch
+dispatch_result_arrested,DISPATCH_RESULT_ARRESTED,"קיבלתי, נשר אחת. רשמתי את המעצר. סוף.",dispatch
+dispatch_result_partial,DISPATCH_RESULT_PARTIAL,"קיבלתי. חלק מהם ברחו, אבל לא חזרת בידיים ריקות. סוף.",dispatch
+dispatch_result_escaped,DISPATCH_RESULT_ESCAPED,קיבלתי. הם ברחו. אעביר את התיאור לכל הניידות. סוף.,dispatch
+dispatch_result_expired,DISPATCH_RESULT_EXPIRED,"נשר אחת, הקריאה נסגרה. לא הגענו בזמן, והם כבר לא שם.",dispatch
+dispatch_result_kid,DISPATCH_RESULT_KID,"יפה, נשר אחת. הילד חזר למועדון. ככה בונים שכונה. סוף.",dispatch
+dispatch_result_no_suspects,DISPATCH_RESULT_NO_SUSPECTS,"תודה, נשר אחת. הבעיה נפתרה. סוף.",dispatch
+dispatch_result_cancelled,DISPATCH_RESULT_CANCELLED,"נשר אחת, עזוב את הקריאה. יש משהו חשוב יותר.",dispatch
+dispatch_result_kid_home,DISPATCH_RESULT_KID_HOME,"נשר אחת, כאן מוֹקֵד. הילד כבר הלך הביתה. סוגרים את הקריאה. סוף.",dispatch

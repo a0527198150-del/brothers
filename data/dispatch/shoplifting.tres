@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DispatchCallType" format=3]
+
+[ext_resource type="Script" path="res://data/dispatch/dispatch_call_type.gd" id="1_dctyp"]
+
+[resource]
+script = ExtResource("1_dctyp")
+id = &"shoplifting"
+name_key = "DISPATCH_TYPE_SHOPLIFTING"
+announce_key = "DISPATCH_ANNOUNCE_SHOPLIFTING"
+camera_what_key = "CAM_WHAT_SHOP_THEFT"
+detail_key = "DISPATCH_DETAIL_SHOPLIFTING"
+xp_min = 50
+xp_max = 70
+money_min = 100
+money_max = 150
+suspects_min = 1
+suspects_max = 1
+suspect_type = &"petty"
+surrender_chance = 0.4
+armed_chance = 0.0
+armed_min_rank = 3
+min_rank = 1
+kid_call = false
+flee_on_arrival = true
+base_weight = 1.2
+time_weights = Array[float]([1.0, 0.8, 0.3, 0.3])
+tier_weights = Array[float]([1.0, 1.0, 1.0, 0.8, 0.2])
+time_limit_s = 210.0
+place_kinds = Array[StringName]([&"grocery", &"building"])
+partner_line_keys = Array[String](["DISPATCH_PARTNER_SHOPLIFTING_1", "DISPATCH_PARTNER_SHOPLIFTING_2"])
+partner_speakers = Array[StringName]([&"rafi", &"meir"])

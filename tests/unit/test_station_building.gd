@@ -1,13 +1,14 @@
 extends TestCase
 ## The enterable station: it builds (exterior, rooms, collision, lights), its interaction points exist, the
-## monitor chair opens the camera wall only when the corner is connected, the slice places it on the street
-## (plot cleared, player in the lobby facing Rafi, tour rooms inside) and mission 0.1 still completes there.
+## monitor chair opens the camera wall only when the corner is connected, the playable world (GameWorld, was
+## the slice) places it on its lot on Street 4 (player in the lobby facing Rafi, tour rooms inside) and
+## mission 0.1 still completes there.
 
-const SLICE_SCENE: String = "res://world/slice/slice_main.tscn"
+const GAME_WORLD_SCENE: String = "res://world/game/game_world.tscn"
 const MAX_STATION_SURFACES: int = 60
 
 var _station: StationBuilding
-var _slice: SliceMain
+var _slice: GameWorld
 
 
 func before_each() -> void:
@@ -38,12 +39,15 @@ func _spawn_station() -> StationBuilding:
 	return _station
 
 
-func _spawn_slice() -> SliceMain:
+func _spawn_slice() -> GameWorld:
 	MissionManager.reset()
-	_slice = (load(SLICE_SCENE) as PackedScene).instantiate() as SliceMain
+	_slice = (load(GAME_WORLD_SCENE) as PackedScene).instantiate() as GameWorld
 	_slice.show_briefing = false
 	_slice.enable_autosave = false
 	_slice.capture_mouse = false
+	_slice.with_life = false
+	_slice.restore_saved_state = false
+	_slice.record_world_state = false
 	add_child(_slice)
 	return _slice
 
@@ -102,7 +106,7 @@ func test_run_down_flag_brightens() -> void:
 
 
 func test_monitor_chair_locked_does_not_open_the_wall() -> void:
-	var slice: SliceMain = _spawn_slice()
+	var slice: GameWorld = _spawn_slice()
 	await get_tree().physics_frame
 	assert_false(slice.monitor_seat.is_unlocked(), "corner not connected at a new game")
 	assert_eq(slice.station.monitor_seat.prompt_key, "STATION_PROMPT_MONITORS_OFFLINE", "chair says not connected")
@@ -117,7 +121,7 @@ func test_monitor_chair_locked_does_not_open_the_wall() -> void:
 
 
 func test_monitor_chair_unlocked_opens_and_closes_the_wall() -> void:
-	var slice: SliceMain = _spawn_slice()
+	var slice: GameWorld = _spawn_slice()
 	await get_tree().physics_frame
 	assert_true(_unlock_monitor_corner(), "monitor corner handed out")
 	slice.monitor_seat.refresh_unlocked()
@@ -133,15 +137,12 @@ func test_monitor_chair_unlocked_opens_and_closes_the_wall() -> void:
 
 
 func test_slice_places_station_and_starts_in_lobby() -> void:
-	var slice: SliceMain = _spawn_slice()
+	var slice: GameWorld = _spawn_slice()
 	await get_tree().physics_frame
-	assert_not_null(slice.station, "station in the slice")
+	assert_not_null(slice.station, "station in the world")
 	var plot: Rect2 = slice.station.get_footprint_world()
-	var buildings: Node = slice.street.get_node(^"Buildings")
-	for child: Node in buildings.get_children():
-		var b: Node3D = child as Node3D
-		if b != null and b.name.begins_with("Building"):
-			assert_false(plot.has_point(Vector2(b.position.x, b.position.z + 1.0)), "no street building on the plot: %s" % b.name)
+	var lot: Rect2 = slice.layout.get_lot(&"lot_station")["rect"]
+	assert_true(lot.grow(0.1).encloses(plot), "station on its district lot (Street 4 x Liberty)")
 	var lobby: Vector3 = slice.station.get_room_point(StationBuilding.ROOM_LOBBY)
 	assert_true(slice.player.global_position.distance_to(lobby) < 4.0, "player starts in the lobby")
 	var to_rafi: Vector3 = slice.director.rafi.global_position - slice.player.global_position
@@ -155,12 +156,12 @@ func test_slice_places_station_and_starts_in_lobby() -> void:
 	assert_null_label(slice)
 
 
-func assert_null_label(slice: SliceMain) -> void:
+func assert_null_label(slice: GameWorld) -> void:
 	assert_true(slice.director.get_node_or_null(^"StationLabel") == null, "no stand-in 'station' label")
 
 
 func test_player_stands_on_the_station_floor() -> void:
-	var slice: SliceMain = _spawn_slice()
+	var slice: GameWorld = _spawn_slice()
 	for k: int in 30:
 		await get_tree().physics_frame
 	var y: float = slice.player.global_position.y
@@ -168,7 +169,7 @@ func test_player_stands_on_the_station_floor() -> void:
 
 
 func test_mission_0_1_demo_completes_in_the_station() -> void:
-	var slice: SliceMain = _spawn_slice()
+	var slice: GameWorld = _spawn_slice()
 	await get_tree().physics_frame
 	var done: Array[bool] = [false, false]
 	slice.director.demo_finished.connect(func(completed: bool) -> void:
@@ -196,7 +197,7 @@ func _esc() -> InputEventAction:
 
 
 func test_esc_at_the_wall_stands_up_not_pause() -> void:
-	var slice: SliceMain = _spawn_slice()
+	var slice: GameWorld = _spawn_slice()
 	await get_tree().physics_frame
 	assert_true(_unlock_monitor_corner(), "monitor corner handed out")
 	slice.player.interaction_completed.emit(slice.station.monitor_seat)

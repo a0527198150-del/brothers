@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DispatchCallType" format=3]
+
+[ext_resource type="Script" path="res://data/dispatch/dispatch_call_type.gd" id="1_dctyp"]
+
+[resource]
+script = ExtResource("1_dctyp")
+id = &"street_fight"
+name_key = "DISPATCH_TYPE_STREET_FIGHT"
+announce_key = "DISPATCH_ANNOUNCE_STREET_FIGHT"
+camera_what_key = "CAM_WHAT_FIGHT"
+detail_key = "DISPATCH_DETAIL_STREET_FIGHT"
+xp_min = 70
+xp_max = 100
+money_min = 100
+money_max = 200
+suspects_min = 2
+suspects_max = 2
+suspect_type = &"petty"
+surrender_chance = 0.6
+armed_chance = 0.0
+armed_min_rank = 3
+min_rank = 1
+kid_call = false
+flee_on_arrival = false
+base_weight = 1.0
+time_weights = Array[float]([0.8, 1.0, 1.0, 0.2])
+tier_weights = Array[float]([1.0, 1.0, 0.8, 0.5, 0.0])
+time_limit_s = 180.0
+place_kinds = Array[StringName]([&"court", &"building"])
+partner_line_keys = Array[String](["DISPATCH_PARTNER_STREET_FIGHT_1", "DISPATCH_PARTNER_STREET_FIGHT_2"])
+partner_speakers = Array[StringName]([&"meir", &"rafi"])

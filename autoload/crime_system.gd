@@ -6,6 +6,8 @@ extends Node
 ## the district's mafia head is free it never drops below the floor (35); after the head's arrest the
 ## floor is gone and at the next morning step the district drops to 0 ("cleaned", once); a cleaned
 ## district never rises above 10. A clean arrest in a dispatch call or the open world lowers crime x1.5.
+## Crime progress (data/economy/crime_progress.tres): every finished mission (not a replay) removes its
+## number once, and every dispatch call removes its call type's number (apply_call_progress).
 
 @warning_ignore_start("unused_signal")
 signal crime_changed(district: int, value: float)
@@ -18,8 +20,10 @@ signal tier_changed(district: int, old_tier: int, new_tier: int)
 signal boss_arrested(boss_id: StringName)
 
 const CONFIG_PATH: String = "res://data/districts/crime_config.tres"
-## Format of this system's section in the save file.
-const STATE_VERSION: int = 1
+## Crime removed per mission and per dispatch call type.
+const CRIME_PROGRESS_PATH: String = "res://data/economy/crime_progress.tres"
+## Format of this system's section in the save file (2: missions whose crime progress was applied).
+const STATE_VERSION: int = 2
 const TIER_CONTROLLED: int = 0
 const TIER_DANGEROUS: int = 1
 const TIER_RECOVERING: int = 2
@@ -46,6 +50,10 @@ var patrol_units: Array[Array] = []
 ## Rules and the seven districts.
 var config: CrimeConfig = null
 var districts: Array[DistrictData] = []
+## Crime removed per mission / per dispatch call type.
+var progress: CrimeProgress = null
+## Missions whose crime progress was already applied (each mission lowers crime once).
+var progress_missions: Array[StringName] = []
 
 
 func _init() -> void:
@@ -57,6 +65,10 @@ func _init() -> void:
 				push_error("CrimeSystem: missing district %s" % path)
 				continue
 			districts.append(district)
+	progress = load(CRIME_PROGRESS_PATH) as CrimeProgress
+	if progress == null:
+		push_warning("CrimeSystem: missing %s, missions and calls use the defaults" % CRIME_PROGRESS_PATH)
+		progress = CrimeProgress.new()
 	reset_state()
 
 
@@ -68,6 +80,9 @@ func _ready() -> void:
 		time_weather.connect(&"hour_changed", _on_hour_changed)
 	if time_weather.has_signal(&"day_changed"):
 		time_weather.connect(&"day_changed", _on_day_changed)
+	var missions: Node = get_node_or_null(^"/root/MissionManager")
+	if missions != null and missions.has_signal(&"mission_completed"):
+		missions.connect(&"mission_completed", _on_mission_completed)
 
 
 ## Back to a new game: start values of every district. No signals.
@@ -91,6 +106,7 @@ func reset_state() -> void:
 		activity_today[i] = false
 		patrol_removed_today[i] = 0.0
 		patrol_units[i] = []
+	progress_missions.clear()
 
 
 # --- queries -------------------------------------------------------------------------------------
@@ -295,6 +311,33 @@ func apply_arrest(district: int, suspect_type: StringName, context: StringName, 
 	return crime[district] - before
 
 
+## Crime progress of a finished mission: removes the mission's number from crime_progress.tres (its
+## own number, or the story / side default) once per mission, through the partA event
+## [param event_id] (&"story_mission" -5..-12, &"side_mission" -3..-6). Returns the change applied
+## (0 when the mission was already counted).
+func apply_mission_progress(mission_id: StringName, district: int, event_id: StringName = &"story_mission", xp_source: StringName = &"story") -> float:
+	if not _valid(district) or progress_missions.has(mission_id):
+		return 0.0
+	progress_missions.append(mission_id)
+	var drop: float = progress.get_mission_drop(mission_id, xp_source)
+	if is_zero_approx(drop):
+		return 0.0
+	return apply_event(district, event_id, -drop)
+
+
+## Crime progress of a finished dispatch call of [param call_type_id] in [param district]: its number
+## from crime_progress.tres through the &"dispatch_arrest" event (-1..-3), x1.5 when [param clean].
+## Returns the change applied.
+func apply_call_progress(district: int, call_type_id: StringName, clean: bool) -> float:
+	if not _valid(district):
+		return 0.0
+	var drop: float = progress.get_call_drop(call_type_id)
+	if is_zero_approx(drop):
+		record_activity(district)
+		return 0.0
+	return apply_event(district, &"dispatch_arrest", -drop, clean)
+
+
 ## Marks police activity in [param district] today (stops the idle-day rise).
 func record_activity(district: int) -> void:
 	if _valid(district):
@@ -422,7 +465,10 @@ func get_save_state() -> Dictionary:
 			"patrol_removed_today": patrol_removed_today[i],
 			"patrol_units": units,
 		})
-	return {"state_version": STATE_VERSION, "districts": district_list}
+	var applied: Array[String] = []
+	for mission_id: StringName in progress_missions:
+		applied.append(String(mission_id))
+	return {"state_version": STATE_VERSION, "districts": district_list, "progress_missions": applied}
 
 
 ## Save contract: restores what get_save_state() returned. Emits crime_changed and trust_changed for
@@ -447,6 +493,11 @@ func apply_save_state(state: Dictionary) -> void:
 		for unit_type: Variant in row.get("patrol_units", []):
 			units.append(StringName(str(unit_type)))
 		patrol_units[i] = units
+	# Version 1 saves have no list: their missions count as not applied (harmless: replays never apply).
+	for mission_id: Variant in state.get("progress_missions", []):
+		var id: StringName = StringName(str(mission_id))
+		if not progress_missions.has(id):
+			progress_missions.append(id)
 	for i: int in crime.size():
 		crime_changed.emit(i, crime[i])
 		trust_changed.emit(i, trust[i])
@@ -463,6 +514,22 @@ func _on_hour_changed(hour: int) -> void:
 
 func _on_day_changed(_day: int) -> void:
 	process_day_end()
+
+
+## A mission ended: its crime progress, unless it is a replay or the mission's own data already lowers
+## crime (MissionData.crime_change, applied by MissionManager).
+func _on_mission_completed(mission_id: StringName) -> void:
+	var missions: Node = get_node_or_null(^"/root/MissionManager")
+	if missions == null or bool(missions.get(&"is_replay")):
+		return
+	var data: MissionData = missions.call(&"load_mission", mission_id) as MissionData if missions.has_method(&"load_mission") else null
+	if data == null:
+		return
+	if not is_zero_approx(data.crime_change):
+		if not progress_missions.has(mission_id):
+			progress_missions.append(mission_id)
+		return
+	apply_mission_progress(mission_id, data.district, data.crime_event_id, data.xp_source)
 
 
 ## Converts a Variant (e.g. a JSON number) to int without an unsafe call.

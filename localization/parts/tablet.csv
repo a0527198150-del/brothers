@@ -1,0 +1,159 @@
+keys,he
+TABLET_EMBLEM_TEXT,משטרת טרומדוור
+TABLET_SUBTITLE,טאבלט ניידת
+TABLET_TAB_MAP,מפה
+TABLET_TAB_MISSIONS,משימות
+TABLET_TAB_RANK,דרגה
+TABLET_TAB_SHOP,קופה וחנות
+TABLET_TAB_OFFICERS,שוטרים
+TABLET_TAB_DISTRICTS,שכונות
+TABLET_TAB_CAMERAS,מצלמות
+TABLET_TAB_RADIO,יומן קשר
+TABLET_HINT_CLOSE,{key} – סגירה
+TABLET_HINT_TABS,{prev} / {next} – לשונית קודמת / הבאה
+TABLET_HINT_SELECT,{key} – בחירה
+TABLET_SLOWED,המשחק מואט בזמן שהטאבלט פתוח
+TABLET_DAY,יום {day}
+TABLET_SPEED_LOCK_TITLE,האט כדי להשתמש בטאבלט
+TABLET_SPEED_LOCK_BODY,ברכב הטאבלט עובד רק כשהניידת עומדת או נוסעת לאט: עד {limit} קמ״ש. העיניים על הכביש.
+TABLET_SPEED_NOW,המהירות עכשיו: {speed} קמ״ש
+TABLET_SPEED_NOTICE,הטאבלט נפתח רק כשהניידת עומדת או נוסעת עד {limit} קמ״ש
+TABLET_MISSIONS_CURRENT,משימה פעילה
+TABLET_MISSIONS_NONE_ACTIVE,אין משימה פעילה כרגע
+TABLET_MISSIONS_AVAILABLE,משימות פתוחות
+TABLET_MISSIONS_NONE_AVAILABLE,אין משימות פתוחות כרגע. אפשר לסייר בשכונה.
+TABLET_MISSIONS_COMPLETED,משימות שהושלמו
+TABLET_MISSIONS_NONE_COMPLETED,עוד לא הושלמה אף משימה
+TABLET_MISSION_NUMBER,משימה {number}
+TABLET_MISSION_GRADE,ציון: {grade}
+TABLET_MISSION_NOW,עכשיו: {hint}
+TABLET_MISSION_NIGHT,מתחילה רק בלילה
+TABLET_MISSION_DAY,מתחילה רק ביום
+TABLET_MISSION_BRIEFING,לתדריך
+TABLET_MISSION_MARK_ON_MAP,סמן במפה
+TABLET_MISSION_REWARD_XP,{xp} ניסיון
+TABLET_RANK_CURRENT,הדרגה שלך
+TABLET_RANK_XP,ניסיון
+TABLET_RANK_TO_NEXT,עוד {xp} נקודות ניסיון לדרגה הבאה
+TABLET_RANK_NEXT,הדרגה הבאה: {name}
+TABLET_RANK_NEXT_UNLOCKS,מה נפתח בדרגה הבאה
+TABLET_RANK_MAX,הגעת לדרגה הגבוהה ביותר
+TABLET_RANK_SALARY,משכורת שבועית לכסף האישי: {money}
+TABLET_RANK_OFFICER_CAP,מכסת שוטרים בדרגה הזו: {count}
+TABLET_RANK_NEXT_ALSO,ועוד בדרגה הבאה: משכורת {money} בשבוע
+TABLET_SHOP_SECTION_EQUIPMENT,ציוד ונשק
+TABLET_SHOP_SECTION_VEHICLES,רכבים
+TABLET_SHOP_SECTION_ROOMS,חדרי התחנה
+TABLET_SHOP_SECTION_PERSONAL,קניות אישיות
+TABLET_SHOP_BUY,קנייה
+TABLET_SHOP_TAKE,לקבל
+TABLET_SHOP_OWNED,ברשותך
+TABLET_SHOP_OWNED_COUNT,ברשותך: {count}
+TABLET_SHOP_GIVEN,ניתן בלי תשלום
+TABLET_SHOP_LOCK_RANK,מדרגה {rank} – {name}
+TABLET_SHOP_LOCK_ITEM,צריך לקנות קודם: {name}
+TABLET_SHOP_BOUGHT,נקנה: {name}
+TABLET_SHOP_FAILED,לא נקנה: {reason}
+TABLET_SHOP_FROM_STATION,מקופת התחנה
+TABLET_SHOP_FROM_PERSONAL,מהכסף האישי
+TABLET_SHOP_DONATE_TITLE,תרומה לקופת התחנה
+TABLET_SHOP_DONATE_NOTE,אפשר להעביר מהכסף האישי לקופת התחנה. מהתחנה לכסף האישי אי אפשר.
+TABLET_SHOP_DONATE_BUTTON,לתרום {money}
+TABLET_SHOP_DONATED,תרמת {money} לקופת התחנה
+TABLET_SHOP_DEBT,קופת התחנה במינוס: אין קניות עד שהיא חוזרת לפלוס. חוב מותר עד {limit}. אף שוטר לא מפוטר.
+TABLET_SHOP_WAGES,שכר השוטרים ליום: {money}
+TABLET_OFFICERS_QUOTA,מכסת שוטרים
+TABLET_OFFICERS_PARTNERS_NOTE,רפי ומאיר לא נספרים במכסה ולא מקבלים שכר מקופת התחנה.
+TABLET_OFFICERS_RECRUIT,גיוס שוטר
+TABLET_OFFICERS_RECRUIT_TERMS,גיוס: {price} מקופת התחנה. שכר: {wage} ליום.
+TABLET_RECRUIT_NO_QUOTA,אין עדיין מכסה. השוטר הראשון מגיע בדרגה {rank} – {name}.
+TABLET_RECRUIT_QUOTA_FULL,המכסה מלאה. דרגה גבוהה יותר פותחת עוד מקומות.
+TABLET_OFFICERS_RECRUITED,גויס: {name}. הוא יגיע לתחנה מחר בבוקר.
+TABLET_OFFICERS_EMPTY,עוד אין שוטרים בתחנה מלבד השותפים.
+TABLET_OFFICERS_PARTNER,שותף
+TABLET_OFFICER_UNIT,סיור {unit}
+TABLET_OFFICER_STATUS_ON_DUTY,בתפקיד
+TABLET_OFFICER_STATUS_ARRIVING,יגיע מחר בבוקר
+TABLET_OFFICER_STATUS_HOSPITAL,בבית החולים – עוד {days} ימים
+TABLET_OFFICER_STATUS_HOSPITAL_ONE,בבית החולים – עוד יום אחד
+TABLET_OFFICER_SOURCE_FREE,הגיע עם הדרגה
+TABLET_OFFICER_SOURCE_RECRUIT,גויס בקופת התחנה
+TABLET_OFFICER_FIRST_1,יונתן
+TABLET_OFFICER_FIRST_2,אבי
+TABLET_OFFICER_FIRST_3,נתן
+TABLET_OFFICER_FIRST_4,אורי
+TABLET_OFFICER_FIRST_5,יעקב
+TABLET_OFFICER_FIRST_6,אהרן
+TABLET_OFFICER_FIRST_7,מנחם
+TABLET_OFFICER_FIRST_8,ברוך
+TABLET_OFFICER_FIRST_9,אליעזר
+TABLET_OFFICER_FIRST_10,שלמה
+TABLET_OFFICER_FIRST_11,יהודה
+TABLET_OFFICER_FIRST_12,אריה
+TABLET_OFFICER_FIRST_13,זאב
+TABLET_OFFICER_FIRST_14,משה
+TABLET_OFFICER_FIRST_15,דוד
+TABLET_OFFICER_FIRST_16,יואב
+TABLET_OFFICER_LAST_1,לאנג
+TABLET_OFFICER_LAST_2,רוזן
+TABLET_OFFICER_LAST_3,קופר
+TABLET_OFFICER_LAST_4,פישר
+TABLET_OFFICER_LAST_5,ברנט
+TABLET_OFFICER_LAST_6,מייסון
+TABLET_OFFICER_LAST_7,הנסן
+TABLET_OFFICER_LAST_8,ברנס
+TABLET_OFFICER_LAST_9,ברוקס
+TABLET_OFFICER_LAST_10,הייז
+TABLET_OFFICER_LAST_11,וורד
+TABLET_OFFICER_LAST_12,גרנט
+TABLET_DISTRICTS_TITLE,מד פשע ואמון בשכונות
+TABLET_DISTRICT_CRIME,פשע
+TABLET_DISTRICT_TRUST,אמון
+TABLET_DISTRICT_FLOOR,ראש המאפיה חופשי: הפשע לא יורד מתחת לרצפה של {floor}
+TABLET_DISTRICT_CLOSED,ייפתח בפרק {chapter}
+TABLET_DISTRICT_CLEANED,השכונה נקייה
+TABLET_CAMERAS_LOCKED_TITLE,לשונית המצלמות עוד סגורה
+TABLET_CAMERAS_LOCKED_BODY,"צפייה במצלמות מהטאבלט נפתחת עם חדר המצלמות: מדרגה {rank} – {name}, במחיר {price} מקופת התחנה. עד אז רואים את המצלמות בקיר המסכים בתחנה."
+TABLET_CAMERAS_SPEED_TITLE,האט כדי לצפות במצלמות
+TABLET_CAMERAS_SPEED_BODY,המצלמות בטאבלט עובדות רק כשהניידת עומדת או נוסעת עד {limit} קמ״ש.
+TABLET_CAMERAS_INSTALLED,פעילות
+TABLET_CAMERAS_BROKEN,שבורות
+TABLET_CAMERAS_POINTS,נקודות
+TABLET_CAMERAS_STATE_INSTALLED,פעילה
+TABLET_CAMERAS_STATE_BROKEN,שבורה – אין אות
+TABLET_CAMERAS_STATE_FREE,נקודה פנויה
+TABLET_CAMERAS_LIVE_NOTE,"בטאבלט רואים את מצב כל מצלמה. התמונה החיה, הסימון ושליחת יחידה – בקיר המסכים בתחנה."
+TABLET_RADIO_TITLE,יומן קשר – השורות האחרונות
+TABLET_RADIO_EMPTY,עוד לא היה שום דבר בקשר
+TABLET_RADIO_OPEN_FULL,ליומן המלא – {key}
+MAP_TITLE,מפת העיר
+MAP_LEGEND_PLAYER,אתה
+MAP_LEGEND_CAR,הניידת
+MAP_LEGEND_STATION,התחנה
+MAP_LEGEND_STORY,משימת סיפור
+MAP_LEGEND_SIDE,משימת צד
+MAP_LEGEND_DISPATCH,קריאת מוקד
+MAP_LEGEND_UNIT,יחידה
+MAP_LEGEND_WAYPOINT,יעד
+MAP_LEGEND_CAMERA,מצלמה
+MAP_DISTRICT_CLOSED,עוד לא נפתח
+MAP_HINT_MOUSE,קליק ימני – יעד · גלגלת – זום · גרירה – הזזה
+MAP_HINT_PAD,A – יעד באמצע · סטיק ימני – זום · סטיק שמאלי – הזזה
+MAP_HINT_CLOSE,{key} – סגירה
+MAP_CENTER_ON_ME,אליי
+MAP_CLEAR_WAYPOINT,מחק יעד
+MAP_WAYPOINT_SET,נקבע יעד
+MAP_WAYPOINT_CLEARED,היעד נמחק
+MAP_WAYPOINT_REACHED,הגעת ליעד
+MAP_DISTANCE_M,{meters} מ׳
+MAP_NORTH,צ
+MAP_PLACE_STATION,התחנה
+MAP_PLACE_COURT,מגרש הכדורסל
+MAP_PLACE_TOWERS,השיכונים
+MAP_PLACE_WAREHOUSE,המחסן ברחוב 9
+MAP_PLACE_GARAGE,המוסך הנטוש
+MAP_PLACE_CLUB,המועדון
+MAP_PLACE_TUNNEL,מנהרת הנהר
+MAP_PLACE_RIVER,הנהר
+MAP_PLACE_SEA,הים
+MAP_PLACE_RING,כביש הטבעת

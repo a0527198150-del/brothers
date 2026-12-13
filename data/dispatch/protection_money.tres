@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DispatchCallType" format=3]
+
+[ext_resource type="Script" path="res://data/dispatch/dispatch_call_type.gd" id="1_dctyp"]
+
+[resource]
+script = ExtResource("1_dctyp")
+id = &"protection_money"
+name_key = "DISPATCH_TYPE_PROTECTION_MONEY"
+announce_key = "DISPATCH_ANNOUNCE_PROTECTION_MONEY"
+camera_what_key = "DISPATCH_WHAT_PROTECTION_MONEY"
+detail_key = "DISPATCH_DETAIL_PROTECTION_MONEY"
+xp_min = 120
+xp_max = 180
+money_min = 200
+money_max = 300
+suspects_min = 2
+suspects_max = 2
+suspect_type = &"gang_member"
+surrender_chance = 0.45
+armed_chance = 0.25
+armed_min_rank = 3
+min_rank = 2
+kid_call = false
+flee_on_arrival = false
+base_weight = 0.8
+time_weights = Array[float]([1.2, 1.0, 0.4, 0.2])
+tier_weights = Array[float]([1.2, 1.0, 0.6, 0.2, 0.0])
+time_limit_s = 240.0
+place_kinds = Array[StringName]([&"grocery", &"building"])
+partner_line_keys = Array[String](["DISPATCH_PARTNER_PROTECTION_MONEY_1", "DISPATCH_PARTNER_PROTECTION_MONEY_2"])
+partner_speakers = Array[StringName]([&"rafi", &"meir"])

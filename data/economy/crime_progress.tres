@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="CrimeProgress" format=3]
+
+[ext_resource type="Script" path="res://data/economy/crime_progress.gd" id="1_crprg"]
+
+[resource]
+script = ExtResource("1_crprg")
+default_story_drop = 8.0
+default_side_drop = 4.0
+side_sources = Array[StringName]([&"side", &"spy", &"partner"])
+mission_drops = {
+&"m_0_1": 5.0,
+&"m_0_2": 5.0,
+&"m_0_3": 6.0,
+&"m_0_4": 8.0,
+&"m_1_1": 6.0,
+&"m_1_2": 7.0,
+&"m_1_3": 5.0,
+&"m_1_10": 12.0
+}
+default_call_drop = 2.0
+call_drops = {
+&"blocked_driveway": 1.0,
+&"shoplifting": 1.0,
+&"street_fight": 1.5,
+&"car_theft": 2.0,
+&"burglary": 2.0,
+&"illegal_weapon": 3.0,
+&"counterfeit_sale": 2.0,
+&"smuggling_handoff": 3.0,
+&"graffiti_kid": 1.0,
+&"suspicious_vehicle": 1.0,
+&"protection_money": 2.5,
+&"store_robbery": 3.0
+}

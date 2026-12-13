@@ -1,0 +1,26 @@
+keys,he
+AI_PROMPT_SEARCH_ESCORT,ללוות – להחזיק לחיפוש
+AI_PROMPT_ESCORT,ללוות
+AI_PROMPT_PUT_IN_CAR,להכניס לניידת
+AI_PROMPT_TALK_KID,לדבר איתו
+AI_CALLSIGN_OFFICER,סיור
+AI_NAME_OFFICER,שוטר
+AI_PARTNER_IN_POSITION,"{player}, אני בעמדה."
+AI_PARTNER_AT_STATION,"{player}, הגעתי לתחנה."
+AI_PARTNER_ON_PATROL,חוזר לסיור שגרתי.
+AI_PARTNER_BACK,"אני בסדר, חוזר לעבודה."
+AI_PARTNER_HIT,"נפגעתי קל, אני בסדר. צריך רגע!"
+AI_PARTNER_REVIVING,"אני איתך, {player}! תחזיק מעמד, מרים אותך."
+AI_PARTNER_CUFFED,"{player}, החשוד אזוק."
+AI_PARTNER_SUSPECT_LOADED,"{player}, החשוד בניידת."
+AI_PARTNER_BUILDING_CLEAR,"{player}, סרקתי מסביב לבניין. נקי."
+AI_PARTNER_DOOR_BREACHED,"הדלת פתוחה, נכנסים."
+AI_PARTNER_LOCK_OPEN,"המנעול פתוח, בשקט."
+AI_PARTNER_GUARD_DOWN,"{player}, השומר מנוטרל ואזוק."
+AI_PARTNER_NOISE_MADE,"עושה רעש בצד, הוא מסתכל אליי."
+AI_PARTNER_TAILING,"במעקב שקט, שומר מרחק."
+AI_PARTNER_NO_LINE_KIDS,"אין קו ירי, יש ילדים בקו. לא יורה!"
+AI_PARTNER_NO_LINE_PEOPLE,"אין קו ירי, יש אנשים בקו."
+AI_PARTNER_CHASING_ALONE,"הוא בורח, אני אחריו!"
+AI_REQ_CHASE,"{player}, החשוד בורח! לרדוף אחריו? עבור."
+AI_KID_TAKEN_TO_CLUB,"זה ילד, בן שתים-עשרה בערך. אני לוקח אותו בחזרה למועדון לגבריאל."

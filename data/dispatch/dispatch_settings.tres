@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="DispatchSettings" format=3]
+
+[ext_resource type="Script" path="res://data/dispatch/dispatch_settings.gd" id="1_dsset"]
+
+[resource]
+script = ExtResource("1_dsset")
+call_type_paths = Array[String](["res://data/dispatch/blocked_driveway.tres", "res://data/dispatch/shoplifting.tres", "res://data/dispatch/street_fight.tres", "res://data/dispatch/car_theft.tres", "res://data/dispatch/burglary.tres", "res://data/dispatch/illegal_weapon.tres", "res://data/dispatch/counterfeit_sale.tres", "res://data/dispatch/smuggling_handoff.tres", "res://data/dispatch/graffiti_kid.tres", "res://data/dispatch/suspicious_vehicle.tres", "res://data/dispatch/protection_money.tres", "res://data/dispatch/store_robbery.tres"])
+feature_flag = &"unlock_dispatch_calls"
+tutorial_event_id = &"call_accepted"
+tutorial_type_id = &"blocked_driveway"
+tutorial_street_id = &"street_6"
+tutorial_retry_s = 8.0
+first_call_delay_s = 45.0
+base_interval_s = 180.0
+interval_jitter = 0.35
+crime_rate_min_factor = 0.3
+night_rate_factor = 1.5
+retry_s = 20.0
+min_distance_m = 120.0
+max_distance_m = 650.0
+offer_timeout_s = 15.0
+spawn_radius_m = 160.0
+arrive_radius_m = 35.0
+fast_response_s = 120.0
+escape_distance_m = 90.0
+escape_grace_s = 6.0
+suspect_spread_m = 3.0
+suspect_flee_area_m = 140.0
+transport_window_s = 240.0
+load_radius_m = 30.0
+station_radius_m = 30.0
+station_location_id = &"loc_station_garage"
+leave_radius_m = 250.0
+result_show_s = 7.0
+xp_round = 5
+money_round = 25
+camera_adopt_wait_s = 2.5
+camera_what_to_type = {
+"CAM_WHAT_CAR_BREAK_IN": &"car_theft",
+"CAM_WHAT_FIGHT": &"street_fight",
+"CAM_WHAT_SHOP_THEFT": &"shoplifting",
+"DISPATCH_WHAT_BURGLARY": &"burglary",
+"DISPATCH_WHAT_COUNTERFEIT_SALE": &"counterfeit_sale",
+"DISPATCH_WHAT_GRAFFITI_KID": &"graffiti_kid",
+"DISPATCH_WHAT_ILLEGAL_WEAPON": &"illegal_weapon",
+"DISPATCH_WHAT_PROTECTION_MONEY": &"protection_money",
+"DISPATCH_WHAT_SMUGGLING_HANDOFF": &"smuggling_handoff",
+"DISPATCH_WHAT_STORE_ROBBERY": &"store_robbery",
+"DISPATCH_WHAT_SUSPICIOUS_VEHICLE": &"suspicious_vehicle"
+}
+camera_default_type_id = &"suspicious_vehicle"
+street_crime_enabled = true
+street_crime_interval_s = 300.0
+street_crime_chance = 0.6
+street_crime_min_m = 25.0
+street_crime_max_m = 45.0
+street_crime_lifetime_s = 120.0
+street_crime_suspect_type = &"petty"
+street_crime_surrender_chance = 0.35
+marker_height_m = 30.0
+despawn_radius_m = 70.0
+street_crime_first_delay_s = 120.0

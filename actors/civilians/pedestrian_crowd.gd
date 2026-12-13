@@ -8,7 +8,8 @@ extends Node3D
 ## 0.5 s and animate at 10 fps, beyond that abstract (no model drawn, moved twice a second).
 ## Boys are on the street only while TimeWeather.are_kids_outside() (never after 19:30): at curfew they
 ## walk home (into the building line) and are removed. Men and boys only.
-## One node updates everybody (no per-person scripts). Sits at the world origin.
+## One node updates everybody (no per-person scripts). People positions are in the crowd's own frame, so the
+## node may stand at any junction (translated; the X street of the crowd runs along its local X axis).
 
 signal person_stepped_aside(world_position: Vector3)
 
@@ -139,7 +140,7 @@ func step(delta: float) -> void:
 		_refresh_kids(false)
 	var siren_pos: Vector3 = Vector3.INF
 	if player != null and is_instance_valid(player) and player.has_method(&"is_siren_on") and player.call(&"is_siren_on") == true:
-		siren_pos = player.global_position
+		siren_pos = _to_crowd(player.global_position)
 	for p: Ped in peds.duplicate():
 		if p.lod == Lod.FAR:
 			p.far_accum_s += delta
@@ -154,9 +155,10 @@ func step(delta: float) -> void:
 ## A shout (G) at [param origin]: people within [param radius_m] step aside and look at it.
 func notify_shout(origin: Vector3, radius_m: float = -1.0) -> void:
 	var r: float = radius_m if radius_m > 0.0 else _t().shout_range_m
+	var local_origin: Vector3 = _to_crowd(origin)
 	for p: Ped in peds:
-		if p.pos.distance_to(origin) <= r and p.state != PedState.GO_HOME:
-			_step_aside(p, origin)
+		if p.pos.distance_to(local_origin) <= r and p.state != PedState.GO_HOME:
+			_step_aside(p, local_origin)
 
 
 ## Positions of people on the roadway (crossing), for TrafficManager.obstacle_provider.
@@ -164,8 +166,18 @@ func get_road_positions() -> PackedVector3Array:
 	var out: PackedVector3Array = PackedVector3Array()
 	for p: Ped in peds:
 		if p.state == PedState.CROSS:
-			out.append(p.pos)
+			out.append(_to_world(p.pos))
 	return out
+
+
+## World position -> this crowd's frame (people positions are local, so a crowd can stand at any junction).
+func _to_crowd(world_pos: Vector3) -> Vector3:
+	return to_local(world_pos) if is_inside_tree() else world_pos
+
+
+## This crowd's frame -> world position.
+func _to_world(local_pos: Vector3) -> Vector3:
+	return to_global(local_pos) if is_inside_tree() else local_pos
 
 
 func get_boy_count() -> int:
@@ -227,9 +239,9 @@ func _refresh_lod() -> void:
 	var eye: Vector3 = Vector3.INF
 	var cam: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
 	if cam != null:
-		eye = cam.global_position
+		eye = _to_crowd(cam.global_position)
 	elif player != null and is_instance_valid(player):
-		eye = player.global_position
+		eye = _to_crowd(player.global_position)
 	for p: Ped in peds:
 		var d: float = p.pos.distance_to(eye) if eye != Vector3.INF else 0.0
 		var lod: int = Lod.NEAR if d <= t.ai_near_m else (Lod.MID if d <= t.ai_mid_m else Lod.FAR)
@@ -329,7 +341,7 @@ func _step_aside(p: Ped, from_point: Vector3) -> void:
 	p.state = PedState.STEP_ASIDE
 	p.aside_left_s = _t().step_aside_s
 	p.face_point = from_point
-	person_stepped_aside.emit(p.pos)
+	person_stepped_aside.emit(_to_world(p.pos))
 	if p.companion != null:
 		p.companion.state = PedState.STEP_ASIDE
 		p.companion.aside_left_s = p.aside_left_s

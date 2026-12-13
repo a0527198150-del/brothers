@@ -37,6 +37,8 @@ const VOLUME_BUSES: Dictionary = {
 enum SpeechSpeed { SLOW = 0, NORMAL = 1, FAST = 2 }
 ## Speech speed factor per choice (VoiceBank: speed when the WAV files are made).
 const SPEECH_SPEED_FACTORS: Array[float] = [0.85, 1.0, 1.15]
+## Music choice (AudioTuning.MUSIC_MODE_*): all music, only tension/chase (and the menu), no music.
+enum MusicMode { ALL = 0, ACTION_ONLY = 1, OFF = 2 }
 enum SubtitleSize { SMALL = 0, MEDIUM = 1, LARGE = 2, HUGE = 3 }
 const SUBTITLE_FONT_SIZES: Array[int] = [22, 28, 36, 46]
 enum SubtitleBackground { OFF = 0, HALF = 1, FULL = 2 }
@@ -66,6 +68,8 @@ const DEFAULTS: Dictionary = {
 		"voice": 1.0,
 		"ambience": 0.8,
 		"speech_speed": SpeechSpeed.NORMAL,
+		"voices": true,
+		"music_mode": MusicMode.ALL,
 	},
 	"subtitles": {
 		"size": SubtitleSize.MEDIUM,
@@ -392,6 +396,8 @@ func _clamp_int(section: String, key: String, number: int) -> int:
 			return number if FPS_CAP_CHOICES.has(number) else FPS_CAP_CHOICES[0]
 		"audio/speech_speed":
 			return clampi(number, SpeechSpeed.SLOW, SpeechSpeed.FAST)
+		"audio/music_mode":
+			return clampi(number, MusicMode.ALL, MusicMode.OFF)
 		"subtitles/size":
 			return clampi(number, SubtitleSize.SMALL, SubtitleSize.HUGE)
 		"subtitles/background":

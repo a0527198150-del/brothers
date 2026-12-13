@@ -1,0 +1,195 @@
+keys,he
+DISPATCH_TYPE_BLOCKED_DRIVEWAY,רכב חוסם כניסה
+DISPATCH_ANNOUNCE_BLOCKED_DRIVEWAY,"נשר 1, כאן מוקד. תושב מדווח על רכב שחוסם לו את הכניסה לחניה."
+DISPATCH_DETAIL_BLOCKED_DRIVEWAY,רכב חונה מול כניסה לחניה. צריך למצוא את הנהג ולבקש ממנו לזוז.
+DISPATCH_WHAT_BLOCKED_DRIVEWAY,רכב שחוסם כניסה
+DISPATCH_PARTNER_BLOCKED_DRIVEWAY_1,קריאה ראשונה. בוא נראה לשכונה שהמשטרה חזרה.
+DISPATCH_TYPE_SHOPLIFTING,גניבה מחנות
+DISPATCH_ANNOUNCE_SHOPLIFTING,"נשר 1, כאן מוקד. בעל חנות מדווח על גניבה. החשוד עוד בסביבה."
+DISPATCH_DETAIL_SHOPLIFTING,גנב לקח סחורה בלי לשלם. הוא עוד ליד החנות.
+DISPATCH_PARTNER_SHOPLIFTING_1,"גנב חנויות בורח מהר. אם הוא רץ, אל תוותר עליו."
+DISPATCH_PARTNER_SHOPLIFTING_2,תסתכל על הידיים שלו. מה שהוא לקח עוד אצלו.
+DISPATCH_TYPE_STREET_FIGHT,קטטה ברחוב
+DISPATCH_ANNOUNCE_STREET_FIGHT,"נשר 1, כאן מוקד. דיווח על קטטה. שני בחורים מתקוטטים על המדרכה."
+DISPATCH_DETAIL_STREET_FIGHT,שני בחורים מתקוטטים. מפרידים ביניהם ועוצרים את שניהם.
+DISPATCH_PARTNER_STREET_FIGHT_1,"קטטה. קודם מפרידים, אחר כך שואלים מי התחיל."
+DISPATCH_PARTNER_STREET_FIGHT_2,תצעק חזק. בקטטה אף אחד לא שומע בפעם הראשונה.
+DISPATCH_TYPE_CAR_THEFT,גניבת רכב
+DISPATCH_ANNOUNCE_CAR_THEFT,"נשר 1, כאן מוקד. מישהו מנסה לפרוץ לרכב חונה."
+DISPATCH_DETAIL_CAR_THEFT,חשוד מנסה לפרוץ לרכב שלא שלו.
+DISPATCH_PARTNER_CAR_THEFT_1,גנבי רכב לא מחכים. סע מהר.
+DISPATCH_PARTNER_CAR_THEFT_2,תתקרב מהצד. שלא יראה אותך מגיע.
+DISPATCH_TYPE_BURGLARY,פריצה בזמן אמת
+DISPATCH_ANNOUNCE_BURGLARY,"נשר 1, כאן מוקד. פריצה בזמן אמת. שכן שמע זכוכית נשברת."
+DISPATCH_DETAIL_BURGLARY,חשודים נכנסו לבניין. נכנסים בזהירות.
+DISPATCH_WHAT_BURGLARY,פריצה לבניין
+DISPATCH_PARTNER_BURGLARY_1,פריצה. נכנסים לאט ובודקים כל פינה.
+DISPATCH_PARTNER_BURGLARY_2,"שקט עכשיו. אם הם ישמעו אותנו, הם יברחו."
+DISPATCH_TYPE_ILLEGAL_WEAPON,נשק לא חוקי
+DISPATCH_ANNOUNCE_ILLEGAL_WEAPON,"נשר 1, כאן מוקד. עובר אורח ראה אדם עם נשק מתחת למעיל. זהירות."
+DISPATCH_DETAIL_ILLEGAL_WEAPON,אדם עם נשק מוסתר. ניגשים בזהירות וצועקים משטרה מרחוק.
+DISPATCH_WHAT_ILLEGAL_WEAPON,אדם עם נשק
+DISPATCH_PARTNER_ILLEGAL_WEAPON_1,"נשק. לא מתקרבים בריצה. מדברים מרחוק, בקול ברור."
+DISPATCH_PARTNER_ILLEGAL_WEAPON_2,קודם הידיים שלו בגלוי. רק אז מתקרבים.
+DISPATCH_TYPE_COUNTERFEIT_SALE,מכירת סחורה מזויפת
+DISPATCH_ANNOUNCE_COUNTERFEIT_SALE,"נשר 1, כאן מוקד. מוכרים סחורה מזויפת על המדרכה."
+DISPATCH_DETAIL_COUNTERFEIT_SALE,דוכן עם תיקים ושעונים מזויפים על המדרכה.
+DISPATCH_WHAT_COUNTERFEIT_SALE,מכירה של סחורה מזויפת
+DISPATCH_PARTNER_COUNTERFEIT_SALE_1,סחורה מזויפת. מישהו גדול עומד מאחורי זה.
+DISPATCH_PARTNER_COUNTERFEIT_SALE_2,תשמור על הסחורה. זאת ראיה.
+DISPATCH_TYPE_SMUGGLING_HANDOFF,העברת סחורה מוברחת
+DISPATCH_ANNOUNCE_SMUGGLING_HANDOFF,"נשר 1, כאן מוקד. דיווח על העברה של ארגזים חשודים מרכב לרכב."
+DISPATCH_DETAIL_SMUGGLING_HANDOFF,שני אנשים מעבירים ארגזים בלי מסמכים.
+DISPATCH_WHAT_SMUGGLING_HANDOFF,העברה של ארגזים חשודים
+DISPATCH_PARTNER_SMUGGLING_HANDOFF_1,"העברה בין רכבים. אם נגיע מהר, נתפוס את שניהם."
+DISPATCH_PARTNER_SMUGGLING_HANDOFF_2,תסתכל על לוחיות הרישוי. נרשום אותן.
+DISPATCH_TYPE_GRAFFITI_KID,ריסוס גרפיטי
+DISPATCH_ANNOUNCE_GRAFFITI_KID,"נשר 1, כאן מוקד. ילד מרסס על קיר. לא עוצרים אותו, רק מדברים איתו."
+DISPATCH_DETAIL_GRAFFITI_KID,ילד מהשכונה מרסס קיר. מדברים איתו ומחזירים אותו למועדון.
+DISPATCH_WHAT_GRAFFITI_KID,ילד מרסס קיר
+DISPATCH_PARTNER_GRAFFITI_KID_1,ילד עם ספריי. בלי צעקות ובלי אזיקים. רק מדברים.
+DISPATCH_PARTNER_GRAFFITI_KID_2,תגיד לו שבמועדון יש קיר שמותר לצייר עליו.
+DISPATCH_TYPE_SUSPICIOUS_VEHICLE,רכב חשוד
+DISPATCH_ANNOUNCE_SUSPICIOUS_VEHICLE,"נשר 1, כאן מוקד. רכב חשוד עומד כבר שעה עם המנוע דולק."
+DISPATCH_DETAIL_SUSPICIOUS_VEHICLE,רכב עומד הרבה זמן במקום אחד. בודקים מי בפנים.
+DISPATCH_WHAT_SUSPICIOUS_VEHICLE,רכב חשוד
+DISPATCH_PARTNER_SUSPICIOUS_VEHICLE_1,"רכב חשוד. אולי זה כלום, אולי זה משהו. בודקים."
+DISPATCH_PARTNER_SUSPICIOUS_VEHICLE_2,"תתקרב מאחור, בצד של הנהג."
+DISPATCH_TYPE_PROTECTION_MONEY,גביית דמי חסות
+DISPATCH_ANNOUNCE_PROTECTION_MONEY,"נשר 1, כאן מוקד. בעל עסק מדווח ששני בריונים דורשים ממנו דמי חסות."
+DISPATCH_DETAIL_PROTECTION_MONEY,בריונים דורשים כסף מבעל עסק. עוצרים אותם לפני שהם הולכים.
+DISPATCH_WHAT_PROTECTION_MONEY,בריונים ליד חנות
+DISPATCH_PARTNER_PROTECTION_MONEY_1,דמי חסות. בעלי העסקים פה מפחדים כבר שנים. הגיע הזמן.
+DISPATCH_PARTNER_PROTECTION_MONEY_2,"אם נעצור אותם עכשיו, אולי בעל החנות יסכים לדבר."
+DISPATCH_TYPE_STORE_ROBBERY,שוד חנות
+DISPATCH_ANNOUNCE_STORE_ROBBERY,"נשר 1, כאן מוקד. שוד בחנות, עכשיו! ייתכן שהחשודים חמושים. זהירות."
+DISPATCH_DETAIL_STORE_ROBBERY,"שוד בזמן אמת. כמה חשודים, ייתכן שחמושים."
+DISPATCH_WHAT_STORE_ROBBERY,שוד בחנות
+DISPATCH_PARTNER_STORE_ROBBERY_1,שוד. אל תיכנס בריצה. קודם מבינים איפה הם.
+DISPATCH_PARTNER_STORE_ROBBERY_2,זהירות. קודם נותנים להם הזדמנות להיכנע.
+DISPATCH_AT_STREET_1,ברחוב 1. אתה לוקח? עבור.
+DISPATCH_AT_STREET_2,ברחוב 2. אתה לוקח? עבור.
+DISPATCH_AT_STREET_3,ברחוב 3. אתה לוקח? עבור.
+DISPATCH_AT_STREET_4,ברחוב 4. אתה לוקח? עבור.
+DISPATCH_AT_STREET_5,ברחוב 5. אתה לוקח? עבור.
+DISPATCH_AT_STREET_6,ברחוב 6. אתה לוקח? עבור.
+DISPATCH_AT_STREET_7,ברחוב 7. אתה לוקח? עבור.
+DISPATCH_AT_STREET_8,ברחוב 8. אתה לוקח? עבור.
+DISPATCH_AT_STREET_9,ברחוב 9. אתה לוקח? עבור.
+DISPATCH_AT_STREET_10,ברחוב 10. אתה לוקח? עבור.
+DISPATCH_AT_STREET_11,ברחוב 11. אתה לוקח? עבור.
+DISPATCH_AT_STREET_12,ברחוב 12. אתה לוקח? עבור.
+DISPATCH_AT_AVE_OAKS,בשדרת האלונים. אתה לוקח? עבור.
+DISPATCH_AT_AVE_CYPRESS,בשדרת הברושים. אתה לוקח? עבור.
+DISPATCH_AT_AVE_LIBERTY,בשדרת החירות. אתה לוקח? עבור.
+DISPATCH_AT_AVE_CEDARS,בשדרת הארזים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_1_AVE_OAKS,בפינת רחוב 1 ושדרת האלונים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_1_AVE_CYPRESS,בפינת רחוב 1 ושדרת הברושים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_1_AVE_LIBERTY,בפינת רחוב 1 ושדרת החירות. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_1_AVE_CEDARS,בפינת רחוב 1 ושדרת הארזים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_2_AVE_OAKS,בפינת רחוב 2 ושדרת האלונים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_2_AVE_CYPRESS,בפינת רחוב 2 ושדרת הברושים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_2_AVE_LIBERTY,בפינת רחוב 2 ושדרת החירות. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_2_AVE_CEDARS,בפינת רחוב 2 ושדרת הארזים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_3_AVE_OAKS,בפינת רחוב 3 ושדרת האלונים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_3_AVE_CYPRESS,בפינת רחוב 3 ושדרת הברושים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_3_AVE_LIBERTY,בפינת רחוב 3 ושדרת החירות. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_3_AVE_CEDARS,בפינת רחוב 3 ושדרת הארזים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_4_AVE_OAKS,בפינת רחוב 4 ושדרת האלונים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_4_AVE_CYPRESS,בפינת רחוב 4 ושדרת הברושים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_4_AVE_LIBERTY,בפינת רחוב 4 ושדרת החירות. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_4_AVE_CEDARS,בפינת רחוב 4 ושדרת הארזים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_5_AVE_OAKS,בפינת רחוב 5 ושדרת האלונים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_5_AVE_CYPRESS,בפינת רחוב 5 ושדרת הברושים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_5_AVE_LIBERTY,בפינת רחוב 5 ושדרת החירות. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_5_AVE_CEDARS,בפינת רחוב 5 ושדרת הארזים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_6_AVE_OAKS,בפינת רחוב 6 ושדרת האלונים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_6_AVE_CYPRESS,בפינת רחוב 6 ושדרת הברושים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_6_AVE_LIBERTY,בפינת רחוב 6 ושדרת החירות. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_6_AVE_CEDARS,בפינת רחוב 6 ושדרת הארזים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_7_AVE_OAKS,בפינת רחוב 7 ושדרת האלונים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_7_AVE_CYPRESS,בפינת רחוב 7 ושדרת הברושים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_7_AVE_LIBERTY,בפינת רחוב 7 ושדרת החירות. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_7_AVE_CEDARS,בפינת רחוב 7 ושדרת הארזים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_8_AVE_OAKS,בפינת רחוב 8 ושדרת האלונים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_8_AVE_CYPRESS,בפינת רחוב 8 ושדרת הברושים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_8_AVE_LIBERTY,בפינת רחוב 8 ושדרת החירות. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_8_AVE_CEDARS,בפינת רחוב 8 ושדרת הארזים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_9_AVE_OAKS,בפינת רחוב 9 ושדרת האלונים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_9_AVE_CYPRESS,בפינת רחוב 9 ושדרת הברושים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_9_AVE_LIBERTY,בפינת רחוב 9 ושדרת החירות. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_9_AVE_CEDARS,בפינת רחוב 9 ושדרת הארזים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_10_AVE_OAKS,בפינת רחוב 10 ושדרת האלונים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_10_AVE_CYPRESS,בפינת רחוב 10 ושדרת הברושים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_10_AVE_LIBERTY,בפינת רחוב 10 ושדרת החירות. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_10_AVE_CEDARS,בפינת רחוב 10 ושדרת הארזים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_11_AVE_OAKS,בפינת רחוב 11 ושדרת האלונים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_11_AVE_CYPRESS,בפינת רחוב 11 ושדרת הברושים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_11_AVE_LIBERTY,בפינת רחוב 11 ושדרת החירות. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_11_AVE_CEDARS,בפינת רחוב 11 ושדרת הארזים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_12_AVE_OAKS,בפינת רחוב 12 ושדרת האלונים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_12_AVE_CYPRESS,בפינת רחוב 12 ושדרת הברושים. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_12_AVE_LIBERTY,בפינת רחוב 12 ושדרת החירות. אתה לוקח? עבור.
+DISPATCH_CORNER_STREET_12_AVE_CEDARS,בפינת רחוב 12 ושדרת הארזים. אתה לוקח? עבור.
+DISPATCH_REQUEST,{type}: {place}. אתה לוקח?
+DISPATCH_PLAYER_ACCEPT,"כאן נשר 1. לוקח, בדרך."
+DISPATCH_DECLINE_ACK,"קיבלתי, נשר 1. אעביר את זה לניידת אחרת."
+DISPATCH_CALL_GONE,"נשר 1, הקריאה הזאת כבר נסגרה. תודה."
+DISPATCH_PLAYER_ON_SCENE,כאן נשר 1. הגעתי למקום.
+DISPATCH_TRANSPORT_OFFER,"נשר 1, יפה. תביא את העצורים לתחנה בעצמך, או שניידת אחרת תאסוף אותם."
+DISPATCH_TRANSPORT_OTHER_UNIT,"קיבלתי. ניידת אחרת אוספת את העצורים. תודה, נשר 1."
+DISPATCH_PLAYER_TRANSPORT,"כאן נשר 1. העצורים אצלי, בדרך לתחנה."
+DISPATCH_TUTORIAL_AGAIN,"נשר 1, הרכב ברחוב 6 עדיין חוסם את הכניסה. אתה לוקח? עבור."
+DISPATCH_RESULT_CLEAN,"עבודה נקייה, נשר 1. כל הכבוד. סוף."
+DISPATCH_RESULT_ARRESTED,"קיבלתי, נשר 1. רשמתי את המעצר. סוף."
+DISPATCH_RESULT_PARTIAL,"קיבלתי. חלק מהם ברחו, אבל לא חזרת בידיים ריקות. סוף."
+DISPATCH_RESULT_ESCAPED,קיבלתי. הם ברחו. אעביר את התיאור לכל הניידות. סוף.
+DISPATCH_RESULT_EXPIRED,"נשר 1, הקריאה נסגרה. לא הגענו בזמן, והם כבר לא שם."
+DISPATCH_RESULT_KID,"יפה, נשר 1. הילד חזר למועדון. ככה בונים שכונה. סוף."
+DISPATCH_RESULT_NO_SUSPECTS,"תודה, נשר 1. הבעיה נפתרה. סוף."
+DISPATCH_RESULT_CANCELLED,"נשר 1, עזוב את הקריאה. יש משהו חשוב יותר."
+DISPATCH_RESULT_KID_HOME,"נשר 1, כאן מוקד. הילד כבר הלך הביתה. סוגרים את הקריאה. סוף."
+DISPATCH_CARD_HEADER,קריאת מוקד
+DISPATCH_CARD_HEADER_CAMERA,קריאה ממצלמת אבטחה
+DISPATCH_CARD_STREET,{street}
+DISPATCH_CARD_CORNER,{street} פינת {cross}
+DISPATCH_PLACE_UNKNOWN,המקום לא ידוע
+DISPATCH_CARD_SUSPECTS,חשודים: {count}
+DISPATCH_CARD_ARMED,זהירות: דווח על נשק
+DISPATCH_CARD_KID,"ילד מהשכונה. לא עוצרים אותו, מדברים איתו."
+DISPATCH_CARD_EN_ROUTE,בדרך. מרחק: {distance} מטר
+DISPATCH_CARD_ON_SCENE,במקום. נעצרו: {arrested} מתוך {total}
+DISPATCH_CARD_ON_SCENE_KID,במקום. [{key}] לדבר עם הילד
+DISPATCH_CARD_ON_SCENE_EMPTY,במקום.
+DISPATCH_CARD_TRANSPORT,היכנס לניידת ליד העצורים כדי להסיע אותם לתחנה בעצמך. אחרת ניידת אחרת תאסוף אותם.
+DISPATCH_CARD_TRANSPORT_LOADED,העצורים בניידת. סע לתחנה.
+DISPATCH_CARD_RESULT_CLEAN,מעצר נקי
+DISPATCH_CARD_RESULT_DONE,הקריאה טופלה
+DISPATCH_CARD_RESULT_KID,הילד חזר למועדון
+DISPATCH_CARD_RESULT_ESCAPED,החשודים ברחו
+DISPATCH_CARD_RESULT_EXPIRED,לא הגעת בזמן
+DISPATCH_CARD_RESULT_CANCELLED,הקריאה בוטלה
+DISPATCH_CARD_RESULT_OPEN_WORLD,מעצר בסיור
+DISPATCH_RESULT_XP,ניסיון: {xp}
+DISPATCH_RESULT_XP_LOST,ניסיון שירד: {xp}
+DISPATCH_RESULT_MONEY,לקופת התחנה: {money}
+DISPATCH_RESULT_SELF_TRANSPORT,הסעת את העצורים בעצמך
+DISPATCH_RESULT_CRIME_DOWN,הפשע בשכונה ירד
+DISPATCH_RESULT_CRIME_UP,הפשע בשכונה עלה
+DISPATCH_STREET_CRIME_HEADER,בסיור
+DISPATCH_STREET_CRIME_TITLE,גנב פורץ לרכב!
+DISPATCH_STREET_CRIME_PLACE,ליד {street}
+DISPATCH_STREET_CRIME_HINT,[{key}] לצעוק: משטרה!
+DISPATCH_CALLS_TITLE,קריאות מוקד
+DISPATCH_CALLS_EMPTY,עוד לא היו קריאות.
+DISPATCH_CALLS_ROW,{time}  {type} – {place} – {status}
+DISPATCH_STATUS_OFFERED,ממתינה לתשובה
+DISPATCH_STATUS_ACTIVE,בטיפול
+DISPATCH_STATUS_DECLINED,נדחתה
+DISPATCH_STATUS_EXPIRED,לא טופלה בזמן
+DISPATCH_STATUS_RESOLVED,טופלה
+DISPATCH_STATUS_CLEAN,מעצר נקי
+DISPATCH_STATUS_ESCAPED,החשודים ברחו
+DISPATCH_STATUS_CANCELLED,בוטלה
+DISPATCH_DEMO_TITLE,הדגמת קריאות מוקד
+DISPATCH_DEMO_HELP,1–9: קריאה מסוג אחר   0: פשע ברחוב   Y / N: לענות   P: להגיע למקום   K: לעצור את כולם   V: ניידת   S: לתחנה

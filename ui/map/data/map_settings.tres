@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MapSettings" format=3]
+
+[ext_resource type="Script" path="res://ui/map/map_settings.gd" id="1_mapset"]
+
+[resource]
+script = ExtResource("1_mapset")
+min_pixels_per_meter = 0.12
+max_pixels_per_meter = 3.0
+zoom_step = 1.25
+open_pixels_per_meter = 0.85
+street_label_min_ppm = 0.35
+lot_min_ppm = 0.2
+district_label_max_ppm = 0.6
+pad_pan_speed_px = 700.0
+pad_zoom_speed = 2.0
+minimap_size_px = 168.0
+minimap_near_ppm = 0.8
+minimap_far_ppm = 0.37
+minimap_full_speed_kmh = 90.0
+minimap_margin_px = 18.0
+minimap_redraw_s = 0.1
+waypoint_reached_m = 15.0
+objective_refresh_s = 0.5

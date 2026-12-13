@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DispatchCallType" format=3]
+
+[ext_resource type="Script" path="res://data/dispatch/dispatch_call_type.gd" id="1_dctyp"]
+
+[resource]
+script = ExtResource("1_dctyp")
+id = &"graffiti_kid"
+name_key = "DISPATCH_TYPE_GRAFFITI_KID"
+announce_key = "DISPATCH_ANNOUNCE_GRAFFITI_KID"
+camera_what_key = "DISPATCH_WHAT_GRAFFITI_KID"
+detail_key = "DISPATCH_DETAIL_GRAFFITI_KID"
+xp_min = 50
+xp_max = 60
+money_min = 100
+money_max = 100
+suspects_min = 1
+suspects_max = 1
+suspect_type = &"petty"
+surrender_chance = 1.0
+armed_chance = 0.0
+armed_min_rank = 3
+min_rank = 1
+kid_call = true
+flee_on_arrival = false
+base_weight = 0.8
+time_weights = Array[float]([1.0, 0.0, 0.0, 0.0])
+tier_weights = Array[float]([1.0, 1.0, 0.8, 0.4, 0.1])
+time_limit_s = 240.0
+place_kinds = Array[StringName]([&"building", &"court", &"tunnel"])
+partner_line_keys = Array[String](["DISPATCH_PARTNER_GRAFFITI_KID_1", "DISPATCH_PARTNER_GRAFFITI_KID_2"])
+partner_speakers = Array[StringName]([&"rafi", &"meir"])

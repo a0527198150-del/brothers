@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="GameWorldSettings" format=3]
+
+[ext_resource type="Script" path="res://world/game/game_world_settings.gd" id="1_gwset"]
+
+[resource]
+script = ExtResource("1_gwset")

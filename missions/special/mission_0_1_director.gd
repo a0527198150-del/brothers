@@ -1,11 +1,14 @@
 class_name Mission01Director
 extends Node3D
-## Mission 0.1 ("first day") on the stage-0 street, for the first playable slice. Places what the mission
-## data asks for (data/missions/m_0_1.tres): the station rooms as marked spots on the north sidewalk (the
-## stage-0 street has no station building yet), Rafi (follows the player), Meir, Buddy, the weapons
-## locker and the grocery thief; registers the locations with MissionManager; turns the world events
-## (talk / use with E, tackle and cuff with F) into mission events; makes the thief run when the chase
-## step starts. A scripted demo (`run_demo`) plays the whole mission for tests and screenshots.
+## Mission 0.1 ("first day"). In the playable world (GameWorld, `setup_district`) it runs in the full South
+## Quarter: the tour goes through the rooms of the real station on Street 4, the call sends the officer to
+## Shaul's grocery on Street 3 (layout location loc_grocery), and the optional objective fails when the thief
+## crosses Street 5. On the old stage-0 street (SliceMain, `setup`) the same mission uses the street's grocery
+## and, without a station, marked spots on the north sidewalk. Places what the mission data asks for
+## (data/missions/m_0_1.tres): Rafi (follows the player), Meir, Buddy, Shalom, the weapons locker and the
+## grocery thief; registers the locations with MissionManager; turns the world events (talk / use with E,
+## tackle and cuff with F) into mission events; makes the thief run when the chase step starts. A scripted
+## demo (`run_demo`) plays the whole mission for tests and screenshots.
 
 signal demo_finished(completed: bool)
 ## The player talked to Rafi while mission 0.1 is open but not running (the briefing was put off).
@@ -20,6 +23,9 @@ const LOC_STAFF_ROOM: StringName = &"loc_station_staff_room"
 const LOC_CELLS: StringName = &"loc_station_cells"
 const LOC_GARAGE: StringName = &"loc_station_garage"
 const LOC_GROCERY: StringName = &"loc_grocery"
+const GROCERY_LOT_ID: StringName = &"lot_grocery"
+const STREET_5_ID: StringName = &"street_5"
+const EVENT_CROSSED_STREET_5: StringName = &"crossed_street_5"
 const THIEF_LOOK_SEED: int = 7311
 const BUDDY_LOOK_SEED: int = 5120
 const LOCKER_SIZE: Vector3 = Vector3(0.9, 1.9, 0.55)
@@ -36,10 +42,20 @@ const STATION_FONT_SIZE: int = 96
 const STATION_PIXEL_SIZE: float = 0.02
 ## Demo: how close the officer gets behind the running thief before the tackle.
 const DEMO_TACKLE_DISTANCE_M: float = 1.2
+## Demo: how far behind the running thief the officer follows while the tackle is held back.
+const DEMO_FOLLOW_DISTANCE_M: float = 3.5
 const DEMO_CUFF_STEP_S: float = 1.0 / 30.0
 
 var settings: SliceSettings
-var street: Stage0Street
+## Demo: the scripted officer runs behind the thief but tackles only once the thief is this far from the
+## grocery door (m; 0 = at once). GameWorld's "chase" picture sets it, so the run is seen on the sidewalk.
+var demo_tackle_after_m: float = 0.0
+## The stage-0 street (SliceMain); null in the district.
+var street: Stage0Street = null
+## The district layout when the mission runs in the full South Quarter (GameWorld); null on the stage-0 street.
+var district_layout: DistrictLayout = null
+## Unit direction from the grocery's sidewalk point to its shop front (the thief's doorway side).
+var grocery_front_dir: Vector3 = Vector3.FORWARD
 ## The enterable station (station agent). Set before setup(): the tour rooms, the people and the weapons locker
 ## are then the real rooms of StationBuilding; null = the old marked spots on the north sidewalk.
 var station: StationBuilding = null
@@ -61,12 +77,24 @@ var _locations: Dictionary[StringName, Vector3] = {}
 var _demo: bool = false
 var _demo_wait_s: float = 0.0
 var _chase_started: bool = false
+var _street5_reported: bool = false
 
 
 ## Builds the mission props on [param street_node] around [param player_node]. Call once after both are in
 ## the tree.
 func setup(street_node: Stage0Street, player_node: PlayerController, slice_settings: SliceSettings) -> void:
 	street = street_node
+	_setup_common(player_node, slice_settings)
+
+
+## Builds the mission in the full district of [param layout] (GameWorld): the grocery is the layout's
+## loc_grocery in front of lot_grocery, the tour rooms are those of [member station] (set it first).
+func setup_district(layout: DistrictLayout, player_node: PlayerController, slice_settings: SliceSettings) -> void:
+	district_layout = layout
+	_setup_common(player_node, slice_settings)
+
+
+func _setup_common(player_node: PlayerController, slice_settings: SliceSettings) -> void:
 	player = player_node
 	settings = slice_settings
 	_compute_places()
@@ -96,6 +124,9 @@ func sidewalk_point(x: float, side: float) -> Vector3:
 
 
 func _compute_places() -> void:
+	if district_layout != null:
+		_compute_district_places()
+		return
 	var layout: StreetKit.Layout = street.layout
 	var grocery: Node3D = street.get_node_or_null(settings.grocery_building_name) as Node3D
 	var grocery_x: float = -24.0
@@ -104,6 +135,7 @@ func _compute_places() -> void:
 		grocery_x = grocery.global_position.x
 		front_z = grocery.global_position.z
 	grocery_point = Vector3(grocery_x, 0.0, front_z + layout.sidewalk_width * 0.5)
+	grocery_front_dir = Vector3.FORWARD
 	_locations[LOC_GROCERY] = grocery_point
 	if station != null:
 		# The real station: start in the lobby facing Rafi; the tour goes through its rooms.
@@ -118,6 +150,29 @@ func _compute_places() -> void:
 	_locations[LOC_STAFF_ROOM] = sidewalk_point(settings.staff_room_x, 1.0)
 	_locations[LOC_CELLS] = sidewalk_point(settings.cells_x, 1.0)
 	_locations[LOC_GARAGE] = sidewalk_point(settings.garage_x, 1.0)
+
+
+## District places: Shaul's grocery from the layout (its sidewalk point and the shop front it faces), the
+## station rooms for the tour, the start in the lobby facing Rafi.
+func _compute_district_places() -> void:
+	var loc: Dictionary = district_layout.get_location(LOC_GROCERY)
+	grocery_point = loc.get("position", Vector3.ZERO)
+	var lot: Dictionary = district_layout.get_lot(GROCERY_LOT_ID)
+	if not lot.is_empty():
+		var front: Vector3 = DistrictGenerator.lot_transform(lot, Vector3.ZERO).origin - grocery_point
+		front.y = 0.0
+		if front.length() > 0.01:
+			grocery_front_dir = front.normalized()
+	_locations[LOC_GROCERY] = grocery_point
+	player_start = station.get_player_start()
+	_locations[LOC_STAFF_ROOM] = station.get_room_point(StationBuilding.ROOM_STAFF)
+	_locations[LOC_CELLS] = station.get_room_point(StationBuilding.ROOM_CELLS)
+	_locations[LOC_GARAGE] = station.get_room_point(StationBuilding.ROOM_GARAGE)
+
+
+## Sidewalk width of the street the grocery stands on.
+func _sidewalk_width() -> float:
+	return district_layout.sidewalk_width if district_layout != null else street.layout.sidewalk_width
 
 
 func _build_markers() -> void:
@@ -302,10 +357,13 @@ func _build_thief() -> void:
 	thief.flee_speed = settings.thief_flee_speed
 	thief.flee_area_radius = settings.thief_flee_radius_m
 	thief.look_seed = THIEF_LOOK_SEED
-	var door: Vector3 = grocery_point - Vector3(0.0, 0.0, street.layout.sidewalk_width * 0.5 - settings.thief_door_offset_m)
+	var door: Vector3 = grocery_point + grocery_front_dir * (_sidewalk_width() * 0.5 - settings.thief_door_offset_m)
 	thief.position = door + Vector3.UP * 0.4
-	thief.rotation.y = 0.0
+	# Back to the shop front, as he steps out of the doorway.
+	thief.rotation.y = wrapf(atan2(grocery_front_dir.x, grocery_front_dir.z) + PI, -PI, PI)
 	add_child(thief)
+	# The test suspect does not report to MissionManager by itself, so the director connects him (once). An AI
+	# Suspect (GameWorld.spawn_suspect / ActorFactory) reports by his id himself and must not be connected too.
 	MissionManager.connect_arrestable(thief.arrestable, THIEF_ID)
 	# The theft happens when the dispatcher's call comes in (the go-to-grocery step): until then the thief
 	# is not in the street, so nobody shouts at him or tackles him before the mission wants it.
@@ -410,6 +468,7 @@ func is_demo_running() -> bool:
 
 
 func _physics_process(delta: float) -> void:
+	_check_street_5()
 	if not _demo or not MissionManager.has_active_mission():
 		return
 	var step: MissionStep = MissionManager.get_current_step()
@@ -459,11 +518,14 @@ func _demo_chase() -> void:
 	var run: Vector3 = thief.velocity
 	run.y = 0.0
 	var back: Vector3 = -run.normalized() if run.length() > 0.1 else Vector3.BACK
-	var spot: Vector3 = thief.global_position + back * DEMO_TACKLE_DISTANCE_M
+	var hold_tackle: bool = thief.global_position.distance_to(grocery_point) < demo_tackle_after_m
+	var spot: Vector3 = thief.global_position + back * (DEMO_FOLLOW_DISTANCE_M if hold_tackle else DEMO_TACKLE_DISTANCE_M)
 	player.global_position = Vector3(spot.x, thief.global_position.y, spot.z)
 	player.velocity = Vector3.ZERO
 	var to_thief: Vector3 = thief.global_position - player.global_position
 	player.set_facing_yaw(atan2(-to_thief.x, -to_thief.z))
+	if hold_tackle:
+		return
 	player.press_takedown()
 
 
@@ -483,6 +545,21 @@ func _demo_cuff(delta: float) -> void:
 	var to_thief: Vector3 = thief.global_position - player.global_position
 	player.set_facing_yaw(atan2(-to_thief.x, -to_thief.z))
 	player.press_takedown()
+
+
+## District: the optional objective of 0.1 fails once the running thief reaches the north curb of Street 5.
+func _check_street_5() -> void:
+	if district_layout == null or _street5_reported or not _chase_started or thief == null or not thief.visible:
+		return
+	if thief.arrestable.state != ArrestableComponent.State.FLEEING:
+		return
+	var street_5: Dictionary = district_layout.get_street(STREET_5_ID)
+	if street_5.is_empty():
+		return
+	var north_curb: float = float(street_5["coord"]) - float(street_5.get("half_road", 0.0))
+	if thief.global_position.z >= north_curb:
+		_street5_reported = true
+		MissionManager.report_event(EVENT_CROSSED_STREET_5, THIEF_ID)
 
 
 func _teleport_player(at: Vector3) -> void:

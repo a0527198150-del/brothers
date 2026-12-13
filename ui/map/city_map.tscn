@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/map/city_map.gd" id="1_city_map"]
+
+[node name="CityMap" type="CanvasLayer"]
+script = ExtResource("1_city_map")

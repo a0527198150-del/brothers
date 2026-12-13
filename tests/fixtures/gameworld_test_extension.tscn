@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/fixtures/gameworld_test_extension.gd" id="1_gwtext"]
+
+[node name="GameWorldTestExtension" type="Node3D"]
+script = ExtResource("1_gwtext")

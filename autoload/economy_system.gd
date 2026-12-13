@@ -85,8 +85,8 @@ func reset_state() -> void:
 	grants_paid.clear()
 	paid_officers = 0
 	station_frozen = false
-	next_salary_day = config.salary_first_day if config != null else 0
-	next_budget_day = next_salary_day
+	next_salary_day = get_salary_first_day()
+	next_budget_day = config.salary_first_day if config != null else 0
 	last_wage_day = 0
 
 
@@ -132,6 +132,34 @@ func get_items_in_category(category: StringName) -> Array[ShopItemData]:
 ## Salary for [param rank_number]: salary_base + salary_per_rank * rank (500 + 150 x rank).
 func compute_salary(rank_number: int) -> int:
 	return config.salary_base + config.salary_per_rank * rank_number
+
+
+## True when the salary is paid every day (EconomyConfig.salary_mode == &"daily"); the plan says weekly.
+func is_salary_daily() -> bool:
+	return config != null and config.salary_mode == &"daily"
+
+
+## Game days between two salary payments: 1 when daily, else salary_period_days (7).
+func get_salary_period_days() -> int:
+	if config == null:
+		return 1
+	return 1 if is_salary_daily() else maxi(config.salary_period_days, 1)
+
+
+## Game day of the first salary: day 1 when daily, else salary_first_day (7).
+func get_salary_first_day() -> int:
+	if config == null:
+		return 0
+	return 1 if is_salary_daily() else config.salary_first_day
+
+
+## One salary payment for [param rank_number]: the weekly salary, or (daily) the weekly salary split over
+## the salary_period_days days of the week, rounded to whole dollars.
+func compute_salary_payment(rank_number: int) -> int:
+	var weekly: int = compute_salary(rank_number)
+	if not is_salary_daily():
+		return weekly
+	return roundi(float(weekly) / float(maxi(config.salary_period_days, 1)))
 
 
 ## Weekly city budget for [param rank_number] (500 x rank).
@@ -341,10 +369,10 @@ func process_clock(day: int, hour: float) -> void:
 		return
 	var rank_number: int = _current_rank()
 	while next_salary_day > 0 and day >= next_salary_day:
-		var salary: int = compute_salary(rank_number)
+		var salary: int = compute_salary_payment(rank_number)
 		add_income(WALLET_PERSONAL, salary, &"salary")
 		salary_paid.emit(salary, next_salary_day)
-		next_salary_day += maxi(config.salary_period_days, 1)
+		next_salary_day += get_salary_period_days()
 	while next_budget_day > 0 and day >= next_budget_day:
 		if _is_mission_done(config.weekly_budget_after_mission):
 			add_income(WALLET_STATION, compute_weekly_budget(rank_number), &"weekly_budget")

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CityMapData" format=3]
+
+[ext_resource type="Script" path="res://ui/map/city_map_data.gd" id="1_citymap"]
+
+[resource]
+script = ExtResource("1_citymap")
+map_bounds = Rect2(-300, 0, 3800, 3000)
+city_bounds = Rect2(0, 0, 3500, 3000)
+district_rects = Array[Rect2]([Rect2(1000, 1515, 1000, 985), Rect2(0, 1515, 1000, 985), Rect2(2000, 1515, 500, 985), Rect2(0, 0, 1000, 1395), Rect2(1000, 0, 1000, 1395), Rect2(2000, 0, 500, 1395), Rect2(0, 2500, 3500, 500), Rect2(2500, 0, 1000, 2500)])
+district_rect_index = Array[int]([0, 1, 2, 3, 4, 5, 6, 6])
+sea_rects = Array[Rect2]([Rect2(-300, 0, 300, 3000)])
+river_rects = Array[Rect2]([Rect2(-300, 1395, 3800, 120)])
+bridge_rects = Array[Rect2]([Rect2(280, 1395, 24, 120), Rect2(1546, 1395, 28, 120), Rect2(2240, 1395, 24, 120)])
+ring_road = PackedVector2Array(12, 2515, 2515, 2515, 2515, 15, 12, 15)
+coast_road = PackedVector2Array(12, 15, 12, 2515)
+tunnel_line = PackedVector2Array(1760, 1627, 1760, 1177)
+main_road_width_m = 24.0
+layout_paths = Array[String](["res://data/districts/layout/south_quarter_layout.tres"])

@@ -53,6 +53,8 @@ class Boy:
 @export var seed_value: int = 7
 ## Game hour for the opening hours; < 0 = TimeWeather.hour.
 @export var hour_override: float = -1.0
+## false = only the boys and the ball (the court surface, hoop and fence come from the district chunk).
+@export var build_geometry: bool = true
 
 var boys: Array[Boy] = []
 var ball: MeshInstance3D = null
@@ -75,7 +77,10 @@ func _t() -> LifeTuning:
 
 func _ready() -> void:
 	_rng.seed = seed_value
-	_build_court()
+	if build_geometry:
+		_build_court()
+	else:
+		_build_ball()
 	update_court(0.0)
 
 
@@ -403,7 +408,10 @@ func _build_court() -> void:
 	_box(bench, Vector3(hx + 1.3, 0.22, 0.0), Vector3(0.35, 0.44, 0.08))
 	_box(bench, Vector3(hx + 1.3, 0.22, 2.0), Vector3(0.35, 0.44, 0.08))
 	_mesh_node("Bench", bench, _mat(BENCH_COLOR))
-	# Ball.
+	_build_ball()
+
+
+func _build_ball() -> void:
 	ball = MeshInstance3D.new()
 	ball.name = "Ball"
 	var sphere: SphereMesh = SphereMesh.new()

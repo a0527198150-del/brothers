@@ -1,0 +1,23 @@
+{
+	"version": 1,
+	"comment": "CLAUDE.md 7.10: pitch = playback pitch_scale, speed = the speed the player hears. Generation speed = speed x speech-speed setting / pitch. Pitches must match data/radio/units.json (except spies). spy_voice_approved stays false until a family ear test passed; until then spy lines are subtitles + a short wordless radio beep.",
+	"spy_voice_approved": false,
+	"default": {"pitch": 1.0, "speed": 1.0},
+	"speakers": {
+		"dispatch": {"pitch": 1.0, "speed": 1.0},
+		"rafi": {"pitch": 1.0, "speed": 0.9},
+		"meir": {"pitch": 0.89, "speed": 1.1},
+		"nesher_1": {"pitch": 1.0, "speed": 1.0},
+		"officer": {"pitch": 1.0, "speed": 1.0},
+		"buddy": {"pitch": 0.95, "speed": 1.0},
+		"shaul": {"pitch": 0.97, "speed": 1.0},
+		"graves": {"pitch": 0.93, "speed": 1.0},
+		"gavriel": {"pitch": 1.02, "speed": 1.0},
+		"noam_father": {"pitch": 0.96, "speed": 1.0},
+		"resident": {"pitch": 1.04, "speed": 1.0},
+		"thief": {"pitch": 0.9, "speed": 1.1},
+		"eddie": {"pitch": 0.86, "speed": 1.1},
+		"suspect": {"pitch": 0.9, "speed": 1.1},
+		"noam": {"pitch": 1.33, "speed": 1.15, "spy": true}
+	}
+}

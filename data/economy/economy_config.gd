@@ -11,8 +11,12 @@ extends Resource
 @export var salary_base: int = 0
 ## See salary_base.
 @export var salary_per_rank: int = 0
-## Game days between two salaries (the plan says weekly = 7).
+## Game days between two salaries (the plan says weekly = 7). Also the length of the week of the city
+## budget, and the number of days a daily salary splits the weekly amount into.
 @export var salary_period_days: int = 0
+## Salary period [open family question]: &"weekly" (the plan: the full salary every salary_period_days)
+## or &"daily" (the same weekly amount split over the days of the week and paid every day at pay_hour).
+@export var salary_mode: StringName = &"weekly"
 ## Game day of the first salary.
 @export var salary_first_day: int = 0
 ## Game hour (0..24) at which salaries, budgets and wages are paid.

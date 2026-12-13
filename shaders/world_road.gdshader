@@ -1,4 +1,6 @@
 // Asphalt / concrete / road paint with a global wetness mask (soft puddles, darker and shinier when wet).
+// street_details = 1 (asphalt): manhole covers, patched repairs and hairline cracks, all procedural.
+// Sidewalk slabs (slab_size > 0) get a few cracked and stained slabs.
 // UV = world meters (x, z). No decals and no screen-space reflections: wet ground gets
 //  - the sky / city glow through the normal sky reflection (low roughness when wet),
 //  - long reflection streaks of the street lamps, stretched towards the viewer like real wet asphalt
@@ -22,6 +24,13 @@ uniform float wet_roughness = 0.16;
 uniform float wet_darken = 0.6;
 uniform float slab_size = 0.0;
 uniform float paint = 0.0;
+uniform float street_details = 0.0;
+// Manholes: one chance per grid cell of this size (metres); patches: one chance per smaller cell.
+uniform float manhole_cell = 17.0;
+uniform float manhole_chance = 0.45;
+uniform float manhole_radius = 0.34;
+uniform float patch_cell = 7.0;
+uniform float patch_chance = 0.2;
 // Street lamps near the camera (LampLightPool fills these). xyz = lamp head position in world
 // space, w = 1 for a lamp without a real light (gets a fake pool), 0 for a lamp with a real light
 // (reflection streak only).
@@ -34,6 +43,12 @@ uniform float streak_strength = 2.4;
 uniform vec3 sky_reflect_color : source_color = vec3(0.42, 0.47, 0.55);
 
 varying vec3 world_pos;
+
+float hash12(vec2 p) {
+	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+	p3 += dot(p3, p3.yzx + 33.33);
+	return fract((p3.x + p3.y) * p3.z);
+}
 
 void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -57,6 +72,53 @@ void fragment() {
 		col *= 1.0 - 0.35 * max(jx, jy) * (1.0 - clamp(max(fw.x, fw.y) * 4.0, 0.0, 1.0));
 		// Slightly different shade per slab.
 		col *= 0.92 + 0.16 * fract(sin(dot(floor(s), vec2(12.9898, 78.233))) * 43758.5453);
+	}
+	float metal = 0.0;
+	if (street_details > 0.5) {
+		vec2 fwm = fwidth(m);
+		float aa = max(fwm.x, fwm.y);
+		// Patched repairs: rectangles of fresher (darker) or older (greyer) asphalt with a dark seam.
+		vec2 pc = floor(m / patch_cell);
+		float ph = hash12(pc + 17.0);
+		if (ph < patch_chance) {
+			vec2 size = vec2(1.6 + 3.2 * hash12(pc + 3.0), 0.9 + 1.8 * hash12(pc + 5.0));
+			vec2 lo = pc * patch_cell + (patch_cell - size) * vec2(hash12(pc + 7.0), hash12(pc + 9.0));
+			vec2 q = m - lo;
+			float edge = min(min(q.x, size.x - q.x), min(q.y, size.y - q.y));
+			if (edge > 0.0) {
+				col *= ph < patch_chance * 0.5 ? 0.78 : 1.18;
+				col *= 1.0 - 0.45 * (1.0 - smoothstep(0.0, 0.05 + aa, edge));
+			}
+		}
+		// Hairline cracks: iso-lines of the noise, only in some areas.
+		float cw = 0.0025 + fwidth(n2) * 0.7;
+		col *= 1.0 - 0.3 * (1.0 - smoothstep(0.0, cw, abs(n2 - 0.5))) * smoothstep(0.64, 0.78, n);
+		// Manhole covers: iron disc with a raised grid, a darker ring around it.
+		vec2 mc = floor(m / manhole_cell);
+		if (hash12(mc + 31.0) < manhole_chance) {
+			vec2 centre = (mc + 0.2 + 0.6 * vec2(hash12(mc + 1.0), hash12(mc + 2.0))) * manhole_cell;
+			float d = length(m - centre);
+			float ring = smoothstep(manhole_radius + 0.07 + aa, manhole_radius + 0.03, d);
+			float disc = smoothstep(manhole_radius + aa, manhole_radius - aa, d);
+			col = mix(col, col * 0.55, ring * (1.0 - disc));
+			vec2 g = fract((m - centre) * 6.0);
+			float grid = step(0.75, max(g.x, g.y));
+			vec3 iron = vec3(0.075, 0.072, 0.07) * (0.85 + 0.3 * n3) * (1.0 + 0.5 * grid);
+			col = mix(col, iron, disc);
+			metal = disc;
+		}
+	}
+	if (slab_size > 0.0) {
+		// A few cracked or stained slabs.
+		vec2 sid = floor(m / slab_size);
+		vec2 sg = fract(m / slab_size);
+		float sh = hash12(sid + 77.0);
+		if (sh < 0.08) {
+			float line = sh < 0.04 ? abs(sg.x - sg.y) : abs(sg.x + sg.y - 1.0);
+			col *= 1.0 - 0.4 * (1.0 - smoothstep(0.0, 0.012 + fwidth(sg.x), line));
+		} else if (sh < 0.13) {
+			col *= 1.0 - 0.18 * smoothstep(0.45, 0.2, length(sg - vec2(0.5)));
+		}
 	}
 	// Worn paint: some speckle shows the asphalt through.
 	if (paint > 0.5) {
@@ -111,7 +173,7 @@ void fragment() {
 		emit += fake * night_factor;
 	}
 	EMISSION = emit;
-	float r = mix(dry_roughness, wet_roughness, wet);
+	float r = mix(mix(dry_roughness, 0.55, metal), wet_roughness, wet);
 	ROUGHNESS = mix(r, 0.05, puddle);
 	SPECULAR = mix(0.4, 0.7, wet);
 }

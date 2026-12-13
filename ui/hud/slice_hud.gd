@@ -9,6 +9,9 @@ const LAYER: int = 18
 const MARGIN: float = 18.0
 const PANEL_WIDTH: float = 470.0
 const BAR_HEIGHT: float = 10.0
+## Text outline (px). 0: the navy panel behind the text gives the contrast, and an outline costs one more
+## draw call per label (the HUD is part of the 500 draw calls of the low preset, CLAUDE.md §9).
+const LABEL_OUTLINE: int = 0
 const CRIME_BAR_WIDTH: float = 90.0
 const CORNER_RADIUS: int = 10
 const PANEL_ALPHA: float = 0.72
@@ -209,7 +212,7 @@ func _label(parent: Control, font_size: int, font_kind: StringName, color: Color
 	label.add_theme_font_size_override(&"font_size", font_size)
 	label.add_theme_color_override(&"font_color", color)
 	label.add_theme_color_override(&"font_outline_color", Color(0.0, 0.0, 0.0, 0.8))
-	label.add_theme_constant_override(&"outline_size", 4)
+	label.add_theme_constant_override(&"outline_size", LABEL_OUTLINE)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if not key.is_empty():
 		label.text = tr(key)

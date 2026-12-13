@@ -79,3 +79,31 @@ Don't put numbers or Latin words inside parentheses in a Hebrew line ("(FPS 60, 
 
 ## Graphics levels (decided by the user, 13.12)
 Two levels: "רגילה" = Compatibility (the default for the family PC, all §9 limits apply) and "גבוהה" = Forward+ (SSR, SSAO, SDFGI, volumetric fog, soft shadows, more lights), chosen in settings, takes effect after restart, falls back automatically to רגילה. See core/graphics/graphics_level.gd and docs/handoff/look.md. HIGH-only effects are turned on only when Forward+ is really running; every material must work in both. The "Compatibility only / no SSR..." rules in CLAUDE.md apply to רגילה.
+
+## Session 2 (13.12 morning) – overrides
+- The "hard deadline 01:00 UTC" above is replaced: your hand-off must be copied back by **07:30 UTC 13.12**
+  (check `date -u` often). Keep the game working and tested at every step; stop adding features at 07:00 UTC
+  and verify, then copy back. A smaller thing that works beats a bigger thing that half works.
+- Tests: add unit tests for every formula or rule you write (`tests/unit/test_<area>_*.gd`, see
+  `tests/test_case.gd`). The whole suite must still pass in your copy before you copy back.
+- Content check: `python3 tools/content_check.py` must report 0 findings in your copy.
+- Strings: `localization/parts/<area>.csv`, then in your copy run `python3 tools/merge_strings.py` so tr() works
+  there; do NOT copy `localization/strings.csv` back (the lead merges).
+- Screenshots of what you built (xvfb, default "רגילה" settings, ordinary in-game camera, nothing staged) into
+  `docs/screenshots/<area>_*.png` – they are shown to the family as honest previews.
+
+## The game world contract (session 2)
+- The playable world is `res://world/game/game_world.tscn`, root script `GameWorld` (class_name), in group
+  `game_world`. It owns: the South Quarter chunk streamer, the station on Street 4, the player, the police car(s),
+  traffic and street life, TimeWeather driving, the HUD layers, mission directors.
+- Other systems plug in as **extension scenes** listed in `data/world/game_world_extensions.tres`
+  (`GameWorldExtensions`, a Resource with `@export var scenes: Array[String]`). GameWorld instances each listed
+  scene that exists (skips missing ones with a warning), adds it as a child, then calls
+  `bind_world(world: GameWorld) -> void` on its root if it has that method.
+- GameWorld public API (stable, typed): `player: Node3D`, `get_player_position() -> Vector3`,
+  `get_player_vehicle() -> Node3D` (null on foot), `layout: DistrictLayout` (South Quarter layout),
+  `world_root: Node3D` (where to add 3D things), `hud_root: Node` (where to add CanvasLayers),
+  `get_location(id: StringName) -> Transform3D` (mission locations from the layout, + station rooms),
+  `spawn_suspect(config: Dictionary) -> Node3D`, `spawn_partner(id: StringName) -> Node3D`,
+  signals `player_entered_vehicle(vehicle)`, `player_exited_vehicle(vehicle)`, `world_ready()`.
+  Until the AI agent's scenes exist, `spawn_suspect` uses `actors/common/test_suspect.tscn`.

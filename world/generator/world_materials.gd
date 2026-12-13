@@ -10,6 +10,10 @@ const AWNING_SHADER: Shader = preload("res://shaders/world_awning.gdshader")
 const HALO_SHADER: Shader = preload("res://shaders/world_halo.gdshader")
 
 const NOISE_SIZE: int = 256
+## Roll-up shutter ribs (texture size and ribs per metre).
+const SHUTTER_TEX_W: int = 4
+const SHUTTER_TEX_H: int = 16
+const SHUTTER_RIBS_PER_M: float = 9.0
 const PUDDLE_NOISE_SIZE: int = 256
 
 ## Facade keys that BuildingKit picks from.
@@ -59,6 +63,20 @@ static func get_puddle_texture() -> NoiseTexture2D:
 		fn2.seed = 11
 		_puddles.noise = fn2
 	return _puddles
+
+
+## Rib profile of a roll-up shutter: one rib per texture repeat (light face, dark groove).
+static func _shutter_texture() -> ImageTexture:
+	var img: Image = Image.create_empty(SHUTTER_TEX_W, SHUTTER_TEX_H, true, Image.FORMAT_RGB8)
+	for y: int in SHUTTER_TEX_H:
+		var t: float = float(y) / float(SHUTTER_TEX_H)
+		var v: float = 0.78 + 0.22 * sin(t * PI)
+		if t > 0.85:
+			v = 0.42
+		for x: int in SHUTTER_TEX_W:
+			img.set_pixel(x, y, Color(v, v, v))
+	img.generate_mipmaps()
+	return ImageTexture.create_from_image(img)
 
 
 static func _std(color: Color, roughness: float, metallic: float = 0.0) -> StandardMaterial3D:
@@ -160,7 +178,12 @@ static func _create(key: StringName) -> Material:
 		&"metal_grey":
 			return _std(Color(0.38, 0.39, 0.4), 0.5, 0.7)
 		&"shutter":
-			return _std(Color(0.42, 0.43, 0.44), 0.55, 0.6)
+			# Roll-up steel shutter: horizontal ribs from a tiny generated texture (UV = metres).
+			var shutter: StandardMaterial3D = _std(Color(0.62, 0.63, 0.64), 0.55, 0.6)
+			shutter.albedo_texture = _shutter_texture()
+			shutter.uv1_scale = Vector3(1.0, SHUTTER_RIBS_PER_M, 1.0)
+			shutter.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+			return shutter
 		&"steel_green":
 			return _std(Color(0.12, 0.26, 0.17), 0.6, 0.45)
 		&"door_wood":
@@ -185,7 +208,9 @@ static func _create(key: StringName) -> Material:
 		&"awning_brown":
 			return _awning(Color(0.33, 0.2, 0.1), Color(0.75, 0.6, 0.35), 1.0)
 		&"asphalt":
-			return _road(Color(0.085, 0.085, 0.09), Color(0.15, 0.15, 0.155), 0.5, 0.0, 0.92, 0.0)
+			var asphalt: ShaderMaterial = _road(Color(0.085, 0.085, 0.09), Color(0.15, 0.15, 0.155), 0.5, 0.0, 0.92, 0.0)
+			asphalt.set_shader_parameter(&"street_details", 1.0)
+			return asphalt
 		&"sidewalk":
 			return _road(Color(0.42, 0.41, 0.39), Color(0.52, 0.51, 0.48), 0.35, 1.5, 0.85, 0.0)
 		&"curb":
