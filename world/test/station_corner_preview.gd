@@ -11,7 +11,8 @@ const STREET_TO: float = 120.0
 const AVENUE_HALF: float = 80.0
 const TRAIN_AVENUE_X: float = 80.0
 const LAMP_SPACING_M: float = 28.0
-const POOL_LIGHTS: int = 6
+const HALO_SIZE_M: float = 1.6
+const LIGHTBAR_HALO_Y: float = CarKit.BODY_TOP + 0.75
 
 ## Free-fly debug camera, only when this scene runs on its own (not when another scene instances it).
 @export var debug_camera_enabled: bool = true
@@ -59,7 +60,12 @@ func set_shadows(enabled: bool) -> void:
 
 
 func get_capture_shots() -> Array[Dictionary]:
+	var hr: float = layout.half_road
 	return [
+		# Eye level (1.7 m) on the corner, night after rain: the honest "in-game" views (look_* shots).
+		{"name": "look_corner", "from": Vector3(-8.5, 1.7, 5.2), "to": Vector3(24.0, 4.6, -12.0), "fov": 62.0, "night": true, "wet": 1.0},
+		# Chase-camera height behind the parked patrol car, light bar on.
+		{"name": "look_patrol", "from": Vector3(38.5, 1.9, -(hr - 3.4)), "to": Vector3(24.0, 1.3, -(hr + 0.6)), "fov": 62.0, "night": true, "wet": 1.0},
 		{"name": "corner_1", "from": Vector3(-9.0, 2.1, 4.6), "to": Vector3(24.0, 4.8, -12.0), "fov": 60.0, "night": true, "wet": 1.0},
 		{"name": "corner_2", "from": Vector3(15.5, 1.75, 3.2), "to": Vector3(24.0, 4.2, -10.0), "fov": 58.0, "night": true, "wet": 1.0},
 		{"name": "corner_3", "from": Vector3(-5.0, 30.0, 17.0), "to": Vector3(26.0, 0.0, -13.0), "fov": 55.0, "night": true, "wet": 1.0},
@@ -172,7 +178,7 @@ func _build_props() -> void:
 	light_pool = LampLightPool.new()
 	light_pool.name = "LampLightPool"
 	props.add_child(light_pool)
-	light_pool.setup(light_pos, POOL_LIGHTS)
+	light_pool.setup(light_pos, WorldEnvironmentRig.get_pool_light_count())
 	var c: float = hr + 1.2
 	var hyd: Array[Transform3D] = [Transform3D(Basis.IDENTITY, Vector3(c + 1.0, StreetKit.CURB_HEIGHT, -(hr + 0.6))),
 			Transform3D(Basis.IDENTITY, Vector3(-30.0, StreetKit.CURB_HEIGHT, hr + 0.6)),
@@ -218,6 +224,21 @@ func _build_cars() -> void:
 	blue.phase = 0.5
 	blue.position = Vector3(0.4, 2.0, 0.25)
 	patrol.add_child(blue)
+	# Soft red / blue halos over the light bar, flashing with it (cheap billboards, both renderers).
+	for halo_spec: Array in [[Vector3(-0.36, LIGHTBAR_HALO_Y, 0.25), Color(1.0, 0.08, 0.05), 0.0],
+			[Vector3(0.36, LIGHTBAR_HALO_Y, 0.25), Color(0.15, 0.3, 1.0), 0.5]]:
+		var halo: MeshInstance3D = MeshInstance3D.new()
+		var quad: QuadMesh = QuadMesh.new()
+		quad.size = Vector2.ONE * HALO_SIZE_M
+		halo.mesh = quad
+		var halo_pos: Vector3 = halo_spec[0]
+		var halo_color: Color = halo_spec[1]
+		var halo_phase: float = halo_spec[2]
+		halo.material_override = WorldMaterials.make_halo(halo_color, 0.9, 2.0, halo_phase, 0.35)
+		halo.position = halo_pos
+		halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		halo.extra_cull_margin = HALO_SIZE_M
+		patrol.add_child(halo)
 	# A few parked cars along the curbs.
 	var parked: Array = [
 		[Vector3(-24.0, 0.0, hr - 1.25), -PI * 0.5, &"sedan_car_paint_maroon"],

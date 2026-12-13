@@ -73,3 +73,9 @@ corrupt `.godot/`). Instead:
 Hard deadline: run `date -u`; your hand-off must be copied back by 01:00 UTC. Plan your work to fit, keep it
 working and tested at each step, and stop adding features in time to verify and copy back.
 Read `docs/handoff/foundation.md` for the exact APIs (autoloads, input action names, buses, shader globals, constants).
+
+## Hebrew with numbers (bidi)
+Don't put numbers or Latin words inside parentheses in a Hebrew line ("(FPS 60, 25.5 קמ״ש)" renders out of order). Put the number after a colon, or in its own Label, or wrap it with U+200F (RLM) marks. Check every Hebrew+number line in a screenshot.
+
+## Graphics levels (decided by the user, 13.12)
+Two levels: "רגילה" = Compatibility (the default for the family PC, all §9 limits apply) and "גבוהה" = Forward+ (SSR, SSAO, SDFGI, volumetric fog, soft shadows, more lights), chosen in settings, takes effect after restart, falls back automatically to רגילה. See core/graphics/graphics_level.gd and docs/handoff/look.md. HIGH-only effects are turned on only when Forward+ is really running; every material must work in both. The "Compatibility only / no SSR..." rules in CLAUDE.md apply to רגילה.

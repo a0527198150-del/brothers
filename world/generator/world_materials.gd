@@ -7,6 +7,7 @@ const FACADE_SHADER: Shader = preload("res://shaders/world_facade.gdshader")
 const ROAD_SHADER: Shader = preload("res://shaders/world_road.gdshader")
 const GLOW_SHADER: Shader = preload("res://shaders/world_glow.gdshader")
 const AWNING_SHADER: Shader = preload("res://shaders/world_awning.gdshader")
+const HALO_SHADER: Shader = preload("res://shaders/world_halo.gdshader")
 
 const NOISE_SIZE: int = 256
 const PUDDLE_NOISE_SIZE: int = 256
@@ -109,6 +110,19 @@ static func make_glow(albedo: Color, glow: Color, day_energy: float, night_energ
 	return m
 
 
+## Additive billboard halo (lamp heads, light bar). One material per colour / blink.
+static func make_halo(color: Color, strength: float, blink_rate: float = 0.0, blink_phase: float = 0.0,
+		day_strength: float = 0.0) -> ShaderMaterial:
+	var m: ShaderMaterial = ShaderMaterial.new()
+	m.shader = HALO_SHADER
+	m.set_shader_parameter(&"halo_color", color)
+	m.set_shader_parameter(&"strength", strength)
+	m.set_shader_parameter(&"day_strength", day_strength)
+	m.set_shader_parameter(&"blink_rate", blink_rate)
+	m.set_shader_parameter(&"blink_phase", blink_phase)
+	return m
+
+
 static func _awning(a: Color, b: Color, striped: float) -> ShaderMaterial:
 	var m: ShaderMaterial = ShaderMaterial.new()
 	m.shader = AWNING_SHADER
@@ -154,7 +168,7 @@ static func _create(key: StringName) -> Material:
 		&"bulkhead":
 			return _std(Color(0.16, 0.1, 0.07), 0.55)
 		&"shop_glass_lit":
-			var shop: ShaderMaterial = make_glow(Color(0.07, 0.08, 0.09), Color(1.0, 0.74, 0.42), 0.25, 1.3)
+			var shop: ShaderMaterial = make_glow(Color(0.06, 0.075, 0.09), Color(1.0, 0.74, 0.42), 0.1, 1.3)
 			shop.set_shader_parameter(&"pattern", 1.0)
 			shop.set_shader_parameter(&"roughness", 0.1)
 			return shop
@@ -171,7 +185,7 @@ static func _create(key: StringName) -> Material:
 		&"awning_brown":
 			return _awning(Color(0.33, 0.2, 0.1), Color(0.75, 0.6, 0.35), 1.0)
 		&"asphalt":
-			return _road(Color(0.085, 0.085, 0.09), Color(0.15, 0.15, 0.155), 1.0, 0.0, 0.92, 0.0)
+			return _road(Color(0.085, 0.085, 0.09), Color(0.15, 0.15, 0.155), 0.5, 0.0, 0.92, 0.0)
 		&"sidewalk":
 			return _road(Color(0.42, 0.41, 0.39), Color(0.52, 0.51, 0.48), 0.35, 1.5, 0.85, 0.0)
 		&"curb":
@@ -186,6 +200,8 @@ static func _create(key: StringName) -> Material:
 			return _std(Color(0.1, 0.11, 0.1), 0.6, 0.5)
 		&"lamp_glow":
 			return make_glow(Color(0.85, 0.8, 0.7), Color(1.0, 0.68, 0.32), 0.0, 6.0)
+		&"lamp_halo":
+			return make_halo(Color(1.0, 0.6, 0.28), 0.5)
 		&"lamp_glow_green":
 			return make_glow(Color(0.2, 0.5, 0.25), Color(0.35, 1.0, 0.45), 0.2, 3.5)
 		&"hydrant":

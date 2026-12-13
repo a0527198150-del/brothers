@@ -1,39 +1,110 @@
 class_name WorldEnvironmentRig
 extends Node3D
-## Sky, sun / moon, fog and rain for a world scene, driven by the TimeWeather autoload (read only).
-## Compatibility renderer: procedural sky, depth fog, one directional light (shadows optional,
-## 2 splits), rain as CPUParticles3D in a box that follows the active camera.
+## Sky, sun / moon, fog, glow and rain for a world scene, driven by the TimeWeather autoload (read only).
+## Works in both graphics levels (GraphicsLevel):
+##  - REGULAR (Compatibility): city sky shader (gradient, warm city glow, clouds, moon), depth + height
+##    fog, glow, one directional light (shadows optional, 2 splits), CPU rain around the camera.
+##  - HIGH (only when Forward+ really runs): adds SSR (wet streets), SSAO, SDFGI, volumetric fog,
+##    softer and longer sun shadows (4 splits) and stronger glow. Nothing HIGH-only is ever switched on
+##    under the Compatibility renderer, so a fallback looks exactly like REGULAR.
 
-const DAY_SKY_TOP: Color = Color(0.32, 0.5, 0.78)
-const DAY_SKY_HORIZON: Color = Color(0.72, 0.76, 0.8)
-const NIGHT_SKY_TOP: Color = Color(0.015, 0.025, 0.065)
-const NIGHT_SKY_HORIZON: Color = Color(0.1, 0.1, 0.14)
-const RAIN_SKY_TOP: Color = Color(0.36, 0.39, 0.43)
-const RAIN_SKY_HORIZON: Color = Color(0.5, 0.52, 0.55)
+const SKY_SHADER: Shader = preload("res://shaders/world_sky.gdshader")
+
+# Sky colours: day / rain / night / rainy night. The night sky over a city is never black:
+# a warm band of light pollution at the horizon, lit cloud bases, a faint moon.
+const DAY_SKY_TOP: Color = Color(0.22, 0.42, 0.75)
+const DAY_SKY_HORIZON: Color = Color(0.66, 0.73, 0.82)
+const RAIN_SKY_TOP: Color = Color(0.3, 0.32, 0.36)
+const RAIN_SKY_HORIZON: Color = Color(0.48, 0.5, 0.53)
+const NIGHT_SKY_TOP: Color = Color(0.012, 0.02, 0.048)
+const NIGHT_SKY_HORIZON: Color = Color(0.06, 0.065, 0.088)
+const NIGHT_RAIN_SKY_TOP: Color = Color(0.03, 0.03, 0.038)
+const NIGHT_RAIN_SKY_HORIZON: Color = Color(0.08, 0.07, 0.068)
+const NIGHT_CITY_GLOW: Color = Color(0.12, 0.07, 0.035)
+const NIGHT_RAIN_CITY_GLOW: Color = Color(0.2, 0.11, 0.06)
+const DAY_CLOUD_LIT: Color = Color(0.96, 0.96, 0.98)
+const DAY_CLOUD_DARK: Color = Color(0.6, 0.64, 0.7)
+const RAIN_CLOUD_LIT: Color = Color(0.5, 0.52, 0.55)
+const RAIN_CLOUD_DARK: Color = Color(0.3, 0.32, 0.35)
+const NIGHT_CLOUD_LIT: Color = Color(0.1, 0.105, 0.13)
+const NIGHT_CLOUD_DARK: Color = Color(0.022, 0.026, 0.04)
+const DAY_CLOUD_COVER: float = 0.38
+const NIGHT_CLOUD_COVER: float = 0.5
+const RAIN_CLOUD_COVER: float = 0.97
 const SUN_COLOR: Color = Color(1.0, 0.93, 0.82)
 const MOON_COLOR: Color = Color(0.55, 0.65, 0.9)
-const SUN_ENERGY: float = 1.25
-const MOON_ENERGY: float = 0.22
-const MOON_ELEVATION_DEG: float = 38.0
+const MOON_DISC_COLOR: Color = Color(0.82, 0.86, 0.95)
+const SUN_ENERGY: float = 1.35
+const MOON_ENERGY: float = 0.2
+const MOON_ELEVATION_DEG: float = 32.0
 const SUN_YAW_DEG: float = -35.0
-const FOG_BASE_DENSITY: float = 0.0025
+# Night ambient: cool blue so the warm lamps stand out against it.
+const DAY_AMBIENT: Color = Color(0.6, 0.62, 0.65)
+## A little less sky light by day than before, so sun and shade read with more depth.
+const DAY_AMBIENT_ENERGY: float = 0.85
+const NIGHT_AMBIENT: Color = Color(0.1, 0.12, 0.2)
+# Fog / haze: grey-blue by day, the colour of the city glow by night.
+const DAY_FOG: Color = Color(0.62, 0.67, 0.74)
+const NIGHT_FOG: Color = Color(0.05, 0.055, 0.07)
+const FOG_BASE_DENSITY: float = 0.0028
 const FOG_HEAVY_DENSITY: float = 0.03
 const FOG_RAIN_DENSITY: float = 0.006
+const MIST_HEIGHT_M: float = 1.6
+const MIST_DENSITY: float = 0.05
+const GLOW_DAY_INTENSITY: float = 0.3
+const GLOW_NIGHT_INTENSITY: float = 0.85
+const GLOW_HDR_THRESHOLD: float = 0.9
+const GLOW_BLOOM: float = 0.04
+const NIGHT_EXPOSURE: float = 1.2
 const UPDATE_INTERVAL_S: float = 0.2
 const RAIN_AMOUNT: int = 2200
 const RAIN_BOX_HEIGHT: float = 14.0
+const CLOUD_NOISE_SIZE: int = 256
+## Road material keys that get the sky colour for their wet sheen.
+const ROAD_MATERIAL_KEYS: Array[StringName] = [&"asphalt", &"sidewalk", &"curb", &"ground", &"paint_white", &"paint_yellow"]
+
+# HIGH (Forward+ only).
+const HIGH_SHADOW_DISTANCE_M: float = 140.0
+const HIGH_SUN_ANGULAR_DISTANCE_DEG: float = 0.6
+const HIGH_VOLUMETRIC_DENSITY: float = 0.012
+const HIGH_VOLUMETRIC_RAIN_DENSITY: float = 0.02
+const HIGH_STREAK_STRENGTH: float = 1.2
+const REGULAR_STREAK_STRENGTH: float = 2.4
+## Street lamps with a real OmniLight3D near the camera, per running renderer.
+const HIGH_SSR_MAX_STEPS: int = 48
+const HIGH_SSR_FADE_IN: float = 0.15
+const HIGH_SSR_FADE_OUT: float = 2.0
+const HIGH_SSR_DEPTH_TOLERANCE: float = 0.3
+const HIGH_SSAO_RADIUS: float = 1.2
+const HIGH_SSAO_INTENSITY: float = 1.6
+const HIGH_SDFGI_CASCADES: int = 4
+const HIGH_SDFGI_MIN_CELL_SIZE: float = 0.2
+const HIGH_VOLUMETRIC_LENGTH_M: float = 96.0
+const HIGH_VOLUMETRIC_DETAIL_SPREAD: float = 2.0
+## Glow level weights under HIGH (index = glow level 0..6).
+const HIGH_GLOW_LEVELS: Array[float] = [0.5, 0.0, 1.0, 0.0, 0.6, 0.3, 0.0]
+const POOL_LIGHTS_REGULAR: int = 6
+const POOL_LIGHTS_HIGH: int = 14
 
 var environment: Environment
 var sun: DirectionalLight3D
 var rain: CPUParticles3D
 var shadows_enabled: bool = true
-var _sky_mat: ProceduralSkyMaterial
+## True when the HIGH-only effects are on (Forward+ really running).
+var high_features: bool = false
+var _sky_mat: ShaderMaterial
 var _timer: float = 0.0
 var _last_key: Vector3 = Vector3(-1.0, -1.0, -1.0)
 
 
+## Number of real lamp lights a builder should give its LampLightPool for the renderer that runs.
+static func get_pool_light_count() -> int:
+	return POOL_LIGHTS_HIGH if GraphicsLevel.is_forward_plus_running() else POOL_LIGHTS_REGULAR
+
+
 func _ready() -> void:
 	_build()
+	apply_high_features(GraphicsLevel.is_forward_plus_running())
 	update_now()
 
 
@@ -54,44 +125,105 @@ func set_shadows(enabled: bool) -> void:
 	_apply_shadow_settings()
 
 
+## Turns the Forward+ effects on or off. Ignored (stays off) unless Forward+ really runs.
+func apply_high_features(enabled: bool) -> void:
+	high_features = enabled and GraphicsLevel.is_forward_plus_running()
+	if environment == null:
+		return
+	environment.ssr_enabled = high_features
+	environment.ssao_enabled = high_features
+	environment.sdfgi_enabled = high_features
+	environment.volumetric_fog_enabled = high_features
+	if high_features:
+		environment.ssr_max_steps = HIGH_SSR_MAX_STEPS
+		environment.ssr_fade_in = HIGH_SSR_FADE_IN
+		environment.ssr_fade_out = HIGH_SSR_FADE_OUT
+		environment.ssr_depth_tolerance = HIGH_SSR_DEPTH_TOLERANCE
+		environment.ssao_radius = HIGH_SSAO_RADIUS
+		environment.ssao_intensity = HIGH_SSAO_INTENSITY
+		environment.sdfgi_use_occlusion = true
+		environment.sdfgi_cascades = HIGH_SDFGI_CASCADES
+		environment.sdfgi_min_cell_size = HIGH_SDFGI_MIN_CELL_SIZE
+		environment.volumetric_fog_length = HIGH_VOLUMETRIC_LENGTH_M
+		environment.volumetric_fog_detail_spread = HIGH_VOLUMETRIC_DETAIL_SPREAD
+		environment.glow_normalized = false
+		for glow_level: int in HIGH_GLOW_LEVELS.size():
+			environment.set_glow_level(glow_level, HIGH_GLOW_LEVELS[glow_level])
+	# Soft (PCSS-style) shadow filtering only under Forward+; the Compatibility project default stays.
+	if high_features:
+		RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_HIGH)
+		RenderingServer.positional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_HIGH)
+	_apply_shadow_settings()
+	for key: StringName in ROAD_MATERIAL_KEYS:
+		var mat: ShaderMaterial = WorldMaterials.get_material(key) as ShaderMaterial
+		if mat != null:
+			mat.set_shader_parameter(&"streak_strength", HIGH_STREAK_STRENGTH if high_features else REGULAR_STREAK_STRENGTH)
+	_last_key = Vector3(-1.0, -1.0, -1.0)
+
+
 func update_now() -> void:
 	var night: float = _tw_float(&"night_factor")
 	var rain_amount: float = _tw_float(&"rain_intensity")
 	var fog_amount: float = _tw_float(&"fog_amount")
+	var wet: float = _tw_float(&"wetness")
 	var elevation: float = 45.0
 	var tw: Node = get_node_or_null(^"/root/TimeWeather")
 	if tw != null and tw.has_method(&"get_sun_elevation_degrees"):
 		var elev_value: float = tw.call(&"get_sun_elevation_degrees")
 		elevation = elev_value
-	var key: Vector3 = Vector3(snappedf(night, 0.01), snappedf(rain_amount, 0.02), snappedf(fog_amount, 0.02))
-	if key == _last_key and absf(elevation) > 0.0 and _last_key.x >= 0.0:
+	var key: Vector3 = Vector3(snappedf(night, 0.01), snappedf(rain_amount, 0.02), snappedf(fog_amount + wet * 10.0, 0.02))
+	if key == _last_key and _last_key.x >= 0.0:
 		_update_rain(rain_amount)
 		return
 	_last_key = key
-	# Sky colours.
-	var top: Color = DAY_SKY_TOP.lerp(RAIN_SKY_TOP, rain_amount).lerp(NIGHT_SKY_TOP, night)
-	var horizon: Color = DAY_SKY_HORIZON.lerp(RAIN_SKY_HORIZON, rain_amount).lerp(NIGHT_SKY_HORIZON, night)
-	_sky_mat.sky_top_color = top
-	_sky_mat.sky_horizon_color = horizon
-	_sky_mat.ground_horizon_color = horizon
-	_sky_mat.ground_bottom_color = horizon.darkened(0.6)
-	_sky_mat.sun_angle_max = 30.0 if night < 0.5 else 8.0
-	# Sun by day, moon by night (same light, smooth swap at dusk / dawn).
 	var day_light: float = 1.0 - night
+	# Sky colours.
+	var top: Color = DAY_SKY_TOP.lerp(RAIN_SKY_TOP, rain_amount).lerp(NIGHT_SKY_TOP.lerp(NIGHT_RAIN_SKY_TOP, rain_amount), night)
+	var horizon: Color = DAY_SKY_HORIZON.lerp(RAIN_SKY_HORIZON, rain_amount).lerp(
+			NIGHT_SKY_HORIZON.lerp(NIGHT_RAIN_SKY_HORIZON, rain_amount), night)
+	var city_glow: Color = NIGHT_CITY_GLOW.lerp(NIGHT_RAIN_CITY_GLOW, maxf(rain_amount, fog_amount)) * night
+	var cloud_lit: Color = DAY_CLOUD_LIT.lerp(RAIN_CLOUD_LIT, rain_amount).lerp(NIGHT_CLOUD_LIT, night)
+	var cloud_dark: Color = DAY_CLOUD_DARK.lerp(RAIN_CLOUD_DARK, rain_amount).lerp(NIGHT_CLOUD_DARK, night)
+	var cover: float = lerpf(lerpf(DAY_CLOUD_COVER, NIGHT_CLOUD_COVER, night), RAIN_CLOUD_COVER, maxf(rain_amount, fog_amount))
+	_sky_mat.set_shader_parameter(&"top_color", top)
+	_sky_mat.set_shader_parameter(&"horizon_color", horizon)
+	_sky_mat.set_shader_parameter(&"city_glow_color", city_glow)
+	_sky_mat.set_shader_parameter(&"ground_color", horizon.darkened(0.6))
+	_sky_mat.set_shader_parameter(&"cloud_lit_color", cloud_lit)
+	_sky_mat.set_shader_parameter(&"cloud_dark_color", cloud_dark)
+	_sky_mat.set_shader_parameter(&"cloud_cover", cover)
+	_sky_mat.set_shader_parameter(&"sun_amount", day_light * (1.0 - rain_amount))
+	_sky_mat.set_shader_parameter(&"moon_amount", night * (1.0 - rain_amount))
+	_sky_mat.set_shader_parameter(&"moon_color", MOON_DISC_COLOR)
+	_sky_mat.set_shader_parameter(&"sun_color", SUN_COLOR)
+	# Sun by day, moon by night (same light, smooth swap at dusk / dawn).
 	var sun_elev: float = maxf(elevation, 6.0) if night < 0.5 else MOON_ELEVATION_DEG
 	sun.rotation_degrees = Vector3(-sun_elev, SUN_YAW_DEG, 0.0)
 	sun.light_color = SUN_COLOR.lerp(MOON_COLOR, night)
 	sun.light_energy = lerpf(MOON_ENERGY, SUN_ENERGY * (1.0 - 0.55 * rain_amount), day_light)
+	_sky_mat.set_shader_parameter(&"light_dir", sun.transform.basis.z)
 	# Ambient light from the sky, lower at night.
-	environment.ambient_light_energy = lerpf(0.55, 1.0, day_light) * (1.0 - 0.2 * rain_amount)
-	environment.ambient_light_sky_contribution = lerpf(0.4, 1.0, day_light)
-	environment.ambient_light_color = Color(0.1, 0.12, 0.2).lerp(Color(0.6, 0.62, 0.65), day_light)
-	# Fog: light haze always, thicker in rain, heavy with the fog toggle.
+	environment.ambient_light_energy = lerpf(0.6, DAY_AMBIENT_ENERGY, day_light) * (1.0 - 0.2 * rain_amount)
+	environment.ambient_light_sky_contribution = lerpf(0.35, 1.0, day_light)
+	environment.ambient_light_color = NIGHT_AMBIENT.lerp(DAY_AMBIENT, day_light)
+	# Fog: light haze always, thicker in rain, heavy with the fog toggle; a low mist over wet streets at night.
+	var fog_col: Color = DAY_FOG.lerp(RAIN_SKY_HORIZON, rain_amount * 0.6).lerp(NIGHT_FOG + city_glow * 0.35, night)
 	environment.fog_density = FOG_BASE_DENSITY + FOG_RAIN_DENSITY * rain_amount + FOG_HEAVY_DENSITY * fog_amount
-	environment.fog_light_color = Color(0.62, 0.66, 0.72).lerp(Color(0.08, 0.085, 0.12), night)
+	environment.fog_light_color = fog_col
 	environment.fog_light_energy = 1.0
-	environment.fog_sky_affect = 0.6 + 0.4 * fog_amount
-	environment.glow_intensity = lerpf(0.35, 0.9, night)
+	environment.fog_sky_affect = lerpf(0.3, 0.08, night) + 0.7 * fog_amount
+	environment.fog_height = MIST_HEIGHT_M
+	environment.fog_height_density = MIST_DENSITY * night * clampf(wet + fog_amount, 0.0, 1.0)
+	environment.glow_intensity = lerpf(GLOW_DAY_INTENSITY, GLOW_NIGHT_INTENSITY, night)
+	environment.tonemap_exposure = lerpf(1.0, NIGHT_EXPOSURE, night)
+	if high_features:
+		environment.volumetric_fog_density = HIGH_VOLUMETRIC_DENSITY + HIGH_VOLUMETRIC_RAIN_DENSITY * rain_amount \
+				+ FOG_HEAVY_DENSITY * fog_amount
+		environment.volumetric_fog_albedo = fog_col.lightened(0.2)
+	for road_key: StringName in ROAD_MATERIAL_KEYS:
+		var mat: ShaderMaterial = WorldMaterials.get_material(road_key) as ShaderMaterial
+		if mat != null:
+			mat.set_shader_parameter(&"sky_reflect_color", horizon + city_glow)
 	_update_rain(rain_amount)
 
 
@@ -103,9 +235,9 @@ func _update_rain(rain_amount: float) -> void:
 
 func _build() -> void:
 	environment = Environment.new()
-	_sky_mat = ProceduralSkyMaterial.new()
-	_sky_mat.sky_curve = 0.12
-	_sky_mat.ground_curve = 0.05
+	_sky_mat = ShaderMaterial.new()
+	_sky_mat.shader = SKY_SHADER
+	_sky_mat.set_shader_parameter(&"cloud_tex", _make_cloud_texture())
 	var sky: Sky = Sky.new()
 	sky.sky_material = _sky_mat
 	sky.radiance_size = Sky.RADIANCE_SIZE_64
@@ -117,8 +249,9 @@ func _build() -> void:
 	environment.tonemap_white = 6.0
 	environment.fog_enabled = true
 	environment.glow_enabled = true
-	environment.glow_bloom = 0.05
-	environment.glow_hdr_threshold = 1.0
+	environment.glow_bloom = GLOW_BLOOM
+	environment.glow_hdr_threshold = GLOW_HDR_THRESHOLD
+	environment.glow_blend_mode = Environment.GLOW_BLEND_MODE_SOFTLIGHT
 	var we: WorldEnvironment = WorldEnvironment.new()
 	we.name = "WorldEnvironment"
 	we.environment = environment
@@ -159,6 +292,22 @@ func _build() -> void:
 	add_child(rain)
 
 
+func _make_cloud_texture() -> NoiseTexture2D:
+	var fn: FastNoiseLite = FastNoiseLite.new()
+	fn.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	fn.frequency = 0.012
+	fn.fractal_octaves = 5
+	fn.fractal_gain = 0.55
+	fn.seed = 7
+	var tex: NoiseTexture2D = NoiseTexture2D.new()
+	tex.width = CLOUD_NOISE_SIZE
+	tex.height = CLOUD_NOISE_SIZE
+	tex.seamless = true
+	tex.generate_mipmaps = true
+	tex.noise = fn
+	return tex
+
+
 func _apply_shadow_settings() -> void:
 	if sun == null:
 		return
@@ -170,7 +319,14 @@ func _apply_shadow_settings() -> void:
 	var preset: Dictionary = Constants.get_quality_preset(level)
 	sun.shadow_enabled = shadows_enabled
 	var shadow_distance: float = preset.get("shadow_distance_m", Constants.QUALITY_SHADOW_DISTANCE_M[Constants.QUALITY_DEFAULT])
-	sun.directional_shadow_max_distance = shadow_distance
+	if high_features:
+		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+		sun.directional_shadow_max_distance = maxf(shadow_distance, HIGH_SHADOW_DISTANCE_M)
+		sun.light_angular_distance = HIGH_SUN_ANGULAR_DISTANCE_DEG
+	else:
+		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+		sun.directional_shadow_max_distance = shadow_distance
+		sun.light_angular_distance = 0.0
 
 
 func _rain_density() -> float:

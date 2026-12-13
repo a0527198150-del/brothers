@@ -139,7 +139,7 @@ INPUT_PAD_RIGHT_STICK_PRESS,לחיצה על סטיק ימני
 DEFAULT_PLAYER_FIRST_NAME,יוסף חיים
 DEFAULT_PLAYER_FAMILY_NAME,שגיא
 TEST_HEBREW_DIGITS,רחוב 4 – בדיקה 123
-TEST_MIXED,"ניידת 12 בדרך לרחוב 4. קיבלת? (FPS 60, 25.5 קמ״ש)"
+TEST_MIXED,"ניידת 12 בדרך לרחוב 4. קיבלת? מהירות: 25.5 קמ״ש"
 RADIO_CALLSIGN_NESHER_1,נשר 1
 RADIO_CALLSIGN_NESHER_2,נשר 2
 RADIO_CALLSIGN_NESHER_3,נשר 3
@@ -803,3 +803,150 @@ WORLD_SHOP_BAKERY,מאפייה
 WORLD_SHOP_TAILOR,חייט
 WORLD_SHOP_PHARMACY,בית מרקחת
 WORLD_SHOP_GARAGE,מוסך
+CAM_POINT_SOUTH_STATION_ENTRANCE,כניסת התחנה
+CAM_POINT_SOUTH_GROCERY_CORNER,"המכולת של שאול, רחוב 3"
+CAM_POINT_SOUTH_BASKETBALL_COURT,"מגרש הכדורסל, רחוב 5"
+CAM_POINT_SOUTH_STREET_9,"רחוב 9, ליד המחסן"
+CAM_POINT_SOUTH_RAIL_BRIDGE,"גשר הרכבת, שדרת הברושים"
+CAM_POINT_SOUTH_TUNNEL_ENTRANCE,"מנהרת הנהר, רחוב 2"
+CAM_POINT_MARKET_HALL_ENTRANCE,הכניסה לשוק המקורה
+CAM_POINT_MARKET_PAWN_SHOP,משכון פרנקו
+CAM_POINT_MARKET_COPPER_STREET,רחוב הנחושת
+CAM_POINT_MARKET_BAKERY,"המאפייה של ניסים, רחוב האופים"
+CAM_POINT_MARKET_LAUNDRY_ALLEY,סמטת הכובסים
+CAM_POINT_MARKET_RED_LINE_STATION,"תחנת השוק, הקו האדום"
+CAM_POINT_IND_STEEL_GATE,שער מפעל הפלדה
+CAM_POINT_IND_EAST_CARTONS,קרטוני המזרח
+CAM_POINT_IND_SCRAPYARD_GATE,שער מגרש הגרוטאות
+CAM_POINT_IND_WAREHOUSE_ROAD,דרך המחסנים
+CAM_POINT_IND_COAL_STREET,"רחוב הפחם, מתחת לכביש הטבעת"
+CAM_POINT_IND_MACK_DINER,הדיינר של מק
+CAM_POINT_HARBOR_CONTAINER_GATE,שער מסוף המכולות
+CAM_POINT_HARBOR_PIER_4,רציף 4
+CAM_POINT_HARBOR_PIER_6,רציף 6 הישן
+CAM_POINT_HARBOR_MARINA,המעגן
+CAM_POINT_HARBOR_ANCHOR_STREET,רחוב העוגן
+CAM_POINT_HARBOR_CUSTOMS,בית המכס
+CAM_POINT_DOWNTOWN_CENTRAL_SQUARE,הכיכר המרכזית
+CAM_POINT_DOWNTOWN_BANKS_STREET,רחוב הבנקים
+CAM_POINT_DOWNTOWN_GLASS_TOWER,רחבת מגדל הזכוכית
+CAM_POINT_DOWNTOWN_PARKING,החניון התת-קרקעי
+CAM_POINT_DOWNTOWN_METRO_SQUARE,תחנת הכיכר המרכזית
+CAM_POINT_DOWNTOWN_METRO_CITY_HALL,תחנת העירייה
+CAM_POINT_HILL_GATE,"שער השכונה, שדרות הגבעה"
+CAM_POINT_HILL_LOOKOUT,מצפה הגבעה
+CAM_POINT_HILL_VIEW_ROAD,"דרך הנוף, העיקול התחתון"
+CAM_POINT_HILL_TENNIS_PARKING,חניית מועדון הטניס
+CAM_POINT_HILL_PINE_STREET,רחוב האורנים
+CAM_POINT_HILL_WATER_TOWER,כיכר מגדל המים
+CAM_POINT_OUT_INTERCHANGE_9,"מחלף 9, כביש הטבעת"
+CAM_POINT_OUT_MOTEL_PARKING,חניית מוטל הצומת
+CAM_POINT_OUT_QUARRY_GATE,שער המחצבה
+CAM_POINT_OUT_AIRFIELD_GATE,שער שדה התעופה
+CAM_POINT_OUT_TOWER_ROAD,דרך המגדל
+CAM_POINT_OUT_FIELDS_JUNCTION,צומת דרך השדות וכביש 9
+CAM_DISTRICT_SHORT_0,דרום
+CAM_DISTRICT_SHORT_1,שוק
+CAM_DISTRICT_SHORT_2,תעשייה
+CAM_DISTRICT_SHORT_3,נמל
+CAM_DISTRICT_SHORT_4,מרכז
+CAM_DISTRICT_SHORT_5,גבעה
+CAM_DISTRICT_SHORT_6,שוליים
+CAM_SCREEN_NAME_FORMAT,{district} {number} – {place}
+CAM_BLOCK_UNKNOWN_CAMERA,אין כאן נקודת מצלמה
+CAM_BLOCK_ALREADY_INSTALLED,כבר יש כאן מצלמה
+CAM_BLOCK_NOT_INSTALLED,אין כאן מצלמה
+CAM_BLOCK_NOT_BROKEN,המצלמה עובדת
+CAM_BLOCK_DISTRICT_CLOSED,מתקינים כאן מצלמה רק אחרי שהפרק של השכונה נפתח
+CAM_BLOCK_PURCHASE_REFUSED,הקנייה לא עברה
+CAM_CALL_CRIME,כאן שלום. מצלמת {camera} מראה {what}. מי פנוי?
+CAM_RADIO_PLATE_SPOTTED,"התראה ממצלמת {camera}: רכב מבוקש, לוחית {plate}."
+CAM_RADIO_INSTALLED,מצלמת {camera} מחוברת.
+CAM_WHAT_CAR_BREAK_IN,פריצה לרכב
+CAM_WHAT_SHOP_THEFT,גניבה מחנות
+CAM_WHAT_FIGHT,קטטה ברחוב
+CAM_PROMPT_INSTALL,להתקין מצלמה – {price}
+CAM_PROMPT_REPAIR,לתקן מצלמה – {price}
+CAM_WALL_TITLE,פינת המוניטורים
+CAM_WALL_SUBTITLE,מצלמות האבטחה של העיר · מוקד התחנה
+CAM_WALL_PAGE,{district} – {page} / {pages}
+CAM_WALL_LIVE,חי
+CAM_WALL_NO_SIGNAL,אין אות
+CAM_WALL_NO_CAMERA,אין מצלמה
+CAM_WALL_INSTALL_HINT,נקודה פנויה · התקנה במקום – {price}
+CAM_WALL_PIN_SLOT,מקום להצמדה
+CAM_WALL_PINNED,מוצמדת
+CAM_WALL_CLOCK,יום {day} · {time}
+CAM_WALL_REC,REC
+CAM_WALL_PAUSED,תמונה עצורה
+CAM_WALL_FRAME_BACK,לפני {seconds} שנ'
+CAM_WALL_ZOOM,זום ×{zoom}
+CAM_WALL_PLATE_SHARP,לוחית {plate} – נוספה לרכבים המבוקשים
+CAM_WALL_PLATE_BLURRY,התמונה מטושטשת: {plate}. נסו פריים אחר
+CAM_WALL_PLATE_NONE,אין רכב בתוך המלבן
+CAM_WALL_PLATE_NEED_PAUSE,קודם עוצרים את התמונה ברווח
+CAM_WALL_CLIP_SAVED,הקטע נשמר כראיה – {seconds} השניות האחרונות
+CAM_WALL_CLIP_FAILED,אין מה לשמור: המצלמה לא עובדת
+CAM_WALL_MARKED,סומן {letter}
+CAM_WALL_MARKS_CLEARED,הסימונים נמחקו
+CAM_WALL_ALERT,התראה – {camera}
+CAM_WALL_STATUS,פעילות: {working} · שבורות: {broken}
+CAM_WALL_FUNDS,קופת התחנה: {funds}
+CAM_WALL_UNIT_NONE,אין יחידה פנויה
+CAM_ACT_SELECT,בחירת מסך
+CAM_ACT_ENLARGE,הגדלה
+CAM_ACT_PAGE,עמוד
+CAM_ACT_STAND,לקום
+CAM_ACT_BACK,חזרה לרשת
+CAM_ACT_NEXT_CAMERA,מצלמה קודמת / הבאה
+CAM_ACT_ROTATE,סיבוב
+CAM_ACT_ZOOM,זום
+CAM_ACT_MARK,סימון
+CAM_ACT_SEND,שליחת יחידה
+CAM_ACT_CLIP,שמירת קטע
+CAM_ACT_PAUSE,עצירה
+CAM_ACT_FRAME,פריים
+CAM_ACT_PLATE,לוחית
+CAM_KEY_DRAG,גרירה
+CAM_KEY_MOUSE,עכבר
+CAM_KEY_WHEEL,גלגלת
+CAM_KEY_DIGITS,1–9
+GRAPHICS_LEVEL_TITLE,רמת גרפיקה
+GRAPHICS_LEVEL_REGULAR,רגילה
+GRAPHICS_LEVEL_HIGH,גבוהה
+GRAPHICS_LEVEL_REGULAR_HINT,למחשבים רגילים וישנים. מהירה ויציבה.
+GRAPHICS_LEVEL_HIGH_HINT,"צללים רכים, השתקפויות ברחוב רטוב, ערפל ותאורה עשירה. צריכה כרטיס מסך חזק."
+GRAPHICS_LEVEL_RESTART_NOTE,השינוי ייכנס לתוקף בהפעלה הבאה של המשחק.
+GRAPHICS_LEVEL_FELL_BACK,"הגרפיקה הגבוהה לא עלתה במחשב הזה, ולכן המשחק רץ בגרפיקה רגילה."
+SLICE_MENU_NEW_GAME,משחק חדש
+SLICE_MENU_CONTINUE,המשך
+SLICE_MENU_HARDWARE,בדיקת חומרה
+SLICE_MENU_EXIT,יציאה
+SLICE_MENU_SUBTITLE,קצין צעיר. תחנה ריקה. עיר שלמה.
+SLICE_MENU_NO_SAVE,עוד אין משחק שמור
+SLICE_MENU_LOAD_FAILED,לא הצלחנו לטעון את המשחק השמור
+SLICE_NEWGAME_TITLE,משחק חדש
+SLICE_NEWGAME_INTRO,"הועברת לעיר טרומדוור, לתחנה הישנה ברובע הדרומי. איך קוראים לך?"
+SLICE_NEWGAME_FIRST_NAME,שם פרטי
+SLICE_NEWGAME_FAMILY_NAME,שם משפחה
+SLICE_NEWGAME_DEFAULT_FIRST,יוסף חיים
+SLICE_NEWGAME_DEFAULT_FAMILY,שגיא
+SLICE_NEWGAME_START,לצאת לדרך
+SLICE_NEWGAME_BACK,חזרה
+SLICE_NEWGAME_HINT,אפשר למחוק ולהקליד שם אחר. שדה ריק = השם המוצע.
+SLICE_HUD_XP,ניסיון {xp} מתוך {next}
+SLICE_HUD_XP_TOP,ניסיון {xp}
+SLICE_HUD_STATION,קופת התחנה
+SLICE_HUD_PERSONAL,כסף אישי
+SLICE_HUD_CRIME,פשע
+SLICE_HUD_DAY,יום {day}
+SLICE_HUD_OFFICER,{first} {family}
+SLICE_PROMPT_ENTER_CAR,להיכנס לניידת
+SLICE_PROMPT_EXIT_CAR,לצאת מהניידת
+SLICE_PROMPT_LOCKER,לפתוח את ארון הנשק
+SLICE_PROMPT_TALK,לדבר
+SLICE_LOC_STAFF_ROOM,חדר הצוות
+SLICE_LOC_CELLS,תאי המעצר
+SLICE_LOC_GARAGE,המוסך
+SLICE_LOC_LOCKER,ארון הנשק
+SLICE_LOC_STATION,התחנה

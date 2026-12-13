@@ -11,9 +11,17 @@ const NIGHT_THRESHOLD: float = 0.05
 const BEHIND_PENALTY: float = 6.0
 ## Lamps after the real lights get a fake pool + wet reflection in the road shader.
 const FAKE_LAMPS: int = 12
+## Size of the road shader's `fake_lamps` array: the real-light lamps (reflection streak only, w = 0)
+## followed by the fake ones (pool + streak, w = 1).
+const STREAK_SLOTS: int = 18
 const FAKE_LAMP_KEYS: Array[StringName] = [&"asphalt", &"sidewalk", &"curb", &"ground", &"paint_white", &"paint_yellow"]
 
+## Size of the soft halo billboard around every lamp head (meters).
+const HALO_SIZE_M: float = 2.4
+
 var light_positions: PackedVector3Array = PackedVector3Array()
+## One MultiMesh of halo billboards for all lamps (1 draw call), shown at night only.
+var halos: MultiMeshInstance3D = null
 var max_lights: int = 6
 var _lights: Array[OmniLight3D] = []
 var _timer: float = 0.0
@@ -38,7 +46,29 @@ func setup(positions: PackedVector3Array, count: int) -> void:
 		l.visible = false
 		add_child(l)
 		_lights.append(l)
+	_build_halos()
 	refresh()
+
+
+func _build_halos() -> void:
+	if halos != null:
+		halos.queue_free()
+	var quad: QuadMesh = QuadMesh.new()
+	quad.size = Vector2.ONE
+	var mm: MultiMesh = MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = quad
+	mm.instance_count = light_positions.size()
+	for k: int in light_positions.size():
+		mm.set_instance_transform(k, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * HALO_SIZE_M), light_positions[k]))
+	halos = MultiMeshInstance3D.new()
+	halos.name = "LampHalos"
+	halos.multimesh = mm
+	halos.material_override = WorldMaterials.get_material(&"lamp_halo")
+	halos.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	halos.extra_cull_margin = HALO_SIZE_M
+	halos.visible = false
+	add_child(halos)
 
 
 func _process(delta: float) -> void:
@@ -64,6 +94,8 @@ func refresh() -> void:
 		scores.append(d2 if ahead else d2 * BEHIND_PENALTY)
 	order.sort_custom(func(a: int, b: int) -> bool:
 		return scores[a] < scores[b])
+	if halos != null:
+		halos.visible = _night > NIGHT_THRESHOLD
 	for k: int in _lights.size():
 		var l: OmniLight3D = _lights[k]
 		if k < order.size() and _night > NIGHT_THRESHOLD:
@@ -73,13 +105,14 @@ func refresh() -> void:
 		else:
 			l.visible = false
 	var fake: PackedVector4Array = PackedVector4Array()
-	fake.resize(FAKE_LAMPS)
+	fake.resize(STREAK_SLOTS)
 	var fake_count: int = 0
-	for k: int in range(_lights.size(), order.size()):
-		if fake_count >= FAKE_LAMPS:
+	for k: int in order.size():
+		if fake_count >= STREAK_SLOTS or k >= _lights.size() + FAKE_LAMPS:
 			break
 		var p: Vector3 = light_positions[order[k]]
-		fake[fake_count] = Vector4(p.x, p.y, p.z, 1.0)
+		var has_real_light: bool = k < _lights.size()
+		fake[fake_count] = Vector4(p.x, p.y, p.z, 0.0 if has_real_light else 1.0)
 		fake_count += 1
 	for key: StringName in FAKE_LAMP_KEYS:
 		var mat: ShaderMaterial = WorldMaterials.get_material(key) as ShaderMaterial

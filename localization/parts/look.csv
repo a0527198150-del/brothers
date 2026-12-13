@@ -1,0 +1,8 @@
+keys,he
+GRAPHICS_LEVEL_TITLE,רמת גרפיקה
+GRAPHICS_LEVEL_REGULAR,רגילה
+GRAPHICS_LEVEL_HIGH,גבוהה
+GRAPHICS_LEVEL_REGULAR_HINT,למחשבים רגילים וישנים. מהירה ויציבה.
+GRAPHICS_LEVEL_HIGH_HINT,"צללים רכים, השתקפויות ברחוב רטוב, ערפל ותאורה עשירה. צריכה כרטיס מסך חזק."
+GRAPHICS_LEVEL_RESTART_NOTE,השינוי ייכנס לתוקף בהפעלה הבאה של המשחק.
+GRAPHICS_LEVEL_FELL_BACK,"הגרפיקה הגבוהה לא עלתה במחשב הזה, ולכן המשחק רץ בגרפיקה רגילה."

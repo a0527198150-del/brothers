@@ -1,0 +1,564 @@
+[gd_resource type="Resource" script_class="CameraCatalog" load_steps=45 format=3]
+
+[ext_resource type="Script" path="res://data/cameras/camera_point.gd" id="1_point"]
+[ext_resource type="Script" path="res://data/cameras/camera_catalog.gd" id="2_catalog"]
+
+[sub_resource type="Resource" id="Resource_cam00"]
+script = ExtResource("1_point")
+id = &"south_station_entrance"
+district = 0
+number = 1
+name_key = "CAM_POINT_SOUTH_STATION_ENTRANCE"
+location_id = &"loc_station_entrance"
+position = Vector3(-120, 7, -70)
+yaw_deg = 60.0
+opens_in_chapter = 0
+free_from_mission = &"m_0_4"
+build_stage = 1
+full_data = true
+
+[sub_resource type="Resource" id="Resource_cam01"]
+script = ExtResource("1_point")
+id = &"south_grocery_corner"
+district = 0
+number = 2
+name_key = "CAM_POINT_SOUTH_GROCERY_CORNER"
+location_id = &"loc_shaul_grocery"
+position = Vector3(0, 7, -70)
+yaw_deg = 120.0
+opens_in_chapter = 0
+free_from_mission = &"m_0_4"
+used_by_missions = Array[StringName]([&"m_1_2"])
+build_stage = 1
+full_data = true
+
+[sub_resource type="Resource" id="Resource_cam02"]
+script = ExtResource("1_point")
+id = &"south_basketball_court"
+district = 0
+number = 3
+name_key = "CAM_POINT_SOUTH_BASKETBALL_COURT"
+location_id = &"loc_basketball_court"
+position = Vector3(120, 7, -70)
+yaw_deg = 180.0
+opens_in_chapter = 0
+free_from_mission = &"m_0_4"
+build_stage = 1
+full_data = true
+
+[sub_resource type="Resource" id="Resource_cam03"]
+script = ExtResource("1_point")
+id = &"south_street_9"
+district = 0
+number = 4
+name_key = "CAM_POINT_SOUTH_STREET_9"
+location_id = &"loc_street_9_warehouse"
+position = Vector3(-120, 7, 70)
+yaw_deg = 240.0
+opens_in_chapter = 0
+free_from_mission = &"m_0_4"
+build_stage = 1
+full_data = true
+
+[sub_resource type="Resource" id="Resource_cam04"]
+script = ExtResource("1_point")
+id = &"south_rail_bridge"
+district = 0
+number = 5
+name_key = "CAM_POINT_SOUTH_RAIL_BRIDGE"
+location_id = &"loc_rail_bridge"
+position = Vector3(0, 7, 70)
+yaw_deg = 300.0
+opens_in_chapter = 0
+build_stage = 1
+full_data = true
+
+[sub_resource type="Resource" id="Resource_cam05"]
+script = ExtResource("1_point")
+id = &"south_tunnel_entrance"
+district = 0
+number = 6
+name_key = "CAM_POINT_SOUTH_TUNNEL_ENTRANCE"
+location_id = &"loc_river_tunnel_south"
+position = Vector3(120, 7, 70)
+yaw_deg = 0.0
+opens_in_chapter = 0
+build_stage = 1
+full_data = true
+
+[sub_resource type="Resource" id="Resource_cam06"]
+script = ExtResource("1_point")
+id = &"market_hall_entrance"
+district = 1
+number = 1
+name_key = "CAM_POINT_MARKET_HALL_ENTRANCE"
+location_id = &"loc_market_hall"
+position = Vector3(-1020, 7, -270)
+yaw_deg = 60.0
+opens_in_chapter = 1
+build_stage = 2
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam07"]
+script = ExtResource("1_point")
+id = &"market_pawn_shop"
+district = 1
+number = 2
+name_key = "CAM_POINT_MARKET_PAWN_SHOP"
+location_id = &"loc_pawn_shop"
+position = Vector3(-900, 7, -270)
+yaw_deg = 120.0
+opens_in_chapter = 1
+build_stage = 2
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam08"]
+script = ExtResource("1_point")
+id = &"market_copper_street"
+district = 1
+number = 3
+name_key = "CAM_POINT_MARKET_COPPER_STREET"
+location_id = &"loc_crown_jewelry"
+position = Vector3(-780, 7, -270)
+yaw_deg = 180.0
+opens_in_chapter = 1
+build_stage = 2
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam09"]
+script = ExtResource("1_point")
+id = &"market_bakery"
+district = 1
+number = 4
+name_key = "CAM_POINT_MARKET_BAKERY"
+location_id = &"loc_nissim_bakery"
+position = Vector3(-1020, 7, -130)
+yaw_deg = 240.0
+opens_in_chapter = 1
+build_stage = 2
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam10"]
+script = ExtResource("1_point")
+id = &"market_laundry_alley"
+district = 1
+number = 5
+name_key = "CAM_POINT_MARKET_LAUNDRY_ALLEY"
+location_id = &"loc_laundry_alley"
+position = Vector3(-900, 7, -130)
+yaw_deg = 300.0
+opens_in_chapter = 1
+build_stage = 2
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam11"]
+script = ExtResource("1_point")
+id = &"market_red_line_station"
+district = 1
+number = 6
+name_key = "CAM_POINT_MARKET_RED_LINE_STATION"
+location_id = &"loc_red_line_market"
+position = Vector3(-780, 7, -130)
+yaw_deg = 0.0
+opens_in_chapter = 1
+build_stage = 2
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam12"]
+script = ExtResource("1_point")
+id = &"ind_steel_gate"
+district = 2
+number = 1
+name_key = "CAM_POINT_IND_STEEL_GATE"
+location_id = &"loc_steel_works_gate"
+position = Vector3(780, 7, -170)
+yaw_deg = 60.0
+opens_in_chapter = 2
+build_stage = 3
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam13"]
+script = ExtResource("1_point")
+id = &"ind_east_cartons"
+district = 2
+number = 2
+name_key = "CAM_POINT_IND_EAST_CARTONS"
+location_id = &"loc_east_cartons"
+position = Vector3(900, 7, -170)
+yaw_deg = 120.0
+opens_in_chapter = 2
+build_stage = 3
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam14"]
+script = ExtResource("1_point")
+id = &"ind_scrapyard_gate"
+district = 2
+number = 3
+name_key = "CAM_POINT_IND_SCRAPYARD_GATE"
+location_id = &"loc_scrapyard_gate"
+position = Vector3(1020, 7, -170)
+yaw_deg = 180.0
+opens_in_chapter = 2
+build_stage = 3
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam15"]
+script = ExtResource("1_point")
+id = &"ind_warehouse_road"
+district = 2
+number = 4
+name_key = "CAM_POINT_IND_WAREHOUSE_ROAD"
+location_id = &"loc_warehouse_road"
+position = Vector3(780, 7, -30)
+yaw_deg = 240.0
+opens_in_chapter = 2
+build_stage = 3
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam16"]
+script = ExtResource("1_point")
+id = &"ind_coal_street"
+district = 2
+number = 5
+name_key = "CAM_POINT_IND_COAL_STREET"
+location_id = &"loc_coal_street_underpass"
+position = Vector3(900, 7, -30)
+yaw_deg = 300.0
+opens_in_chapter = 2
+build_stage = 3
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam17"]
+script = ExtResource("1_point")
+id = &"ind_mack_diner"
+district = 2
+number = 6
+name_key = "CAM_POINT_IND_MACK_DINER"
+location_id = &"loc_mack_diner"
+position = Vector3(1020, 7, -30)
+yaw_deg = 0.0
+opens_in_chapter = 2
+used_by_missions = Array[StringName]([&"m_2_2"])
+build_stage = 3
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam18"]
+script = ExtResource("1_point")
+id = &"harbor_container_gate"
+district = 3
+number = 1
+name_key = "CAM_POINT_HARBOR_CONTAINER_GATE"
+location_id = &"loc_container_gate"
+position = Vector3(-1320, 7, -1670)
+yaw_deg = 60.0
+opens_in_chapter = 3
+build_stage = 4
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam19"]
+script = ExtResource("1_point")
+id = &"harbor_pier_4"
+district = 3
+number = 2
+name_key = "CAM_POINT_HARBOR_PIER_4"
+location_id = &"loc_pier_4"
+position = Vector3(-1200, 7, -1670)
+yaw_deg = 120.0
+opens_in_chapter = 3
+build_stage = 4
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam20"]
+script = ExtResource("1_point")
+id = &"harbor_pier_6"
+district = 3
+number = 3
+name_key = "CAM_POINT_HARBOR_PIER_6"
+location_id = &"loc_pier_6"
+position = Vector3(-1080, 7, -1670)
+yaw_deg = 180.0
+opens_in_chapter = 3
+build_stage = 4
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam21"]
+script = ExtResource("1_point")
+id = &"harbor_marina"
+district = 3
+number = 4
+name_key = "CAM_POINT_HARBOR_MARINA"
+location_id = &"loc_marina"
+position = Vector3(-1320, 7, -1530)
+yaw_deg = 240.0
+opens_in_chapter = 3
+build_stage = 4
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam22"]
+script = ExtResource("1_point")
+id = &"harbor_anchor_street"
+district = 3
+number = 5
+name_key = "CAM_POINT_HARBOR_ANCHOR_STREET"
+location_id = &"loc_anchor_street"
+position = Vector3(-1200, 7, -1530)
+yaw_deg = 300.0
+opens_in_chapter = 3
+build_stage = 4
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam23"]
+script = ExtResource("1_point")
+id = &"harbor_customs"
+district = 3
+number = 6
+name_key = "CAM_POINT_HARBOR_CUSTOMS"
+location_id = &"loc_customs_house"
+position = Vector3(-1080, 7, -1530)
+yaw_deg = 0.0
+opens_in_chapter = 3
+build_stage = 4
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam24"]
+script = ExtResource("1_point")
+id = &"downtown_central_square"
+district = 4
+number = 1
+name_key = "CAM_POINT_DOWNTOWN_CENTRAL_SQUARE"
+location_id = &"loc_central_square"
+position = Vector3(-120, 7, -1570)
+yaw_deg = 60.0
+opens_in_chapter = 4
+build_stage = 5
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam25"]
+script = ExtResource("1_point")
+id = &"downtown_banks_street"
+district = 4
+number = 2
+name_key = "CAM_POINT_DOWNTOWN_BANKS_STREET"
+location_id = &"loc_banks_street"
+position = Vector3(0, 7, -1570)
+yaw_deg = 120.0
+opens_in_chapter = 4
+build_stage = 5
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam26"]
+script = ExtResource("1_point")
+id = &"downtown_glass_tower"
+district = 4
+number = 3
+name_key = "CAM_POINT_DOWNTOWN_GLASS_TOWER"
+location_id = &"loc_glass_tower"
+position = Vector3(120, 7, -1570)
+yaw_deg = 180.0
+opens_in_chapter = 4
+build_stage = 5
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam27"]
+script = ExtResource("1_point")
+id = &"downtown_parking"
+district = 4
+number = 4
+name_key = "CAM_POINT_DOWNTOWN_PARKING"
+location_id = &"loc_underground_parking"
+position = Vector3(-120, 7, -1430)
+yaw_deg = 240.0
+opens_in_chapter = 4
+used_by_missions = Array[StringName]([&"m_4_6"])
+build_stage = 5
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam28"]
+script = ExtResource("1_point")
+id = &"downtown_metro_square"
+district = 4
+number = 5
+name_key = "CAM_POINT_DOWNTOWN_METRO_SQUARE"
+location_id = &"loc_metro_central_square"
+position = Vector3(0, 7, -1430)
+yaw_deg = 300.0
+opens_in_chapter = 4
+used_by_missions = Array[StringName]([&"m_4_7"])
+build_stage = 5
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam29"]
+script = ExtResource("1_point")
+id = &"downtown_metro_city_hall"
+district = 4
+number = 6
+name_key = "CAM_POINT_DOWNTOWN_METRO_CITY_HALL"
+location_id = &"loc_metro_city_hall"
+position = Vector3(120, 7, -1430)
+yaw_deg = 0.0
+opens_in_chapter = 4
+used_by_missions = Array[StringName]([&"m_4_7"])
+build_stage = 5
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam30"]
+script = ExtResource("1_point")
+id = &"hill_gate"
+district = 5
+number = 1
+name_key = "CAM_POINT_HILL_GATE"
+location_id = &"loc_hill_gate"
+position = Vector3(980, 7, -1770)
+yaw_deg = 60.0
+opens_in_chapter = 4
+build_stage = 5
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam31"]
+script = ExtResource("1_point")
+id = &"hill_lookout"
+district = 5
+number = 2
+name_key = "CAM_POINT_HILL_LOOKOUT"
+location_id = &"loc_hill_lookout"
+position = Vector3(1100, 7, -1770)
+yaw_deg = 120.0
+opens_in_chapter = 4
+build_stage = 5
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam32"]
+script = ExtResource("1_point")
+id = &"hill_view_road"
+district = 5
+number = 3
+name_key = "CAM_POINT_HILL_VIEW_ROAD"
+location_id = &"loc_view_road_bend"
+position = Vector3(1220, 7, -1770)
+yaw_deg = 180.0
+opens_in_chapter = 4
+build_stage = 5
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam33"]
+script = ExtResource("1_point")
+id = &"hill_tennis_parking"
+district = 5
+number = 4
+name_key = "CAM_POINT_HILL_TENNIS_PARKING"
+location_id = &"loc_tennis_club_parking"
+position = Vector3(980, 7, -1630)
+yaw_deg = 240.0
+opens_in_chapter = 4
+build_stage = 5
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam34"]
+script = ExtResource("1_point")
+id = &"hill_pine_street"
+district = 5
+number = 5
+name_key = "CAM_POINT_HILL_PINE_STREET"
+location_id = &"loc_pine_street"
+position = Vector3(1100, 7, -1630)
+yaw_deg = 300.0
+opens_in_chapter = 4
+build_stage = 5
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam35"]
+script = ExtResource("1_point")
+id = &"hill_water_tower"
+district = 5
+number = 6
+name_key = "CAM_POINT_HILL_WATER_TOWER"
+location_id = &"loc_water_tower_square"
+position = Vector3(1220, 7, -1630)
+yaw_deg = 0.0
+opens_in_chapter = 4
+build_stage = 5
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam36"]
+script = ExtResource("1_point")
+id = &"out_interchange_9"
+district = 6
+number = 1
+name_key = "CAM_POINT_OUT_INTERCHANGE_9"
+location_id = &"loc_interchange_9"
+position = Vector3(80, 7, 830)
+yaw_deg = 60.0
+opens_in_chapter = 5
+build_stage = 6
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam37"]
+script = ExtResource("1_point")
+id = &"out_motel_parking"
+district = 6
+number = 2
+name_key = "CAM_POINT_OUT_MOTEL_PARKING"
+location_id = &"loc_junction_motel"
+position = Vector3(200, 7, 830)
+yaw_deg = 120.0
+opens_in_chapter = 5
+build_stage = 6
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam38"]
+script = ExtResource("1_point")
+id = &"out_quarry_gate"
+district = 6
+number = 3
+name_key = "CAM_POINT_OUT_QUARRY_GATE"
+location_id = &"loc_quarry_gate"
+position = Vector3(320, 7, 830)
+yaw_deg = 180.0
+opens_in_chapter = 5
+build_stage = 6
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam39"]
+script = ExtResource("1_point")
+id = &"out_airfield_gate"
+district = 6
+number = 4
+name_key = "CAM_POINT_OUT_AIRFIELD_GATE"
+location_id = &"loc_airfield_gate"
+position = Vector3(80, 7, 970)
+yaw_deg = 240.0
+opens_in_chapter = 5
+build_stage = 6
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam40"]
+script = ExtResource("1_point")
+id = &"out_tower_road"
+district = 6
+number = 5
+name_key = "CAM_POINT_OUT_TOWER_ROAD"
+location_id = &"loc_tower_road"
+position = Vector3(200, 7, 970)
+yaw_deg = 300.0
+opens_in_chapter = 5
+used_by_missions = Array[StringName]([&"m_5_4"])
+build_stage = 6
+full_data = false
+
+[sub_resource type="Resource" id="Resource_cam41"]
+script = ExtResource("1_point")
+id = &"out_fields_junction"
+district = 6
+number = 6
+name_key = "CAM_POINT_OUT_FIELDS_JUNCTION"
+location_id = &"loc_fields_road_junction"
+position = Vector3(320, 7, 970)
+yaw_deg = 0.0
+opens_in_chapter = 5
+build_stage = 6
+full_data = false
+
+[resource]
+script = ExtResource("2_catalog")
+points = Array[ExtResource("1_point")]([SubResource("Resource_cam00"), SubResource("Resource_cam01"), SubResource("Resource_cam02"), SubResource("Resource_cam03"), SubResource("Resource_cam04"), SubResource("Resource_cam05"), SubResource("Resource_cam06"), SubResource("Resource_cam07"), SubResource("Resource_cam08"), SubResource("Resource_cam09"), SubResource("Resource_cam10"), SubResource("Resource_cam11"), SubResource("Resource_cam12"), SubResource("Resource_cam13"), SubResource("Resource_cam14"), SubResource("Resource_cam15"), SubResource("Resource_cam16"), SubResource("Resource_cam17"), SubResource("Resource_cam18"), SubResource("Resource_cam19"), SubResource("Resource_cam20"), SubResource("Resource_cam21"), SubResource("Resource_cam22"), SubResource("Resource_cam23"), SubResource("Resource_cam24"), SubResource("Resource_cam25"), SubResource("Resource_cam26"), SubResource("Resource_cam27"), SubResource("Resource_cam28"), SubResource("Resource_cam29"), SubResource("Resource_cam30"), SubResource("Resource_cam31"), SubResource("Resource_cam32"), SubResource("Resource_cam33"), SubResource("Resource_cam34"), SubResource("Resource_cam35"), SubResource("Resource_cam36"), SubResource("Resource_cam37"), SubResource("Resource_cam38"), SubResource("Resource_cam39"), SubResource("Resource_cam40"), SubResource("Resource_cam41")])

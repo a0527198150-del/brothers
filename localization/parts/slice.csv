@@ -1,0 +1,33 @@
+keys,he
+SLICE_MENU_NEW_GAME,משחק חדש
+SLICE_MENU_CONTINUE,המשך
+SLICE_MENU_HARDWARE,בדיקת חומרה
+SLICE_MENU_EXIT,יציאה
+SLICE_MENU_SUBTITLE,קצין צעיר. תחנה ריקה. עיר שלמה.
+SLICE_MENU_NO_SAVE,עוד אין משחק שמור
+SLICE_MENU_LOAD_FAILED,לא הצלחנו לטעון את המשחק השמור
+SLICE_NEWGAME_TITLE,משחק חדש
+SLICE_NEWGAME_INTRO,"הועברת לעיר טרומדוור, לתחנה הישנה ברובע הדרומי. איך קוראים לך?"
+SLICE_NEWGAME_FIRST_NAME,שם פרטי
+SLICE_NEWGAME_FAMILY_NAME,שם משפחה
+SLICE_NEWGAME_DEFAULT_FIRST,יוסף חיים
+SLICE_NEWGAME_DEFAULT_FAMILY,שגיא
+SLICE_NEWGAME_START,לצאת לדרך
+SLICE_NEWGAME_BACK,חזרה
+SLICE_NEWGAME_HINT,אפשר למחוק ולהקליד שם אחר. שדה ריק = השם המוצע.
+SLICE_HUD_XP,ניסיון {xp} מתוך {next}
+SLICE_HUD_XP_TOP,ניסיון {xp}
+SLICE_HUD_STATION,קופת התחנה
+SLICE_HUD_PERSONAL,כסף אישי
+SLICE_HUD_CRIME,פשע
+SLICE_HUD_DAY,יום {day}
+SLICE_HUD_OFFICER,{first} {family}
+SLICE_PROMPT_ENTER_CAR,להיכנס לניידת
+SLICE_PROMPT_EXIT_CAR,לצאת מהניידת
+SLICE_PROMPT_LOCKER,לפתוח את ארון הנשק
+SLICE_PROMPT_TALK,לדבר
+SLICE_LOC_STAFF_ROOM,חדר הצוות
+SLICE_LOC_CELLS,תאי המעצר
+SLICE_LOC_GARAGE,המוסך
+SLICE_LOC_LOCKER,ארון הנשק
+SLICE_LOC_STATION,התחנה
