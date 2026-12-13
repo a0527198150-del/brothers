@@ -1,0 +1,158 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://missions/mission_objective.gd" id="1_lfeig"]
+[ext_resource type="Script" path="res://missions/mission_data.gd" id="2_wq7a6"]
+[ext_resource type="Script" path="res://missions/mission_step.gd" id="3_j6j05"]
+
+[sub_resource type="Resource" id="Resource_4ttph"]
+script = ExtResource("1_lfeig")
+id = &"obj_tour"
+text_key = "MISSION_0_1_OBJ_TOUR"
+
+[sub_resource type="Resource" id="Resource_8hgd8"]
+script = ExtResource("1_lfeig")
+id = &"obj_team"
+text_key = "MISSION_0_1_OBJ_TEAM"
+
+[sub_resource type="Resource" id="Resource_w1eha"]
+script = ExtResource("1_lfeig")
+id = &"obj_locker"
+text_key = "MISSION_0_1_OBJ_LOCKER"
+
+[sub_resource type="Resource" id="Resource_t81fj"]
+script = ExtResource("1_lfeig")
+id = &"obj_catch"
+text_key = "MISSION_0_1_OBJ_CATCH"
+
+[sub_resource type="Resource" id="Resource_k6sx3"]
+script = ExtResource("1_lfeig")
+id = &"obj_cuff"
+text_key = "MISSION_0_1_OBJ_CUFF"
+
+[sub_resource type="Resource" id="Resource_jvft7"]
+script = ExtResource("1_lfeig")
+id = &"opt_street5"
+text_key = "MISSION_0_1_OPT_STREET5"
+mandatory = false
+fail_event = &"crossed_street_5"
+
+[sub_resource type="Resource" id="Resource_oe8bx"]
+script = ExtResource("3_j6j05")
+objective_id = &"obj_tour"
+hint_key = "MISSION_0_1_HINT_STAFF"
+location_id = &"loc_station_staff_room"
+radius_m = 3.0
+dialogue_end = &"m01_staff_room"
+
+[sub_resource type="Resource" id="Resource_l6hur"]
+script = ExtResource("3_j6j05")
+objective_id = &"obj_tour"
+hint_key = "MISSION_0_1_HINT_CELLS"
+location_id = &"loc_station_cells"
+radius_m = 3.0
+dialogue_end = &"m01_cells"
+
+[sub_resource type="Resource" id="Resource_wnfon"]
+script = ExtResource("3_j6j05")
+objective_id = &"obj_tour"
+hint_key = "MISSION_0_1_HINT_GARAGE"
+location_id = &"loc_station_garage"
+dialogue_end = &"m01_buddy"
+
+[sub_resource type="Resource" id="Resource_2f2rx"]
+script = ExtResource("3_j6j05")
+step_type = &"talk"
+objective_id = &"obj_team"
+hint_key = "MISSION_0_1_HINT_RAFI"
+target_id = &"rafi"
+dialogue_id = &"m01_rafi"
+
+[sub_resource type="Resource" id="Resource_netcf"]
+script = ExtResource("3_j6j05")
+step_type = &"talk"
+objective_id = &"obj_team"
+hint_key = "MISSION_0_1_HINT_MEIR"
+target_id = &"meir"
+dialogue_id = &"m01_meir"
+
+[sub_resource type="Resource" id="Resource_j4t24"]
+script = ExtResource("3_j6j05")
+step_type = &"interact"
+objective_id = &"obj_locker"
+hint_key = "MISSION_0_1_HINT_LOCKER"
+target_id = &"weapons_locker"
+dialogue_end = &"m01_locker"
+
+[sub_resource type="Resource" id="Resource_g35oj"]
+script = ExtResource("3_j6j05")
+step_type = &"talk"
+objective_id = &"obj_catch"
+hint_key = "MISSION_0_1_HINT_RADIO"
+dialogue_id = &"m01_call"
+dialogue_channel = &"radio"
+checkpoint = false
+
+[sub_resource type="Resource" id="Resource_4ckci"]
+script = ExtResource("3_j6j05")
+objective_id = &"obj_catch"
+hint_key = "MISSION_0_1_HINT_GROCERY"
+location_id = &"loc_grocery"
+radius_m = 8.0
+dialogue_end = &"m01_chase"
+dialogue_channel = &"radio"
+
+[sub_resource type="Resource" id="Resource_27wae"]
+script = ExtResource("3_j6j05")
+step_type = &"chase_foot"
+objective_id = &"obj_catch"
+hint_key = "MISSION_0_1_HINT_CHASE"
+target_id = &"thief"
+event_id = &"tackled"
+fail_reason_key = "MISSION_FAIL_SUSPECT_ESCAPED"
+
+[sub_resource type="Resource" id="Resource_nlkhd"]
+script = ExtResource("3_j6j05")
+step_type = &"talk"
+objective_id = &"obj_cuff"
+hint_key = "MISSION_0_1_HINT_MEIR_CUFFS"
+dialogue_id = &"m01_cuffs"
+checkpoint = false
+
+[sub_resource type="Resource" id="Resource_wghdw"]
+script = ExtResource("3_j6j05")
+step_type = &"arrest"
+objective_id = &"obj_cuff"
+hint_key = "MISSION_0_1_HINT_CUFF"
+target_id = &"thief"
+
+[sub_resource type="Resource" id="Resource_mo66w"]
+script = ExtResource("3_j6j05")
+step_type = &"choice"
+target_id = &"thief"
+choice_text_key = "MISSION_0_1_CHOICE_WATER"
+choice_yes_dialogue = &"m01_water_yes"
+choice_no_dialogue = &"m01_water_no"
+choice_flag = &"m01_water_given"
+
+[resource]
+script = ExtResource("2_wq7a6")
+id = &"m_0_1"
+number_text = "0.1"
+title_key = "MISSION_0_1_TITLE"
+district_key = "MISSION_DISTRICT_SOUTH"
+place_key = "MISSION_0_1_PLACE"
+time_key = "MISSION_0_1_TIME"
+weather_key = "MISSION_0_1_WEATHER"
+source_key = "MISSION_0_1_SOURCE"
+suspects_key = "MISSION_0_1_SUSPECTS"
+gear_key = "MISSION_0_1_GEAR"
+team_key = "MISSION_0_1_TEAM"
+dispatcher_note_key = "MISSION_0_1_NOTE"
+unlock_text_key = "MISSION_0_1_UNLOCK"
+objectives = Array[ExtResource("1_lfeig")]([SubResource("Resource_4ttph"), SubResource("Resource_8hgd8"), SubResource("Resource_w1eha"), SubResource("Resource_t81fj"), SubResource("Resource_k6sx3"), SubResource("Resource_jvft7")])
+steps = Array[ExtResource("3_j6j05")]([SubResource("Resource_oe8bx"), SubResource("Resource_l6hur"), SubResource("Resource_wnfon"), SubResource("Resource_2f2rx"), SubResource("Resource_netcf"), SubResource("Resource_j4t24"), SubResource("Resource_g35oj"), SubResource("Resource_4ckci"), SubResource("Resource_27wae"), SubResource("Resource_nlkhd"), SubResource("Resource_wghdw"), SubResource("Resource_mo66w")])
+xp_reward = 300
+station_reward = 500
+has_arrest = true
+unlock_missions = Array[StringName]([&"m_0_2"])
+outro_dialogue = &"m01_outro"

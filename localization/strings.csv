@@ -140,3 +140,666 @@ DEFAULT_PLAYER_FIRST_NAME,יוסף חיים
 DEFAULT_PLAYER_FAMILY_NAME,שגיא
 TEST_HEBREW_DIGITS,רחוב 4 – בדיקה 123
 TEST_MIXED,"ניידת 12 בדרך לרחוב 4. קיבלת? (FPS 60, 25.5 קמ״ש)"
+RADIO_CALLSIGN_NESHER_1,נשר 1
+RADIO_CALLSIGN_NESHER_2,נשר 2
+RADIO_CALLSIGN_NESHER_3,נשר 3
+RADIO_CALLSIGN_DISPATCH,מוקד
+RADIO_NAME_PLAYER,נשר 1
+RADIO_NAME_RAFI,רפי
+RADIO_NAME_MEIR,מאיר
+RADIO_NAME_SHALOM,שלום (מוקד)
+RADIO_NAME_BUDDY,באדי
+RADIO_NAME_SHAUL,שאול
+RADIO_NAME_GRAVES,גרייבס
+RADIO_NAME_GAVRIEL,גבריאל
+RADIO_NAME_NOAM,נועם
+RADIO_NAME_NOAM_FATHER,אבא של נועם
+RADIO_NAME_RESIDENT,תושב
+RADIO_NAME_THIEF,הגנב
+RADIO_NAME_EDDIE,אדי וולש
+RADIO_NAME_SUSPECT,חשוד
+RADIO_TARGET_ALL,כולם
+RADIO_TARGET_PARTNERS,שותפים
+RADIO_TARGET_RAFI,רפי
+RADIO_TARGET_MEIR,מאיר
+RADIO_TARGET_DISPATCH,מוקד
+RADIO_CMD_MOVE_TO,זוז לנקודה
+RADIO_CMD_FOLLOW_ME,הצטרף אליי
+RADIO_CMD_GUARD,שמור
+RADIO_CMD_HOLD,המתן
+RADIO_CMD_PURSUE,רדוף
+RADIO_CMD_ROADBLOCK,מחסום בצומת
+RADIO_CMD_SPIKES,פרוס דוקרנים
+RADIO_CMD_TRANSPORT,הסע חשוד
+RADIO_CMD_QUIET_FOLLOW,מעקב שקט
+RADIO_CMD_SURROUND,כיתור
+RADIO_CMD_SEARCH_BUILDING,חפש בבניין
+RADIO_CMD_BREACH_DOOR,פרוץ דלת
+RADIO_CMD_PICK_LOCK,פתח את המנעול
+RADIO_CMD_COVER_ME,כסה אותי
+RADIO_CMD_FLANK,תאגף
+RADIO_CMD_WAIT_SIGNAL,חכה לסימן
+RADIO_CMD_NEUTRALIZE,נטרל את המסומן
+RADIO_CMD_ARREST_MARKED,עצור את המסומן
+RADIO_CMD_DISTRACT,הסח את דעתו
+RADIO_CMD_HOLD_FIRE,אל תירו
+RADIO_CMD_PLATE_CHECK,בדוק לוחית
+RADIO_CMD_INSTALL_CAMERA,התקן מצלמה
+RADIO_CMD_REPAIR_CAMERA,תקן מצלמה
+RADIO_CMD_RETURN_PATROL,חזור לסיור
+RADIO_CMD_RETURN_STATION,חזור לתחנה
+RADIO_CMD_WELL_DONE,כל הכבוד
+RADIO_CALL_BACKUP,תגבורת
+RADIO_CALL_K9,כלבן
+RADIO_CALL_DRONE,רחפן
+RADIO_CALL_HELICOPTER,מסוק
+RADIO_CALL_AMBULANCE,אמבולנס
+RADIO_CALL_OFFICER_DOWN,שוטר נפגע!
+RADIO_CALL_TOW,גרר
+RADIO_NEED_MARK,קודם סמן נקודה עם {key}
+RADIO_COMMAND_LOCKED,הפקודה עוד לא פתוחה
+RADIO_UNKNOWN_COMMAND,פקודה לא מוכרת
+RADIO_WHEEL_TO,למי
+RADIO_WHEEL_WHAT,מה
+RADIO_WHEEL_HINT_KB,שחרר Q כדי לשלוח · קליק ימני לביטול
+RADIO_WHEEL_HINT_PAD,שחרר LB כדי לשלוח · B לביטול
+RADIO_WHEEL_NO_COMMANDS,אין פקודות זמינות
+RADIO_WHEEL_NEEDS_MARK,צריך סימון
+RADIO_WHEEL_REPEAT,חוזר על: {command} – {target}
+RADIO_REQUEST_TITLE,בקשה בקשר
+RADIO_REQUEST_ACCEPT,[{key}] אשר
+RADIO_REQUEST_DECLINE,[{key}] דחה
+RADIO_LOG_TITLE,יומן הקשר
+RADIO_LOG_FILTER,סינון:
+RADIO_LOG_FILTER_ALL,כל היחידות
+RADIO_LOG_CLOSE,[{key}] סגירה
+RADIO_LOG_EMPTY,עוד אין שידורים
+RADIO_MARK_PLACED,סימון {letter}
+RADIO_ACK_ONWAY,"{player}, קיבלתי, בדרך."
+RADIO_ACK_COMING,"{player}, קיבלתי, בא אליך."
+RADIO_ACK_GUARDING,"קיבלתי, שומר על המקום."
+RADIO_ACK_HOLDING,"קיבלתי, ממתין במקום."
+RADIO_ACK_PURSUING,"קיבלתי, אני עליו."
+RADIO_ACK_QUIET_FOLLOW,"קיבלתי. נשאר מאחור, בלי אורות."
+RADIO_ACK_BREACH,דלת? בשביל זה יש לי כתף.
+RADIO_ACK_PICK_LOCK,את זה אני פותח. תן לי כמה שניות.
+RADIO_ACK_COVERING,מכסה אותך! תתקדם!
+RADIO_ACK_WAIT_SIGNAL,קיבלתי. לא זז עד הסימן שלך.
+RADIO_ACK_NEUTRALIZE,קיבלתי. ניגש אליו בשקט.
+RADIO_ACK_ARREST,קיבלתי. ניגש לעצור אותו.
+RADIO_ACK_DISTRACT,קיבלתי. עושה קצת רעש בצד.
+RADIO_ACK_HOLD_FIRE,קיבלתי. אף אחד לא יורה בלי פקודה.
+RADIO_ACK_PLATE_CHECK,"{player}, כאן מוקד. בודק את הלוחית, רגע."
+RADIO_ACK_RETURN_PATROL,"קיבלתי, חוזר לסיור."
+RADIO_ACK_RETURN_STATION,"קיבלתי, חוזר לתחנה."
+RADIO_ACK_THANKS,"תודה, המפקד! ממשיכים."
+RADIO_ACK_BACKUP_SENT,קיבלתי. שולח תגבורת.
+RADIO_ACK_K9,"{player}, כאן נשר 3. רעם ואני בדרך."
+RADIO_ACK_AMBULANCE,"{player}, כאן מוקד. אמבולנס בדרך."
+RADIO_ACK_OFFICER_DOWN,כל היחידות: שוטר נפגע! אמבולנס יוצא.
+RADIO_NO_UNITS,"{player}, כאן מוקד. אין לי יחידות פנויות. עבור."
+RADIO_ACK_EXECUTING,"קיבלתי, מבצע."
+RADIO_ACK_CONTINUE_PATROL,"קיבלתי, ממשיך בסיור."
+MISSION_BRIEFING_FILE,תיק {number} – {title}
+MISSION_BRIEFING_PLACE,איפה:
+MISSION_BRIEFING_SOURCE,מקור:
+MISSION_BRIEFING_SUSPECTS,חשודים:
+MISSION_BRIEFING_MANDATORY,יעדי חובה
+MISSION_BRIEFING_OPTIONAL,יעדי רשות
+MISSION_BRIEFING_GEAR,ציוד מומלץ:
+MISSION_BRIEFING_TEAM,צוות:
+MISSION_BRIEFING_NOTE,הערת מוקד:
+MISSION_BRIEFING_REWARD,פרס:
+MISSION_BRIEFING_REWARD_VALUE,{xp} נקודות ניסיון · ${money} לקופת התחנה
+MISSION_BRIEFING_UNLOCKS,נפתח:
+MISSION_BRIEFING_START,[{key}] התחל משימה
+MISSION_BRIEFING_LATER,[{key}] אחר כך
+MISSION_BRIEFING_HEADER,תדריך משימה
+MISSION_BRIEFING_TIME_NIGHT,לילה בלבד
+MISSION_BRIEFING_TIME_DAY,יום בלבד
+MISSION_CHECKPOINT,נקודת שמירה
+MISSION_OBJECTIVE_DONE,יעד הושלם: {objective}
+MISSION_OBJECTIVE_FAILED,יעד רשות הוחמץ: {objective}
+MISSION_FAILED_TITLE,המשימה נכשלה
+MISSION_RETRY,חזור לנקודה האחרונה
+MISSION_RESTART,התחל את המשימה מחדש
+MISSION_ABANDON,צא מהמשימה
+MISSION_COMPLETE_TITLE,המשימה הושלמה
+MISSION_RESULT_LINE,ציון {score} – {grade}
+MISSION_RESULT_REWARD,{xp} נקודות ניסיון · ${money} לקופת התחנה
+MISSION_RESULT_CLEAN,מעצר נקי – הכסף ×2
+MISSION_RESULT_REPLAY,משחק חוזר – רק הציון נשמר
+MISSION_GRADE_EXCELLENT,מצטיין
+MISSION_GRADE_VERY_GOOD,טוב מאוד
+MISSION_GRADE_GOOD,טוב
+MISSION_GRADE_PASS,עבר
+MISSION_FAIL_TIME,נגמר הזמן
+MISSION_FAIL_GENERIC,המשימה נכשלה
+MISSION_FAIL_SUSPECT_ESCAPED,החשוד ברח מאזור החיפוש
+MISSION_FAIL_DETECTED,נחשפת
+MISSION_BLOCKED_MISSING,המשימה לא נמצאה
+MISSION_BLOCKED_BUSY,כבר יש משימה פעילה
+MISSION_BLOCKED_LOCKED,המשימה עוד לא נפתחה
+MISSION_BLOCKED_NIGHT_ONLY,המשימה מתחילה רק בלילה (20:00–05:00). אפשר לחכות בתחנה.
+MISSION_BLOCKED_DAY_ONLY,המשימה מתחילה רק ביום. אפשר לחכות בתחנה.
+MISSION_SCORE_ESCAPE,חשוד נמלט
+MISSION_DISTRICT_SOUTH,הרובע הדרומי
+MISSION_TEST_TITLE,בדיקת משימות – 0.1 יום ראשון
+MISSION_TEST_HELP,Q גלגל קשר · T סימון · Y / N בקשה · J יומן · E פעולה · F מעצר · Space הצעד הבא
+MISSION_TEST_STEP,שלב {index} מתוך {total}: {type}
+MISSION_0_1_TITLE,יום ראשון
+MISSION_0_1_PLACE,"התחנה בפינת רחוב 4 ושדרת החירות, ואחר כך המכולת של שאול ברחוב 3"
+MISSION_0_1_TIME,היום הראשון שלך בתחנה
+MISSION_0_1_WEATHER,"מעונן, אחרי לילה של גשם"
+MISSION_0_1_SOURCE,"המוקדן שלום, בקשר. הקריאה מגיעה מהמכולת של שאול."
+MISSION_0_1_SUSPECTS,"גנב אחד מהמכולת של שאול. לא חמוש, רץ מהר."
+MISSION_0_1_GEAR,"אין נשק – ארון הנשק ריק. ידיים, וזוג אזיקים ישנים של מאיר."
+MISSION_0_1_TEAM,"מאיר ורעם (מראים לך את התחנה), רפי (תיקים ישנים), באדי (מוסך), שלום (מוקד)."
+MISSION_0_1_NOTE,"״ברוך הבא לתחנה, נשר 1. אצלנו לא צריך נשק כדי לעצור גנב.״"
+MISSION_0_1_UNLOCK,0.2 תצפית
+MISSION_0_1_OBJ_TOUR,לסייר בתחנה הריקה
+MISSION_0_1_OBJ_TEAM,לפגוש את רפי ואת מאיר
+MISSION_0_1_OBJ_LOCKER,לפתוח את ארון הנשק
+MISSION_0_1_OBJ_CATCH,לתפוס את הגנב מהמכולת של שאול
+MISSION_0_1_OBJ_CUFF,לאזוק את החשוד
+MISSION_0_1_OPT_STREET5,לתפוס אותו לפני שהוא חוצה את רחוב 5
+MISSION_0_1_HINT_STAFF,סייר בתחנה: חדר הצוות
+MISSION_0_1_HINT_CELLS,סייר בתחנה: תאי המעצר
+MISSION_0_1_HINT_GARAGE,סייר בתחנה: המוסך של באדי
+MISSION_0_1_HINT_RAFI,[E] דבר עם רפי
+MISSION_0_1_HINT_MEIR,[E] דבר עם מאיר
+MISSION_0_1_HINT_LOCKER,[E] פתח את ארון הנשק
+MISSION_0_1_HINT_RADIO,הקשר מצפצף – הקשב לשלום
+MISSION_0_1_HINT_GROCERY,רוץ למכולת של שאול ברחוב 3 – [Shift] ריצה
+MISSION_0_1_HINT_CHASE,"תפוס את הגנב – [Space] קפיצה מעל הגדר, [F] הפלה"
+MISSION_0_1_HINT_MEIR_CUFFS,מאיר מגיע עם אזיקים
+MISSION_0_1_HINT_CUFF,[F] החזק כדי לאזוק
+MISSION_0_1_CHOICE_WATER,החשוד מתנשף ומבקש מים. לתת לו?
+MISSION_0_2_TITLE,תצפית
+MISSION_0_2_PLACE,גג בניין השיכון מול מחסן הכנופיה ברחוב 9
+MISSION_0_2_TIME,משקיעה ועד הלילה
+MISSION_0_2_WEATHER,"בהיר, רוח קלה"
+MISSION_0_2_SOURCE,הגנב מ-0.1: ״המחסן ברחוב 9 מלא בדברים של המשטרה.״
+MISSION_0_2_SUSPECTS,"שומרים של כנופיית הנחש: בכניסה, על הגג, ואחד שאף אחד לא רואה."
+MISSION_0_2_GEAR,"המשקפת הפרטית של רפי, מצלמת הראיות, הטאבלט לסימון."
+MISSION_0_2_TEAM,"רפי (על הגג איתך), שלום (בקשר)."
+MISSION_0_2_NOTE,״רק מסתכלים. אף אחד לא יורד מהגג.״
+MISSION_0_2_UNLOCK,0.3 הפריצה (בלילה)
+MISSION_0_2_OBJ_ROOF,לעלות לגג מול המחסן
+MISSION_0_2_OBJ_GUARDS,לספור ולסמן את השומרים
+MISSION_0_2_OBJ_DOOR,למצוא דרך כניסה אחורית
+MISSION_0_2_OBJ_REPORT,לדווח לרפי בקשר
+MISSION_0_2_OPT_ALL7,"לסמן את כל 7 השומרים, כולל זה שיושב בצל ליד הפח"
+MISSION_0_2_OPT_SHIFT,לראות החלפת משמרת של השומרים
+MISSION_0_2_HINT_STAIRS,לך למדרגות החירום של השיכון ברחוב 9
+MISSION_0_2_HINT_ROOF,טפס במדרגות החירום לגג
+MISSION_0_2_HINT_BINOCULARS,[E] קח מרפי את המשקפת
+MISSION_0_2_HINT_GUARDS,[B] משקפת · [T] סמן שומר: {done} מתוך {total}
+MISSION_0_2_HINT_DOOR,חפש דרך כניסה נוספת למחסן
+MISSION_0_2_HINT_REPORT,[Q] גלגל קשר – דווח לרפי
+MISSION_0_3_TITLE,הפריצה
+MISSION_0_3_PLACE,מחסן הכנופיה ברחוב 9
+MISSION_0_3_TIME,לילה בלבד
+MISSION_0_3_WEATHER,"לילה חשוך, בלי ירח"
+MISSION_0_3_SOURCE,"התצפית מ-0.2: השומרים מסומנים, והדלת האחורית נעולה במנעול ישן."
+MISSION_0_3_SUSPECTS,"שומרי המחסן – בלי נשק חם. אדי ״צ׳יפס״ וולש, מנהל המחסן, אולי בסביבה."
+MISSION_0_3_GEAR,"בלי נשק: תפיסה, השכבה ואזיקה שקטה. נעליים רכות."
+MISSION_0_3_TEAM,"רפי (מנעולים), מאיר ורעם (שומרים מוסתרים), באדי (הטנדר הישן)."
+MISSION_0_3_NOTE,״שקט מוחלט. אם ארגז נופל – כולם שומעים.״
+MISSION_0_3_UNLOCK,0.4 התחנה חוזרת לחיים
+MISSION_0_3_OBJ_ARRIVE,להגיע ברגל לדלת האחורית
+MISSION_0_3_OBJ_ORDERS,לתת פקודות לשותפים בקשר
+MISSION_0_3_OBJ_ENTER,להיכנס למחסן
+MISSION_0_3_OBJ_GUARDS,לנטרל בשקט את השומרים בפנים
+MISSION_0_3_OBJ_GEAR,למצוא את ציוד התחנה
+MISSION_0_3_OBJ_LOAD,להעמיס את הציוד לטנדר של באדי
+MISSION_0_3_OPT_UNSEEN,לא להיחשף אף פעם
+MISSION_0_3_OPT_LIST,למצוא את ״רשימת המשלוחים״
+MISSION_0_3_HINT_ARRIVE,הגע ברגל עם רפי ומאיר לדלת האחורית – [Ctrl] התגנבות
+MISSION_0_3_HINT_ORDER_MEIR,[Q] גלגל קשר: מאיר – חכה לסימן
+MISSION_0_3_HINT_ORDER_RAFI,[Q] גלגל קשר: רפי – פתח את המנעול
+MISSION_0_3_HINT_LOCK,רפי פותח את המנעול...
+MISSION_0_3_HINT_GUARDS,"נטרל שומרים מאחור, בשקט: {done} מתוך {total} – [C] מחסה"
+MISSION_0_3_HINT_HIDDEN,רעם מצא שומר מוסתר – נטרל אותו
+MISSION_0_3_HINT_GEAR,מצא את ציוד התחנה: {done} מתוך {total}
+MISSION_0_3_HINT_LOAD,העמס את הציוד לטנדר של באדי
+MISSION_0_4_TITLE,התחנה חוזרת לחיים
+MISSION_0_4_PLACE,התחנה בפינת רחוב 4 ושדרת החירות
+MISSION_0_4_TIME,בוקר
+MISSION_0_4_WEATHER,בהיר
+MISSION_0_4_SOURCE,"הציוד שהוחזר מהמחסן ברחוב 9 (0.3), וקרן הפתיחה של העירייה בקופת התחנה."
+MISSION_0_4_SUSPECTS,אין. היום בונים את התחנה מחדש.
+MISSION_0_4_GEAR,"הטאבלט (לשונית תחנה), ארגז הכלים של באדי."
+MISSION_0_4_TEAM,"באדי (חשמל ומוסך), שלום (המוקד), רפי ומאיר."
+MISSION_0_4_NOTE,״כשהאורות יידלקו – כל הרובע יידע שחזרנו.״
+MISSION_0_4_UNLOCK,"פרק 1, העולם הפתוח, קריאות מוקד, פינת המוניטורים (4 מצלמות בחינם)"
+MISSION_0_4_OBJ_POWER,לתקן עם באדי את לוח החשמל
+MISSION_0_4_OBJ_ARMORY,לקנות את הנשקייה מקופת התחנה
+MISSION_0_4_OBJ_DISPATCH,להעלות את המוקד לאוויר
+MISSION_0_4_OBJ_LOCKER,להכניס את הציוד לארון
+MISSION_0_4_OBJ_MONITORS,לשבת מול קיר המסכים
+MISSION_0_4_OBJ_CRUISER,להתניע את הניידת הישנה ולקבל קריאה ראשונה
+MISSION_0_4_OPT_FAST,לענות לקריאת מוקד ראשונה תוך דקה מהפתיחה
+MISSION_0_4_HINT_BASEMENT,רד עם באדי למרתף
+MISSION_0_4_HINT_PANEL,[E] חבר את הכבלים בלוח החשמל
+MISSION_0_4_HINT_ARMORY,[Tab] טאבלט – קנה את הנשקייה בלשונית התחנה
+MISSION_0_4_HINT_DISPATCH,שלום מפעיל את המוקד
+MISSION_0_4_HINT_LOCKER,[E] הכנס את הציוד שהוחזר לארון
+MISSION_0_4_HINT_MONITORS,[E] שב מול קיר המסכים
+MISSION_0_4_HINT_CRUISER,[E] היכנס לניידת הישנה
+MISSION_0_4_HINT_CALL,[Y] קבל את קריאת המוקד הראשונה
+MISSION_1_1_TITLE,המוסך הנטוש
+MISSION_1_1_PLACE,"המוסך הנטוש ברחוב 11, בקצה הרובע הדרומי ליד כביש הטבעת"
+MISSION_1_1_TIME,לילה
+MISSION_1_1_WEATHER,"לח, ערפל קל"
+MISSION_1_1_SOURCE,תושב מרחוב 11 מדווח על רעש של מכונות בלילה.
+MISSION_1_1_SUSPECTS,שלושה מבוגרים שמפרקים רכב גנוב. אחד מהם ינסה לברוח ברכב.
+MISSION_1_1_GEAR,"מצלמת ראיות, פנס, הניידת הישנה."
+MISSION_1_1_TEAM,"רפי (חקירת זירה), מאיר ורעם, שלום (מוקד)."
+MISSION_1_1_NOTE,"״ילדים שבורחים – הביתה, לא רודפים אחריהם.״"
+MISSION_1_1_UNLOCK,1.2 הטיפ הראשון. המחברת השחורה היא הספר הראשון מתוך ארבעה.
+MISSION_1_1_OBJ_ARRIVE,להגיע למוסך הנטוש
+MISSION_1_1_OBJ_SCENE,להיכנס ולבדוק את הזירה
+MISSION_1_1_OBJ_ARREST,לעצור את שני החשודים במוסך
+MISSION_1_1_OBJ_CHASE,לעצור את הנהג שבורח
+MISSION_1_1_OBJ_NOTEBOOK,למצוא את מה שהם השאירו
+MISSION_1_1_OPT_CHASSIS,לצלם את מספר השלדה לפני שהחשוד מגרד אותו
+MISSION_1_1_HINT_ARRIVE,סע למוסך הנטוש ברחוב 11
+MISSION_1_1_HINT_INSIDE,היכנס למוסך
+MISSION_1_1_HINT_ARREST,עצור את החשודים במוסך: {done} מתוך {total}
+MISSION_1_1_HINT_CHASE,רדוף אחרי הרכב המפורק – הגלגל השמאלי מתנדנד
+MISSION_1_1_HINT_NOTEBOOK,חפש במוסך עם רפי
+MISSION_1_2_TITLE,הטיפ הראשון
+MISSION_1_2_PLACE,"פינת המוניטורים בתחנה, ואז המכולת של שאול ברחוב 3"
+MISSION_1_2_TIME,"יום חמישי, 16:00–18:00"
+MISSION_1_2_WEATHER,מעונן
+MISSION_1_2_SOURCE,"שאול, בעל המכולת ברחוב 3. השם שלו מופיע במחברת השחורה (ראיה מ-1.1). שלום ראה את הגובים במצלמת פינת המכולת ביום חמישי שעבר."
+MISSION_1_2_SUSPECTS,"שני גובים של כנופיית הנחש. אחד מהם – אדי ״צ׳יפס״ וולש, מנהל המחסן ברחוב 9 (ברח ב-0.3). השני גבוה, עם מעיל ירוק."
+MISSION_1_2_GEAR,"אזיקים, בגדים אזרחיים (בארון בחדר הצוות), ניידת לא מסומנת למאיר."
+MISSION_1_2_TEAM,"רפי (מצלמה, חלון ממול), מאיר ורעם (רכב, פינת רחוב 5), שלום (מול מסך המכולת בתחנה)."
+MISSION_1_2_NOTE,"״תזכור – בלי כסף ביד, אין תיק.״"
+MISSION_1_2_UNLOCK,"1.3, משימת שותף – רפי 1. שאול הופך למקור טיפים קבוע."
+MISSION_1_2_OBJ_ENTER,להיכנס למכולת בבגדים אזרחיים
+MISSION_1_2_OBJ_WAIT,לחכות למסירת הכסף
+MISSION_1_2_OBJ_ARREST,לעצור את אדי וולש
+MISSION_1_2_OBJ_MONEY,למסור את הכסף המסומן לרפי
+MISSION_1_2_OPT_PHOTO,לצלם את רגע מסירת הכסף במצלמת הראיות (Z)
+MISSION_1_2_HINT_MONITORS,שלום קורא לך – גש לפינת המוניטורים
+MISSION_1_2_HINT_CHAIR,[E] שב מול המסך של פינת המכולת
+MISSION_1_2_HINT_GROCERY,סע למכולת של שאול ברחוב 3
+MISSION_1_2_HINT_SHAUL,[E] דבר עם שאול במחסן האחורי
+MISSION_1_2_HINT_PLAN,מתכננים מארב
+MISSION_1_2_HINT_INSIDE,היכנס למכולת בבגדים אזרחיים וחכה
+MISSION_1_2_HINT_WAIT,חכה. שלום יודיע כשהם מתקרבים
+MISSION_1_2_HINT_MONEY,חכה שייקחו את הכסף המסומן – בלי כסף ביד אין תיק
+MISSION_1_2_HINT_ARREST,עצור את אדי וולש
+MISSION_1_2_HINT_ALLEY,השני בורח לסמטה – שלום מכוון אותך
+MISSION_1_2_HINT_RAFI,[E] מסור את הכסף המסומן לרפי
+MISSION_1_3_TITLE,המרגל הראשון
+MISSION_1_3_PLACE,מגרש הכדורסל ומועדון הנערים ליד התחנה
+MISSION_1_3_TIME,"יום, אחר הצהריים"
+MISSION_1_3_WEATHER,בהיר
+MISSION_1_3_SOURCE,"נועם, בן 11, מחכה ליד דלת התחנה ולא נכנס."
+MISSION_1_3_SUSPECTS,אין. הגובים רק משאירים אופנועים בחצר של השיכון.
+MISSION_1_3_GEAR,בלי מדים בולטים. הולכים ברגל.
+MISSION_1_3_TEAM,רק אתה. המאמן גבריאל מהמועדון מצטרף לשיחה.
+MISSION_1_3_NOTE,"״ילדים רק ביום, רק מרחוק, ותמיד הביתה לפני החושך.״"
+MISSION_1_3_UNLOCK,"דוחות המרגלים בטאבלט, מפת הסמטאות של נועם, משימות המרגלים, 1.4"
+MISSION_1_3_OBJ_MEET,לשמוע מה נועם רוצה לספר
+MISSION_1_3_OBJ_ESCORT,ללוות את נועם הביתה בדרך עוקפת
+MISSION_1_3_OBJ_FATHER,לדבר עם אבא של נועם
+MISSION_1_3_OPT_UNSEEN,להגיע בלי שאף אחד ברחוב יראה אתכם יחד
+MISSION_1_3_HINT_DOOR,נער מחכה ליד דלת התחנה
+MISSION_1_3_HINT_NOAM,[E] דבר עם נועם
+MISSION_1_3_HINT_GAVRIEL,המאמן גבריאל מצטרף
+MISSION_1_3_HINT_ESCORT,"לווה את נועם הביתה ברגל, בדרך עוקפת – לא בשדרה הראשית"
+MISSION_1_3_HINT_FATHER,[E] דבר עם אבא של נועם
+DLG_M01_STAFF_ROOM_1,"זה חדר הצוות. פעם היו פה עשרים שוטרים. עכשיו יש אותי, את רפי ואת רעם."
+DLG_M01_CELLS_1,תאי המעצר. ריקים כבר חמש־עשרה שנה. לפחות הם נקיים.
+DLG_M01_BUDDY_1,אתה הבן של שמעון? ברוך הבא. אני באדי.
+DLG_M01_BUDDY_2,"המוסך שלי, והניידת הזקנה שלי. היא עוד תיסע – תן לי זמן."
+DLG_M01_RAFI_1,רפי. אני עובר על התיקים הישנים.
+DLG_M01_RAFI_2,אבא שלך כתב פה הכל בכתב יד. כדאי שתקרא.
+DLG_M01_MEIR_1,מאיר! וזה רעם. הוא לא נושך – רק את הרעים.
+DLG_M01_MEIR_2,"בוא, אני אראה לך את ארון הנשק. תתכונן להפתעה."
+DLG_M01_LOCKER_1,ריק. רק אבק.
+DLG_M01_LOCKER_2,יש פה פתק: ״תודה – הנחש״.
+DLG_M01_LOCKER_3,הם לקחו לנו הכל. אפילו את האזיקים.
+DLG_M01_CALL_1,"נשר 1, כאן מוקד. גנב במכולת של שאול, רחוב 3! הוא בורח לכיוון מגרש הכדורסל. עבור."
+DLG_M01_CALL_2,"זה שלך, חדש. רוץ! אני מגיע אחריך."
+DLG_M01_CHASE_1,"נשר 1, כאן נשר 2. הוא קופץ מעל הגדר של המגרש. אל תאבד אותו."
+DLG_M01_CUFFS_1,"הבאתי אזיקים ישנים מהבית. ככה, לאט. לא צריך נשק בשביל זה."
+DLG_M01_WATER_YES_1,תודה... אתם בסדר.
+DLG_M01_WATER_YES_2,תקשיבו. המחסן ברחוב 9 – הוא מלא בדברים של המשטרה.
+DLG_M01_WATER_YES_3,רחוב 9. שמעתי.
+DLG_M01_WATER_NO_1,אני לא אומר כלום.
+DLG_M01_WATER_NO_2,בסדר. בתחנה יהיה לו זמן לחשוב.
+DLG_M01_OUTRO_1,"נשר 1, כאן מוקד. יום ראשון ומעצר ראשון. כל הכבוד. סוף."
+DLG_M02_INTRO_1,"נשר 1, כאן נשר 2. אני על הגג של השיכון מול המחסן ברחוב 9. תעלה במדרגות החירום. בשקט."
+DLG_M02_BINOCULARS_1,"קח. המשקפת הפרטית שלי. ישנה, אבל רואה רחוק."
+DLG_M02_BINOCULARS_2,"תספור את השומרים: כמה בכניסה, כמה על הגג, ומתי הם מתחלפים. סמן כל אחד."
+DLG_M02_BACK_DOOR_1,דלת אחורית עם מנעול ישן.
+DLG_M02_BACK_DOOR_2,את זה אני פותח.
+DLG_M02_REPORT_1,קיבלתי. רשמתי הכל. הלילה נכנסים.
+DLG_M02_OUTRO_1,"נשר 1, כאן מוקד. רפי אומר שעבדת יפה על הגג. תנוחו – הלילה מתחילים."
+DLG_M03_INTRO_1,"נשר 1, כאן נשר 3. אני ורעם מאחורי המחסן, רפי איתנו. הולכים ברגל, בלי אורות."
+DLG_M03_LOCK_1,"פתוח. תיכנס אחריי, לאט."
+DLG_M03_RAAM_1,רעם עוצר... הוא מריח מישהו מאחורי הארגזים.
+DLG_M03_RAAM_2,יש שם שומר שמסתתר. תיזהר.
+DLG_M03_GEAR_1,"אקדחים, אלות, אזיקים, אפודים, מכשירי קשר... זה הציוד שלנו!"
+DLG_M03_GEAR_2,"רגע. מה זה? מדבקות של המחסן של המטה הראשי, עם תאריך."
+DLG_M03_GEAR_3,זה אחרי שסגרו את התחנה.
+DLG_M03_GEAR_4,(מצלם את המדבקות ושותק)
+DLG_M03_LOAD_1,תעמיסו מהר. הטנדר הישן לא אוהב לחכות.
+DLG_M03_EDDIE_1,רכב מגיע! פנסים!
+DLG_M03_EDDIE_2,"זה אדי ״צ׳יפס״ וולש, מנהל המחסן. הוא ראה את הטנדר – הוא בורח."
+DLG_M03_EDDIE_3,לא רודפים. הטנדר עמוס.
+DLG_M03_EDDIE_4,רשמתי את הלוחית.
+DLG_M03_OUTRO_1,"נשר 1, כאן מוקד. הציוד חזר הביתה. מחר מדליקים את האורות. סוף."
+DLG_M04_INTRO_1,"בוא למרתף. אם נחבר את לוח החשמל, התחנה תתעורר."
+DLG_M04_LIGHTS_1,הנה! קומה ראשונה... שנייה... שלישית!
+DLG_M04_LIGHTS_2,תסתכל החוצה – השלט בחזית דולק.
+DLG_M04_DISPATCH_1,כאן מוקד טרומדוור. התחנה בשידור.
+DLG_M04_DISPATCH_2,"לכל היחידות: אחרי חמש־עשרה שנה, אנחנו חוזרים לעבודה."
+DLG_M04_LOCKER_1,הציוד בארון. מה שמונפק לך נקבע לפי הדרגה. אל תדאג – עוד תעלה.
+DLG_M04_MONITORS_1,"שב, נשר 1. זה קיר המסכים. ארבע מצלמות עובדות כבר עכשיו: כניסת התחנה, פינת המכולת של שאול, מגרש הכדורסל, ורחוב 9 ליד המחסן."
+DLG_M04_MONITORS_2,בוחרים מסך ומקרבים. מצלמות נוספות נקנה לפי שכונה.
+DLG_M04_CRUISER_1,הזקנה מתניעה! שמעת את המנוע? היא שלך. תשמור עליה.
+DLG_M04_FIRST_CALL_1,"נשר 1, כאן מוקד. קריאה ראשונה: רכב חוסם כניסה ברחוב 6. אתה לוקח? עבור."
+DLG_M04_OUTRO_1,"מוקד לכל היחידות: הרובע הדרומי, אנחנו כאן."
+DLG_M04_OUTRO_2,הנחש יודע שחזרנו. פרק 1 מתחיל.
+DLG_M11_INTRO_1,"נשר 1, כאן מוקד. תושב מרחוב 11 מדווח על רעש של מכונות בלילה, מהמוסך הנטוש ליד כביש הטבעת. תבדוק? עבור."
+DLG_M11_KIDS_1,ילדי גרפיטי! הם בורחים הביתה.
+DLG_M11_KIDS_2,תן להם ללכת. הם ילדים. נדבר עם גבריאל מהמועדון.
+DLG_M11_INSIDE_1,שלושה מבוגרים מפרקים רכב! משטרה!
+DLG_M11_INSIDE_2,המנוע של הרכב המפורק עוד חם. הם היו כאן לפני עשר דקות.
+DLG_M11_INSIDE_3,עקבות צמיגים טריים מובילים לסמטה.
+DLG_M11_CHASE_1,"נשר 1, כאן נשר 3. אחד בורח ברכב המפורק! הגלגל השמאלי שלו מתנדנד – הוא לא יגיע רחוק."
+DLG_M11_NOTEBOOK_1,תראה מה מצאתי. מחברת שחורה.
+DLG_M11_NOTEBOOK_2,"רשימה של חנויות ותשלומים. המכולת של שאול כאן, ועוד הרבה."
+DLG_M11_OUTRO_1,"נשר 1, כאן מוקד. שלושה עצורים ומחברת אחת. יום טוב לתחנה. סוף."
+DLG_M12_INTRO_1,"נשר 1, כאן מוקד. תבוא לפינת המוניטורים. יש לי משהו להראות לך."
+DLG_M12_MONITOR_1,"ביום חמישי שעבר, במצלמת פינת המכולת: שני גברים נכנסים לשאול ויוצאים אחרי דקה."
+DLG_M12_MONITOR_2,תסתכל על הראשון. זה אדי וולש – זה שברח לנו ליד המחסן.
+DLG_M12_SHAUL_1,"בוא, נדבר במחסן האחורי. בשקט."
+DLG_M12_SHAUL_2,כל חמישי הם באים לקחת ״דמי חסות״. מי שלא משלם – שוברים לו את החלון.
+DLG_M12_SHAUL_3,השם שלך מופיע במחברת השחורה. זה מאשר את הטיפ.
+DLG_M12_PLAN_1,"התוכנית: אתה בפנים, בבגדים רגילים. אני עם מצלמה בחלון ממול."
+DLG_M12_PLAN_2,"אני ורעם בניידת לא מסומנת, מעבר לפינה של רחוב 5."
+DLG_M12_PLAN_3,ואני מול המסך בתחנה. אגיד לכם כשהם מתקרבים.
+DLG_M12_PLAN_4,"וזכור: מחכים שהכסף המסומן יעבור ידיים. בלי כסף ביד, אין תיק."
+DLG_M12_COMING_1,"נשר 1, הם בפינה. שניים. אחד גבוה עם מעיל ירוק. עבור."
+DLG_M12_ALLEY_1,השני בורח לסמטה! הוא פונה שמאלה...
+DLG_M12_ALLEY_2,יצא מהתמונה. איבדתי אותו. לא נורא – את אדי יש לנו.
+DLG_M12_MONEY_1,הכסף המסומן אצלי. התיק נגד אדי וולש חזק.
+DLG_M12_OUTRO_1,"נשר 1, כאן מוקד. שאול התקשר. הוא אומר תודה – ושהוא יספר לנו כל מה שהוא שומע. סוף."
+DLG_M13_INTRO_1,"נשר 1, כאן מוקד. יש נער שעומד ליד דלת התחנה כבר רבע שעה ולא נכנס. אולי תצא אליו?"
+DLG_M13_NOAM_1,אתה השוטר החדש? אני נועם.
+DLG_M13_NOAM_2,הגובים משאירים אופנועים בחצר של השיכון. אני מכיר כל קיצור דרך פה.
+DLG_M13_GAVRIEL_1,נועם! הנה אתה.
+DLG_M13_GAVRIEL_2,"אני גבריאל, המאמן מהמועדון. אם הוא רוצה לעזור – רק בזהירות, ורק אחרי שנדבר עם אבא שלו."
+DLG_M13_ROUTE_1,"תלווה אותו הביתה ברגל, בדרך עוקפת. שאף אחד לא יקשר אותו לשוטרים."
+DLG_M13_FATHER_1,אז אתה השוטר.
+DLG_M13_FATHER_2,"אני מסכים, בתנאי אחד: רק ביום, רק מרחוק, ותמיד הביתה לפני החושך."
+DLG_M13_FATHER_3,"אני מבטיח, אבא."
+DLG_M13_OUTRO_1,"נשר 1, כאן נשר 2. מעכשיו יגיעו דוחות קצרים בטאבלט. נועם ישמור על עצמו – ואנחנו נשמור עליו."
+PLAYER_PROMPT_BRACKETS,[{key}] {action}
+PLAYER_ACTION_CUFF,לאזוק
+PLAYER_ACTION_TACKLE,הפלה
+PLAYER_ACTION_SHOUT,לצעוק
+PLAYER_ACTION_KNEEL,על הברכיים
+PLAYER_ACTION_USE,פעולה
+PLAYER_ACTION_SEARCH,לחפש
+PLAYER_ACTION_TALK,לדבר
+PLAYER_ACTION_FIRST_AID,עזרה ראשונה
+PLAYER_ACTION_INSTALL_CAMERA,להתקין מצלמה
+PLAYER_ACTION_REPAIR,לתקן
+PLAYER_ACTION_ENTER_VEHICLE,להיכנס לרכב
+PLAYER_ACTION_OPEN_DOOR,לפתוח דלת
+PLAYER_SHOUT_POLICE,משטרה! לא לזוז!
+PLAYER_SHOUT_KNEEL,על הברכיים!
+PLAYER_CALLSIGN,נשר 1
+PLAYER_NAME,סמל שגיא
+PLAYER_WOUNDED,נפצעת – מחכים לשותף
+PLAYER_TEST_HELP,"WASD – תנועה, Shift – ריצה, רווח – קפיצה וטיפוס, Ctrl – התכופפות, C – מחסה, V – החלפת כתף, G – צעקה, F – הפלה / אזיקה (החזקה), E – פעולה"
+RANK_NAME_1,צוער
+RANK_NAME_2,שוטר סיור
+RANK_NAME_3,שוטר בכיר
+RANK_NAME_4,רב-שוטר
+RANK_NAME_5,סמל
+RANK_NAME_6,סמל ראשון
+RANK_NAME_7,רב-סמל
+RANK_NAME_8,רב-סמל בכיר
+RANK_NAME_9,מפקח משנה
+RANK_NAME_10,מפקח
+RANK_NAME_11,מפקח בכיר
+RANK_NAME_12,פקד
+RANK_NAME_13,פקד בכיר
+RANK_NAME_14,רב-פקד
+RANK_NAME_15,סגן ניצב
+RANK_NAME_16,ניצב משנה
+RANK_NAME_17,ניצב
+RANK_NAME_18,ניצב בכיר
+RANK_NAME_19,סגן מפקד
+RANK_NAME_20,מפקד משטרת טרומדוור
+UNLOCK_PARTNERS,שני השותפים
+UNLOCK_HANDCUFFS,אזיקים
+UNLOCK_FLASHLIGHT,פנס
+UNLOCK_OLD_CRUISER,ניידת ישנה
+UNLOCK_VEST_1,אפוד מגן
+UNLOCK_SERVICE_PISTOL,אקדח שירות
+UNLOCK_TASER,טייזר
+UNLOCK_OFFICERS_1,שוטר ראשון נוסף
+UNLOCK_RADIO_UPGRADE,קשר משודרג
+UNLOCK_NEW_CRUISER,ניידת חדשה
+UNLOCK_OFFICERS_2,2 שוטרים נוספים
+UNLOCK_SPIKE_STRIP,מחסום דוקרנים
+UNLOCK_BINOCULARS,משקפת
+UNLOCK_MOTORCYCLE,אופנוע משטרה
+UNLOCK_K9_UNIT,יחידת כלבנים
+UNLOCK_OFFICERS_4,4 שוטרים נוספים
+UNLOCK_JEEP,ג׳יפ שטח
+UNLOCK_DRONE,רחפן תצפית
+UNLOCK_DETECTIVE_UNIT,יחידת בלשים
+UNLOCK_FORENSIC_LAB,מעבדה
+UNLOCK_CAMERA_ROOM,מצלמות ברחובות (חדר המצלמות)
+UNLOCK_POLICE_BOAT,סירת משטרה
+UNLOCK_MARINE_UNIT,צוות ימי
+UNLOCK_OFFICERS_6,6 שוטרים נוספים
+UNLOCK_ARMORED_CRUISER,ניידת משוריינת
+UNLOCK_SPECIAL_UNIT,יחידה מיוחדת
+UNLOCK_HELICOPTER,מסוק משטרה
+UNLOCK_CITY_INTEL,מערך מודיעין בכל העיר
+UNLOCK_DISTRICT_COMMAND,מחוז שלם בפיקודך
+UNLOCK_HEADQUARTERS,המטה הראשי וכל העיר
+SHOP_PLASTIC_CUFFS,אזיקוני פלסטיק
+SHOP_EVIDENCE_CAMERA,מצלמת ראיות
+SHOP_FORENSIC_KIT_BASIC,ערכת זיהוי פלילי בסיסית
+SHOP_BATON,אלה
+SHOP_FLASHLIGHT,פנס
+SHOP_HANDCUFFS,אזיקים
+SHOP_PEPPER_SPRAY,ספריי פלפל
+SHOP_TASER,טייזר
+SHOP_VEST_1,אפוד מגן רמה 1
+SHOP_SERVICE_PISTOL,אקדח שירות
+SHOP_RADIO_UPGRADE,קשר משודרג
+SHOP_BATTERING_RAM,איל ניפוץ
+SHOP_LOCKPICK_KIT,ערכת פריצת מנעולים
+SHOP_RUBBER_RIFLE,רובה כדורי גומי
+SHOP_SPIKE_STRIP,מחסום דוקרנים
+SHOP_BINOCULARS,משקפת משטרתית
+SHOP_VEST_2,אפוד מגן רמה 2
+SHOP_RIOT_SHIELD,מגן מהומות
+SHOP_SHOTGUN,רובה ציד משטרתי
+SHOP_DRONE,רחפן תצפית
+SHOP_FORENSIC_KIT_ADVANCED,ערכת זיהוי פלילי מתקדמת
+SHOP_SMOKE_GRENADE,רימון עשן
+SHOP_STUN_GRENADE,רימון הלם
+SHOP_VEST_3_HELMET,אפוד מגן רמה 3 וקסדה
+SHOP_SPECIAL_RIFLE,רובה יחידה מיוחדת
+SHOP_WEAPON_LIGHT,פנס מתחת לקנה
+SHOP_RED_DOT_SIGHT,כוונת אדומה לאקדח
+SHOP_EXTENDED_MAGAZINE,מחסנית מוגדלת
+SHOP_PISTOL_MAGAZINE,מחסנית אקדח
+SHOP_OLD_CRUISER_REPAIR,תיקון הניידת הישנה
+SHOP_NEW_CRUISER,ניידת חדשה
+SHOP_PRISONER_VAN,טנדר הסעת עצורים
+SHOP_MOTORCYCLE,אופנוע משטרה
+SHOP_K9_VEHICLE,ניידת כלבנים
+SHOP_JEEP,ג׳יפ שטח
+SHOP_PURSUIT_CRUISER,ניידת מרדפים
+SHOP_UNMARKED_CAR,רכב בלשים סמוי
+SHOP_POLICE_BOAT,סירת משטרה
+SHOP_ARMORED_CRUISER,ניידת משוריינת
+SHOP_COMMAND_VEHICLE,רכב פיקוד נייד
+SHOP_HELICOPTER,מסוק משטרה
+SHOP_MONITOR_CORNER,פינת המוניטורים
+SHOP_ARMORY,נשקייה
+SHOP_ARMORY_2,נשקייה – שלב ב׳
+SHOP_CELLS_1,תאי מעצר – הרחבה א׳
+SHOP_CELLS_2,תאי מעצר – הרחבה ב׳
+SHOP_GARAGE,מוסך התחנה
+SHOP_YOUTH_CLUB,שיפוץ בסיסי למועדון הנערים
+SHOP_SHOOTING_RANGE,מטווח
+SHOP_INTERROGATION_ROOM,חדר חקירות
+SHOP_DISPATCH_ROOM,מוקד וחדר קשר
+SHOP_GYM,"חדר כושר, מלתחות ומטבחון"
+SHOP_BRIEFING_ROOM,חדר תדריכים
+SHOP_PARKING_1,חניון מורחב
+SHOP_PARKING_2,חניון מורחב – שלב ב׳
+SHOP_CLINIC,מרפאת התחנה
+SHOP_DRIVING_TRACK,מסלול נהיגה בחצר האחורית
+SHOP_KENNEL,כלביה
+SHOP_DRONE_ROOM,חדר רחפנים
+SHOP_FORENSIC_LAB_ROOM,מעבדה לזיהוי פלילי
+SHOP_CAMERA_ROOM,חדר המצלמות
+SHOP_HARBOR_SUBSTATION,תחנת משנה ברציף הנמל
+SHOP_DISTRICT_SUBSTATION,תחנת משנה מחוזית
+SHOP_HELIPAD,מנחת מסוקים על הגג
+SHOP_SECURITY_CAMERA,מצלמת אבטחה
+SHOP_CAMERA_REPAIR,תיקון מצלמה
+SHOP_TOW,גרירה
+SHOP_OFFICER_RECRUIT,גיוס שוטר
+SHOP_HELICOPTER_MAINTENANCE,תחזוקת מסוק לשבוע
+SHOP_DAY_UNIFORM,מדי יום כחולים
+SHOP_RAINCOAT,מעיל גשם
+SHOP_SUNGLASSES,משקפי שמש
+SHOP_WINTER_UNIFORM,מדי חורף
+SHOP_NIGHT_PATROL_UNIFORM,מדי סיור לילה עם פסים מחזירי אור
+SHOP_DRESS_UNIFORM,מדי שרד לטקסים
+SHOP_MOTO_UNIFORM,מדי רוכב אופנוע
+SHOP_MARINE_UNIFORM,מדי צוות ימי
+SHOP_SPECIAL_UNIFORM,מדי יחידה מיוחדת
+SHOP_FIELD_BED,מיטת שדה בחדר האחורי בתחנה
+SHOP_STUDIO_APARTMENT,דירת חדר ברובע הדרומי
+SHOP_CITY_APARTMENT,"דירה בעיר, ליד הכיכר המרכזית"
+SHOP_HILL_HOUSE,בית על הגבעה עם נוף לים
+SHOP_OLD_SEDAN,סדאן משפחתית ישנה
+SHOP_WORK_PICKUP,טנדר עבודה
+SHOP_SPORTS_COUPE,קופה ספורט
+SHOP_BIG_SUV,רכב שטח גדול
+SHOP_CLASSIC_RESTORED,קלאסיקה משוחזרת משנות ה-60
+SHOP_TEAM_PIZZA,פיצה לכל המשמרת
+SHOP_TEAM_PASTRIES,ארגז מאפים לצוות
+DISTRICT_SOUTH_QUARTER,הרובע הדרומי
+DISTRICT_OLD_MARKET,השוק הישן
+DISTRICT_INDUSTRIAL,אזור התעשייה
+DISTRICT_HARBOR,הנמל
+DISTRICT_DOWNTOWN,מרכז העיר
+DISTRICT_HILL,שכונת הגבעה
+DISTRICT_OUTSKIRTS,השוליים
+CRIME_TIER_CONTROLLED,בשליטת הפשע
+CRIME_TIER_DANGEROUS,מסוכן
+CRIME_TIER_RECOVERING,מתאושש
+CRIME_TIER_ALMOST_CLEAN,כמעט נקי
+CRIME_TIER_CLEAN,נקי
+TRUST_TIER_SUSPICIOUS,חשדנים
+TRUST_TIER_CAREFUL,זהירים
+TRUST_TIER_COOPERATIVE,משתפים פעולה
+TRUST_TIER_WITH_YOU,איתך
+WALLET_STATION,קופת התחנה
+WALLET_PERSONAL,כסף אישי
+GRADE_EXCELLENT,מצטיין
+GRADE_VERY_GOOD,טוב מאוד
+GRADE_GOOD,טוב
+GRADE_PASS,עבר
+PURCHASE_FAIL_UNKNOWN_ITEM,הפריט לא נמצא
+PURCHASE_FAIL_RANK_TOO_LOW,נדרשת דרגה גבוהה יותר
+PURCHASE_FAIL_MISSION_REQUIRED,ייפתח בהמשך הסיפור
+PURCHASE_FAIL_ITEM_REQUIRED,צריך לקנות קודם את השלב הקודם
+PURCHASE_FAIL_ALREADY_OWNED,כבר יש לך את זה
+PURCHASE_FAIL_MAX_COUNT,הגעת למספר המרבי
+PURCHASE_FAIL_NOT_ENOUGH_MONEY,אין מספיק כסף
+PURCHASE_FAIL_STATION_FROZEN,קופת התחנה מוקפאת כרגע
+SAVE_DONE,המשחק נשמר
+SAVE_FAILED,השמירה נכשלה
+LOAD_FAILED,הטעינה נכשלה
+LOAD_BACKUP_USED,"קובץ השמירה נפגם, נטען הגיבוי"
+SAVE_SLOT_AUTO,שמירה אוטומטית
+SAVE_SLOT_N,חריץ {slot}
+SAVE_SLOT_EMPTY,ריק
+SAVE_NEWER_VERSION,השמירה נוצרה בגרסה חדשה יותר של המשחק
+TOOLS_MENU_SUBTITLE,בדיקת חומרה – שלב 0
+TOOLS_MENU_VOICE_TEST,בדיקת קול
+TOOLS_MENU_HINT_KEYBOARD,חיצים – בחירה · Enter – אישור
+TOOLS_MENU_HINT_PAD,לחצני הכיוון או הסטיק – בחירה · A – אישור
+TOOLS_KEY_TAB_F1,Tab / F1
+TOOLS_HUD_DRAW_CALLS,קריאות ציור: {count}
+TOOLS_HUD_PRIMITIVES,משולשים: {count}
+TOOLS_HUD_RAM,זיכרון: {mb} MB
+TOOLS_HUD_VRAM,זיכרון כרטיס מסך: {mb} MB
+TOOLS_HUD_CORNER,FPS {fps} · קריאות ציור {calls}
+TOOLS_CAMERA_NAME_STAGE0,רחוב 4 – הצומת
+TOOLS_CAMERA_REC,REC
+TOOLS_CAMERA_CLOCK,יום {day} · {time}
+TOOLS_BENCH_WARMUP,מתכונן...
+TOOLS_BENCH_PRIMITIVES,משולשים בפריים
+TOOLS_BENCH_WEAK_MACHINE,גם ברמה הנמוכה המחשב לא הגיע ל-30 FPS. כדאי לנסות רמה נמוכה עם קנה מידה 60%.
+TOOLS_REPORT_LINE,{label}: {value}
+TOOLS_REPORT_SAVE,שמירה לקובץ
+TOOLS_REPORT_SECTION_SYSTEM,המחשב
+TOOLS_REPORT_SECTION_RESULTS,תוצאות הבדיקה
+TOOLS_REPORT_SECTION_VOICE,בדיקת קול
+TOOLS_REPORT_VOICE_NOT_RUN,בדיקת הקול עוד לא הופעלה במחשב הזה
+TOOLS_REPORT_VOICE_DIR,תיקיית הקולות
+TOOLS_REPORT_CPU_VALUE,{name} · {count} ליבות
+TOOLS_REPORT_RAM_VALUE,{total} GB (פנוי {available} GB)
+TOOLS_REPORT_SCREEN_VALUE,מסך {screen} · חלון {window}
+TOOLS_REPORT_ENGINE,גרסת המנוע
+TOOLS_REPORT_SECONDS,{seconds} שניות
+TOOLS_REPORT_AVG_MAX,ממוצע {avg} · שיא {max}
+TOOLS_REPORT_FRAMES,פריימים שנמדדו
+TOOLS_VOICE_SENTENCE,המשפט לבדיקה: {text}
+TOOLS_VOICE_READY_TO_CREATE,הרשימות מוכנות. אפשר ללחוץ ״ליצור משפט״.
+TOOLS_VOICE_TRY_ALT_HINT,אפשר לנסות את הכפתור ״לנסות דרך חלופית״.
+TOOLS_VOICE_NOT_WINDOWS_DETAIL,"המחשב הזה הוא {os}. הקול העברי נוצר בעזרת הקולות של ווינדוס, ולכן הבדיקה עובדת רק בווינדוס. המשחק עובד גם בלי קול, עם כתוביות."
+TOOLS_VOICE_WINDOWS_ONLY,הרשימה מופיעה רק בווינדוס
+CAR_DOOR_TEXT,משטרת טרומדוור
+CAR_SIREN_OFF,סירנה כבויה
+CAR_SIREN_LIGHTS,אורות בלבד
+CAR_SIREN_WAIL,יבבה
+CAR_SIREN_YELP,יאפ
+CAR_SIREN_HILO,היי-לו
+CAR_SIREN_RUMBLER,רועם
+CAR_SPEED_FORMAT,{speed} קמ״ש
+CAR_GEAR_FORMAT,הילוך {gear}
+CAR_GEAR_REVERSE,הילוך אחורי
+CAR_TEST_TITLE,בדיקת ניידת
+CAR_TEST_HELP,W/S – גז ובלם · A/D – הגה · רווח – בלם יד · F – סירנה · R – צליל · H – צופר (החזקה: צופר אוויר) · C – מצלמה · N – יום/לילה
+CAR_TEST_DAY,יום
+CAR_TEST_NIGHT,לילה
+WORLD_SIGN_LIBERTY_AVE,שדרת החירות
+WORLD_SIGN_POLICE_STATION,משטרת טרומדוור
+WORLD_SHOP_DINER,דיינר
+WORLD_SHOP_BARBER,מספרה
+WORLD_SHOP_HARDWARE,כלי עבודה
+WORLD_SHOP_LAUNDRY,מכבסה
+WORLD_SHOP_SHOES,נעליים
+WORLD_SHOP_BOOKS,ספרים
+WORLD_SHOP_PRODUCE,פירות וירקות
+WORLD_SHOP_WATCHES,תיקון שעונים
+WORLD_SHOP_ELECTRIC,מוצרי חשמל
+WORLD_SHOP_BAKERY,מאפייה
+WORLD_SHOP_TAILOR,חייט
+WORLD_SHOP_PHARMACY,בית מרקחת
+WORLD_SHOP_GARAGE,מוסך

@@ -1,0 +1,20 @@
+keys,he
+PLAYER_PROMPT_BRACKETS,[{key}] {action}
+PLAYER_ACTION_CUFF,לאזוק
+PLAYER_ACTION_TACKLE,הפלה
+PLAYER_ACTION_SHOUT,לצעוק
+PLAYER_ACTION_KNEEL,על הברכיים
+PLAYER_ACTION_USE,פעולה
+PLAYER_ACTION_SEARCH,לחפש
+PLAYER_ACTION_TALK,לדבר
+PLAYER_ACTION_FIRST_AID,עזרה ראשונה
+PLAYER_ACTION_INSTALL_CAMERA,להתקין מצלמה
+PLAYER_ACTION_REPAIR,לתקן
+PLAYER_ACTION_ENTER_VEHICLE,להיכנס לרכב
+PLAYER_ACTION_OPEN_DOOR,לפתוח דלת
+PLAYER_SHOUT_POLICE,משטרה! לא לזוז!
+PLAYER_SHOUT_KNEEL,על הברכיים!
+PLAYER_CALLSIGN,נשר 1
+PLAYER_NAME,סמל שגיא
+PLAYER_WOUNDED,נפצעת – מחכים לשותף
+PLAYER_TEST_HELP,"WASD – תנועה, Shift – ריצה, רווח – קפיצה וטיפוס, Ctrl – התכופפות, C – מחסה, V – החלפת כתף, G – צעקה, F – הפלה / אזיקה (החזקה), E – פעולה"

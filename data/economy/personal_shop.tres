@@ -1,0 +1,185 @@
+[gd_resource type="Resource" script_class="PriceTable" format=3]
+
+[ext_resource type="Script" path="res://data/economy/shop_item_data.gd" id="1_t1bo6"]
+[ext_resource type="Script" path="res://data/economy/price_table.gd" id="2_8mghj"]
+
+[sub_resource type="Resource" id="Resource_t1bo6"]
+script = ExtResource("1_t1bo6")
+item_id = &"day_uniform"
+name_key = "SHOP_DAY_UNIFORM"
+category = &"uniform"
+wallet = &"personal"
+given = true
+
+[sub_resource type="Resource" id="Resource_8mghj"]
+script = ExtResource("1_t1bo6")
+item_id = &"raincoat"
+name_key = "SHOP_RAINCOAT"
+category = &"uniform"
+wallet = &"personal"
+price = 150
+
+[sub_resource type="Resource" id="Resource_pfkxv"]
+script = ExtResource("1_t1bo6")
+item_id = &"sunglasses"
+name_key = "SHOP_SUNGLASSES"
+category = &"uniform"
+wallet = &"personal"
+price = 90
+
+[sub_resource type="Resource" id="Resource_s63o4"]
+script = ExtResource("1_t1bo6")
+item_id = &"winter_uniform"
+name_key = "SHOP_WINTER_UNIFORM"
+category = &"uniform"
+wallet = &"personal"
+price = 250
+rank_required = 3
+
+[sub_resource type="Resource" id="Resource_0vg76"]
+script = ExtResource("1_t1bo6")
+item_id = &"night_patrol_uniform"
+name_key = "SHOP_NIGHT_PATROL_UNIFORM"
+category = &"uniform"
+wallet = &"personal"
+price = 300
+rank_required = 4
+
+[sub_resource type="Resource" id="Resource_cw4v3"]
+script = ExtResource("1_t1bo6")
+item_id = &"dress_uniform"
+name_key = "SHOP_DRESS_UNIFORM"
+category = &"uniform"
+wallet = &"personal"
+price = 600
+rank_required = 5
+
+[sub_resource type="Resource" id="Resource_cldib"]
+script = ExtResource("1_t1bo6")
+item_id = &"moto_uniform"
+name_key = "SHOP_MOTO_UNIFORM"
+category = &"uniform"
+wallet = &"personal"
+price = 450
+rank_required = 7
+
+[sub_resource type="Resource" id="Resource_5om1r"]
+script = ExtResource("1_t1bo6")
+item_id = &"marine_uniform"
+name_key = "SHOP_MARINE_UNIFORM"
+category = &"uniform"
+wallet = &"personal"
+price = 500
+rank_required = 14
+
+[sub_resource type="Resource" id="Resource_j3d88"]
+script = ExtResource("1_t1bo6")
+item_id = &"special_uniform"
+name_key = "SHOP_SPECIAL_UNIFORM"
+category = &"uniform"
+wallet = &"personal"
+price = 800
+rank_required = 16
+
+[sub_resource type="Resource" id="Resource_lfdmy"]
+script = ExtResource("1_t1bo6")
+item_id = &"field_bed"
+name_key = "SHOP_FIELD_BED"
+category = &"housing"
+wallet = &"personal"
+given = true
+
+[sub_resource type="Resource" id="Resource_nacti"]
+script = ExtResource("1_t1bo6")
+item_id = &"studio_apartment"
+name_key = "SHOP_STUDIO_APARTMENT"
+category = &"housing"
+wallet = &"personal"
+price = 6000
+rank_required = 3
+
+[sub_resource type="Resource" id="Resource_whsnu"]
+script = ExtResource("1_t1bo6")
+item_id = &"city_apartment"
+name_key = "SHOP_CITY_APARTMENT"
+category = &"housing"
+wallet = &"personal"
+price = 18000
+rank_required = 9
+
+[sub_resource type="Resource" id="Resource_cjot5"]
+script = ExtResource("1_t1bo6")
+item_id = &"hill_house"
+name_key = "SHOP_HILL_HOUSE"
+category = &"housing"
+wallet = &"personal"
+price = 75000
+rank_required = 15
+required_mission = &"m_4_10"
+
+[sub_resource type="Resource" id="Resource_cdopt"]
+script = ExtResource("1_t1bo6")
+item_id = &"old_sedan"
+name_key = "SHOP_OLD_SEDAN"
+category = &"private_car"
+wallet = &"personal"
+price = 3000
+
+[sub_resource type="Resource" id="Resource_6hx4i"]
+script = ExtResource("1_t1bo6")
+item_id = &"work_pickup"
+name_key = "SHOP_WORK_PICKUP"
+category = &"private_car"
+wallet = &"personal"
+price = 7000
+rank_required = 3
+
+[sub_resource type="Resource" id="Resource_nf48i"]
+script = ExtResource("1_t1bo6")
+item_id = &"sports_coupe"
+name_key = "SHOP_SPORTS_COUPE"
+category = &"private_car"
+wallet = &"personal"
+price = 22000
+rank_required = 9
+
+[sub_resource type="Resource" id="Resource_8ypnq"]
+script = ExtResource("1_t1bo6")
+item_id = &"big_suv"
+name_key = "SHOP_BIG_SUV"
+category = &"private_car"
+wallet = &"personal"
+price = 30000
+rank_required = 12
+
+[sub_resource type="Resource" id="Resource_slfal"]
+script = ExtResource("1_t1bo6")
+item_id = &"classic_restored"
+name_key = "SHOP_CLASSIC_RESTORED"
+category = &"private_car"
+wallet = &"personal"
+price = 40000
+rank_required = 15
+
+[sub_resource type="Resource" id="Resource_sclo0"]
+script = ExtResource("1_t1bo6")
+item_id = &"team_pizza"
+name_key = "SHOP_TEAM_PIZZA"
+category = &"treat"
+wallet = &"personal"
+price = 120
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_x5uyf"]
+script = ExtResource("1_t1bo6")
+item_id = &"team_pastries"
+name_key = "SHOP_TEAM_PASTRIES"
+category = &"treat"
+wallet = &"personal"
+price = 80
+repeatable = true
+
+[resource]
+script = ExtResource("2_8mghj")
+table_id = &"personal_shop"
+items = Array[ExtResource("1_t1bo6")]([SubResource("Resource_t1bo6"), SubResource("Resource_8mghj"), SubResource("Resource_pfkxv"), SubResource("Resource_s63o4"), SubResource("Resource_0vg76"), SubResource("Resource_cw4v3"), SubResource("Resource_cldib"), SubResource("Resource_5om1r"), SubResource("Resource_j3d88"), SubResource("Resource_lfdmy"), SubResource("Resource_nacti"), SubResource("Resource_whsnu"), SubResource("Resource_cjot5"), SubResource("Resource_cdopt"), SubResource("Resource_6hx4i"), SubResource("Resource_nf48i"), SubResource("Resource_8ypnq"), SubResource("Resource_slfal"), SubResource("Resource_sclo0"), SubResource("Resource_x5uyf")])

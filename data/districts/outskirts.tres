@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DistrictData" format=3]
+
+[ext_resource type="Script" path="res://data/districts/district_data.gd" id="1_gvp7c"]
+
+[resource]
+script = ExtResource("1_gvp7c")
+index = 6
+district_id = &"outskirts"
+name_key = "DISTRICT_OUTSKIRTS"
+start_crime = 90.0
+start_trust = 10.0
+boss_id = &"shadow"
+opens_in_chapter = 5

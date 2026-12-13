@@ -1,0 +1,178 @@
+keys,he
+RANK_NAME_1,צוער
+RANK_NAME_2,שוטר סיור
+RANK_NAME_3,שוטר בכיר
+RANK_NAME_4,רב-שוטר
+RANK_NAME_5,סמל
+RANK_NAME_6,סמל ראשון
+RANK_NAME_7,רב-סמל
+RANK_NAME_8,רב-סמל בכיר
+RANK_NAME_9,מפקח משנה
+RANK_NAME_10,מפקח
+RANK_NAME_11,מפקח בכיר
+RANK_NAME_12,פקד
+RANK_NAME_13,פקד בכיר
+RANK_NAME_14,רב-פקד
+RANK_NAME_15,סגן ניצב
+RANK_NAME_16,ניצב משנה
+RANK_NAME_17,ניצב
+RANK_NAME_18,ניצב בכיר
+RANK_NAME_19,סגן מפקד
+RANK_NAME_20,מפקד משטרת טרומדוור
+UNLOCK_PARTNERS,שני השותפים
+UNLOCK_HANDCUFFS,אזיקים
+UNLOCK_FLASHLIGHT,פנס
+UNLOCK_OLD_CRUISER,ניידת ישנה
+UNLOCK_VEST_1,אפוד מגן
+UNLOCK_SERVICE_PISTOL,אקדח שירות
+UNLOCK_TASER,טייזר
+UNLOCK_OFFICERS_1,שוטר ראשון נוסף
+UNLOCK_RADIO_UPGRADE,קשר משודרג
+UNLOCK_NEW_CRUISER,ניידת חדשה
+UNLOCK_OFFICERS_2,2 שוטרים נוספים
+UNLOCK_SPIKE_STRIP,מחסום דוקרנים
+UNLOCK_BINOCULARS,משקפת
+UNLOCK_MOTORCYCLE,אופנוע משטרה
+UNLOCK_K9_UNIT,יחידת כלבנים
+UNLOCK_OFFICERS_4,4 שוטרים נוספים
+UNLOCK_JEEP,ג׳יפ שטח
+UNLOCK_DRONE,רחפן תצפית
+UNLOCK_DETECTIVE_UNIT,יחידת בלשים
+UNLOCK_FORENSIC_LAB,מעבדה
+UNLOCK_CAMERA_ROOM,מצלמות ברחובות (חדר המצלמות)
+UNLOCK_POLICE_BOAT,סירת משטרה
+UNLOCK_MARINE_UNIT,צוות ימי
+UNLOCK_OFFICERS_6,6 שוטרים נוספים
+UNLOCK_ARMORED_CRUISER,ניידת משוריינת
+UNLOCK_SPECIAL_UNIT,יחידה מיוחדת
+UNLOCK_HELICOPTER,מסוק משטרה
+UNLOCK_CITY_INTEL,מערך מודיעין בכל העיר
+UNLOCK_DISTRICT_COMMAND,מחוז שלם בפיקודך
+UNLOCK_HEADQUARTERS,המטה הראשי וכל העיר
+SHOP_PLASTIC_CUFFS,אזיקוני פלסטיק
+SHOP_EVIDENCE_CAMERA,מצלמת ראיות
+SHOP_FORENSIC_KIT_BASIC,ערכת זיהוי פלילי בסיסית
+SHOP_BATON,אלה
+SHOP_FLASHLIGHT,פנס
+SHOP_HANDCUFFS,אזיקים
+SHOP_PEPPER_SPRAY,ספריי פלפל
+SHOP_TASER,טייזר
+SHOP_VEST_1,אפוד מגן רמה 1
+SHOP_SERVICE_PISTOL,אקדח שירות
+SHOP_RADIO_UPGRADE,קשר משודרג
+SHOP_BATTERING_RAM,איל ניפוץ
+SHOP_LOCKPICK_KIT,ערכת פריצת מנעולים
+SHOP_RUBBER_RIFLE,רובה כדורי גומי
+SHOP_SPIKE_STRIP,מחסום דוקרנים
+SHOP_BINOCULARS,משקפת משטרתית
+SHOP_VEST_2,אפוד מגן רמה 2
+SHOP_RIOT_SHIELD,מגן מהומות
+SHOP_SHOTGUN,רובה ציד משטרתי
+SHOP_DRONE,רחפן תצפית
+SHOP_FORENSIC_KIT_ADVANCED,ערכת זיהוי פלילי מתקדמת
+SHOP_SMOKE_GRENADE,רימון עשן
+SHOP_STUN_GRENADE,רימון הלם
+SHOP_VEST_3_HELMET,אפוד מגן רמה 3 וקסדה
+SHOP_SPECIAL_RIFLE,רובה יחידה מיוחדת
+SHOP_WEAPON_LIGHT,פנס מתחת לקנה
+SHOP_RED_DOT_SIGHT,כוונת אדומה לאקדח
+SHOP_EXTENDED_MAGAZINE,מחסנית מוגדלת
+SHOP_PISTOL_MAGAZINE,מחסנית אקדח
+SHOP_OLD_CRUISER_REPAIR,תיקון הניידת הישנה
+SHOP_NEW_CRUISER,ניידת חדשה
+SHOP_PRISONER_VAN,טנדר הסעת עצורים
+SHOP_MOTORCYCLE,אופנוע משטרה
+SHOP_K9_VEHICLE,ניידת כלבנים
+SHOP_JEEP,ג׳יפ שטח
+SHOP_PURSUIT_CRUISER,ניידת מרדפים
+SHOP_UNMARKED_CAR,רכב בלשים סמוי
+SHOP_POLICE_BOAT,סירת משטרה
+SHOP_ARMORED_CRUISER,ניידת משוריינת
+SHOP_COMMAND_VEHICLE,רכב פיקוד נייד
+SHOP_HELICOPTER,מסוק משטרה
+SHOP_MONITOR_CORNER,פינת המוניטורים
+SHOP_ARMORY,נשקייה
+SHOP_ARMORY_2,נשקייה – שלב ב׳
+SHOP_CELLS_1,תאי מעצר – הרחבה א׳
+SHOP_CELLS_2,תאי מעצר – הרחבה ב׳
+SHOP_GARAGE,מוסך התחנה
+SHOP_YOUTH_CLUB,שיפוץ בסיסי למועדון הנערים
+SHOP_SHOOTING_RANGE,מטווח
+SHOP_INTERROGATION_ROOM,חדר חקירות
+SHOP_DISPATCH_ROOM,מוקד וחדר קשר
+SHOP_GYM,"חדר כושר, מלתחות ומטבחון"
+SHOP_BRIEFING_ROOM,חדר תדריכים
+SHOP_PARKING_1,חניון מורחב
+SHOP_PARKING_2,חניון מורחב – שלב ב׳
+SHOP_CLINIC,מרפאת התחנה
+SHOP_DRIVING_TRACK,מסלול נהיגה בחצר האחורית
+SHOP_KENNEL,כלביה
+SHOP_DRONE_ROOM,חדר רחפנים
+SHOP_FORENSIC_LAB_ROOM,מעבדה לזיהוי פלילי
+SHOP_CAMERA_ROOM,חדר המצלמות
+SHOP_HARBOR_SUBSTATION,תחנת משנה ברציף הנמל
+SHOP_DISTRICT_SUBSTATION,תחנת משנה מחוזית
+SHOP_HELIPAD,מנחת מסוקים על הגג
+SHOP_SECURITY_CAMERA,מצלמת אבטחה
+SHOP_CAMERA_REPAIR,תיקון מצלמה
+SHOP_TOW,גרירה
+SHOP_OFFICER_RECRUIT,גיוס שוטר
+SHOP_HELICOPTER_MAINTENANCE,תחזוקת מסוק לשבוע
+SHOP_DAY_UNIFORM,מדי יום כחולים
+SHOP_RAINCOAT,מעיל גשם
+SHOP_SUNGLASSES,משקפי שמש
+SHOP_WINTER_UNIFORM,מדי חורף
+SHOP_NIGHT_PATROL_UNIFORM,מדי סיור לילה עם פסים מחזירי אור
+SHOP_DRESS_UNIFORM,מדי שרד לטקסים
+SHOP_MOTO_UNIFORM,מדי רוכב אופנוע
+SHOP_MARINE_UNIFORM,מדי צוות ימי
+SHOP_SPECIAL_UNIFORM,מדי יחידה מיוחדת
+SHOP_FIELD_BED,מיטת שדה בחדר האחורי בתחנה
+SHOP_STUDIO_APARTMENT,דירת חדר ברובע הדרומי
+SHOP_CITY_APARTMENT,"דירה בעיר, ליד הכיכר המרכזית"
+SHOP_HILL_HOUSE,בית על הגבעה עם נוף לים
+SHOP_OLD_SEDAN,סדאן משפחתית ישנה
+SHOP_WORK_PICKUP,טנדר עבודה
+SHOP_SPORTS_COUPE,קופה ספורט
+SHOP_BIG_SUV,רכב שטח גדול
+SHOP_CLASSIC_RESTORED,קלאסיקה משוחזרת משנות ה-60
+SHOP_TEAM_PIZZA,פיצה לכל המשמרת
+SHOP_TEAM_PASTRIES,ארגז מאפים לצוות
+DISTRICT_SOUTH_QUARTER,הרובע הדרומי
+DISTRICT_OLD_MARKET,השוק הישן
+DISTRICT_INDUSTRIAL,אזור התעשייה
+DISTRICT_HARBOR,הנמל
+DISTRICT_DOWNTOWN,מרכז העיר
+DISTRICT_HILL,שכונת הגבעה
+DISTRICT_OUTSKIRTS,השוליים
+CRIME_TIER_CONTROLLED,בשליטת הפשע
+CRIME_TIER_DANGEROUS,מסוכן
+CRIME_TIER_RECOVERING,מתאושש
+CRIME_TIER_ALMOST_CLEAN,כמעט נקי
+CRIME_TIER_CLEAN,נקי
+TRUST_TIER_SUSPICIOUS,חשדנים
+TRUST_TIER_CAREFUL,זהירים
+TRUST_TIER_COOPERATIVE,משתפים פעולה
+TRUST_TIER_WITH_YOU,איתך
+WALLET_STATION,קופת התחנה
+WALLET_PERSONAL,כסף אישי
+GRADE_EXCELLENT,מצטיין
+GRADE_VERY_GOOD,טוב מאוד
+GRADE_GOOD,טוב
+GRADE_PASS,עבר
+PURCHASE_FAIL_UNKNOWN_ITEM,הפריט לא נמצא
+PURCHASE_FAIL_RANK_TOO_LOW,נדרשת דרגה גבוהה יותר
+PURCHASE_FAIL_MISSION_REQUIRED,ייפתח בהמשך הסיפור
+PURCHASE_FAIL_ITEM_REQUIRED,צריך לקנות קודם את השלב הקודם
+PURCHASE_FAIL_ALREADY_OWNED,כבר יש לך את זה
+PURCHASE_FAIL_MAX_COUNT,הגעת למספר המרבי
+PURCHASE_FAIL_NOT_ENOUGH_MONEY,אין מספיק כסף
+PURCHASE_FAIL_STATION_FROZEN,קופת התחנה מוקפאת כרגע
+SAVE_DONE,המשחק נשמר
+SAVE_FAILED,השמירה נכשלה
+LOAD_FAILED,הטעינה נכשלה
+LOAD_BACKUP_USED,"קובץ השמירה נפגם, נטען הגיבוי"
+SAVE_SLOT_AUTO,שמירה אוטומטית
+SAVE_SLOT_N,חריץ {slot}
+SAVE_SLOT_EMPTY,ריק
+SAVE_NEWER_VERSION,השמירה נוצרה בגרסה חדשה יותר של המשחק

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DistrictData" format=3]
+
+[ext_resource type="Script" path="res://data/districts/district_data.gd" id="1_v1fgd"]
+
+[resource]
+script = ExtResource("1_v1fgd")
+index = 4
+district_id = &"downtown"
+name_key = "DISTRICT_DOWNTOWN"
+start_crime = 60.0
+start_trust = 40.0
+boss_id = &"fox"
+opens_in_chapter = 4

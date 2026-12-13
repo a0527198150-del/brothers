@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="PriceTable" format=3]
+
+[ext_resource type="Script" path="res://data/economy/shop_item_data.gd" id="1_158ve"]
+[ext_resource type="Script" path="res://data/economy/price_table.gd" id="2_726h8"]
+
+[sub_resource type="Resource" id="Resource_158ve"]
+script = ExtResource("1_158ve")
+item_id = &"security_camera"
+name_key = "SHOP_SECURITY_CAMERA"
+category = &"service"
+price = 1000
+required_item = &"monitor_corner"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_726h8"]
+script = ExtResource("1_158ve")
+item_id = &"camera_repair"
+name_key = "SHOP_CAMERA_REPAIR"
+category = &"service"
+price = 200
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_b7gjs"]
+script = ExtResource("1_158ve")
+item_id = &"tow"
+name_key = "SHOP_TOW"
+category = &"service"
+price = 150
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_0nilo"]
+script = ExtResource("1_158ve")
+item_id = &"officer_recruit"
+name_key = "SHOP_OFFICER_RECRUIT"
+category = &"service"
+price = 2000
+rank_required = 4
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_aofeq"]
+script = ExtResource("1_158ve")
+item_id = &"helicopter_maintenance"
+name_key = "SHOP_HELICOPTER_MAINTENANCE"
+category = &"service"
+price = 1500
+rank_required = 17
+repeatable = true
+
+[resource]
+script = ExtResource("2_726h8")
+table_id = &"services"
+items = Array[ExtResource("1_158ve")]([SubResource("Resource_158ve"), SubResource("Resource_726h8"), SubResource("Resource_b7gjs"), SubResource("Resource_0nilo"), SubResource("Resource_aofeq")])

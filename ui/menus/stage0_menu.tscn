@@ -13,6 +13,7 @@ grow_vertical = 2
 script = ExtResource("1_menu")
 
 [node name="Background" type="ColorRect" parent="."]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,7 +21,30 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.039, 0.059, 0.11, 1)
+color = Color(0.106, 0.165, 0.29, 1)
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 6.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="TopBarRed" type="ColorRect" parent="TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+color = Color(0.784, 0.063, 0.18, 1)
+
+[node name="TopBarBlue" type="ColorRect" parent="TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+color = Color(0.122, 0.373, 0.839, 1)
 
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -30,57 +54,98 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Column" type="VBoxContainer" parent="Center"]
+[node name="Row" type="HBoxContainer" parent="Center"]
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 56
 
-[node name="TitleLabel" type="Label" parent="Center/Column"]
+[node name="Brand" type="VBoxContainer" parent="Center/Row"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="Badge" type="TextureRect" parent="Center/Row/Brand"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(230, 230)
+layout_mode = 2
+size_flags_horizontal = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="Center/Row/Brand"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
 text = "GAME_TITLE"
 horizontal_alignment = 1
 
-[node name="SubtitleLabel" type="Label" parent="Center/Column"]
+[node name="SubtitleLabel" type="Label" parent="Center/Row/Brand"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"HeaderLabel"
-text = "GAME_SUBTITLE_STAGE0"
+theme_override_font_sizes/font_size = 30
+text = "TOOLS_MENU_SUBTITLE"
 horizontal_alignment = 1
 
-[node name="Spacer" type="Control" parent="Center/Column"]
-custom_minimum_size = Vector2(0, 24)
+[node name="Divider" type="ColorRect" parent="Center/Row"]
+custom_minimum_size = Vector2(3, 380)
 layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.753, 0.776, 0.808, 0.55)
 
-[node name="FreeDriveButton" type="Button" parent="Center/Column"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(420, 64)
+[node name="Buttons" type="VBoxContainer" parent="Center/Row"]
 layout_mode = 2
-size_flags_horizontal = 4
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="FreeDriveButton" type="Button" parent="Center/Row/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 66)
+layout_mode = 2
 theme_type_variation = &"BigButton"
 text = "MENU_FREE_DRIVE"
 
-[node name="BenchmarkButton" type="Button" parent="Center/Column"]
+[node name="BenchmarkButton" type="Button" parent="Center/Row/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(420, 64)
+custom_minimum_size = Vector2(420, 66)
 layout_mode = 2
-size_flags_horizontal = 4
 theme_type_variation = &"BigButton"
 text = "MENU_AUTO_BENCHMARK"
 
-[node name="ExitButton" type="Button" parent="Center/Column"]
+[node name="VoiceButton" type="Button" parent="Center/Row/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(420, 64)
+custom_minimum_size = Vector2(420, 66)
 layout_mode = 2
-size_flags_horizontal = 4
+theme_type_variation = &"BigButton"
+text = "TOOLS_MENU_VOICE_TEST"
+
+[node name="ExitButton" type="Button" parent="Center/Row/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 66)
+layout_mode = 2
 theme_type_variation = &"BigButton"
 text = "MENU_EXIT"
 
-[node name="StatusLabel" type="Label" parent="Center/Column"]
+[node name="StatusLabel" type="Label" parent="Center/Row/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 32)
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 theme_type_variation = &"SmallLabel"
+horizontal_alignment = 1
+
+[node name="HintLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -72.0
+offset_bottom = -42.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"SmallLabel"
+text = "TOOLS_MENU_HINT_KEYBOARD"
 horizontal_alignment = 1
 
 [node name="VersionLabel" type="Label" parent="."]

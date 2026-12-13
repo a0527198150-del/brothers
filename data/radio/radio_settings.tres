@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="RadioSettings" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/radio/radio_settings.gd" id="1_radio"]
+
+[resource]
+script = ExtResource("1_radio")

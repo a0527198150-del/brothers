@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="CrimeConfig" format=3]
+
+[ext_resource type="Script" path="res://data/districts/crime_config.gd" id="1_80ovf"]
+
+[resource]
+script = ExtResource("1_80ovf")
+district_paths = Array[String](["res://data/districts/south_quarter.tres", "res://data/districts/old_market.tres", "res://data/districts/industrial.tres", "res://data/districts/harbor.tres", "res://data/districts/downtown.tres", "res://data/districts/hill.tres", "res://data/districts/outskirts.tres"])
+meter_max = 100.0
+crime_floor = 35.0
+cleaned_crime_cap = 10.0
+tier_min_crime = Array[float]([75.0, 50.0, 25.0, 1.0, 0.0])
+tier_ids = Array[StringName]([&"controlled", &"dangerous", &"recovering", &"almost_clean", &"clean"])
+tier_name_keys = Array[String](["CRIME_TIER_CONTROLLED", "CRIME_TIER_DANGEROUS", "CRIME_TIER_RECOVERING", "CRIME_TIER_ALMOST_CLEAN", "CRIME_TIER_CLEAN"])
+tier_colors = Array[Color]([Color(0.86, 0.2, 0.18, 1), Color(0.95, 0.55, 0.15, 1), Color(0.95, 0.83, 0.2, 1), Color(0.35, 0.78, 0.35, 1), Color(0.2, 0.7, 0.3, 1)])
+event_deltas = {
+&"call_unanswered": 2.0,
+&"crime_succeeded": 3.0,
+&"criminal_car_escaped": 1.0,
+&"criminal_car_stopped": -2.0,
+&"hotspot_cleared": -4.0,
+&"idle_day": 2.0,
+&"player_patrol_hour": -1.0
+}
+event_ranges = {
+&"dispatch_arrest": Vector2(-3, -1),
+&"side_mission": Vector2(-6, -3),
+&"story_mission": Vector2(-12, -5)
+}
+player_patrol_daily_max = 3.0
+patrol_unit_daily_deltas = {
+&"cruiser": -3.0,
+&"detectives": -1.0,
+&"k9": -2.0,
+&"motorcycle": -2.0
+}
+patrol_units_full_count = 3
+patrol_unit_extra_share = 0.5
+clean_arrest_crime_multiplier = 1.5
+clean_bonus_contexts = Array[StringName]([&"dispatch", &"open_world"])
+criminal_cars_day_factor = 0.08
+criminal_cars_night_factor = 0.12
+morning_hour = 7
+trust_event_deltas = {
+&"call_unanswered": -1.0,
+&"civilian_car_hit": -1.0,
+&"clean_arrest": 1.0,
+&"crime_tier_improved": 5.0,
+&"fast_response": 1.0,
+&"harm_prevented": 2.0,
+&"innocent_arrested": -4.0,
+&"pedestrian_hit": -5.0,
+&"property_damage": -1.0,
+&"property_returned": 3.0,
+&"unjustified_shot": -3.0,
+&"youth_club_activity": 2.0
+}
+trust_event_ranges = {
+&"civilian_car_hit_chase": Vector2(-5, -1),
+&"resident_side_mission": Vector2(3, 5)
+}
+trust_tier_min = Array[float]([0.0, 25.0, 50.0, 75.0])
+trust_tier_ids = Array[StringName]([&"suspicious", &"careful", &"cooperative", &"with_you"])
+trust_tier_name_keys = Array[String](["TRUST_TIER_SUSPICIOUS", "TRUST_TIER_CAREFUL", "TRUST_TIER_COOPERATIVE", "TRUST_TIER_WITH_YOU"])

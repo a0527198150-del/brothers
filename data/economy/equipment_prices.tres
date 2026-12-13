@@ -1,0 +1,263 @@
+[gd_resource type="Resource" script_class="PriceTable" format=3]
+
+[ext_resource type="Script" path="res://data/economy/shop_item_data.gd" id="1_iruiy"]
+[ext_resource type="Script" path="res://data/economy/price_table.gd" id="2_d671x"]
+
+[sub_resource type="Resource" id="Resource_iruiy"]
+script = ExtResource("1_iruiy")
+item_id = &"plastic_cuffs"
+name_key = "SHOP_PLASTIC_CUFFS"
+category = &"equipment"
+given = true
+required_mission = &"m_0_1"
+
+[sub_resource type="Resource" id="Resource_d671x"]
+script = ExtResource("1_iruiy")
+item_id = &"evidence_camera"
+name_key = "SHOP_EVIDENCE_CAMERA"
+category = &"equipment"
+given = true
+
+[sub_resource type="Resource" id="Resource_xvg4i"]
+script = ExtResource("1_iruiy")
+item_id = &"forensic_kit_basic"
+name_key = "SHOP_FORENSIC_KIT_BASIC"
+category = &"equipment"
+given = true
+required_mission = &"m_0_4"
+
+[sub_resource type="Resource" id="Resource_bo1ij"]
+script = ExtResource("1_iruiy")
+item_id = &"baton"
+name_key = "SHOP_BATON"
+category = &"equipment"
+given = true
+required_mission = &"m_0_3"
+
+[sub_resource type="Resource" id="Resource_4no4m"]
+script = ExtResource("1_iruiy")
+item_id = &"flashlight"
+name_key = "SHOP_FLASHLIGHT"
+category = &"equipment"
+rank_required = 2
+given = true
+
+[sub_resource type="Resource" id="Resource_6fnj1"]
+script = ExtResource("1_iruiy")
+item_id = &"handcuffs"
+name_key = "SHOP_HANDCUFFS"
+category = &"equipment"
+rank_required = 2
+given = true
+
+[sub_resource type="Resource" id="Resource_net8k"]
+script = ExtResource("1_iruiy")
+item_id = &"pepper_spray"
+name_key = "SHOP_PEPPER_SPRAY"
+category = &"equipment"
+price = 150
+rank_required = 2
+required_item = &"armory"
+
+[sub_resource type="Resource" id="Resource_egxlr"]
+script = ExtResource("1_iruiy")
+item_id = &"taser"
+name_key = "SHOP_TASER"
+category = &"equipment"
+price = 600
+rank_required = 3
+required_item = &"armory"
+
+[sub_resource type="Resource" id="Resource_tbr2a"]
+script = ExtResource("1_iruiy")
+item_id = &"vest_1"
+name_key = "SHOP_VEST_1"
+category = &"equipment"
+rank_required = 3
+given = true
+
+[sub_resource type="Resource" id="Resource_bctso"]
+script = ExtResource("1_iruiy")
+item_id = &"service_pistol"
+name_key = "SHOP_SERVICE_PISTOL"
+category = &"equipment"
+rank_required = 3
+given = true
+
+[sub_resource type="Resource" id="Resource_wx8xg"]
+script = ExtResource("1_iruiy")
+item_id = &"radio_upgrade"
+name_key = "SHOP_RADIO_UPGRADE"
+category = &"equipment"
+rank_required = 4
+given = true
+
+[sub_resource type="Resource" id="Resource_j5wop"]
+script = ExtResource("1_iruiy")
+item_id = &"battering_ram"
+name_key = "SHOP_BATTERING_RAM"
+category = &"equipment"
+price = 400
+rank_required = 4
+required_item = &"armory"
+
+[sub_resource type="Resource" id="Resource_q18an"]
+script = ExtResource("1_iruiy")
+item_id = &"lockpick_kit"
+name_key = "SHOP_LOCKPICK_KIT"
+category = &"equipment"
+price = 350
+rank_required = 5
+required_item = &"armory"
+
+[sub_resource type="Resource" id="Resource_k7d5t"]
+script = ExtResource("1_iruiy")
+item_id = &"rubber_rifle"
+name_key = "SHOP_RUBBER_RIFLE"
+category = &"equipment"
+price = 1200
+rank_required = 5
+required_item = &"armory"
+
+[sub_resource type="Resource" id="Resource_cveep"]
+script = ExtResource("1_iruiy")
+item_id = &"spike_strip"
+name_key = "SHOP_SPIKE_STRIP"
+category = &"equipment"
+price = 800
+rank_required = 6
+required_item = &"armory"
+
+[sub_resource type="Resource" id="Resource_dny4v"]
+script = ExtResource("1_iruiy")
+item_id = &"binoculars"
+name_key = "SHOP_BINOCULARS"
+category = &"equipment"
+price = 500
+rank_required = 6
+required_item = &"armory"
+
+[sub_resource type="Resource" id="Resource_a5444"]
+script = ExtResource("1_iruiy")
+item_id = &"vest_2"
+name_key = "SHOP_VEST_2"
+category = &"equipment"
+price = 2000
+rank_required = 8
+required_item = &"armory"
+
+[sub_resource type="Resource" id="Resource_f6ckt"]
+script = ExtResource("1_iruiy")
+item_id = &"riot_shield"
+name_key = "SHOP_RIOT_SHIELD"
+category = &"equipment"
+price = 1500
+rank_required = 9
+required_item = &"armory"
+
+[sub_resource type="Resource" id="Resource_0cey8"]
+script = ExtResource("1_iruiy")
+item_id = &"shotgun"
+name_key = "SHOP_SHOTGUN"
+category = &"equipment"
+price = 2500
+rank_required = 9
+required_item = &"armory"
+
+[sub_resource type="Resource" id="Resource_ytciy"]
+script = ExtResource("1_iruiy")
+item_id = &"drone"
+name_key = "SHOP_DRONE"
+category = &"equipment"
+price = 5000
+rank_required = 10
+required_item = &"armory"
+
+[sub_resource type="Resource" id="Resource_0hvsy"]
+script = ExtResource("1_iruiy")
+item_id = &"forensic_kit_advanced"
+name_key = "SHOP_FORENSIC_KIT_ADVANCED"
+category = &"equipment"
+price = 2500
+rank_required = 11
+required_item = &"armory"
+
+[sub_resource type="Resource" id="Resource_jii7a"]
+script = ExtResource("1_iruiy")
+item_id = &"smoke_grenade"
+name_key = "SHOP_SMOKE_GRENADE"
+category = &"equipment"
+price = 100
+rank_required = 11
+required_item = &"armory"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_34eex"]
+script = ExtResource("1_iruiy")
+item_id = &"stun_grenade"
+name_key = "SHOP_STUN_GRENADE"
+category = &"equipment"
+price = 150
+rank_required = 13
+required_item = &"armory"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_mggpk"]
+script = ExtResource("1_iruiy")
+item_id = &"vest_3_helmet"
+name_key = "SHOP_VEST_3_HELMET"
+category = &"equipment"
+price = 5000
+rank_required = 15
+required_item = &"armory"
+
+[sub_resource type="Resource" id="Resource_sot12"]
+script = ExtResource("1_iruiy")
+item_id = &"special_rifle"
+name_key = "SHOP_SPECIAL_RIFLE"
+category = &"equipment"
+price = 6000
+rank_required = 16
+required_item = &"armory"
+
+[sub_resource type="Resource" id="Resource_swhnn"]
+script = ExtResource("1_iruiy")
+item_id = &"weapon_light"
+name_key = "SHOP_WEAPON_LIGHT"
+category = &"weapon_upgrade"
+price = 200
+rank_required = 3
+required_item = &"armory"
+
+[sub_resource type="Resource" id="Resource_ppku5"]
+script = ExtResource("1_iruiy")
+item_id = &"red_dot_sight"
+name_key = "SHOP_RED_DOT_SIGHT"
+category = &"weapon_upgrade"
+price = 400
+rank_required = 3
+required_item = &"armory"
+
+[sub_resource type="Resource" id="Resource_c3cd0"]
+script = ExtResource("1_iruiy")
+item_id = &"extended_magazine"
+name_key = "SHOP_EXTENDED_MAGAZINE"
+category = &"weapon_upgrade"
+price = 300
+rank_required = 3
+required_item = &"armory"
+
+[sub_resource type="Resource" id="Resource_0urf0"]
+script = ExtResource("1_iruiy")
+item_id = &"pistol_magazine"
+name_key = "SHOP_PISTOL_MAGAZINE"
+category = &"ammo"
+price = 20
+rank_required = 3
+required_item = &"armory"
+repeatable = true
+
+[resource]
+script = ExtResource("2_d671x")
+table_id = &"equipment"
+items = Array[ExtResource("1_iruiy")]([SubResource("Resource_iruiy"), SubResource("Resource_d671x"), SubResource("Resource_xvg4i"), SubResource("Resource_bo1ij"), SubResource("Resource_4no4m"), SubResource("Resource_6fnj1"), SubResource("Resource_net8k"), SubResource("Resource_egxlr"), SubResource("Resource_tbr2a"), SubResource("Resource_bctso"), SubResource("Resource_wx8xg"), SubResource("Resource_j5wop"), SubResource("Resource_q18an"), SubResource("Resource_k7d5t"), SubResource("Resource_cveep"), SubResource("Resource_dny4v"), SubResource("Resource_a5444"), SubResource("Resource_f6ckt"), SubResource("Resource_0cey8"), SubResource("Resource_ytciy"), SubResource("Resource_0hvsy"), SubResource("Resource_jii7a"), SubResource("Resource_34eex"), SubResource("Resource_mggpk"), SubResource("Resource_sot12"), SubResource("Resource_swhnn"), SubResource("Resource_ppku5"), SubResource("Resource_c3cd0"), SubResource("Resource_0urf0")])

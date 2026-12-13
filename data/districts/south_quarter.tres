@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DistrictData" format=3]
+
+[ext_resource type="Script" path="res://data/districts/district_data.gd" id="1_vjdxl"]
+
+[resource]
+script = ExtResource("1_vjdxl")
+district_id = &"south_quarter"
+name_key = "DISTRICT_SOUTH_QUARTER"
+start_crime = 85.0
+start_trust = 20.0
+boss_id = &"snake"

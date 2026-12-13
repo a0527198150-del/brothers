@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DistrictData" format=3]
+
+[ext_resource type="Script" path="res://data/districts/district_data.gd" id="1_p4ou6"]
+
+[resource]
+script = ExtResource("1_p4ou6")
+index = 3
+district_id = &"harbor"
+name_key = "DISTRICT_HARBOR"
+start_crime = 80.0
+start_trust = 20.0
+boss_id = &"captain"
+opens_in_chapter = 3

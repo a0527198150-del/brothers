@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ArrestRewardTable" format=3]
+
+[ext_resource type="Script" path="res://data/economy/arrest_reward_data.gd" id="1_7sf1p"]
+[ext_resource type="Script" path="res://data/economy/arrest_reward_table.gd" id="2_lkcsq"]
+
+[sub_resource type="Resource" id="Resource_f6twe"]
+script = ExtResource("1_7sf1p")
+suspect_type = &"petty"
+xp = 40
+money = 100
+crime_delta = -0.5
+
+[sub_resource type="Resource" id="Resource_nt5cp"]
+script = ExtResource("1_7sf1p")
+suspect_type = &"gang_member"
+xp = 80
+money = 250
+crime_delta = -1.0
+
+[sub_resource type="Resource" id="Resource_w3j7i"]
+script = ExtResource("1_7sf1p")
+suspect_type = &"armed_soldier"
+xp = 150
+money = 500
+crime_delta = -2.0
+
+[resource]
+script = ExtResource("2_lkcsq")
+rewards = Array[ExtResource("1_7sf1p")]([SubResource("Resource_f6twe"), SubResource("Resource_nt5cp"), SubResource("Resource_w3j7i")])

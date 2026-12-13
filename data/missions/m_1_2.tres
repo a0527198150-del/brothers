@@ -1,0 +1,137 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://missions/mission_objective.gd" id="1_6vnc1"]
+[ext_resource type="Script" path="res://missions/mission_data.gd" id="2_m1bxe"]
+[ext_resource type="Script" path="res://missions/mission_step.gd" id="3_pfvb0"]
+
+[sub_resource type="Resource" id="Resource_ddro6"]
+script = ExtResource("1_6vnc1")
+id = &"obj_enter"
+text_key = "MISSION_1_2_OBJ_ENTER"
+
+[sub_resource type="Resource" id="Resource_gsi56"]
+script = ExtResource("1_6vnc1")
+id = &"obj_wait"
+text_key = "MISSION_1_2_OBJ_WAIT"
+
+[sub_resource type="Resource" id="Resource_06iae"]
+script = ExtResource("1_6vnc1")
+id = &"obj_arrest"
+text_key = "MISSION_1_2_OBJ_ARREST"
+
+[sub_resource type="Resource" id="Resource_hq072"]
+script = ExtResource("1_6vnc1")
+id = &"obj_money"
+text_key = "MISSION_1_2_OBJ_MONEY"
+
+[sub_resource type="Resource" id="Resource_s3fe7"]
+script = ExtResource("1_6vnc1")
+id = &"opt_photo"
+text_key = "MISSION_1_2_OPT_PHOTO"
+mandatory = false
+complete_event = &"photographed"
+subject_prefix = "money_handover"
+
+[sub_resource type="Resource" id="Resource_11uf4"]
+script = ExtResource("3_pfvb0")
+hint_key = "MISSION_1_2_HINT_MONITORS"
+location_id = &"loc_monitor_corner"
+radius_m = 3.0
+
+[sub_resource type="Resource" id="Resource_b3ka1"]
+script = ExtResource("3_pfvb0")
+step_type = &"interact"
+hint_key = "MISSION_1_2_HINT_CHAIR"
+target_id = &"monitor_chair"
+dialogue_end = &"m12_monitor"
+dialogue_channel = &"radio"
+
+[sub_resource type="Resource" id="Resource_jim23"]
+script = ExtResource("3_pfvb0")
+hint_key = "MISSION_1_2_HINT_GROCERY"
+location_id = &"loc_grocery"
+radius_m = 8.0
+
+[sub_resource type="Resource" id="Resource_o7f6o"]
+script = ExtResource("3_pfvb0")
+step_type = &"talk"
+hint_key = "MISSION_1_2_HINT_SHAUL"
+target_id = &"shaul"
+dialogue_id = &"m12_shaul"
+
+[sub_resource type="Resource" id="Resource_amila"]
+script = ExtResource("3_pfvb0")
+step_type = &"talk"
+hint_key = "MISSION_1_2_HINT_PLAN"
+dialogue_id = &"m12_plan"
+
+[sub_resource type="Resource" id="Resource_kk3kc"]
+script = ExtResource("3_pfvb0")
+objective_id = &"obj_enter"
+hint_key = "MISSION_1_2_HINT_INSIDE"
+location_id = &"loc_grocery_inside"
+radius_m = 3.0
+
+[sub_resource type="Resource" id="Resource_eckti"]
+script = ExtResource("3_pfvb0")
+step_type = &"wait"
+objective_id = &"obj_wait"
+hint_key = "MISSION_1_2_HINT_WAIT"
+event_id = &"collectors_arrived"
+dialogue_end = &"m12_coming"
+dialogue_channel = &"radio"
+
+[sub_resource type="Resource" id="Resource_3pevm"]
+script = ExtResource("3_pfvb0")
+step_type = &"wait"
+objective_id = &"obj_wait"
+hint_key = "MISSION_1_2_HINT_MONEY"
+event_id = &"money_handed_over"
+checkpoint = false
+
+[sub_resource type="Resource" id="Resource_nfjw2"]
+script = ExtResource("3_pfvb0")
+step_type = &"arrest"
+objective_id = &"obj_arrest"
+hint_key = "MISSION_1_2_HINT_ARREST"
+target_id = &"eddie_walsh"
+dialogue_end = &"m12_alley"
+dialogue_channel = &"radio"
+
+[sub_resource type="Resource" id="Resource_o4p01"]
+script = ExtResource("3_pfvb0")
+step_type = &"interact"
+objective_id = &"obj_money"
+hint_key = "MISSION_1_2_HINT_RAFI"
+target_id = &"rafi"
+dialogue_end = &"m12_money"
+
+[resource]
+script = ExtResource("2_m1bxe")
+id = &"m_1_2"
+number_text = "1.2"
+title_key = "MISSION_1_2_TITLE"
+chapter = 1
+order_in_chapter = 2
+requires = Array[StringName]([&"m_1_1"])
+district_key = "MISSION_DISTRICT_SOUTH"
+place_key = "MISSION_1_2_PLACE"
+time_key = "MISSION_1_2_TIME"
+weather_key = "MISSION_1_2_WEATHER"
+source_key = "MISSION_1_2_SOURCE"
+suspects_key = "MISSION_1_2_SUSPECTS"
+gear_key = "MISSION_1_2_GEAR"
+team_key = "MISSION_1_2_TEAM"
+dispatcher_note_key = "MISSION_1_2_NOTE"
+unlock_text_key = "MISSION_1_2_UNLOCK"
+time_window = &"day"
+objectives = Array[ExtResource("1_6vnc1")]([SubResource("Resource_ddro6"), SubResource("Resource_gsi56"), SubResource("Resource_06iae"), SubResource("Resource_hq072"), SubResource("Resource_s3fe7")])
+steps = Array[ExtResource("3_pfvb0")]([SubResource("Resource_11uf4"), SubResource("Resource_b3ka1"), SubResource("Resource_jim23"), SubResource("Resource_o7f6o"), SubResource("Resource_amila"), SubResource("Resource_kk3kc"), SubResource("Resource_eckti"), SubResource("Resource_3pevm"), SubResource("Resource_nfjw2"), SubResource("Resource_o4p01")])
+xp_reward = 850
+station_reward = 800
+has_arrest = true
+trust_reward = 10
+unlock_missions = Array[StringName]([&"m_1_3"])
+unlock_flags = Array[StringName]([&"shaul_tip_source", &"unlock_partner_rafi_1"])
+intro_dialogue = &"m12_intro"
+outro_dialogue = &"m12_outro"

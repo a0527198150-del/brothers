@@ -1,0 +1,15 @@
+keys,he
+CAR_DOOR_TEXT,משטרת טרומדוור
+CAR_SIREN_OFF,סירנה כבויה
+CAR_SIREN_LIGHTS,אורות בלבד
+CAR_SIREN_WAIL,יבבה
+CAR_SIREN_YELP,יאפ
+CAR_SIREN_HILO,היי-לו
+CAR_SIREN_RUMBLER,רועם
+CAR_SPEED_FORMAT,{speed} קמ״ש
+CAR_GEAR_FORMAT,הילוך {gear}
+CAR_GEAR_REVERSE,הילוך אחורי
+CAR_TEST_TITLE,בדיקת ניידת
+CAR_TEST_HELP,W/S – גז ובלם · A/D – הגה · רווח – בלם יד · F – סירנה · R – צליל · H – צופר (החזקה: צופר אוויר) · C – מצלמה · N – יום/לילה
+CAR_TEST_DAY,יום
+CAR_TEST_NIGHT,לילה

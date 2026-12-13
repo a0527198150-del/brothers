@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://missions/mission_objective.gd" id="1_ww1vm"]
+[ext_resource type="Script" path="res://missions/mission_data.gd" id="2_uahj4"]
+[ext_resource type="Script" path="res://missions/mission_step.gd" id="3_t4vmp"]
+
+[sub_resource type="Resource" id="Resource_xwkpo"]
+script = ExtResource("1_ww1vm")
+id = &"obj_meet"
+text_key = "MISSION_1_3_OBJ_MEET"
+
+[sub_resource type="Resource" id="Resource_wr1gi"]
+script = ExtResource("1_ww1vm")
+id = &"obj_escort"
+text_key = "MISSION_1_3_OBJ_ESCORT"
+
+[sub_resource type="Resource" id="Resource_vm0f7"]
+script = ExtResource("1_ww1vm")
+id = &"obj_father"
+text_key = "MISSION_1_3_OBJ_FATHER"
+
+[sub_resource type="Resource" id="Resource_3lknu"]
+script = ExtResource("1_ww1vm")
+id = &"opt_unseen"
+text_key = "MISSION_1_3_OPT_UNSEEN"
+mandatory = false
+fail_event = &"seen_together"
+
+[sub_resource type="Resource" id="Resource_krv5b"]
+script = ExtResource("3_t4vmp")
+objective_id = &"obj_meet"
+hint_key = "MISSION_1_3_HINT_DOOR"
+location_id = &"loc_station_door"
+
+[sub_resource type="Resource" id="Resource_dpb4v"]
+script = ExtResource("3_t4vmp")
+step_type = &"talk"
+objective_id = &"obj_meet"
+hint_key = "MISSION_1_3_HINT_NOAM"
+target_id = &"noam"
+dialogue_id = &"m13_noam"
+
+[sub_resource type="Resource" id="Resource_lm1g6"]
+script = ExtResource("3_t4vmp")
+step_type = &"talk"
+objective_id = &"obj_meet"
+hint_key = "MISSION_1_3_HINT_GAVRIEL"
+dialogue_id = &"m13_gavriel"
+
+[sub_resource type="Resource" id="Resource_cuhm3"]
+script = ExtResource("3_t4vmp")
+step_type = &"escort"
+objective_id = &"obj_escort"
+hint_key = "MISSION_1_3_HINT_ESCORT"
+location_id = &"loc_noam_home"
+target_id = &"noam"
+dialogue_start = &"m13_route"
+
+[sub_resource type="Resource" id="Resource_jpaue"]
+script = ExtResource("3_t4vmp")
+step_type = &"talk"
+objective_id = &"obj_father"
+hint_key = "MISSION_1_3_HINT_FATHER"
+target_id = &"noam_father"
+dialogue_id = &"m13_father"
+
+[resource]
+script = ExtResource("2_uahj4")
+id = &"m_1_3"
+number_text = "1.3"
+title_key = "MISSION_1_3_TITLE"
+chapter = 1
+order_in_chapter = 3
+requires = Array[StringName]([&"m_1_2"])
+district_key = "MISSION_DISTRICT_SOUTH"
+place_key = "MISSION_1_3_PLACE"
+time_key = "MISSION_1_3_TIME"
+weather_key = "MISSION_1_3_WEATHER"
+source_key = "MISSION_1_3_SOURCE"
+suspects_key = "MISSION_1_3_SUSPECTS"
+gear_key = "MISSION_1_3_GEAR"
+team_key = "MISSION_1_3_TEAM"
+dispatcher_note_key = "MISSION_1_3_NOTE"
+unlock_text_key = "MISSION_1_3_UNLOCK"
+time_window = &"day"
+objectives = Array[ExtResource("1_ww1vm")]([SubResource("Resource_xwkpo"), SubResource("Resource_wr1gi"), SubResource("Resource_vm0f7"), SubResource("Resource_3lknu")])
+steps = Array[ExtResource("3_t4vmp")]([SubResource("Resource_krv5b"), SubResource("Resource_dpb4v"), SubResource("Resource_lm1g6"), SubResource("Resource_cuhm3"), SubResource("Resource_jpaue")])
+xp_reward = 850
+station_reward = 900
+unlock_missions = Array[StringName]([&"m_1_4"])
+unlock_flags = Array[StringName]([&"unlock_spy_reports", &"unlock_noam_alley_map", &"unlock_spy_missions"])
+intro_dialogue = &"m13_intro"
+outro_dialogue = &"m13_outro"

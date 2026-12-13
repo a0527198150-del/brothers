@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DistrictData" format=3]
+
+[ext_resource type="Script" path="res://data/districts/district_data.gd" id="1_sjjfl"]
+
+[resource]
+script = ExtResource("1_sjjfl")
+index = 1
+district_id = &"old_market"
+name_key = "DISTRICT_OLD_MARKET"
+start_crime = 80.0
+start_trust = 25.0
+boss_id = &"snake"
+opens_in_chapter = 1

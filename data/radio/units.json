@@ -1,0 +1,41 @@
+{
+	"comment": "Radio speakers and units (partD 'שפת הקשר', call signs; partB names). kind picks the colour of the log line.",
+	"kind_colors": {
+		"dispatch": "#ffffff",
+		"partner": "#f2c75c",
+		"player": "#9fd0ff",
+		"patrol": "#5b9cf5",
+		"motorcycle": "#8fdcff",
+		"k9": "#c08a5a",
+		"detective": "#b8bec8",
+		"special": "#ff9a3c",
+		"sea": "#3fd6c6",
+		"air": "#7ad66b",
+		"civilian": "#d7dde6",
+		"suspect": "#ff8a7a",
+		"spy": "#ffd28a"
+	},
+	"units": [
+		{"id": "nesher_1", "call_sign_key": "RADIO_CALLSIGN_NESHER_1", "name_key": "RADIO_NAME_PLAYER", "kind": "player", "pitch": 1.0, "radio_unit": true},
+		{"id": "rafi", "call_sign_key": "RADIO_CALLSIGN_NESHER_2", "name_key": "RADIO_NAME_RAFI", "kind": "partner", "pitch": 1.0, "radio_unit": true},
+		{"id": "meir", "call_sign_key": "RADIO_CALLSIGN_NESHER_3", "name_key": "RADIO_NAME_MEIR", "kind": "partner", "pitch": 0.89, "radio_unit": true},
+		{"id": "dispatch", "call_sign_key": "RADIO_CALLSIGN_DISPATCH", "name_key": "RADIO_NAME_SHALOM", "kind": "dispatch", "pitch": 1.0, "radio_unit": true},
+		{"id": "buddy", "call_sign_key": "", "name_key": "RADIO_NAME_BUDDY", "kind": "civilian", "pitch": 0.95, "radio_unit": false},
+		{"id": "shaul", "call_sign_key": "", "name_key": "RADIO_NAME_SHAUL", "kind": "civilian", "pitch": 0.97, "radio_unit": false},
+		{"id": "graves", "call_sign_key": "", "name_key": "RADIO_NAME_GRAVES", "kind": "civilian", "pitch": 0.93, "radio_unit": false},
+		{"id": "gavriel", "call_sign_key": "", "name_key": "RADIO_NAME_GAVRIEL", "kind": "civilian", "pitch": 1.02, "radio_unit": false},
+		{"id": "noam", "call_sign_key": "", "name_key": "RADIO_NAME_NOAM", "kind": "spy", "pitch": 1.0, "radio_unit": false},
+		{"id": "noam_father", "call_sign_key": "", "name_key": "RADIO_NAME_NOAM_FATHER", "kind": "civilian", "pitch": 0.96, "radio_unit": false},
+		{"id": "resident", "call_sign_key": "", "name_key": "RADIO_NAME_RESIDENT", "kind": "civilian", "pitch": 1.04, "radio_unit": false},
+		{"id": "thief", "call_sign_key": "", "name_key": "RADIO_NAME_THIEF", "kind": "suspect", "pitch": 0.9, "radio_unit": false},
+		{"id": "eddie", "call_sign_key": "", "name_key": "RADIO_NAME_EDDIE", "kind": "suspect", "pitch": 0.86, "radio_unit": false},
+		{"id": "suspect", "call_sign_key": "", "name_key": "RADIO_NAME_SUSPECT", "kind": "suspect", "pitch": 0.9, "radio_unit": false}
+	],
+	"groups": [
+		{"id": "all", "label_key": "RADIO_TARGET_ALL"},
+		{"id": "partners", "label_key": "RADIO_TARGET_PARTNERS"},
+		{"id": "rafi", "label_key": "RADIO_TARGET_RAFI"},
+		{"id": "meir", "label_key": "RADIO_TARGET_MEIR"},
+		{"id": "dispatch", "label_key": "RADIO_TARGET_DISPATCH"}
+	]
+}

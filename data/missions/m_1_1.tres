@@ -1,0 +1,107 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://missions/mission_objective.gd" id="1_6k7p1"]
+[ext_resource type="Script" path="res://missions/mission_data.gd" id="2_1eb65"]
+[ext_resource type="Script" path="res://missions/mission_step.gd" id="3_yxayh"]
+
+[sub_resource type="Resource" id="Resource_p0err"]
+script = ExtResource("1_6k7p1")
+id = &"obj_arrive"
+text_key = "MISSION_1_1_OBJ_ARRIVE"
+
+[sub_resource type="Resource" id="Resource_as4sl"]
+script = ExtResource("1_6k7p1")
+id = &"obj_scene"
+text_key = "MISSION_1_1_OBJ_SCENE"
+
+[sub_resource type="Resource" id="Resource_xns7m"]
+script = ExtResource("1_6k7p1")
+id = &"obj_arrest"
+text_key = "MISSION_1_1_OBJ_ARREST"
+
+[sub_resource type="Resource" id="Resource_d700h"]
+script = ExtResource("1_6k7p1")
+id = &"obj_chase"
+text_key = "MISSION_1_1_OBJ_CHASE"
+
+[sub_resource type="Resource" id="Resource_oig7p"]
+script = ExtResource("1_6k7p1")
+id = &"obj_notebook"
+text_key = "MISSION_1_1_OBJ_NOTEBOOK"
+
+[sub_resource type="Resource" id="Resource_5bwoj"]
+script = ExtResource("1_6k7p1")
+id = &"opt_chassis"
+text_key = "MISSION_1_1_OPT_CHASSIS"
+mandatory = false
+complete_event = &"photographed"
+fail_event = &"chassis_scratched"
+subject_prefix = "chassis"
+
+[sub_resource type="Resource" id="Resource_ijbph"]
+script = ExtResource("3_yxayh")
+objective_id = &"obj_arrive"
+hint_key = "MISSION_1_1_HINT_ARRIVE"
+location_id = &"loc_garage_st11"
+radius_m = 12.0
+dialogue_end = &"m11_kids"
+
+[sub_resource type="Resource" id="Resource_8y43d"]
+script = ExtResource("3_yxayh")
+objective_id = &"obj_scene"
+hint_key = "MISSION_1_1_HINT_INSIDE"
+location_id = &"loc_garage_st11_inside"
+dialogue_end = &"m11_inside"
+
+[sub_resource type="Resource" id="Resource_ipdjo"]
+script = ExtResource("3_yxayh")
+step_type = &"arrest"
+objective_id = &"obj_arrest"
+hint_key = "MISSION_1_1_HINT_ARREST"
+target_id = &"garage_suspect_"
+count = 2
+fail_on_escape = false
+
+[sub_resource type="Resource" id="Resource_e6eg8"]
+script = ExtResource("3_yxayh")
+step_type = &"chase_vehicle"
+objective_id = &"obj_chase"
+hint_key = "MISSION_1_1_HINT_CHASE"
+target_id = &"garage_driver"
+dialogue_start = &"m11_chase"
+dialogue_channel = &"radio"
+
+[sub_resource type="Resource" id="Resource_17n7a"]
+script = ExtResource("3_yxayh")
+step_type = &"collect"
+objective_id = &"obj_notebook"
+hint_key = "MISSION_1_1_HINT_NOTEBOOK"
+target_id = &"black_notebook"
+dialogue_end = &"m11_notebook"
+
+[resource]
+script = ExtResource("2_1eb65")
+id = &"m_1_1"
+number_text = "1.1"
+title_key = "MISSION_1_1_TITLE"
+chapter = 1
+requires = Array[StringName]([&"m_0_4"])
+district_key = "MISSION_DISTRICT_SOUTH"
+place_key = "MISSION_1_1_PLACE"
+time_key = "MISSION_1_1_TIME"
+weather_key = "MISSION_1_1_WEATHER"
+source_key = "MISSION_1_1_SOURCE"
+suspects_key = "MISSION_1_1_SUSPECTS"
+gear_key = "MISSION_1_1_GEAR"
+team_key = "MISSION_1_1_TEAM"
+dispatcher_note_key = "MISSION_1_1_NOTE"
+unlock_text_key = "MISSION_1_1_UNLOCK"
+objectives = Array[ExtResource("1_6k7p1")]([SubResource("Resource_p0err"), SubResource("Resource_as4sl"), SubResource("Resource_xns7m"), SubResource("Resource_d700h"), SubResource("Resource_oig7p"), SubResource("Resource_5bwoj")])
+steps = Array[ExtResource("3_yxayh")]([SubResource("Resource_ijbph"), SubResource("Resource_8y43d"), SubResource("Resource_ipdjo"), SubResource("Resource_e6eg8"), SubResource("Resource_17n7a")])
+xp_reward = 800
+station_reward = 700
+has_arrest = true
+unlock_missions = Array[StringName]([&"m_1_2"])
+unlock_flags = Array[StringName]([&"evidence_black_notebook"])
+intro_dialogue = &"m11_intro"
+outro_dialogue = &"m11_outro"

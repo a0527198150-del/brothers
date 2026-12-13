@@ -1,0 +1,154 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://missions/mission_objective.gd" id="1_3ibut"]
+[ext_resource type="Script" path="res://missions/mission_data.gd" id="2_7dg3f"]
+[ext_resource type="Script" path="res://missions/mission_step.gd" id="3_2uqqb"]
+
+[sub_resource type="Resource" id="Resource_obklt"]
+script = ExtResource("1_3ibut")
+id = &"obj_arrive"
+text_key = "MISSION_0_3_OBJ_ARRIVE"
+
+[sub_resource type="Resource" id="Resource_bhqq0"]
+script = ExtResource("1_3ibut")
+id = &"obj_orders"
+text_key = "MISSION_0_3_OBJ_ORDERS"
+
+[sub_resource type="Resource" id="Resource_yav7e"]
+script = ExtResource("1_3ibut")
+id = &"obj_enter"
+text_key = "MISSION_0_3_OBJ_ENTER"
+
+[sub_resource type="Resource" id="Resource_ck5uc"]
+script = ExtResource("1_3ibut")
+id = &"obj_guards"
+text_key = "MISSION_0_3_OBJ_GUARDS"
+
+[sub_resource type="Resource" id="Resource_omfh0"]
+script = ExtResource("1_3ibut")
+id = &"obj_gear"
+text_key = "MISSION_0_3_OBJ_GEAR"
+
+[sub_resource type="Resource" id="Resource_nsnny"]
+script = ExtResource("1_3ibut")
+id = &"obj_load"
+text_key = "MISSION_0_3_OBJ_LOAD"
+
+[sub_resource type="Resource" id="Resource_jm48v"]
+script = ExtResource("1_3ibut")
+id = &"opt_unseen"
+text_key = "MISSION_0_3_OPT_UNSEEN"
+mandatory = false
+fail_event = &"detected"
+
+[sub_resource type="Resource" id="Resource_2kupi"]
+script = ExtResource("1_3ibut")
+id = &"opt_list"
+text_key = "MISSION_0_3_OPT_LIST"
+mandatory = false
+complete_event = &"collected"
+subject_prefix = "shipping_list"
+
+[sub_resource type="Resource" id="Resource_gutjq"]
+script = ExtResource("3_2uqqb")
+step_type = &"stealth"
+objective_id = &"obj_arrive"
+hint_key = "MISSION_0_3_HINT_ARRIVE"
+location_id = &"loc_warehouse_st9_back"
+params = {
+"radio_context": "stealth"
+}
+
+[sub_resource type="Resource" id="Resource_svvj2"]
+script = ExtResource("3_2uqqb")
+step_type = &"wait"
+objective_id = &"obj_orders"
+hint_key = "MISSION_0_3_HINT_ORDER_MEIR"
+target_id = &"meir:wait_signal"
+event_id = &"radio_command"
+params = {
+"radio_context": "stealth"
+}
+
+[sub_resource type="Resource" id="Resource_8isfe"]
+script = ExtResource("3_2uqqb")
+step_type = &"wait"
+objective_id = &"obj_orders"
+hint_key = "MISSION_0_3_HINT_ORDER_RAFI"
+target_id = &"rafi:pick_lock"
+event_id = &"radio_command"
+params = {
+"radio_context": "stealth"
+}
+
+[sub_resource type="Resource" id="Resource_55nvl"]
+script = ExtResource("3_2uqqb")
+step_type = &"wait"
+objective_id = &"obj_enter"
+hint_key = "MISSION_0_3_HINT_LOCK"
+event_id = &"lock_opened"
+dialogue_end = &"m03_lock"
+
+[sub_resource type="Resource" id="Resource_0ctf8"]
+script = ExtResource("3_2uqqb")
+step_type = &"stealth"
+objective_id = &"obj_guards"
+hint_key = "MISSION_0_3_HINT_GUARDS"
+target_id = &"guard_"
+event_id = &"neutralized"
+count = 3
+dialogue_end = &"m03_raam"
+
+[sub_resource type="Resource" id="Resource_3tn3l"]
+script = ExtResource("3_2uqqb")
+step_type = &"stealth"
+objective_id = &"obj_guards"
+hint_key = "MISSION_0_3_HINT_HIDDEN"
+target_id = &"guard_hidden"
+event_id = &"neutralized"
+
+[sub_resource type="Resource" id="Resource_68fnj"]
+script = ExtResource("3_2uqqb")
+step_type = &"collect"
+objective_id = &"obj_gear"
+hint_key = "MISSION_0_3_HINT_GEAR"
+target_id = &"gear_"
+count = 5
+dialogue_end = &"m03_gear"
+
+[sub_resource type="Resource" id="Resource_qlw6l"]
+script = ExtResource("3_2uqqb")
+step_type = &"wait"
+objective_id = &"obj_load"
+hint_key = "MISSION_0_3_HINT_LOAD"
+event_id = &"loaded"
+dialogue_start = &"m03_load"
+dialogue_end = &"m03_eddie"
+
+[resource]
+script = ExtResource("2_7dg3f")
+id = &"m_0_3"
+number_text = "0.3"
+title_key = "MISSION_0_3_TITLE"
+order_in_chapter = 3
+requires = Array[StringName]([&"m_0_2"])
+district_key = "MISSION_DISTRICT_SOUTH"
+place_key = "MISSION_0_3_PLACE"
+time_key = "MISSION_0_3_TIME"
+weather_key = "MISSION_0_3_WEATHER"
+source_key = "MISSION_0_3_SOURCE"
+suspects_key = "MISSION_0_3_SUSPECTS"
+gear_key = "MISSION_0_3_GEAR"
+team_key = "MISSION_0_3_TEAM"
+dispatcher_note_key = "MISSION_0_3_NOTE"
+unlock_text_key = "MISSION_0_3_UNLOCK"
+time_window = &"night"
+objectives = Array[ExtResource("1_3ibut")]([SubResource("Resource_obklt"), SubResource("Resource_bhqq0"), SubResource("Resource_yav7e"), SubResource("Resource_ck5uc"), SubResource("Resource_omfh0"), SubResource("Resource_nsnny"), SubResource("Resource_jm48v"), SubResource("Resource_2kupi")])
+steps = Array[ExtResource("3_2uqqb")]([SubResource("Resource_gutjq"), SubResource("Resource_svvj2"), SubResource("Resource_8isfe"), SubResource("Resource_55nvl"), SubResource("Resource_0ctf8"), SubResource("Resource_3tn3l"), SubResource("Resource_68fnj"), SubResource("Resource_qlw6l")])
+xp_reward = 400
+station_reward = 500
+has_arrest = true
+unlock_missions = Array[StringName]([&"m_0_4"])
+unlock_flags = Array[StringName]([&"unlock_station_gear"])
+intro_dialogue = &"m03_intro"
+outro_dialogue = &"m03_outro"

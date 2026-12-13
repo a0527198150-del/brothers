@@ -1,0 +1,114 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://missions/mission_objective.gd" id="1_4764l"]
+[ext_resource type="Script" path="res://missions/mission_data.gd" id="2_47kjy"]
+[ext_resource type="Script" path="res://missions/mission_step.gd" id="3_f4337"]
+
+[sub_resource type="Resource" id="Resource_f8hdc"]
+script = ExtResource("1_4764l")
+id = &"obj_roof"
+text_key = "MISSION_0_2_OBJ_ROOF"
+
+[sub_resource type="Resource" id="Resource_cmqvo"]
+script = ExtResource("1_4764l")
+id = &"obj_guards"
+text_key = "MISSION_0_2_OBJ_GUARDS"
+
+[sub_resource type="Resource" id="Resource_vxrx0"]
+script = ExtResource("1_4764l")
+id = &"obj_door"
+text_key = "MISSION_0_2_OBJ_DOOR"
+
+[sub_resource type="Resource" id="Resource_i0bod"]
+script = ExtResource("1_4764l")
+id = &"obj_report"
+text_key = "MISSION_0_2_OBJ_REPORT"
+
+[sub_resource type="Resource" id="Resource_7nkt2"]
+script = ExtResource("1_4764l")
+id = &"opt_all7"
+text_key = "MISSION_0_2_OPT_ALL7"
+mandatory = false
+complete_event = &"marked"
+count = 7
+subject_prefix = "guard_"
+
+[sub_resource type="Resource" id="Resource_jnav2"]
+script = ExtResource("1_4764l")
+id = &"opt_shift"
+text_key = "MISSION_0_2_OPT_SHIFT"
+mandatory = false
+hidden = true
+complete_event = &"guard_shift_seen"
+
+[sub_resource type="Resource" id="Resource_mr484"]
+script = ExtResource("3_f4337")
+objective_id = &"obj_roof"
+hint_key = "MISSION_0_2_HINT_STAIRS"
+location_id = &"loc_fire_escape_st9"
+
+[sub_resource type="Resource" id="Resource_aiyct"]
+script = ExtResource("3_f4337")
+objective_id = &"obj_roof"
+hint_key = "MISSION_0_2_HINT_ROOF"
+location_id = &"loc_roof_st9"
+radius_m = 6.0
+
+[sub_resource type="Resource" id="Resource_soah2"]
+script = ExtResource("3_f4337")
+step_type = &"talk"
+hint_key = "MISSION_0_2_HINT_BINOCULARS"
+target_id = &"rafi"
+dialogue_id = &"m02_binoculars"
+
+[sub_resource type="Resource" id="Resource_e05tw"]
+script = ExtResource("3_f4337")
+step_type = &"observe"
+objective_id = &"obj_guards"
+hint_key = "MISSION_0_2_HINT_GUARDS"
+target_id = &"guard_"
+count = 6
+
+[sub_resource type="Resource" id="Resource_nqtdi"]
+script = ExtResource("3_f4337")
+step_type = &"observe"
+objective_id = &"obj_door"
+hint_key = "MISSION_0_2_HINT_DOOR"
+target_id = &"back_door"
+event_id = &"spotted"
+dialogue_end = &"m02_back_door"
+
+[sub_resource type="Resource" id="Resource_6di7i"]
+script = ExtResource("3_f4337")
+step_type = &"wait"
+objective_id = &"obj_report"
+hint_key = "MISSION_0_2_HINT_REPORT"
+target_id = &"rafi:"
+event_id = &"radio_command"
+dialogue_end = &"m02_report"
+dialogue_channel = &"radio"
+
+[resource]
+script = ExtResource("2_47kjy")
+id = &"m_0_2"
+number_text = "0.2"
+title_key = "MISSION_0_2_TITLE"
+order_in_chapter = 2
+requires = Array[StringName]([&"m_0_1"])
+district_key = "MISSION_DISTRICT_SOUTH"
+place_key = "MISSION_0_2_PLACE"
+time_key = "MISSION_0_2_TIME"
+weather_key = "MISSION_0_2_WEATHER"
+source_key = "MISSION_0_2_SOURCE"
+suspects_key = "MISSION_0_2_SUSPECTS"
+gear_key = "MISSION_0_2_GEAR"
+team_key = "MISSION_0_2_TEAM"
+dispatcher_note_key = "MISSION_0_2_NOTE"
+unlock_text_key = "MISSION_0_2_UNLOCK"
+objectives = Array[ExtResource("1_4764l")]([SubResource("Resource_f8hdc"), SubResource("Resource_cmqvo"), SubResource("Resource_vxrx0"), SubResource("Resource_i0bod"), SubResource("Resource_7nkt2"), SubResource("Resource_jnav2")])
+steps = Array[ExtResource("3_f4337")]([SubResource("Resource_mr484"), SubResource("Resource_aiyct"), SubResource("Resource_soah2"), SubResource("Resource_e05tw"), SubResource("Resource_nqtdi"), SubResource("Resource_6di7i")])
+xp_reward = 400
+station_reward = 500
+unlock_missions = Array[StringName]([&"m_0_3"])
+intro_dialogue = &"m02_intro"
+outro_dialogue = &"m02_outro"

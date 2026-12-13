@@ -1,0 +1,116 @@
+[gd_resource type="Resource" script_class="PriceTable" format=3]
+
+[ext_resource type="Script" path="res://data/economy/shop_item_data.gd" id="1_ddap2"]
+[ext_resource type="Script" path="res://data/economy/price_table.gd" id="2_n5r4d"]
+
+[sub_resource type="Resource" id="Resource_ddap2"]
+script = ExtResource("1_ddap2")
+item_id = &"old_cruiser_repair"
+name_key = "SHOP_OLD_CRUISER_REPAIR"
+category = &"vehicle"
+price = 1500
+rank_required = 2
+required_item = &"garage"
+
+[sub_resource type="Resource" id="Resource_n5r4d"]
+script = ExtResource("1_ddap2")
+item_id = &"new_cruiser"
+name_key = "SHOP_NEW_CRUISER"
+category = &"vehicle"
+price = 8000
+rank_required = 5
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_uj0cb"]
+script = ExtResource("1_ddap2")
+item_id = &"prisoner_van"
+name_key = "SHOP_PRISONER_VAN"
+category = &"vehicle"
+price = 10000
+rank_required = 6
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_yc04l"]
+script = ExtResource("1_ddap2")
+item_id = &"motorcycle"
+name_key = "SHOP_MOTORCYCLE"
+category = &"vehicle"
+price = 6000
+rank_required = 7
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_g6i66"]
+script = ExtResource("1_ddap2")
+item_id = &"k9_vehicle"
+name_key = "SHOP_K9_VEHICLE"
+category = &"vehicle"
+price = 11000
+rank_required = 8
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_gjyf4"]
+script = ExtResource("1_ddap2")
+item_id = &"jeep"
+name_key = "SHOP_JEEP"
+category = &"vehicle"
+price = 15000
+rank_required = 9
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_kaj1b"]
+script = ExtResource("1_ddap2")
+item_id = &"pursuit_cruiser"
+name_key = "SHOP_PURSUIT_CRUISER"
+category = &"vehicle"
+price = 18000
+rank_required = 10
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_j3c0u"]
+script = ExtResource("1_ddap2")
+item_id = &"unmarked_car"
+name_key = "SHOP_UNMARKED_CAR"
+category = &"vehicle"
+price = 12000
+rank_required = 11
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_mlbr7"]
+script = ExtResource("1_ddap2")
+item_id = &"police_boat"
+name_key = "SHOP_POLICE_BOAT"
+category = &"vehicle"
+price = 25000
+rank_required = 13
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_amnnp"]
+script = ExtResource("1_ddap2")
+item_id = &"armored_cruiser"
+name_key = "SHOP_ARMORED_CRUISER"
+category = &"vehicle"
+price = 40000
+rank_required = 15
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_a51k7"]
+script = ExtResource("1_ddap2")
+item_id = &"command_vehicle"
+name_key = "SHOP_COMMAND_VEHICLE"
+category = &"vehicle"
+price = 35000
+rank_required = 16
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_6af8m"]
+script = ExtResource("1_ddap2")
+item_id = &"helicopter"
+name_key = "SHOP_HELICOPTER"
+category = &"vehicle"
+rank_required = 17
+given = true
+
+[resource]
+script = ExtResource("2_n5r4d")
+table_id = &"vehicles"
+items = Array[ExtResource("1_ddap2")]([SubResource("Resource_ddap2"), SubResource("Resource_n5r4d"), SubResource("Resource_uj0cb"), SubResource("Resource_yc04l"), SubResource("Resource_g6i66"), SubResource("Resource_gjyf4"), SubResource("Resource_kaj1b"), SubResource("Resource_j3c0u"), SubResource("Resource_mlbr7"), SubResource("Resource_amnnp"), SubResource("Resource_a51k7"), SubResource("Resource_6af8m")])

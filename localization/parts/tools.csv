@@ -1,0 +1,36 @@
+keys,he
+TOOLS_MENU_SUBTITLE,בדיקת חומרה – שלב 0
+TOOLS_MENU_VOICE_TEST,בדיקת קול
+TOOLS_MENU_HINT_KEYBOARD,חיצים – בחירה · Enter – אישור
+TOOLS_MENU_HINT_PAD,לחצני הכיוון או הסטיק – בחירה · A – אישור
+TOOLS_KEY_TAB_F1,Tab / F1
+TOOLS_HUD_DRAW_CALLS,קריאות ציור: {count}
+TOOLS_HUD_PRIMITIVES,משולשים: {count}
+TOOLS_HUD_RAM,זיכרון: {mb} MB
+TOOLS_HUD_VRAM,זיכרון כרטיס מסך: {mb} MB
+TOOLS_HUD_CORNER,FPS {fps} · קריאות ציור {calls}
+TOOLS_CAMERA_NAME_STAGE0,רחוב 4 – הצומת
+TOOLS_CAMERA_REC,REC
+TOOLS_CAMERA_CLOCK,יום {day} · {time}
+TOOLS_BENCH_WARMUP,מתכונן...
+TOOLS_BENCH_PRIMITIVES,משולשים בפריים
+TOOLS_BENCH_WEAK_MACHINE,"גם ברמה הנמוכה המחשב לא הגיע ל-30 FPS. כדאי לנסות רמה נמוכה עם קנה מידה 60%."
+TOOLS_REPORT_LINE,{label}: {value}
+TOOLS_REPORT_SAVE,שמירה לקובץ
+TOOLS_REPORT_SECTION_SYSTEM,המחשב
+TOOLS_REPORT_SECTION_RESULTS,תוצאות הבדיקה
+TOOLS_REPORT_SECTION_VOICE,בדיקת קול
+TOOLS_REPORT_VOICE_NOT_RUN,בדיקת הקול עוד לא הופעלה במחשב הזה
+TOOLS_REPORT_VOICE_DIR,תיקיית הקולות
+TOOLS_REPORT_CPU_VALUE,{name} · {count} ליבות
+TOOLS_REPORT_RAM_VALUE,{total} GB (פנוי {available} GB)
+TOOLS_REPORT_SCREEN_VALUE,מסך {screen} · חלון {window}
+TOOLS_REPORT_ENGINE,גרסת המנוע
+TOOLS_REPORT_SECONDS,{seconds} שניות
+TOOLS_REPORT_AVG_MAX,ממוצע {avg} · שיא {max}
+TOOLS_REPORT_FRAMES,פריימים שנמדדו
+TOOLS_VOICE_SENTENCE,המשפט לבדיקה: {text}
+TOOLS_VOICE_READY_TO_CREATE,"הרשימות מוכנות. אפשר ללחוץ ״ליצור משפט״."
+TOOLS_VOICE_TRY_ALT_HINT,"אפשר לנסות את הכפתור ״לנסות דרך חלופית״."
+TOOLS_VOICE_NOT_WINDOWS_DETAIL,"המחשב הזה הוא {os}. הקול העברי נוצר בעזרת הקולות של ווינדוס, ולכן הבדיקה עובדת רק בווינדוס. המשחק עובד גם בלי קול, עם כתוביות."
+TOOLS_VOICE_WINDOWS_ONLY,הרשימה מופיעה רק בווינדוס

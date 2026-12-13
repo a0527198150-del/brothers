@@ -1,0 +1,196 @@
+[gd_resource type="Resource" script_class="RankTable" format=3]
+
+[ext_resource type="Script" path="res://data/ranks/rank_data.gd" id="1_okel8"]
+[ext_resource type="Script" path="res://data/ranks/rank_table.gd" id="2_joyxi"]
+
+[sub_resource type="Resource" id="Resource_okel8"]
+script = ExtResource("1_okel8")
+name_key = "RANK_NAME_1"
+unlocks = Array[StringName]([&"partners"])
+
+[sub_resource type="Resource" id="Resource_joyxi"]
+script = ExtResource("1_okel8")
+rank = 2
+name_key = "RANK_NAME_2"
+xp_required = 1000
+unlocks = Array[StringName]([&"handcuffs", &"flashlight", &"old_cruiser"])
+
+[sub_resource type="Resource" id="Resource_pehvi"]
+script = ExtResource("1_okel8")
+rank = 3
+name_key = "RANK_NAME_3"
+xp_required = 2500
+unlocks = Array[StringName]([&"vest_1", &"service_pistol", &"taser"])
+
+[sub_resource type="Resource" id="Resource_44c3i"]
+script = ExtResource("1_okel8")
+rank = 4
+name_key = "RANK_NAME_4"
+xp_required = 4500
+unlocks = Array[StringName]([&"officers_1", &"radio_upgrade"])
+officer_cap = 1
+free_officers = 1
+
+[sub_resource type="Resource" id="Resource_mqkj7"]
+script = ExtResource("1_okel8")
+rank = 5
+name_key = "RANK_NAME_5"
+xp_required = 7000
+unlocks = Array[StringName]([&"new_cruiser", &"officers_2"])
+officer_cap = 3
+free_officers = 2
+ceremony = &"large"
+
+[sub_resource type="Resource" id="Resource_2tui5"]
+script = ExtResource("1_okel8")
+rank = 6
+name_key = "RANK_NAME_6"
+xp_required = 10000
+unlocks = Array[StringName]([&"spike_strip", &"binoculars"])
+officer_cap = 3
+
+[sub_resource type="Resource" id="Resource_xqx6j"]
+script = ExtResource("1_okel8")
+rank = 7
+name_key = "RANK_NAME_7"
+xp_required = 14000
+unlocks = Array[StringName]([&"motorcycle"])
+officer_cap = 3
+
+[sub_resource type="Resource" id="Resource_5l15r"]
+script = ExtResource("1_okel8")
+rank = 8
+name_key = "RANK_NAME_8"
+xp_required = 18500
+unlocks = Array[StringName]([&"k9_unit"])
+officer_cap = 3
+
+[sub_resource type="Resource" id="Resource_20k8n"]
+script = ExtResource("1_okel8")
+rank = 9
+name_key = "RANK_NAME_9"
+xp_required = 23500
+unlocks = Array[StringName]([&"officers_4", &"jeep"])
+officer_cap = 7
+free_officers = 4
+ceremony = &"large"
+
+[sub_resource type="Resource" id="Resource_7st37"]
+script = ExtResource("1_okel8")
+rank = 10
+name_key = "RANK_NAME_10"
+xp_required = 29000
+unlocks = Array[StringName]([&"drone"])
+officer_cap = 7
+
+[sub_resource type="Resource" id="Resource_pkerj"]
+script = ExtResource("1_okel8")
+rank = 11
+name_key = "RANK_NAME_11"
+xp_required = 35000
+unlocks = Array[StringName]([&"detective_unit", &"forensic_lab"])
+officer_cap = 7
+
+[sub_resource type="Resource" id="Resource_n013e"]
+script = ExtResource("1_okel8")
+rank = 12
+name_key = "RANK_NAME_12"
+xp_required = 41500
+unlocks = Array[StringName]([&"camera_room"])
+officer_cap = 7
+
+[sub_resource type="Resource" id="Resource_14w30"]
+script = ExtResource("1_okel8")
+rank = 13
+name_key = "RANK_NAME_13"
+xp_required = 48500
+unlocks = Array[StringName]([&"police_boat"])
+officer_cap = 7
+
+[sub_resource type="Resource" id="Resource_uywym"]
+script = ExtResource("1_okel8")
+rank = 14
+name_key = "RANK_NAME_14"
+xp_required = 56000
+unlocks = Array[StringName]([&"marine_unit", &"officers_6"])
+officer_cap = 13
+free_officers = 6
+ceremony = &"large"
+
+[sub_resource type="Resource" id="Resource_cg65q"]
+script = ExtResource("1_okel8")
+rank = 15
+name_key = "RANK_NAME_15"
+xp_required = 64000
+unlocks = Array[StringName]([&"armored_cruiser"])
+officer_cap = 13
+
+[sub_resource type="Resource" id="Resource_ygdy8"]
+script = ExtResource("1_okel8")
+rank = 16
+name_key = "RANK_NAME_16"
+xp_required = 72500
+unlocks = Array[StringName]([&"special_unit"])
+officer_cap = 20
+free_officers = 4
+ceremony = &"large"
+
+[sub_resource type="Resource" id="Resource_issnl"]
+script = ExtResource("1_okel8")
+rank = 17
+name_key = "RANK_NAME_17"
+xp_required = 81000
+unlocks = Array[StringName]([&"helicopter"])
+officer_cap = 20
+
+[sub_resource type="Resource" id="Resource_ggrb4"]
+script = ExtResource("1_okel8")
+rank = 18
+name_key = "RANK_NAME_18"
+xp_required = 89000
+unlocks = Array[StringName]([&"city_intel"])
+officer_cap = 20
+
+[sub_resource type="Resource" id="Resource_180an"]
+script = ExtResource("1_okel8")
+rank = 19
+name_key = "RANK_NAME_19"
+xp_required = 95000
+unlocks = Array[StringName]([&"district_command"])
+officer_cap = 20
+ceremony = &"large"
+
+[sub_resource type="Resource" id="Resource_urhq5"]
+script = ExtResource("1_okel8")
+rank = 20
+name_key = "RANK_NAME_20"
+xp_required = 100000
+required_flag = &"shadow_arrested"
+unlocks = Array[StringName]([&"headquarters"])
+officer_cap = 30
+ceremony = &"huge"
+
+[resource]
+script = ExtResource("2_joyxi")
+ranks = Array[ExtResource("1_okel8")]([SubResource("Resource_okel8"), SubResource("Resource_joyxi"), SubResource("Resource_pehvi"), SubResource("Resource_44c3i"), SubResource("Resource_mqkj7"), SubResource("Resource_2tui5"), SubResource("Resource_xqx6j"), SubResource("Resource_5l15r"), SubResource("Resource_20k8n"), SubResource("Resource_7st37"), SubResource("Resource_pkerj"), SubResource("Resource_n013e"), SubResource("Resource_14w30"), SubResource("Resource_uywym"), SubResource("Resource_cg65q"), SubResource("Resource_ygdy8"), SubResource("Resource_issnl"), SubResource("Resource_ggrb4"), SubResource("Resource_180an"), SubResource("Resource_urhq5")])
+fixed_sources = Array[StringName]([&"mission", &"story", &"side", &"spy", &"partner", &"challenge", &"district_cleaned", &"debug"])
+bonus_sources = Array[StringName]([&"dispatch", &"open_world"])
+clean_arrest_bonus = 0.5
+self_transport_bonus = 0.25
+flat_bonuses = {
+&"civilian_hurt": -200,
+&"life_saved": 150,
+&"shot_prevented": 100,
+&"unjustified_shot": -100
+}
+district_cleaned_xp = 500
+mission_rank_gates = {
+&"m_1_10": 6,
+&"m_2_10": 10,
+&"m_3_10": 12,
+&"m_4_10": 15,
+&"m_5_10": 19
+}
+mission_xp_gates = {
+&"m_5_10": 97000
+}

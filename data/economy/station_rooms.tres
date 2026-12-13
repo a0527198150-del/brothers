@@ -1,0 +1,198 @@
+[gd_resource type="Resource" script_class="PriceTable" format=3]
+
+[ext_resource type="Script" path="res://data/economy/shop_item_data.gd" id="1_iol7i"]
+[ext_resource type="Script" path="res://data/economy/price_table.gd" id="2_woth4"]
+
+[sub_resource type="Resource" id="Resource_iol7i"]
+script = ExtResource("1_iol7i")
+item_id = &"monitor_corner"
+name_key = "SHOP_MONITOR_CORNER"
+category = &"room"
+given = true
+required_mission = &"m_0_4"
+
+[sub_resource type="Resource" id="Resource_woth4"]
+script = ExtResource("1_iol7i")
+item_id = &"armory"
+name_key = "SHOP_ARMORY"
+category = &"room"
+price = 5000
+
+[sub_resource type="Resource" id="Resource_7p14s"]
+script = ExtResource("1_iol7i")
+item_id = &"armory_2"
+name_key = "SHOP_ARMORY_2"
+category = &"room"
+price = 15000
+rank_required = 9
+required_item = &"armory"
+
+[sub_resource type="Resource" id="Resource_sf6k6"]
+script = ExtResource("1_iol7i")
+item_id = &"cells_1"
+name_key = "SHOP_CELLS_1"
+category = &"room"
+price = 8000
+rank_required = 3
+
+[sub_resource type="Resource" id="Resource_a3x7d"]
+script = ExtResource("1_iol7i")
+item_id = &"cells_2"
+name_key = "SHOP_CELLS_2"
+category = &"room"
+price = 20000
+rank_required = 9
+required_item = &"cells_1"
+
+[sub_resource type="Resource" id="Resource_qifmx"]
+script = ExtResource("1_iol7i")
+item_id = &"garage"
+name_key = "SHOP_GARAGE"
+category = &"room"
+price = 6000
+rank_required = 2
+
+[sub_resource type="Resource" id="Resource_rw6mv"]
+script = ExtResource("1_iol7i")
+item_id = &"youth_club"
+name_key = "SHOP_YOUTH_CLUB"
+category = &"room"
+price = 8000
+rank_required = 3
+required_mission = &"m_1_3"
+
+[sub_resource type="Resource" id="Resource_h6tlu"]
+script = ExtResource("1_iol7i")
+item_id = &"shooting_range"
+name_key = "SHOP_SHOOTING_RANGE"
+category = &"room"
+price = 9000
+rank_required = 3
+
+[sub_resource type="Resource" id="Resource_fjqr6"]
+script = ExtResource("1_iol7i")
+item_id = &"interrogation_room"
+name_key = "SHOP_INTERROGATION_ROOM"
+category = &"room"
+price = 10000
+rank_required = 4
+
+[sub_resource type="Resource" id="Resource_gkq01"]
+script = ExtResource("1_iol7i")
+item_id = &"dispatch_room"
+name_key = "SHOP_DISPATCH_ROOM"
+category = &"room"
+price = 12000
+rank_required = 4
+
+[sub_resource type="Resource" id="Resource_4dkg1"]
+script = ExtResource("1_iol7i")
+item_id = &"gym"
+name_key = "SHOP_GYM"
+category = &"room"
+price = 7000
+rank_required = 5
+
+[sub_resource type="Resource" id="Resource_5kw4p"]
+script = ExtResource("1_iol7i")
+item_id = &"briefing_room"
+name_key = "SHOP_BRIEFING_ROOM"
+category = &"room"
+price = 6000
+rank_required = 5
+
+[sub_resource type="Resource" id="Resource_nw8s3"]
+script = ExtResource("1_iol7i")
+item_id = &"parking_1"
+name_key = "SHOP_PARKING_1"
+category = &"room"
+price = 10000
+rank_required = 5
+
+[sub_resource type="Resource" id="Resource_7odqs"]
+script = ExtResource("1_iol7i")
+item_id = &"parking_2"
+name_key = "SHOP_PARKING_2"
+category = &"room"
+price = 15000
+rank_required = 12
+required_item = &"parking_1"
+
+[sub_resource type="Resource" id="Resource_wbbl5"]
+script = ExtResource("1_iol7i")
+item_id = &"clinic"
+name_key = "SHOP_CLINIC"
+category = &"room"
+price = 14000
+rank_required = 7
+
+[sub_resource type="Resource" id="Resource_anbwq"]
+script = ExtResource("1_iol7i")
+item_id = &"driving_track"
+name_key = "SHOP_DRIVING_TRACK"
+category = &"room"
+price = 10000
+rank_required = 7
+
+[sub_resource type="Resource" id="Resource_w8oif"]
+script = ExtResource("1_iol7i")
+item_id = &"kennel"
+name_key = "SHOP_KENNEL"
+category = &"room"
+price = 12000
+rank_required = 8
+
+[sub_resource type="Resource" id="Resource_keudr"]
+script = ExtResource("1_iol7i")
+item_id = &"drone_room"
+name_key = "SHOP_DRONE_ROOM"
+category = &"room"
+price = 15000
+rank_required = 10
+
+[sub_resource type="Resource" id="Resource_h7e44"]
+script = ExtResource("1_iol7i")
+item_id = &"forensic_lab_room"
+name_key = "SHOP_FORENSIC_LAB_ROOM"
+category = &"room"
+price = 25000
+rank_required = 11
+
+[sub_resource type="Resource" id="Resource_wcuch"]
+script = ExtResource("1_iol7i")
+item_id = &"camera_room"
+name_key = "SHOP_CAMERA_ROOM"
+category = &"room"
+price = 30000
+rank_required = 12
+
+[sub_resource type="Resource" id="Resource_skggf"]
+script = ExtResource("1_iol7i")
+item_id = &"harbor_substation"
+name_key = "SHOP_HARBOR_SUBSTATION"
+category = &"room"
+price = 35000
+rank_required = 13
+
+[sub_resource type="Resource" id="Resource_n2f15"]
+script = ExtResource("1_iol7i")
+item_id = &"district_substation"
+name_key = "SHOP_DISTRICT_SUBSTATION"
+category = &"room"
+price = 30000
+rank_required = 16
+repeatable = true
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_hytv1"]
+script = ExtResource("1_iol7i")
+item_id = &"helipad"
+name_key = "SHOP_HELIPAD"
+category = &"room"
+price = 60000
+rank_required = 17
+
+[resource]
+script = ExtResource("2_woth4")
+table_id = &"station_rooms"
+items = Array[ExtResource("1_iol7i")]([SubResource("Resource_iol7i"), SubResource("Resource_woth4"), SubResource("Resource_7p14s"), SubResource("Resource_sf6k6"), SubResource("Resource_a3x7d"), SubResource("Resource_qifmx"), SubResource("Resource_rw6mv"), SubResource("Resource_h6tlu"), SubResource("Resource_fjqr6"), SubResource("Resource_gkq01"), SubResource("Resource_4dkg1"), SubResource("Resource_5kw4p"), SubResource("Resource_nw8s3"), SubResource("Resource_7odqs"), SubResource("Resource_wbbl5"), SubResource("Resource_anbwq"), SubResource("Resource_w8oif"), SubResource("Resource_keudr"), SubResource("Resource_h7e44"), SubResource("Resource_wcuch"), SubResource("Resource_skggf"), SubResource("Resource_n2f15"), SubResource("Resource_hytv1")])

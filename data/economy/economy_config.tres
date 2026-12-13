@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EconomyConfig" format=3]
+
+[ext_resource type="Script" path="res://data/economy/economy_config.gd" id="1_qvtpp"]
+
+[resource]
+script = ExtResource("1_qvtpp")
+start_station_funds = 5000
+salary_base = 500
+salary_per_rank = 150
+salary_period_days = 7
+salary_first_day = 7
+pay_hour = 8.0
+weekly_budget_per_rank = 500
+weekly_budget_after_mission = &"m_0_4"
+officer_daily_wage = 100
+station_debt_limit = 5000
+district_cleaned_grant = 20000
+bounties = {
+&"baron": 15000,
+&"captain": 20000,
+&"fox": 30000,
+&"shadow": 50000,
+&"snake": 10000
+}
+hospital_fees = {
+&"easy": 0,
+&"hard": 800,
+&"normal": 300
+}
+grade_min_scores = Array[int]([1400, 1150, 900, 0])
+grade_ids = Array[StringName]([&"excellent", &"very_good", &"good", &"pass"])
+grade_multipliers = Array[float]([1.25, 1.1, 1.0, 0.9])
+clean_arrest_money_multiplier = 2.0
+mission_base_score = 1000
+repair_share_per_damage_stage = 0.1
+donation_mood_bonus = 3
