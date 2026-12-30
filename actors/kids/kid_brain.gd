@@ -124,7 +124,7 @@ func set_manual_step(on: bool) -> void:
 func step(delta: float) -> void:
 	if mode == Mode.HOME:
 		return
-	if lod.update(delta, global_position.distance_to(_focus_position())):
+	if lod.update(delta, AILod.with_scene(global_position.distance_to(_focus_position()), global_position)):
 		think(lod.take_think_delta())
 	_move(delta)
 

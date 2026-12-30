@@ -41,12 +41,12 @@ func places() -> Dictionary:
 		&"buddy_car": at(&"loc_station_garage", Vector3(-0.2, 0.0, -6.0), 180.0),
 		# The front of the station and who looks at it.
 		&"front": pos(Vector3(1599.0, 0.0, WINDOW_Z), 180.0),
-		&"front_view": pos(Vector3(1590.0, 0.0, 1806.0)),
+		&"front_view": pos(Vector3(1587.0, 0.0, 1800.6)),
 		&"shaul_street": pos(Vector3(1576.0, 0.0, 1799.4), -55.0),
 		&"boy_1": pos(Vector3(1427.0, 0.0, 1893.0), -110.0),
 		&"boy_2": pos(Vector3(1423.8, 0.0, 1894.6), -120.0),
 		&"ball": pos(Vector3(1425.6, 0.0, 1892.6)),
-		&"above": pos(Vector3(1580.0, 26.0, 1822.0)),
+		&"above": pos(Vector3(1573.0, 0.0, 1792.0)),
 	}
 
 
@@ -78,13 +78,13 @@ func cast() -> Array[CastEntry]:
 func shots(scene_id: StringName) -> Array[SceneShot]:
 	if scene_id == &"ending":
 		return [
-			shot(&"above", &"front", 7.0).from(Vector3(0.0, 0.0, 0.0)).at(Vector3(0.0, 4.0, 0.0)).moves_to(Vector3(6.0, 9.0, 14.0)).lens(50.0)
+			shot(&"above", &"front", 7.0).from(Vector3(0.0, 6.0, 0.0)).at(Vector3(0.0, 6.0, 0.0)).moves_to(Vector3(-7.0, 13.0, 2.0)).lens(52.0)
 					.says(&"m04_ending", &"radio"),
-			shot(&"above", &"front", 4.0).from(Vector3(6.0, 9.0, 14.0)).at(Vector3(0.0, 4.0, 0.0)).moves_to(Vector3(7.0, 10.5, 16.5)).lens(50.0)
+			shot(&"above", &"front", 4.6).from(Vector3(-7.0, 13.0, 2.0)).at(Vector3(0.0, 6.0, 0.0)).moves_to(Vector3(-11.0, 17.0, 3.0)).lens(52.0)
 					.title("STAGE_CHAPTER_1", "STAGE_CHAPTER_1_SUB"),
 		]
 	return [
-		shot(&"front_view", &"front", 4.6).from(Vector3(0.0, 1.7, 0.0)).at(Vector3(0.0, 5.0, 0.0)).moves_to(Vector3(2.5, 1.8, -1.0)).lens(56.0)
+		shot(&"front_view", &"front", 4.6).from(Vector3(0.0, 2.2, 0.0)).at(Vector3(0.0, 5.2, 0.0)).moves_to(Vector3(3.0, 2.4, -1.2)).lens(58.0)
 				.says(&"m04_lights").does(_lights_on),
 		shot(&"shaul_street", &"shaul", 2.6).from(Vector3(1.6, 1.6, -1.9)).at(Vector3(0.0, 1.5, 0.0)).lens(38.0),
 		shot(&"ball", &"boy_1", 3.2).from(Vector3(2.8, 1.35, -2.2)).at(Vector3(-1.0, 1.0, 0.6)).lens(46.0),
@@ -114,6 +114,9 @@ func on_start() -> void:
 
 func on_step(step_id: StringName) -> void:
 	match step_id:
+		&"lights":
+			# Dusk: the lights are to be seen, and the boys are still at the court.
+			TimeWeather.set_hour(maxf(TimeWeather.hour, COURT_HOUR))
 		&"monitors":
 			# The corner works from now on: four cameras, free.
 			EconomySystem.give_item(&"monitor_corner")

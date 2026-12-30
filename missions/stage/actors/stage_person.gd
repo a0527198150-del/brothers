@@ -118,6 +118,7 @@ static func make_name_tag(key: String, height_m: float) -> Label3D:
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	# The same small size on the screen near and far.
 	label.fixed_size = true
+	label.layers = Constants.RENDER_LAYER_NAMES
 	label.position.y = height_m
 	label.visibility_range_end = NAME_TAG_M
 	label.visibility_range_end_margin = 1.0
@@ -194,7 +195,7 @@ func place_at(where: Transform3D) -> void:
 func _physics_process(delta: float) -> void:
 	_think_s -= delta
 	if _think_s <= 0.0:
-		var distance: float = _distance_to_player()
+		var distance: float = AILod.with_scene(_distance_to_player(), global_position)
 		var step_s: float = THINK_S if distance < FAR_M else FAR_THINK_S
 		_think(step_s)
 		_think_s = step_s
@@ -242,6 +243,7 @@ func _move(delta: float) -> void:
 		velocity.z = _velocity_wish.z
 		velocity.y = 0.0 if is_on_floor() else velocity.y - GRAVITY * delta
 		move_and_slide()
+		StepClimb.climb(self, _velocity_wish)
 		model.move_speed = Vector2(velocity.x, velocity.z).length()
 	model.rotation.y = lerp_angle(model.rotation.y, _facing_yaw, 1.0 - exp(-TURN_RATE * delta))
 

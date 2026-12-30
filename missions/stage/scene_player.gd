@@ -23,6 +23,12 @@ const BLINK_S: float = 0.22
 const CAMERA_SHADER: String = "res://shaders/stage_camera_view.gdshader"
 const CAMERA_LABEL_SIZE: int = 26
 const CAMERA_LABEL_MARGIN: float = 34.0
+const FILL_AT: Vector3 = Vector3(0.9, 0.5, 0.0)
+const FILL_RANGE_M: float = 9.0
+const FILL_ENERGY: float = 0.55
+const FILL_COLOR: Color = Color(1.0, 0.95, 0.88)
+## Something nearer than this before the lens (and before what it looks at) spoils a picture.
+const BLOCKED_M: float = 3.0
 
 var stage: MissionStage = null
 var camera: Camera3D = null
@@ -48,15 +54,29 @@ var _blink: ColorRect = null
 var _camera_label: Label = null
 ## HUD layers hidden while the scene plays.
 var _hidden: Array[CanvasLayer] = []
+var _fill: OmniLight3D = null
+## Set by the play tests: pictures that are blocked or taken from inside a wall are noted here.
+var checks_views: bool = false
+var notes: Array[String] = []
 
 
 func setup(owner_stage: MissionStage) -> void:
 	stage = owner_stage
 	camera = Camera3D.new()
 	camera.name = "SceneCamera"
-	camera.cull_mask = Constants.PLAYER_CAMERA_CULL_MASK
+	camera.cull_mask = Constants.PLAYER_CAMERA_CULL_MASK & ~Constants.RENDER_LAYER_NAMES
 	add_child(camera)
 	camera.current = false
+	# A soft light beside the lens, so faces are never black (evening, shade, unlit rooms).
+	_fill = OmniLight3D.new()
+	_fill.position = FILL_AT
+	_fill.omni_range = FILL_RANGE_M
+	_fill.light_energy = 0.0
+	_fill.light_color = FILL_COLOR
+	_fill.light_specular = 0.1
+	_fill.shadow_enabled = false
+	_fill.visible = false
+	camera.add_child(_fill)
 	_layer = CanvasLayer.new()
 	_layer.layer = LAYER
 	_layer.visible = false
@@ -165,6 +185,8 @@ func stop() -> void:
 	if RadioSystem.dialogue_finished.is_connected(_on_dialogue_finished):
 		RadioSystem.dialogue_finished.disconnect(_on_dialogue_finished)
 	camera.current = false
+	_fill.visible = false
+	AILod.scene_eye = Vector3.INF
 	var world: GameWorld = stage.world
 	world.prompts.visible = true
 	_show_hud(true)
@@ -230,11 +252,37 @@ func _start_shot(index: int) -> void:
 		shot.action.call()
 	_update_camera()
 	camera.make_current()
+	var close: float = 1.0 - clampf((_from.distance_to(stage.place_position(_look_id) + shot.look_offset) - FILL_RANGE_M * 0.6) / (FILL_RANGE_M * 0.6), 0.0, 1.0)
+	_fill.light_energy = FILL_ENERGY * close
+	_fill.visible = close > 0.0 and shot.camera_id == &""
+	if checks_views:
+		_check_view.call_deferred(index)
 	_waits_for = &""
 	if shot.dialogue_id != &"":
 		_waits_for = shot.dialogue_id
 		RadioSystem.play_dialogue(shot.dialogue_id, shot.channel)
 	shot_started.emit(index)
+
+
+## Notes a camera that stands in a wall or looks at one from near by.
+func _check_view(index: int) -> void:
+	if index != _index or camera == null or not camera.is_inside_tree():
+		return
+	var shot: SceneShot = _shots[index]
+	var space: PhysicsDirectSpaceState3D = stage.get_world_3d().direct_space_state
+	var look: Vector3 = stage.place_position(_look_id) + shot.look_offset
+	for at: Vector3 in ([_from, _to] as Array[Vector3]):
+		var inside: PhysicsPointQueryParameters3D = PhysicsPointQueryParameters3D.new()
+		inside.position = at
+		inside.collision_mask = Constants.PHYSICS_LAYER_WORLD
+		if not space.intersect_point(inside, 1).is_empty():
+			notes.append("picture %d: the camera stands inside a wall at %s" % [index, at.snappedf(0.1)])
+			return
+		var ray: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(at, look, Constants.PHYSICS_LAYER_WORLD | Constants.PHYSICS_LAYER_VEHICLES)
+		var hit: Dictionary = space.intersect_ray(ray)
+		if not hit.is_empty() and at.distance_to(hit["position"] as Vector3) < minf(BLOCKED_M, at.distance_to(look) * 0.7):
+			notes.append("picture %d: something stands %.1f m before the camera at %s" % [index, at.distance_to(hit["position"] as Vector3), at.snappedf(0.1)])
+			return
 
 
 func _on_dialogue_finished(dialogue_id: StringName) -> void:
@@ -262,6 +310,7 @@ func _update_camera() -> void:
 	if at.distance_to(look) < 0.1:
 		look += Vector3.FORWARD
 	camera.global_position = at
+	AILod.scene_eye = at
 	var way: Vector3 = (look - at).normalized()
 	camera.look_at(look, Vector3.UP if absf(way.y) < 0.98 else Vector3.FORWARD)
 

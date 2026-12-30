@@ -43,6 +43,8 @@ func started(entry: CastEntry, car: Node3D) -> void:
 			return
 	if entry.params.has("route") and not bool(entry.params.get("waits", false)) and not bool(entry.params.get("flee", false)) and entry.behaviour != &"tail":
 		drive_route(entry.id, _points(entry.params["route"] as Array), float(entry.params.get("kmh", 35.0)), bool(entry.params.get("loop", false)))
+		# It comes driving into the picture, not from a standstill.
+		_drives[entry.id]["speed"] = float(entry.params.get("kmh", 35.0)) * MS_PER_KMH * 0.8
 
 
 func ended(vehicle_id: StringName) -> void:
@@ -51,7 +53,9 @@ func ended(vehicle_id: StringName) -> void:
 
 ## Drives along points by itself.
 func drive_route(vehicle_id: StringName, points: Array[Vector3], kmh: float, loop: bool = false) -> void:
-	_drives[vehicle_id] = {"route": points, "index": 0, "kmh": kmh, "loop": loop, "speed": 0.0, "auto": true}
+	# On the move it keeps its speed.
+	var speed: float = float((_drives[vehicle_id] as Dictionary)["speed"]) if _drives.has(vehicle_id) else 0.0
+	_drives[vehicle_id] = {"route": points, "index": 0, "kmh": kmh, "loop": loop, "speed": speed, "auto": true}
 
 
 ## One frame of driving to a point (the tail behaviour).
