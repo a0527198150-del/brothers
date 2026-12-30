@@ -33,6 +33,7 @@ var link: StationLink = null
 var points: Dictionary[StringName, Interactable] = {}
 var furniture: Node3D = null
 
+var _trophies: Node3D = null
 var _refresh_left_s: float = 0.0
 
 
@@ -53,6 +54,9 @@ func setup(station_link: StationLink) -> void:
 		item.position = get_point(station, id)
 		points[id] = item
 	furniture = StationFurniture.build(station)
+	_show_trophies()
+	StationOps.trophy_earned.connect(func(_id: StringName) -> void: _show_trophies())
+	StationOps.state_loaded.connect(_show_trophies)
 	refresh()
 	StationOps.rooms.room_built.connect(_on_room_built)
 	StationOps.state_loaded.connect(sync_rooms)
@@ -92,6 +96,10 @@ func _process(delta: float) -> void:
 	if _refresh_left_s <= 0.0:
 		_refresh_left_s = REFRESH_S
 		refresh()
+
+
+func _show_trophies() -> void:
+	_trophies = StationFurniture.build_trophies(furniture, _trophies)
 
 
 ## Tells the building which rooms are ready (landmarks: `station.set_room_built(room_id, true)`).

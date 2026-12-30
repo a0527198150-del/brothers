@@ -11,6 +11,9 @@ const LEGEND: Array[Dictionary] = [
 	{"kind": MapMarkers.KIND_DISPATCH, "key": "MAP_LEGEND_DISPATCH"},
 	{"kind": MapMarkers.KIND_UNIT, "key": "MAP_LEGEND_UNIT"},
 	{"kind": MapMarkers.KIND_CAMERA, "key": "MAP_LEGEND_CAMERA"},
+	{"kind": MapLayers.KIND_HOT_SPOT, "key": "MAP_LEGEND_HOT_SPOT"},
+	{"kind": MapLayers.KIND_MEETING, "key": "MAP_LEGEND_MEETING"},
+	{"kind": MapLayers.KIND_MARKED_CAR, "key": "MAP_LEGEND_MARKED_CAR"},
 	{"kind": MapMarkers.KIND_WAYPOINT, "key": "MAP_LEGEND_WAYPOINT"},
 ]
 
@@ -34,6 +37,16 @@ func refresh() -> void:
 	view.waypoint_cleared.connect(func() -> void:
 		notice_requested.emit(tr("MAP_WAYPOINT_CLEARED"))
 		_update_buttons())
+	var layers: HBoxContainer = TabletKit.add_row(self, 8)
+	TabletKit.add_text(layers, tr("MAP_LAYERS"), TabletKit.TINY_SIZE, TabletKit.DIM)
+	for layer: StringName in MapLayers.LAYERS:
+		var toggle: Button = TabletKit.add_button(layers, tr("MAP_LAYER_" + String(layer).to_upper()), TabletKit.TINY_SIZE)
+		toggle.toggle_mode = true
+		toggle.button_pressed = MapLayers.is_on(layer)
+		toggle.set_meta(&"layer", layer)
+		toggle.toggled.connect(func(on: bool) -> void:
+			MapLayers.set_on(layer, on)
+			view.queue_redraw())
 	var bottom: HBoxContainer = TabletKit.add_row(self, 10)
 	var legend: HFlowContainer = HFlowContainer.new()
 	legend.size_flags_horizontal = Control.SIZE_EXPAND_FILL

@@ -43,3 +43,30 @@ static func fill_side(column: VBoxContainer, case_id: StringName, answer_line: S
 		TabletKit.add_paragraph(card, answer_line, TabletKit.SMALL_SIZE, TabletKit.OFF_WHITE)
 	else:
 		TabletKit.add_paragraph(column, StationData.text("BOARD_HOW"), TabletKit.TINY_SIZE)
+
+
+## The possible connections of a pair of cards as buttons; [param on_choice] gets the relation id.
+static func add_options(column: VBoxContainer, case_id: StringName, link: Dictionary, on_choice: Callable) -> void:
+	var first: Dictionary = CaseFiles.board.get_card(case_id, StringName(str(link["a"])))
+	var second: Dictionary = CaseFiles.board.get_card(case_id, StringName(str(link["b"])))
+	for option: Variant in StationData.list(link["options"]):
+		var button: Button = TabletKit.add_button(column, "%s  %s  %s" % [StationData.text(str(first["title_key"])), StationData.text("RELATION_" + str(option).to_upper()), StationData.text(str(second["title_key"]))], TabletKit.SMALL_SIZE)
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.set_meta(&"relation", str(option))
+		button.pressed.connect(on_choice.bind(StringName(str(option))))
+
+
+## Shows on the board what came out of a pair, and returns the line for the side panel.
+static func apply_answer(view: CaseBoardView, case_id: StringName, result: Dictionary, card_a: StringName) -> String:
+	var line: String = StationData.text(str(result["text_key"]))
+	view.set_hint(&"")
+	if result["result"] == CaseBoard.RESULT_LINKED:
+		view.update_threads(StationData.i(CaseFiles.board.solved[CaseFiles.board.solved.size() - 1].get_slice(":", 1)))
+		if str(result["lead_key"]) != "":
+			line += "\n" + StationData.text("BOARD_LEAD").format({"lead": StationData.text(str(result["lead_key"]))})
+	elif bool(result["hint"]):
+		var hint: Dictionary = CaseFiles.board.get_hint(case_id, card_a)
+		if not hint.is_empty():
+			view.set_hint(StringName(str(hint["id"])))
+			line += "\n" + StationData.text("BOARD_HINT_CARD").format({"card": StationData.text(str(hint["title_key"]))})
+	return line

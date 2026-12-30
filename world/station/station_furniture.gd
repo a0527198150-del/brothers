@@ -61,15 +61,48 @@ static func _trophy_case(mb: WorldMeshBuilder, body: StaticBody3D) -> void:
 	_box(mb, &"st_wood", at + Vector3(0.0, 1.8, 0.0), Vector3(1.32, 0.06, 0.36))
 	_box(mb, &"st_board", at + Vector3(0.0, 1.25, 0.15), Vector3(1.22, 1.08, 0.02))
 	_box(mb, &"st_steel", at + Vector3(0.0, 1.2, 0.0), Vector3(1.2, 0.02, 0.3))
-	for index: int in 4:
-		var x: float = -0.42 + 0.28 * float(index)
-		var shelf: float = 0.72 if index % 2 == 0 else 1.22
-		mb.add_cylinder(&"st_yellow", at + Vector3(x, shelf, 0.0), 0.05, 0.03, 0.05, 8)
-		mb.add_cylinder(&"st_yellow", at + Vector3(x, shelf + 0.05, 0.0), 0.02, 0.07, 0.16, 10)
-	# Father's photo in a frame, beside the case.
-	_box(mb, &"st_wood_top", at + Vector3(0.0, 2.16, 0.16), Vector3(0.46, 0.36, 0.03))
-	_box(mb, &"st_paper", at + Vector3(0.0, 2.16, 0.14), Vector3(0.38, 0.28, 0.02), Color(0.72, 0.68, 0.6))
 	_solid(body, at + Vector3(0.0, 0.95, 0.0), Vector3(1.32, 1.9, 0.36))
+
+
+## What stands in the case now: one thing for every trophy the player earned, and father's photo above it once it was
+## found. Replaces the old node [param before].
+static func build_trophies(root: Node3D, before: Node3D = null) -> Node3D:
+	if before != null:
+		before.queue_free()
+	var mb: WorldMeshBuilder = WorldMeshBuilder.new()
+	var at: Vector3 = Vector3(5.2, F, StationBuilding.FRONT_ROOMS_BACK_Z - 0.3)
+	var place: int = 0
+	for trophy: Dictionary in StationOps.get_trophies():
+		if not StationData.b(trophy["earned"]):
+			continue
+		if trophy["id"] == &"father_photo":
+			_box(mb, &"st_wood_top", at + Vector3(-0.3, 2.06, 0.16), Vector3(0.46, 0.36, 0.03))
+			_box(mb, &"st_paper", at + Vector3(-0.3, 2.06, 0.14), Vector3(0.38, 0.28, 0.02), Color(0.72, 0.68, 0.6))
+			_box(mb, &"st_fabric", at + Vector3(-0.3, 2.03, 0.128), Vector3(0.1, 0.18, 0.01), Color(0.4, 0.42, 0.55))
+			continue
+		var x: float = -0.51 + 0.17 * float(place % 7)
+		var y: float = [1.22, 0.71][(place / 7) % 2]
+		var z: float = -0.05 if place < 14 else 0.07
+		match str(trophy["kind"]):
+			"medal":
+				_box(mb, &"st_flag_blue", at + Vector3(x, y + 0.1, z), Vector3(0.05, 0.12, 0.01))
+				mb.add_cylinder(&"st_yellow", at + Vector3(x, y, z), 0.035, 0.035, 0.045, 12)
+			"photo":
+				_box(mb, &"st_wood_top", at + Vector3(x, y + 0.09, z), Vector3(0.14, 0.18, 0.015))
+				_box(mb, &"st_paper", at + Vector3(x, y + 0.09, z - 0.009), Vector3(0.11, 0.14, 0.005))
+			_:
+				mb.add_cylinder(&"st_wood", at + Vector3(x, y, z), 0.045, 0.045, 0.03, 10)
+				mb.add_cylinder(&"st_yellow", at + Vector3(x, y + 0.03, z), 0.012, 0.012, 0.05, 6)
+				mb.add_cylinder(&"st_yellow", at + Vector3(x, y + 0.08, z), 0.02, 0.055, 0.1, 12)
+		place += 1
+	var node: Node3D = Node3D.new()
+	node.name = "Trophies"
+	if place > 0 or not mb.is_empty():
+		var mesh: MeshInstance3D = StationMaterials.commit(mb, "TrophyMesh", false)
+		mesh.visibility_range_end = 18.0
+		node.add_child(mesh)
+	root.add_child(node)
+	return node
 
 
 ## At the west end of the corridor.

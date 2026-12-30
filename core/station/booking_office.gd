@@ -89,6 +89,7 @@ func add_arrest(info: Dictionary = {}) -> int:
 		"interrogation": str(info.get("interrogation", "")), "call": str(info.get("call", "")), "photo": 0.0, "prints": 0.0, "print_match": false,
 		"evidence": StationData.texts(StationData.list(info.get("evidence", []))), "confessed": false, "arrested_h": StationData.now_hours(), "arrives_h": 0.0,
 		"booked_h": 0.0, "self": false, "score": 0, "repeat": StationData.b(info.get("repeat", false)),
+		"suspect_id": str(info.get("suspect_id", "")),
 	}
 	_next_id += 1
 	records.push_front(record)

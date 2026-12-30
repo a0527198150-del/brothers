@@ -73,38 +73,14 @@ func _on_pair(card_a: StringName, card_b: StringName) -> void:
 		return
 	var column: VBoxContainer = _open_overlay(TabletKit.CARD, ASK_WIDTH)
 	TabletKit.add_header(column, tr("BOARD_WHAT_LINK"), TabletKit.GOLD)
-	var first: Dictionary = CaseFiles.board.get_card(case_id, StringName(str(link["a"])))
-	var second: Dictionary = CaseFiles.board.get_card(case_id, StringName(str(link["b"])))
-	for option: Variant in StationData.list(link["options"]):
-		var button: Button = TabletKit.add_button(column, "%s  %s  %s" % [tr(str(first["title_key"])), tr("RELATION_" + str(option).to_upper()), tr(str(second["title_key"]))], TabletKit.SMALL_SIZE)
-		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		button.set_meta(&"relation", str(option))
-		button.pressed.connect(func() -> void:
-			_close_overlay()
-			_say(CaseFiles.link_cards(case_id, card_a, card_b, StringName(str(option))), card_a))
+	CaseBoardPanel.add_options(column, case_id, link, func(relation: StringName) -> void:
+		_close_overlay()
+		_say(CaseFiles.link_cards(case_id, card_a, card_b, relation), card_a))
 	focus_first.call_deferred()
 
 
 func _say(result: Dictionary, card_a: StringName) -> void:
-	_answer_line = tr(str(result["text_key"]))
-	view.set_hint(&"")
+	_answer_line = CaseBoardPanel.apply_answer(view, case_id, result, card_a)
 	if result["result"] == CaseBoard.RESULT_LINKED:
-		view.update_threads(int(CaseFiles.board.find_link(case_id, card_a, _other_card(card_a)).get("index", -1)))
-		if str(result["lead_key"]) != "":
-			_answer_line += "\n" + tr("BOARD_LEAD").format({"lead": tr(str(result["lead_key"]))})
 		show_notice(tr("BOARD_LINKED"), TabletKit.GOOD)
-	elif bool(result["hint"]):
-		var hint: Dictionary = CaseFiles.board.get_hint(case_id, card_a)
-		if not hint.is_empty():
-			view.set_hint(StringName(str(hint["id"])))
-			_answer_line += "\n" + tr("BOARD_HINT_CARD").format({"card": tr(str(hint["title_key"]))})
 	refresh()
-
-
-## The card that the newest solved link joins to [param card_a].
-func _other_card(card_a: StringName) -> StringName:
-	var last: PackedStringArray = CaseFiles.board.solved[CaseFiles.board.solved.size() - 1].split(":")
-	for link: Dictionary in CaseFiles.board.get_links(case_id):
-		if int(link["index"]) == int(last[1]):
-			return StringName(str(link["b"])) if str(link["a"]) == String(card_a) else StringName(str(link["a"]))
-	return &""

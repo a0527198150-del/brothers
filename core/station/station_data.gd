@@ -40,6 +40,13 @@ static func day_of(hours: float) -> int:
 	return floori(hours / HOURS_PER_DAY) + Constants.START_DAY
 
 
+## "day 4 · 21:42:13" of an absolute hour, as under a security picture.
+static func moment_text(hours: float) -> String:
+	var rest: float = fposmod(hours, 24.0)
+	var seconds: int = floori(rest * 3600.0)
+	return text("CAM_WALL_CLOCK").format({"day": day_of(hours), "time": "%02d:%02d:%02d" % [floori(seconds / 3600.0), floori(seconds / 60.0) % 60, seconds % 60]})
+
+
 ## Real seconds that [param hours] game hours take.
 static func real_seconds(hours: float) -> float:
 	return hours * Constants.REAL_SECONDS_PER_GAME_HOUR

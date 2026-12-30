@@ -35,6 +35,7 @@ var visitors: StationVisitors = StationVisitors.new()
 var booking: BookingOffice = BookingOffice.new()
 var stats: RecordBook = RecordBook.new()
 var city: CityChange = CityChange.new()
+var camera_crew: CameraCrew = CameraCrew.new()
 ## Trophies already shown to the player.
 var trophies_seen: Array[StringName] = []
 ## False in tests that move the clock by hand.
@@ -69,6 +70,10 @@ func _ready() -> void:
 	booking.suspect_returned.connect(_on_suspect_returned)
 	stats.stat_changed.connect(func(_stat: StringName, _value: int) -> void: check_trophies())
 	city.hot_spot_cleaned.connect(func(_spot: StringName, _district: int) -> void: stats.add(&"hot_spots"))
+	camera_crew.job_done.connect(_on_camera_job_done)
+	camera_crew.job_failed.connect(func(camera_id: StringName, reason: StringName) -> void:
+		notice.emit("NOTICE_CAMERA_CREW_FAILED", {"camera": CameraSystem.get_screen_name(camera_id), "reason": tr(CameraSystem.get_block_reason_key(reason))}))
+	RadioSystem.unit_info[CameraWatcher.UNIT] = {"call_sign_key": "CAM_WATCHER_CALL_SIGN", "name_key": "CAM_WATCHER_CALL_SIGN", "kind": &"watcher", "pitch": 1.0, "radio_unit": false}
 	visitors.plan_day(TimeWeather.day)
 
 
@@ -89,6 +94,7 @@ func tick() -> void:
 	booking.tick(now)
 	visitors.tick(now)
 	inbox.deliver(now)
+	camera_crew.tick(now)
 
 
 ## Back to a new game.
@@ -317,6 +323,10 @@ func _on_fleet_job_done(vehicle_id: int, kind: StringName) -> void:
 	notice.emit("NOTICE_FLEET_" + String(kind).to_upper(), {"name": StationFleet.get_type_name(StringName(str(vehicle["type"]))), "side": StationData.i(vehicle["side"])})
 
 
+func _on_camera_job_done(camera_id: StringName, repaired: bool) -> void:
+	RadioSystem.say(&"dispatch", "CAM_CREW_REPAIRED" if repaired else "CAM_CREW_INSTALLED", RadioSystem.PRIORITY_NORMAL, {"camera": CameraSystem.get_screen_name(camera_id)})
+
+
 func _on_arrest_recorded(record_id: int) -> void:
 	stats.add_arrest(StationData.b(booking.get_record(record_id)["clean"]))
 
@@ -376,7 +386,7 @@ func get_save_state() -> Dictionary:
 	return {
 		"state_version": STATE_VERSION, "rooms": rooms.get_state(), "ledger": ledger.get_state(), "fleet": fleet.get_state(), "wardrobe": wardrobe.get_state(),
 		"inbox": inbox.get_state(), "mood": mood.get_state(), "visitors": visitors.get_state(), "booking": booking.get_state(), "stats": stats.get_state(),
-		"city": city.get_state(), "trophies_seen": StationData.texts(trophies_seen),
+		"city": city.get_state(), "camera_crew": camera_crew.get_state(), "trophies_seen": StationData.texts(trophies_seen),
 	}
 
 
@@ -391,5 +401,6 @@ func apply_save_state(state: Dictionary) -> void:
 	booking.apply_state(StationData.dict(state.get("booking", {})))
 	stats.apply_state(StationData.dict(state.get("stats", {})))
 	city.apply_state(StationData.dict(state.get("city", {})))
+	camera_crew.apply_state(StationData.dict(state.get("camera_crew", {})))
 	trophies_seen = StationData.names(state.get("trophies_seen", []))
 	state_loaded.emit()

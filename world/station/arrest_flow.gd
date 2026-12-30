@@ -80,6 +80,7 @@ func _on_arrested(suspect: Suspect) -> void:
 		info = (config["arrest_info"] as Dictionary).duplicate(true)
 	if not info.has("look_seed"):
 		info["look_seed"] = StationData.i(config.get("look_seed", 0))
+	info["suspect_id"] = String(suspect.suspect_id)
 	info["armed"] = StationData.b(config.get("armed", false))
 	if not info.has("district"):
 		info["district"] = _district_of(suspect)

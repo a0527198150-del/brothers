@@ -69,6 +69,7 @@ var _scale: float = 1.0
 
 
 func _ready() -> void:
+	add_to_group(&"human_models")
 	if skeleton == null:
 		build()
 

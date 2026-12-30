@@ -19,6 +19,8 @@ var lookouts: Array[GangLookout] = []
 var crowd_junction: int = -1
 ## The player (police car or officer) street life reacts to.
 var player: Node3D = null
+## More people walk where it is quiet (partA): set by the neighbourhood of the district, used by the next crowd.
+var people_factor: float = 1.0
 
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _spawn_timer: float = 0.0
@@ -164,7 +166,8 @@ func pedestrian_count() -> int:
 	var counts: Array[int] = settings.pedestrian_count_by_quality
 	if counts.is_empty():
 		return 0
-	return counts[clampi(GameState.quality_level, 0, counts.size() - 1)]
+	var level: int = clampi(GameState.quality_level, 0, counts.size() - 1)
+	return mini(roundi(float(counts[level]) * people_factor), Constants.QUALITY_PEDESTRIAN_CAP[clampi(level, 0, Constants.QUALITY_PEDESTRIAN_CAP.size() - 1)])
 
 
 ## Distance (m) within which the people of the crowd are drawn, for the current quality preset.

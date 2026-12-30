@@ -29,6 +29,8 @@ var meetings: Array[Dictionary] = []
 var processing_enabled: bool = true
 
 var _tick_left_s: float = 0.0
+## No lines on the screen while an old save is brought up to date.
+var _quiet: bool = false
 
 
 func _ready() -> void:
@@ -86,7 +88,8 @@ func get_case_strength(case_id: StringName) -> int:
 
 func _on_evidence_added(id: String) -> void:
 	StationOps.stats.add(&"evidence_found")
-	StationOps.notice.emit("NOTICE_EVIDENCE", {"name_key": str(evidence.get_item(id)["name_key"])})
+	if not _quiet:
+		StationOps.notice.emit("NOTICE_EVIDENCE", {"name_key": str(evidence.get_item(id)["name_key"])})
 	_refresh_case_of(id)
 
 
@@ -310,10 +313,12 @@ func _on_mission_completed(mission_id: StringName) -> void:
 
 ## Brings the story evidence of missions that were completed before this system existed (old saves).
 func sync_with_missions() -> void:
+	_quiet = true
 	for mission_id: StringName in MissionManager.completed_missions:
 		var def_id: StringName = evidence.get_story_evidence(mission_id)
 		if def_id != &"" and not evidence.has(String(def_id)):
 			evidence.add(def_id)
+	_quiet = false
 	spies.check_missions()
 	board.check_new_cards()
 

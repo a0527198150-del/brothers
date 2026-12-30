@@ -12,8 +12,19 @@ const TAB_OFFICERS: StringName = &"officers"
 const TAB_DISTRICTS: StringName = &"districts"
 const TAB_CAMERAS: StringName = &"cameras"
 const TAB_RADIO: StringName = &"radio"
-const TAB_IDS: Array[StringName] = [TAB_MAP, TAB_MISSIONS, TAB_RANK, TAB_SHOP, TAB_OFFICERS, TAB_DISTRICTS,
-		TAB_CAMERAS, TAB_RADIO]
+const TAB_CALLS: StringName = &"calls"
+const TAB_BOARD: StringName = &"board"
+const TAB_SUSPECTS: StringName = &"suspects"
+const TAB_STATION: StringName = &"station"
+const TAB_SPIES: StringName = &"spies"
+const TAB_MESSAGES: StringName = &"messages"
+const TAB_STATS: StringName = &"stats"
+const TAB_GUIDE: StringName = &"guide"
+const TAB_SETTINGS: StringName = &"settings"
+## Order of the buttons (top to bottom), of the digit keys and of LB / RB.
+const TAB_IDS: Array[StringName] = [TAB_MAP, TAB_MISSIONS, TAB_CALLS, TAB_BOARD, TAB_SUSPECTS, TAB_OFFICERS,
+		TAB_STATION, TAB_SHOP, TAB_DISTRICTS, TAB_CAMERAS, TAB_SPIES, TAB_MESSAGES, TAB_RANK, TAB_STATS, TAB_RADIO,
+		TAB_GUIDE, TAB_SETTINGS]
 
 ## Shop sections: id -> categories of EconomySystem items (services such as cameras, tow and recruits are
 ## bought where they are used, not in the shop list).

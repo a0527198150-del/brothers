@@ -58,3 +58,7 @@ extends Resource
 @export var crime_keep_seconds: float = 30.0
 ## Seconds that count as "hold" for T (clear marks) and Space (back to live).
 @export var hold_threshold_s: float = 0.5
+## Cameras farther than this from the player have no real traffic to record; their picture is made from the hour's number.
+@export var record_range_m: float = 320.0
+## Seconds of a clip cut from the recording (partF §13).
+@export var clip_seconds_with_room: float = 30.0

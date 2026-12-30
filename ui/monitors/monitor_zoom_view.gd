@@ -137,6 +137,12 @@ func set_view_state(is_paused: bool, frame_back_s: float, new_zoom: float, new_y
 	_redraw()
 
 
+## The picture is a recording, not the street now: [param text] says how long ago it was.
+func set_playback(text: String, is_paused: bool) -> void:
+	_state_label.text = ("❚❚ " if is_paused else "► ") + text
+	_state_label.add_theme_color_override(&"font_color", PAUSE_COLOR)
+
+
 ## Shows a short result line (plate read, clip saved, mark placed) for a few seconds.
 func show_message(text: String) -> void:
 	_message_label.text = text

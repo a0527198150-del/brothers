@@ -164,6 +164,7 @@ func _draw() -> void:
 	if painter == null:
 		return
 	painter.draw_city(self, projection, true, false, false)
+	MapLayers.draw_lines(self, projection, painter)
 	_draw_markers()
 	painter.draw_names(self, projection)
 	_draw_player()
@@ -179,6 +180,8 @@ func _draw() -> void:
 func _draw_markers() -> void:
 	var font: Font = painter.bold_font
 	for entry: Dictionary in MapMarkers.shared().get_entries():
+		if not MapLayers.shows_kind(entry["kind"] as StringName):
+			continue
 		var p: Vector3 = entry["position"] as Vector3
 		var at: Vector2 = projection.world_to_map(Vector2(p.x, p.z))
 		if not Rect2(Vector2.ZERO, size).grow(MARKER_RADIUS).has_point(at):

@@ -34,8 +34,20 @@ const TAB_KEYS: Dictionary = {
 	TabletModel.TAB_DISTRICTS: "TABLET_TAB_DISTRICTS",
 	TabletModel.TAB_CAMERAS: "TABLET_TAB_CAMERAS",
 	TabletModel.TAB_RADIO: "TABLET_TAB_RADIO",
+	TabletModel.TAB_CALLS: "TABLET_TAB_CALLS",
+	TabletModel.TAB_BOARD: "TABLET_TAB_BOARD",
+	TabletModel.TAB_SUSPECTS: "TABLET_TAB_SUSPECTS",
+	TabletModel.TAB_STATION: "TABLET_TAB_STATION",
+	TabletModel.TAB_SPIES: "TABLET_TAB_SPIES",
+	TabletModel.TAB_MESSAGES: "TABLET_TAB_MESSAGES",
+	TabletModel.TAB_STATS: "TABLET_TAB_STATS",
+	TabletModel.TAB_GUIDE: "TABLET_TAB_GUIDE",
+	TabletModel.TAB_SETTINGS: "TABLET_TAB_SETTINGS",
 }
-const DIGIT_KEYS: Array[Key] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8]
+const DIGIT_KEYS: Array[Key] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9]
+const TAB_BUTTON_HEIGHT: float = 31.0
+const TAB_FONT_SIZE: int = 17
+const SETTINGS_MENU_PATH: String = "res://ui/menus/settings_menu.tscn"
 
 @export var settings: TabletSettings = null
 @export var map_settings: MapSettings = null
@@ -66,6 +78,8 @@ var _toast_left_s: float = 0.0
 var _refresh_left_s: float = 0.0
 var _pad_press_ms: int = -1
 var _stick_state: Dictionary = {}
+var _badges: Dictionary[StringName, Label] = {}
+var _settings_menu: Control = null
 
 
 func _init() -> void:
@@ -137,6 +151,8 @@ func close() -> void:
 	if not is_open:
 		return
 	is_open = false
+	TabletPopup.close_open()
+	_close_settings()
 	_root.visible = false
 	Engine.time_scale = _saved_time_scale
 	Input.mouse_mode = _saved_mouse_mode
@@ -144,6 +160,17 @@ func close() -> void:
 	if is_instance_valid(UIManager) and UIManager.get_top_screen() == SCREEN_NAME:
 		UIManager.pop_screen()
 	closed.emit()
+
+
+## Opens the map tab at a world point (a line of the radio log, a unit).
+func show_map_point(world_position: Vector3) -> void:
+	if open(TabletModel.TAB_MAP):
+		_on_map_point(world_position)
+
+
+## True while something lies over the tabs (a question, a clip, the settings): the keys then belong to it.
+func has_overlay() -> bool:
+	return is_instance_valid(_settings_menu) or ClipPlayer.is_showing() or TabletPopup.is_showing()
 
 
 ## Opens or closes the tablet.
@@ -174,6 +201,7 @@ func show_tab(tab_id: StringName) -> void:
 	for id: StringName in _tab_buttons:
 		(_tab_buttons[id] as Button).set_pressed_no_signal(id == tab_id)
 	_update_hints()
+	update_badges()
 	_focus_current_tab.call_deferred()
 	tab_changed.emit(tab_id)
 
@@ -225,7 +253,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not is_open:
+	if not is_open or is_instance_valid(_settings_menu) or ClipPlayer.is_showing():
+		return
+	if TabletPopup.is_showing():
+		_popup_input(event)
 		return
 	if event.is_echo():
 		return
@@ -271,6 +302,17 @@ func _input(event: InputEvent) -> void:
 	_handled()
 
 
+## A question is open over the tab: Esc / B closes it, the arrows and the stick move in it, the game gets nothing.
+func _popup_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"ui_cancel") or event.is_action_pressed(&"tablet") or event.is_action_pressed(&"pause"):
+		_handled()
+		TabletPopup.close_open()
+	elif event is InputEventJoypadMotion and MenuFocus.handle_stick(event, get_viewport(), _stick_state):
+		_handled()
+	elif not _is_gui_event(event):
+		_handled()
+
+
 func _is_gui_event(event: InputEvent) -> bool:
 	if event is InputEventMouse or event is InputEventJoypadMotion:
 		return true
@@ -306,6 +348,7 @@ func _process(delta: float) -> void:
 		_update_clock()
 		_update_speed_overlay()
 		_update_hints()
+		update_badges()
 		var tab: TabletTab = _tabs.get(current_tab) as TabletTab
 		if tab != null:
 			tab.live_update()
@@ -314,6 +357,34 @@ func _process(delta: float) -> void:
 func _update_clock() -> void:
 	_clock_label.text = TimeWeather.get_time_string() if is_instance_valid(TimeWeather) else ""
 	_day_label.text = tr("TABLET_DAY").format({"day": TabletText.number_ltr(context.current_day())})
+
+
+## The gold numbers on the buttons: what is new behind every tab.
+func update_badges() -> void:
+	for tab_id: StringName in _badges:
+		var count: int = TabletBadges.get_count(tab_id, context)
+		_badges[tab_id].text = str(count) if count < 100 else "99"
+		_badges[tab_id].visible = count > 0
+
+
+func _open_settings() -> void:
+	var scene: PackedScene = load(SETTINGS_MENU_PATH) as PackedScene
+	if scene == null or is_instance_valid(_settings_menu):
+		return
+	_settings_menu = scene.instantiate() as Control
+	_settings_menu.connect(&"closed", _close_settings)
+	add_child(_settings_menu)
+
+
+func _close_settings() -> void:
+	if is_instance_valid(_settings_menu):
+		_settings_menu.queue_free()
+		_settings_menu = null
+		if is_open:
+			var tab: TabletTab = get_tab(TabletModel.TAB_SETTINGS)
+			if tab != null:
+				tab.refresh()
+			_focus_current_tab.call_deferred()
 
 
 func _update_speed_overlay() -> void:
@@ -376,6 +447,25 @@ func _make_tab(tab_id: StringName) -> TabletTab:
 			tab = TabDistricts.new()
 		TabletModel.TAB_CAMERAS:
 			tab = TabCameras.new()
+		TabletModel.TAB_CALLS:
+			tab = TabCalls.new()
+		TabletModel.TAB_BOARD:
+			tab = TabBoard.new()
+		TabletModel.TAB_SUSPECTS:
+			tab = TabSuspects.new()
+		TabletModel.TAB_STATION:
+			tab = TabStation.new()
+		TabletModel.TAB_SPIES:
+			tab = TabSpies.new()
+		TabletModel.TAB_MESSAGES:
+			tab = TabMessages.new()
+		TabletModel.TAB_STATS:
+			tab = TabStats.new()
+		TabletModel.TAB_GUIDE:
+			tab = TabGuide.new()
+		TabletModel.TAB_SETTINGS:
+			tab = TabSettings.new()
+			(tab as TabSettings).settings_open_requested.connect(_open_settings)
 		_:
 			tab = TabRadio.new()
 	tab.notice_requested.connect(_show_notice)
@@ -466,18 +556,28 @@ func _build_top_bar(parent: Control) -> void:
 
 
 func _build_tab_column(parent: Control) -> void:
-	_tab_column = TabletKit.add_column(parent, 6)
+	_tab_column = TabletKit.add_column(parent, 3)
 	_tab_column.custom_minimum_size = Vector2(TAB_COLUMN_WIDTH, 0.0)
 	var buttons: Array[Control] = []
 	var group: ButtonGroup = ButtonGroup.new()
 	for i: int in TabletModel.TAB_IDS.size():
 		var tab_id: StringName = TabletModel.TAB_IDS[i]
-		var button: Button = TabletKit.add_button(_tab_column, tr(str(TAB_KEYS[tab_id])), TabletKit.TAB_BUTTON_SIZE)
+		var button: Button = TabletKit.add_button(_tab_column, tr(str(TAB_KEYS[tab_id])), TAB_FONT_SIZE)
 		button.toggle_mode = true
 		button.button_group = group
-		button.alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		button.custom_minimum_size = Vector2(TAB_COLUMN_WIDTH, 46.0)
+		# Right to left: "left" is the side where a line starts.
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.custom_minimum_size = Vector2(TAB_COLUMN_WIDTH, TAB_BUTTON_HEIGHT)
+		for state: StringName in [&"normal", &"hover", &"focus"]:
+			var box: StyleBoxFlat = button.get_theme_stylebox(state).duplicate() as StyleBoxFlat
+			if box != null:
+				box.content_margin_top = 2.0
+				box.content_margin_bottom = 2.0
+				button.add_theme_stylebox_override(state, box)
+		_add_badge(button, tab_id)
 		var selected: StyleBoxFlat = TabletKit.box(TabletKit.NAVY.lightened(0.15), 8, 8)
+		selected.content_margin_top = 2.0
+		selected.content_margin_bottom = 2.0
 		selected.border_color = TabletKit.GOLD
 		selected.border_width_right = 4
 		button.add_theme_stylebox_override(&"pressed", selected)
@@ -486,6 +586,29 @@ func _build_tab_column(parent: Control) -> void:
 		_tab_buttons[tab_id] = button
 		buttons.append(button)
 	MenuFocus.link_vertical(buttons)
+
+
+func _add_badge(button: Button, tab_id: StringName) -> void:
+	var badge: Label = Label.new()
+	badge.add_theme_font_override(&"font", UIManager.get_font(&"ui_black"))
+	badge.add_theme_font_size_override(&"font_size", 14)
+	badge.add_theme_color_override(&"font_color", Color(0.08, 0.08, 0.1))
+	var circle: StyleBoxFlat = TabletKit.box(TabletKit.GOLD, 10, 0)
+	circle.content_margin_left = 7.0
+	circle.content_margin_right = 7.0
+	badge.add_theme_stylebox_override(&"normal", circle)
+	badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge.visible = false
+	button.add_child(badge)
+	badge.layout_direction = Control.LAYOUT_DIRECTION_LTR
+	badge.anchor_left = 0.0
+	badge.anchor_right = 0.0
+	badge.offset_left = 9.0
+	badge.offset_top = 6.0
+	badge.offset_bottom = 25.0
+	_badges[tab_id] = badge
 
 
 func _build_speed_overlay() -> void:

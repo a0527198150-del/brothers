@@ -106,10 +106,11 @@ func apply_to_look(look: HumanLook, rank: int) -> void:
 		"leather":
 			look.outfit = HumanLook.Outfit.POLICE
 	var police: bool = look.outfit == HumanLook.Outfit.POLICE
-	if row.has("shirt"):
-		look.shirt_color = Color(str(row["shirt"]))
-	if row.has("pants"):
-		look.pants_color = Color(str(row["pants"]))
+	# Every colour is set each time: the look keeps nothing of what he wore before.
+	var day_shirt: Color = HumanLook.CADET_SHIRT if rank <= 1 else HumanLook.POLICE_NAVY
+	look.shirt_color = Color(str(row["shirt"])) if row.has("shirt") else day_shirt
+	look.pants_color = Color(str(row["pants"])) if row.has("pants") else HumanLook.POLICE_TROUSERS
+	look.hat_color = HumanLook.POLICE_NAVY
 	look.has_jacket = StationData.b(row.get("has_jacket", false))
 	if row.has("jacket"):
 		look.jacket_color = Color(str(row["jacket"]))
