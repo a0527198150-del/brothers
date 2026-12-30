@@ -92,11 +92,13 @@ void fragment() {
 	// Foam: storm crests and a thin line along the walls.
 	float wall = min(min(abs(p.y - river_rect.y), abs(p.y - river_rect.w)), abs(p.x - sea_rect.z));
 	float edge = smoothstep(1.6, 0.1, wall + (r2 - 0.5) * 2.0) * step(p.x, river_rect.z - 1.0);
-	float crest = smoothstep(0.72, 0.95, up + (r1 - 0.5) * 0.35) * storm;
-	float foam = clamp(edge * 0.35 + crest, 0.0, 1.0) * smoothstep(0.42, 0.62, r2 * 0.6 + texture(noise_tex, p * 0.4).r * 0.5);
+	// Streaks along the crests: fine noise stretched across the wind, thin near the eye and gone far away.
+	float streak = texture(noise_tex, vec2(p.x * 0.09 - wave_time * 0.03, p.y * 0.022)).r * 0.6 + texture(noise_tex, p * 0.31).r * 0.4;
+	float crest = smoothstep(0.52, 0.92, up) * smoothstep(0.44, 0.68, streak) * storm * mix(0.45, 0.8, near);
+	float foam = clamp(edge * 0.35 * smoothstep(0.42, 0.62, r2 * 0.6 + texture(noise_tex, p * 0.4).r * 0.5) + crest, 0.0, 1.0);
 	ALBEDO = mix(water, vec3(0.72, 0.76, 0.77) * mix(1.0, 0.3, night_factor), foam);
 	EMISSION = sky_color * fres * 0.55 * (1.0 - foam);
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 	ROUGHNESS = mix(0.14, 0.8, foam);
-	SPECULAR = 0.5;
+	SPECULAR = mix(0.5, 0.12, storm);
 }

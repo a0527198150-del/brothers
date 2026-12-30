@@ -39,9 +39,13 @@ const PARTS: Dictionary[StringName, Array] = {
 	&"glass": [Color(0.08, 0.1, 0.12), 4], &"head": [Color(1.0, 0.95, 0.84), 5], &"tail": [Color(0.75, 0.05, 0.04), 6],
 	&"window": [Color(0.09, 0.11, 0.13), 7], &"beacon": [Color(1.0, 0.55, 0.08), 8], &"lit": [Color(1.0, 0.72, 0.25), 9],
 	&"yellow": [Color(0.96, 0.7, 0.07), 1], &"white": [Color(0.88, 0.88, 0.86), 1], &"red": [Color(0.72, 0.07, 0.06), 1],
-	&"green": [Color(0.13, 0.36, 0.2), 1], &"grey": [Color(0.42, 0.43, 0.44), 1], &"dark": [Color(0.07, 0.07, 0.075), 0],
+	&"green": [Color(0.13, 0.36, 0.2), 1], &"grey": [Color(0.42, 0.43, 0.44), 1], &"dark": [Color(0.07, 0.07, 0.075), 0], &"tyre": [Color(0.055, 0.055, 0.058), 0],
 	&"orange": [Color(0.9, 0.4, 0.06), 1], &"steel": [Color(0.55, 0.57, 0.6), 3], &"blue": [Color(0.08, 0.2, 0.55), 1]}
 const LOD_ERROR: Dictionary[StringName, float] = {&"paint": 0.02, &"glass": 0.02, &"trim": 0.07, &"head": 0.04, &"tail": 0.04, &"chrome": 0.03}
+## Bodies of the lorries, the bus and so on.
+const BIG_LOD_ERROR: Dictionary[StringName, float] = {&"yellow": 0.012, &"white": 0.012, &"red": 0.012, &"green": 0.012, &"paint": 0.012,
+	&"orange": 0.012, &"steel": 0.03}
+const WHEEL_SEGMENTS: int = 14
 const TRUCK_WHEEL_R: float = 0.48
 
 static var _meshes: Dictionary[StringName, ArrayMesh] = {}
@@ -98,15 +102,15 @@ static func build(model: StringName) -> ArrayMesh:
 	var ids: Array[StringName] = []
 	match model:
 		SEDAN:
-			return _merge(TrafficCar.build_body_mesh(TrafficCar.Variant.SEDAN, false, ids), ids, true)
+			return _merge(TrafficCar.build_body_mesh(TrafficCar.Variant.SEDAN, false, ids), ids, LOD_ERROR)
 		TAXI:
-			return _merge(TrafficCar.build_body_mesh(TrafficCar.Variant.SEDAN, true, ids), ids, true)
+			return _merge(TrafficCar.build_body_mesh(TrafficCar.Variant.SEDAN, true, ids), ids, LOD_ERROR)
 		HATCHBACK:
-			return _merge(TrafficCar.build_body_mesh(TrafficCar.Variant.HATCHBACK, false, ids), ids, true)
+			return _merge(TrafficCar.build_body_mesh(TrafficCar.Variant.HATCHBACK, false, ids), ids, LOD_ERROR)
 		VAN:
-			return _merge(TrafficCar.build_body_mesh(TrafficCar.Variant.VAN, false, ids), ids, true)
+			return _merge(TrafficCar.build_body_mesh(TrafficCar.Variant.VAN, false, ids), ids, LOD_ERROR)
 		PICKUP:
-			return _merge(TrafficCar.build_body_mesh(TrafficCar.Variant.PICKUP, false, ids), ids, true)
+			return _merge(TrafficCar.build_body_mesh(TrafficCar.Variant.PICKUP, false, ids), ids, LOD_ERROR)
 	var kit: VehicleMeshKit = VehicleMeshKit.new()
 	match model:
 		BUS:
@@ -123,10 +127,10 @@ static func build(model: StringName) -> ArrayMesh:
 			_ambulance(kit)
 		_:
 			_fire(kit)
-	return _merge(kit.build({}, ids), ids, false)
+	return _merge(kit.build({}, ids), ids, BIG_LOD_ERROR)
 
 
-static func _merge(src: ArrayMesh, ids: Array[StringName], thin: bool) -> ArrayMesh:
+static func _merge(src: ArrayMesh, ids: Array[StringName], errors: Dictionary[StringName, float]) -> ArrayMesh:
 	var v: PackedVector3Array = PackedVector3Array()
 	var n: PackedVector3Array = PackedVector3Array()
 	var c: PackedColorArray = PackedColorArray()
@@ -136,8 +140,8 @@ static func _merge(src: ArrayMesh, ids: Array[StringName], thin: bool) -> ArrayM
 		var sv: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
 		var sn: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
 		var si: PackedInt32Array = a[Mesh.ARRAY_INDEX]
-		if thin and LOD_ERROR.has(ids[s]):
-			si = ParkedCarKit._simplify(src, s, LOD_ERROR[ids[s]])
+		if errors.has(ids[s]):
+			si = ParkedCarKit._simplify(src, s, errors[ids[s]])
 		var part: Array = PARTS.get(ids[s], PARTS[&"trim"])
 		var col: Color = part[0]
 		col.a = float(int(part[1])) / CLASS_SCALE
@@ -182,8 +186,11 @@ static func _wheels(kit: VehicleMeshKit, axles: Array[float], half_w: float, dua
 	for k: int in axles.size():
 		var width: float = 0.3 if k < dual_from else 0.5
 		for side: float in [1.0, -1.0]:
-			CarShapeBuilder.add_wheel(kit, &"dark", rim, Vector3((half_w - width * 0.5) * side, TRUCK_WHEEL_R, axles[k]), side,
-					TRUCK_WHEEL_R, width, 0.55, CarShapeBuilder.RimStyle.HUBCAP, false, 14, 0)
+			var turn: Basis = Basis(Vector3.BACK, PI * 0.5)
+			var at: Vector3 = Vector3((half_w - width * 0.5) * side, TRUCK_WHEEL_R, axles[k])
+			kit.add_cylinder(&"tyre", TRUCK_WHEEL_R, width, Transform3D(turn, at), WHEEL_SEGMENTS)
+			kit.add_cylinder(rim, TRUCK_WHEEL_R * 0.56, 0.03, Transform3D(turn, at + Vector3(width * 0.5 * side, 0.0, 0.0)), WHEEL_SEGMENTS)
+			kit.add_cylinder(&"tyre", TRUCK_WHEEL_R * 0.2, 0.09, Transform3D(turn, at + Vector3(width * 0.5 * side, 0.0, 0.0)), 6)
 
 
 static func _lamps(kit: VehicleMeshKit, nose_z: float, tail_z: float, half_w: float, y: float, tail_y: float) -> void:

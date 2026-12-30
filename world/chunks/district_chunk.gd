@@ -11,7 +11,7 @@ extends Node3D
 const TILE_HALF_M: float = 88.4
 const SUB_HALF_M: float = 44.2
 ## A box is drawn while its thickness is at least distance / this (low, medium, high).
-const BOX_DETAIL: Array[float] = [900.0, 1300.0, 2000.0]
+const BOX_DETAIL: Array[float] = [760.0, 1200.0, 2000.0]
 const TREE_NEAR_M: Array[float] = [70.0, 110.0, 160.0]
 const PARKED_NEAR_M: Array[float] = [34.0, 55.0, 90.0]
 const PARKED_FAR_M: Array[float] = [170.0, 260.0, 380.0]
@@ -298,7 +298,8 @@ func _add_box_batch(i: int) -> void:
 	mi.multimesh = _multimesh(_unit_box, b.buffer, b.count)
 	mi.material_override = WorldMaterials.get_material(&"kit")
 	mi.custom_aabb = _tile_aabb(b.id) if big else b.bounds
-	_place(mi, b.center, view_distance if big else view_distance * SMALL_BOX_RATIO, Constants.RENDER_LAYER_WORLD, true)
+	# On the low preset small parts (window frames, ledges) throw no shadow of their own: half the shadow pass for a hint.
+	_place(mi, b.center, view_distance if big else view_distance * SMALL_BOX_RATIO, Constants.RENDER_LAYER_WORLD, big or _quality > 0)
 	var bn: BoxNode = BoxNode.new()
 	bn.mm = mi.multimesh
 	bn.counts = b.counts

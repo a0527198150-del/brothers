@@ -7,7 +7,6 @@ extends Node3D
 ## takes dispatch_*.png of the offered call, the camera call, en route, on scene, the result and the
 ## calls list, then quits.
 
-const CHUNK_PATHS: Array[String] = ["res://world/chunks/chunk_3_3.tscn", "res://world/chunks/chunk_2_3.tscn"]
 const DIRECTOR_SCENE: PackedScene = preload("res://missions/dispatch/dispatch_director.tscn")
 const DEMO_TYPES: Array[StringName] = [&"shoplifting", &"street_fight", &"car_theft", &"burglary", &"illegal_weapon", &"counterfeit_sale", &"smuggling_handoff", &"graffiti_kid", &"store_robbery"]
 const SHOTS_ARG: String = "--shots"
@@ -31,16 +30,17 @@ func _ready() -> void:
 	_build_environment()
 	world = DispatchFakeWorld.new()
 	add_child(world)
-	for path: String in CHUNK_PATHS:
-		if ResourceLoader.exists(path):
-			var chunk: Node3D = (load(path) as PackedScene).instantiate() as Node3D
-			world.world_root.add_child(chunk)
 	camera = Camera3D.new()
 	camera.name = "DemoCamera"
 	camera.fov = 62.0
 	camera.far = 900.0
 	add_child(camera)
 	camera.make_current()
+	var streamer: ChunkStreamer = ChunkStreamer.new()
+	streamer.name = "ChunkStreamer"
+	streamer.target = world.player
+	world.world_root.add_child(streamer)
+	streamer.load_around_now(world.player.global_position)
 	radio_hud = RadioHud.new()
 	radio_hud.name = "RadioHud"
 	world.hud_root.add_child(radio_hud)
