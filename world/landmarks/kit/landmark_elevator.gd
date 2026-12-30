@@ -161,7 +161,7 @@ func _ready() -> void:
 
 func _number_label(parent: Node3D, at: Vector3, yaw: float) -> Label3D:
 	var t: Label3D = Label3D.new()
-	t.font = UIManager.get_font(&"ui_bold")
+	t.font = KitServices.get_font()
 	t.font_size = 48
 	t.pixel_size = 0.0028
 	t.modulate = Color(1.0, 0.55, 0.2)

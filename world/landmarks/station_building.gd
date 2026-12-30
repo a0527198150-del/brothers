@@ -166,6 +166,11 @@ func set_monitors_unlocked(unlocked: bool) -> void:
 	monitor_seat.prompt_key = "STATION_PROMPT_MONITORS" if unlocked else "STATION_PROMPT_MONITORS_OFFLINE"
 
 
+## Local x / z rectangles where the ground of the lot is open: the basement (same format as Landmark).
+static func get_ground_holes() -> Array[Rect2]:
+	return LandmarksSouthQuarter.STATION_HOLES
+
+
 ## World position of a room point (see ROOM_POINTS); Vector3.ZERO for an unknown id.
 func get_room_point(room_id: StringName) -> Vector3:
 	if not ROOM_POINTS.has(room_id):

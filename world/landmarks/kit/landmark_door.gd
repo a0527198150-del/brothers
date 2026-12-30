@@ -183,11 +183,11 @@ func use(actor: Node) -> void:
 
 ## How the officer could open the lock now (METHOD_NONE = he can't).
 func get_unlock_method() -> StringName:
-	if key_flag != &"" and bool(GameState.get_flag(key_flag, false)):
+	if key_flag != &"" and bool(KitServices.get_flag(key_flag)):
 		return METHOD_KEY
-	if pickable and EconomySystem.owns(ITEM_LOCKPICKS):
+	if pickable and KitServices.owns(ITEM_LOCKPICKS):
 		return METHOD_PICK
-	if breachable and EconomySystem.owns(ITEM_RAM):
+	if breachable and KitServices.owns(ITEM_RAM):
 		return METHOD_BREACH
 	return METHOD_NONE
 
@@ -325,7 +325,7 @@ func tick_people(space: PhysicsDirectSpaceState3D, delta: float) -> void:
 	var walker: Node3D = null
 	for hit: Dictionary in space.intersect_shape(query, 8):
 		var who: Node3D = hit.get("collider") as Node3D
-		if who == null or who is PlayerController:
+		if who == null or KitServices.is_player(who):
 			continue
 		walker = who
 		break

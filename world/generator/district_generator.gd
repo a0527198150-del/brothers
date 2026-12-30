@@ -53,6 +53,8 @@ static func plan_chunk(lay: DistrictLayout, coord: Vector2i) -> Array[Dictionary
 		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 		rng.seed = hash("%d/%s" % [lay.seed, String(lot["id"])])
 		var p: Dictionary = {"id": lot["id"], "kind": lot["kind"], "rect": r, "facing": lot["facing"]}
+		if lot.has("landmark"):
+			p["landmark"] = lot["landmark"]
 		p["floors"] = rng.randi_range(int(lot.get("floors_min", 3)), maxi(int(lot.get("floors_max", 3)), int(lot.get("floors_min", 3))))
 		p["facade"] = WorldMaterials.FACADE_KEYS[rng.randi() % 4]
 		p["shop"] = rng.randf() < 0.75
@@ -168,15 +170,31 @@ static func build_chunk(lay: DistrictLayout, coord: Vector2i, save_meshes: bool)
 	var ground_holder: Node3D = Node3D.new()
 	ground_holder.position = Vector3(half, 0.0, half)
 	flat.add_child(ground_holder)
-	StreetKit.build_ground(ground_holder, Vector2(half, half))
-	col.add_box(Vector3(half, -0.5, half), Vector3(lay.chunk_size, 1.0, lay.chunk_size))
+	# The ground is open where a landmark or the station has a cellar.
+	var holes: Array[Rect2] = ground_holes(lay, coord)
+	if holes.is_empty():
+		StreetKit.build_ground(ground_holder, Vector2(half, half))
+		col.add_box(Vector3(half, -0.5, half), Vector3(lay.chunk_size, 1.0, lay.chunk_size))
+	else:
+		var gb: WorldMeshBuilder = WorldMeshBuilder.new()
+		for piece: Rect2 in InteriorKit.cut_rect(rect, holes):
+			var c: Vector2 = piece.get_center() - rect.position
+			col.add_box(Vector3(c.x, -0.5, c.y), Vector3(piece.size.x, 1.0, piece.size.y))
+			var h: Vector2 = piece.size * 0.5
+			var g0: Vector3 = Vector3(c.x - half, -0.02, c.y - half)
+			gb.add_quad_auto(&"ground", g0 + Vector3(-h.x, 0.0, -h.y), g0 + Vector3(h.x, 0.0, -h.y), g0 + Vector3(h.x, 0.0, h.y), g0 + Vector3(-h.x, 0.0, h.y), Vector3.UP)
+		ground_holder.add_child(gb.commit_instance("Ground", false))
 	var lamps: Array[Transform3D] = []
 	var hydrants: Array[Transform3D] = []
 	var cans: Array[Transform3D] = []
 	_build_streets(lay, coord, rect, origin, flat, col, lamps, hydrants, cans, root)
 	var plan: Array[Dictionary] = plan_chunk(lay, coord)
 	for p: Dictionary in plan:
-		_build_lot(p, origin, flat, solid, col, root)
+		if p.has("landmark"):
+			# LandmarkManager puts the real place here; from far one sees its box and this slab.
+			flat.add_child(_slab(p["rect"], holes, origin, 0.05, "LandmarkSlab"))
+			continue
+		_build_lot(p, origin, flat, solid, col, root, holes)
 	for seg: Dictionary in lay.elevated:
 		var a: Vector3 = seg["from"]
 		var b: Vector3 = seg["to"]
@@ -211,6 +229,31 @@ static func build_chunk(lay: DistrictLayout, coord: Vector2i, save_meshes: bool)
 	root.hydrant_transforms = hydrants
 	root.can_transforms = cans
 	return root
+
+
+## World rectangles where chunk [param coord] must leave its ground and slabs open (cellars).
+static func ground_holes(lay: DistrictLayout, coord: Vector2i) -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	var rect: Rect2 = lay.chunk_rect(coord)
+	var all: Array[Rect2] = []
+	for e: Dictionary in LandmarksSouthQuarter.ENTRIES:
+		all.append_array(LandmarksSouthQuarter.world_holes(e))
+	var st: Dictionary = lay.get_lot(&"lot_station")
+	if not st.is_empty():
+		for h: Rect2 in LandmarksSouthQuarter.STATION_HOLES:
+			all.append(LandmarksSouthQuarter.turn_rect(lot_transform(st, Vector3.ZERO), h))
+	for h2: Rect2 in all:
+		if h2.intersects(rect):
+			out.append(h2.intersection(rect))
+	return out
+
+
+## A thin paved box over [param r] (world) without the cellar holes.
+static func _slab(r: Rect2, holes: Array[Rect2], origin: Vector3, y: float, node_name: String) -> MeshInstance3D:
+	var mb: WorldMeshBuilder = WorldMeshBuilder.new()
+	for piece: Rect2 in InteriorKit.cut_rect(r, holes):
+		mb.add_box(&"sidewalk", Transform3D(Basis.IDENTITY, Vector3(piece.get_center().x, y * 0.5, piece.get_center().y) - origin), Vector3(piece.size.x, y, piece.size.y))
+	return mb.commit_instance(node_name, false)
 
 
 static func _clip(a: float, b: float, lo: float, hi: float) -> Vector2:
@@ -299,17 +342,14 @@ static func _build_streets(lay: DistrictLayout, coord: Vector2i, rect: Rect2, or
 
 
 static func _build_lot(p: Dictionary, origin: Vector3, flat: Node3D, solid: Node3D, col: WorldCollision,
-		root: DistrictChunk) -> void:
+		root: DistrictChunk, holes: Array[Rect2] = []) -> void:
 	var kind: StringName = p["kind"]
 	var r: Rect2 = p["rect"]
 	var xf: Transform3D = lot_transform(p, origin)
 	var center: Vector3 = Vector3(r.get_center().x, 0.0, r.get_center().y) - origin
 	match kind:
 		&"station":
-			var mb: WorldMeshBuilder = WorldMeshBuilder.new()
-			mb.add_box(&"sidewalk", Transform3D(Basis.IDENTITY, center + Vector3(0.0, 0.05, 0.0)),
-					Vector3(r.size.x, 0.1, r.size.y))
-			flat.add_child(mb.commit_instance("StationLotSlab", false))
+			flat.add_child(_slab(r, holes, origin, 0.1, "StationLotSlab"))
 			var lot: Node3D = Node3D.new()
 			lot.name = "StationLot"
 			lot.transform = xf
@@ -500,8 +540,17 @@ static func build_hlod(lay: DistrictLayout, coord: Vector2i) -> Array[ArrayMesh]
 		var r: Rect2 = lay.street_rect(s).intersection(rect)
 		if r.has_area():
 			_hlod_quad(builders, r, origin, tile_size, 0.0, HLOD_ROAD_COLOR)
+	for e: Dictionary in LandmarksSouthQuarter.ENTRIES:
+		if lay.chunk_of(e["position"]) != coord:
+			continue
+		for fb: Dictionary in Landmark.far_boxes_of(e):
+			var fc: Vector3 = (fb["center"] as Vector3) - origin
+			builders[_tile_of(fc, tile_size)].add_box(HLOD_KEY, Transform3D(Basis(Vector3.UP, float(e["yaw"])), fc), fb["size"] as Vector3,
+					FACADE_HLOD_COLORS.get(fb["facade"], Color(0.45, 0.25, 0.2)))
 	for p: Dictionary in plan_chunk(lay, coord):
 		var kind: StringName = p["kind"]
+		if p.has("landmark"):
+			continue
 		if kind == &"yard" or kind == &"court" or kind == &"tunnel":
 			continue
 		var r2: Rect2 = p["rect"]

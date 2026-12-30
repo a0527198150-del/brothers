@@ -28,6 +28,9 @@ const SET_PREFIX: String = "set:"
 var landmark_id: StringName = &""
 var district: int = 0
 var is_built: bool = false
+## Set before it enters the tree: _ready() leaves the dressing to [method dress_step].
+var dress_later: bool = false
+var is_dressed: bool = false
 ## Main kit (first make_kit()); null for landmarks that don't use one.
 var kit: InteriorKit
 ## Values given to set_state() (and door words), by key.
@@ -70,6 +73,24 @@ static func get_far_boxes() -> Array[Dictionary]:
 	return []
 
 
+## Far-away boxes of an entry in the world: [{center, size, facade, cols, rows}] ([] for places without a block).
+static func far_boxes_of(e: Dictionary) -> Array[Dictionary]:
+	var script: GDScript = load(str(e["script"])) as GDScript
+	var xf: Transform3D = Transform3D(Basis(Vector3.UP, float(e.get("yaw", 0.0))), e["position"])
+	var out: Array[Dictionary] = []
+	var boxes: Array[Dictionary] = script.call(&"get_far_boxes")
+	if boxes.is_empty():
+		var size: Vector2 = script.call(&"get_size")
+		var h: float = script.call(&"get_height")
+		if h > 0.5:
+			boxes = [{"center": Vector3(0.0, h * 0.5, -size.y * 0.5), "size": Vector3(size.x * 0.9, h, size.y * 0.9), "facade": &"facade_brick_brown", "cols": 0, "rows": 1}]
+	for b: Dictionary in boxes:
+		var d: Dictionary = b.duplicate()
+		d["center"] = xf * (b["center"] as Vector3)
+		out.append(d)
+	return out
+
+
 ## Optional: camera poses for pictures: name -> [from, to] (local) or [from, to, options {night, fov, state...}].
 static func get_views() -> Dictionary[StringName, Array]:
 	return {}
@@ -92,10 +113,24 @@ func build() -> void:
 
 func _ready() -> void:
 	build()
+	if not dress_later:
+		dress_step(0)
+
+
+## Meshes, materials, signs and lights of the kits. With a [param budget_us] it works about that long and returns
+## false while something is left (LandmarkManager calls it every frame, so nothing hitches). 0 = all at once.
+func dress_step(budget_us: int) -> bool:
+	if is_dressed:
+		return true
 	for k: InteriorKit in _kits:
-		_adopt(k)
+		if not k.dress(budget_us):
+			return false
+	is_dressed = true
+	for k2: InteriorKit in _kits:
+		_connect_doors(k2)
 	_on_landmark_ready()
 	built.emit()
+	return true
 
 
 ## A kit that builds into this landmark (or into [param parent], a child of it: a part that comes later, like a
@@ -111,11 +146,11 @@ func make_kit(seed_value: int = 1, parent: Node3D = null) -> InteriorKit:
 ## Finishes and dresses a kit made after the landmark was built.
 func adopt_kit(k: InteriorKit) -> void:
 	k.finish()
-	_adopt(k)
-
-
-func _adopt(k: InteriorKit) -> void:
 	k.dress()
+	_connect_doors(k)
+
+
+func _connect_doors(k: InteriorKit) -> void:
 	for id: StringName in k.doors.keys():
 		k.doors[id].state_changed.connect(_on_door_changed)
 

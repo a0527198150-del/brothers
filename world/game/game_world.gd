@@ -120,6 +120,8 @@ var gameplay_input_enabled: bool = true
 var restored_from_save: bool = false
 
 var _locations: Dictionary[StringName, Transform3D] = {}
+## Places extensions add (landmark spots); they stay when the layout's locations are registered again.
+var _extra_locations: Dictionary[StringName, Transform3D] = {}
 var _partners: Dictionary[StringName, Node3D] = {}
 var _rafi_riding: bool = false
 var _cooldown_s: float = 0.0
@@ -531,8 +533,16 @@ func _register_locations() -> void:
 	_locations[LOC_MONITOR_CORNER] = Transform3D(station.global_basis, station.to_global(StationBuilding.MONITOR_CHAIR_POS))
 	for room: StringName in StationBuilding.ROOM_POINTS.keys():
 		_locations[StringName(LOC_STATION_PREFIX + String(room))] = Transform3D(station.global_basis, station.get_room_point(room))
+	_locations.merge(_extra_locations)
 	for id3: StringName in _locations.keys():
 		MissionManager.register_location_position(id3, _locations[id3].origin)
+
+
+## A place of an extension (LandmarkManager: every spot of every landmark), known to missions like the layout's.
+func add_location(id: StringName, xform: Transform3D) -> void:
+	_extra_locations[id] = xform
+	_locations[id] = xform
+	MissionManager.register_location_position(id, xform.origin)
 
 
 func _on_chunk_changed(_coord: Vector2i) -> void:

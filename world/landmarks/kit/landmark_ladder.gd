@@ -2,7 +2,7 @@ class_name LandmarkLadder
 extends Node3D
 ## A ladder that people climb with E: at the bottom "climb up", at the top "climb down". Origin = foot of the ladder
 ## on the floor; it leans on what is at -Z (the climber stands at +Z and faces -Z); at the top he steps off toward
-## -Z (or [member top_exit]). Anybody can use it: the officer (PlayerController.start_ladder_climb), others are
+## -Z (or [member top_exit]). Anybody can use it: the officer (his start_ladder_climb()), others are
 ## carried by a tween. The reach checker and AI treat [method get_bottom] / [method get_top] as a link.
 
 signal climbed(actor: Node, up: bool)
@@ -80,11 +80,10 @@ func climb(actor: Node, up: bool) -> bool:
 	var climb_s: float = height / SPEED_MPS
 	var step_s: float = 0.45
 	var yaw: float = global_rotation.y
-	if who is PlayerController:
-		var player: PlayerController = who as PlayerController
-		player.set_facing_yaw(yaw)
-		var started: bool = player.start_ladder_climb(rung_high, exit, climb_s + step_s, climb_s / (climb_s + step_s)) if up \
-				else player.start_ladder_climb(rung_high, rung_low, climb_s + step_s, step_s / (climb_s + step_s))
+	if KitServices.is_player(who):
+		who.call(&"set_facing_yaw", yaw)
+		var started: bool = who.call(&"start_ladder_climb", rung_high, exit, climb_s + step_s, climb_s / (climb_s + step_s)) if up \
+				else who.call(&"start_ladder_climb", rung_high, rung_low, climb_s + step_s, step_s / (climb_s + step_s))
 		if started:
 			climbed.emit(actor, up)
 		return started

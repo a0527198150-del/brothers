@@ -66,7 +66,7 @@ func add_label(label: Label3D, zone: int, color: Color) -> void:
 func _light_labels() -> void:
 	for l: Dictionary in _labels:
 		var z: int = l["zone"]
-		var night: float = TimeWeather.night_factor
+		var night: float = KitServices.night_factor()
 		var k: float = clampf(float(lights.zones[z]["level"]) * lights.get_lamp_factor(z) + float(lights.zones[z]["day"]) * (1.0 - night), 0.06, 1.0)
 		if absf(k - float(l["last"])) > 0.02:
 			l["last"] = k

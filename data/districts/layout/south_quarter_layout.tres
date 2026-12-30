@@ -157,6 +157,7 @@ lots = Array[Dictionary]([{
 "floors_min": 2,
 "id": &"lot_club",
 "kind": &"club",
+"landmark": &"club",
 "rect": Rect2(1625, 1754, 26, 26)
 }, {
 "facing": 3.141592653589793,
@@ -164,6 +165,7 @@ lots = Array[Dictionary]([{
 "floors_min": 4,
 "id": &"lot_grocery",
 "kind": &"grocery",
+"landmark": &"grocery",
 "rect": Rect2(1522, 1720, 20, 22)
 }, {
 "facing": 3.141592653589793,
@@ -178,6 +180,7 @@ lots = Array[Dictionary]([{
 "floors_min": 9,
 "id": &"lot_tower_a",
 "kind": &"tower",
+"landmark": &"towers",
 "rect": Rect2(1330, 1968, 24, 24)
 }, {
 "facing": 3.141592653589793,
@@ -185,6 +188,7 @@ lots = Array[Dictionary]([{
 "floors_min": 9,
 "id": &"lot_tower_b",
 "kind": &"tower",
+"landmark": &"towers",
 "rect": Rect2(1395, 1968, 24, 24)
 }, {
 "facing": 3.141592653589793,
@@ -192,6 +196,7 @@ lots = Array[Dictionary]([{
 "floors_min": 9,
 "id": &"lot_tower_c",
 "kind": &"tower",
+"landmark": &"towers",
 "rect": Rect2(1460, 1968, 24, 24)
 }, {
 "facing": 0.0,
@@ -199,6 +204,7 @@ lots = Array[Dictionary]([{
 "floors_min": 0,
 "id": &"lot_tower_yard",
 "kind": &"yard",
+"landmark": &"towers",
 "rect": Rect2(1320, 1992, 180, 32)
 }, {
 "facing": 3.141592653589793,
@@ -206,6 +212,7 @@ lots = Array[Dictionary]([{
 "floors_min": 2,
 "id": &"lot_warehouse_st9",
 "kind": &"warehouse",
+"landmark": &"warehouse_st9",
 "rect": Rect2(1430, 2214, 50, 32)
 }, {
 "facing": 0.0,
@@ -213,6 +220,7 @@ lots = Array[Dictionary]([{
 "floors_min": 0,
 "id": &"lot_warehouse_yard",
 "kind": &"yard",
+"landmark": &"warehouse_st9",
 "rect": Rect2(1430, 2246, 50, 24)
 }, {
 "facing": 0.0,
@@ -220,6 +228,7 @@ lots = Array[Dictionary]([{
 "floors_min": 5,
 "id": &"lot_lookout_st9",
 "kind": &"lookout",
+"landmark": &"lookout_st9",
 "rect": Rect2(1440, 2164, 22, 26)
 }, {
 "facing": 3.141592653589793,
@@ -227,6 +236,7 @@ lots = Array[Dictionary]([{
 "floors_min": 1,
 "id": &"lot_garage_st11",
 "kind": &"garage",
+"landmark": &"garage_st11",
 "rect": Rect2(1313, 2378, 24, 20)
 }, {
 "facing": 0.0,
@@ -235,6 +245,78 @@ lots = Array[Dictionary]([{
 "id": &"lot_tunnel",
 "kind": &"tunnel",
 "rect": Rect2(1745, 1558, 30, 58)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 0,
+"floors_min": 0,
+"id": &"lot_tower_lawn_0",
+"kind": &"yard",
+"landmark": &"towers",
+"rect": Rect2(1320, 1968, 10, 24)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 0,
+"floors_min": 0,
+"id": &"lot_tower_lawn_1",
+"kind": &"yard",
+"landmark": &"towers",
+"rect": Rect2(1354, 1968, 41, 24)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 0,
+"floors_min": 0,
+"id": &"lot_tower_lawn_2",
+"kind": &"yard",
+"landmark": &"towers",
+"rect": Rect2(1419, 1968, 41, 24)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 0,
+"floors_min": 0,
+"id": &"lot_tower_lawn_3",
+"kind": &"yard",
+"landmark": &"towers",
+"rect": Rect2(1484, 1968, 16, 24)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 0,
+"floors_min": 0,
+"id": &"lot_bowling_st7",
+"kind": &"landmark",
+"landmark": &"bowling_st7",
+"rect": Rect2(1600, 2048, 36, 26)
+}, {
+"facing": 0.0,
+"floors_max": 0,
+"floors_min": 0,
+"id": &"lot_flat_st7",
+"kind": &"landmark",
+"landmark": &"flat_st7",
+"rect": Rect2(1604, 2000, 22, 26)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 0,
+"floors_min": 0,
+"id": &"lot_house_st11",
+"kind": &"landmark",
+"landmark": &"house_st11",
+"rect": Rect2(1578, 2376, 44, 30)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 0,
+"floors_min": 0,
+"id": &"lot_petrol_station",
+"kind": &"landmark",
+"landmark": &"petrol_station",
+"rect": Rect2(1505, 2294, 38, 26)
+}, {
+"facing": 0.0,
+"floors_max": 0,
+"floors_min": 0,
+"id": &"lot_attic_st2",
+"kind": &"landmark",
+"landmark": &"attic_st2",
+"rect": Rect2(1004, 1590, 40, 26)
 }, {
 "block": 0,
 "facing": 3.141592653589793,
@@ -251,22 +333,6 @@ lots = Array[Dictionary]([{
 "id": &"b_0_0_1",
 "kind": &"building",
 "rect": Rect2(1018.7043, 1556, 29.995722, 23.706326)
-}, {
-"block": 0,
-"facing": 0.0,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_0_1_0",
-"kind": &"building",
-"rect": Rect2(1002.3, 1595.4065, 23.081247, 20.593538)
-}, {
-"block": 0,
-"facing": 0.0,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_0_1_1",
-"kind": &"building",
-"rect": Rect2(1025.9812, 1592.7599, 22.718752, 23.240084)
 }, {
 "block": 1,
 "facing": 3.141592653589793,
@@ -3520,38 +3586,6 @@ lots = Array[Dictionary]([{
 "facing": 3.141592653589793,
 "floors_max": 6,
 "floors_min": 3,
-"id": &"b_27_0_2",
-"kind": &"building",
-"rect": Rect2(1358.1965, 1966, 26.864355, 23.36304)
-}, {
-"block": 27,
-"facing": 3.141592653589793,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_27_0_5",
-"kind": &"building",
-"rect": Rect2(1420.1472, 1966, 20.885466, 22.09732)
-}, {
-"block": 27,
-"facing": 3.141592653589793,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_27_0_6",
-"kind": &"building",
-"rect": Rect2(1441.6327, 1966, 16.638668, 22.230858)
-}, {
-"block": 27,
-"facing": 3.141592653589793,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_27_0_8",
-"kind": &"building",
-"rect": Rect2(1485.912, 1966, 16.46748, 22.582245)
-}, {
-"block": 27,
-"facing": 3.141592653589793,
-"floors_max": 6,
-"floors_min": 3,
 "id": &"b_27_0_9",
 "kind": &"building",
 "rect": Rect2(1502.9795, 1966, 17.181322, 25.192577)
@@ -3667,22 +3701,6 @@ lots = Array[Dictionary]([{
 "id": &"b_28_1_0",
 "kind": &"building",
 "rect": Rect2(1571.3, 2002.7947, 17.127737, 23.205309)
-}, {
-"block": 28,
-"facing": 0.0,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_28_1_1",
-"kind": &"building",
-"rect": Rect2(1589.0277, 2005.63, 17.024069, 20.370018)
-}, {
-"block": 28,
-"facing": 0.0,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_28_1_2",
-"kind": &"building",
-"rect": Rect2(1606.6519, 2001.4088, 19.673899, 24.591246)
 }, {
 "block": 28,
 "facing": 0.0,
@@ -4219,22 +4237,6 @@ lots = Array[Dictionary]([{
 "id": &"b_33_0_0",
 "kind": &"building",
 "rect": Rect2(1571.3, 2048, 26.741915, 25.004883)
-}, {
-"block": 33,
-"facing": 3.141592653589793,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_33_0_1",
-"kind": &"building",
-"rect": Rect2(1598.642, 2048, 25.448961, 25.096909)
-}, {
-"block": 33,
-"facing": 3.141592653589793,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_33_0_2",
-"kind": &"building",
-"rect": Rect2(1624.6909, 2048, 16.245409, 23.2257)
 }, {
 "block": 33,
 "facing": 3.141592653589793,
@@ -6013,22 +6015,6 @@ lots = Array[Dictionary]([{
 "rect": Rect2(1464.4346, 2294, 16.701302, 21.884007)
 }, {
 "block": 47,
-"facing": 3.141592653589793,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_47_0_8",
-"kind": &"building",
-"rect": Rect2(1481.7358, 2294, 26.289011, 24.941315)
-}, {
-"block": 47,
-"facing": 3.141592653589793,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_47_0_9",
-"kind": &"building",
-"rect": Rect2(1508.6249, 2294, 40.07515, 22.886349)
-}, {
-"block": 47,
 "facing": 0.0,
 "floors_max": 6,
 "floors_min": 3,
@@ -6760,30 +6746,6 @@ lots = Array[Dictionary]([{
 "facing": 3.141592653589793,
 "floors_max": 6,
 "floors_min": 3,
-"id": &"b_53_0_0",
-"kind": &"building",
-"rect": Rect2(1571.3, 2376, 22.447126, 21.463257)
-}, {
-"block": 53,
-"facing": 3.141592653589793,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_53_0_1",
-"kind": &"building",
-"rect": Rect2(1594.3472, 2376, 26.350145, 22.122795)
-}, {
-"block": 53,
-"facing": 3.141592653589793,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_53_0_2",
-"kind": &"building",
-"rect": Rect2(1621.2972, 2376, 23.766468, 24.010551)
-}, {
-"block": 53,
-"facing": 3.141592653589793,
-"floors_max": 6,
-"floors_min": 3,
 "id": &"b_53_0_3",
 "kind": &"building",
 "rect": Rect2(1645.6637, 2376, 17.117659, 25.0085)
@@ -7093,23 +7055,23 @@ locations = Array[Dictionary]([{
 "provided_by": "station"
 }, {
 "id": &"loc_grocery",
-"position": Vector3(1532, 0, 1718.5),
+"position": Vector3(1535.6, 0.16, 1718.5),
 "provided_by": "district"
 }, {
 "id": &"loc_grocery_inside",
-"position": Vector3(1532, 0, 1726),
+"position": Vector3(1535.6, 0.16, 1723),
 "provided_by": "district"
 }, {
 "id": &"loc_noam_home",
-"position": Vector3(1407, 0, 1966.5),
+"position": Vector3(1407, 0.16, 1966.6),
 "provided_by": "district"
 }, {
 "id": &"loc_warehouse_st9_back",
-"position": Vector3(1455, 0, 2256),
+"position": Vector3(1452, 0.16, 2246.2),
 "provided_by": "district"
 }, {
 "id": &"loc_fire_escape_st9",
-"position": Vector3(1446, 0, 2191.5),
+"position": Vector3(1447.2, 0.16, 2193.1),
 "provided_by": "district"
 }, {
 "id": &"loc_roof_st9",
@@ -7117,11 +7079,11 @@ locations = Array[Dictionary]([{
 "provided_by": "district"
 }, {
 "id": &"loc_garage_st11",
-"position": Vector3(1325, 0, 2376.5),
+"position": Vector3(1323.8, 0.16, 2377.4),
 "provided_by": "district"
 }, {
 "id": &"loc_garage_st11_inside",
-"position": Vector3(1325, 0, 2388),
+"position": Vector3(1324.4, 0.16, 2387),
 "provided_by": "district"
 }, {
 "id": &"loc_court",
@@ -7129,7 +7091,7 @@ locations = Array[Dictionary]([{
 "provided_by": "district"
 }, {
 "id": &"loc_club",
-"position": Vector3(1638, 0, 1781.5),
+"position": Vector3(1638, 0.16, 1780.8),
 "provided_by": "district"
 }, {
 "id": &"loc_tunnel_entrance",

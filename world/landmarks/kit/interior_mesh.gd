@@ -142,9 +142,9 @@ func add_bevel_box(mat_key: StringName, xform: Transform3D, size: Vector3, bevel
 				add_quad_auto(mat_key, pa, pb, pc, pa, (xform.basis * Vector3(sx, sy, sz)).normalized(), color)
 
 
-## Mesh with surfaces named by material key and no materials (safe on a worker thread).
-func build_bare() -> ArrayMesh:
-	var mesh: ArrayMesh = ArrayMesh.new()
+## The surfaces as [{key, arrays}], without touching the RenderingServer: a worker thread may do this part.
+func prepare() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
 	for key: StringName in _order:
 		var s: SurfaceData = _surfaces[key]
 		if s.i.is_empty():
@@ -157,8 +157,21 @@ func build_bare() -> ArrayMesh:
 		arrays[Mesh.ARRAY_TEX_UV2] = s.uv2
 		arrays[Mesh.ARRAY_COLOR] = s.c
 		arrays[Mesh.ARRAY_INDEX] = s.i
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		mesh.surface_set_name(mesh.get_surface_count() - 1, String(key))
+		out.append({"key": key, "arrays": arrays})
+	return out
+
+
+## Adds one prepared surface to [param mesh] (main thread).
+static func upload(mesh: ArrayMesh, part: Dictionary) -> void:
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, part["arrays"] as Array)
+	mesh.surface_set_name(mesh.get_surface_count() - 1, String(part["key"]))
+
+
+## The whole mesh at once, surfaces named by material key.
+func build_bare() -> ArrayMesh:
+	var mesh: ArrayMesh = ArrayMesh.new()
+	for part: Dictionary in prepare():
+		upload(mesh, part)
 	return mesh
 
 

@@ -81,6 +81,9 @@ var _faces: Array[Dictionary] = []
 var _room_id: StringName = &""
 var _neons: Array[Dictionary] = []
 var _deferred: Array[Callable] = []
+## Meshes that still have to go to the graphics card: {node, parts, reach, mesh}.
+var _uploads: Array[Dictionary] = []
+var _dress_stage: int = 0
 var _storey_info: Dictionary[int, Dictionary] = {}
 var _door_meshes: Array[MeshInstance3D] = []
 var _bounds: AABB = AABB()
@@ -1458,25 +1461,20 @@ func finish() -> void:
 		var index: int = k / 16 - 8
 		var mi: MeshInstance3D = MeshInstance3D.new()
 		mi.name = GROUP_NAMES[g] if g <= Group.DETAIL else "%s_%d" % [GROUP_NAMES[g], index]
-		mi.mesh = im.build_bare()
+		_uploads.append({"node": mi, "parts": im.prepare(), "reach": GROUP_RANGE_M[g]})
 		if g != Group.OUTER:
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if g == Group.SMALL:
 			mi.layers = Constants.RENDER_LAYER_SMALL_DETAILS
-		var reach: float = GROUP_RANGE_M[g]
-		if reach > 0.0:
-			mi.visibility_range_end = reach + mi.mesh.get_aabb().size.length() * 0.5
 		(part.get("holder", root) as Node3D).add_child(mi)
 		mesh_nodes.append(mi)
 		if g > Group.DETAIL and _storey_info.has(index):
 			(_storey_info[index]["nodes"] as Array).append(mi)
-		if g == Group.OUTER:
-			_grow(mi.mesh.get_aabb())
 	_meshes.clear()
 	if not _slabs.is_empty():
 		var shade: MeshInstance3D = MeshInstance3D.new()
 		shade.name = "SlabShadow"
-		shade.mesh = _slabs.build_bare()
+		_uploads.append({"node": shade, "parts": _slabs.prepare(), "reach": 0.0, "bare": true})
 		shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 		root.add_child(shade)
 	for b: StaticBody3D in [body, glass_body]:
@@ -1498,23 +1496,61 @@ func finish() -> void:
 	root.add_child(runtime)
 
 
-## Materials, texts, signs and lamp lights; main thread, inside the tree (Landmark._ready() calls it).
-func dress() -> void:
-	for mi: MeshInstance3D in mesh_nodes:
-		materials.apply_to(mi)
-	for mi2: MeshInstance3D in _door_meshes:
-		materials.apply_to(mi2)
-	lights.make_pool(root)
-	lights.apply()
-	for l: Dictionary in _labels:
-		_make_label(l)
-	for s: Dictionary in _signs:
-		_make_sign(s)
-	for n: Dictionary in _neons:
-		_make_neon(n)
-	for work: Callable in _deferred:
-		work.call()
-	_deferred.clear()
+## Meshes, materials, texts, signs and lamp lights; main thread, inside the tree. With a [param budget_us] it stops
+## after that time and returns false: call it again next frame (LandmarkManager does; Landmark._ready() does it all).
+func dress(budget_us: int = 0) -> bool:
+	var end: int = Time.get_ticks_usec() + budget_us
+	while _dress_one():
+		if budget_us > 0 and Time.get_ticks_usec() >= end:
+			return false
+	return true
+
+
+## The next small piece of work; false when nothing is left.
+func _dress_one() -> bool:
+	if not _uploads.is_empty():
+		var job: Dictionary = _uploads.back()
+		var mi: MeshInstance3D = job["node"]
+		var parts: Array[Dictionary] = job["parts"]
+		var mesh: ArrayMesh = job.get("mesh", null)
+		if mesh == null:
+			mesh = ArrayMesh.new()
+			job["mesh"] = mesh
+		InteriorMesh.upload(mesh, parts.pop_back() as Dictionary)
+		if parts.is_empty():
+			_uploads.pop_back()
+			mi.mesh = mesh
+			if not bool(job.get("bare", false)):
+				materials.apply_to(mi)
+			if float(job["reach"]) > 0.0:
+				mi.visibility_range_end = float(job["reach"]) + mesh.get_aabb().size.length() * 0.5
+		return true
+	match _dress_stage:
+		0:
+			for mi2: MeshInstance3D in _door_meshes:
+				materials.apply_to(mi2)
+			lights.make_pool(root)
+			lights.apply()
+		1:
+			if not _labels.is_empty():
+				_make_label(_labels.pop_back() as Dictionary)
+				return true
+		2:
+			if not _signs.is_empty():
+				_make_sign(_signs.pop_back() as Dictionary)
+				return true
+		3:
+			if not _neons.is_empty():
+				_make_neon(_neons.pop_back() as Dictionary)
+				return true
+		4:
+			if not _deferred.is_empty():
+				(_deferred.pop_front() as Callable).call()
+				return true
+		_:
+			return false
+	_dress_stage += 1
+	return true
 
 
 ## The Label3D of a text placed with id (after dress()).
@@ -1531,7 +1567,7 @@ func _make_label(l: Dictionary) -> void:
 	var t: Label3D = Label3D.new()
 	t.name = "Text_%s" % String(l["id"]).replace("/", "_")
 	t.text = root.tr(str(l["key"]))
-	t.font = UIManager.get_font(&"ui_bold")
+	t.font = KitServices.get_font()
 	t.font_size = 64
 	t.pixel_size = float(l["size"]) / 48.0
 	t.outline_size = 0
@@ -1577,7 +1613,7 @@ func set_roof_visible(value: bool) -> void:
 func get_surface_count() -> int:
 	var n: int = 0
 	for mi: MeshInstance3D in mesh_nodes:
-		n += mi.mesh.get_surface_count()
+		n += mi.mesh.get_surface_count() if mi.mesh != null else 0
 	for mi2: MeshInstance3D in _door_meshes:
 		n += mi2.mesh.get_surface_count()
 	return n
@@ -1618,7 +1654,7 @@ func _make_neon(s: Dictionary) -> void:
 		var t: Label3D = Label3D.new()
 		t.name = "Neon_%d" % i
 		t.text = text[i]
-		t.font = UIManager.get_font(&"ui_bold")
+		t.font = KitServices.get_font()
 		t.font_size = 72
 		t.pixel_size = float(s["size"]) / 50.0
 		var lit: bool = i != int(s["dead"])
