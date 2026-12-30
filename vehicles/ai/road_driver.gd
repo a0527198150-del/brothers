@@ -32,6 +32,8 @@ const HARD_BRAKE: float = 6.8
 const MIN_CORNER_MPS: float = 3.4
 const GRAVITY: float = 9.8
 const SIDE_CLEARANCE_M: float = 0.55
+## Left of this the oncoming lanes begin (from the middle of his lane).
+const ONCOMING_FROM_M: float = 1.4
 ## "Beside him" (not in front): bumper gap and speed difference.
 const BESIDE_AHEAD_M: float = 1.0
 const BESIDE_SPEED_MPS: float = 9.0
@@ -500,6 +502,8 @@ func _physics_process(delta: float) -> void:
 		_track_path()
 		_sense()
 		if behaviour != null:
+			# The wish of this moment only: last time's way round something is over.
+			want_lateral = 0.0
 			behaviour.plan(self, PLAN_INTERVAL_S)
 			if behaviour.done:
 				var finished: DriveBehaviour = behaviour
@@ -698,11 +702,18 @@ func _beside(wish: float) -> float:
 
 func _side_cost(candidate: float, wish: float) -> float:
 	var cost: float = absf(candidate - wish) * 0.35 + absf(candidate - lateral) * 0.3
+	# The other half of the road only when it has to be.
+	cost += maxf(-candidate - ONCOMING_FROM_M, 0.0) * 0.4
 	var mine: float = maxf(vehicle.get_speed_mps(), 3.0)
 	for o: Obstacle in obstacles:
 		var need: float = _need(o, PERSON_CLEARANCE_M if o.person else SIDE_CLEARANCE_M)
 		var overlap: float = need - absf(o.side - candidate)
-		if overlap <= 0.0 or o.behind:
+		if o.behind:
+			continue
+		if o.speed < -3.0 and candidate < o.side:
+			# Somebody comes towards him: never pass him on his own outer side.
+			cost += 8.0
+		if overlap <= 0.0:
 			continue
 		var closing: float = mine - o.speed
 		if closing <= 0.2:
