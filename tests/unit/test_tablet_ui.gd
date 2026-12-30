@@ -54,7 +54,7 @@ func _reset_state() -> void:
 	MissionManager.reset()
 	RadioSystem.reset()
 	GameState.chapter = 0
-	GameState.flags.erase(OfficerRoster.FLAG_ID)
+	OfficerForce.shared().reset_state()
 	MapMarkers.reset_shared()
 
 

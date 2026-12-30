@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="OfficerConfig" format=3]
+
+[ext_resource type="Script" path="res://core/officers/officer_config.gd" id="1_offcfg"]
+
+[resource]
+script = ExtResource("1_offcfg")
+list_period_days = 7
+star_chance = 0.12
+report_interval_s = 150.0
+chatter_interval_s = 75.0

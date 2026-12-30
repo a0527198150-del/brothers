@@ -98,6 +98,8 @@ static func apply_new_game(first_name: String, family_name: String) -> void:
 	CrimeSystem.reset_state()
 	MissionManager.reset()
 	RadioSystem.reset()
+	OfficerForce.shared().reset_state()
+	PartnerBond.shared().reset_state()
 	TimeWeather.set_rain(false, true)
 	TimeWeather.set_fog(false, true)
 	var settings: SliceSettings = SliceSettings.new()

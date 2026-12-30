@@ -1,7 +1,7 @@
 class_name TabletContext
 extends RefCounted
 ## What every tablet tab may read: the world (through MapWorldProbe), the settings, the shared map
-## painter and the officer roster. Tabs get this object instead of a reference to the tablet itself.
+## painter and the officers (OfficerForce). Tabs get this object instead of a reference to the tablet itself.
 
 ## Lowest game speed used when turning a frame's game time back into real time (never divide by 0).
 const MIN_TIME_SCALE: float = 0.01
@@ -10,7 +10,7 @@ var probe: MapWorldProbe = null
 var settings: TabletSettings = null
 var map_settings: MapSettings = null
 var painter: CityMapPainter = null
-var roster: OfficerRoster = null
+var roster: OfficerForce = null
 
 
 ## Real seconds behind [param delta]: the tablet and the maps keep their own pace while the game

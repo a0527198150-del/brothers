@@ -84,7 +84,7 @@ func _ready() -> void:
 	context.settings = settings
 	context.map_settings = map_settings
 	context.painter = CityMapPainter.new(map_data, map_settings)
-	context.roster = OfficerRoster.load_from_game_state()
+	context.roster = OfficerForce.shared()
 	if context.probe == null:
 		context.probe = MapWorldProbe.new(null)
 	_build()
@@ -118,9 +118,8 @@ func open(tab_id: StringName = &"") -> bool:
 	_saved_mouse_mode = Input.mouse_mode
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_set_gameplay_input(false)
-	context.roster.sync_free_officers(RankSystem.rank, context.current_day())
+	context.roster.sync_rank(context.current_day())
 	context.roster.sync_payroll()
-	context.roster.store_to_game_state()
 	if is_instance_valid(UIManager):
 		UIManager.push_screen(SCREEN_NAME)
 	_root.visible = true

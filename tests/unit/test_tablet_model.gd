@@ -12,7 +12,7 @@ func before_each() -> void:
 	CrimeSystem.reset_state()
 	CameraSystem.reset_state()
 	GameState.chapter = 0
-	GameState.flags.erase(OfficerRoster.FLAG_ID)
+	OfficerForce.shared().reset_state()
 
 
 func after_each() -> void:
@@ -32,72 +32,6 @@ func test_quota_by_rank_follows_partd() -> void:
 	assert_eq(TabletModel.officer_quota(16, 17)["open"], 3, "from rank 16 the difference is recruited with money")
 	assert_eq(TabletModel.first_rank_with_quota(), 4)
 
-
-func test_free_officers_join_with_rank_and_fill_quota() -> void:
-	var roster: OfficerRoster = OfficerRoster.new()
-	assert_eq(roster.sync_free_officers(3, 1), 0)
-	assert_eq(roster.get_recruit_block_reason(3), TabletModel.RECRUIT_NO_QUOTA)
-	assert_eq(roster.sync_free_officers(5, 2), 3)
-	assert_eq(roster.sync_free_officers(5, 3), 0, "no double joining")
-	assert_eq(roster.get_recruit_block_reason(5), TabletModel.RECRUIT_QUOTA_FULL, "rank 5 quota filled by the rank")
-	assert_eq(TabletModel.recruit_block_key(TabletModel.RECRUIT_QUOTA_FULL), "TABLET_RECRUIT_QUOTA_FULL")
-	assert_eq(TabletModel.recruit_block_key(&"not_enough_money"), "PURCHASE_FAIL_NOT_ENOUGH_MONEY")
-
-
-func test_recruit_costs_2000_arrives_next_morning_and_counts_wages() -> void:
-	_set_rank(16)
-	var roster: OfficerRoster = OfficerRoster.new()
-	roster.sync_free_officers(16, 4)
-	assert_eq(roster.count(), 17)
-	EconomySystem.add_income(&"station", 10000, &"debug")
-	var before: int = EconomySystem.station_funds
-	var entry: Dictionary = roster.recruit(16, 4)
-	assert_false(entry.is_empty(), "recruited")
-	assert_eq(EconomySystem.station_funds, before - 2000, "$2,000 from the station fund")
-	assert_eq(OfficerRoster.get_status(entry, 4), OfficerRoster.STATUS_ARRIVING)
-	assert_eq(OfficerRoster.get_status(entry, 5), OfficerRoster.STATUS_ON_DUTY, "arrives the next morning")
-	roster.sync_payroll()
-	assert_eq(EconomySystem.paid_officers, 18)
-	assert_eq(TabletModel.daily_wages(18), 1800, "$100 a day each")
-	roster.recruit(16, 4)
-	roster.recruit(16, 4)
-	assert_eq(roster.count(), 20)
-	assert_eq(roster.get_recruit_block_reason(16), TabletModel.RECRUIT_QUOTA_FULL)
-	assert_true(roster.recruit(16, 4).is_empty(), "no recruit over the quota")
-
-
-func test_recruit_without_money_is_refused() -> void:
-	_set_rank(16)
-	var roster: OfficerRoster = OfficerRoster.new()
-	roster.sync_free_officers(16, 1)
-	EconomySystem.pay_expense(&"station", EconomySystem.station_funds, &"debug")
-	assert_eq(roster.get_recruit_block_reason(16), &"not_enough_money")
-	assert_true(roster.recruit(16, 1).is_empty())
-
-
-func test_roster_names_hospital_and_save_round_trip() -> void:
-	var roster: OfficerRoster = OfficerRoster.new()
-	roster.sync_free_officers(14, 1)
-	var seen: Dictionary = {}
-	for officer: Dictionary in roster.officers:
-		var keys: Array[String] = OfficerRoster.get_name_keys(officer)
-		var full: String = keys[0] + keys[1]
-		assert_false(seen.has(full), "no two officers with the same full name")
-		seen[full] = true
-		assert_true(int(officer["first"]) >= 1 and int(officer["first"]) <= OfficerRoster.FIRST_NAME_COUNT)
-	roster.send_to_hospital(int(roster.officers[0]["id"]), 3, 5)
-	assert_eq(OfficerRoster.get_status(roster.officers[0], 5), OfficerRoster.STATUS_HOSPITAL)
-	assert_eq(OfficerRoster.get_hospital_days_left(roster.officers[0], 6), 2)
-	assert_eq(OfficerRoster.get_status(roster.officers[0], 8), OfficerRoster.STATUS_ON_DUTY)
-	roster.store_to_game_state()
-	var json: String = JSON.stringify(GameState.get_flag(OfficerRoster.FLAG_ID))
-	GameState.set_flag(OfficerRoster.FLAG_ID, JSON.parse_string(json))
-	var loaded: OfficerRoster = OfficerRoster.load_from_game_state()
-	assert_eq(loaded.count(), 13)
-	assert_eq(loaded.next_id, roster.next_id)
-	assert_eq(OfficerRoster.get_hospital_days_left(loaded.officers[0], 6), 2, "hospital days survive JSON")
-	for key: String in OfficerRoster.get_name_keys(loaded.officers[3]):
-		assert_true(key.begins_with("TABLET_OFFICER_"))
 
 
 func test_shop_rows_rank_lock_and_given_items() -> void:

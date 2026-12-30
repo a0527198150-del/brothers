@@ -1,0 +1,230 @@
+keys,he
+OFF_SIGN_PATROL,סיור {n}
+OFF_SIGN_MOTORCYCLE,אופנוע {n}
+OFF_SIGN_K9,כלב {n}
+OFF_SIGN_DETECTIVE,בלש {n}
+OFF_SIGN_SPECIAL,סער {n}
+OFF_SIGN_SEA,ים {n}
+OFF_SIGN_AIR,עיט {n}
+OFF_SIGN_DRONE,רחפן {n}
+OFF_KIND_PATROL,ניידת סיור
+OFF_KIND_MOTORCYCLE,אופנוע
+OFF_KIND_K9,כלבן
+OFF_KIND_DETECTIVE,בלשים
+OFF_KIND_SPECIAL,יחידה מיוחדת
+OFF_KIND_SEA,צוות ימי
+OFF_KIND_AIR,צוות אוויר
+OFF_KIND_DRONE,מפעיל רחפן
+OFF_SKILL_DRIVING,נהיגה
+OFF_SKILL_SHOOTING,קליעה
+OFF_SKILL_FITNESS,כושר
+OFF_SKILL_INVESTIGATION,חקירה
+OFF_SKILL_DISCIPLINE,משמעת
+OFF_TRAIT_CAREFUL,זהיר
+OFF_TRAIT_BRAVE,אמיץ
+OFF_TRAIT_FUNNY,מצחיק
+OFF_TRAIT_QUIET,שקט
+OFF_TRAIT_STRICT,קפדן
+OFF_TRAIT_WARM,חם
+OFF_TRAIT_STUBBORN,עקשן
+OFF_WOUND_LIGHT,פצוע קל
+OFF_WOUND_HURT,פצוע
+OFF_WOUND_BAD,פצוע קשה
+OFF_TRUST_TIER_0,קר
+OFF_TRUST_TIER_1,רגיל
+OFF_TRUST_TIER_2,קרוב
+OFF_TRUST_TIER_3,כמו אחים
+OFF_LOG_HIRED,גויס לתחנה.
+OFF_LOG_HIRED_FREE,נבחר מרשימת האקדמיה והגיע עם הדרגה שלך.
+OFF_LOG_RANK,עלה לדרגת {rank_key}.
+OFF_LOG_PRAISE,"קיבל ""כל הכבוד"" מהמפקד."
+OFF_LOG_ARREST,עצר חשוד. {place}
+OFF_LOG_ARREST_CLEAN,עצר חשוד. מעצר נקי. {place}
+OFF_LOG_CALL_OK,טיפל בקריאה: {call_key}. {place}
+OFF_LOG_CALL_BAD,קריאה שלא הצליחה: {call_key}. {place}
+OFF_LOG_TRAINED,סיים אימון: {skill_key} עלה בנקודה.
+OFF_LOG_COURSE,חזר מקורס.
+OFF_LOG_WOUNDED,נפצע: {level_key}. נסע לבית החולים.
+OFF_LOG_BACK,חזר מבית החולים.
+OFF_LOG_ROADBLOCK,החזיק מחסום בצומת. החשוד נעצר.
+OFF_MOTTO_1,גדלתי ברובע הדרומי. אני רוצה שהוא יהיה שקט.
+OFF_MOTTO_2,אבא שלי נהג באוטובוס. הוא לימד אותי סבלנות בכביש.
+OFF_MOTTO_3,אני לא מדבר הרבה. אני שם לב.
+OFF_MOTTO_4,מי שרץ מהר מגיע ראשון. אני רץ מהר.
+OFF_MOTTO_5,"סדר, דיוק ודפוס נקי. ככה עובדים."
+OFF_MOTTO_6,"תן לי ניידת ומפה, ואני אסתדר."
+OFF_MOTTO_7,שמעתי מה עשיתם בתחנה הזאת. אני רוצה להיות חלק מזה.
+OFF_MOTTO_8,פעם עזרו לי כשהייתי ילד. עכשיו תורי.
+OFF_MOTTO_9,אני אוהב לילות. בלילה רואים מי באמת שומר.
+OFF_MOTTO_10,תמיד יש לי בדיחה. גם בשלוש בבוקר.
+OFF_MOTTO_11,עבדתי במוסך חמש שנים. כל רעש במנוע מספר לי משהו.
+OFF_MOTTO_12,"אם אמרתי שאני נשאר בעמדה, אני נשאר."
+OFF_MOTTO_13,אח שלי אמר שאני לא אעבור את המבחן. עברתי.
+OFF_MOTTO_14,אנשים מדברים איתי. לא יודע למה. זה עוזר.
+OFF_MOTTO_15,"אני מתאמן כל בוקר בשש. מי שרוצה, שיצטרף."
+OFF_MOTTO_16,תחנה טובה היא קודם כל אנשים טובים.
+OFF_BLOCK_NO_QUOTA_YET,אפשר לגייס רק מדרגה {rank} – {name}
+OFF_BLOCK_QUOTA_FULL,המכסה מלאה בדרגה הזו
+OFF_BLOCK_NOT_ON_LIST,הוא כבר לא ברשימה
+OFF_BLOCK_NO_FREE_PICK,אין כרגע מקום בחינם
+OFF_BLOCK_NO_ROOM,צריך לבנות קודם: {room}
+OFF_BLOCK_NO_VEHICLE,אין רכב פנוי מהסוג הזה
+OFF_BLOCK_RANK_TOO_LOW,נפתח מדרגה {rank} – {name}
+OFF_BLOCK_SKILL_TOO_LOW,צריך {skill} {n} לפחות
+OFF_BLOCK_BUSY,הוא לא פנוי עכשיו
+OFF_BLOCK_SKILL_MAX,הכישור כבר בשיא
+OFF_BLOCK_ALREADY_DONE,כבר עשה את זה
+OFF_BLOCK_NOT_ENOUGH_MONEY,אין מספיק כסף בקופת התחנה
+OFF_STATUS_READY,בתפקיד
+OFF_STATUS_ARRIVING,יגיע מחר בבוקר
+OFF_STATUS_TRAINING,באימון: {skill}
+OFF_STATUS_COURSE,בקורס – עוד {days} ימים
+OFF_STATUS_COURSE_ONE,בקורס – חוזר מחר
+OFF_STATUS_HOSPITAL,בבית החולים – עוד {days} ימים
+OFF_STATUS_HOSPITAL_ONE,בבית החולים – חוזר מחר
+OFF_STATUS_DAY_OFF,ביום חופש
+OFF_STATE_STATION,בתחנה
+OFF_STATE_PATROL,בסיור
+OFF_STATE_EN_ROUTE,בדרך
+OFF_STATE_ON_SCENE,במקום
+OFF_STATE_TRANSPORT,מסיע עצור
+OFF_STATE_RETURNING,חוזר לתחנה
+OFF_STATE_HOLD,ממתין
+OFF_STATE_FOLLOW,איתך
+OFF_STATE_OUT,לא פעיל
+OFF_STATE_RESTING,נח בתחנה
+OFF_VEHICLE_LOANER_CRUISER,ניידת ישנה בהשאלה
+OFF_FIRST_1,יונתן
+OFF_FIRST_2,אבי
+OFF_FIRST_3,דוד
+OFF_FIRST_4,משה
+OFF_FIRST_5,נתן
+OFF_FIRST_6,אורי
+OFF_FIRST_7,בני
+OFF_FIRST_8,עמית
+OFF_FIRST_9,גיל
+OFF_FIRST_10,אליה
+OFF_FIRST_11,יעקב
+OFF_FIRST_12,אהרן
+OFF_FIRST_13,מנחם
+OFF_FIRST_14,ברוך
+OFF_FIRST_15,אליעזר
+OFF_FIRST_16,שלמה
+OFF_FIRST_17,יהודה
+OFF_FIRST_18,אריה
+OFF_FIRST_19,זאב
+OFF_FIRST_20,יואב
+OFF_FIRST_21,איתן
+OFF_FIRST_22,דניאל
+OFF_FIRST_23,מיכאל
+OFF_FIRST_24,רון
+OFF_FIRST_25,אסף
+OFF_FIRST_26,אדם
+OFF_FIRST_27,עידו
+OFF_FIRST_28,נדב
+OFF_FIRST_29,צבי
+OFF_FIRST_30,חנן
+OFF_FIRST_31,אלון
+OFF_FIRST_32,גדעון
+OFF_FIRST_33,עמוס
+OFF_FIRST_34,בועז
+OFF_FIRST_35,שי
+OFF_FIRST_36,יואל
+OFF_FIRST_37,מתן
+OFF_FIRST_38,רועי
+OFF_FIRST_39,יצחק
+OFF_FIRST_40,הלל
+OFF_LAST_1,לאנג
+OFF_LAST_2,רוזן
+OFF_LAST_3,קופר
+OFF_LAST_4,פישר
+OFF_LAST_5,ברנט
+OFF_LAST_6,מייסון
+OFF_LAST_7,פרקר
+OFF_LAST_8,סטון
+OFF_LAST_9,הנסן
+OFF_LAST_10,ברנס
+OFF_LAST_11,וובר
+OFF_LAST_12,קולינס
+OFF_LAST_13,שרמן
+OFF_LAST_14,בלום
+OFF_LAST_15,גרנט
+OFF_LAST_16,הופר
+OFF_LAST_17,לורנס
+OFF_LAST_18,נורמן
+OFF_LAST_19,אוונס
+OFF_LAST_20,פוסטר
+OFF_LAST_21,גולד
+OFF_LAST_22,הנדרסון
+OFF_LAST_23,ורנר
+OFF_LAST_24,קמפבל
+OFF_LAST_25,ספנסר
+OFF_LAST_26,ווסט
+OFF_LAST_27,בראון
+OFF_LAST_28,קנדל
+OFF_LAST_29,שפרד
+OFF_LAST_30,טיילור
+OFF_LAST_31,וויט
+OFF_LAST_32,אנדרסון
+OFF_LAST_33,מקסוול
+OFF_LAST_34,לינק
+OFF_LAST_35,רובין
+OFF_LAST_36,הדסון
+OFF_LOG_WHEN,"יום {day}, {time} –"
+OFF_PAGE_ROSTER,השוטרים
+OFF_PAGE_ACADEMY,רשימת האקדמיה
+OFF_PAGE_UNITS,יחידות
+OFF_PAGE_PARTNERS,השותפים
+OFF_NO_UNIT,בלי יחידה
+OFF_STAR,★ בוגר מצטיין
+OFF_CARD_FACTS,גיל {age} · {trait} · התמחות: {kind}
+OFF_CANDIDATE_FACTS,גיל {age} · {trait} · רוצה: {kind}
+OFF_MOOD,מצב רוח
+OFF_ENERGY,אנרגיה
+OFF_XP,ניסיון
+OFF_TRUST,אמון
+OFF_SKILL_POINTS,עלה בדרגה! אפשר לחזק {n} כישורים:
+OFF_TRAIN,אימון
+OFF_TRAIN_NOTE,"אימון: 4 משמרות של 6 שעות לנקודה, במקום סיור. קורס חוץ: 3 ימים, 2 נקודות."
+OFF_TRAIN_STARTED,{name} התחיל אימון: {skill}
+OFF_COURSE,קורס {price}
+OFF_COURSE_STARTED,{name} יצא לקורס. הוא יחזור בעוד 3 ימים.
+OFF_STOP_TRAINING,להפסיק את האימון
+OFF_CALL_HOSPITAL,לצלצל אליו לבית החולים
+OFF_LEARN,התמחות: {kind} ({price})
+OFF_DAY_OFF,לתת יום חופש
+OFF_TRANSFER,להעביר לתחנה אחרת
+OFF_TRANSFERRED,{name} נפרד מכולם בלחיצת יד ועבר לתחנה אחרת.
+OFF_NO_ACTIONS,אין פעולות עד שיחזור.
+OFF_STATS,מעצרים: {arrests} · נקיים: {clean} · קריאות: {calls} · משימות: {missions}
+OFF_ACADEMY_NOTE,האקדמיה שולחת רשימה חדשה בתחילת כל שבוע. שוטר שגויס מגיע מחר בבוקר.
+OFF_ACADEMY_FREE,הדרגה שלך נותנת שוטרים בחינם. נשארו לבחירה: {n}
+OFF_PICK_FREE,לבחור אותו (בחינם)
+OFF_HIRE,לגייס – {price}
+OFF_UNITS_EMPTY,"עוד אין יחידות. שוטרים שמגיעים מסתדרים בניידות לבד, בזוגות."
+OFF_CREW_AIR,טייס ותצפיתן
+OFF_CREW_NONE,אין צוות
+OFF_VETERAN,צמד מנוסה
+OFF_RESERVE,כוננות בתחנה
+OFF_DISTRICT_BUTTON,מסייר ב: {district}
+OFF_VEHICLE_BUTTON,רכב: {vehicle}
+OFF_REST,לשלוח לנוח
+OFF_SHOW_ON_MAP,להראות במפה
+OFF_CLOSE_UNIT,לפרק את היחידה
+OFF_NO_OTHER_VEHICLE,אין רכב פנוי אחר ליחידה הזו
+OFF_NEW_UNIT,"יחידה חדשה: בוחרים סוג, ואז שוטרים"
+OFF_CREATE_UNIT,להקים יחידה
+OFF_UNIT_READY,{unit} מוכנה לצאת.
+OFF_PARTNER_FULL_RAFI,"רפאל ""רפי"" אדלר – הבלש"
+OFF_PARTNER_FULL_MEIR,"מאיר ""הטנק"" בן-דוד – הנהג והכלבן"
+OFF_PARTNER_SKILLS_RAFI,"סורק ראיות מהר, פותח מנעול ב-6 שניות, מוציא צילום ממצלמה פרטית תוך 20 שניות, מדבר עם עדים."
+OFF_PARTNER_SKILLS_MEIR,"נהג מרדפים, פורץ דלת במכה אחת, חזק במעצר גוף לגוף. רעם הכלב תמיד איתו."
+OFF_TRUST_EFFECT_0,הוא עונה לאט ובקרירות. מעצרים נקיים ועזרה מחזירים את האמון.
+OFF_TRUST_EFFECT_1,עובד איתך כרגיל.
+OFF_TRUST_EFFECT_2,מגיב מהר ומכסה אותך גם בלי פקודה.
+OFF_TRUST_EFFECT_3,מציע דרכים בעצמו ונותן רמז זהב במשימות קשות.
+OFF_COMPANIONS,מי יוצא איתך?
+OFF_COMPANION_BOTH,שניהם
+OFF_COMPANION_RAFI,רק רפי
+OFF_COMPANION_MEIR,רק מאיר
+OFF_COMPANION_NONE,לבד

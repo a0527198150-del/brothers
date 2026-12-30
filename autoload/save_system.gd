@@ -37,6 +37,12 @@ const SECTIONS: Array[Array] = [
 	["radio", "RadioSystem"],
 	["cameras", "CameraSystem"],
 ]
+## Sections of shared data objects that are no autoloads: section name -> script with a static shared() that has the
+## save contract. A save without the section applies {} (the object starts fresh).
+const SHARED_SECTIONS: Array[Array] = [
+	["officers", "res://core/officers/officer_force.gd"],
+	["partners", "res://core/officers/partner_bond.gd"],
+]
 const MANUAL_FILE_FORMAT: String = "slot_%d.json"
 const AUTOSAVE_FILES: Array[String] = ["auto_a.json", "auto_b.json"]
 const THUMBNAIL_FORMAT: String = "slot_%d.png"
@@ -152,6 +158,8 @@ func collect_save_data(slot_number: int) -> Dictionary:
 		var state: Variant = _get_section_state(section, autoload_name)
 		if state is Dictionary:
 			data[section] = state
+	for pair: Array in SHARED_SECTIONS:
+		data[pair[0]] = (_shared_object(pair[1]) as Object).call(&"get_save_state")
 	return data
 
 
@@ -282,6 +290,13 @@ func apply_save_data(data: Dictionary) -> void:
 		if data.has(section) and data[section] is Dictionary:
 			var state: Dictionary = data[section]
 			_apply_section_state(section, autoload_name, state)
+	for pair: Array in SHARED_SECTIONS:
+		var shared_state: Variant = data.get(pair[0], {})
+		(_shared_object(pair[1]) as Object).call(&"apply_save_state", shared_state if shared_state is Dictionary else {})
+
+
+func _shared_object(script_path: String) -> Object:
+	return (load(script_path) as GDScript).call(&"shared") as Object
 
 
 ## Brings [param data] up to Constants.SAVE_FORMAT_VERSION with the registered migration steps.
