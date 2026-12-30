@@ -1777,3 +1777,16 @@ OFF_COMPANION_BOTH,שניהם
 OFF_COMPANION_RAFI,רק רפי
 OFF_COMPANION_MEIR,רק מאיר
 OFF_COMPANION_NONE,לבד
+RADIO_CMD_SEND_DOG,שלח את רעם
+RADIO_CMD_DOG_SEARCH,"רעם, חפש"
+RADIO_CMD_SCAN_AREA,סרוק את האזור
+RADIO_CMD_TALK_WITNESS,דבר עם העד
+RADIO_ACK_SEND_DOG,"רעם, תפוס!"
+RADIO_ACK_DOG_SEARCH,"רעם, חפש! נו, מה אתה מסתכל עליי? חפש!"
+RADIO_ACK_SCAN_AREA,סורק. אל תזיזו כלום.
+RADIO_ACK_TALK_WITNESS,אני מדבר איתו. בשקט.
+RADIO_NO_CONTACT,"{player}, חזור, לא שמעתי. יש הפרעות."
+RADIO_NO_CONTACT_NOTICE,אין קליטה כאן
+RADIO_LOG_FILTER_UNITS,כל היחידות
+RADIO_WHEEL_UNIT,{unit} – {m} מ׳
+RADIO_LOG_SHOW_PLACE,להראות במפה איפה היחידה הייתה

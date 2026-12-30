@@ -23,3 +23,5 @@ extends Resource
 @export var radio_busy_max_wait_s: float = 12.0
 ## Holding T this long clears the mark under the crosshair (partD: hold T = delete).
 @export var mark_hold_clear_s: float = 0.6
+## Most units on the outer ring of the wheel (the nearest ones).
+@export var wheel_max_units: int = 7

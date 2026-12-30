@@ -131,6 +131,12 @@ func open(tab_id: StringName = &"") -> bool:
 	return true
 
 
+## Opens the map tab at a world point (a line of the radio log, a unit).
+func show_map_point(world_position: Vector3) -> void:
+	if open(TabletModel.TAB_MAP):
+		_on_map_point(world_position)
+
+
 ## Closes the tablet and gives back the game speed, the mouse and the player's input.
 func close() -> void:
 	if not is_open:

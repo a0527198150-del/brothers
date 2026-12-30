@@ -33,6 +33,8 @@ signal command_rejected(recipient_id: StringName, command_id: StringName, reason
 signal mark_cleared(mark_index: int)
 ## A mark was put on a known target (suspect, guard, vehicle...). kind: ground, building, vehicle, person.
 signal target_marked(target_id: StringName, kind: StringName, mark_index: int)
+## The dispatcher's beeps (1..3) before an announcement; RadioHud plays them.
+signal beeps_requested(count: int)
 ## Every line of a dialogue started by play_dialogue() was shown.
 signal dialogue_finished(dialogue_id: StringName)
 ## The command context changed (&"normal", &"stealth", &"chase", &"combat").
@@ -69,7 +71,12 @@ const RESULT_DECLINED: StringName = &"declined"
 const RESULT_TIMEOUT: StringName = &"timeout"
 
 ## Unit kinds that are patrol units (outer ring after the groups, "call backup" counts them).
-const FIELD_UNIT_KINDS: Array[StringName] = [&"patrol", &"motorcycle", &"k9", &"detective", &"special", &"sea", &"air"]
+const FIELD_UNIT_KINDS: Array[StringName] = [&"patrol", &"motorcycle", &"k9", &"detective", &"special", &"sea", &"air", &"drone"]
+## Below this reception (0..1) words of a line get lost in the static; below NO_CONTACT orders don't get through.
+const POOR_RECEPTION: float = 0.6
+const NO_CONTACT: float = 0.25
+## Chatter is dropped while this many lines wait (urgent and normal lines never are).
+const CHATTER_QUEUE_LIMIT: int = 2
 
 ## unit_id -> status id (for example &"free", &"busy").
 var units: Dictionary = {}
@@ -106,6 +113,16 @@ var last_command: Dictionary = {}
 var settings: RadioSettings = null
 ## The CSV tables (dialogues + voice lines).
 var dialogue_db: DialogueDB = null
+## Radio reception of the player, 1 = clear (OfficerWorld lowers it in the tunnel and far outside the city).
+var reception: float = 1.0
+## The officers system answers the orders to units and the requests to dispatch itself:
+## Callable(recipient_id: StringName, command_id: StringName, mark_index: int) -> bool (true = it speaks the answer).
+var command_handler: Callable = Callable()
+## unit id -> position (OfficerWorld keeps it up to date): order and distances of the wheel, places in the log.
+var unit_positions: Dictionary = {}
+var listener_position: Vector3 = Vector3.ZERO
+## Unit the player aims at: the wheel opens on it (&"" = none).
+var aimed_unit: StringName = &""
 
 var _next_message_id: int = 1
 var _next_request_id: int = 1
@@ -153,6 +170,8 @@ func reset() -> void:
 	_busy_wait_left_s = 0.0
 	last_command = {}
 	context = &"normal"
+	reception = 1.0
+	aimed_unit = &""
 	for i: int in MARK_SLOTS:
 		mark_slots[i] = {}
 	_next_mark_slot = 0
@@ -175,8 +194,10 @@ func tick(real_delta: float) -> void:
 # --- Units -----------------------------------------------------------------------------------------
 
 ## Adds or updates a unit (an officer patrol car later on). call_sign_key / name_key are strings.csv keys.
-func register_unit(unit_id: StringName, call_sign_key: String, name_key: String, kind: StringName, pitch: float = 1.0) -> void:
-	unit_info[unit_id] = {"call_sign_key": call_sign_key, "name_key": name_key, "kind": kind, "pitch": pitch, "radio_unit": true}
+## [param sign_args] fills the call sign ("patrol {n}"); the name is the call sign when name_key is empty.
+func register_unit(unit_id: StringName, call_sign_key: String, name_key: String, kind: StringName, pitch: float = 1.0, sign_args: Dictionary = {}) -> void:
+	unit_info[unit_id] = {"call_sign_key": call_sign_key, "name_key": name_key, "kind": kind, "pitch": pitch, "radio_unit": true,
+			"sign_args": sign_args}
 	if not units.has(unit_id):
 		units[unit_id] = STATUS_FREE
 
@@ -185,6 +206,7 @@ func register_unit(unit_id: StringName, call_sign_key: String, name_key: String,
 func unregister_unit(unit_id: StringName) -> void:
 	units.erase(unit_id)
 	unit_info.erase(unit_id)
+	unit_positions.erase(unit_id)
 
 
 ## Sets a unit status and tells the UI.
@@ -207,7 +229,7 @@ func get_call_sign(unit_id: StringName) -> String:
 	var key: String = str(info.get("call_sign_key", ""))
 	if key.is_empty():
 		return get_speaker_name(unit_id)
-	return tr(key)
+	return tr(key).format(info.get("sign_args", {}) as Dictionary)
 
 
 ## Display name of a speaker for subtitles.
@@ -216,7 +238,8 @@ func get_speaker_name(speaker_id: StringName) -> String:
 	var info: Dictionary = unit_info.get(speaker_id, {}) as Dictionary
 	var key: String = str(info.get("name_key", ""))
 	if key.is_empty():
-		return str(speaker_id)
+		var sign_key: String = str(info.get("call_sign_key", ""))
+		return tr(sign_key).format(info.get("sign_args", {}) as Dictionary) if not sign_key.is_empty() else str(speaker_id)
 	return tr(key)
 
 
@@ -252,9 +275,18 @@ func count_free_units() -> int:
 ## Queues one line: subtitle always, voice line if a WAV exists. Returns the message id.
 ## args fills {placeholders} of the text. channel: CHANNEL_RADIO or CHANNEL_VOICE.
 func say(speaker_id: StringName, text_key: String, priority: int = PRIORITY_NORMAL, args: Dictionary = {}, channel: StringName = CHANNEL_RADIO) -> int:
+	if priority >= PRIORITY_CHATTER and message_queue.size() >= CHATTER_QUEUE_LIMIT:
+		return -1
 	var entry: Dictionary = _make_entry(speaker_id, text_key, priority, args, channel, &"")
 	_enqueue(entry)
 	return int(entry["id"])
+
+
+## Plays the dispatcher's beeps before an announcement (partC: three for priority 1, two for 2, one for 3).
+func play_priority_beeps(call_priority: int) -> int:
+	var count: int = clampi(4 - call_priority, 1, 3)
+	beeps_requested.emit(count)
+	return count
 
 
 ## Queues every line of a dialogue from data/dialogues.csv. dialogue_finished fires after the last one.
@@ -304,7 +336,23 @@ func get_entry_text(entry: Dictionary) -> String:
 	var args: Dictionary = entry.get("args", {}) as Dictionary
 	if not args.is_empty():
 		text = text.format(args)
+	var clear: float = float(entry.get("reception", 1.0))
+	if clear < POOR_RECEPTION and entry.get("channel", CHANNEL_RADIO) == CHANNEL_RADIO:
+		text = garble(text, clear, int(entry.get("id", 0)))
 	return text
+
+
+## Text through static: some words are lost ("...") - the same words every time for the same line, never the first
+## one, and at least half of the line stays.
+static func garble(text: String, clear: float, line_seed: int) -> String:
+	var words: PackedStringArray = text.split(" ")
+	var lost: int = 0
+	for i: int in range(1, words.size()):
+		var roll: float = float(absi(hash([line_seed, i])) % 1000) / 1000.0
+		if roll > clear + 0.25 and lost * 2 < words.size() - 1:
+			words[i] = "..."
+			lost += 1
+	return " ".join(words)
 
 
 func _make_entry(speaker_id: StringName, text_key: String, priority: int, args: Dictionary, channel: StringName, dialogue_id: StringName) -> Dictionary:
@@ -317,6 +365,7 @@ func _make_entry(speaker_id: StringName, text_key: String, priority: int, args: 
 		"channel": channel,
 		"dialogue_id": dialogue_id,
 		"line_id": dialogue_db.get_voice_line_id(text_key) if dialogue_db != null else &"",
+		"reception": reception,
 	}
 	_next_message_id += 1
 	return entry
@@ -408,6 +457,8 @@ func _add_log(entry: Dictionary) -> void:
 		"text_key": entry["text_key"],
 		"args": entry["args"],
 		"kind": get_speaker_kind(entry["speaker_id"] as StringName),
+		"position": unit_positions.get(entry["speaker_id"], null),
+		"day": TimeWeather.day if is_instance_valid(TimeWeather) else 1,
 	}
 	log_entries.append(log_entry)
 	while log_entries.size() > settings.log_max_entries:
@@ -421,13 +472,18 @@ func _game_time_text() -> String:
 	return ""
 
 
-## Log lines of one speaker (filter of the J panel). &"" = all.
+## Log lines of one speaker or of a group (filter of the J panel): a speaker id, a kind ("kind:patrol"...), "kind:units"
+## (every field unit). &"" = all.
 func get_log(filter_speaker: StringName = &"") -> Array[Dictionary]:
 	if filter_speaker == &"":
 		return log_entries.duplicate()
 	var result: Array[Dictionary] = []
+	var kind: StringName = StringName(String(filter_speaker).trim_prefix("kind:")) if String(filter_speaker).begins_with("kind:") else &""
 	for entry: Dictionary in log_entries:
-		if entry["speaker_id"] == filter_speaker:
+		if kind != &"":
+			if entry["kind"] == kind or (kind == &"units" and FIELD_UNIT_KINDS.has(entry["kind"])):
+				result.append(entry)
+		elif entry["speaker_id"] == filter_speaker:
 			result.append(entry)
 	return result
 
@@ -436,8 +492,9 @@ func get_log(filter_speaker: StringName = &"") -> Array[Dictionary]:
 
 ## Opens a yes / no request from a unit (partD). Only one is on screen; others wait.
 ## timeout_s < 0 uses the settings. ask_again: on timeout the unit asks once more before giving up.
-## callback (optional) is called with (request_id: int, result: StringName).
-func open_request(unit_id: StringName, text_key: String, args: Dictionary = {}, timeout_s: float = -1.0, callback: Callable = Callable(), ask_again: bool = false, ack: bool = true) -> int:
+## callback (optional) is called with (request_id: int, result: StringName). A request that is not urgent waits
+## while the player is in a chase or a fight (partD: only urgent ones come then).
+func open_request(unit_id: StringName, text_key: String, args: Dictionary = {}, timeout_s: float = -1.0, callback: Callable = Callable(), ask_again: bool = false, ack: bool = true, urgent: bool = true) -> int:
 	var request: Dictionary = {
 		"id": _next_request_id,
 		"unit_id": unit_id,
@@ -449,6 +506,7 @@ func open_request(unit_id: StringName, text_key: String, args: Dictionary = {}, 
 		"ask_again": ask_again,
 		"asked_twice": false,
 		"ack": ack,
+		"urgent": urgent,
 	}
 	_next_request_id += 1
 	pending_requests.append(request)
@@ -483,10 +541,17 @@ func get_request_text(request: Dictionary) -> String:
 
 
 func _open_next_request() -> void:
-	if pending_requests.is_empty():
-		active_request = {}
+	active_request = {}
+	var calm: bool = context != &"chase" and context != &"combat"
+	var index: int = -1
+	for i: int in pending_requests.size():
+		if calm or bool(pending_requests[i].get("urgent", true)):
+			index = i
+			break
+	if index < 0:
 		return
-	active_request = pending_requests.pop_front()
+	active_request = pending_requests[index]
+	pending_requests.remove_at(index)
 	active_request["left_s"] = float(active_request["timeout_s"])
 	request_opened.emit(int(active_request["id"]))
 
@@ -613,6 +678,8 @@ func set_context(new_context: StringName) -> void:
 		return
 	context = new_context
 	context_changed.emit(context)
+	if active_request.is_empty():
+		_open_next_request()
 
 
 ## Commands the wheel shows for a recipient (outer ring id), filtered by rank, context and flags.
@@ -629,6 +696,11 @@ func get_commands_for(recipient_id: StringName) -> Array[Dictionary]:
 		var contexts: Array = command["contexts"] as Array
 		if not contexts.is_empty() and not contexts.has(String(context)):
 			continue
+		if recipient_kind == "unit" and command.has("unit_kinds") and not (command["unit_kinds"] as Array).has(String(get_speaker_kind(recipient_id))):
+			continue
+		var item: String = str(command.get("requires_item", ""))
+		if not item.is_empty() and is_instance_valid(EconomySystem) and not EconomySystem.owns(StringName(item)):
+			continue
 		var flag: String = str(command.get("requires_flag", ""))
 		if not flag.is_empty() and not _flag_is_true(StringName(flag)):
 			continue
@@ -636,12 +708,25 @@ func get_commands_for(recipient_id: StringName) -> Array[Dictionary]:
 	return result
 
 
-## Outer ring entries: groups from units.json, then registered patrol units.
+## Outer ring entries: groups from units.json, then the registered units, the nearest first ({id, label_key, label,
+## distance}); at most settings.wheel_max_units of them, the one the player aims at always among them.
 func get_wheel_recipients() -> Array[Dictionary]:
 	var result: Array[Dictionary] = wheel_groups.duplicate()
+	var field: Array[Dictionary] = []
 	for unit_id: Variant in units.keys():
-		if FIELD_UNIT_KINDS.has(get_speaker_kind(unit_id as StringName)):
-			result.append({"id": unit_id, "label_key": str((unit_info[unit_id] as Dictionary)["call_sign_key"])})
+		if not FIELD_UNIT_KINDS.has(get_speaker_kind(unit_id as StringName)):
+			continue
+		var distance: float = -1.0
+		if unit_positions.has(unit_id):
+			distance = (unit_positions[unit_id] as Vector3).distance_to(listener_position)
+		field.append({"id": unit_id, "label_key": str((unit_info[unit_id] as Dictionary)["call_sign_key"]),
+			"label": get_call_sign(unit_id as StringName), "distance": distance})
+	field.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if (a["id"] == aimed_unit) != (b["id"] == aimed_unit):
+			return a["id"] == aimed_unit
+		return float(a["distance"]) < float(b["distance"]))
+	for i: int in mini(field.size(), settings.wheel_max_units):
+		result.append(field[i])
 	return result
 
 
@@ -667,16 +752,30 @@ func send_command(recipient_id: StringName, command_id: StringName) -> bool:
 			command_rejected.emit(recipient_id, command_id, "RADIO_NEED_MARK")
 			return false
 	last_command = {"recipient_id": recipient_id, "command_id": command_id}
+	if reception < NO_CONTACT and recipient_id not in [&"partners", &"rafi", &"meir"]:
+		say(DISPATCH_UNIT, "RADIO_NO_CONTACT", PRIORITY_URGENT, {"player": get_call_sign(PLAYER_UNIT)})
+		command_rejected.emit(recipient_id, command_id, "RADIO_NO_CONTACT_NOTICE")
+		return false
+	if command_handler.is_valid():
+		command_issued.emit(recipient_id, command_id, mark_index)
+		if bool(command_handler.call(recipient_id, command_id, mark_index)):
+			return true
+		_say_ack(recipient_id, command_data)
+		return true
 	if bool(command_data.get("needs_units", false)) and count_free_units() == 0:
 		say(DISPATCH_UNIT, "RADIO_NO_UNITS", PRIORITY_URGENT, {"player": get_call_sign(PLAYER_UNIT)})
 		command_rejected.emit(recipient_id, command_id, "RADIO_NO_UNITS")
 		return false
 	command_issued.emit(recipient_id, command_id, mark_index)
+	_say_ack(recipient_id, command_data)
+	return true
+
+
+func _say_ack(recipient_id: StringName, command_data: Dictionary) -> void:
 	var responder: StringName = _responder_for(recipient_id, command_data)
 	var ack_key: String = str(command_data.get("ack_key", ""))
 	if not ack_key.is_empty() and responder != &"":
 		say(responder, ack_key, PRIORITY_URGENT, {"player": get_call_sign(PLAYER_UNIT), "unit": get_call_sign(responder)})
-	return true
 
 
 ## Repeats the last command (short press of Q). False if there is none.

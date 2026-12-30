@@ -1,1 +1,6 @@
 line_id,text_key,speak_text,speaker
+radio_ack_send_dog,RADIO_ACK_SEND_DOG,,meir
+radio_ack_dog_search,RADIO_ACK_DOG_SEARCH,,meir
+radio_ack_scan_area,RADIO_ACK_SCAN_AREA,,rafi
+radio_ack_talk_witness,RADIO_ACK_TALK_WITNESS,,rafi
+radio_no_contact,RADIO_NO_CONTACT,,dispatch
