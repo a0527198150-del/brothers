@@ -208,3 +208,51 @@ func test_the_tablet_from_end_to_end() -> void:
 	assert_true(tablet.is_open, "to the tablet")
 	await press_key(KEY_TAB)
 	assert_false(tablet.is_open)
+
+
+func _hold_key(key: Key, down: bool) -> void:
+	var event: InputEventKey = InputEventKey.new()
+	event.keycode = key
+	event.physical_keycode = key
+	event.pressed = down
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+
+## Shift and W on the street until he only jogs, a rest, and he runs again (partE 3.5).
+func test_running_out_of_breath_with_the_keys() -> void:
+	await spawn_world()
+	# In the middle of the road, along its longest free way.
+	world.player.global_position = Vector3(1486.0, 0.3, 1873.0)
+	world.streamer.update_now()
+	await frames(10)
+	world.player.input_enabled = true
+	var longest: float = 0.0
+	for side: int in 16:
+		var yaw: float = TAU * float(side) / 16.0
+		var eye: Vector3 = world.player.global_position + Vector3.UP * 0.4
+		var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(eye, eye + Vector3.FORWARD.rotated(Vector3.UP, yaw) * 150.0, 0xFFFFFFFF, [world.player.get_rid()])
+		var hit: Dictionary = world.get_world_3d().direct_space_state.intersect_ray(query)
+		var free: float = 150.0 if hit.is_empty() else eye.distance_to(hit["position"])
+		if free > longest:
+			longest = free
+			world.player.set_facing_yaw(yaw)
+			world.player.set_view(yaw, -0.1)
+	var body: PlayerCondition = link.get_node(^"PlayerCondition")
+	var from: Vector3 = world.player.global_position
+	_hold_key(KEY_W, true)
+	_hold_key(KEY_SHIFT, true)
+	var fastest: float = 0.0
+	var ticks: int = 0
+	while not body.tired and ticks < 30 * 40:
+		await frames(1)
+		fastest = maxf(fastest, world.player.velocity.length())
+		ticks += 1
+	assert_true(body.tired, "the sprint ends (after %d ticks, %.0f m of %.0f)" % [ticks, from.distance_to(world.player.global_position), longest])
+	assert_true(fastest > 5.5, "he did sprint: %.1f m/s" % fastest)
+	await frames(30)
+	assert_true(world.player.velocity.length() < 4.2, "with the keys still down he only jogs: %.1f" % world.player.velocity.length())
+	_hold_key(KEY_SHIFT, false)
+	_hold_key(KEY_W, false)
+	await frames(30 * 4)
+	assert_false(body.tired, "after a rest he may run again")

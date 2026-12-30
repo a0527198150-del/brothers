@@ -97,7 +97,12 @@ xvfb-run -a godot --path . --rendering-driver opengl3 res://tests/play/station_w
 ```
 
 ## Checked
-CHECKED_LINES
+- Full unit suite `tools/ci/test_parallel.sh 3`: 557 passed, 0 failed; no script errors. `python3 tools/content_check.py`: 0 findings.
+- Play-throughs with key events (6 passed): handcuffs -> desk -> cell -> prosecutor; evidence -> warrant; a week of income and costs;
+  a purchase at the counter; all 17 tabs; a sprint until he only jogs.
+- Every terminal and screen opened and closed with E / Esc and with the pad (`test_station_world`); a real chunk at five crime levels.
+- Scratch merge with w/cars: `test_fleet_bridge` (buy, fit, dent, repair on the real car) and the station tests passed.
+- Every screen, tab and the streets at 85 / 40 / 15 / 0, day and night, looked at in pictures: `docs/screenshots/station_mgmt_*.png`.
 
 ## Limits
 - Sounds were synthesised and not heard on a real sound card. Speeds, prices per day and case points were tuned in simulation.

@@ -48,7 +48,7 @@ void vertex() {
 }
 
 void fragment() {
-	vec2 p = (UV - 0.5) * vec2(2.4, -1.2);
+	vec2 p = (UV - 0.5) * vec2(2.9, -1.36) + vec2(0.1, 0.0);
 	float d = strokes(p);
 	float drip = 9.0;
 	for (int k = 0; k < 4; k++) {
