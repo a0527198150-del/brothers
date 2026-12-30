@@ -5,7 +5,7 @@ extends RefCounted
 ## find_route(from, to[, heading]), that is used instead (stop lines from find_lane_route() and get_graph()). Result: UnitRoute (points, stop lines with their light, turns).
 ## [codeblock]
 ## var routes: RouteProvider = RouteProvider.new()
-## routes.setup(life.traffic_graph.graph, life.lights)
+## routes.setup(lane_graph, life.lights)
 ## var route: UnitRoute = routes.find_route(unit.position, call.position)
 ## [/codeblock]
 
@@ -18,10 +18,15 @@ const OPPOSITE_RANGE_M: float = 14.0
 const PULL_OVER_M: float = 1.5
 const PULL_OVER_FROM_M: float = 12.0
 const JOIN_M: float = 5.0
+## Connecting lanes this near to each other belong to one crossing.
+const JUNCTION_HALF_M: float = 13.0
 const STOP_LINE_NEAR_M: float = 2.5
 
 var graph: TrafficLaneGraph = null
 var lights: Array[TrafficLight] = []
+
+## False: only the graph given to setup() (tests, a place off the map).
+var use_city_roads: bool = true
 
 var _astar: AStar3D = AStar3D.new()
 var _lengths: PackedFloat32Array = PackedFloat32Array()
@@ -67,7 +72,7 @@ func _find_city_roads() -> void:
 ## A route by road from [param from] to [param to]; [param heading] (optional) avoids a U-turn when a way straight on is
 ## not much longer. Never null; an unknown road gives the straight line.
 func find_route(from: Vector3, to: Vector3, heading: Vector3 = Vector3.ZERO) -> UnitRoute:
-	if _city != null:
+	if _city != null and use_city_roads:
 		var by_city: UnitRoute = _city_route(from, to, heading)
 		if by_city != null:
 			return by_city
@@ -220,6 +225,34 @@ func _pull_over(route: UnitRoute, _to: Vector3) -> void:
 	route.points = kept.points
 	route.distances = kept.distances
 	route.length = kept.length
+
+
+## Middle of the crossing nearest to [param at] (Vector3.INF when no crossing is within [param reach] metres).
+func nearest_junction(at: Vector3, reach: float = 400.0) -> Vector3:
+	if graph == null:
+		return Vector3.INF
+	var best: Vector3 = Vector3.INF
+	var best_d: float = reach
+	var middles: Dictionary[int, Vector3] = {}
+	for i: int in graph.get_lane_count():
+		if not graph.lane_junction[i] or graph.lane_points[i].is_empty():
+			continue
+		var points: PackedVector3Array = graph.lane_points[i]
+		var middle: Vector3 = (points[0] + points[points.size() - 1]) * 0.5
+		middles[i] = middle
+		var d: float = _flat(middle, at)
+		if d < best_d:
+			best_d = d
+			best = middle
+	if best == Vector3.INF:
+		return best
+	# The ends of all its connecting lanes stand around the middle.
+	var box: AABB = AABB(best, Vector3.ZERO)
+	for i: int in middles:
+		if _flat(middles[i], best) < JUNCTION_HALF_M:
+			var points: PackedVector3Array = graph.lane_points[i]
+			box = box.expand(points[0]).expand(points[points.size() - 1])
+	return box.get_center()
 
 
 ## The nearest lane at [param p] and the nearest lane of the other direction: [{lane, offset, point, cost}].

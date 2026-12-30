@@ -209,14 +209,9 @@ static func has_mission_spikes() -> bool:
 
 ## A roadblock goes to the junction next to the mark; in the middle of a street it stays at the mark.
 func snap_block_point(at: Vector3) -> Vector3:
-	var life: Object = world.get(&"life") as Object if world != null else null
-	var graph: Object = life.get(&"traffic_graph") as Object if life != null else null
-	if graph != null and graph.has_method(&"nearest_junction"):
-		var index: int = int(graph.call(&"nearest_junction", at))
-		if index >= 0:
-			var center: Vector3 = ((graph.get(&"junctions") as Array)[index] as Dictionary)["center"] as Vector3
-			if center.distance_to(at) < SNAP_JUNCTION_M:
-				return center
+	var center: Vector3 = sim.routes.nearest_junction(at, SNAP_JUNCTION_M)
+	if center != Vector3.INF:
+		return center
 	return sim.routes.snap_to_road(at).origin
 
 

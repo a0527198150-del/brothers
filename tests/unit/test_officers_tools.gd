@@ -75,11 +75,21 @@ func test_mark_ids_of_stage_nodes() -> void:
 
 func test_route_without_roads_still_leads_there() -> void:
 	var routes: RouteProvider = RouteProvider.new()
-	routes.setup(null, [])
+	routes.setup(null)
+	routes.use_city_roads = false
 	var route: UnitRoute = routes.find_route(Vector3.ZERO, Vector3(40.0, 0.0, -90.0))
 	assert_true(route != null and not route.is_empty(), "a straight way when nothing is known")
 	assert_true(route.get_end().distance_to(Vector3(40.0, 0.0, -90.0)) < 1.0, "it ends at the place")
 	assert_true(route.sample(route.length * 0.5).distance_to(Vector3(20.0, 0.0, -45.0)) < 2.0, "half way")
+
+
+func test_the_middle_of_a_crossing() -> void:
+	var routes: RouteProvider = RouteProvider.new()
+	var none: Array[TrafficLight] = []
+	routes.setup(TrafficLaneGraph.build_cross(Vector3(100.0, 0.0, 50.0), 80.0, 80.0, 2.0, 12.0, 0, 11.0), none)
+	var middle: Vector3 = routes.nearest_junction(Vector3(110.0, 0.0, 40.0))
+	assert_true(middle.distance_to(Vector3(100.0, 0.0, 50.0)) < 1.0, "the middle: %s" % middle)
+	assert_eq(routes.nearest_junction(Vector3(900.0, 0.0, 40.0)), Vector3.INF, "none far away")
 
 
 func test_partner_talks_are_written_and_follow_the_game() -> void:

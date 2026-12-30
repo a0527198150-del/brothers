@@ -13,6 +13,8 @@ extends Node
 signal partners_ready
 
 const GROUP: StringName = &"officer_world"
+## Builder of one district's lanes for worlds without street life (gone once the whole city has roads).
+const DISTRICT_GRAPH_PATH: String = "res://world/game/district_traffic_graph.gd"
 const VEHICLE_WORLD_GROUP: StringName = &"vehicle_world"
 const TICK_S: float = 0.4
 const FIRST_MISSION: StringName = &"m_0_1"
@@ -123,22 +125,33 @@ func _on_world_ready() -> void:
 ## Uses the world's traffic graph; a world without street life gets its own graph from the layout.
 func _link_roads() -> void:
 	var life: Object = world.get(&"life") as Object
-	if life != null and life.get(&"traffic_graph") != null:
+	var lanes: TrafficLaneGraph = _lanes_of(life)
+	if lanes != null:
 		var lights: Array[TrafficLight] = []
 		lights.assign(life.get(&"lights") as Array)
-		sim.set_roads((life.get(&"traffic_graph") as Object).get(&"graph") as TrafficLaneGraph, lights, life.get(&"traffic") as TrafficManager)
+		sim.set_roads(lanes, lights, life.get(&"traffic") as TrafficManager)
 		if marks != null:
 			marks.traffic = sim.traffic
 		return
 	var layout: DistrictLayout = world.get(&"layout") as DistrictLayout
-	if layout == null or sim.routes.graph != null:
+	if layout == null or sim.routes.graph != null or not ResourceLoader.exists(DISTRICT_GRAPH_PATH):
 		return
 	var street: StreetKit.Layout = StreetKit.Layout.new()
 	street.half_road = float(layout.streets[0].get("half_road", 7.0)) if not layout.streets.is_empty() else 7.0
 	street.sidewalk_width = layout.sidewalk_width
-	var graph: DistrictTrafficGraph = DistrictTrafficGraph.build(layout, sim.work.lane_offset(), StreetKit.stop_line_distance(street), 11.0)
+	var built: Object = (load(DISTRICT_GRAPH_PATH) as Script).call(&"build", layout, sim.work.lane_offset(), StreetKit.stop_line_distance(street), 11.0) as Object
 	var none: Array[TrafficLight] = []
-	sim.set_roads(graph.graph, none, null)
+	sim.set_roads(built.get(&"graph") as TrafficLaneGraph, none, null)
+
+
+## The lane graph the street traffic drives on: the whole city's (life.graph) or one district's (life.traffic_graph).
+static func _lanes_of(life: Object) -> TrafficLaneGraph:
+	if life == null:
+		return null
+	var lanes: TrafficLaneGraph = life.get(&"graph") as TrafficLaneGraph
+	if lanes == null and life.get(&"traffic_graph") != null:
+		lanes = (life.get(&"traffic_graph") as Object).get(&"graph") as TrafficLaneGraph
+	return lanes
 
 
 ## The vehicles area (VehicleWorld, group "vehicle_world") has a chase director with backup cars of its own: orders to

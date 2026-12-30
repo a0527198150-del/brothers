@@ -64,7 +64,19 @@ func _run() -> void:
 	print("== play_officers: %d scenarios, %d checks, %d failed ==" % [names.size(), _checks, _fails.size()])
 	for fail: String in _fails:
 		print("   FAILED: ", fail)
+	await stop_sounds()
 	get_tree().quit(1 if not _fails.is_empty() else 0)
+
+
+## Music and radio still play when the last scenario ends: the sound thread needs a moment to let go of them.
+func stop_sounds() -> void:
+	AudioDirector.process_mode = Node.PROCESS_MODE_DISABLED
+	for type: String in ["AudioStreamPlayer", "AudioStreamPlayer3D"]:
+		for player: Node in get_tree().root.find_children("*", type, true, false):
+			player.call(&"stop")
+	for i: int in 6:
+		await get_tree().process_frame
+		OS.delay_msec(40)
 
 
 # --- helpers ---------------------------------------------------------------------------------------------------
@@ -160,8 +172,7 @@ func player_at(at: Vector3) -> void:
 
 ## Centre of the junction nearest to [param at].
 func junction(at: Vector3) -> Vector3:
-	var graph: DistrictTrafficGraph = world.life.traffic_graph
-	return graph.junctions[graph.nearest_junction(at)]["center"] as Vector3
+	return sim.routes.nearest_junction(at)
 
 
 # --- scenarios ----------------------------------------------------------------------------------------------------
