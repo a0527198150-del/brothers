@@ -66,6 +66,18 @@ const MODELS: Dictionary = {
 		["box", Vector3(0.012, 0.034, 0.242), Vector3(-0.05, 0.016, 0), Vector3.ZERO, RED]],
 	&"folder": [["box", Vector3(0.25, 0.025, 0.33), Vector3(0, 0.012, 0), Vector3.ZERO, Color(0.76, 0.6, 0.33)],
 		["box", Vector3(0.22, 0.01, 0.3), Vector3(0.01, 0.028, 0), Vector3(0, 3, 0), PAPER]],
+	# The investigation board on the wall of the staff room: cork, a frame, a dark figure with a question mark.
+	&"cork_board": [["box", Vector3(1.9, 1.25, 0.05), Vector3(0, 1.55, 0), Vector3.ZERO, WOOD_DARK],
+		["box", Vector3(1.8, 1.15, 0.055), Vector3(0, 1.55, 0), Vector3.ZERO, Color(0.66, 0.49, 0.31)],
+		["box", Vector3(0.36, 0.46, 0.008), Vector3(0, 1.62, 0.03), Vector3.ZERO, WHITE],
+		["ball", Vector3(0.13, 0.17, 0.012), Vector3(0, 1.7, 0.036), Vector3.ZERO, Color(0.1, 0.11, 0.12)],
+		["ball", Vector3(0.28, 0.2, 0.012), Vector3(0, 1.51, 0.036), Vector3.ZERO, Color(0.1, 0.11, 0.12)],
+		["box", Vector3(0.36, 0.07, 0.008), Vector3(0, 1.34, 0.03), Vector3.ZERO, PAPER],
+		["ball", Vector3(0.022, 0.022, 0.022), Vector3(0, 1.84, 0.04), Vector3.ZERO, RED],
+		["box", Vector3(0.2, 0.14, 0.006), Vector3(-0.62, 1.86, 0.03), Vector3(0, 0, 6), Color(0.94, 0.88, 0.5)],
+		["box", Vector3(0.24, 0.17, 0.006), Vector3(0.66, 1.3, 0.03), Vector3(0, 0, -5), PAPER],
+		["box", Vector3(0.05, 1.0, 0.05), Vector3(-0.8, 0.5, -0.02), Vector3.ZERO, WOOD_DARK],
+		["box", Vector3(0.05, 1.0, 0.05), Vector3(0.8, 0.5, -0.02), Vector3.ZERO, WOOD_DARK]],
 	# A small walled set for video calls and talks "somewhere else" (put it under the ground, camera at its open side).
 	&"office_set": [["box", Vector3(5.0, 3.0, 0.1), Vector3(0, 1.5, -1.6), Vector3.ZERO, Color(0.2, 0.15, 0.11)],
 		["box", Vector3(0.1, 3.0, 3.4), Vector3(-2.45, 1.5, 0), Vector3.ZERO, Color(0.18, 0.135, 0.1)],

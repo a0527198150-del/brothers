@@ -27,6 +27,7 @@ func build(entry: CastEntry, at: Transform3D) -> Node3D:
 	var car: StageCar = StageCar.new()
 	var color: Color = entry.params.get("color", DEFAULT_COLORS[absi(hash(entry.id)) % DEFAULT_COLORS.size()]) as Color
 	car.setup(entry.id, entry.model, color)
+	car.wobble_deg = float(entry.params.get("wobble", 0.0))
 	car.range_m = float(entry.params.get("breaks_after_m", INF))
 	# Places look along -Z, cars drive along +Z.
 	car.transform = Transform3D(at.basis.rotated(Vector3.UP, PI), at.origin)
@@ -40,7 +41,7 @@ func started(entry: CastEntry, car: Node3D) -> void:
 		if bool(entry.params.get("flee", false)):
 			flee(entry.id)
 			return
-	if entry.params.has("route") and not bool(entry.params.get("flee", false)) and entry.behaviour != &"tail":
+	if entry.params.has("route") and not bool(entry.params.get("waits", false)) and not bool(entry.params.get("flee", false)) and entry.behaviour != &"tail":
 		drive_route(entry.id, _points(entry.params["route"] as Array), float(entry.params.get("kmh", 35.0)), bool(entry.params.get("loop", false)))
 
 
@@ -81,6 +82,9 @@ func flee(vehicle_id: StringName) -> void:
 	var suspect: Suspect = stage.actor(entry.params["driver"] as StringName) as Suspect
 	if suspect == null:
 		return
+	suspect.set_physics_process(true)
+	if not suspect.arrestable.is_in_group(ArrestableComponent.GROUP):
+		suspect.arrestable.add_to_group(ArrestableComponent.GROUP)
 	suspect.config["route"] = _points(entry.params.get("route", []) as Array)
 	suspect.drive_off_in(car)
 	var driver: GetawayDriver = suspect.get_driver()

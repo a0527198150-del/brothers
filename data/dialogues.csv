@@ -58,8 +58,8 @@ m11_intro,1,dispatch,DLG_M11_INTRO_1
 m11_kids,1,meir,DLG_M11_KIDS_1
 m11_kids,2,rafi,DLG_M11_KIDS_2
 m11_inside,1,meir,DLG_M11_INSIDE_1
-m11_inside,2,rafi,DLG_M11_INSIDE_2
-m11_inside,3,rafi,DLG_M11_INSIDE_3
+m11_engine,1,rafi,DLG_M11_INSIDE_2
+m11_tracks,1,rafi,DLG_M11_INSIDE_3
 m11_chase,1,meir,DLG_M11_CHASE_1
 m11_notebook,1,rafi,DLG_M11_NOTEBOOK_1
 m11_notebook,2,rafi,DLG_M11_NOTEBOOK_2

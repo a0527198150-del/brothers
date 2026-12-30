@@ -20,6 +20,7 @@ const PLACE_LOCATION_PREFIX: String = "stage_"
 const LIT_NEAR_LAMP_M: float = 6.0
 const SIGHT_MASK: int = Constants.PHYSICS_LAYER_WORLD | Constants.PHYSICS_LAYER_VEHICLES
 const MARKED_FLAG: StringName = &"stage_marked"
+const CAR_LIFT_M: float = 0.55
 const PARTNER_NOISE_M: float = 16.0
 const RESTORE_LIFT_M: float = 0.25
 const PARTNER_SPREAD_M: float = 1.3
@@ -323,6 +324,34 @@ func send(id: StringName, route: Array[StringName], run: bool = false) -> void:
 		walk.set_route(route)
 	elif node is Partner and not route.is_empty():
 		(node as Partner).give_order(Partner.ORDER_MOVE_TO, place_position(route[-1]))
+
+
+## Sends a person away along places; at the end he leaves the stage (boys who run home, a witness who goes).
+func leave(id: StringName, route: Array[StringName], run: bool = false) -> void:
+	send(id, route, run)
+	var walk: WalkBehaviour = behaviour(id) as WalkBehaviour
+	if walk != null:
+		walk.is_leaving = true
+
+
+## Puts the patrol car (and nobody in it) at a place, the front where the place looks: only behind a cut.
+func put_car(at_place: StringName) -> void:
+	var where: Transform3D = place(at_place)
+	if world.driving:
+		world.force_exit_car()
+	var car: PoliceCar = world.car
+	car.global_transform = Transform3D(where.basis.rotated(Vector3.UP, PI), where.origin + Vector3.UP * CAR_LIFT_M)
+	car.linear_velocity = Vector3.ZERO
+	car.angular_velocity = Vector3.ZERO
+
+
+## Brings the patrol car to the yard of the station when it was left far from there (missions that start with a cut).
+func fetch_car(farther_than_m: float = 90.0) -> void:
+	if world.driving or world.car.global_position.distance_to(world.station.global_position) < farther_than_m:
+		return
+	world.car.global_transform = world.get_car_park_transform()
+	world.car.linear_velocity = Vector3.ZERO
+	world.car.angular_velocity = Vector3.ZERO
 
 
 ## An order to a partner: a Partner.ORDER_* id, with a place and a cast target when it needs them.

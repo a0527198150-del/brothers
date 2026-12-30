@@ -405,8 +405,8 @@ MISSION_1_1_OBJ_CHASE,לעצור את הנהג שבורח
 MISSION_1_1_OBJ_NOTEBOOK,למצוא את מה שהם השאירו
 MISSION_1_1_OPT_CHASSIS,לצלם את מספר השלדה לפני שהחשוד מגרד אותו
 MISSION_1_1_HINT_ARRIVE,סע למוסך הנטוש ברחוב 11
-MISSION_1_1_HINT_INSIDE,היכנס למוסך
-MISSION_1_1_HINT_ARREST,עצור את החשודים במוסך: {done} מתוך {total}
+MISSION_1_1_HINT_INSIDE,לך אחרי עקבות הצמיגים אל הסמטה שמאחור
+MISSION_1_1_HINT_ARREST,עצור את שני החשודים ליד הרכב הגנוב: {done} מתוך {total}
 MISSION_1_1_HINT_CHASE,רדוף אחרי הרכב המפורק – הגלגל השמאלי מתנדנד
 MISSION_1_1_HINT_NOTEBOOK,חפש במוסך עם רפי
 MISSION_1_2_TITLE,הטיפ הראשון
@@ -1751,3 +1751,9 @@ MISSION_0_4_HINT_WATCH,בחר מסך והתקרב. [Esc] לקום מהכיסא
 DLG_M04_ENDING_1,כאן מוקד טרומדוור. יש אור בתחנה. כולם רואים.
 DLG_M04_ENDING_2,אבא שלך היה מחייך עכשיו.
 STAGE_CHAPTER_1_SUB,הרובע הדרומי והשוק הישן
+MISSION_1_1_PROMPT_ENGINE,לבדוק את המנוע
+MISSION_1_1_HINT_ENGINE,בדוק את הרכב המפורק ליד המוסך
+MISSION_1_1_HINT_TRACKS,חפש סימנים על הקרקע
+DLG_M11_BOARD_1,טוני ריבס. הנחש. זה כל מה שיש לנו עליו.
+DLG_M11_BOARD_2,אף אחד לא ראה אותו פעמיים באותו מקום.
+DLG_M11_BOARD_3,אז מתחילים מלמטה. מי שעובד בשבילו יוביל אותנו אליו.

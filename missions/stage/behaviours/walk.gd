@@ -7,6 +7,9 @@ extends StageBehaviour
 const CLIMB_S: float = 0.9
 const CLIMB_ARC_M: float = 0.6
 
+## At the end of the way he leaves the stage (MissionStage.leave).
+var is_leaving: bool = false
+
 var _points: Array[Vector3] = []
 var _is_climb: Array[bool] = []
 var _index: int = 0
@@ -76,3 +79,5 @@ func _arrive() -> void:
 		return
 	is_done = true
 	stage.report(&"walk_done", entry.id)
+	if is_leaving:
+		stage.retire(entry.id)

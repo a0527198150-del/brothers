@@ -5,6 +5,7 @@ extends CharacterBody3D
 ## is the only place that builds them.
 
 const BOX_SIZE: Vector3 = Vector3(1.75, 1.35, 4.4)
+const WOBBLE_PER_M: float = 3.2
 const GROUND_PROBE_M: float = 3.0
 const MODELS: Dictionary = {
 	&"sedan": TrafficCar.Variant.SEDAN, &"taxi": TrafficCar.Variant.TAXI, &"hatchback": TrafficCar.Variant.HATCHBACK,
@@ -17,9 +18,12 @@ var color: Color = Color(0.2, 0.22, 0.25)
 var body: TrafficCar = null
 ## Metres it can still drive before it breaks down (INF = never).
 var range_m: float = INF
+## A loose wheel: the body rocks by so many degrees while it drives.
+var wobble_deg: float = 0.0
 
 var _last_pos: Vector3 = Vector3.ZERO
 var _speed: float = 0.0
+var _wobble_m: float = 0.0
 
 
 func setup(new_id: StringName, new_model: StringName, new_color: Color) -> void:
@@ -61,6 +65,10 @@ func _physics_process(delta: float) -> void:
 	_last_pos = global_position
 	if _speed > 0.05:
 		_stick_to_ground()
+	if wobble_deg > 0.0:
+		# A loose wheel: the body rocks with the turning wheel.
+		_wobble_m += moved
+		body.rotation.z = deg_to_rad(wobble_deg) * sin(_wobble_m * WOBBLE_PER_M) * clampf(_speed / 4.0, 0.0, 1.0)
 
 
 ## Speed in m/s.

@@ -11,3 +11,6 @@ m02_night,2,rafi,DLG_M02_NIGHT_2
 m02_look_west,1,rafi,DLG_M02_LOOK_WEST_1
 m04_ending,1,dispatch,DLG_M04_ENDING_1
 m04_ending,2,rafi,DLG_M04_ENDING_2
+m11_board,1,rafi,DLG_M11_BOARD_1
+m11_board,2,meir,DLG_M11_BOARD_2
+m11_board,3,rafi,DLG_M11_BOARD_3

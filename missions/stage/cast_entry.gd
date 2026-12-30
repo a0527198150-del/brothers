@@ -367,6 +367,27 @@ func driven_by(driver_id: StringName, character: StringName = &"suspect") -> Cas
 	return self
 
 
+## A loose wheel: the car rocks while it drives and breaks down after so many metres.
+func broken(range_m: float, wobble_deg: float = 3.5) -> CastEntry:
+	params["breaks_after_m"] = range_m
+	params["wobble"] = wobble_deg
+	return self
+
+
+## The driver waits at the wheel; stage.vehicles.flee(id) sends him off along this route.
+func waits_to_flee(route: Array[StringName] = [], kmh: float = 47.0) -> CastEntry:
+	params["route"] = route
+	params["kmh"] = kmh
+	params["waits"] = true
+	return self
+
+
+## What the driver does when his car has been stopped: &"surrender", &"flee_foot" or &"fight" (default: he decides).
+func after_stop(choice: StringName) -> CastEntry:
+	params["after_car"] = choice
+	return self
+
+
 ## Flees from the police along this route as soon as he is on stage.
 func flees(route: Array[StringName] = [], kmh: float = 47.0) -> CastEntry:
 	params["flee"] = true
