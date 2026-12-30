@@ -368,6 +368,7 @@ func _move(delta: float) -> void:
 		velocity.z = _desired_velocity.z
 		velocity.y = 0.0 if is_on_floor() else velocity.y - GRAVITY * delta
 		move_and_slide()
+		StepClimb.climb(self, _desired_velocity)
 	else:
 		velocity = Vector3.ZERO
 	model.move_speed = Vector2(velocity.x, velocity.z).length() if moving else 0.0

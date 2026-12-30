@@ -64,13 +64,25 @@ func _go(center: Vector2) -> void:
 	player.global_position = Vector3(center.x, 60.0, center.y)
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 	(_world.get(&"streamer") as Node).call(&"update_now")
-	for i: int in 4:
+	# Chunks come at once; enterable buildings near by too.
+	for child: Node in _world.get_children():
+		if child.has_method(&"landmark_at"):
+			child.call(&"update_now")
+	for i: int in 30:
 		await physics_frame
+	_grid = null
+
+
+## A grid that takes unlocked doors as open.
+func _get_grid() -> WalkGrid:
+	if _grid == null:
+		_grid = WalkGrid.new(_world.get_world_3d().direct_space_state)
+		_grid.passable = StageWays.get_open_doors(self)
+	return _grid
 
 
 func _is_free(at: Vector2, height: float) -> bool:
-	if _grid == null:
-		_grid = WalkGrid.new(_world.get_world_3d().direct_space_state)
+	_get_grid()
 	return _grid.is_free_at(Vector3(at.x, height, at.y))
 
 
@@ -131,7 +143,7 @@ func _print_free(at: Vector2) -> void:
 
 func _print_route(from: Vector2, to: Vector2, height: float) -> void:
 	await _go((from + to) * 0.5)
-	var grid: WalkGrid = WalkGrid.new(_world.get_world_3d().direct_space_state)
+	var grid: WalkGrid = _get_grid()
 	var way: PackedVector3Array = grid.find_path(Vector3(from.x, height, from.y), Vector3(to.x, height, to.y))
 	if way.is_empty():
 		print("no way (try other points or a shorter part, or -- map to look at the area)")
