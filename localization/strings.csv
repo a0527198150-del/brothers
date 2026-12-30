@@ -1548,3 +1548,22 @@ MAP_PLACE_TUNNEL,מנהרת הנהר
 MAP_PLACE_RIVER,הנהר
 MAP_PLACE_SEA,הים
 MAP_PLACE_RING,כביש הטבעת
+LM_DOOR_OPEN,לפתוח
+LM_DOOR_CLOSE,לסגור
+LM_DOOR_LOCKED,נעול
+LM_DOOR_USE_KEY,לפתוח עם המפתח
+LM_DOOR_PICK,לפרוץ את המנעול
+LM_DOOR_BREACH,לנפץ את הדלת
+LM_DOOR_ROLL_UP,להרים את התריס
+LM_DOOR_ROLL_DOWN,להוריד את התריס
+LM_LADDER_UP,לטפס למעלה
+LM_LADDER_DOWN,לרדת בסולם
+LM_FIRE_ESCAPE_UP,לעלות במדרגות החירום
+LM_LIFT_UP,לעלות קומה
+LM_LIFT_DOWN,לרדת קומה
+LM_LIFT_CALL,להזמין את המעלית
+LM_NEON_GROCERY,מכולת
+LM_GROCERY_OPEN,פתוח
+LM_USE_TILL,לבדוק את הקופה
+LM_WATCH_STREET,להשקיף על הרחוב
+LM_USE_LEDGER,לעיין בפנקס

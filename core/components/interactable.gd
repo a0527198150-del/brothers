@@ -34,6 +34,9 @@ const KIND_DOOR: StringName = &"door"
 @export var hold_seconds: float = -1.0
 ## The player must be this close.
 @export var range_m: float = 2.0
+## Not usable from another storey: the point must be within this height (m) of the person's chest. 0 = any height
+## (a camera on a pole).
+@export var height_reach_m: float = 2.4
 ## Off = ignored by the player (e.g. search before the suspect is cuffed).
 @export var enabled: bool = true
 ## What this belongs to (e.g. the vehicle for KIND_ENTER_VEHICLE); passed on by the player.
@@ -45,6 +48,11 @@ var _actor: Node = null
 
 func _ready() -> void:
 	add_to_group(GROUP)
+
+
+## Whether somebody standing with his feet at [param feet_y] (world) is on the same storey as this point.
+func is_height_reachable(feet_y: float) -> bool:
+	return height_reach_m <= 0.0 or absf(global_position.y - feet_y - 1.0) <= height_reach_m
 
 
 ## Default hold time for [param for_kind] (0 = a tap).
