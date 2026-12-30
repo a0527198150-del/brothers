@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="VehicleSpec" format=3]
+
+[ext_resource type="Script" path="res://data/vehicles/vehicle_spec.gd" id="1_qrxfc"]
+[ext_resource type="Script" path="res://vehicles/vehicle_tuning.gd" id="2_xmqxt"]
+
+[sub_resource type="Resource" id="Resource_gqhvp"]
+script = ExtResource("2_xmqxt")
+mass_kg = 2150.0
+center_of_mass = Vector3(0, 0.42, -0.05)
+torque_curve_rpm = PackedFloat32Array(800, 2000, 3500, 4800, 6000)
+torque_curve_nm = PackedFloat32Array(243.13667, 296.128, 311.71368, 299.24512, 249.37094)
+gear_ratios = PackedFloat32Array(3.1, 2, 1.45, 1.1)
+final_drive = 4.8211363138982515
+max_speed_kmh = 150.0
+drag_coefficient = 0.7566372
+rolling_resistance = 17.2
+downforce_coefficient = 1.5971428571428572
+brake_force_n = 17802.000000000004
+handbrake_force_n = 11180.0
+hold_brake_force_n = 3870.0
+max_steer_high_speed_rad = 0.101
+steer_speed_rad_s = 2.3
+wheel_radius_m = 0.385
+max_suspension_force_n = 20210.0
+front_grip = 2.52
+rear_grip = 2.38
+driven = 2
+offroad_factor = 1.15
+
+[resource]
+script = ExtResource("1_qrxfc")
+id = &"k9_vehicle"
+name_key = "CAR_NAME_K9_VEHICLE"
+group = &"police"
+body = &"suv"
+length = 4.92
+width = 1.98
+height = 1.93
+axle_z = PackedFloat32Array(1.5, -1.44)
+track = 0.84
+wheel_radius = 0.385
+wheel_width = 0.25
+boxes = Array[AABB]([AABB(-0.99, 0.36, -2.46, 1.98, 0.76, 4.92), AABB(-0.792, 1.12, -2.3, 1.584, 0.66, 3.4)])
+seats = PackedVector3Array(0.42, 1.5, 0.22, -0.42, 1.5, 0.22, -0.42, 1.49, -0.82, 0.42, 1.49, -0.82)
+prisoner_seats = PackedInt32Array(2)
+speed_rating = 6
+control_rating = 6
+durability_rating = 7
+price_item = &"k9_vehicle"
+rank_required = 8
+repair_value = 11000
+has_siren = true
+marked_police = true
+offroad_factor = 1.15
+paint_a = Color(0.022, 0.023, 0.027, 1)
+paint_b = Color(0.9, 0.91, 0.92, 1)
+palette = PackedColorArray()
+traffic_share = PackedFloat32Array()
+tuning = SubResource("Resource_gqhvp")

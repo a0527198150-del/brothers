@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="VehicleSpec" format=3]
+
+[ext_resource type="Script" path="res://data/vehicles/vehicle_spec.gd" id="1_o6fxd"]
+[ext_resource type="Script" path="res://vehicles/vehicle_tuning.gd" id="2_5vy8w"]
+
+[sub_resource type="Resource" id="Resource_byagu"]
+script = ExtResource("2_5vy8w")
+mass_kg = 1380.0
+center_of_mass = Vector3(0, 0.42, -0.05)
+torque_curve_rpm = PackedFloat32Array(800, 2000, 3500, 4800, 6000)
+torque_curve_nm = PackedFloat32Array(382.03442, 465.29834, 489.78772, 470.19623, 391.83017)
+gear_ratios = PackedFloat32Array(3.1, 2, 1.45, 1.1)
+final_drive = 3.2226847018036446
+max_speed_kmh = 204.0
+drag_coefficient = 0.4878324
+rolling_resistance = 11.040000000000001
+downforce_coefficient = 1.0251428571428571
+brake_force_n = 11923.2
+handbrake_force_n = 7176.0
+hold_brake_force_n = 2484.0
+max_steer_high_speed_rad = 0.11399999999999999
+steer_speed_rad_s = 2.5999999999999996
+wheel_radius_m = 0.35
+max_suspension_force_n = 12972.0
+front_grip = 2.7199999999999998
+rear_grip = 2.5799999999999996
+
+[resource]
+script = ExtResource("1_o6fxd")
+id = &"sports_car"
+name_key = "CAR_NAME_SPORTS_CAR"
+body = &"coupe"
+length = 4.52
+width = 1.94
+height = 1.27
+axle_z = PackedFloat32Array(1.36, -1.36)
+track = 0.82
+wheel_radius = 0.35
+wheel_width = 0.28
+boxes = Array[AABB]([AABB(-0.97, 0.36, -2.26, 1.94, 0.5036, 4.52), AABB(-0.776, 0.8636, -1.5, 1.552, 0.3764, 2.2)])
+seats = PackedVector3Array(0.37, 1, -0.3, -0.37, 1, -0.3)
+prisoner_seats = PackedInt32Array()
+speed_rating = 9
+control_rating = 8
+durability_rating = 3
+repair_value = 16000
+paint_a = Color(0.75, 0.05, 0.03, 1)
+paint_b = Color(0.9, 0.91, 0.92, 1)
+metallic = 0.55
+palette = PackedColorArray(0.75, 0.05, 0.03, 1, 0.95, 0.62, 0.03, 1, 0.05, 0.2, 0.62, 1, 0.88, 0.89, 0.9, 1, 0.03, 0.03, 0.035, 1)
+traffic_share = PackedFloat32Array(0, 0, 0, 0, 0.8, 2, 0.2)
+engine_pitch = 1.15
+tuning = SubResource("Resource_byagu")

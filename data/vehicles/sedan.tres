@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="VehicleSpec" format=3]
+
+[ext_resource type="Script" path="res://data/vehicles/vehicle_spec.gd" id="1_ejer7"]
+[ext_resource type="Script" path="res://vehicles/vehicle_tuning.gd" id="2_3c288"]
+
+[sub_resource type="Resource" id="Resource_xbx6x"]
+script = ExtResource("2_3c288")
+mass_kg = 1480.0
+center_of_mass = Vector3(0, 0.42, -0.05)
+torque_curve_rpm = PackedFloat32Array(800, 2000, 3500, 4800, 6000)
+torque_curve_nm = PackedFloat32Array(120.50532, 146.7693, 154.494, 148.31424, 123.5952)
+gear_ratios = PackedFloat32Array(3.1, 2, 1.45, 1.1)
+final_drive = 4.8382123575130045
+max_speed_kmh = 132.0
+drag_coefficient = 0.5450544
+rolling_resistance = 11.84
+downforce_coefficient = 1.0994285714285714
+brake_force_n = 12254.400000000001
+handbrake_force_n = 7696.0
+hold_brake_force_n = 2664.0
+max_steer_high_speed_rad = 0.101
+steer_speed_rad_s = 2.3
+wheel_radius_m = 0.34
+max_suspension_force_n = 13912.0
+front_grip = 2.52
+rear_grip = 2.38
+driven = 1
+
+[resource]
+script = ExtResource("1_ejer7")
+id = &"sedan"
+name_key = "CAR_NAME_SEDAN"
+length = 4.86
+width = 1.86
+height = 1.48
+axle_z = PackedFloat32Array(1.46, -1.38)
+boxes = Array[AABB]([AABB(-0.93, 0.36, -2.43, 1.86, 0.6464, 4.86), AABB(-0.744, 1.0064, -1.7, 1.488, 0.4436, 2.8)])
+seats = PackedVector3Array(0.38, 1.22, 0.12, -0.38, 1.22, 0.12, -0.38, 1.21, -0.86, 0.38, 1.21, -0.86)
+prisoner_seats = PackedInt32Array()
+control_rating = 6
+paint_a = Color(0.75, 0.76, 0.78, 1)
+paint_b = Color(0.9, 0.91, 0.92, 1)
+palette = PackedColorArray(0.75, 0.76, 0.78, 1, 0.16, 0.17, 0.19, 1, 0.86, 0.86, 0.85, 1, 0.1, 0.17, 0.36, 1, 0.42, 0.05, 0.05, 1, 0.3, 0.32, 0.35, 1, 0.09, 0.22, 0.14, 1, 0.45, 0.4, 0.33, 1, 0.03, 0.03, 0.035, 1, 0.2, 0.33, 0.45, 1)
+traffic_share = PackedFloat32Array(5, 4, 4, 3, 6, 4, 4)
+tuning = SubResource("Resource_xbx6x")

@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="VehicleSpec" format=3]
+
+[ext_resource type="Script" path="res://data/vehicles/vehicle_spec.gd" id="1_a8f7g"]
+[ext_resource type="Script" path="res://vehicles/vehicle_tuning.gd" id="2_abwka"]
+
+[sub_resource type="Resource" id="Resource_7ool1"]
+script = ExtResource("2_abwka")
+mass_kg = 1650.0
+center_of_mass = Vector3(0, 0.42, -0.05)
+torque_curve_rpm = PackedFloat32Array(800, 2000, 3500, 4800, 6000)
+torque_curve_nm = PackedFloat32Array(134.34715, 163.62793, 172.23993, 165.35033, 137.79195)
+gear_ratios = PackedFloat32Array(3.1, 2, 1.45, 1.1)
+final_drive = 4.980512720969268
+max_speed_kmh = 132.0
+drag_coefficient = 0.5675669999999999
+rolling_resistance = 13.200000000000001
+downforce_coefficient = 1.2257142857142858
+brake_force_n = 11220.0
+handbrake_force_n = 8580.0
+hold_brake_force_n = 2970.0
+max_steer_high_speed_rad = 0.088
+steer_speed_rad_s = 2.0
+wheel_radius_m = 0.35
+max_suspension_force_n = 15510.0
+front_grip = 2.32
+rear_grip = 2.1799999999999997
+has_abs = false
+
+[resource]
+script = ExtResource("1_a8f7g")
+id = &"old_sedan"
+name_key = "CAR_NAME_OLD_SEDAN"
+body = &"old_sedan"
+length = 5.2
+width = 1.95
+height = 1.47
+axle_z = PackedFloat32Array(1.5, -1.46)
+track = 0.8
+wheel_radius = 0.35
+boxes = Array[AABB]([AABB(-0.975, 0.36, -2.6, 1.95, 0.6396, 5.2), AABB(-0.78, 0.9996, -1.65, 1.56, 0.4404, 2.7)])
+seats = PackedVector3Array(0.4, 1.2, 0.08, -0.4, 1.2, 0.08, -0.4, 1.19, -0.98, 0.4, 1.19, -0.98)
+prisoner_seats = PackedInt32Array()
+control_rating = 4
+durability_rating = 6
+paint_a = Color(0.4, 0.33, 0.2, 1)
+paint_b = Color(0.9, 0.91, 0.92, 1)
+metallic = 0.15
+palette = PackedColorArray(0.4, 0.33, 0.2, 1, 0.18, 0.26, 0.2, 1, 0.5, 0.48, 0.42, 1, 0.33, 0.1, 0.08, 1, 0.22, 0.3, 0.42, 1, 0.5, 0.42, 0.28, 1)
+traffic_share = PackedFloat32Array(4, 3, 3, 2, 1, 0, 3)
+tuning = SubResource("Resource_7ool1")

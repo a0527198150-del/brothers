@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="VehicleSpec" format=3]
+
+[ext_resource type="Script" path="res://data/vehicles/vehicle_spec.gd" id="1_8ksu6"]
+[ext_resource type="Script" path="res://vehicles/vehicle_tuning.gd" id="2_vxqxr"]
+
+[sub_resource type="Resource" id="Resource_0toga"]
+script = ExtResource("2_vxqxr")
+mass_kg = 1760.0
+center_of_mass = Vector3(0, 0.42, -0.05)
+torque_curve_rpm = PackedFloat32Array(800, 2000, 3500, 4800, 6000)
+torque_curve_nm = PackedFloat32Array(487.2323, 593.42395, 624.6568, 599.67053, 499.72546)
+gear_ratios = PackedFloat32Array(3.1, 2, 1.45, 1.1)
+final_drive = 3.3147614075694625
+max_speed_kmh = 204.0
+drag_coefficient = 0.57618
+rolling_resistance = 14.08
+downforce_coefficient = 1.3074285714285714
+brake_force_n = 15206.400000000001
+handbrake_force_n = 9152.0
+hold_brake_force_n = 3168.0
+max_steer_high_speed_rad = 0.11399999999999999
+steer_speed_rad_s = 2.5999999999999996
+max_suspension_force_n = 16544.0
+front_grip = 2.7199999999999998
+rear_grip = 2.5799999999999996
+
+[resource]
+script = ExtResource("1_8ksu6")
+id = &"pursuit_cruiser"
+name_key = "CAR_NAME_PURSUIT_CRUISER"
+group = &"police"
+body = &"muscle"
+length = 4.95
+width = 1.94
+height = 1.5
+axle_z = PackedFloat32Array(1.5, -1.42)
+track = 0.82
+wheel_radius = 0.36
+wheel_width = 0.27
+boxes = Array[AABB]([AABB(-0.97, 0.36, -2.475, 1.94, 0.66, 4.95), AABB(-0.776, 1.02, -1.6, 1.552, 0.34, 2.4)])
+seats = PackedVector3Array(0.39, 1.13, -0.12, -0.39, 1.13, -0.12, -0.39, 1.12, -0.92, 0.39, 1.12, -0.92)
+prisoner_seats = PackedInt32Array(2)
+speed_rating = 9
+control_rating = 8
+durability_rating = 6
+price_item = &"pursuit_cruiser"
+rank_required = 10
+repair_value = 18000
+has_siren = true
+marked_police = true
+paint_a = Color(0.022, 0.023, 0.027, 1)
+paint_b = Color(0.9, 0.91, 0.92, 1)
+palette = PackedColorArray()
+traffic_share = PackedFloat32Array()
+engine_pitch = 0.94
+tuning = SubResource("Resource_0toga")

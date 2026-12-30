@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="VehicleSpec" format=3]
+
+[ext_resource type="Script" path="res://data/vehicles/vehicle_spec.gd" id="1_kdod6"]
+[ext_resource type="Script" path="res://vehicles/vehicle_tuning.gd" id="2_ek6fp"]
+
+[sub_resource type="Resource" id="Resource_wn5xs"]
+script = ExtResource("2_ek6fp")
+mass_kg = 2250.0
+center_of_mass = Vector3(0, 0.42, -0.05)
+torque_curve_rpm = PackedFloat32Array(800, 2000, 3500, 4800, 6000)
+torque_curve_nm = PackedFloat32Array(346.59583, 422.13596, 444.35364, 426.5795, 355.4829)
+gear_ratios = PackedFloat32Array(3.1, 2, 1.45, 1.1)
+final_drive = 4.304585994552011
+max_speed_kmh = 168.0
+drag_coefficient = 0.7174332000000001
+rolling_resistance = 18.0
+downforce_coefficient = 1.6714285714285715
+brake_force_n = 18630.000000000004
+handbrake_force_n = 11700.0
+hold_brake_force_n = 4050.0
+max_steer_high_speed_rad = 0.101
+steer_speed_rad_s = 2.3
+wheel_radius_m = 0.385
+max_suspension_force_n = 21150.0
+front_grip = 2.52
+rear_grip = 2.38
+driven = 2
+offroad_factor = 1.15
+
+[resource]
+script = ExtResource("1_kdod6")
+id = &"black_suv"
+name_key = "CAR_NAME_BLACK_SUV"
+group = &"criminal"
+body = &"suv"
+length = 4.92
+width = 1.98
+height = 1.83
+axle_z = PackedFloat32Array(1.5, -1.44)
+track = 0.84
+wheel_radius = 0.385
+wheel_width = 0.25
+boxes = Array[AABB]([AABB(-0.99, 0.36, -2.46, 1.98, 0.76, 4.92), AABB(-0.792, 1.12, -2.3, 1.584, 0.66, 3.4)])
+seats = PackedVector3Array(0.42, 1.5, 0.22, -0.42, 1.5, 0.22, -0.42, 1.49, -0.82, 0.42, 1.49, -0.82)
+prisoner_seats = PackedInt32Array()
+speed_rating = 7
+control_rating = 6
+durability_rating = 8
+offroad_factor = 1.15
+paint_a = Color(0.015, 0.015, 0.018, 1)
+paint_b = Color(0.9, 0.91, 0.92, 1)
+metallic = 0.5
+palette = PackedColorArray(0.015, 0.015, 0.018, 1)
+traffic_share = PackedFloat32Array(0, 0, 0, 0, 1, 1.5, 0.4)
+engine_pitch = 0.9
+tuning = SubResource("Resource_wn5xs")

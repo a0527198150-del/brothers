@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="VehicleSpec" format=3]
+
+[ext_resource type="Script" path="res://data/vehicles/vehicle_spec.gd" id="1_5kpqt"]
+[ext_resource type="Script" path="res://vehicles/vehicle_tuning.gd" id="2_y3rkb"]
+
+[sub_resource type="Resource" id="Resource_8skha"]
+script = ExtResource("2_y3rkb")
+mass_kg = 220.0
+center_of_mass = Vector3(0, 0.26, -0.05)
+torque_curve_rpm = PackedFloat32Array(800, 2000, 3500, 4800, 6000)
+torque_curve_nm = PackedFloat32Array(33.88937, 41.275517, 43.44791, 41.709995, 34.758327)
+gear_ratios = PackedFloat32Array(3.1, 2, 1.45, 1.1)
+final_drive = 3.689645138187438
+max_speed_kmh = 168.0
+drag_coefficient = 0.28512
+rolling_resistance = 1.76
+downforce_coefficient = 0.16342857142857142
+brake_force_n = 1940.4
+handbrake_force_n = 1144.0
+handbrake_rear_grip = 0.6
+hold_brake_force_n = 396.0
+max_steer_low_speed_rad = 0.7
+max_steer_high_speed_rad = 0.1205
+steer_speed_rad_s = 2.75
+wheel_radius_m = 0.33
+max_suspension_force_n = 2068.0
+front_grip = 2.82
+rear_grip = 2.6799999999999997
+roll_influence = 0.02
+anti_roll_angle_nm_per_kg = 30.0
+anti_roll_rate_nm_per_kg = 4.0
+lean_max_deg = 38.0
+physics_track_m = 0.2
+offroad_factor = 1.6
+
+[resource]
+script = ExtResource("1_5kpqt")
+id = &"dirt_bike"
+name_key = "CAR_NAME_DIRT_BIKE"
+kind = &"motorcycle"
+group = &"criminal"
+body = &"dirt_bike"
+length = 2.1
+width = 0.8
+height = 1.8
+axle_z = PackedFloat32Array(0.74, -0.74)
+track = 0.0
+wheel_radius = 0.33
+wheel_width = 0.12
+boxes = Array[AABB]([AABB(-0.28, 0.32, -0.98, 0.56, 0.72, 2), AABB(-0.22, 1, -0.45, 0.44, 0.7, 0.6)])
+seats = PackedVector3Array(0, 1.72, -0.04)
+prisoner_seats = PackedInt32Array()
+open = true
+speed_rating = 7
+control_rating = 9
+durability_rating = 2
+repair_value = 2500
+offroad_factor = 1.6
+paint_a = Color(0.65, 0.3, 0.02, 1)
+paint_b = Color(0.9, 0.91, 0.92, 1)
+palette = PackedColorArray(0.65, 0.3, 0.02, 1, 0.05, 0.3, 0.1, 1)
+traffic_share = PackedFloat32Array()
+engine_pitch = 1.45
+tuning = SubResource("Resource_8skha")

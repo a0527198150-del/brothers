@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="VehicleSpec" format=3]
+
+[ext_resource type="Script" path="res://data/vehicles/vehicle_spec.gd" id="1_4btlk"]
+[ext_resource type="Script" path="res://vehicles/vehicle_tuning.gd" id="2_r5bcc"]
+
+[sub_resource type="Resource" id="Resource_ju4ap"]
+script = ExtResource("2_r5bcc")
+mass_kg = 4300.0
+center_of_mass = Vector3(0, 0.42, -0.05)
+torque_curve_rpm = PackedFloat32Array(800, 2000, 3500, 4800, 6000)
+torque_curve_nm = PackedFloat32Array(312.60428, 380.736, 400.77472, 384.74374, 320.61978)
+gear_ratios = PackedFloat32Array(3.1, 2, 1.45, 1.1)
+final_drive = 4.758524153977495
+max_speed_kmh = 150.0
+drag_coefficient = 0.6607656000000001
+rolling_resistance = 34.4
+downforce_coefficient = 3.1942857142857144
+brake_force_n = 34056.0
+handbrake_force_n = 22360.0
+hold_brake_force_n = 7740.0
+max_steer_high_speed_rad = 0.088
+steer_speed_rad_s = 2.0
+wheel_radius_m = 0.38
+max_suspension_force_n = 40420.0
+front_grip = 2.32
+rear_grip = 2.1799999999999997
+
+[resource]
+script = ExtResource("1_4btlk")
+id = &"baron_limousine"
+name_key = "CAR_NAME_BARON_LIMOUSINE"
+group = &"criminal"
+body = &"armored_limousine"
+length = 5.8
+width = 2.06
+height = 1.62
+axle_z = PackedFloat32Array(1.78, -1.7)
+track = 0.86
+wheel_radius = 0.38
+wheel_width = 0.27
+boxes = Array[AABB]([AABB(-1.03, 0.36, -2.9, 2.06, 0.66, 5.8), AABB(-0.824, 1.02, -1.95, 1.648, 0.56, 3.25)])
+seats = PackedVector3Array(0.44, 1.33, 0.24, -0.44, 1.33, 0.24, -0.44, 1.32, -1.1, 0.44, 1.32, -1.1)
+prisoner_seats = PackedInt32Array()
+speed_rating = 6
+control_rating = 4
+durability_rating = 10
+damage_factor = 0.15
+bullet_proof = true
+repair_value = 30000
+paint_a = Color(0.02, 0.02, 0.024, 1)
+paint_b = Color(0.9, 0.91, 0.92, 1)
+metallic = 0.4
+palette = PackedColorArray()
+traffic_share = PackedFloat32Array()
+engine_pitch = 0.72
+tuning = SubResource("Resource_ju4ap")

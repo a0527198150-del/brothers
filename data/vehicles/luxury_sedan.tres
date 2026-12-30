@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="VehicleSpec" format=3]
+
+[ext_resource type="Script" path="res://data/vehicles/vehicle_spec.gd" id="1_yqums"]
+[ext_resource type="Script" path="res://vehicles/vehicle_tuning.gd" id="2_48vpj"]
+
+[sub_resource type="Resource" id="Resource_tollf"]
+script = ExtResource("2_48vpj")
+mass_kg = 1850.0
+center_of_mass = Vector3(0, 0.42, -0.05)
+torque_curve_rpm = PackedFloat32Array(800, 2000, 3500, 4800, 6000)
+torque_curve_nm = PackedFloat32Array(284.9788, 347.08957, 365.35742, 350.74313, 292.28595)
+gear_ratios = PackedFloat32Array(3.1, 2, 1.45, 1.1)
+final_drive = 4.025067423477205
+max_speed_kmh = 168.0
+drag_coefficient = 0.5770314
+rolling_resistance = 14.8
+downforce_coefficient = 1.3742857142857143
+brake_force_n = 15651.000000000002
+handbrake_force_n = 9620.0
+hold_brake_force_n = 3330.0
+max_steer_high_speed_rad = 0.1075
+steer_speed_rad_s = 2.45
+max_suspension_force_n = 17390.0
+front_grip = 2.62
+rear_grip = 2.48
+
+[resource]
+script = ExtResource("1_yqums")
+id = &"luxury_sedan"
+name_key = "CAR_NAME_LUXURY_SEDAN"
+body = &"luxury"
+length = 5.2
+width = 1.93
+height = 1.51
+axle_z = PackedFloat32Array(1.62, -1.5)
+track = 0.82
+wheel_radius = 0.36
+wheel_width = 0.25
+boxes = Array[AABB]([AABB(-0.965, 0.36, -2.6, 1.93, 0.66, 5.2), AABB(-0.772, 1.02, -1.85, 1.544, 0.46, 3.05)])
+seats = PackedVector3Array(0.4, 1.23, 0.22, -0.4, 1.23, 0.22, -0.4, 1.22, -0.95, 0.4, 1.22, -0.95)
+prisoner_seats = PackedInt32Array()
+speed_rating = 7
+control_rating = 7
+durability_rating = 6
+repair_value = 14000
+paint_a = Color(0.02, 0.02, 0.024, 1)
+paint_b = Color(0.9, 0.91, 0.92, 1)
+metallic = 0.6
+palette = PackedColorArray(0.02, 0.02, 0.024, 1, 0.07, 0.075, 0.085, 1, 0.09, 0.03, 0.035, 1, 0.03, 0.05, 0.1, 1, 0.62, 0.63, 0.65, 1)
+traffic_share = PackedFloat32Array(0, 0, 0, 0, 2, 4, 0)
+tuning = SubResource("Resource_tollf")
