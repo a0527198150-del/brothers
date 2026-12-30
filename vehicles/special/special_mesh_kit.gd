@@ -43,6 +43,24 @@ func add_loft(id: StringName, rings: Array[PackedVector3Array], closed: bool, ca
 		_fan(id, rings[rings.size() - 1], rings[rings.size() - 2])
 
 
+## Like [method add_loft], but finds by itself which side is out (away from the middle of each ring): fuselages, wings,
+## window patches. [param inward] = seen from inside (cabin lining).
+func add_skin(id: StringName, rings: Array[PackedVector3Array], closed: bool, cap_start: bool = false,
+		cap_end: bool = false, inward: bool = false) -> void:
+	var vote: float = 0.0
+	for r: int in rings.size() - 1:
+		var a: PackedVector3Array = rings[r]
+		var b: PackedVector3Array = rings[r + 1]
+		var mid: Vector3 = (_middle(a) + _middle(b)) * 0.5
+		var n: int = a.size()
+		for s: int in (n if closed else n - 1):
+			var j: int = (s + 1) % n
+			var cross: Vector3 = (a[j] - a[s]).cross(b[s] - a[s])
+			vote += cross.dot((a[s] + a[j] + b[s] + b[j]) * 0.25 - mid)
+	# _quad's front face is the one its cross product points away from (Godot: clockwise = front).
+	add_loft(id, rings, closed, cap_start, cap_end, [], (vote > 0.0) != inward)
+
+
 ## A round tube through [param path] (rails, masts, davits, skids).
 func add_tube(id: StringName, path: PackedVector3Array, radius: float, segments: int = 6) -> void:
 	for i: int in path.size() - 1:

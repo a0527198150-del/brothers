@@ -35,3 +35,7 @@ METRO_PROMPT_UP,לעלות לרחוב
 METRO_PROMPT_DOWN,לרדת לרכבת התחתית
 METRO_SAY_EXCUSE_ME,"סליחה, משטרה! תנו לעבור."
 METRO_SAY_THAT_WAY,הוא רץ לשם!
+AIR_TEXT_POLICE,משטרה
+AIR_POLICE_HELICOPTER,מסוק משטרה
+AIR_PRIVATE_HELICOPTER,מסוק פרטי
+AIR_PROMPT_PILOT_DOOR,לפתוח את דלת הטייס

@@ -172,7 +172,7 @@ func _cap(s: float, e: int) -> MeshInstance3D:
 		(mat as StandardMaterial3D).albedo_color = Color(0.012, 0.012, 0.014)
 		(mat as StandardMaterial3D).shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		(mat as StandardMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
-		(mat as StandardMaterial3D).disable_fog = true
+		(mat as StandardMaterial3D).albedo_color = Color(0.02, 0.02, 0.022)
 		VehicleCache.set_value(&"metro_cap", mat)
 	quad.material = mat
 	var cap: MeshInstance3D = MeshInstance3D.new()

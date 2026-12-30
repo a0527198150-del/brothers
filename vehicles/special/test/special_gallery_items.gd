@@ -3,7 +3,7 @@ extends RefCounted
 ## What special_gallery.tscn can show.
 
 
-static func build(root: Node3D, id: String, _args: PackedStringArray) -> Node3D:
+static func build(root: Node3D, id: String, args: PackedStringArray) -> Node3D:
 	if BoatCatalog.KINDS.has(StringName(id)):
 		var water: TestWater = TestWater.new()
 		root.add_child(water)
@@ -14,12 +14,12 @@ static func build(root: Node3D, id: String, _args: PackedStringArray) -> Node3D:
 		boat.place(Transform3D(Basis.IDENTITY, Vector3(-300.0, 0.0, 600.0)))
 		water.follow = boat
 		boat.auto_lod = false
-		if _args.has("--siren"):
+		if args.has("--siren"):
 			boat.set_siren(true)
-		if _args.has("--lamp"):
+		if args.has("--lamp"):
 			boat.toggle_searchlight()
 			boat.searchlight.aim_at(boat.global_position + Vector3(6.0, 0.0, 60.0))
-		if _args.has("--crew"):
+		if args.has("--crew"):
 			var man: HumanModel = HumanModel.new()
 			man.look = HumanLook.police_officer()
 			boat.add_child(man)
@@ -55,6 +55,37 @@ static func build(root: Node3D, id: String, _args: PackedStringArray) -> Node3D:
 			root.add_child(marker)
 			marker.global_position = Vector3(line.track.sample(focus))
 			return marker
+	if id.begins_with("heli"):
+		_ground(root)
+		var pad: LandingPad = LandingPad.create(&"test")
+		root.add_child(pad)
+		var h: Helicopter = Helicopter.create(Helicopter.KIND_PRIVATE if id.begins_with("heli_private") else Helicopter.KIND_POLICE)
+		root.add_child(h)
+		h.add_crew()
+		h.strobes_on = true
+		h.global_position = Vector3(0.0, 0.15, 0.0)
+		if id.ends_with("_fly"):
+			h.set_flying(Vector3(0.0, 9.0, 0.0), 0.0)
+			h._air = Vector3(0.0, 0.0, 20.0)
+			var pilot: HelicopterPilot = HelicopterPilot.attach(h)
+			pilot.hover_at(Vector3(0.0, 9.0, 400.0))
+			if args.has("--lamp") and h.searchlight != null:
+				h.searchlight.set_on(true)
+				h.searchlight.aim_at(Vector3(4.0, 0.0, 60.0))
+		return h
+	if id.begins_with("plane"):
+		_ground(root)
+		var plane: LightPlane = LightPlane.create({"plane": PlaneBuilder.LIGHT, "plane_dark": PlaneBuilder.DARK, "plane_duster": PlaneBuilder.DUSTER, "plane_emergency": PlaneBuilder.LIGHT}[id])
+		root.add_child(plane)
+		if id == "plane_emergency":
+			plane.land_in_emergency(Vector3(0.0, 0.0, 850.0), Vector3(0.0, 0.0, 1700.0))
+		return plane
+	if id.begins_with("drone"):
+		_ground(root)
+		var drone: Drone = Drone.launch(root, Vector3(0.0, 0.02 if id == "drone_ground" else 1.6, 0.0), null)
+		drone.is_flying = id != "drone_ground"
+		drone._air = Vector3.ZERO
+		return drone
 	if id.begins_with("metro"):
 		return _metro(root, id)
 	return null
