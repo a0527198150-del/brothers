@@ -14,6 +14,8 @@ func _ready() -> void:
 
 func run(args: Dictionary) -> void:
 	TimeWeather.set_clock_paused(true)
+	if args.has("quality"):
+		GameState.apply_quality_level(int(args["quality"]))
 	var world: Node = (load(WORLD) as PackedScene).instantiate()
 	add_child(world)
 	for q: int in 8:
