@@ -26,7 +26,7 @@ const LOOK_AHEAD_MAX_M: float = 24.0
 const LOOK_AHEAD_S: float = 0.62
 const SCAN_M: float = 95.0
 const OBSTACLE_SCAN_M: float = 55.0
-const PERSON_SCAN_M: float = 38.0
+const PERSON_SCAN_M: float = 70.0
 const COMFORT_BRAKE: float = 3.8
 const HARD_BRAKE: float = 6.8
 const MIN_CORNER_MPS: float = 3.4
@@ -90,6 +90,8 @@ var ignored: Array[Node] = []
 ## Drive straight at this point instead of along the path (Vector3.INF = off): hunting, parking, box-in.
 var direct_point: Vector3 = Vector3.INF
 var direct_speed: float = 0.0
+## Shortest look ahead (m), 0 = by the length of the car: small for tight manoeuvres.
+var tight_look_m: float = 0.0
 ## Corners are taken this much faster than wise (mistakes, panic).
 var corner_boost: float = 1.0
 ## Force the physics or the rails (tests, cut scenes); false = by distance.
@@ -196,6 +198,7 @@ func reset_wishes() -> void:
 	ignore_limits = false
 	direct_point = Vector3.INF
 	corner_boost = 1.0
+	tight_look_m = 0.0
 	ignored.clear()
 
 
@@ -364,6 +367,10 @@ func _rate_corners(from: int) -> void:
 func path_left() -> float:
 	if path.size() < 2:
 		return 0.0
+	if path_index >= path.size() - 2:
+		var end: Vector3 = path[path.size() - 1]
+		if (end - vehicle.global_position).dot(_path_direction(path.size() - 1)) <= 0.0:
+			return 0.0
 	var total: float = vehicle.global_position.distance_to(path[mini(path_index + 1, path.size() - 1)])
 	for i: int in range(path_index + 2, path.size()):
 		total += path[i - 1].distance_to(path[i])
@@ -405,6 +412,11 @@ func _foot() -> Vector3:
 	var a: Vector3 = path[path_index]
 	var b: Vector3 = path[mini(path_index + 1, path.size() - 1)]
 	return a.lerp(b, _segment_t)
+
+
+## Metres he really is to the right of the path now.
+func actual_lateral() -> float:
+	return (vehicle.global_position - _foot()).dot(path_heading().cross(Vector3.UP))
 
 
 ## Moves path_index to the segment he is on.
@@ -551,7 +563,8 @@ func _sense() -> void:
 			for p: Vector3 in traffic.obstacle_provider.call() as PackedVector3Array:
 				_add_obstacle(null, p, Vector3.ZERO, 0.3, 0.35, true, reach, Vector3.FORWARD)
 	if vehicle.simulated:
-		_sense_people(minf(reach, PERSON_SCAN_M))
+		var v: float = maxf(vehicle.get_speed_mps(), 0.0)
+		_sense_people(clampf(v * v / (2.0 * HARD_BRAKE * 0.7) + v * 0.6 + 8.0, 12.0, PERSON_SCAN_M))
 
 
 func _sense_people(reach: float) -> void:
@@ -776,6 +789,8 @@ func _drive(delta: float) -> void:
 		vehicle.set_drive_input(0.0, 0.65 if v > -5.0 else 0.0, _reverse_steer, false)
 		return
 	var ahead: float = clampf(LOOK_AHEAD_MIN_M + absf(v) * LOOK_AHEAD_S, maxf(LOOK_AHEAD_MIN_M, vehicle.spec.length * 0.9), LOOK_AHEAD_MAX_M)
+	if tight_look_m > 0.0:
+		ahead = minf(ahead, tight_look_m)
 	var aim: Vector3 = direct_point if direct_point != Vector3.INF else path_point(ahead, lateral + _drift())
 	# Aimed from the rear axle: a car turns around it.
 	var rear: Vector3 = vehicle.global_position + vehicle.global_basis.z * vehicle.spec.axle_z[vehicle.spec.axle_z.size() - 1]

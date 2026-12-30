@@ -64,6 +64,9 @@ const EXIT_CLEAR_RADIUS_M: float = 0.38
 const EXIT_SIDE_GAP_M: float = 0.95
 const STABILITY_BY_DIFFICULTY: Array[float] = [2.6, 1.0, 0.0]
 const RUMBLE_CRASH_S: float = 0.35
+const SPIN_OUT_GRIP: float = 0.35
+const SPIN_OUT_RATE: float = 3.2
+const SPIN_OUT_TORQUE: float = 9.0
 
 ## Type of vehicle (VehicleCatalog id). Set it before the node enters the tree.
 @export var vehicle_type: StringName = &"sedan"
@@ -142,6 +145,8 @@ var _indicator: int = 0
 var _dust: CPUParticles3D = null
 var _surface_timer: float = 0.0
 var _wheel_offsets: Vector4 = Vector4.ZERO
+var _spin_out_s: float = 0.0
+var _spin_out_side: float = 0.0
 
 
 func _ready() -> void:
@@ -658,6 +663,10 @@ func _physics_process(delta: float) -> void:
 	elif not controlled and not _external_input:
 		_clear_input()
 	_crash_cooldown_s = maxf(_crash_cooldown_s - delta, 0.0)
+	if _spin_out_s > 0.0:
+		_spin_out_s -= delta
+		if absf(angular_velocity.y) < SPIN_OUT_RATE and absf(get_velocity().length()) > 2.0:
+			apply_torque(Vector3.UP * _spin_out_side * mass * SPIN_OUT_TORQUE)
 	_drive(delta)
 	damage.step(delta, absf(get_speed_mps()))
 
@@ -744,7 +753,7 @@ func _apply_grip(delta: float, speed_kmh: float, brake_pedal: float) -> void:
 	var front_factor: float = grip
 	if not tuning.has_abs and brake_pedal > LOCK_PEDAL and absf(speed_kmh) > LOCK_MIN_KMH:
 		front_factor *= LOCK_FRONT_GRIP
-	var rear_factor: float = grip * (tuning.handbrake_rear_grip if _handbrake_in else 1.0)
+	var rear_factor: float = grip * (tuning.handbrake_rear_grip if _handbrake_in else 1.0) * (SPIN_OUT_GRIP if _spin_out_s > 0.0 else 1.0)
 	for i: int in wheels.size():
 		var number: int = i + 1 if i < 4 else 3 + i % 2
 		var is_front: bool = i < 2
@@ -772,7 +781,7 @@ func _apply_body_forces(speed_mps: float) -> void:
 	var help: float = tuning.stability_yaw_nm_per_kg
 	if controlled:
 		help *= STABILITY_BY_DIFFICULTY[clampi(GameState.difficulty, 0, STABILITY_BY_DIFFICULTY.size() - 1)]
-	if grounded >= 3 and not _handbrake_in and help > 0.0:
+	if grounded >= 3 and not _handbrake_in and help > 0.0 and _spin_out_s <= 0.0:
 		var lateral: float = absf(velocity.dot(global_basis.x))
 		if lateral > SLIDE_LATERAL_MPS:
 			var yaw_rate: float = angular_velocity.dot(global_basis.y)
@@ -878,6 +887,12 @@ func _on_crash(dv: float, other: Node, local: Vector3) -> void:
 			chase_camera.kick(clampf(dv / 10.0, 0.15, 1.0))
 		_rumble(clampf(dv / 14.0, 0.2, 1.0), RUMBLE_CRASH_S)
 	crashed.emit(dv, other, local)
+
+
+## The tail breaks away (a PIT, oil): the car spins for [param seconds]; [param side] +1 = the nose turns left.
+func spin_out(side: float, seconds: float) -> void:
+	_spin_out_side = signf(side)
+	_spin_out_s = seconds
 
 
 func _rumble(strength: float, seconds: float) -> void:

@@ -40,8 +40,8 @@ func plan(driver: RoadDriver, delta: float) -> void:
 	if not clear:
 		driver.speed_cap = 7.0
 		return
-	var side_left: float = absf(driver.lateral - side_m)
-	driver.speed_cap = 4.0 if side_left > 0.7 else 0.0
+	var side_left: float = side_m - driver.actual_lateral()
+	driver.speed_cap = 5.0 if side_left > 0.7 else 0.0
 	driver.stop_distance = INF if side_left > 0.7 else 0.0
 	if car.get_speed_mps() < 0.3 and side_left <= 0.7:
 		in_place = true

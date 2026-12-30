@@ -3,7 +3,12 @@ extends DriveBehaviour
 ## Drives to a point with the siren and parks across the street there (a roadblock). Done (&"arrived") once it
 ## stands across; the car stays with its lights on.
 
-const TURN_IN_M: float = 13.0
+const TURN_IN_M: float = 27.0
+const TURN_RADIUS_M: float = 4.6
+const EXIT_M: float = 1.3
+const SWING_DEG: float = 78.0
+const ARC_STEPS: int = 6
+const TURN_LIMIT_S: float = 9.0
 
 var point: Vector3 = Vector3.ZERO
 var street_heading: Vector3 = Vector3.BACK
@@ -12,6 +17,7 @@ var deadline_s: float = 40.0
 var in_place: bool = false
 var _turning: bool = false
 var _time: float = 0.0
+var _turn_s: float = 0.0
 var _go: GoToBehaviour = null
 
 
@@ -51,26 +57,39 @@ func plan(driver: RoadDriver, delta: float) -> void:
 		_go.done = false
 		if d < TURN_IN_M:
 			_turning = true
-			var from: Vector3 = car.global_position
-			var fwd: Vector3 = car.global_basis.z
-			var curve: PackedVector3Array = PackedVector3Array()
-			var end: Vector3 = point + cross * 0.8
-			for i: int in 8:
-				var t: float = float(i) / 7.0
-				var a: Vector3 = from.lerp(from + fwd * d * 0.7, t)
-				var b: Vector3 = (point - cross * 3.0).lerp(end, t)
-				curve.append(a.lerp(b, t))
-			driver.set_path_points(curve, 7.0)
+			driver.set_path_points(_swing(car), 7.0)
 		return
-	driver.stop_distance = maxf(driver.path_left() - 0.4, 0.0)
-	driver.speed_cap = 6.0
-	if car.get_speed_mps() < 0.6 and (driver.path_left() < 1.6 or _time > deadline_s + 12.0):
+	_turn_s += delta
+	driver.tight_look_m = 2.4
+	driver.stop_distance = maxf(driver.path_left() - 0.4, 0.0) if _turn_s < TURN_LIMIT_S else 0.0
+	driver.speed_cap = 7.0 if driver.path_left() > 9.0 else 4.0
+	if car.get_speed_mps() < 0.6 and (driver.path_left() < 1.6 or _turn_s > TURN_LIMIT_S):
 		_arrive(driver)
 
 
+## The swing: along the right side of the street, then a tight left turn that ends across it.
+func _swing(car: DrivableVehicle) -> PackedVector3Array:
+	var h: Vector3 = street_heading if street_heading.dot(car.global_basis.z) >= 0.0 else -street_heading
+	var right: Vector3 = h.cross(Vector3.UP)
+	var radius: float = maxf(TURN_RADIUS_M, car.spec.wheelbase() * 1.58)
+	var arc: float = deg_to_rad(SWING_DEG)
+	var last: Vector3 = h * cos(arc) - right * sin(arc)
+	var start: Vector3 = point - h * radius * sin(arc) + right * radius * (1.0 - cos(arc)) - last * EXIT_M
+	var out: PackedVector3Array = PackedVector3Array([car.global_position])
+	var lead_in: Vector3 = start - h * 3.0
+	if (lead_in - car.global_position).dot(h) > 3.0:
+		out.append(car.global_position.lerp(lead_in, 0.5))
+		out.append(lead_in)
+	for i: int in ARC_STEPS + 1:
+		var a: float = arc * float(i) / float(ARC_STEPS)
+		out.append(start + h * radius * sin(a) - right * radius * (1.0 - cos(a)))
+	out.append(out[out.size() - 1] + last * EXIT_M)
+	return out
+
+
 func _across(car: DrivableVehicle) -> Vector3:
-	var cross: Vector3 = street_heading.cross(Vector3.UP).normalized()
-	return cross if cross.dot(car.global_basis.z) >= 0.0 else -cross
+	var h: Vector3 = street_heading if street_heading.dot(car.global_basis.z) >= 0.0 else -street_heading
+	return -h.cross(Vector3.UP).normalized()
 
 
 func _arrive(driver: RoadDriver) -> void:
