@@ -81,14 +81,8 @@ func _walk_suspect(delta: float) -> void:
 		suspect.steering.clear()
 		_arrive()
 		return
-	var way: AISteering = suspect.steering
-	if way.waypoints.is_empty() or way.waypoints[-1].distance_to(point) > 0.3:
-		way.set_goal(suspect, point)
 	var speed: float = float(entry.params.get("speed", SUSPECT_RUN_SPEED if bool(entry.params.get("run", false)) else SUSPECT_SPEED))
-	var velocity: Vector3 = way.desired_velocity(suspect, speed, delta, [suspect.get_rid()])
-	suspect.set_desired_velocity(velocity)
-	if velocity.length() > 0.05:
-		suspect.face(velocity)
+	steer(suspect, point, speed, delta)
 
 
 func end() -> void:

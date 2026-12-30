@@ -28,6 +28,8 @@ const CHASE_HELP_S: float = 9.0
 const CHASE_BEHIND_M: float = 5.0
 const DRIVE_NEAR_M: float = 38.0
 const RING: int = 16
+const DOOR_M: float = 1.5
+const DOOR_S: float = 0.7
 const MOVE_ACTIONS: Array[StringName] = [&"move_forward", &"move_back", &"move_left", &"move_right", &"sprint", &"interact",
 	&"takedown_cuff", &"shout", &"jump", &"mark", &"evidence_camera", &"binoculars", &"fire", &"aim"]
 
@@ -365,6 +367,13 @@ func walk_to(point: Vector3, reach: float = REACH_M, run: bool = true, sneak: bo
 			_way.remove_at(0)
 		var next: Vector3 = _way[0] if not _way.is_empty() else point
 		var way: Vector3 = next - player.global_position
+		var door: Node3D = _closed_door_ahead(way)
+		if door != null:
+			release_all()
+			await press_at((door.get(&"interactable") as Node3D).global_position)
+			await wait(DOOR_S)
+			best_m = INF
+			continue
 		player.set_view(atan2(-way.x, -way.z), -0.1)
 		_hold(&"move_forward", true)
 		_hold(&"sprint", run and not sneak and _flat(next) > 2.0)
@@ -389,8 +398,23 @@ func walk_to(point: Vector3, reach: float = REACH_M, run: bool = true, sneak: bo
 	return false
 
 
+## A shut door of a landmark that he is about to walk into (he opens it with E like the player).
+func _closed_door_ahead(way: Vector3) -> Node3D:
+	for node: Node in get_tree().get_nodes_in_group(StageWays.DOORS_GROUP):
+		var door: Node3D = node as Node3D
+		if float(door.get(&"open_ratio")) > 0.05 or bool(door.get(&"locked")) or door.global_position.distance_to(player.global_position) > DOOR_M:
+			continue
+		var to_door: Vector3 = door.global_position - player.global_position
+		to_door.y = 0.0
+		if to_door.length() < 0.2 or to_door.normalized().dot(Vector3(way.x, 0.0, way.z).normalized()) > 0.35:
+			return door
+	return null
+
+
 func _find_way(point: Vector3) -> void:
-	_way = WalkGrid.new(stage.get_world_3d().direct_space_state).find_path(player.global_position, point)
+	var grid: WalkGrid = WalkGrid.new(stage.get_world_3d().direct_space_state)
+	grid.passable = AISteering.passable
+	_way = grid.find_path(player.global_position, point)
 	if _way.is_empty() and verbose:
 		print("    no way found from %s to %s" % [player.global_position.snappedf(0.1), point.snappedf(0.1)])
 

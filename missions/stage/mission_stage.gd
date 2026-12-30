@@ -45,6 +45,7 @@ var data: MissionData = null
 var people: WorldPeople = null
 var offers: MissionOffers = null
 var shortcuts: StageShortcuts = null
+var ways: StageWays = null
 var tools: PlayerTools = null
 var vehicles: StageVehicles = null
 var scoring: StageScoring = null
@@ -103,6 +104,7 @@ func bind_world(game_world: GameWorld) -> void:
 	_root.name = "Cast"
 	add_child(_root)
 	people = world.people
+	ways = StageWays.new(world)
 	vehicles = StageVehicles.new(self)
 	scoring = StageScoring.new(self)
 	chase = ChaseTracker.new(self)
@@ -182,7 +184,10 @@ func _exit_tree() -> void:
 		_cleanup()
 	if MissionManager.stage_state_provider == Callable(self, &"capture_state"):
 		MissionManager.stage_state_provider = Callable()
+	MissionManager.escort_check = Callable()
 	MissionManager.is_player_driving = false
+	if ways != null:
+		ways.release()
 
 
 func _on_world_ready() -> void:
@@ -1677,6 +1682,7 @@ static func _difficulty_id() -> StringName:
 func _physics_process(delta: float) -> void:
 	if world == null:
 		return
+	ways.tick(delta)
 	if _down_left_s >= 0.0:
 		_down_left_s -= delta
 		if _down_left_s < 0.0 and world.player.health.is_wounded:
