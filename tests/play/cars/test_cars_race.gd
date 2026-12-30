@@ -1,4 +1,4 @@
-extends "res://tests/unit/test_cars_driver.gd"
+extends "res://tests/play/cars/test_cars_driver.gd"
 ## A street race of three drivers on the grid of the South Quarter: everybody reaches the finish, on the road, the better
 ## driver first.
 

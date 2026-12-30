@@ -1,4 +1,4 @@
-extends "res://tests/unit/test_cars_driver.gd"
+extends "res://tests/play/cars/test_cars_driver.gd"
 ## Car chases on the street grid: a fugitive gets away from a passive player and is stopped by spikes, a roadblock,
 ## a PIT and by being boxed in; the sight rule (20 s and 250 m) with its search circle; what happens to the people.
 

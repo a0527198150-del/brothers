@@ -215,6 +215,10 @@ func set_controlled(value: bool) -> void:
 		_ensure_cameras()
 		_ensure_spots()
 		model.force_near(true)
+		# The first picture is already behind the car.
+		if is_inside_tree() and chase_camera != null:
+			chase_camera.snap()
+			chase_camera.follow(self, 0.0, false, tuning.camera_fov_still_deg, 0.0)
 	else:
 		_clear_input()
 		model.force_near(false)

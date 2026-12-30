@@ -103,9 +103,11 @@ All drivers use `RoadNetwork.get_active()`. Only `VehicleWorld._build_network()`
 
 ## Checked
 
-- `tests/unit/test_cars_*.gd`: all 40 types build, drive 100 m, brake, turn; every drivable type is entered and left in the
-  real GameWorld; drivers; chase (escape, spikes, roadblock, PIT, boxed in, hideout); stop + plate + runaway in the world;
-  tail meter; damage; upgrades; fleet orders / repair / save; tow; own spikes; race.
+- `tests/unit/test_cars_*.gd`: every drivable type is entered and left in the real GameWorld; partner and prisoner seats; tail
+  meter; decisions and plates by seed; judging a stop; damage; upgrades; fleet orders / repair / save; tow; own spikes; race rules.
+- Long simulations, `godot --headless --path . --fixed-fps 60 -s res://tests/run_tests.gd -- --dir=res://tests/play/cars/ [filter]`:
+  all 40 types drive 100 m, brake and turn; drivers; chase (escape, spikes, roadblock, PIT, boxed in, hideout); a street
+  race; a stop, a plate check and a runaway in the GameWorld.
 - Draw calls (Compatibility, low preset, same street view, own car): 4 instead of 61; a street car 1-2 instead of 6.
   The whole view stays at 545-766 draws, 325k-395k triangles: the district itself (514-716 / 285k-368k) is over the budget.
 - Pictures looked at: line-up near / back / side / far / night, chase day and night rain, stop panel, yard, tow truck with a car,
@@ -126,5 +128,5 @@ real vehicles and spikes on the road, `take_over`), `world/game/game_world.gd` (
 `world/game/district_life.gd` (view distance), `data/world/game_world_extensions.tres` (+1), `actors/officers/partner.gd` +
 `ai_world_link.gd`, `actors/criminals/suspect.gd` (flight by car = a chase) + `rear_door_point.gd`, `actors/actor_factory.gd`,
 `actors/common/test/human_gallery.gd`, `data/radio/commands.json` (pursue / roadblock / spikes also to the dispatcher; the tow
-truck needs no free officer), `tools/audio_synth/synth_vehicle_audio.py`, five existing tests. Deleted:
+truck needs no free officer), `tools/audio_synth/synth_vehicle_audio.py`, `tests/run_tests.gd` (`--dir=`), five existing tests. Deleted:
 `vehicles/police_car_builder.gd`, `shaders/vehicle_light.gdshader`.
