@@ -24,6 +24,7 @@ static func drop(parent: Node, model_id: StringName, from: Vector3, throw: Vecto
 	weapon.kind = Interactable.KIND_USE
 	weapon.prompt_key = "COMBAT_PROMPT_TAKE_WEAPON"
 	weapon.range_m = 1.6
+	weapon.priority = -1.0
 	parent.add_child(weapon)
 	weapon.global_position = from
 	weapon._start(from, throw)

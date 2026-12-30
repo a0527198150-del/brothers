@@ -44,6 +44,7 @@ func _ready() -> void:
 	handle.kind = Interactable.KIND_FIRST_AID
 	handle.prompt_key = "COMBAT_PROMPT_FIRST_AID"
 	handle.range_m = 1.9
+	handle.priority = 4.0
 	handle.position = Vector3(0.0, 0.5, 0.0)
 	suspect.add_child(handle)
 	handle.interaction_completed.connect(func(actor: Node) -> void: stabilize(actor as Node3D))

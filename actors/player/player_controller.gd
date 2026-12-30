@@ -545,7 +545,7 @@ func find_interactable() -> Interactable:
 		var dot: float = facing.dot(to_item / distance) if distance > 0.05 else 1.0
 		if dot < tuning.interact_cone_dot and distance > tuning.capsule_radius * 3.0:
 			continue
-		var score: float = distance - dot
+		var score: float = distance - dot - item.priority
 		if score < best_score:
 			best_score = score
 			best = item

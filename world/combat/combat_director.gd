@@ -51,6 +51,7 @@ var _boot_s: float = 0.0
 var _ammo_s: float = AMMO_CHECK_S
 var _ammo_box_given: bool = false
 var _quiet: bool = false
+var _in_mission: bool = false
 
 
 ## Called by GameWorld once the world stands.
@@ -144,6 +145,7 @@ func _process(delta: float) -> void:
 	if _boot_s <= 0.0:
 		_boot_s = 0.5
 		_refresh_boots()
+		_watch_abandoned_mission()
 	_ammo_s -= delta
 	if _ammo_s <= 0.0:
 		_ammo_s = AMMO_CHECK_S
@@ -152,6 +154,16 @@ func _process(delta: float) -> void:
 	if in_view != _quiet:
 		_set_quiet(in_view)
 	_help_with_station_people(delta)
+
+
+# A mission that was given up (or ended) takes back what it lent and what it forbade.
+func _watch_abandoned_mission() -> void:
+	var running: bool = MissionManager.active_mission_id != &""
+	if _in_mission and not running:
+		player.loadout.clear_temporary()
+		player.loadout.set_weapons_allowed(true)
+		player.loadout.set_undercover(false)
+	_in_mission = running
 
 
 # Nothing of the everyday HUD over the picture of the binoculars and the camera.

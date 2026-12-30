@@ -82,6 +82,7 @@ func _ready() -> void:
 	add_to_group(TRACES_GROUP)
 	kind = KIND_USE
 	range_m = 1.7
+	priority = -1.0
 	hold_seconds = COLLECT_HOLD_S if PRINT_KINDS.has(trace_kind) else 0.0
 	prompt_key = "COMBAT_PROMPT_TAKE_PRINT" if PRINT_KINDS.has(trace_kind) else "COMBAT_PROMPT_BAG"
 	_build()

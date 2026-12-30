@@ -52,7 +52,9 @@ static func _score(player: Node3D, camera: Camera3D, node: Node3D, id: StringNam
 	if at.z < 0.0 or absf(at.x) > 1.0 or absf(at.y) > 1.0:
 		return
 	var space: PhysicsDirectSpaceState3D = player.get_world_3d().direct_space_state
-	var exclude: Array[RID] = [(player as CollisionObject3D).get_rid()] if player is CollisionObject3D else []
+	var exclude: Array[RID] = []
+	if player is CollisionObject3D:
+		exclude.append((player as CollisionObject3D).get_rid())
 	if node is CollisionObject3D:
 		exclude.append((node as CollisionObject3D).get_rid())
 	var visible_share: float = 0.0

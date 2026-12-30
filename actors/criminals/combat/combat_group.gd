@@ -8,6 +8,7 @@ extends RefCounted
 const JOIN_RADIUS_M: float = 35.0
 const CALL_RADIUS_M: float = 45.0
 const FRIEND_RADIUS_M: float = 25.0
+const LONER_RADIUS_M: float = 18.0
 const BOSS_RADIUS_M: float = 20.0
 const TOKEN_LIFE_S: float = 4.0
 
@@ -133,8 +134,16 @@ func end_flank(suspect: Suspect) -> void:
 		flanker = null
 
 
-## Someone was attacked or saw the police: everybody in earshot joins in after a moment.
+## Someone was attacked or saw the police: everybody in earshot joins in after a moment, also armed men beside him who
+## belong to no group.
 func call_others(caller: Suspect, target: Node3D) -> void:
+	if str(caller.config.get("group", "")).is_empty():
+		for node: Node in caller.get_tree().get_nodes_in_group(Suspect.GROUP):
+			var loner: Suspect = node as Suspect
+			if loner != null and loner != caller and loner.combat != null and loner.combat.group == null and loner.combat.can_shoot() \
+					and loner.mode == Suspect.Mode.IDLE and loner.global_position.distance_to(caller.global_position) <= LONER_RADIUS_M:
+				loner.combat.group = self
+				add(loner)
 	if not alarmed:
 		alarmed = true
 		if get_active().size() > 1:
@@ -170,7 +179,7 @@ func on_friends_arrived() -> void:
 ## True when the boss stands near [param suspect] and is still free.
 func is_boss_near(suspect: Suspect) -> bool:
 	var boss: Suspect = get_boss()
-	return boss != null and boss != suspect and boss.is_at_large() and not boss.health.is_wounded \
+	return boss != null and boss != suspect and boss.is_at_large() and not boss.health.is_wounded and not PlayerGear.has_given_up(boss) \
 			and boss.global_position.distance_to(suspect.global_position) <= BOSS_RADIUS_M
 
 

@@ -120,6 +120,9 @@ func _ready() -> void:
 	rig.setup(suspect.model)
 	if holds_weapon and EnemyWeapon.is_long(weapon):
 		rig.set_back(EnemyWeapon.get_name_of(weapon, "model"))
+	# A named group knows all its people from the start, so an alarm reaches the ones who still stand around.
+	if not str(suspect.config.get("group", "")).is_empty():
+		group = CombatGroup.for_suspect(suspect)
 	CombatBus.get_bus().noise_made.connect(_on_noise)
 
 
