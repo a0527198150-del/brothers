@@ -15,6 +15,7 @@ var prefix: String = ""
 ## Dialogue id prefix, for example m12 (dialogue m12_shaul).
 var short_id: String = ""
 var _has_intro: bool = true
+var _has_outro: bool = true
 
 var _drafts: Array[StepDraft] = []
 var _script: MissionScript = null
@@ -282,8 +283,15 @@ func no_intro() -> MissionBuilder:
 	return self
 
 
+## The closing line on the radio, when it is not <short>_outro.
 func outro(dialogue_id: StringName) -> MissionBuilder:
 	data.outro_dialogue = dialogue_id
+	return self
+
+
+## No closing line although <short>_outro exists (a step says it, or one of two versions).
+func no_outro() -> MissionBuilder:
+	_has_outro = false
 	return self
 
 
@@ -398,7 +406,7 @@ func done() -> MissionData:
 	if db != null:
 		if _has_intro and data.intro_dialogue == &"" and db.has_dialogue(StringName(short_id + "_intro")):
 			data.intro_dialogue = StringName(short_id + "_intro")
-		if data.outro_dialogue == &"" and db.has_dialogue(StringName(short_id + "_outro")):
+		if _has_outro and data.outro_dialogue == &"" and db.has_dialogue(StringName(short_id + "_outro")):
 			data.outro_dialogue = StringName(short_id + "_outro")
 		if StringName(str(data.offer.get("dialogue", ""))) == &"" and db.has_dialogue(StringName(short_id + "_offer")):
 			data.offer["dialogue"] = StringName(short_id + "_offer")

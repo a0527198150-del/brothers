@@ -310,6 +310,11 @@ func create_script_for(mission_id: StringName) -> MissionScript:
 	return script
 
 
+## Puts a mission in by hand (tests of the rules without a file).
+func put_mission(data: MissionData) -> void:
+	_mission_cache[data.id] = data
+
+
 ## Forgets loaded missions and lists the script folder again (tests, tools).
 func reload_missions() -> void:
 	_mission_cache.clear()
@@ -572,7 +577,10 @@ func resume_pending() -> bool:
 	checkpoint = restored
 	state = STATE_FAILED
 	_init_objectives()
+	# Nobody may take a first checkpoint of the fresh world now: the saved one is about to come back.
+	_is_restoring = true
 	mission_started.emit(mission_id)
+	_is_restoring = false
 	return retry_from_checkpoint()
 
 

@@ -65,7 +65,7 @@ func test_mission_0_1_is_played_in_the_district() -> void:
 	assert_true(MissionManager.is_completed(&"m_0_1"), "0.1 completed (frames: %d)" % frames)
 	assert_true(tackled[0], "thief tackled by the officer")
 	assert_true(cuffed[0], "thief cuffed by the officer")
-	assert_false(failed_objectives.has(&"street5"), "caught before Street 5")
+	assert_false(failed_objectives.has(&"opt_street5"), "caught before Street 5")
 	assert_eq(RankSystem.xp, 300, "0.1 gives 300 XP")
 	assert_true(EconomySystem.station_funds > station_before, "station fund got the reward")
 	assert_true(MissionManager.is_available(&"m_0_2"), "0.2 unlocked")
@@ -92,11 +92,11 @@ func test_thief_crossing_street_5_fails_the_optional_objective() -> void:
 	var thief: Suspect = stage.actor(&"thief") as Suspect
 	if assert_not_null(thief, "the thief is on stage"):
 		assert_true(thief.global_position.distance_to(world.get_location(&"loc_grocery").origin) < 4.0, "thief at the grocery door")
-		assert_false(failed.has(&"street5"), "still north of Street 5")
+		assert_false(failed.has(&"opt_street5"), "still north of Street 5")
 		# Along his way, place by place, to the other side of Street 5.
 		for place_id: StringName in [&"alley_in", &"alley_out", &"lane_end", &"liberty_4", &"liberty_5", &"street_5"]:
 			thief.global_position = stage.place_position(place_id)
 			for k: int in 3:
 				await get_tree().physics_frame
 	MissionManager.objective_failed.disconnect(on_failed)
-	assert_true(failed.has(&"street5"), "optional objective failed when the thief reached Street 5")
+	assert_true(failed.has(&"opt_street5"), "optional objective failed when the thief reached Street 5")

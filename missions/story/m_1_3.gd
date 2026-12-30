@@ -15,7 +15,7 @@ const COURT_Z: float = 1884.0
 
 func define(b: MissionBuilder) -> MissionData:
 	b.in_district(SOUTH).reward(850, 900).peaceful().hours(13.0, 18.0).weather(&"clear").par(480.0)
-	b.gives([&"unlock_noam_alley_map", &"unlock_spy_missions"]).landmarks([&"towers"]).outro(&"")
+	b.gives([&"unlock_noam_alley_map", &"unlock_spy_missions"]).landmarks([&"towers"]).no_outro()
 	b.goal(&"meet").goal(&"escort").goal(&"father")
 	b.bonus(&"unseen").kept_unless(&"seen_together")
 
