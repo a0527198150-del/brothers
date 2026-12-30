@@ -22,6 +22,8 @@ const PLAYER_GROUP: StringName = &"player"
 const COOLDOWN_S: float = 0.6
 const PROMPT_S: float = 0.15
 const STORE_S: float = 2.0
+const HOLD_FROM_KMH: float = 4.0
+const CREW_BACK_S: float = 4.0
 const JUMP_S: float = 0.75
 const WET_S: float = 1.4
 ## The marina's police berth at the south end of the harbour quay, and the pads (partD: no pad = the airfield).
@@ -58,6 +60,11 @@ var _riders: Dictionary[Node3D, int] = {}
 var _busy: bool = false
 var _dry_at: Vector3 = Vector3.INF
 var _dry_boat: Boat = null
+## The partner who holds a boat's wheel, what steers for him, and who stays on board with him: person -> place (boat frame).
+var _helmsman: BoatDriver = null
+var _crew_boat: Boat = null
+var _crew: Dictionary[Node3D, Vector3] = {}
+var _ashore_s: float = 0.0
 var _dry_ground: Vector3 = Vector3.INF
 var _store_s: float = 0.0
 var _wet: bool = false
@@ -319,6 +326,9 @@ func enter(node: Node3D) -> bool:
 		if reason != &"":
 			say_block(reason)
 			return false
+	take_wheel()
+	if _crew_boat != null and node != _crew_boat:
+		recall_crew()
 	vehicle = node
 	_cooldown_s = COOLDOWN_S
 	player.release_takedown()
@@ -330,6 +340,7 @@ func enter(node: Node3D) -> bool:
 	if point != null:
 		point.enabled = false
 	_pose_player()
+	_take_crew_back()
 	_board_partners()
 	if node.has_signal(&"exit_requested") and not node.is_connected(&"exit_requested", _on_exit_requested):
 		node.connect(&"exit_requested", _on_exit_requested)
@@ -382,6 +393,8 @@ func leave(at: Vector3 = Vector3.INF) -> bool:
 	_action = {}
 	var out: Vector3 = at
 	var forward: Vector3 = node.global_basis.z
+	if _helmsman != null:
+		_leave_crew(node as Boat)
 	if not out.is_finite():
 		if node is Boat:
 			var b: Boat = node as Boat
@@ -457,6 +470,110 @@ func _leave_partners(from: Node3D, near: Vector3) -> void:
 	_riders.clear()
 
 
+## "Meir, take the wheel!": the partner on board keeps the boat hull to hull with [param other] (3.10) until the officer
+## touches the controls or takes the wheel again. False without a partner, unless [param anybody] (a borrowed crew).
+func hand_over_wheel(other: Boat, anybody: bool = false) -> bool:
+	var b: Boat = vehicle as Boat
+	if b == null or other == null or _helmsman != null or (_riders.is_empty() and not anybody):
+		return false
+	_helmsman = BoatDriver.attach(b)
+	_helmsman.hold_alongside(other, signf(other.to_local(b.global_position).x))
+	b.autopilot = true
+	for p: Node3D in _riders.keys():
+		if is_instance_valid(p):
+			PersonPose.release(p)
+			PersonPose.hold_wheel(p, false)
+			break
+	PersonPose.release(player)
+	_say("BOAT_SAY_HOLDS_WHEEL")
+	return true
+
+
+## The officer steers himself again.
+func take_wheel() -> void:
+	if _helmsman == null:
+		return
+	if is_instance_valid(_helmsman):
+		_helmsman.queue_free()
+	_helmsman = null
+	var b: Boat = vehicle as Boat
+	if b == null:
+		b = _crew_boat
+	if b != null:
+		b.autopilot = false
+	if vehicle is Boat:
+		_pose_player()
+		for p: Node3D in _riders.keys():
+			if is_instance_valid(p):
+				PersonPose.release(p)
+				PersonPose.sit(p, 0.46, _riders[p])
+
+
+## Where the officer is on [param b]: at the wheel, or by the rail when somebody else has it.
+func _helm_place(b: Boat) -> Vector3:
+	return b.spec.helm if _helmsman == null else b.spec.helm + Vector3(0.0, 0.0, -1.1)
+
+
+func _rider_place(b: Boat, person: Node3D) -> Vector3:
+	if _helmsman != null and _riders.keys()[0] == person:
+		return b.spec.helm
+	return b.spec.seats[_riders[person]]
+
+
+## He jumped over: the others stay with the boat and hold it there.
+func _leave_crew(b: Boat) -> void:
+	_crew_boat = b
+	_crew.clear()
+	for p: Node3D in _riders.keys():
+		if is_instance_valid(p):
+			_crew[p] = _rider_place(b, p)
+	_riders.clear()
+	b.autopilot = false
+
+
+func _take_crew_back() -> void:
+	if _crew_boat == null or vehicle != _crew_boat:
+		return
+	for p: Node3D in _crew.keys():
+		var seat: int = _free_seat()
+		if is_instance_valid(p) and seat >= 0:
+			_riders[p] = seat
+			PersonPose.release(p)
+			PersonPose.sit(p, 0.46, seat)
+	_crew.clear()
+	_crew_boat = null
+
+
+## The men who stayed on a boat come to the officer (also by itself, when he has been on land for a while).
+func recall_crew() -> void:
+	if is_instance_valid(_helmsman):
+		_helmsman.stop_boat()
+	_helmsman = null
+	for p: Node3D in _crew.keys():
+		if is_instance_valid(p):
+			_riders[p] = 0
+	if not _riders.is_empty() and player != null:
+		_leave_partners(_crew_boat, player.global_position + Vector3.UP * 0.1)
+	_crew.clear()
+	_crew_boat = null
+
+
+func _carry_crew(delta: float) -> void:
+	if _crew_boat == null:
+		return
+	if not is_instance_valid(_crew_boat):
+		_crew_boat = null
+		_helmsman = null
+		return
+	for p: Node3D in _crew.keys():
+		if is_instance_valid(p):
+			p.global_transform = Transform3D(_crew_boat.global_basis * Basis(Vector3.UP, PI if _crew[p] != _crew_boat.spec.helm else 0.0), _crew_boat.to_global(_crew[p]))
+	_ashore_s = _ashore_s + delta if vehicle == null and player.is_on_floor() and RideFrame.frame_of(player) == null else 0.0
+	if _ashore_s > CREW_BACK_S:
+		_ashore_s = 0.0
+		recall_crew()
+
+
 func _on_exit_requested() -> void:
 	if vehicle == null or world.get(&"gameplay_input_enabled") == false or _busy:
 		return
@@ -480,6 +597,9 @@ func perform(action: Dictionary) -> StringName:
 		BoatActions.PICK_UP:
 			(target as FloatingObject).pick_up(b)
 		BoatActions.BOARD:
+			# A boat that sails: first the partner takes the wheel, then he jumps.
+			if absf((target as Boat).get_speed_kmh()) > HOLD_FROM_KMH and hand_over_wheel(target as Boat):
+				return &"hold"
 			_try_board(b, target as Boat)
 		BoatActions.TOW:
 			TowRope.tie(b, target as Node3D)
@@ -518,8 +638,10 @@ func jump_to(to: Boat) -> void:
 	if vehicle != null:
 		var from: Boat = vehicle as Boat
 		start = from.to_global(from.spec.helm + Vector3.UP * 0.1)
+		var held: bool = _helmsman != null
 		leave(start)
-		from.set_drive_input(0.0, 0.0, 0.0)
+		if not held:
+			from.set_drive_input(0.0, 0.0, 0.0)
 	player.input_enabled = false
 	player.set_physics_process(false)
 	PersonPose.climb(player, 0.4)
@@ -767,10 +889,18 @@ func _physics_process(delta: float) -> void:
 		if world.get(&"record_world_state") == true:
 			store_state()
 	_carry_seated()
+	_carry_crew(delta)
 	_update_called_heli(delta)
 	if drone == null and drone_battery < 1.0:
 		drone_battery = minf(1.0, drone_battery + delta / AircraftNumbers.DRONE_CHARGE_S)
 	_watch_water()
+
+
+func _touches_wheel() -> bool:
+	for action: StringName in [&"throttle", &"brake", &"steer_left", &"steer_right"]:
+		if Input.get_action_strength(action) > 0.5:
+			return true
+	return false
 
 
 ## Whoever drives or rides is where his seat is.
@@ -780,10 +910,13 @@ func _carry_seated() -> void:
 	var turn: Basis = vehicle.global_basis
 	if vehicle is Boat:
 		var b: Boat = vehicle as Boat
-		player.global_transform = Transform3D(turn, b.to_global(b.spec.helm))
+		player.global_transform = Transform3D(turn, b.to_global(_helm_place(b)))
 		for p: Node3D in _riders.keys():
 			if is_instance_valid(p):
-				p.global_transform = Transform3D(turn * Basis(Vector3.UP, PI), b.to_global(b.spec.seats[_riders[p]]))
+				var place: Vector3 = _rider_place(b, p)
+				p.global_transform = Transform3D(turn * Basis(Vector3.UP, PI if place != b.spec.helm else 0.0), b.to_global(place))
+		if _helmsman != null and not b.input_locked and _touches_wheel():
+			take_wheel()
 		_sea_limit(b)
 	elif vehicle is Helicopter:
 		var body: Node3D = (vehicle as Helicopter).body_node

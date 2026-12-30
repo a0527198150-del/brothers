@@ -347,6 +347,41 @@ func test_shots_stop_a_boat() -> void:
 	assert_true(b.engine_dead, "stopped")
 
 
+## A boat that sails: E gives the wheel to the partner on board, E again jumps, he stays and holds it; on land he comes back.
+func test_partner_holds_the_wheel() -> void:
+	var mate: CharacterBody3D = CharacterBody3D.new()
+	var model: HumanModel = HumanModel.new()
+	model.name = "Model"
+	mate.add_child(model)
+	mate.add_to_group(&"partners")
+	world.add_child(mate)
+	mate.global_position = BASIN + Vector3(2.0, 1.0, 0.0)
+	var b: Boat = link.spawn_boat(BoatCatalog.POLICE, BASIN, 0.0, &"mine")
+	var other: Boat = link.spawn_boat(BoatCatalog.FISHING, BASIN + Vector3(3.6, 0.0, 0.0), 0.0, &"theirs", false)
+	BoatDriver.attach(other).travel_to(BASIN + Vector3(3.6, 0.0, 600.0), 14.0)
+	for each: Boat in [b, other]:
+		each.set_speed_kmh(14.0)
+	assert_true(link.enter(b))
+	assert_true(link._riders.has(mate), "he sits on board")
+	await _wait(0.2)
+	assert_eq(link.perform({"id": BoatActions.BOARD, "target": other}), &"hold")
+	await _wait(2.5)
+	assert_true(b.autopilot and link._helmsman.is_alongside(), "hull to hull")
+	assert_true(b.to_local(mate.global_position).distance_to(b.spec.helm) < 0.2, "he stands at the wheel")
+	Input.action_press(&"throttle")
+	await _wait(0.1)
+	Input.action_release(&"throttle")
+	assert_false(b.autopilot, "the officer's hand on the wheel ends it")
+	assert_true(link.hand_over_wheel(other))
+	await _wait(1.5)
+	link.jump_to(other)
+	await _wait(2.5)
+	assert_true(link.vehicle == null and link._helmsman != null and link._helmsman.is_alongside(), "Meir still holds it there")
+	assert_true(b.to_local(mate.global_position).distance_to(b.spec.helm) < 0.2)
+	link.recall_crew()
+	assert_true(mate.process_mode == Node.PROCESS_MODE_INHERIT and mate.global_position.distance_to(world.player.global_position) < 3.0)
+
+
 ## The mission stage's calls: build, route, flee, stop.
 func test_stage_drives_a_cast_boat() -> void:
 	var events: Array[String] = []

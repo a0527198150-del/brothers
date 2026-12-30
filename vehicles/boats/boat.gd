@@ -101,6 +101,8 @@ var wake: BoatWake = null
 var labels: Array[Label3D] = []
 ## Input ignored (tablet open): the boat idles.
 var input_locked: bool = false
+## The officer is on board but somebody else steers (SpecialVehiclesLink.hand_over_wheel).
+var autopilot: bool = false
 var tow_rope: TowRope = null
 ## Extra drag / limit while someone or something is towed (set by TowRope).
 var simple: bool = false
@@ -507,7 +509,9 @@ func start_docking_check() -> void:
 # ------------------------------------------------------------------------------------------------- physics
 func _physics_process(delta: float) -> void:
 	WaterProbe.update()
-	if controlled and not input_locked:
+	if controlled and autopilot:
+		pass # A partner has the wheel (BoatDriver gives the input) while the officer stands by the rail.
+	elif controlled and not input_locked:
 		_throttle_in = Input.get_action_strength(&"throttle") - Input.get_action_strength(&"brake")
 		_steer_in = Input.get_action_strength(&"steer_left") - Input.get_action_strength(&"steer_right")
 	elif controlled:

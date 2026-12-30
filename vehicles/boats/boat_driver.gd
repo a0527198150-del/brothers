@@ -141,7 +141,7 @@ func wake_up() -> void:
 
 # -------------------------------------------------------------------------------------------------- driving
 func _physics_process(delta: float) -> void:
-	if boat == null or not is_instance_valid(boat) or boat.controlled:
+	if boat == null or not is_instance_valid(boat) or (boat.controlled and not boat.autopilot):
 		return
 	_weave_t += delta
 	steer = 0.0

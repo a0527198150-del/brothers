@@ -149,9 +149,9 @@ class Panel2:
 		_box(box)
 		_text(title, str(roundi(heli.get_altitude_m())), box.get_center() + Vector2(0.0, -8.0), 32, Color.WHITE)
 		_text(small, tr("AIR_HUD_HEIGHT"), box.get_center() + Vector2(0.0, 22.0), 12, DIM)
-		var y: float = box.position.y - 26.0
-		_lamp(Vector2(box.position.x + 14.0, y - 8.0), heli.searchlight != null and heli.searchlight.on, GOLD, "AIR_HUD_LIGHT")
-		_lamp(Vector2(box.position.x + 72.0, y - 8.0), heli.view == Helicopter.View.BELLY, GREEN, "AIR_HUD_CAMERA")
+		# Over the horizon glass: the prompt in the middle of the screen stays free.
+		_lamp(h + Vector2(-24.0, -98.0), heli.searchlight != null and heli.searchlight.on, GOLD, "AIR_HUD_LIGHT")
+		_lamp(h + Vector2(34.0, -98.0), heli.view == Helicopter.View.BELLY, GREEN, "AIR_HUD_CAMERA")
 		if not heli.is_ready_to_fly():
 			_bar(Rect2(c.x - 42.0, c.y + 46.0, 84.0, 5.0), heli.engine, GOLD)
 		elif heli.auto_landing:
