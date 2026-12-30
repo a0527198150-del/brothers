@@ -50,7 +50,7 @@ const PAINTS: Dictionary[StringName, Array] = {
 	&"tank_white": [Color(0.62, 0.62, 0.6), 0.55, 0.15, 0.95],
 	&"gondola": [Color(0.17, 0.17, 0.18), 0.8, 0.2, 1.0],
 	&"coal": [Color(0.022, 0.022, 0.024), 0.95, 0.0, 0.5],
-	&"gravel": [Color(0.3, 0.28, 0.26), 1.0, 0.0, 0.9],
+	&"gravel": [Color(0.3, 0.28, 0.26), 1.0, 0.0, 0.6],
 	&"wagon_deck": [Color(0.23, 0.17, 0.11), 0.95, 0.0, 0.9],
 	&"wagon_roof": [Color(0.26, 0.25, 0.24), 0.8, 0.3, 0.95],
 	&"bogie": [Color(0.06, 0.055, 0.05), 0.75, 0.35, 0.9],
@@ -61,7 +61,7 @@ const PAINTS: Dictionary[StringName, Array] = {
 	&"metro_floor": [Color(0.17, 0.18, 0.2), 0.7, 0.0, 0.6],
 	&"metro_seat": [Color(0.72, 0.31, 0.07), 0.45, 0.0, 0.3],
 	&"pole_steel": [Color(0.75, 0.77, 0.79), 0.2, 0.9, 0.0],
-	&"concrete": [Color(0.44, 0.43, 0.41), 0.92, 0.0, 0.9],
+	&"concrete": [Color(0.44, 0.43, 0.41), 0.92, 0.0, 0.6],
 	&"concrete_dark": [Color(0.19, 0.19, 0.19), 0.95, 0.0, 1.0],
 	&"cable": [Color(0.025, 0.025, 0.027), 0.8, 0.0, 0.2],
 	&"heli_navy": [Color(0.035, 0.065, 0.16), 0.28, 0.2, 0.2],
@@ -79,7 +79,7 @@ const PAINTS: Dictionary[StringName, Array] = {
 	&"warn_red": [Color(0.66, 0.06, 0.05), 0.6, 0.0, 0.5],
 	&"warn_white": [Color(0.85, 0.85, 0.83), 0.6, 0.0, 0.5],
 	&"brick_tile": [Color(0.66, 0.65, 0.6), 0.3, 0.0, 0.5],
-	&"steel_green": [Color(0.12, 0.26, 0.17), 0.6, 0.45, 0.7],
+	&"steel_green": [Color(0.1, 0.23, 0.15), 0.6, 0.3, 0.5],
 	&"wood_plank": [Color(0.32, 0.26, 0.19), 0.95, 0.0, 0.9],
 }
 

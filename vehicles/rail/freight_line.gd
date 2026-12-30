@@ -15,16 +15,17 @@ signal train_hidden
 enum Phase { WAIT_YARD, RUN, JUNCTION, WAIT_PORT }
 
 const GROUP: StringName = &"freight_line"
-## Road crossings: [id, a point on the track, the road runs along x (true) or z]. The industrial quarter's streets
-## cross the yard line, the harbour street crosses it near the terminal.
+## A road crossing closed or opened (id = the traffic gate of the road, see CityFrame.rail_crossings()).
+signal crossing_changed(id: StringName, closed: bool)
+## Road crossings: [id (= traffic gate), a point on the track, the road runs along x (true) or z, half road width].
+## Same places and ids as CityFrame.rail_crossings() of the city generator; [method set_crossings] takes its list.
 const CROSSINGS: Array[Array] = [
-	[&"crossing_rail_street", Vector3(2620.0, 0.0, 1955.0), true, 7.0],
-	[&"crossing_steel_street", Vector3(2620.0, 0.0, 2119.0), true, 7.0],
-	[&"crossing_east_street", Vector3(2620.0, 0.0, 1791.0), true, 7.0],
-	[&"crossing_harbor", Vector3(587.0, 0.0, 1310.0), true, 7.0],
+	[&"crossing_ind_industry", Vector3(2620.0, 0.0, 1791.0), true, 7.0],
+	[&"crossing_liberty", Vector3(1560.0, 0.0, 1350.0), false, 8.6],
+	[&"crossing_harbor_street_1310", Vector3(587.0, 0.0, 1310.0), true, 7.0],
 ]
-## Low beams: at the south portal of the East Bridge's upper deck and before the Liberty Bridge.
-const BEAMS: Array[Vector3] = [Vector3(2412.0, 13.0, 1512.0), Vector3(1610.0, 0.4, 1350.0)]
+## Low beam at the south portal of the East Bridge's upper deck.
+const BEAMS: Array[Vector3] = [Vector3(2412.0, 13.0, 1512.0)]
 
 @export var show_crossings: bool = true
 
@@ -90,6 +91,16 @@ func _build_fixed() -> void:
 		add_crossing(row[0], s, bool(row[2]), float(row[3]))
 
 
+## Replaces the crossings by the city generator's own list: {id, position, yaw of the track, half (optional)}.
+func set_crossings(rows: Array[Dictionary]) -> void:
+	for c: LevelCrossing in crossings:
+		c.queue_free()
+	crossings.clear()
+	for row: Dictionary in rows:
+		var at: Vector3 = row["position"]
+		add_crossing(StringName(str(row["id"])), track.closest(at), absf(cos(float(row.get("yaw", 0.0)))) > 0.7, float(row.get("half", 7.0)))
+
+
 ## Adds a crossing at [param s]; the road runs along x ([param road_x]) or z.
 func add_crossing(id: StringName, s: float, road_x: bool, half_road: float = 7.0) -> LevelCrossing:
 	var c: LevelCrossing = LevelCrossing.new()
@@ -101,6 +112,8 @@ func add_crossing(id: StringName, s: float, road_x: bool, half_road: float = 7.0
 	var p: Vector3 = track.sample(s)
 	c.global_transform = Transform3D(Basis(Vector3.UP, PI * 0.5 if road_x else 0.0), Vector3(p.x, 0.0, p.z))
 	crossings.append(c)
+	c.closed.connect(func(_c: LevelCrossing) -> void: crossing_changed.emit(id, true))
+	c.opened.connect(func(_c: LevelCrossing) -> void: crossing_changed.emit(id, false))
 	return c
 
 

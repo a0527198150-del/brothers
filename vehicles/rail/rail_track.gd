@@ -29,9 +29,12 @@ static func from_polyline(corners: Array[Vector3], radius: float) -> RailTrack:
 		var cut: float = clampf(radius * tan(turn * 0.5), 12.0, minf(a.length(), b.length()) * 0.48)
 		var p0: Vector3 = p + a.normalized() * cut
 		var p2: Vector3 = p + b.normalized() * cut
+		# A cubic with circle handles: the same radius all the way round.
+		var handle: float = 4.0 / 3.0 * tan(maxf(turn, 0.02) * 0.25) * cut / tan(maxf(turn, 0.02) * 0.5)
+		var h0: Vector3 = p0 - a.normalized() * handle
+		var h2: Vector3 = p2 - b.normalized() * handle
 		for k: int in FILLET_STEPS + 1:
-			var u: float = float(k) / float(FILLET_STEPS)
-			raw.append(p0.lerp(p, u).lerp(p.lerp(p2, u), u))
+			raw.append(p0.bezier_interpolate(h0, h2, p2, float(k) / float(FILLET_STEPS)))
 	raw.append(corners[corners.size() - 1])
 	return from_points(raw)
 

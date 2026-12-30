@@ -118,6 +118,19 @@ static func hold_ring(person: Node3D) -> void:
 	_bone(m, HumanModel.THIGH_R, 14.0, 0.0, 4.0)
 
 
+## Points straight ahead with one arm (the man in the train who shows where the suspect ran).
+static func point(person: Node3D) -> void:
+	var m: HumanModel = _take(person)
+	if m == null:
+		return
+	_reset(m)
+	_bone(m, HumanModel.ARM_R, 88.0, 0.0, 6.0)
+	_bone(m, HumanModel.FOREARM_R, 4.0, 0.0, 0.0)
+	_bone(m, HumanModel.ARM_L, 4.0, 0.0, -9.0)
+	_bone(m, HumanModel.THIGH_L, 3.0, 0.0, -5.0)
+	_bone(m, HumanModel.THIGH_R, -3.0, 0.0, 5.0)
+
+
 ## Climbing a ladder: hands and feet alternate, [param t] = rungs climbed.
 static func climb(person: Node3D, t: float) -> void:
 	var m: HumanModel = _take(person)

@@ -55,7 +55,63 @@ static func build(root: Node3D, id: String, _args: PackedStringArray) -> Node3D:
 			root.add_child(marker)
 			marker.global_position = Vector3(line.track.sample(focus))
 			return marker
+	if id.begins_with("metro"):
+		return _metro(root, id)
 	return null
+
+
+## Red line in its real place: metro_market, metro_street_4, metro_portal, metro_square, metro_tunnel, metro_room,
+## metro_curve; "_train" puts a train there. Camera values are relative to the middle of the platform / the point.
+static func _metro(root: Node3D, id: String) -> Node3D:
+	_ground(root)
+	var ground: Node3D = root.get_child(root.get_child_count() - 1) as Node3D
+	var line: MetroLine = MetroLine.new()
+	line.force_service = true
+	root.add_child(line)
+	line.set_physics_process(false)
+	var at: Vector3 = Vector3.ZERO
+	var station: StringName = &""
+	match id.trim_suffix("_train"):
+		"metro_market":
+			station = MetroPlan.MARKET
+		"metro_street_4":
+			station = MetroPlan.STREET_4
+			var deck: Node3D = ElevatedTrainBuilder.build(240.0, false, 0.0, "Deck")
+			root.add_child(deck)
+			deck.global_position = Vector3(1300.0, 0.0, 1753.0)
+		"metro_square":
+			station = MetroPlan.CENTRAL_SQUARE
+		"metro_portal":
+			at = Vector3(1420.0, 0.0, 1515.0)
+		"metro_curve":
+			at = Vector3(480.0, 8.84, 1791.0)
+		"metro_tunnel":
+			at = Vector3(1560.0, -12.0, 540.0)
+		"metro_room":
+			at = Vector3(1560.0, -12.0, MetroPlan.SERVICE_ROOM_Z)
+	if station != &"":
+		at = MetroPlan.get_platform(station, 1).origin
+	ground.position = Vector3(at.x, 0.0, at.z)
+	if at.y < -1.0:
+		ground.visible = false
+	line.structure.update_view(at, true)
+	line.structure.set_process(false)
+	if id.ends_with("_train"):
+		var run: MetroRun = MetroRun.create(1, 1, 0.0)
+		if station != &"":
+			var k: int = run.profile.stations.find(station)
+			run.t = run.profile.arrive_s[k] + 8.0
+		else:
+			var s: float = MetroPlan.track(1).closest(at) - 14.0
+			while run.t < run.profile.total_s and run.profile.place(run.t) < s:
+				run.t += 0.25
+		line.runs.clear()
+		line.runs.append(run)
+		line.show_run(run)
+	var marker: Node3D = Node3D.new()
+	root.add_child(marker)
+	marker.global_position = at
+	return marker
 
 
 static func _ground(root: Node3D) -> void:

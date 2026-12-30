@@ -130,3 +130,7 @@ static func _middle(ring: PackedVector3Array) -> Vector3:
 	for p: Vector3 in ring:
 		center += p
 	return center / float(ring.size())
+
+
+func is_empty() -> bool:
+	return _order.is_empty()
