@@ -165,7 +165,8 @@ func play_first_aid_and_ambulance() -> void:
 	var rafi: Partner = arena.add_partner(PartnerProfile.RAFI, Vector3(-1.5, 0.05, 8.0))
 	var man: Suspect = arena.add_enemy({"archetype": &"gang_member", "hostile": false, "may_shoot": false, "armed": false, "position": Vector3(-6.0, 0.05, -4.0)})
 	var saved: Array[Node3D] = []
-	CombatBus.get_bus().life_saved.connect(func(who: Node3D) -> void: saved.append(who))
+	var on_saved: Callable = func(who: Node3D) -> void: saved.append(who)
+	CombatBus.get_bus().life_saved.connect(on_saved)
 	await _wait(0.5)
 	man.take_hit(500.0)
 	var injury: SevereInjury = man.make_severe()
@@ -173,6 +174,7 @@ func play_first_aid_and_ambulance() -> void:
 	var start: float = arena.time_s
 	while arena.time_s - start < 130.0 and man.mode != Suspect.Mode.IN_VEHICLE:
 		await get_tree().physics_frame
+	CombatBus.get_bus().life_saved.disconnect(on_saved)
 	_check(injury.is_stable, "first aid: Rafi did not help")
 	_check(saved.size() == 1 and saved[0] == man, "first aid: not saved")
 	_check(man.arrestable.is_arrested(), "first aid: not arrested in the hospital")
@@ -196,6 +198,166 @@ func play_player_is_helped_up() -> void:
 		await get_tree().physics_frame
 	_check(is_equal_approx(arena.player.health.health, DifficultyRules.rescue_health()), "helped up: health %d" % int(arena.player.health.health))
 	_close(arena, "player helped up", arena.time_s - start)
+
+
+## Two guards in the dark: from behind, crouched, F held. No shot, no alarm, both in cuffs.
+func play_silent_takedowns() -> void:
+	var arena: CombatArena = _arena()
+	var hour: float = TimeWeather.hour
+	TimeWeather.set_hour(1.0)
+	var alarms: Array[Node3D] = []
+	var on_alarm: Callable = func(who: Node3D) -> void: alarms.append(who)
+	CombatBus.get_bus().guard_alarmed.connect(on_alarm)
+	arena.player.loadout.grant_temporary(GearCatalog.HANDCUFFS)
+	for at: Vector3 in [Vector3(-2.0, 0.05, -3.0), Vector3(6.0, 0.05, -5.0)]:
+		arena.add_enemy({"archetype": &"boss_guard", "guard": true, "hostile": false, "yaw": 0.0, "position": at})
+	var bot: CombatBot = arena.add_bot()
+	bot.enabled = false
+	arena.player.global_position = Vector3(-4.0, 0.05, 3.0)
+	await _wait(0.4)
+	bot.tap(&"crouch")
+	await _wait(0.2)
+	var start: float = arena.time_s
+	for guard: Suspect in arena.enemies:
+		while arena.time_s - start < 70.0 and not guard.arrestable.is_arrested():
+			await get_tree().physics_frame
+			var to_him: Vector3 = guard.global_position - arena.player.global_position
+			# From behind: first to the point at his back.
+			var behind: Vector3 = guard.global_position - guard.get_facing() * 1.1 - arena.player.global_position
+			var way: Vector3 = to_him if behind.length() < 0.5 or to_him.length() < 1.3 else behind
+			arena.player.set_view(atan2(-way.x, -way.z), -0.1)
+			var close: bool = Vector2(to_him.x, to_him.z).length() < 1.25
+			bot.press(&"move_forward", not close)
+			bot.press(&"takedown_cuff", close)
+		bot.press(&"takedown_cuff", false)
+		await _wait(0.3)
+	CombatBus.get_bus().guard_alarmed.disconnect(on_alarm)
+	TimeWeather.set_hour(hour)
+	_check(arena.count_arrested() == 2, "silent: %d of 2 arrested" % arena.count_arrested())
+	_check(alarms.is_empty(), "silent: somebody raised the alarm")
+	_check(arena.shots.is_empty(), "silent: shots were fired")
+	_close(arena, "silent takedowns", arena.time_s - start)
+
+
+## Without one lethal round: a stun grenade among three armed men (chosen in the gear wheel, thrown with the real
+## button), then the taser and the cuffs.
+func play_stun_grenade_and_taser() -> void:
+	var arena: CombatArena = _arena()
+	arena.arm_player([GearCatalog.STUN, GearCatalog.TASER, GearCatalog.VEST_3, GearCatalog.HANDCUFFS] as Array[StringName])
+	arena.add_partner(PartnerProfile.RAFI, Vector3(-5.0, 0.05, 7.0)).combat.armed_override = false
+	arena.player.loadout.equip(GearCatalog.HANDS)
+	for i: int in 3:
+		arena.add_enemy({"archetype": &"gang_member", "position": Vector3(-1.5 + 1.5 * float(i), 0.05, -9.5), "hostile_range_m": 26.0, "morale": 85})
+	var wheel: GearWheel = GearWheel.new()
+	arena.add_child(wheel)
+	wheel.setup(arena.player)
+	var bot: CombatBot = arena.add_bot()
+	bot.enabled = false
+	await _wait(0.3)
+	bot.press(&"gear_wheel", true)
+	await _wait(0.4)
+	_check(wheel.is_open, "grenade: the wheel did not open")
+	wheel.point_at(GearCatalog.STUN)
+	bot.press(&"gear_wheel", false)
+	await _wait(0.4)
+	_check(arena.player.loadout.current == GearCatalog.STUN, "grenade: not in the hand")
+	bot.look_at_point(Vector3(0.0, 0.0, -8.6))
+	bot.press(&"fire", true)
+	await _wait(0.5)
+	bot.look_at_point(Vector3(0.0, 0.0, -8.6))
+	await _wait(0.1)
+	bot.press(&"fire", false)
+	await _wait(2.4)
+	var dazed: int = 0
+	for enemy: Suspect in arena.enemies:
+		dazed += 1 if enemy.combat.is_stunned() or PlayerGear.has_given_up(enemy) or enemy.mode == Suspect.Mode.FLEE_FOOT else 0
+	_check(dazed >= 2, "grenade: only %d of 3 were dazed" % dazed)
+	arena.player.loadout.equip(GearCatalog.TASER)
+	bot.taser_only = true
+	bot.uses_cover = false
+	bot.enabled = true
+	var seconds: float = await _fight(arena, 120.0)
+	_check(int(arena.shots.get("player", 0)) == 0, "grenade: he fired a real round")
+	_check(arena.count_arrested() >= 1, "grenade: nobody arrested")
+	for enemy: Suspect in arena.enemies:
+		_check(is_instance_valid(enemy) and enemy.health.health >= enemy.health.max_health, "grenade: %s is hurt" % enemy.suspect_id)
+	_close(arena, "stun grenade + taser", seconds)
+
+
+func _street(with_life: bool) -> CombatStreet:
+	var street: CombatStreet = CombatStreet.new()
+	street.name = "Street"
+	street.with_life = with_life
+	add_child(street)
+	return street
+
+
+## In the real game world: three armed men at a crossing, the officer with two armed partners, the HUD, the director,
+## the traffic and the passers-by, who run.
+func play_world_street_fight() -> void:
+	var arena: CombatStreet = _street(true)
+	await _wait(1.0)
+	arena.arm_player([GearCatalog.PISTOL, GearCatalog.VEST_2, GearCatalog.HANDCUFFS] as Array[StringName])
+	arena.add_partner(PartnerProfile.RAFI, CombatStreet.SPOT + Vector3(-2.5, 0.0, 1.5))
+	arena.add_partner(PartnerProfile.MEIR, CombatStreet.SPOT + Vector3(2.5, 0.0, 1.5))
+	for i: int in 3:
+		arena.add_enemy({"archetype": &"boss_guard", "position": CombatStreet.SPOT + Vector3(-5.0 + 5.0 * float(i), 0.0, -25.0 - 2.0 * float(i % 2))})
+	var bot: CombatBot = arena.add_bot()
+	bot.uses_cover = false
+	var seconds: float = await _fight(arena, 200.0)
+	_check(arena.is_over(), "street fight: it never ended")
+	_check(arena.count_arrested() + _escaped(arena) == 3, "street fight: %d arrested, %d away" % [arena.count_arrested(), _escaped(arena)])
+	_close(arena, "street fight (world)", seconds)
+
+
+## In the real game world, alone and shot down: the ambulance, Dr. Levi, the fee, four hours later at the station door.
+func play_world_alone_to_hospital() -> void:
+	var arena: CombatStreet = _street(false)
+	await _wait(0.6)
+	EconomySystem.add_income(EconomySystem.WALLET_PERSONAL, 500, &"test")
+	var money: int = EconomySystem.personal_funds
+	var hour: float = TimeWeather.hour
+	arena.player.take_shot(500.0, null)
+	var hospital: HospitalFlow = arena.get_director().hospital
+	var start: float = arena.time_s
+	while arena.time_s - start < 30.0 and hospital.step != HospitalFlow.Step.HOSPITAL:
+		await get_tree().physics_frame
+	_check(hospital.step == HospitalFlow.Step.HOSPITAL, "hospital: nobody came")
+	_check(EconomySystem.personal_funds == money - 300, "hospital: the fee was %d" % (money - EconomySystem.personal_funds))
+	await _wait(4.0)
+	hospital._patrol.pressed.emit()
+	await _wait(2.0)
+	_check(not arena.player.health.is_wounded and arena.player.input_enabled, "hospital: he does not stand again")
+	_check(absf(fposmod(TimeWeather.hour - hour, 24.0) - 4.0) < 0.4, "hospital: %.1f hours passed" % fposmod(TimeWeather.hour - hour, 24.0))
+	var door: Vector3 = arena.world.get_location(&"loc_station_door").origin
+	_check(arena.player.global_position.distance_to(door) < 3.0, "hospital: he is not at the station door")
+	_close(arena, "alone to the hospital", arena.time_s - start)
+
+
+## In the real game world: a badly hurt man, the officer gives first aid with the real key (E held four seconds), the
+## ambulance drives through the streets.
+func play_world_first_aid_by_hand() -> void:
+	var arena: CombatStreet = _street(false)
+	await _wait(0.6)
+	var man: Suspect = arena.add_enemy({"archetype": &"gang_member", "hostile": false, "armed": false, "may_shoot": false,
+			"position": CombatStreet.SPOT + Vector3(0.0, 0.0, -1.2)})
+	await _wait(0.4)
+	man.take_hit(500.0)
+	var injury: SevereInjury = man.make_severe()
+	await _wait(0.4)
+	var bot: CombatBot = arena.add_bot()
+	bot.enabled = false
+	arena.player.set_facing_yaw(0.0)
+	bot.press(&"interact", true)
+	await _wait(4.6)
+	bot.press(&"interact", false)
+	_check(injury.is_stable, "by hand: four seconds of E did not help")
+	var start: float = arena.time_s
+	while arena.time_s - start < 120.0 and man.mode != Suspect.Mode.IN_VEHICLE:
+		await get_tree().physics_frame
+	_check(man.arrestable.is_arrested(), "by hand: not arrested in the hospital")
+	_check(arena.get_director().score_log.any(func(entry: Array) -> bool: return entry[0] == &"life_saved"), "by hand: the saved life was not counted")
+	_close(arena, "first aid by hand", arena.time_s - start)
 
 
 func _wait(seconds: float) -> void:

@@ -19,6 +19,10 @@ var blocked: Dictionary = {}
 var ambulances: Array[Ambulance] = []
 ## < 0 = the real 40-75 s.
 var ambulance_s: float = -1.0
+## False where the CombatDirector of the game world does it.
+var sends_ambulances: bool = true
+## Where actors are added.
+var actors_root: Node = self
 var log_lines: Array[String] = []
 var time_s: float = 0.0
 
@@ -26,6 +30,12 @@ var time_s: float = 0.0
 func _ready() -> void:
 	CombatState.reset()
 	CombatGroup.reset_all()
+	build_place()
+	_listen()
+
+
+## The yard and the officer (CombatStreet uses the real game world instead).
+func build_place() -> void:
 	AIPlayground.make_ground(self, SIZE_M)
 	# The yard: low crates and walls on both sides, a tall container, a car across the middle.
 	AIPlayground.make_box(self, Vector3(0.0, 0.0, 6.0), Vector3(2.4, 1.05, 0.8))
@@ -46,6 +56,9 @@ func _ready() -> void:
 	player.capture_mouse = false
 	player.make_camera_current = true
 	player.loadout.auto_save = false
+
+
+func _listen() -> void:
 	var bus: CombatBus = CombatBus.get_bus()
 	bus.shot_fired.connect(_on_shot)
 	bus.player_hit.connect(func(_a: float, _d: Vector3) -> void: hits_on_player += 1)
@@ -53,7 +66,8 @@ func _ready() -> void:
 	bus.fighter_surrendered.connect(func(suspect: Node3D) -> void: note("%s gives up" % (suspect as Suspect).suspect_id))
 	bus.ambulance_called.connect(func(at: Vector3) -> void:
 		note("ambulance called")
-		ambulances.append(Ambulance.send(self, at, null, ambulance_s)))
+		if sends_ambulances:
+			ambulances.append(Ambulance.send(self, at, null, ambulance_s)))
 	bus.ambulance_arrived.connect(func(_at: Vector3) -> void: note("ambulance arrived"))
 	bus.severe_injury_started.connect(func(suspect: Node3D) -> void: note("%s badly hurt" % (suspect as Suspect).suspect_id))
 	bus.first_aid_given.connect(func(_s: Node3D, by: Node3D) -> void: note("first aid by %s" % (by.name if by != null else "?")))
@@ -77,7 +91,7 @@ func arm_player(items: Array[StringName] = [GearCatalog.PISTOL, GearCatalog.TASE
 
 
 func add_partner(id: StringName, at: Vector3) -> Partner:
-	var partner: Partner = ActorFactory.spawn_partner(id, self, at)
+	var partner: Partner = ActorFactory.spawn_partner(id, actors_root, at)
 	partner.combat.armed_override = true
 	partners.append(partner)
 	return partner
@@ -87,7 +101,7 @@ func add_enemy(config: Dictionary) -> Suspect:
 	var full: Dictionary = {"armed": true, "may_shoot": true, "hostile": true, "hostile_range_m": 40.0, "yaw": PI,
 			"report_to_mission": false, "group": &"yard", "id": StringName("man_%d" % (enemies.size() + 1)), "look_seed": 20 + enemies.size()}
 	full.merge(config, true)
-	var enemy: Suspect = ActorFactory.spawn_suspect(full, self)
+	var enemy: Suspect = ActorFactory.spawn_suspect(full, actors_root)
 	enemy.arrested.connect(func(who: Suspect) -> void: note("%s arrested" % who.suspect_id))
 	enemy.shot_fired.connect(func(who: Suspect, _f: Vector3, _t: Vector3, hit: bool) -> void:
 		enemy_hits += 1 if hit else 0

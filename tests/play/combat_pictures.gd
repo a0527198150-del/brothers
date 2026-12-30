@@ -162,7 +162,7 @@ func shot_binoculars() -> void:
 func shot_photo() -> void:
 	await _go(SPOT, 0.0)
 	_give([GearCatalog.CAMERA])
-	var man: Suspect = _man(SPOT + Vector3(0.5, 0.0, -9.0), {"yaw": PI * 0.2, "look_seed": 8})
+	var man: Suspect = _man(SPOT + Vector3(0.5, 0.0, -9.0), {"yaw": PI * 1.12, "look_seed": 8})
 	await _frames(4)
 	_player().gear.toggle_camera()
 	for i: int in 6:
@@ -172,7 +172,7 @@ func shot_photo() -> void:
 	await _frames(12)
 	await _save("photo_view")
 	_player().gear.take_photo()
-	await _frames(40)
+	await _frames(9)
 	await _save("photo_taken")
 	_player().gear.set_view(PlayerGear.View.NONE)
 	await _clear_people()
@@ -282,3 +282,26 @@ func _armory() -> ArmoryScreen:
 		if node is ArmoryScreen:
 			return node as ArmoryScreen
 	return null
+
+
+## How many draw calls the combat HUD costs: the same view with it and without it.
+func shot_calls() -> void:
+	await _go(SPOT, 0.0)
+	_give([GearCatalog.PISTOL, GearCatalog.VEST_2])
+	_player().loadout.equip(GearCatalog.PISTOL)
+	_player().gear.set_aiming(true)
+	var layers: Array[CanvasLayer] = []
+	for node: Node in world.hud_root.get_children():
+		if node is CombatHud or node is GearWheel:
+			layers.append(node as CanvasLayer)
+	for shown: bool in [true, false, true, false]:
+		for layer: CanvasLayer in layers:
+			layer.visible = shown
+		await _frames(6)
+		print("combat HUD %s: %d draw calls" % ["on" if shown else "off", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)])
+	for layer: CanvasLayer in layers:
+		layer.visible = true
+	_wheel().open()
+	await _frames(6)
+	print("wheel open: %d draw calls" % RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
+	_wheel().close(false)

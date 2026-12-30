@@ -256,7 +256,7 @@ func _locker_entries() -> Array[Dictionary]:
 			else:
 				entry["status"] = "$" + _thousands(row.price)
 				if repeatable:
-					entry["status"] = "×%d    $%s" % [loadout.get_uses(id), _thousands(row.price)]
+					entry["status"] = "\u200E×%d    $%s" % [loadout.get_uses(id), _thousands(row.price)]
 				entry["color"] = AMBER if reason == &"" else Color(0.9, 0.5, 0.42)
 				entry["action"] = &"buy"
 		if _confirm_id == id:
@@ -270,7 +270,7 @@ func _boot_entries() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for part: StringName in TrunkStock.PARTS:
 		var count: int = stock.get_count(part)
-		out.append({"id": part, "icon": TrunkStock.ICONS[part], "name_key": TrunkStock.NAME_KEYS[part], "status": "×%d" % count,
+		out.append({"id": part, "icon": TrunkStock.ICONS[part], "name_key": TrunkStock.NAME_KEYS[part], "status": "\u200E×%d" % count,
 				"color": GREEN if count > 0 else DIM, "action": &"stock", "locked": count <= 0, "worn": false})
 	# The long guns: one rides in the boot while another is in his hands.
 	for id: StringName in [GearCatalog.RUBBER_RIFLE, GearCatalog.SHOTGUN, GearCatalog.RIFLE, GearCatalog.SHIELD, GearCatalog.RAM]:

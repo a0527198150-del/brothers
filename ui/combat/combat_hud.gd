@@ -230,12 +230,12 @@ func _refresh_view() -> void:
 	match gear.view_mode:
 		PlayerGear.View.BINOCULARS:
 			view_label.text = tr("COMBAT_HUD_DISTANCE").format({"meters": str(roundi(gear.aim_distance))}) if gear.aim_distance < 290.0 else ""
-			view_info.text = "×%s" % _short(gear.zoom)
+			view_info.text = "\u200E×%s" % _short(gear.zoom)
 			var plate: String = gear.read_plate()
 			if not plate.is_empty():
 				view_label.text += "    " + tr("COMBAT_HUD_PLATE").format({"plate": plate})
 		PlayerGear.View.CAMERA:
-			view_info.text = "×%s" % _short(gear.zoom)
+			view_info.text = "\u200E×%s" % _short(gear.zoom)
 			_live_s -= REFRESH_S
 			if _live_s <= 0.0:
 				_live_s = 0.25

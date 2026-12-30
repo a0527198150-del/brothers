@@ -12,6 +12,8 @@ var aims_low: bool = true
 var uses_cover: bool = true
 var may_shoot: bool = true
 var cuffs_at_end: bool = true
+## Runs up to them and uses the taser instead of firing from cover.
+var taser_only: bool = false
 var enabled: bool = true
 
 var _state_s: float = 0.0
@@ -56,7 +58,9 @@ func tap(action: StringName) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if not enabled or player.health.is_wounded:
+	if not enabled:
+		return
+	if player.health.is_wounded:
 		release_all()
 		return
 	if RadioSystem.has_active_request():
@@ -69,8 +73,9 @@ func _physics_process(delta: float) -> void:
 		return
 	_cuff_target = null
 	press(&"takedown_cuff", false)
-	press(&"move_forward", false)
-	press(&"sprint", false)
+	var chases: bool = taser_only and target.global_position.distance_to(player.global_position) > 5.5
+	press(&"move_forward", chases)
+	press(&"sprint", chases)
 	look_at_point(target.global_position + Vector3.UP * (0.5 if aims_low else AIM_AT_M))
 	_asked_cover_s -= delta
 	if uses_cover and not player.in_cover and _asked_cover_s <= 0.0:
@@ -87,6 +92,9 @@ func _physics_process(delta: float) -> void:
 		_rest_s -= delta
 		press(&"aim", false)
 		_aim_s = 0.0
+		return
+	if chases:
+		press(&"aim", false)
 		return
 	press(&"aim", true)
 	_aim_s += delta
