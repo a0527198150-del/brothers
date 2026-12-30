@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GearItemData" format=3]
+
+[ext_resource type="Script" path="res://data/weapons/gear_item_data.gd" id="1_gear"]
+
+[resource]
+script = ExtResource("1_gear")
+item_id = &"binoculars"
+name_key = "SHOP_BINOCULARS"
+kind = &"observe"
+model_id = &"binoculars"
+zoom_min = 3.0
+zoom_max = 12.0
+range_m = 150.0

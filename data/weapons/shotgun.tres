@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="GearItemData" format=3]
+
+[ext_resource type="Script" path="res://data/weapons/gear_item_data.gd" id="1_gear"]
+
+[resource]
+script = ExtResource("1_gear")
+item_id = &"shotgun"
+name_key = "SHOP_SHOTGUN"
+kind = &"firearm"
+slot = &"hand"
+wheel_order = 9
+non_lethal = false
+model_id = &"shotgun"
+visible_weapon = true
+modes = Array[StringName]([&"shell", &"rubber"])
+magazine_size = 6
+rounds_max = 18
+ammo_item = &"shotgun_shells"
+ammo_pack = 6
+range_m = 12.0
+max_range_m = 35.0
+near_mult = 1.5
+far_mult = 0.3
+pellets = 8
+fire_interval_s = 0.95
+stun_s = 6.0
+suppression = 35.0
+aim_fov_deg = 48.0
+recoil_deg = 6.0
+recoil_recover_s = 0.45
+sway_mult = 1.15
+spread_deg = 2.4
+reload_round_s = 0.6
+noise_m = 140.0
+sound_fire = &"shotgun"
+sound_reload = &"shell_in"

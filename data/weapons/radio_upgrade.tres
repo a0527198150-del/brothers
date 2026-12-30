@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="GearItemData" format=3]
+
+[ext_resource type="Script" path="res://data/weapons/gear_item_data.gd" id="1_gear"]
+
+[resource]
+script = ExtResource("1_gear")
+item_id = &"radio_upgrade"
+name_key = "SHOP_RADIO_UPGRADE"
+kind = &"radio"
+range_m = 2000.0
+duration_s = 2.0

@@ -36,10 +36,17 @@ extends Resource
 @export var pitch_min_deg: float = -70.0
 @export var pitch_max_deg: float = 55.0
 @export var fov_deg: float = 70.0
+## Closer over the shoulder while aiming (partE §1.1).
+@export var aim_camera_distance: float = 1.45
+@export var aim_zoom_rate: float = 13.0
 @export_group("Cover")
 @export var cover_probe_distance: float = 1.6
 @export var cover_low_height: float = 1.3
 @export var cover_snap_rate: float = 12.0
+## Farthest wall edge he leans round, and farthest next cover C runs to (partE §1.4: 8 m).
+@export var cover_edge_reach: float = 1.4
+@export var next_cover_max_m: float = 8.0
+@export var cover_run_speed: float = 4.2
 @export_group("Interact")
 @export var interact_cone_dot: float = 0.25
 @export var target_scan_interval_s: float = 0.1

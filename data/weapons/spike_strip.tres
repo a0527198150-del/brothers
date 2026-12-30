@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="GearItemData" format=3]
+
+[ext_resource type="Script" path="res://data/weapons/gear_item_data.gd" id="1_gear"]
+
+[resource]
+script = ExtResource("1_gear")
+item_id = &"spike_strip"
+name_key = "SHOP_SPIKE_STRIP"
+kind = &"tool"
+wheel_order = 12
+model_id = &"spikes"
+uses_max = 2
+range_m = 2.5
+hold_s = 2.0
+fire_interval_s = 0.5
+aim_fov_deg = 66.0
+noise_m = 10.0
+sound_fire = &"spikes"
