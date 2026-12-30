@@ -29,6 +29,7 @@ var talk: Interactable = null
 var follow_target: Node3D = null
 var follow_gap_m: float = 1.6
 
+var _trail: FollowTrail = FollowTrail.new()
 var _goal: Vector3 = Vector3.INF
 var _speed: float = 1.5
 var _yaw: float = 0.0
@@ -82,6 +83,7 @@ func walk_to(point: Vector3, speed: float = -1.0) -> void:
 ## Walks behind [param target] at [param gap] metres until told otherwise (a lost boy with the officer).
 func follow(target: Node3D, gap: float = 1.6, speed: float = 2.4) -> void:
 	follow_target = target
+	_trail.clear()
 	follow_gap_m = gap
 	_speed = speed
 	_goal = Vector3.INF
@@ -147,8 +149,7 @@ func step(delta: float) -> void:
 			follow_target = null
 		elif _flat(follow_target.global_position) > follow_gap_m:
 			goal = follow_target.global_position
-			if steering.waypoints.is_empty() or steering.waypoints[steering.waypoints.size() - 1].distance_to(goal) > 1.2:
-				steering.set_goal(self, goal)
+			steering.waypoints = _trail.get_way(self, goal, delta, [get_rid()])
 		elif follow_target.visible:
 			face(follow_target.global_position)
 	var wanted: Vector3 = Vector3.ZERO

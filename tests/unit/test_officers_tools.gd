@@ -305,3 +305,33 @@ func test_people_walk_over_a_kerb() -> void:
 		body.queue_free()
 	root.queue_free()
 	await get_tree().process_frame
+
+
+## Behind a corner he goes the way the leader went, on open ground straight to him.
+func test_trail_leads_round_the_corner() -> void:
+	var root: Node3D = Node3D.new()
+	add_child(root)
+	var wall: StaticBody3D = StaticBody3D.new()
+	var shape: CollisionShape3D = CollisionShape3D.new()
+	shape.shape = BoxShape3D.new()
+	(shape.shape as BoxShape3D).size = Vector3(20.0, 3.0, 0.5)
+	wall.add_child(shape)
+	root.add_child(wall)
+	wall.global_position = Vector3(6010.0, 1.5, 6005.0)
+	var boy: Node3D = Node3D.new()
+	root.add_child(boy)
+	boy.global_position = Vector3(6004.0, 0.0, 6003.0)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var trail: FollowTrail = FollowTrail.new()
+	var way: Array[Vector3] = []
+	# The leader walks west past the end of the wall, then round it.
+	for i: int in 24:
+		var at: Vector3 = Vector3(6004.0 - 0.6 * float(i), 0.0, 6003.0) if i < 10 else (Vector3(5998.0, 0.0, 6003.0 + 0.6 * float(i - 9)) if i < 18 else Vector3(5998.0 + 1.5 * float(i - 17), 0.0, 6008.4))
+		way = trail.get_way(boy, at, 1.0)
+		if i < 9:
+			assert_eq(way.size(), 1, "straight to him")
+	assert_true(way.size() > 4, "along his steps (%d)" % way.size())
+	assert_true(way.any(func(p: Vector3) -> bool: return p.x < 5999.0 and p.z > 6003.5 and p.z < 6007.0), "past the end of the wall")
+	root.queue_free()
+	await get_tree().process_frame

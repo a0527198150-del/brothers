@@ -54,6 +54,7 @@ const COMMAND_OFFICER_DOWN: StringName = &"officer_down"
 const GRAVITY: float = 9.8
 const TURN_RATE: float = 8.0
 const CAPSULE_RADIUS: float = 0.32
+const TRAIL_FROM_M: float = 4.0
 const FOLLOW_BACK_M: float = 2.2
 const FOLLOW_SIDE_M: float = 1.6
 const FOLLOW_SLACK_M: float = 1.2
@@ -105,6 +106,7 @@ var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 ## Current order and its data.
 var order: StringName = ORDER_FOLLOW
+var _trail: FollowTrail = FollowTrail.new()
 var order_position: Vector3 = Vector3.ZERO
 var order_target: Node3D = null
 var order_done: bool = false
@@ -382,7 +384,15 @@ func _act_follow(_bb: BTBlackboard, delta: float) -> int:
 		_stop()
 		_face(facing)
 		return BTNode.Status.RUNNING
-	var speed: float = profile.run_speed if _flat_distance(player.global_position, global_position) > FOLLOW_RUN_M else profile.walk_speed * 1.4
+	var behind: float = _flat_distance(player.global_position, global_position)
+	var speed: float = profile.run_speed if behind > FOLLOW_RUN_M else profile.walk_speed * 1.4
+	var way: Array[Vector3] = _trail.get_way(self, player.global_position, delta, [get_rid()])
+	if way.size() > 1 and behind > TRAIL_FROM_M:
+		# A wall between them: after him the way he went.
+		steering.waypoints = way
+		_desired_velocity = steering.desired_velocity(self, speed, delta, [get_rid()])
+		_face(_desired_velocity)
+		return BTNode.Status.RUNNING
 	_walk_to(slot, speed, delta, true)
 	return BTNode.Status.RUNNING
 
