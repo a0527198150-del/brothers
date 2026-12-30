@@ -101,7 +101,7 @@ xvfb-run -a godot --path . --rendering-driver opengl3 res://tests/play/station_w
 - Play-throughs with key events (6 passed): handcuffs -> desk -> cell -> prosecutor; evidence -> warrant; a week of income and costs;
   a purchase at the counter; all 17 tabs; a sprint until he only jogs.
 - Every terminal and screen opened and closed with E / Esc and with the pad (`test_station_world`); a real chunk at five crime levels.
-- Scratch merge with w/cars: `test_fleet_bridge` (buy, fit, dent, repair on the real car) and the station tests passed.
+- Scratch merge with w/cars: whole suite 572 passed, 0 failed, with `test_fleet_bridge` on the real cars (buy, fit, dent, repair).
 - Every screen, tab and the streets at 85 / 40 / 15 / 0, day and night, looked at in pictures: `docs/screenshots/station_mgmt_*.png`.
 
 ## Limits
