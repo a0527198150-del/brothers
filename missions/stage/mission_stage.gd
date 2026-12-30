@@ -878,6 +878,9 @@ func _on_step_started(_mission_id: StringName, _index: int, _hint: String) -> vo
 	var step: MissionStep = MissionManager.get_current_step()
 	_step_started_s = 0.0
 	_talking_to = &""
+	if scenes.is_playing():
+		# The story jumped out of a cut-scene.
+		scenes.stop()
 	_update_cast()
 	_refresh_targets()
 	for id: StringName in _behaviours.keys():

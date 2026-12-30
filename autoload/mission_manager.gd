@@ -66,6 +66,7 @@ const SAVE_STATE_VERSION: int = 2
 ## Jump target of a step that ends the mission.
 const STEP_END: StringName = &"end"
 ## GameState flags of evidence and case strength: evidence_<id> = true, case_<boss> = points.
+const WEATHER_IDS: Array[StringName] = [&"clear", &"cloudy", &"rain", &"fog", &"storm"]
 const EVIDENCE_FLAG_PREFIX: String = "evidence_"
 const CASE_FLAG_PREFIX: String = "case_"
 ## GameState flag with the flags that come true on a later day: { flag: day }.
@@ -180,6 +181,7 @@ var _objective_position: Variant = null
 var _choice_callback: Callable = Callable()
 var _replay_snapshot: Dictionary = {}
 var _is_restoring: bool = false
+var _holds_weather: bool = false
 ## Next step chosen by the answer of a choice step.
 var _pending_next: StringName = &""
 
@@ -212,6 +214,7 @@ func reset() -> void:
 	if settings == null:
 		_load_settings()
 	_stop_runner()
+	_release_weather()
 	active_mission_id = &""
 	step_index = 0
 	completed_missions.clear()
@@ -604,6 +607,16 @@ func _apply_start_clock(data: MissionData) -> void:
 func apply_weather(weather_id: StringName) -> void:
 	TimeWeather.set_fog(weather_id == &"fog" or weather_id == &"storm")
 	TimeWeather.set_rain(weather_id == &"rain" or weather_id == &"storm")
+	# The weather states of the whole city (clouds, storm) when that build has them: held until the mission is over.
+	if TimeWeather.has_method(&"hold_weather"):
+		TimeWeather.call(&"hold_weather", maxi(WEATHER_IDS.find(weather_id), 0))
+		_holds_weather = true
+
+
+func _release_weather() -> void:
+	if _holds_weather and TimeWeather.has_method(&"release_weather"):
+		TimeWeather.call(&"release_weather")
+	_holds_weather = false
 
 
 ## Starts the running (or failed) mission from the beginning.
@@ -623,6 +636,7 @@ func abandon_mission() -> void:
 	var left_id: StringName = active_mission_id
 	_stop_runner()
 	_clear_choice()
+	_release_weather()
 	state = STATE_IDLE
 	active_mission_id = &""
 	active_data = null
@@ -809,6 +823,7 @@ func _complete_mandatory_for_step(index: int) -> void:
 
 func _finish_mission() -> void:
 	_stop_runner()
+	_release_weather()
 	mission_finishing.emit(active_mission_id)
 	for objective: MissionObjective in active_data.get_optional_objectives():
 		var entry: Dictionary = objective_state[objective.id] as Dictionary

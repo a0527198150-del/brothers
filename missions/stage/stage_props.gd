@@ -10,6 +10,7 @@ const WOOD_DARK: Color = Color(0.34, 0.23, 0.14)
 const STEEL: Color = Color(0.42, 0.45, 0.48)
 const STEEL_DARK: Color = Color(0.2, 0.22, 0.24)
 const BLACK: Color = Color(0.07, 0.07, 0.08)
+const RUBBER: Color = Color(0.018, 0.018, 0.02)
 const PAPER: Color = Color(0.92, 0.9, 0.84)
 const CARD: Color = Color(0.66, 0.5, 0.33)
 const NAVY: Color = Color(0.11, 0.17, 0.32)
@@ -249,23 +250,36 @@ const MODELS: Dictionary = {
 		["box", Vector3(0.3, 0.3, 0.3), Vector3(0.7, 0.15, 1.3), Vector3.ZERO, WOOD_DARK],
 		["box", Vector3(0.3, 0.3, 0.3), Vector3(-0.7, 0.15, -1.3), Vector3.ZERO, WOOD_DARK],
 		["cyl", Vector3(0.62, 0.2, 0.62), Vector3(0.75, 0.33, -1.35), Vector3(0, 0, 90), BLACK]],
-	# Front to -Z (like everything), on its stand.
-	&"motorbike": [["cyl", Vector3(0.62, 0.13, 0.62), Vector3(0, 0.31, -0.68), Vector3(0, 0, 86), BLACK],
-		["cyl", Vector3(0.36, 0.14, 0.36), Vector3(0, 0.31, -0.68), Vector3(0, 0, 86), STEEL],
-		["cyl", Vector3(0.62, 0.16, 0.62), Vector3(0, 0.31, 0.66), Vector3(0, 0, 86), BLACK],
-		["cyl", Vector3(0.34, 0.17, 0.34), Vector3(0, 0.31, 0.66), Vector3(0, 0, 86), STEEL],
-		["box", Vector3(0.24, 0.34, 0.46), Vector3(0, 0.45, 0.0), Vector3.ZERO, STEEL_DARK],
-		["ball", Vector3(0.17, 0.15, 0.29), Vector3(0, 0.8, -0.16), Vector3.ZERO, Color(0.28, 0.35, 0.16)],
-		["box", Vector3(0.24, 0.09, 0.62), Vector3(0, 0.79, 0.4), Vector3(-5, 0, 0), BLACK],
-		["box", Vector3(0.05, 0.72, 0.05), Vector3(0.09, 0.62, -0.56), Vector3(22, 0, 0), STEEL],
-		["box", Vector3(0.05, 0.72, 0.05), Vector3(-0.09, 0.62, -0.56), Vector3(22, 0, 0), STEEL],
-		["box", Vector3(0.68, 0.035, 0.035), Vector3(0, 1.0, -0.4), Vector3.ZERO, BLACK],
-		["ball", Vector3(0.1, 0.1, 0.09), Vector3(0, 0.86, -0.6), Vector3.ZERO, Color(0.86, 0.86, 0.78)],
-		["cyl", Vector3(0.08, 0.7, 0.08), Vector3(0.15, 0.3, 0.42), Vector3(90, 0, 0), STEEL],
-		["box", Vector3(0.18, 0.02, 0.36), Vector3(0, 0.67, 0.78), Vector3(8, 0, 0), Color(0.28, 0.35, 0.16)],
-		["box", Vector3(0.03, 0.3, 0.03), Vector3(-0.17, 0.15, 0.1), Vector3(0, 0, -24), STEEL_DARK]],
-	&"tire_tracks": [["box", Vector3(0.22, 0.012, 5.0), Vector3(-0.72, 0.006, 0), Vector3.ZERO, Color(0.06, 0.06, 0.065)],
-		["box", Vector3(0.22, 0.012, 5.0), Vector3(0.72, 0.006, 0), Vector3(0, 2, 0), Color(0.06, 0.06, 0.065)]],
+	# On its stand. Models are built with their front to +Z.
+	&"motorbike": [["cyl", Vector3(0.62, 0.13, 0.62), Vector3(0, 0.31, 0.68), Vector3(0, 0, 86), BLACK],
+		["cyl", Vector3(0.36, 0.14, 0.36), Vector3(0, 0.31, 0.68), Vector3(0, 0, 86), STEEL],
+		["cyl", Vector3(0.62, 0.16, 0.62), Vector3(0, 0.31, -0.66), Vector3(0, 0, 86), BLACK],
+		["cyl", Vector3(0.34, 0.17, 0.34), Vector3(0, 0.31, -0.66), Vector3(0, 0, 86), STEEL],
+		["box", Vector3(0.24, 0.34, 0.46), Vector3(0, 0.45, 0), Vector3.ZERO, STEEL_DARK],
+		["ball", Vector3(0.17, 0.15, 0.29), Vector3(0, 0.8, 0.16), Vector3.ZERO, Color(0.28, 0.35, 0.16)],
+		["box", Vector3(0.24, 0.09, 0.62), Vector3(0, 0.79, -0.4), Vector3(5, 0, 0), BLACK],
+		["box", Vector3(0.05, 0.72, 0.05), Vector3(0.09, 0.62, 0.56), Vector3(-22, 0, 0), STEEL],
+		["box", Vector3(0.05, 0.72, 0.05), Vector3(-0.09, 0.62, 0.56), Vector3(-22, 0, 0), STEEL],
+		["box", Vector3(0.68, 0.035, 0.035), Vector3(0, 1.0, 0.4), Vector3.ZERO, BLACK],
+		["ball", Vector3(0.1, 0.1, 0.09), Vector3(0, 0.86, 0.6), Vector3.ZERO, Color(0.86, 0.86, 0.78)],
+		["cyl", Vector3(0.08, 0.7, 0.08), Vector3(0.15, 0.3, -0.42), Vector3(-90, 0, 0), STEEL],
+		["box", Vector3(0.18, 0.02, 0.36), Vector3(0, 0.67, -0.78), Vector3(-8, 0, 0), Color(0.28, 0.35, 0.16)],
+		["box", Vector3(0.03, 0.3, 0.03), Vector3(-0.17, 0.15, -0.1), Vector3(0, 0, -24), STEEL_DARK]],
+	&"tire_tracks": [["box", Vector3(0.2, 0.006, 2.4), Vector3(-0.72, 0.006, 1.5), Vector3.ZERO, RUBBER],
+		["box", Vector3(0.18, 0.006, 1.6), Vector3(-0.7, 0.006, -0.9), Vector3(0, 3, 0), RUBBER],
+		["box", Vector3(0.16, 0.006, 0.9), Vector3(-0.62, 0.006, -2.3), Vector3(0, 7, 0), RUBBER],
+		["box", Vector3(0.2, 0.006, 2.0), Vector3(0.72, 0.006, 1.3), Vector3(0, 1, 0), RUBBER],
+		["box", Vector3(0.18, 0.006, 2.1), Vector3(0.75, 0.006, -0.95), Vector3(0, 3, 0), RUBBER],
+		["box", Vector3(0.15, 0.006, 0.8), Vector3(0.86, 0.006, -2.5), Vector3(0, 7, 0), RUBBER],
+		["cyl", Vector3(0.7, 0.004, 0.55), Vector3(-0.1, 0.004, 0.4), Vector3.ZERO, Color(0.035, 0.035, 0.04)]],
+	# Lies over the nose of a sedan (origin on the ground, middle of the car): the hood up on its rod, the engine bare.
+	&"open_hood": [["box", Vector3(1.24, 0.12, 0.95), Vector3(0, 0.84, 1.5), Vector3.ZERO, Color(0.035, 0.035, 0.04)],
+		["box", Vector3(0.5, 0.2, 0.5), Vector3(-0.08, 0.95, 1.5), Vector3.ZERO, STEEL_DARK],
+		["box", Vector3(0.42, 0.06, 0.18), Vector3(-0.08, 1.08, 1.5), Vector3.ZERO, STEEL],
+		["cyl", Vector3(0.26, 0.12, 0.26), Vector3(0.36, 0.97, 1.62), Vector3.ZERO, BLACK],
+		["box", Vector3(0.22, 0.17, 0.18), Vector3(-0.46, 0.96, 1.72), Vector3.ZERO, Color(0.12, 0.14, 0.2)],
+		["box", Vector3(1.3, 0.035, 1.02), Vector3(0, 1.36, 1.22), Vector3(-58, 0, 0), Color(0.4, 0.23, 0.14)],
+		["cyl", Vector3(0.018, 0.75, 0.018), Vector3(0.55, 1.2, 1.55), Vector3(14, 0, 0), STEEL]],
 	&"sticker": [["box", Vector3(0.22, 0.14, 0.006), Vector3(0, 0.07, 0), Vector3.ZERO, WHITE],
 		["box", Vector3(0.18, 0.02, 0.008), Vector3(0, 0.11, 0), Vector3.ZERO, RED],
 		["box", Vector3(0.14, 0.012, 0.008), Vector3(0, 0.07, 0), Vector3.ZERO, BLACK],
@@ -312,7 +326,8 @@ static func get_material() -> StandardMaterial3D:
 		_material = StandardMaterial3D.new()
 		_material.vertex_color_use_as_albedo = true
 		_material.vertex_color_is_srgb = true
-		_material.roughness = 0.75
+		_material.roughness = 0.88
+		_material.metallic_specular = 0.12
 	return _material
 
 

@@ -10,7 +10,7 @@ const STOLEN_BLUE: Color = Color(0.16, 0.24, 0.42)
 
 
 func define(b: MissionBuilder) -> MissionData:
-	b.in_district(SOUTH).reward(800, 700).arrest().hours(7.0, 19.0).no_intro().par(520.0)
+	b.in_district(SOUTH).reward(800, 700).arrest().hours(7.0, 19.0).no_intro().weather(&"cloudy").par(520.0)
 	b.evidence(&"black_notebook", &"snake", 12).landmarks([&"garage_st11"])
 	b.goal(&"arrive").goal(&"scene").goal(&"arrest").goal(&"chase").goal(&"notebook")
 	b.bonus(&"chassis").done_when(&"photographed", "chassis").kept_unless(&"chassis_scratched")
@@ -29,7 +29,7 @@ func define(b: MissionBuilder) -> MissionData:
 func places() -> Dictionary:
 	return {
 		# The board in the staff room.
-		&"player_room": at(&"loc_station_room_staff_room", Vector3(0.8, 0.0, -2.2), 0.0),
+		&"player_room": at(&"loc_station_room_staff_room", Vector3(-1.4, 0.0, -0.9), -20.0),
 		&"board": at(&"loc_station_room_staff_room", Vector3(-0.4, 0.0, -4.3), 180.0),
 		&"rafi_board": at(&"loc_station_room_staff_room", Vector3(-1.9, 0.0, -3.6), -40.0),
 		&"meir_board": at(&"loc_station_room_staff_room", Vector3(1.5, 0.0, -3.4), 30.0),
@@ -69,7 +69,8 @@ func cast() -> Array[CastEntry]:
 		partner(&"meir", &"meir_board").looks_at(&"board"),
 		kid(&"boy_1", &"boys", &"gang_kid").moved(Vector3(-0.8, 0.0, 0.0)).pose(&"work").from(&"arrive").to(&"tracks"),
 		kid(&"boy_2", &"boys", &"gang_kid").moved(Vector3(1.0, 0.0, 0.2)).pose(&"work").from(&"arrive").to(&"tracks"),
-		prop(&"wreck", &"wreck", &"car_wreck").colored(RUST),
+		vehicle(&"wreck", &"wreck", &"sedan").colored(RUST),
+		prop(&"wreck_nose", &"wreck", &"open_hood").solid(false),
 		use_point(&"wreck_hood", &"wreck_front", "MISSION_1_1_PROMPT_ENGINE"),
 		prop(&"tires", &"wreck", &"tires").moved(Vector3(2.4, 0.0, 1.4)),
 		prop(&"tracks_mark", &"tracks", &"tire_tracks").solid(false),

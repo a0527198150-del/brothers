@@ -48,3 +48,21 @@ func test_every_mission_has_its_own_script() -> void:
 	for id: StringName in [&"m_0_1", &"m_0_2", &"m_0_3", &"m_0_4", &"m_1_1", &"m_1_2", &"m_1_3"]:
 		assert_true(MissionManager.create_script_for(id) != null, "%s is a script" % id)
 		assert_true(MissionManager.create_script_for(id) != MissionManager.create_script_for(id), "a new instance per run")
+
+
+## The sample of the author's guide compiles and fits the vocabulary (its texts and lines do not exist, that is fine).
+func test_the_sample_of_the_guide_works() -> void:
+	var text: String = FileAccess.get_file_as_string("res://docs/build/MISSIONS.md")
+	if text.is_empty():
+		return
+	var from: int = text.find("```gdscript", text.find("## 2."))
+	var code: String = text.substr(from + 11, text.find("```", from + 11) - from - 11)
+	var file: GDScript = GDScript.new()
+	file.source_code = code
+	if not assert_eq(file.reload(), OK, "the sample compiles"):
+		return
+	var script: MissionScript = file.new() as MissionScript
+	script.id = &"m_1_4"
+	var data: MissionData = script.define(MissionBuilder.new(&"m_1_4", script))
+	for line: String in MissionLint.check_script(&"m_1_4", script, data):
+		assert_true(line.contains("no text for") or line.contains("no dialogue") or line.contains("nothing is said"), line)

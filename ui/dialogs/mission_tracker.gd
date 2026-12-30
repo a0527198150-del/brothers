@@ -7,6 +7,8 @@ extends CanvasLayer
 const TRACKER_WIDTH: float = 460.0
 const MARGIN: float = 24.0
 const TOAST_SECONDS: float = 3.0
+const PLATE_PAD: float = 12.0
+const PLATE_COLOR: Color = Color(0.03, 0.045, 0.08, 0.5)
 const COLOR_TITLE: Color = Color(0.98, 0.86, 0.55)
 const COLOR_TOAST: Color = Color(0.55, 0.9, 0.6)
 
@@ -21,16 +23,29 @@ var _toast_left_s: float = 0.0
 var _retry_button: Button = null
 
 
+var _plate: PanelContainer = null
+
+
 func _ready() -> void:
 	layer = 19
+	# A dark glass behind the lines: they have to be read over a sunny street too.
+	_plate = PanelContainer.new()
+	_plate.anchor_left = 0.0
+	_plate.anchor_right = 0.0
+	_plate.offset_left = MARGIN - PLATE_PAD
+	_plate.offset_right = MARGIN + TRACKER_WIDTH + PLATE_PAD
+	_plate.offset_top = 110.0 - PLATE_PAD
+	_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var glass: StyleBoxFlat = StyleBoxFlat.new()
+	glass.bg_color = PLATE_COLOR
+	glass.set_corner_radius_all(8)
+	glass.set_content_margin_all(PLATE_PAD)
+	_plate.add_theme_stylebox_override(&"panel", glass)
+	_plate.visible = false
+	add_child(_plate)
 	var box: VBoxContainer = VBoxContainer.new()
-	box.anchor_left = 0.0
-	box.anchor_right = 0.0
-	box.offset_left = MARGIN
-	box.offset_right = MARGIN + TRACKER_WIDTH
-	box.offset_top = 110.0
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(box)
+	_plate.add_child(box)
 	title_label = _label(Constants.UI_FONT_SIZE_SMALL, &"ui_bold", COLOR_TITLE)
 	hint_label = _label(22, &"ui_bold", Constants.UI_COLOR_TEXT)
 	toast_label = _label(Constants.UI_FONT_SIZE_SMALL, &"ui_bold", COLOR_TOAST)
@@ -64,6 +79,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	_plate.visible = not title_label.text.is_empty() or not hint_label.text.is_empty() or (toast_label.visible and not toast_label.text.is_empty())
 	if _toast_left_s > 0.0:
 		_toast_left_s -= delta
 		toast_label.visible = _toast_left_s > 0.0

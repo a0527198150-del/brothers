@@ -7,6 +7,7 @@ extends SceneTree
 ##   ... -- m_0_3~gear           saves at the start of the step "gear", loads into a new world and plays on from there
 ##   ... -- reloads             RELOADS (all plays them too)
 ##   --verbose                   every step the bot takes
+##   --from=chase --until=notebook   only a part: jumps to the first step, stops before the second (while you write)
 ##   --shots=/tmp/shots          a picture at every step (needs a screen: xvfb-run, no --headless)
 ##   --state                     the full world state when a mission hangs or fails
 ## Exit code 0 = all passed. A mission that hangs is reported with its step, the place of the player and what is on stage.
@@ -22,6 +23,8 @@ var _missions: Array[StringName] = []
 var _verbose: bool = false
 var _dump: bool = false
 var _shots_dir: String = ""
+var _from: StringName = &""
+var _until: StringName = &""
 var _passed: int = 0
 var _failed: Array[String] = []
 
@@ -58,6 +61,10 @@ func _read_args() -> void:
 		elif arg.begins_with("--shots="):
 			_shots_dir = arg.trim_prefix("--shots=")
 			DirAccess.make_dir_recursive_absolute(_shots_dir)
+		elif arg.begins_with("--from="):
+			_from = StringName(arg.trim_prefix("--from="))
+		elif arg.begins_with("--until="):
+			_until = StringName(arg.trim_prefix("--until="))
 		elif arg == "--verbose":
 			_verbose = true
 		elif arg == "--state":
@@ -119,11 +126,19 @@ func _play(full_name: StringName) -> void:
 		(stage.get("scenes") as Node).connect(&"shot_started", func(index: int) -> void:
 			await create_timer(SHOT_S).timeout
 			_picture(StringName("scene_%s_%d" % [str((root.get_node(^"MissionManager").call(&"get_current_step_id"))), index]), world, id))
+	var manager: Node = root.get_node(^"MissionManager")
+	if _from != &"":
+		manager.call(&"start_mission", id, true)
+		manager.call(&"jump_to_step", _from)
 	bot.call(&"play", id)
 	var ticks: int = 0
 	while bool(bot.get("is_playing")) and float(ticks) / float(Engine.physics_ticks_per_second) < LIMIT_S:
 		await physics_frame
 		ticks += 1
+		if _until != &"" and (manager.call(&"get_current_step_id") as StringName) == _until:
+			bot.call(&"stop")
+			manager.call(&"abandon_mission")
+			bot.set("report", {"ok": true, "step": _until, "reason": "", "seconds": 0.0, "helped": bot.get("helped")})
 	var report: Dictionary = bot.get("report") as Dictionary
 	if report.is_empty():
 		report = {"ok": false, "step": "?", "reason": "longer than %d s" % int(LIMIT_S), "seconds": LIMIT_S, "helped": 0}

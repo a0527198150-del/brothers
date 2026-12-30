@@ -23,10 +23,11 @@ func setup(owner_stage: MissionStage) -> void:
 	visible = false
 	anchor_left = 0.5
 	anchor_right = 0.5
+	# Over the lines of the radio.
 	anchor_top = 0.62
 	anchor_bottom = 0.62
 	grow_horizontal = Control.GROW_DIRECTION_BOTH
-	grow_vertical = Control.GROW_DIRECTION_BOTH
+	grow_vertical = Control.GROW_DIRECTION_BEGIN
 	custom_minimum_size = Vector2(WIDTH, 0.0)
 	var style: StyleBoxFlat = StyleBoxFlat.new()
 	style.bg_color = Color(0.05, 0.065, 0.1, 0.92)

@@ -262,8 +262,8 @@ MISSION_0_4_HINT_CRUISER,[E] היכנס לניידת הישנה
 MISSION_0_4_HINT_CALL,[Y] קבל את קריאת המוקד הראשונה
 MISSION_1_1_TITLE,המוסך הנטוש
 MISSION_1_1_PLACE,"המוסך הנטוש ברחוב 11, בקצה הרובע הדרומי ליד כביש הטבעת"
-MISSION_1_1_TIME,לילה
-MISSION_1_1_WEATHER,"לח, ערפל קל"
+MISSION_1_1_TIME,"יום, עד 19:00"
+MISSION_1_1_WEATHER,"לח, מעונן"
 MISSION_1_1_SOURCE,תושב מרחוב 11 מדווח על רעש של מכונות בלילה.
 MISSION_1_1_SUSPECTS,שלושה מבוגרים שמפרקים רכב גנוב. אחד מהם ינסה לברוח ברכב.
 MISSION_1_1_GEAR,"מצלמת ראיות, פנס, הניידת הישנה."
