@@ -65,6 +65,7 @@ var manual_step: bool = false
 var _desired_velocity: Vector3 = Vector3.ZERO
 var _facing_yaw: float = 0.0
 var _post: Vector3 = Vector3.ZERO
+var _runs_home: bool = false
 var _timer_s: float = 0.0
 var _run_target: Vector3 = Vector3.ZERO
 var _player_cache: Node3D = null
@@ -145,6 +146,10 @@ func think(delta: float) -> void:
 	_timer_s += delta
 	var officer: Node3D = _nearest_officer()
 	var officer_distance: float = _flat_distance(officer.global_position, global_position) if officer != null else INF
+	if (mode == Mode.HANG_AROUND or mode == Mode.RUN or mode == Mode.STOPPED) and CombatState.is_combat_near(global_position):
+		# Shots near by: he runs home at once and is not seen here again (partE §1.7).
+		_go_home()
+		_runs_home = true
 	match mode:
 		Mode.HANG_AROUND:
 			talk_point.enabled = false
@@ -192,7 +197,7 @@ func think(delta: float) -> void:
 			if _flat_distance(home_position, global_position) <= HOME_ARRIVE_M or _timer_s > HOME_GIVE_UP_S:
 				_arrive_home()
 				return
-			_desired_velocity = steering.desired_velocity(self, WALK_SPEED, delta, [get_rid()])
+			_desired_velocity = steering.desired_velocity(self, RUN_SPEED if _runs_home else WALK_SPEED, delta, [get_rid()])
 			_face(_desired_velocity)
 
 

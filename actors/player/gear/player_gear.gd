@@ -136,6 +136,9 @@ func attach_children() -> void:
 	loadout.note.connect(func(key: String) -> void: note.emit(key))
 	loadout.undercover_changed.connect(func(_on: bool) -> void: _refresh_rig())
 	loadout.weapons_allowed_changed.connect(func(_on: bool) -> void: _refresh_rig())
+	# The pools of effects and sounds are there before the first shot.
+	CombatFx.get_fx(player)
+	CombatAudio.get_pool(player)
 	_refresh_rig()
 
 

@@ -135,6 +135,9 @@ func _go_off() -> void:
 
 
 func _affect_suspects(at: Vector3) -> void:
+	# Smoke a suspect threw to get away does not scare his own friends.
+	if is_instance_valid(thrower) and thrower.is_in_group(&"suspects"):
+		return
 	for node: Node in get_tree().get_nodes_in_group(&"suspects"):
 		var suspect: Node3D = node as Node3D
 		if suspect == null or suspect.global_position.distance_to(at) > item.radius_m + 0.4:

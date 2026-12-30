@@ -44,6 +44,8 @@ var state: State = State.FREE
 ## Optional (AI suspects): decides the first shout instead of [member surrender_chance] / [member threat].
 ## func() -> bool, true = surrender. Empty = the old behaviour.
 var surrender_decider: Callable = Callable()
+## Badly hurt: first aid comes before the cuffs (SevereInjury).
+var needs_aid: bool = false
 ## Longer cuffing when the officer has no cuffs or ties left (2 = twice).
 var cuff_time_factor: float = 1.0
 ## Random source (tests may replace it with a seeded one).
@@ -126,7 +128,7 @@ func can_be_tackled() -> bool:
 
 ## True if an officer may start cuffing now: on the knees or on the ground (never a kid).
 func can_be_cuffed() -> bool:
-	if is_child:
+	if is_child or needs_aid:
 		return false
 	return state == State.KNEELING or state == State.DOWN
 

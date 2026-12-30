@@ -61,13 +61,14 @@ static func get_fx(node: Node) -> CombatFx:
 	if node == null or not node.is_inside_tree():
 		return null
 	if is_instance_valid(_current) and not _current.is_queued_for_deletion():
-		return _current
+		# Added to the tree at the end of the frame it was made in: nothing to draw with before that.
+		return _current if _current.is_inside_tree() else null
 	var fx: CombatFx = CombatFx.new()
 	_current = fx
 	fx.name = "CombatFx"
 	fx.add_to_group(GROUP)
 	node.get_tree().root.add_child.call_deferred(fx)
-	return fx
+	return null
 
 
 func _enter_tree() -> void:
@@ -348,6 +349,20 @@ static var _puff_texture: ImageTexture = null
 
 
 ## Soft round cloud with a ragged edge (also used by the smoke grenade).
+## Flash, tracer and the puff where it ended, for a shot of anybody who holds a gun in [param rig] (nothing headless).
+static func show_shot(node: Node3D, rig: GearRig, end: Vector3, trace: Dictionary, flash_size: float) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var fx: CombatFx = get_fx(node)
+	if fx == null:
+		return
+	var from: Vector3 = rig.get_muzzle()
+	fx.muzzle_flash(from, end - from, flash_size)
+	fx.tracer(from, end)
+	if not bool(trace["missed"]) and trace["person"] == null:
+		fx.impact(end, trace["normal"] as Vector3, trace["material"] as StringName)
+
+
 static func get_puff_texture() -> ImageTexture:
 	if _puff_texture != null:
 		return _puff_texture
