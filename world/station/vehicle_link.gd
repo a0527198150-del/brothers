@@ -75,7 +75,7 @@ func step() -> void:
 
 ## Puts the active vehicle's upgrades, paint, number and tones on the car in the world.
 func apply() -> void:
-	if not is_instance_valid(link.world):
+	if not is_inside_tree() or not is_instance_valid(link.world):
 		return
 	if bridge.connect_to(get_tree()):
 		bridge.sync()
