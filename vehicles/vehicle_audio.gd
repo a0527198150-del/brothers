@@ -18,6 +18,10 @@ const AIR_HORN_PATH: String = "res://audio/sfx/air_horn.wav"
 const SKID_PATH: String = "res://audio/sfx/tire_skid.wav"
 const DOOR_OPEN_PATH: String = "res://audio/sfx/car_door_open.wav"
 const DOOR_CLOSE_PATH: String = "res://audio/sfx/car_door_close.wav"
+const CRASH_PATH: String = "res://audio/sfx/car_crash.wav"
+const BURST_PATH: String = "res://audio/sfx/tire_burst.wav"
+const CRASH_UNIT_SIZE: float = 12.0
+const SHORT_HORN_S: float = 0.45
 const SILENT_DB: float = -80.0
 const ENGINE_UNIT_SIZE: float = 7.0
 const ENGINE_MAX_DISTANCE_M: float = 140.0
@@ -47,6 +51,10 @@ var _horn: AudioStreamPlayer3D = null
 var _air_horn: AudioStreamPlayer3D = null
 var _skid: AudioStreamPlayer3D = null
 var _door: AudioStreamPlayer3D = null
+var _crash: AudioStreamPlayer3D = null
+var _crash_stream: AudioStream = null
+var _burst_stream: AudioStream = null
+var _short_horn_s: float = 0.0
 var _door_open: AudioStream = null
 var _door_close: AudioStream = null
 var _skid_level: float = 0.0
@@ -71,6 +79,9 @@ func _ready() -> void:
 	_skid = _make_player(SKID_PATH, Constants.BUS_VEHICLES, SKID_UNIT_SIZE, SKID_MAX_DISTANCE_M)
 	_skid.volume_db = SILENT_DB
 	_door = _make_player("", Constants.BUS_VEHICLES, DOOR_UNIT_SIZE, ENGINE_MAX_DISTANCE_M)
+	_crash = _make_player("", Constants.BUS_VEHICLES, CRASH_UNIT_SIZE, HORN_MAX_DISTANCE_M)
+	_crash_stream = _load(CRASH_PATH)
+	_burst_stream = _load(BURST_PATH)
 	_door_open = _load(DOOR_OPEN_PATH)
 	_door_close = _load(DOOR_CLOSE_PATH)
 	set_engine_running(true)
@@ -170,6 +181,35 @@ func is_horn_playing() -> bool:
 
 func play_air_horn() -> void:
 	_play(_air_horn)
+
+
+## One short honk of an AI driver.
+func play_short_horn() -> void:
+	_play(_horn)
+	_short_horn_s = SHORT_HORN_S
+
+
+func _process(delta: float) -> void:
+	if _short_horn_s > 0.0:
+		_short_horn_s -= delta
+		if _short_horn_s <= 0.0:
+			_stop(_horn)
+
+
+## Crash sound; [param strength] 0..1.
+func play_crash(strength: float) -> void:
+	_crash.stream = _crash_stream
+	_crash.volume_db = linear_to_db(clampf(strength, 0.05, 1.0))
+	_crash.pitch_scale = lerpf(1.25, 0.85, clampf(strength, 0.0, 1.0))
+	_play(_crash)
+
+
+## A tyre goes.
+func play_tire_burst() -> void:
+	_crash.stream = _burst_stream
+	_crash.volume_db = 0.0
+	_crash.pitch_scale = 1.0
+	_play(_crash)
 
 
 ## Tire squeal level 0..1 and speed factor (pitch).

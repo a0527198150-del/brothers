@@ -192,7 +192,7 @@ func _open_vehicles() -> void:
 		"paint_b": WHITE, "price": &"motorcycle", "rank": 7, "repair": 6000}))
 	_add(&"civil_motorcycle", &"motorcycle", [2.2, 0.82, 1.72], [0.78, -0.76], 300.0, [7, 8, 2], _with(bike, {
 		"seats": PackedVector3Array([Vector3(0.0, 1.6, 0.0)]), "palette": BRIGHT, "traffic": [0.6, 1.5, 0.3, 0.3, 1, 0.4, 0.4], "repair": 3000}))
-	_add(&"dirt_bike", &"dirt_bike", [2.1, 0.8, 1.8], [0.74, -0.74], 220.0, [7, 9, 2], _with(bike, {
+	_add(&"dirt_bike", &"dirt_bike", [2.3, 0.8, 1.8], [0.74, -0.74], 220.0, [7, 9, 2], _with(bike, {
 		"group": &"criminal", "seats": PackedVector3Array([Vector3(0.0, 1.72, -0.04)]), "palette": [Color(0.65, 0.3, 0.02), Color(0.05, 0.3, 0.1)],
 		"offroad": 1.6, "wheel_w": 0.12, "repair": 2500, "pitch": 1.45}))
 	_add(&"bicycle", &"bicycle", [1.75, 0.6, 1.7], [0.54, -0.52], 95.0, [1, 8, 1], _with(bike, {

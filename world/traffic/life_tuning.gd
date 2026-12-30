@@ -22,8 +22,15 @@ extends Resource
 @export var obstacle_gap_m: float = 5.5
 @export var pedestrian_gap_m: float = 4.0
 ## Siren: cars this close to a police car with the siren on pull over to the right and stop.
-@export var siren_react_range_m: float = 45.0
-@export var siren_release_range_m: float = 60.0
+@export var siren_react_range_m: float = 80.0
+@export var siren_release_margin_m: float = 15.0
+## The hi-lo carries farther, the yelp clears the road faster (partD sirens).
+@export var siren_hilo_range_factor: float = 1.2
+@export var siren_yelp_factor: float = 1.3
+## Drivers need this long to notice; one in ten notices only when it is this close (or the air horn sounds).
+@export var siren_notice_s: float = 0.6
+@export var siren_unaware_chance: float = 0.1
+@export var siren_unaware_range_m: float = 12.0
 @export var pull_over_offset_m: float = 1.7
 @export var pull_over_rate_mps: float = 1.2
 ## Honk after being blocked this long by the player car (not with the siren on).
@@ -38,14 +45,16 @@ extends Resource
 ## Cars nearer than this get a kinematic collision body (CLAUDE.md §7.2: 60 m).
 @export var physics_radius_m: float = 60.0
 @export var camera_feed_interval_s: float = 0.2
-@export var taxi_chance: float = 0.25
+## Ordinary cars that still drive late at night, seconds at a bus stop, bus line per district.
+@export var night_civil_cars: int = 3
+@export var bus_stop_s: float = 15.0
+@export var bus_lines: Array[int] = [1, 2, 3, 4, 5, 6, 7]
+## Outside the rush hour cars farther than this leave the streets.
+@export var thin_out_distance_m: float = 140.0
 
 # --- criminal cars ---------------------------------------------------------------------------------
 @export var criminal_refresh_s: float = 2.0
-@export var criminal_speed_factor: float = 1.25
 @export var criminal_gap_factor: float = 0.6
-@export var criminal_red_run_chance_day: float = 0.15
-@export var criminal_red_run_chance_night: float = 0.3
 @export var criminal_wanted_plate_chance: float = 0.35
 ## Speeding = faster than the lane limit times this.
 @export var speeding_factor: float = 1.15

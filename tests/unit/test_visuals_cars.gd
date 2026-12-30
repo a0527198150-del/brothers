@@ -1,15 +1,9 @@
 extends TestCase
 ## VISUALS: rounded car shapes (CarShapeBuilder), the four traffic body types and the police car's look.
 
-const MAX_TRAFFIC_DRAW_CALLS: int = 6
-const TRAFFIC_IDS: Array[StringName] = [&"paint", &"glass", &"trim", &"chrome", &"head", &"tail"]
-const BODIES: Array[int] = [TrafficCar.Variant.SEDAN, TrafficCar.Variant.HATCHBACK, TrafficCar.Variant.VAN,
-		TrafficCar.Variant.PICKUP]
-## Triangle budgets (LOD 0): a traffic car of any body, and the police car (body + four wheels). Before the
-## VISUALS pass a traffic car had ~800 triangles; the rounded cars cost more up close and less far away (LODs).
-const MAX_TRAFFIC_TRIANGLES: int = 4000
-const MAX_POLICE_TRIANGLES: int = 8000
-const MIN_CAR_LODS: int = 2
+## Triangle budgets of one vehicle near (seen by the player up close, at most a few at a time) and far.
+const MAX_NEAR_TRIANGLES: int = 12500
+const MAX_FAR_TRIANGLES: int = 2600
 ## Outward normals: share of vertices whose normal points away from the part's centre.
 const MIN_OUTWARD_SHARE: float = 0.9
 
@@ -38,76 +32,36 @@ func test_rounded_extrusion_faces_out() -> void:
 	assert_true(t_aabb.size.y <= 0.68 + 0.001 and t_aabb.size.y > 0.6, "lathe radius kept: %.3f" % t_aabb.size.y)
 
 
-func test_traffic_body_types() -> void:
-	for body: int in BODIES:
-		var ids: Array[StringName] = []
-		var mesh: ArrayMesh = TrafficCar.build_body_mesh(body, false, ids)
-		assert_true(mesh.get_surface_count() <= MAX_TRAFFIC_DRAW_CALLS, "body %d: %d draw calls" % [body,
-				mesh.get_surface_count()])
-		for id: StringName in ids:
-			assert_true(TRAFFIC_IDS.has(id), "body %d: known material id %s" % [body, id])
-		var aabb: AABB = mesh.get_aabb()
-		assert_true(aabb.size.z > 3.8 and aabb.size.z < 5.4, "body %d length %.2f" % [body, aabb.size.z])
-		assert_true(aabb.size.x < 2.25, "body %d width %.2f" % [body, aabb.size.x])
-		if body == TrafficCar.Variant.VAN:
-			assert_true(aabb.end.y > 1.8, "the van is tall: %.2f" % aabb.end.y)
-		else:
-			assert_true(aabb.end.y < 1.7, "body %d height %.2f" % [body, aabb.end.y])
+func test_every_type_builds_within_its_budget() -> void:
+	for id: StringName in VehicleCatalog.IDS:
+		var spec: VehicleSpec = VehicleCatalog.get_spec(id)
+		assert_eq(spec.id, id, "spec of %s" % id)
+		assert_true(has_hebrew_letter(tr(spec.name_key)), "%s has a Hebrew name" % id)
+		var near: ArrayMesh = VehicleModel.get_mesh(spec, false)
+		var far: ArrayMesh = VehicleModel.get_mesh(spec, true)
+		assert_true(near.get_surface_count() <= 2, "%s near: %d draw calls" % [id, near.get_surface_count()])
+		assert_eq(far.get_surface_count(), 1, "%s far: one draw call" % id)
+		assert_true(_triangles(near) <= MAX_NEAR_TRIANGLES, "%s near %d triangles" % [id, _triangles(near)])
+		assert_true(_triangles(far) <= MAX_FAR_TRIANGLES, "%s far %d triangles" % [id, _triangles(far)])
+		var box: AABB = near.get_aabb()
+		assert_near(box.size.z, spec.length, maxf(spec.length * 0.12, 0.3), "%s length" % id)
+		assert_true(box.size.x >= spec.width * 0.75 and box.size.x <= spec.width * 1.35 + 0.1, "%s width %.2f" % [id, box.size.x])
+		assert_true(box.position.y > -0.05 and box.position.y < 0.12, "%s stands on the ground (%.2f)" % [id, box.position.y])
+		assert_true(spec.seat_count() >= 1 and spec.tuning != null and not spec.boxes.is_empty(), "%s is complete" % id)
+		for seat: Vector3 in spec.seats:
+			assert_true(absf(seat.x) < spec.width * 0.5 and absf(seat.z) < spec.length * 0.5 and seat.y < spec.height + 0.7, "%s seat inside" % id)
 
 
-func test_triangle_budget_and_lods() -> void:
-	for body: int in BODIES:
-		for taxi: bool in [false, true]:
-			if taxi and body != TrafficCar.Variant.SEDAN:
-				continue
-			var ids: Array[StringName] = []
-			var mesh: ArrayMesh = TrafficCar.build_body_mesh(body, taxi, ids)
-			var tris: int = _triangles(mesh)
-			assert_true(tris <= MAX_TRAFFIC_TRIANGLES, "body %d taxi %s: %d triangles" % [body, taxi, tris])
-			var paint: int = ids.find(&"paint")
-			var lods: Array = RenderingServer.mesh_get_surface(mesh.get_rid(), maxi(paint, 0)).get("lods", [])
-			assert_true(lods.size() >= MIN_CAR_LODS, "body %d: %d LODs on the paint" % [body, lods.size()])
-	var police_ids: Array[StringName] = []
-	var police: int = _triangles(PoliceCarBuilder.get_body_mesh(police_ids)) + 4 * _triangles(
-			PoliceCarBuilder.get_wheel_mesh())
-	assert_true(police <= MAX_POLICE_TRIANGLES, "police car %d triangles" % police)
-
-
-func test_body_choice() -> void:
-	assert_eq(TrafficCar.resolve_body(TrafficCar.Variant.TAXI, TrafficCar.BODY_AUTO, "Car001"),
-			TrafficCar.Variant.SEDAN, "a taxi is a sedan")
-	assert_eq(TrafficCar.resolve_body(TrafficCar.Variant.SEDAN, TrafficCar.Variant.VAN, "Car001"),
-			TrafficCar.Variant.VAN, "a fixed body wins")
-	assert_eq(TrafficCar.resolve_body(TrafficCar.Variant.PICKUP, TrafficCar.BODY_AUTO, "Car001"),
-			TrafficCar.Variant.PICKUP, "a body variant is its own body")
-	var seen: Dictionary = {}
-	for i: int in 60:
-		var name: String = "Car%03d" % i
-		var body: int = TrafficCar.resolve_body(TrafficCar.Variant.SEDAN, TrafficCar.BODY_AUTO, name)
-		assert_eq(body, TrafficCar.resolve_body(TrafficCar.Variant.SEDAN, TrafficCar.BODY_AUTO, name), "stable")
-		assert_true(BODIES.has(body), "auto body is a real body")
-		seen[body] = true
-	assert_eq(seen.size(), BODIES.size(), "a street of plain sedans shows every body type")
-
-
-func test_police_car_look() -> void:
-	var ids: Array[StringName] = []
-	var body: ArrayMesh = PoliceCarBuilder.get_body_mesh(ids)
-	var badge_index: int = ids.find(&"badge")
-	assert_true(badge_index >= 0, "badge surface")
-	if badge_index >= 0:
-		var arrays: Array = body.surface_get_arrays(badge_index)
-		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-		var behind: int = 0
-		for v: Vector3 in verts:
-			if v.z < PoliceCarBuilder.WHEEL_REAR_Z - 1.0:
-				behind += 1
-		assert_true(verts.size() >= 12, "three badges (two doors and the trunk)")
-		assert_true(behind >= 4, "one badge on the trunk")
-	var wheel: ArrayMesh = PoliceCarBuilder.get_wheel_mesh()
-	assert_eq(wheel.get_surface_count(), 2, "wheel = tire + hubcap")
-	var w_aabb: AABB = wheel.get_aabb()
-	assert_near(w_aabb.size.y, PoliceCarBuilder.WHEEL_REST_Y * 2.0, 0.02, "wheel diameter")
+func test_police_types_and_their_prices() -> void:
+	for id: StringName in VehicleCatalog.in_group(&"police"):
+		var spec: VehicleSpec = VehicleCatalog.get_spec(id)
+		if spec.price_item == &"":
+			continue
+		var item: ShopItemData = EconomySystem.get_item(spec.price_item)
+		assert_not_null(item, "%s is in the price table" % id)
+		if item != null:
+			assert_eq(spec.rank_required, item.rank_required, "%s rank" % id)
+	assert_eq(VehicleCatalog.get_spec(&"prisoner_van").prisoner_seats.size(), 6, "six prisoners in the van")
 
 
 func _triangles(mesh: ArrayMesh) -> int:

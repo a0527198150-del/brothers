@@ -63,7 +63,7 @@ func test_red_light_stop() -> void:
 	var light: TrafficLight = _make_light(2)  # all red
 	var tm: TrafficManager = _make(light)
 	var lane: TrafficManager.Lane = _east_approach(tm)
-	var car: TrafficManager.Car = tm.spawn_car(lane, 20.0)
+	var car: TrafficManager.Car = tm.spawn_car(lane, 20.0, false, &"sedan")
 	car.speed = 10.0
 	_run(tm, 25.0)
 	var stop_at: float = lane.stop_offset - lane.stop_margin
@@ -82,10 +82,10 @@ func test_following_distance() -> void:
 	var light: TrafficLight = _make_light(2)
 	var tm: TrafficManager = _make(light)
 	var lane: TrafficManager.Lane = _east_approach(tm)
-	var leader: TrafficManager.Car = tm.spawn_car(lane, 60.0)
+	var leader: TrafficManager.Car = tm.spawn_car(lane, 60.0, false, &"sedan")
 	leader.max_speed = 0.0
 	leader.speed = 0.0
-	var follower: TrafficManager.Car = tm.spawn_car(lane, 5.0)
+	var follower: TrafficManager.Car = tm.spawn_car(lane, 5.0, false, &"taxi")
 	follower.speed = 10.0
 	var min_gap: float = INF
 	for i: int in roundi(20.0 / DT):
@@ -105,10 +105,10 @@ func test_left_turn_yields_to_oncoming() -> void:
 	# The eastbound left turn is the third connector of lane 0.
 	var left: TrafficManager.Lane = east.next[2]
 	assert_true(left.yield_to.has(west), "left turn yields to the oncoming approach")
-	var turner: TrafficManager.Car = tm.spawn_car(east, east.length - 6.0)
+	var turner: TrafficManager.Car = tm.spawn_car(east, east.length - 6.0, false, &"sedan")
 	turner.next_lane = left
 	turner.speed = 0.0
-	var oncoming: TrafficManager.Car = tm.spawn_car(west, west.length - 25.0)
+	var oncoming: TrafficManager.Car = tm.spawn_car(west, west.length - 25.0, false, &"sedan")
 	oncoming.speed = 10.0
 	oncoming.max_speed = 10.0
 	tm.step(DT)
@@ -124,7 +124,8 @@ func test_siren_pull_over_and_player_block() -> void:
 	var police: FakePolice = FakePolice.new()
 	add_child(police)
 	tm.player = police
-	var car: TrafficManager.Car = tm.spawn_car(lane, 30.0)
+	var car: TrafficManager.Car = tm.spawn_car(lane, 30.0, false, &"sedan")
+	car.sleepy = false
 	car.speed = 8.0
 	police.global_position = car.node.position + Vector3(-20.0, 0.0, 0.0)
 	police.siren = true
@@ -137,7 +138,7 @@ func test_siren_pull_over_and_player_block() -> void:
 	_run(tm, 3.0)
 	assert_false(car.pulling_over, "car returns to its lane after the siren")
 	# The player car standing in front blocks the way: brake, then honk.
-	var car2: TrafficManager.Car = tm.spawn_car(tm.lanes[4], 10.0)
+	var car2: TrafficManager.Car = tm.spawn_car(tm.lanes[4], 10.0, false, &"sedan")
 	car2.speed = 6.0
 	var honks: Array[StringName] = []
 	tm.honked.connect(func(id: StringName) -> void: honks.append(id))
@@ -185,8 +186,10 @@ func test_criminal_cars_follow_target() -> void:
 	assert_eq(tm.get_criminal_count(), expected, "follows CrimeSystem (crime %.0f)" % crime)
 	for car: TrafficManager.Car in tm.cars:
 		if car.criminal:
-			assert_true(car.max_speed > car.lane.speed_limit, "criminal car drives faster")
-			assert_true(car.gap_m < tm.tuning.car_min_gap_m, "criminal car keeps a shorter gap")
+			var row: Dictionary = CriminalCars.get_type(car.criminal_type)
+			assert_near(car.max_speed, car.lane.speed_limit * float(row["speed"]), 0.01, "%s drives at its own speed" % car.criminal_type)
+			assert_true((row["vehicles"] as Array).has(car.type), "%s is a %s" % [car.criminal_type, car.type])
+			assert_true((car.node as TrafficCar).model.is_seat_shown(0), "somebody drives it")
 	_cleanup([tm, light])
 
 
@@ -197,7 +200,8 @@ func test_red_light_crime_signal() -> void:
 	add_child(police)
 	tm.player = police
 	var lane: TrafficManager.Lane = _east_approach(tm)
-	var car: TrafficManager.Car = tm.spawn_car(lane, lane.length - 30.0, true)
+	var car: TrafficManager.Car = tm.spawn_car(lane, lane.length - 30.0)
+	tm.set_criminal(car, true, CriminalCars.STOLEN)
 	car.run_red = true
 	car.speed = 9.0
 	police.global_position = car.node.position + Vector3(0.0, 0.0, 12.0)
@@ -211,7 +215,7 @@ func test_red_light_crime_signal() -> void:
 func test_plates_and_ids() -> void:
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = 9
-	var regex: RegEx = RegEx.create_from_string("^[1-9][A-HJ-NP-Z]{3}[0-9]{3}$")
+	var regex: RegEx = RegEx.create_from_string("^[1-9][0-9]{2}-[\u05d0-\u05ea][0-9]{2}$")
 	for i: int in 50:
 		var plate: String = TrafficManager.make_plate(rng)
 		assert_true(regex.search(plate) != null, "plate format %s" % plate)

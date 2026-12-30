@@ -220,8 +220,11 @@ func test_view_ranges_and_crowd_follow_the_quality_preset() -> void:
 		if car != null:
 			var meshes: Array[Node] = car.node.find_children("*", "GeometryInstance3D", true, false)
 			assert_true(not meshes.is_empty(), "the car has meshes")
+			var farthest: float = 0.0
 			for mesh: Node in meshes:
-				assert_near((mesh as GeometryInstance3D).visibility_range_end, settings.car_view_by_quality[quality], 0.01,
-						"traffic car drawn within its preset range")
+				var end: float = (mesh as GeometryInstance3D).visibility_range_end
+				assert_true(end > 0.0, "every mesh of the car has a range")
+				farthest = maxf(farthest, end)
+			assert_near(farthest, settings.car_view_by_quality[quality], 0.01, "traffic car drawn within its preset range")
 		after_each()
 	GameState.quality_level = saved_quality

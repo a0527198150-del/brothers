@@ -194,8 +194,8 @@ func _on_car_spawned(car_id: StringName) -> void:
 		var car: TrafficManager.Car = traffic.cars[k]
 		if car.id != car_id:
 			continue
-		if is_instance_valid(car.node):
-			_limit_view(car.node, car_view(), false)
+		if car.node is TrafficCar:
+			(car.node as TrafficCar).set_view_distance(car_view())
 		return
 
 
