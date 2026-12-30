@@ -272,6 +272,8 @@ func spawn_swimmer(at: Vector3, id: StringName, look: HumanLook = null) -> Swimm
 
 
 func get_vehicle_by_id(id: StringName) -> Node3D:
+	if id == &"":
+		return null
 	for child: Node in root.get_children():
 		if (child is Boat and (child as Boat).boat_id == id) or child.get_meta(&"vehicle_id", &"") == id:
 			return child as Node3D

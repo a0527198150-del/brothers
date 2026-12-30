@@ -19,6 +19,7 @@ const HELPER_WORK_S: float = 2.0
 ## A partner this close puts his ammunition box down when the officer's spare rounds run out in a fight.
 const AMMO_PARTNER_M: float = 14.0
 const AMMO_CHECK_S: float = 1.0
+const UNITS_AFFAIR_M: float = 90.0
 const ROAD_GROUPS: Array[StringName] = [&"suspects", &"partners", &"ambulances", &"medics"]
 ## Points of partE §8.1 for missions (calls and patrol are paid by DispatchRewards / RankSystem).
 const POINTS_ARREST_UNHURT: int = 60
@@ -300,9 +301,12 @@ func _add_boot(car: Node3D) -> void:
 func _refresh_boots() -> void:
 	var allowed: bool = MissionManager.is_completed(FIRST_MISSION) and not bool(world.get("driving"))
 	for key: Variant in _boots.keys():
-		var boot: Interactable = _boots[key] as Interactable
-		if not is_instance_valid(boot):
+		if not is_instance_valid(_boots[key]):
 			_boots.erase(key)
+			continue
+		var boot: Interactable = _boots[key] as Interactable
+		if not is_instance_valid(boot.target):
+			boot.enabled = false
 			continue
 		var car: Node3D = boot.target as Node3D
 		var speed: float = (car as RigidBody3D).linear_velocity.length() if car is RigidBody3D else 0.0
@@ -387,7 +391,19 @@ func _on_shot_fired(shooter: Node3D, in_danger: bool, _from: Vector3, _to: Vecto
 	hud.show_note("COMBAT_NOTE_UNJUSTIFIED")
 
 
-func _on_shot_prevented(_suspect: Node3D) -> void:
+## True when what happened to [param suspect] is not the player's doing: units solve that call, or he is far away.
+func _is_units_affair(suspect: Node3D) -> bool:
+	if suspect == null or not is_instance_valid(suspect):
+		return false
+	if suspect.global_position.distance_to(player.global_position) > UNITS_AFFAIR_M:
+		return true
+	var dispatch: DispatchDirector = _dispatch()
+	return dispatch != null and suspect is Suspect and dispatch.unit_jobs.has(int((suspect as Suspect).config.get("call_id", -1)))
+
+
+func _on_shot_prevented(suspect: Node3D) -> void:
+	if _is_units_affair(suspect):
+		return
 	# The dispatch director counts armed men who give up in a call by itself.
 	give(&"shot_prevented", POINTS_SHOT_PREVENTED, &"", &"shot_prevented")
 	CrimeSystem.apply_trust_event(_district(), &"harm_prevented")

@@ -241,7 +241,7 @@ func can_see(at: Vector3) -> bool:
 
 
 func _clear(from: Vector3, to: Vector3) -> bool:
-	if not target.is_inside_tree():
+	if not is_instance_valid(target) or not target.is_inside_tree():
 		return true
 	var ray: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from + Vector3.UP * EYE_M, to + Vector3.UP * EYE_M,
 			Constants.PHYSICS_LAYER_WORLD)
