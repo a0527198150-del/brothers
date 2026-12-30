@@ -82,6 +82,8 @@ var streets: Dictionary[StringName, Dictionary] = {}
 ## Traffic lights by junction light index (may be empty: drivers then only slow down).
 var lights: Array[TrafficLight] = []
 var half_road: float = 7.0
+## The lanes know their streets themselves (from_graph with lane_streets).
+var streets_by_lane: bool = false
 var _cells: Dictionary[Vector2i, PackedInt32Array] = {}
 
 
@@ -96,8 +98,10 @@ static func get_active() -> RoadNetwork:
 
 
 ## Builds a network from a lane graph, the layout's streets (Array of {id, name_key, axis, coord, from, to,
-## half_road}) and its junctions (Array of {center, x_street, z_street, light}).
-static func from_graph(graph: TrafficLaneGraph, layout_streets: Array[Dictionary] = [], layout_junctions: Array[Dictionary] = []) -> RoadNetwork:
+## half_road}) and its junctions (Array of {center, x_street, z_street, light}). Streets that are not straight lines
+## along an axis (the whole city, winding roads): give [param lane_streets], the street id of every lane.
+static func from_graph(graph: TrafficLaneGraph, layout_streets: Array[Dictionary] = [], layout_junctions: Array[Dictionary] = [],
+		lane_streets: Array[StringName] = []) -> RoadNetwork:
 	var net: RoadNetwork = RoadNetwork.new()
 	net.junctions = layout_junctions
 	for s: Dictionary in layout_streets:
@@ -118,7 +122,10 @@ static func from_graph(graph: TrafficLaneGraph, layout_streets: Array[Dictionary
 	for lane: Lane in net.lanes:
 		for n: int in lane.next:
 			net.lanes[n].prev.append(lane.id)
-		if not lane.junction:
+		if lane.id < lane_streets.size():
+			lane.street = lane_streets[lane.id]
+			net.streets_by_lane = true
+		elif not lane.junction:
 			lane.street = net.street_at(lane.point(lane.length * 0.5), lane.direction(0.0))
 		net._index_lane(lane)
 	return net
@@ -343,6 +350,9 @@ func nearest_junction(position: Vector3) -> int:
 
 ## Id of the street at [param position]; with a [param heading] the one that runs that way (in a junction).
 func street_at(position: Vector3, heading: Vector3 = Vector3.ZERO) -> StringName:
+	if streets_by_lane:
+		var spot: Spot = nearest_lane(position, heading)
+		return spot.lane.street if spot != null and spot.distance < half_road * 3.0 else &""
 	var best: StringName = &""
 	var best_d: float = INF
 	for id: StringName in streets.keys():

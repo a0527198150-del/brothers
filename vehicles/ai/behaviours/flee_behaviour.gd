@@ -23,6 +23,8 @@ const STRESS_BLOCK: float = 0.12
 const STRESS_FLAT: float = 0.22
 const RAM_TIME_S: float = 2.2
 const PANIC_AT: float = 0.72
+const HIDEOUT_NEAR_M: float = 45.0
+const HIDEOUT_BRAKE: float = 4.5
 ## Out of nerve: from here on he only looks for a place to stop, and at the second mark he pulls up wherever he is.
 const BROKEN_AT: float = 1.0
 const BEATEN_AT: float = 1.4
@@ -107,6 +109,8 @@ func plan(driver: RoadDriver, delta: float) -> void:
 		_dead_end(driver)
 	_look_for_blocks(driver)
 	_choose_line(driver, near, police_m, delta)
+	if hideout != Vector3.INF:
+		_make_for_hideout(driver)
 	_tell_turns(driver)
 
 
@@ -254,6 +258,20 @@ func _look_for_blocks(driver: RoadDriver) -> void:
 			driver.clear_path()
 			driver.append_lane(spot.lane, spot.offset)
 			driver.extend_path(AHEAD_M, _choose.bind(driver))
+
+
+## The last metres to his gate or yard: straight in, stands, done (&"arrived").
+func _make_for_hideout(driver: RoadDriver) -> void:
+	var to: Vector3 = hideout - driver.vehicle.global_position
+	to.y = 0.0
+	var d: float = to.length()
+	if d > HIDEOUT_NEAR_M:
+		return
+	driver.direct_point = hideout
+	driver.direct_speed = sqrt(2.0 * HIDEOUT_BRAKE * maxf(d - 3.0, 0.0))
+	driver.stop_distance = maxf(d - 3.0, 0.0)
+	if d < 9.0 and driver.vehicle.get_speed_mps() < 1.5:
+		finish(RESULT_ARRIVED)
 
 
 ## Weaves in front of a car on his tail; rams the police in front of him when he is that kind.

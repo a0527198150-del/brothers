@@ -162,3 +162,18 @@ func test_boxed_in_he_gives_up() -> void:
 		return not results.is_empty())
 	print("        stopped after %.0f s" % t)
 	assert_eq(results, [ChaseDirector.STOPPED] as Array[StringName], "three cars stop him")
+
+
+func test_he_reaches_his_hideout() -> void:
+	var car: DrivableVehicle = _fugitive()
+	_player = _spawn(&"old_cruiser", _on_lane(Vector3(1310.0, 0.0, 1955.0), Vector3.RIGHT), Vector3.RIGHT)
+	var yard: Vector3 = Vector3(1600.0, 0.0, 1960.0)
+	chase.start(car, {"kind": CriminalCars.SMUGGLER, "units": false, "hideout": yard, "hesitation": 0.1, "mission": true})
+	var results: Array[StringName] = []
+	chase.chase_ended.connect(func(_t: DrivableVehicle, r: StringName) -> void: results.append(r))
+	await _run(60.0, func(now: float) -> bool:
+		_log(car, now)
+		return not results.is_empty())
+	assert_eq(results, [ChaseDirector.REACHED] as Array[StringName], "he gets there")
+	assert_true(car.global_position.distance_to(yard) < 10.0, "%.0f m from the yard" % car.global_position.distance_to(yard))
+	assert_true(_people.is_empty(), "the mission decides what happens now")

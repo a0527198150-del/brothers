@@ -25,6 +25,8 @@ const GROUP: StringName = &"chase_director"
 const STOPPED: StringName = &"stopped"
 const ESCAPED: StringName = &"escaped"
 const CANCELLED: StringName = &"cancelled"
+## He got to his hideout (options.hideout).
+const REACHED: StringName = &"reached"
 const DISPATCH: StringName = &"dispatch"
 const SIGHT_INTERVAL_S: float = 0.25
 const EYE_M: float = 1.5
@@ -579,6 +581,14 @@ func _on_target_done(id: StringName, result: StringName) -> void:
 		var nerve: float = 1.0 - clampf(flee.stress, 0.0, 1.0)
 		_finish(STOPPED)
 		empty_car(vehicle, opts, nerve)
+	elif result == DriveBehaviour.RESULT_ARRIVED:
+		# He made it to his gang's place: in a mission that is the mission's business, else they jump out and run.
+		var vehicle: DrivableVehicle = target
+		var opts: Dictionary = options.duplicate()
+		_finish(REACHED)
+		if not bool(opts.get("mission", false)):
+			opts["surrender"] = 0.0
+			empty_car(vehicle, opts, 0.9)
 
 
 ## Everybody leaves [param vehicle]: some raise their hands, some run. Returns the people.

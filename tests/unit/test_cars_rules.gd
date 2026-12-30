@@ -227,3 +227,31 @@ func test_race_places_laps_and_end() -> void:
 	assert_true(float(results[1]["time"]) > float(results[0]["time"]), "he needs longer")
 	for node: Node in [course, me, other]:
 		node.free()
+
+
+## A winding road outside the grid: the lanes carry their street's name.
+func test_a_network_from_any_lane_graph() -> void:
+	var graph: TrafficLaneGraph = TrafficLaneGraph.new()
+	var a: int = graph.add_lane(PackedVector3Array([Vector3.ZERO, Vector3(40.0, 0.0, 30.0), Vector3(120.0, 0.0, 40.0)]), 0, -1.0, -1, false, 12.0)
+	var b: int = graph.add_lane(PackedVector3Array([Vector3(120.0, 0.0, 40.0), Vector3(200.0, 0.0, 120.0)]), 0, -1.0, -1, false, 12.0)
+	graph.connect_lanes(a, b)
+	var streets: Array[Dictionary] = [{"id": &"hill_road", "name_key": "CAR_NAME_SEDAN", "half_road": 5.0}, {"id": &"quarry_road", "name_key": "CAR_NAME_TAXI", "half_road": 5.0}]
+	var names: Array[StringName] = [&"hill_road", &"quarry_road"]
+	var none: Array[Dictionary] = []
+	var net: RoadNetwork = RoadNetwork.from_graph(graph, streets, none, names)
+	assert_eq(net.street_at(Vector3(60.0, 0.0, 33.0)), &"hill_road", "on the first")
+	assert_eq(net.street_at(Vector3(170.0, 0.0, 92.0)), &"quarry_road", "on the second")
+	var route: RoadNetwork.Route = net.find_route(Vector3(5.0, 0.0, 3.0), Vector3.RIGHT, Vector3(190.0, 0.0, 111.0))
+	assert_near(route.length, 220.0, 12.0, "a way over both")
+
+
+func test_surfaces_change_the_grip() -> void:
+	var dry: float = VehicleSurface.grip(VehicleSurface.ASPHALT, 0.0)
+	assert_eq(dry, 1.0, "dry asphalt")
+	assert_near(VehicleSurface.grip(VehicleSurface.ASPHALT, 1.0), 0.8, 0.001, "wet")
+	assert_true(VehicleSurface.grip(VehicleSurface.GRAVEL, 0.0) < 0.75 and VehicleSurface.grip(VehicleSurface.DIRT, 1.0) < 0.5, "gravel, mud")
+	assert_true(VehicleSurface.grip(VehicleSurface.DIRT, 0.0, 0.8, 1.3) > VehicleSurface.grip(VehicleSurface.DIRT, 0.0), "the jeep likes dirt")
+	var body: StaticBody3D = StaticBody3D.new()
+	body.set_meta(VehicleSurface.META, VehicleSurface.COBBLE)
+	assert_eq(VehicleSurface.at(Vector3.ZERO, body), VehicleSurface.COBBLE, "the ground says what it is")
+	body.free()
