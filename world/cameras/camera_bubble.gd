@@ -6,6 +6,8 @@ extends Node3D
 ## layer (security cameras see it, the player's never does); no physics.
 ## A hand-made or baked res://world/cameras/<id>_bubble.tscn is used instead when it exists.
 
+## Lots of a layout without a house.
+const OPEN_LOTS: Array[StringName] = [&"yard", &"park", &"plaza", &"parking", &"gravel", &"concrete", &"containers", &"forest", &"field_wheat", &"field_corn", &"court"]
 const BUBBLE_SCENE_FORMAT: String = "res://world/cameras/%s_bubble.tscn"
 const FAR_WHOLE: String = "res://world/hlod/hlod_%d_%d.res"
 const FAR_TILE: String = "res://world/hlod/hlod_%d_%d_t%d.res"
@@ -222,7 +224,8 @@ func _add_houses(mb: WorldMeshBuilder, focus: Vector3, roads: Array) -> void:
 	for layout: DistrictLayout in CameraSites.get_layouts():
 		for lot: Dictionary in layout.lots:
 			var rect: Rect2 = lot["rect"]
-			if rect.get_center().distance_to(Vector2(focus.x, focus.z)) < Constants.CAMERA_BUBBLE_RADIUS_M:
+			if rect.get_center().distance_to(Vector2(focus.x, focus.z)) < Constants.CAMERA_BUBBLE_RADIUS_M and int(lot.get("floors_max", 5)) > 0 \
+					and not StringName(str(lot["kind"])) in OPEN_LOTS:
 				_house(mb, rng, rect, rng.randi_range(int(lot.get("floors_min", 2)), maxi(int(lot.get("floors_max", 5)), 2)))
 				lots += 1
 	if lots > 0:

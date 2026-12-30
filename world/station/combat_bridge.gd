@@ -68,8 +68,5 @@ func on_photo(subjects: Array, quality: int) -> void:
 
 func _place_of(entry: Dictionary) -> Dictionary:
 	var at: Vector3 = Vector3(StationData.f(entry["x"]), 0.0, StationData.f(entry["z"])) if entry.has("x") else link.get_player_position()
-	var district: int = 0
-	for layout: DistrictLayout in CameraSites.get_layouts():
-		if layout.bounds.has_point(Vector2(at.x, at.z)):
-			district = CrimeSystem.get_district_index(layout.district_id)
+	var district: int = CityPlan.district_at(at)
 	return {"district": district, "place_key": CrimeSystem.get_district_name_key(district)}

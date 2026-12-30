@@ -114,11 +114,7 @@ func can_change(at: Vector3) -> bool:
 # --- district -----------------------------------------------------------------------------------------------
 
 func get_player_district() -> int:
-	var at: Vector3 = link.get_player_position()
-	for layout: DistrictLayout in CameraSites.get_layouts():
-		if layout.bounds.has_point(Vector2(at.x, at.z)):
-			return CrimeSystem.get_district_index(layout.district_id)
-	return 0
+	return CityPlan.district_at(link.get_player_position())
 
 
 # --- trust ------------------------------------------------------------------------------------------------

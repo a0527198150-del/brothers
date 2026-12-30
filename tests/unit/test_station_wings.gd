@@ -10,6 +10,7 @@ var _nodes: Array[Node] = []
 
 func before_each() -> void:
 	EconomySystem.reset_state()
+	StationOps.reset_state()
 	MissionManager.reset()
 
 
@@ -69,7 +70,8 @@ func test_buying_opens_a_room() -> void:
 	assert_true(s.wings.kit.is_shown(&"before_clinic") and not s.wings.kit.is_shown(&"after_clinic"), "boards first")
 	EconomySystem.owned_items["clinic"] = 1
 	EconomySystem.purchase_made.emit(&"clinic", 14000)
-	assert_true(s.is_room_built(&"clinic"), "bought = built (no StationOps here)")
+	assert_true(not s.is_room_built(&"clinic"), "bought, but the workmen need their time (StationOps)")
+	s.set_room_built(&"clinic", true)
 	assert_true(s.wings.kit.is_shown(&"after_clinic") and not s.wings.kit.is_shown(&"before_clinic"), "beds and light")
 	assert_eq(s.wings.kit.lights.get_state(&"clinic"), LandmarkLights.State.ON)
 	assert_true(seen.has([&"clinic", true]), "signal")
