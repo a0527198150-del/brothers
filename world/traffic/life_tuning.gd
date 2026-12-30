@@ -21,6 +21,13 @@ extends Resource
 @export var obstacle_half_width_m: float = 2.0
 @export var obstacle_gap_m: float = 5.5
 @export var pedestrian_gap_m: float = 4.0
+## Real vehicles (roadblocks, stopped cars): the gap kept behind them, how far to the left a driver may go to pass one
+## that stands at the side, how fast he creeps past, and after how long somebody stuck out of sight is gone.
+@export var real_gap_m: float = 3.2
+@export var pass_left_m: float = 1.35
+@export var pass_clearance_m: float = 0.35
+@export var pass_speed_mps: float = 4.5
+@export var stuck_gone_s: float = 14.0
 ## Siren: cars this close to a police car with the siren on pull over to the right and stop.
 @export var siren_react_range_m: float = 80.0
 @export var siren_release_margin_m: float = 15.0

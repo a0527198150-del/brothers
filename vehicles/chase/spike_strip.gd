@@ -35,7 +35,7 @@ func _ready() -> void:
 	add_to_group(GROUP)
 	_part = MeshInstance3D.new()
 	_part.name = "Strip"
-	_part.mesh = _mesh()
+	_part.mesh = get_mesh()
 	_part.visibility_range_end = 90.0
 	add_child(_part)
 	_show()
@@ -120,7 +120,8 @@ func _show() -> void:
 	_part.position = Vector3(_side * LENGTH_M * 0.5 * (1.0 - _unfold), 0.0, 0.0)
 
 
-static func _mesh() -> ArrayMesh:
+## The shared mesh of a laid out strip.
+static func get_mesh() -> ArrayMesh:
 	var cached: ArrayMesh = VehicleCache.get_value(&"spike_strip_mesh") as ArrayMesh
 	if cached != null:
 		return cached

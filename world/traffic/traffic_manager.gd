@@ -95,6 +95,9 @@ class Car:
 	## Somebody stopped it on purpose (a bus stop, a fare, a bin): place on the lane and seconds.
 	var halt_at: float = -1.0
 	var halt_s: float = 0.0
+	## Keeps this far to the side to get past a real vehicle, and how long it already waits behind one.
+	var dodge: float = 0.0
+	var stuck_s: float = 0.0
 
 
 @export var tuning: LifeTuning
@@ -160,6 +163,7 @@ func _t() -> LifeTuning:
 var loose: Array[DrivableVehicle] = []
 var _real: Array[DrivableVehicle] = []
 var _real_timer: float = 0.0
+var _hazards: PackedVector3Array = PackedVector3Array()
 
 
 ## Seeds the random choices (turns, plates, colours).
@@ -596,6 +600,10 @@ func step(delta: float) -> void:
 		for node: Node in get_tree().get_nodes_in_group(DrivableVehicle.GROUP):
 			if node is DrivableVehicle:
 				_real.append(node as DrivableVehicle)
+		_hazards.clear()
+		for node: Node in get_tree().get_nodes_in_group(&"traffic_hazards"):
+			if node is Node3D:
+				_hazards.append((node as Node3D).global_position)
 		_sweep_loose(ppos)
 	for car: Car in cars.duplicate():
 		_step_car(car, delta, ppos, siren)
@@ -633,6 +641,8 @@ func _step_car(car: Car, delta: float, ppos: Vector3, siren: bool) -> void:
 		lateral_target = t.pull_over_offset_m if car.speed > 0.6 or car.lateral > 0.55 else 0.5
 		if car.half_length > 3.4:
 			lateral_target = 0.5
+	elif car.dodge != 0.0:
+		lateral_target = car.dodge
 	elif car.halt_s > 0.0 and car.type == &"city_bus":
 		lateral_target = t.pull_over_offset_m * 0.8
 	var lateral_rate: float = t.pull_over_rate_mps * (_siren_haste() if car.pulling_over else 1.0)
@@ -644,7 +654,11 @@ func _step_car(car: Car, delta: float, ppos: Vector3, siren: bool) -> void:
 	for o: Vector3 in _obstacles:
 		limit = minf(limit, _obstacle_distance(car, o) - t.pedestrian_gap_m)
 	limit = minf(limit, player_limit)
+	var real_limit: float = _real_limit(car, pos, siren)
+	limit = minf(limit, real_limit)
 	var target_speed: float = car.max_speed
+	if car.dodge != 0.0:
+		target_speed = minf(target_speed, t.pass_speed_mps)
 	if car.pulling_over:
 		if car.half_length > 3.4:
 			target_speed = minf(target_speed, 2.5)
@@ -663,8 +677,12 @@ func _step_car(car: Car, delta: float, ppos: Vector3, siren: bool) -> void:
 		car.speed = minf(target_speed, car.speed + t.car_accel_mps2 * delta)
 	else:
 		car.speed = maxf(target_speed, car.speed - t.car_brake_mps2 * 1.5 * delta)
-	# Honk when the player car blocks the way.
-	if player_limit < t.honk_block_distance_m and car.speed < 0.5:
+	car.stuck_s = car.stuck_s + delta if real_limit < 2.0 and car.speed < 0.3 else 0.0
+	if car.stuck_s > t.stuck_gone_s and auto_spawn and not player_can_see(pos, ppos):
+		despawn_car(car)
+		return
+	# Honk when the player car (or a car somebody left on the road) blocks the way.
+	if (player_limit < t.honk_block_distance_m or real_limit < 1.0) and car.speed < 0.5:
 		car.blocked_s += delta
 		if car.blocked_s > t.honk_after_blocked_s and car.honk_cooldown <= 0.0:
 			_honk(car)
@@ -885,6 +903,58 @@ func _obstacle_distance(car: Car, point: Vector3) -> float:
 	if side > t.obstacle_half_width_m:
 		return INF
 	return along - (car.half_length - STANDARD_HALF_LENGTH_M)
+
+
+## Free road up to the next real vehicle (a roadblock, a stopped car, somebody driving in front) or hazard on the
+## lane. One that stands at the side is passed slowly on its left when there is room without leaving the lane much.
+func _real_limit(car: Car, pos: Vector3, siren: bool) -> float:
+	var t: LifeTuning = _t()
+	var limit: float = INF
+	car.dodge = 0.0
+	if _real.is_empty() and _hazards.is_empty():
+		return limit
+	var fwd: Vector3 = _forward(car)
+	var right: Vector3 = fwd.cross(Vector3.UP)
+	var sight: float = t.obstacle_look_ahead_m + car.half_length
+	for vehicle: DrivableVehicle in _real:
+		if not is_instance_valid(vehicle) or not vehicle.is_inside_tree():
+			continue
+		var rel: Vector3 = vehicle.global_position - pos
+		if rel.length_squared() > sight * sight * 1.4 or absf(rel.y) > 4.0:
+			continue
+		if vehicle == player and siren and vehicle.linear_velocity.length_squared() > 1.0:
+			continue
+		var along: float = rel.dot(fwd)
+		var turned: float = absf(vehicle.global_basis.z.dot(right))
+		var reach: float = lerpf(vehicle.spec.length, vehicle.spec.width, turned) * 0.5
+		var across: float = lerpf(vehicle.spec.width, vehicle.spec.length, turned) * 0.5
+		var gap: float = along - reach - car.half_length
+		if along <= 0.0 and gap < -(car.half_length * 2.0 + reach * 2.0) or gap > sight:
+			continue
+		# Its place across the lane, measured from the lane's middle.
+		var side: float = rel.dot(right) + car.lateral
+		var need: float = across + car.half_width + t.pass_clearance_m
+		if absf(side) >= need:
+			continue
+		var ahead_speed: float = vehicle.get_velocity().dot(fwd)
+		var pass_at: float = side - need
+		if side > 0.0 and pass_at > -t.pass_left_m and absf(ahead_speed) < 1.5:
+			car.dodge = minf(car.dodge, pass_at)
+			# Beside it already, or far enough over: go on.
+			if along < reach or car.lateral <= pass_at + 0.12:
+				continue
+		if along <= 0.0:
+			continue
+		var room: float = gap - t.real_gap_m
+		if ahead_speed > 0.0:
+			room += ahead_speed * ahead_speed / (2.0 * t.car_brake_mps2)
+		limit = minf(limit, room)
+	for point: Vector3 in _hazards:
+		var rel: Vector3 = point - pos
+		var along: float = rel.dot(fwd)
+		if along > 0.0 and along < sight and absf(rel.dot(right)) < 3.4 and absf(rel.y) < 3.0:
+			limit = minf(limit, along - car.half_length - t.real_gap_m)
+	return limit
 
 
 func _forward(car: Car) -> Vector3:

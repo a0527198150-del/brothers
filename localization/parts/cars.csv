@@ -229,3 +229,12 @@ CAR_HIT_SAY_3,"אני מצלם את זה!"
 CAR_HIT_SAY_4,"מי ישלם לי על הפגוש?"
 GARAGE_READY_BOUGHT,"הרכב החדש בחצר: {car}, מספר {number}"
 GARAGE_READY_REPAIRED,"סיימתי לעבוד על הרכב: {car}, מספר {number}. הוא מחכה בחצר"
+DRIVE_PROMPT_ENTER,להיכנס לרכב
+DRIVE_PROMPT_EXIT,לצאת מהרכב
+SPIKES_TAKE,לקחת מחסום דוקרנים
+SPIKES_LAY,לפרוס דוקרנים כאן
+SPIKES_PICK_UP,לאסוף את הדוקרנים
+TOW_DONE,הגרר סיים. הרכב אצלנו בחצר.
+TOW_NO_NO_MONEY,אין מספיק כסף בקופה בשביל גרר.
+TOW_NO_IN_USE,"אתה יושב ברכב הזה, המפקד. קודם תצא ממנו."
+TOW_NO_UNKNOWN,לא מצאתי שם רכב לגרור. תסמן אותו שוב.

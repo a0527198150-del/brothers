@@ -236,3 +236,50 @@ class FakePolice:
 
 	func is_siren_on() -> bool:
 		return siren
+
+
+func _real_vehicle(type: StringName, at: Vector3, heading: Vector3) -> DrivableVehicle:
+	var vehicle: DrivableVehicle = DrivableVehicle.create(type, true)
+	add_child(vehicle)
+	vehicle.freeze = true
+	vehicle.global_transform = Transform3D(Basis.looking_at(heading, Vector3.UP, true), at)
+	return vehicle
+
+
+## A roadblock across the lane stops the traffic; a car that stands at the side is passed; nobody drives over spikes.
+func test_brakes_for_real_vehicles_and_hazards() -> void:
+	var light: TrafficLight = _make_light(0)
+	var tm: TrafficManager = _make(light)
+	var car: TrafficManager.Car = tm.spawn_car(_east_approach(tm), 8.0, false, &"sedan")
+	car.speed = 9.0
+	var dir: Vector3 = _dir(car)
+	var start: Vector3 = car.node.position
+	var block: DrivableVehicle = _real_vehicle(&"new_cruiser", start + dir * 34.0, dir.cross(Vector3.UP))
+	var honks: Array[StringName] = []
+	tm.honked.connect(func(id: StringName) -> void: honks.append(id))
+	_run(tm, 9.0)
+	var gap: float = (block.global_position - car.node.position).dot(dir) - car.half_length - block.spec.width * 0.5
+	assert_near(car.speed, 0.0, 0.1, "stops at the roadblock")
+	assert_true(gap > 2.0 and gap < 5.0, "in front of it (%.1f m)" % gap)
+	assert_true(honks.has(car.id), "and honks")
+	# The police car moves to the side of the road: he passes it on the left, slowly.
+	block.global_transform = Transform3D(Basis.looking_at(dir, Vector3.UP, true), start + dir * 34.0 + dir.cross(Vector3.UP) * 1.75)
+	var widest: Array[float] = [0.0]
+	for i: int in 240:
+		tm.step(DT)
+		widest[0] = minf(widest[0], car.lateral)
+	assert_true((car.node.position - block.global_position).dot(dir) > 6.0, "passes it")
+	assert_true(widest[0] < -0.3 and widest[0] > -tm.tuning.pass_left_m - 0.1, "to the left (%.2f)" % widest[0])
+	assert_near(car.lateral, 0.0, 0.1, "and comes back into the lane")
+	block.free()
+	var strip: SpikeStrip = SpikeStrip.new()
+	add_child(strip)
+	var second: TrafficManager.Car = tm.spawn_car(_east_approach(tm), 5.0, false, &"sedan")
+	second.speed = 9.0
+	strip.global_position = second.node.position + dir * 40.0
+	strip.deploy()
+	tm._real_timer = 0.0
+	_run(tm, 8.0)
+	assert_near(second.speed, 0.0, 0.1, "stops at the spikes")
+	assert_true((strip.global_position - second.node.position).dot(dir) > second.half_length + 1.5, "before the strip")
+	_cleanup([tm, light, strip])

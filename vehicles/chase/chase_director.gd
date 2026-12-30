@@ -590,6 +590,8 @@ func empty_car(vehicle: DrivableVehicle, opts: Dictionary = {}, nerve: float = 0
 	if driver != null:
 		driver.leave(false)
 	vehicle.set_indicator(0)
+	# The car of an arrested man goes to the yard at the city's cost.
+	vehicle.set_meta(&"evidence", true)
 	var kind: StringName = StringName(str(opts.get("kind", "")))
 	var type: StringName = CriminalCars.get_type(kind)["suspect"] if kind != &"" else &"petty"
 	var surrender: float = float(opts.get("surrender", tuning.surrender_base + (1.0 - nerve) * 0.3))

@@ -148,7 +148,7 @@ func _give_door(vehicle: DrivableVehicle) -> Interactable:
 	door = Interactable.new()
 	door.name = "Door"
 	door.kind = Interactable.KIND_ENTER_VEHICLE
-	door.prompt_key = "SLICE_PROMPT_ENTER_CAR"
+	door.prompt_key = "SLICE_PROMPT_ENTER_CAR" if vehicle.spec.is_police() else "DRIVE_PROMPT_ENTER"
 	door.range_m = maxf(settings.enter_range_m + vehicle.spec.width * 0.5, 2.4)
 	door.target = vehicle
 	door.position = Vector3(minf(vehicle.spec.width * 0.25, 0.5), 1.0, vehicle.spec.seats[0].z)

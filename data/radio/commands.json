@@ -33,6 +33,6 @@
 		{"id": "call_helicopter", "label_key": "RADIO_CALL_HELICOPTER", "recipients": ["dispatch"], "min_rank": 17, "needs_mark": true, "mark_kinds": [], "contexts": [], "needs_units": true, "ack_key": "RADIO_ACK_ONWAY"},
 		{"id": "call_ambulance", "label_key": "RADIO_CALL_AMBULANCE", "recipients": ["dispatch"], "min_rank": 1, "needs_mark": false, "mark_kinds": [], "contexts": [], "ack_key": "RADIO_ACK_AMBULANCE"},
 		{"id": "officer_down", "label_key": "RADIO_CALL_OFFICER_DOWN", "recipients": ["dispatch"], "min_rank": 1, "needs_mark": false, "mark_kinds": [], "contexts": [], "ack_key": "RADIO_ACK_OFFICER_DOWN"},
-		{"id": "call_tow", "label_key": "RADIO_CALL_TOW", "recipients": ["dispatch"], "min_rank": 2, "needs_mark": true, "mark_kinds": ["vehicle"], "contexts": [], "needs_units": true, "ack_key": "RADIO_ACK_ONWAY"}
+		{"id": "call_tow", "label_key": "RADIO_CALL_TOW", "recipients": ["dispatch"], "min_rank": 2, "needs_mark": true, "mark_kinds": ["vehicle"], "contexts": [], "ack_key": "RADIO_ACK_ONWAY"}
 	]
 }

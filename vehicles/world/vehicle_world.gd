@@ -12,6 +12,11 @@ const PREWARM: Array[StringName] = [&"sedan", &"old_sedan", &"hatchback", &"taxi
 const MARK_REACH_M: float = 120.0
 const MARK_ANGLE_DEG: float = 7.0
 const RUN_OVER_KMH: float = 25.0
+## The "get out" prompt goes away above this speed and comes back below the other.
+const PROMPT_OFF_KMH: float = 12.0
+const PROMPT_ON_KMH: float = 3.0
+const TOW_REACH_M: float = 9.0
+const DISPATCH: StringName = &"dispatch"
 
 var world: Node = null
 var fleet: VehicleFleet = null
@@ -22,8 +27,9 @@ var tail: TailTracker = null
 var hud: DriveHud = null
 var stop_panel: TrafficStopPanel = null
 var network: RoadNetwork = null
+var spikes: SpikeKit = null
 var _warm: bool = false
-var _focus: Node3D = null
+var _prompt_on: bool = true
 
 
 func _init() -> void:
@@ -67,6 +73,12 @@ func bind_world(game_world: Node) -> void:
 	tail = TailTracker.new()
 	tail.name = "Tail"
 	add_child(tail)
+	spikes = SpikeKit.new()
+	spikes.name = "Spikes"
+	spikes.player_getter = get_lead
+	spikes.world_root = root
+	spikes.station = game_world.get(&"station") as Node3D
+	add_child(spikes)
 	game_world.set(&"fleet", fleet)
 	fleet.setup(game_world, root, game_world.get(&"station") as Node3D, game_world.get(&"car") as DrivableVehicle)
 	var hud_root: Node = game_world.get(&"hud_root") as Node
@@ -80,6 +92,8 @@ func bind_world(game_world: Node) -> void:
 	hud_root.add_child(stop_panel)
 	game_world.connect(&"player_entered_vehicle", _on_entered)
 	game_world.connect(&"player_exited_vehicle", _on_exited)
+	RadioSystem.command_issued.connect(_on_command)
+	fleet.towed.connect(func(_id: StringName) -> void: RadioSystem.say(DISPATCH, "TOW_DONE", RadioSystem.PRIORITY_CHATTER))
 	_set_focus()
 	_restore_driving()
 
@@ -156,11 +170,15 @@ func _on_entered(vehicle: Node3D) -> void:
 		car.horn_used.connect(_on_horn)
 	if not car.crashed.is_connected(_on_player_crashed):
 		car.crashed.connect(_on_player_crashed)
+	_prompt_on = true
+	_show_exit_prompt(car)
 	chase.refresh_lead()
 
 
-func _on_exited(_vehicle: Node3D) -> void:
+func _on_exited(vehicle: Node3D) -> void:
 	_set_focus()
+	if vehicle is DrivableVehicle:
+		spikes.add_boot(vehicle as DrivableVehicle)
 	chase.refresh_lead()
 
 
@@ -202,6 +220,60 @@ func _process(_delta: float) -> void:
 	var car: DrivableVehicle = get_player_car()
 	if car != null and not locked and Input.is_action_just_pressed(&"mark"):
 		mark_ahead()
+	if car != null:
+		_update_exit_prompt(car)
+
+
+func _update_exit_prompt(car: DrivableVehicle) -> void:
+	var v: float = absf(car.get_speed_kmh())
+	if _prompt_on and v > PROMPT_OFF_KMH:
+		_prompt_on = false
+		(world.get(&"prompts") as PromptsHud).show_prompt(&"", "")
+	elif not _prompt_on and v < PROMPT_ON_KMH:
+		_prompt_on = true
+		_show_exit_prompt(car)
+
+
+func _show_exit_prompt(car: DrivableVehicle) -> void:
+	(world.get(&"prompts") as PromptsHud).show_prompt(&"exit_vehicle", "SLICE_PROMPT_EXIT_CAR" if car.spec.is_police() else "DRIVE_PROMPT_EXIT")
+
+
+## Starts a race the player drives in and shows its place, lap and time.
+func start_race(course: RaceCourse, countdown_s: float = 3.0) -> void:
+	hud.race = course
+	course.start(countdown_s)
+
+
+## "גרר" on the radio wheel with a mark on a vehicle ($150; free for the car of an arrested man, which goes to the yard as evidence).
+func _on_command(recipient: StringName, command: StringName, mark_index: int) -> void:
+	if command != &"call_tow" or recipient != DISPATCH:
+		return
+	var mark: Dictionary = RadioSystem.get_mark(mark_index)
+	if not mark.is_empty():
+		call_tow(StringName(str(mark.get("target_id", ""))), mark.get("position", Vector3.INF))
+
+
+## Sends the tow truck for the vehicle with this id (or the one standing nearest to the place). Returns the fleet's reason
+## when it does not go (&"" = on its way).
+func call_tow(vehicle_id: StringName, near: Vector3 = Vector3.INF) -> StringName:
+	var vehicle: DrivableVehicle = null
+	var best: float = TOW_REACH_M
+	for node: Node in get_tree().get_nodes_in_group(DrivableVehicle.GROUP):
+		var other: DrivableVehicle = node as DrivableVehicle
+		if other == null:
+			continue
+		if vehicle_id != &"" and other.get_vehicle_id() == vehicle_id:
+			vehicle = other
+			break
+		if near != Vector3.INF and other.global_position.distance_to(near) < best:
+			best = other.global_position.distance_to(near)
+			vehicle = other
+	var reason: StringName = fleet.tow(vehicle, vehicle != null and vehicle.has_meta(&"evidence"))
+	if reason == &"":
+		RadioSystem.clear_mark(RadioSystem.find_mark_of_target(vehicle.get_vehicle_id()))
+	else:
+		RadioSystem.say(DISPATCH, "TOW_NO_" + String(reason).to_upper(), RadioSystem.PRIORITY_NORMAL)
+	return reason
 
 
 ## T in the car: marks the vehicle in the middle of the view, else the place on the ground there. Returns the mark
