@@ -28,7 +28,7 @@ class StaminaBar:
 	extends Control
 
 	const SIZE: Vector2 = Vector2(210.0, 7.0)
-	const UP_PX: float = 46.0
+	const UP_PX: float = 18.0
 
 	var share: float = 1.0
 	var reach: float = 1.0

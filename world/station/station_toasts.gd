@@ -113,7 +113,7 @@ func _process(delta: float) -> void:
 				StationSounds.play(self, StationSounds.CHIME, Constants.BUS_UI, -16.0)
 			push(tr("TOAST_XP_PLUS" if _xp_sum > 0 else "TOAST_XP_MINUS").format({"xp": TabletText.number_ltr(absi(_xp_sum))}), TabletKit.TRUST_BLUE if _xp_sum > 0 else TabletKit.WARN)
 			_xp_sum = 0
-	visible = UIManager.get_top_screen() == &"" and not get_tree().paused
+	visible = UIManager.get_top_screen() == &"" and not get_tree().paused and not _is_scene_playing()
 	if not visible:
 		return
 	if not queue.is_empty() and column.get_child_count() < MAX_SHOWN:
@@ -122,6 +122,12 @@ func _process(delta: float) -> void:
 	if not _cards.is_empty() and not card.is_showing():
 		var row: Dictionary = _cards.pop_front()
 		card.show_card(row["over"], row["title"], row["under"], row["color"])
+
+
+## A cut-scene of a mission has the screen for itself.
+func _is_scene_playing() -> bool:
+	var stage: MissionStage = get_tree().get_first_node_in_group(&"mission_stage") as MissionStage
+	return stage != null and stage.scenes != null and stage.scenes.is_playing()
 
 
 # --- big cards --------------------------------------------------------------------------------------
@@ -134,6 +140,9 @@ func _on_mission_started(mission_id: StringName) -> void:
 	if not CHAPTERS.has(mission_id) or MissionManager.is_completed(mission_id):
 		return
 	var chapter: int = CHAPTERS[mission_id]
+	if tr("STAGE_CHAPTER_%d" % chapter) != "STAGE_CHAPTER_%d" % chapter:
+		# The opening scene of the mission shows the title of the chapter itself.
+		return
 	show_card(tr("CHAPTER_NUMBER_%d" % chapter), tr("CHAPTER_TITLE_%d" % chapter), tr("CHAPTER_LINE_%d" % chapter))
 
 
