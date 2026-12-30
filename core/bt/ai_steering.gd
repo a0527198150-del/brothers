@@ -16,6 +16,8 @@ static var passable: Array[RID] = []
 const PROBE_COUNT: int = 12
 const PROBE_HEIGHT_M: float = 0.9
 const WAYPOINT_REACHED_M: float = 1.0
+## The same on a way round walls and through doors: no cutting of corners.
+const TIGHT_REACHED_M: float = 0.4
 const STUCK_CHECK_S: float = 1.2
 const STUCK_MOVE_M: float = 0.25
 const UNSTUCK_S: float = 0.9
@@ -35,6 +37,7 @@ var body_radius_m: float = 0.32
 ## Use NavigationServer3D paths when the world's navigation map has regions.
 var use_navigation_map: bool = true
 
+var _reached_m: float = WAYPOINT_REACHED_M
 var _stuck_timer: float = 0.0
 var _stuck_from: Vector3 = Vector3.ZERO
 var _unstuck_left: float = 0.0
@@ -45,6 +48,7 @@ var _unstuck_direction: Vector3 = Vector3.ZERO
 ## only waypoint. Returns the number of waypoints.
 func set_goal(body: Node3D, goal: Vector3) -> int:
 	waypoints.clear()
+	_reached_m = WAYPOINT_REACHED_M
 	_stuck_timer = 0.0
 	if body != null and body.is_inside_tree():
 		_stuck_from = body.global_position
@@ -67,12 +71,13 @@ func take_way(goal: Vector3, way: PackedVector3Array) -> void:
 		return
 	waypoints.assign(way)
 	waypoints[-1] = goal
+	_reached_m = TIGHT_REACHED_M
 	detour_side = 0.0
 
 
 ## The next point to walk to (the goal when there are no waypoints left).
 func get_next_point(from: Vector3) -> Vector3:
-	while waypoints.size() > 1 and _flat_distance(from, waypoints[0]) < WAYPOINT_REACHED_M:
+	while waypoints.size() > 1 and _flat_distance(from, waypoints[0]) < _reached_m:
 		waypoints.remove_at(0)
 	return waypoints[0] if not waypoints.is_empty() else from
 
