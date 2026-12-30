@@ -61,6 +61,8 @@ var _player: Node3D = null
 ## Who he is. Call before add_child.
 func setup(new_id: StringName, new_character: StringName) -> void:
 	person_id = new_id
+	# The T key of the combat area reads the id from here.
+	set_meta(&"target_id", new_id)
 	character_id = new_character if new_character != &"" else new_id
 	name_key = CharacterCatalog.get_name_key(character_id)
 	is_boy = CharacterCatalog.is_boy(character_id)

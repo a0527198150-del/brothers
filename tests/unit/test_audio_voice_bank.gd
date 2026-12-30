@@ -236,8 +236,14 @@ func test_shipped_voice_lines_are_complete() -> void:
 		assert_false(row[2].contains("{"), "no placeholder in speak_text: %s" % row[0])
 		var speakers: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string(VoiceBank.PROFILES_PATH)) as Dictionary)["speakers"]
 		assert_true(speakers.has(row[3]), "speaker %s has a profile" % row[3])
-	for row: PackedStringArray in DialogueDB.read_csv("res://data/dialogues.csv"):
-		assert_true(keys.has(row[3]), "dialogue line has a voice line: %s" % row[3])
+	var dialogue_files: Array[String] = ["res://data/dialogues.csv"]
+	for file_name: String in DirAccess.get_files_at("res://data/dialogues"):
+		if file_name.ends_with(".csv"):
+			dialogue_files.append("res://data/dialogues/" + file_name)
+	assert_true(dialogue_files.size() > 1, "the mission areas' dialogue files are read too")
+	for path: String in dialogue_files:
+		for row: PackedStringArray in DialogueDB.read_csv(path):
+			assert_true(keys.has(row[3]), "dialogue line has a voice line: %s" % row[3])
 	for key: String in ["RADIO_NO_UNITS", "RADIO_ACK_ONWAY", "RADIO_ACK_EXECUTING", "PLAYER_SHOUT_POLICE"]:
 		assert_true(keys.has(key), "voice line for %s" % key)
 	bank.queue_free()

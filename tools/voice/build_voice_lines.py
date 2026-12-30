@@ -57,6 +57,8 @@ COMMANDS = os.path.join(ROOT, "data", "radio", "commands.json")
 HEADER = ["line_id", "text_key", "speak_text", "speaker", "speak_override"]
 
 PLAYER_CALL_SIGN = "נשר 1"
+# The officer himself is written "player" in the dialogues (RadioSystem.UNIT_ALIASES).
+SPEAKER_ALIASES = {"player": "nesher_1"}
 # The counting form of a number, as a radio operator reads "נשר 3" or "רחוב 9".
 NUMBER_WORDS = {
     "0": "אפס", "1": "אחת", "2": "שתיים", "3": "שלוש", "4": "ארבע", "5": "חמש", "6": "שש", "7": "שבע",
@@ -176,7 +178,7 @@ def make_speak_text(subtitle, unit_call_sign=None):
 
 def speaker_for(key, dialogue_speakers, existing):
     if key in dialogue_speakers:
-        return dialogue_speakers[key]
+        return SPEAKER_ALIASES.get(dialogue_speakers[key], dialogue_speakers[key])
     if key in existing and existing[key].get("speaker"):
         return existing[key]["speaker"]
     if key in SPEAKER_BY_KEY:

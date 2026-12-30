@@ -5,6 +5,7 @@ extends RefCounted
 
 const BUS: String = "res://core/combat/combat_bus.gd"
 const VIEW_NONE: int = 0
+const HANDS: StringName = &"hands"
 
 var stage: MissionStage = null
 ## PlayerGear (keys, views, weapons), null when this build has none.
@@ -38,7 +39,12 @@ func undercover(on: bool) -> void:
 		(gear.get(&"loadout") as Node).call(&"set_undercover", on)
 
 
-## A suspect fights or runs from now on.
+## No weapon or tool in his hands (then a crouching officer throws a can).
+func has_bare_hands() -> bool:
+	return gear != null and (gear.get(&"loadout") as Node).get(&"current") == HANDS
+
+
+## A suspect fights or runs from now on. The combat area's suspect starts his own fight.
 func set_mode(suspect: Suspect, mode: Suspect.Mode) -> void:
 	if suspect.has_method(&"enter_mode"):
 		suspect.call(&"enter_mode", mode)

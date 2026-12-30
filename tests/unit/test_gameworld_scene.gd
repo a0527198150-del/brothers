@@ -138,6 +138,30 @@ func test_talking_to_rafi_opens_the_briefing() -> void:
 	assert_true(world.player.input_enabled, "officer moves again")
 
 
+## Map and mini map: a gold star at the man who has the next mission, then the place of the running step.
+func test_map_shows_the_next_mission_and_its_objective() -> void:
+	var world: GameWorld = _spawn_world()
+	await get_tree().physics_frame
+	var city_map: CityMap = world.find_children("*", "CityMap", true, false)[0] as CityMap
+	var stage: MissionStage = get_tree().get_first_node_in_group(MissionStage.GROUP) as MissionStage
+	stage.offers.refresh()
+	city_map.refresh_markers()
+	var markers: MapMarkers = MapMarkers.shared()
+	var star: Dictionary = markers.get_entry(StringName(CityMap.AVAILABLE_PREFIX + "m_0_1"))
+	assert_eq(star.get("kind", &""), MapMarkers.KIND_STORY, "star of 0.1")
+	assert_true((star.get("position", Vector3.INF) as Vector3).distance_to(world.people.rafi.global_position) < 1.0, "at Rafi")
+	assert_true(MissionManager.start_mission(&"m_0_1"), "0.1 starts")
+	for i: int in 240:
+		await get_tree().process_frame
+		if stage.scenes.is_playing():
+			stage.scenes.skip_all()
+		if MissionManager.get_objective_position() != null:
+			break
+	city_map.refresh_markers()
+	assert_true(markers.has(CityMap.OBJECTIVE_MARKER_ID), "objective on the map")
+	assert_false(markers.has(StringName(CityMap.AVAILABLE_PREFIX + "m_0_1")), "no star while it runs")
+
+
 func test_new_game_defaults_and_apply() -> void:
 	var script: GDScript = load(NEW_GAME_SCRIPT) as GDScript
 	var first: String = script.call(&"default_first_name") as String

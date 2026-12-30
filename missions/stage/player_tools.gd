@@ -43,6 +43,7 @@ var fov: float = BINOCULARS_FOV
 var flashlight_on: bool = false
 ## Photos taken in this mission (ids of what was in the picture).
 var photos: Array[StringName] = []
+var _last_photo: Array[StringName] = []
 
 var _camera: Camera3D = null
 var _light: SpotLight3D = null
@@ -85,7 +86,7 @@ func _on_gear_view(mode: int) -> void:
 
 
 func _on_gear_photo(_subjects: Array[StringName], _quality: int) -> void:
-	_judge_photo(get_eye())
+	_last_photo = _judge_photo(get_eye())
 
 
 ## Everything off (a mission ended, a cut-scene starts).
@@ -280,6 +281,11 @@ func _is_visible(from: Vector3, to: Vector3, target: Node3D) -> bool:
 ## in it. Returns their ids.
 func take_photo() -> Array[StringName]:
 	var ids: Array[StringName] = []
+	if stage.combat.is_there():
+		# The picture comes back through photo_done.
+		_last_photo.clear()
+		stage.combat.gear.call(&"take_photo")
+		return _last_photo
 	if view != View.CAMERA or _photo_wait_s > 0.0:
 		return ids
 	_photo_wait_s = PHOTO_COOLDOWN_S
@@ -352,6 +358,9 @@ func throw_can_to(land: Vector3) -> void:
 
 
 func toggle_flashlight() -> void:
+	if stage.combat.is_there():
+		stage.combat.gear.call(&"toggle_torch")
+		return
 	flashlight_on = not flashlight_on
 	_light.visible = flashlight_on
 
@@ -376,6 +385,9 @@ func _physics_process(delta: float) -> void:
 		return
 	if stage.combat.is_there():
 		fov = get_eye().fov
+		if Input.is_action_just_pressed(&"fire") and view == View.NONE and stage.world.player.input_enabled and not stage.world.driving \
+				and stage.combat.has_bare_hands() and player_sneaks():
+			throw_can()
 		_update_spotting(delta)
 		return
 	var player: PlayerController = stage.world.player

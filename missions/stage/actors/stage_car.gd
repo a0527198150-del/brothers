@@ -28,6 +28,7 @@ var _wobble_m: float = 0.0
 
 func setup(new_id: StringName, new_model: StringName, new_color: Color) -> void:
 	car_id = new_id
+	set_meta(&"target_id", new_id)
 	model_id = new_model
 	color = new_color
 	name = String(new_id)
