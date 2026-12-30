@@ -78,24 +78,6 @@ func test_landmarks_present() -> void:
 	assert_true(absf(st.end.y - s4) < 15.0 and absf(st.position.x - lib) < 20.0, "station on Street 4 x Liberty")
 
 
-func test_all_mission_locations_exist() -> void:
-	var lay: DistrictLayout = _layout()
-	var regex: RegEx = RegEx.create_from_string("loc_[a-z0-9_]+")
-	var ids: Dictionary = {}
-	var dir: DirAccess = DirAccess.open("res://data/missions/")
-	if not assert_not_null(dir, "missions folder"):
-		return
-	for f: String in dir.get_files():
-		if not f.ends_with(".tres"):
-			continue
-		var text: String = FileAccess.get_file_as_string("res://data/missions/" + f)
-		for m: RegExMatch in regex.search_all(text):
-			ids[m.get_string()] = true
-	assert_true(ids.size() >= 10, "found the mission location ids")
-	for id: Variant in ids.keys():
-		assert_false(lay.get_location(StringName(id)).is_empty(), "mission location %s in the layout" % id)
-
-
 func test_six_camera_points_match_catalog() -> void:
 	var lay: DistrictLayout = _layout()
 	assert_eq(lay.cameras.size(), 6, "6 camera points")

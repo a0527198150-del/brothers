@@ -53,6 +53,15 @@ func _start(id: StringName, at_step: StringName) -> MissionStage:
 	return stage
 
 
+func test_every_place_of_every_mission_is_in_the_world() -> void:
+	_spawn_world()
+	await _frames(3)
+	for kind: StringName in [MissionCatalog.KIND_STORY, MissionCatalog.KIND_SIDE, MissionCatalog.KIND_SPY, MissionCatalog.KIND_PARTNER]:
+		for id: StringName in MissionManager.get_mission_ids_of(kind):
+			var lines: Array[String] = MissionLint.check_world(id, _world)
+			assert_eq(lines.size(), 0, "\n          ".join(lines))
+
+
 func test_save_in_the_middle_of_0_3_comes_back_exactly() -> void:
 	var stage: MissionStage = await _start(&"m_0_3", &"order_meir")
 	stage.order(&"meir", Partner.ORDER_WAIT_SIGNAL)

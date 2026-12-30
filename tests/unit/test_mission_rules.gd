@@ -215,3 +215,13 @@ func test_hidden_and_bonus_goals() -> void:
 	assert_true(bool((MissionManager.objective_state[&"opt_photo"] as Dictionary)["done"]), "photo done")
 	assert_true(bool((MissionManager.objective_state[&"opt_quiet"] as Dictionary)["failed"]), "seen")
 	assert_eq(int(result["optional_done"]), 1)
+
+
+func test_a_tres_mission_still_loads() -> void:
+	var path: String = MissionManager.MISSION_DIR + "m_9_8.tres"
+	var data: MissionData = MissionData.new()
+	data.id = &"m_9_8"
+	assert_eq(ResourceSaver.save(data, path), OK, "written for the test")
+	var loaded: MissionData = MissionManager.load_mission(&"m_9_8")
+	assert_true(loaded != null and loaded.id == &"m_9_8", "a mission without a script comes from data/missions/")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
