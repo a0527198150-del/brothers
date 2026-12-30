@@ -1,8 +1,12 @@
 class_name MissionStep
 extends Resource
-## One step of a mission (partG). step_type picks the runner script in
-## res://missions/steps/ (go_to, talk, choice, chase_foot, chase_vehicle, arrest, observe, stealth,
-## collect, escort, wait, interact, custom). Events come from MissionManager.report_event().
+## One step of a mission (partG). step_type picks the runner script in res://missions/steps/
+## (MissionManager.STEP_SCRIPTS: go_to, talk, choice, chase_foot, chase_vehicle, arrest, observe, stealth,
+## neutralize, collect, escort, wait, interact, scene, minigame, tail, photo, listen ...). Events come from
+## MissionManager.report_event(). Mission scripts build steps with MissionBuilder / StepDraft.
+
+## Id inside the mission (jump target, cast ranges, texts: <PREFIX>_HINT_<ID>). Empty in old .tres missions.
+@export var id: StringName = &""
 
 ## Runner type.
 @export var step_type: StringName = &"go_to"
@@ -58,3 +62,35 @@ extends Resource
 @export var custom_script_path: String = ""
 ## Free extra data for custom runners and the world.
 @export var params: Dictionary = {}
+## After success go to this step instead of the next one in order; &"end" finishes the mission.
+@export var next_step: StringName = &""
+## A failure becomes a harder continuation (partC): when this step fails (time, escape, fail_event, seen), the
+## mission goes on at this step instead of showing the fail menu.
+@export var fail_step: StringName = &""
+## Jumps while the step runs: [{ "event": StringName, "subject": String (prefix, "" = any), "step": StringName }].
+@export var jumps: Array[Dictionary] = []
+## Choice with several answers (else Y / N): [{ "id", "text_key", "dialogue", "step", "score", "flag" }].
+@export var answers: Array[Dictionary] = []
+## HUD label of the time limit (strings.csv key); empty = the time is counted without a HUD timer.
+@export var timer_key: String = ""
+## The step is skipped when this flag is true / not true in GameState.
+@export var skip_if_flag: StringName = &""
+@export var only_if_flag: StringName = &""
+## Points added when the step ends well (partE 8.1), with the report line.
+@export var score_points: int = 0
+@export var score_key: String = ""
+## Where the world marker, the map star and the GPS line point (place, location or cast id). Empty = from the
+## step (location_id, target_id); &"none" = no marker (the player has to search).
+@export var marker: StringName = &""
+
+## func() -> bool; false = the step is skipped. Set by mission scripts (not saved in a file).
+var condition: Callable = Callable()
+
+
+## True when the step has to run now (its flags and its condition).
+func is_wanted() -> bool:
+	if skip_if_flag != &"" and bool(GameState.get_flag(skip_if_flag, false)):
+		return false
+	if only_if_flag != &"" and not bool(GameState.get_flag(only_if_flag, false)):
+		return false
+	return not condition.is_valid() or bool(condition.call())

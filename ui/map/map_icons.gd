@@ -18,6 +18,7 @@ const GARAGE_COLOR: Color = Color(0.5, 0.45, 0.38)
 const STAR_POINTS: int = 5
 const STAR_INNER: float = 0.45
 const LABEL_SIZE: int = 13
+const BALL_COLOR: Color = Color(0.93, 0.47, 0.13)
 
 
 ## Draws the icon of a MapMarkers [param kind] at [param at] with radius [param r]; [param label] is the
@@ -28,10 +29,14 @@ static func draw_marker(ci: CanvasItem, kind: StringName, at: Vector2, r: float,
 			draw_star(ci, at, r, GOLD)
 		MapMarkers.KIND_SIDE:
 			draw_triangle(ci, at, r, SIREN_BLUE)
+			draw_exclamation(ci, at + Vector2(0.0, r * 0.12), r * 0.62)
 		MapMarkers.KIND_DISPATCH:
 			draw_megaphone(ci, at, r)
 		MapMarkers.KIND_SPY:
-			draw_eye(ci, at, r)
+			draw_basketball(ci, at, r)
+		MapMarkers.KIND_PARTNER:
+			draw_star(ci, at, r, SILVER)
+			ci.draw_circle(at, r * 0.42, SIREN_BLUE)
 		MapMarkers.KIND_UNIT:
 			draw_badge(ci, at, r, SIREN_BLUE, label, font)
 		MapMarkers.KIND_MARK:
@@ -81,6 +86,22 @@ static func draw_megaphone(ci: CanvasItem, at: Vector2, r: float) -> void:
 		at + Vector2(-s, -s * 0.35), at + Vector2(s * 0.7, -s), at + Vector2(s * 0.7, s), at + Vector2(-s, s * 0.35)])
 	ci.draw_colored_polygon(horn, OFF_WHITE)
 	ci.draw_rect(Rect2(at + Vector2(-s * 1.25, -s * 0.35), Vector2(s * 0.3, s * 0.7)), OFF_WHITE)
+
+
+## A white exclamation mark (a resident with a request).
+static func draw_exclamation(ci: CanvasItem, at: Vector2, r: float) -> void:
+	ci.draw_line(at + Vector2(0.0, -r), at + Vector2(0.0, r * 0.25), OFF_WHITE, r * 0.42)
+	ci.draw_circle(at + Vector2(0.0, r * 0.78), r * 0.24, OFF_WHITE)
+
+
+## An orange basketball (the little spies).
+static func draw_basketball(ci: CanvasItem, at: Vector2, r: float) -> void:
+	ci.draw_circle(at, r + 2.0, OUTLINE)
+	ci.draw_circle(at, r, BALL_COLOR)
+	ci.draw_line(at + Vector2(-r, 0.0), at + Vector2(r, 0.0), OUTLINE, 1.5)
+	ci.draw_line(at + Vector2(0.0, -r), at + Vector2(0.0, r), OUTLINE, 1.5)
+	ci.draw_arc(at + Vector2(-r * 1.25, 0.0), r * 0.95, -0.72, 0.72, 10, OUTLINE, 1.5)
+	ci.draw_arc(at + Vector2(r * 1.25, 0.0), r * 0.95, PI - 0.72, PI + 0.72, 10, OUTLINE, 1.5)
 
 
 static func draw_eye(ci: CanvasItem, at: Vector2, r: float) -> void:

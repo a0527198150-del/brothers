@@ -44,6 +44,9 @@ var state: State = State.FREE
 ## Optional (AI suspects): decides the first shout instead of [member surrender_chance] / [member threat].
 ## func() -> bool, true = surrender. Empty = the old behaviour.
 var surrender_decider: Callable = Callable()
+## Optional (guards, MissionStage): func(officer_position: Vector3) -> bool, true = an officer standing there can take
+## him down silently now (from behind, unaware). Then F held cuffs him although he is free (partE 1.9).
+var silent_takedown_check: Callable = Callable()
 ## Random source (tests may replace it with a seeded one).
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
@@ -129,6 +132,11 @@ func can_be_cuffed() -> bool:
 	return state == State.KNEELING or state == State.DOWN
 
 
+## True if an officer at [param officer_position] can take him down silently now (see silent_takedown_check).
+func can_be_taken_silently(officer_position: Vector3) -> bool:
+	return not is_child and state == State.FREE and silent_takedown_check.is_valid() and bool(silent_takedown_check.call(officer_position))
+
+
 ## Applies a tackle that the officer rolled. Success puts the suspect down for tackle_down_s.
 func apply_tackle(success: bool) -> void:
 	if not can_be_tackled():
@@ -147,9 +155,10 @@ func get_cuff_duration() -> float:
 	return _tuning().cuff_hold_s
 
 
-## Starts cuffing (the officer pressed and holds F). Returns false if not possible now.
-func begin_cuff() -> bool:
-	if not can_be_cuffed():
+## Starts cuffing (the officer pressed and holds F). Returns false if not possible now. silent = the hold of a silent
+## takedown on somebody who is still free.
+func begin_cuff(silent: bool = false) -> bool:
+	if not can_be_cuffed() and not (silent and not is_child and state == State.FREE):
 		return false
 	_cuff_timer.start(get_cuff_duration())
 	cuff_started.emit(_cuff_timer.duration_s)

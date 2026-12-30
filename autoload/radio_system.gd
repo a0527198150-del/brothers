@@ -287,6 +287,19 @@ func skip_current() -> void:
 		_finish_current()
 
 
+## Drops the queued lines of dialogues and ends the one on screen, without finishing them (back to a checkpoint: the
+## lines of the failed try must not go on). Radio chatter that is no dialogue stays.
+func drop_dialogues() -> void:
+	_dialogue_left.clear()
+	var kept: Array[Dictionary] = []
+	for entry: Dictionary in message_queue:
+		if entry.get("dialogue_id", &"") as StringName == &"":
+			kept.append(entry)
+	message_queue = kept
+	if not current_message.is_empty() and current_message.get("dialogue_id", &"") as StringName != &"":
+		skip_current()
+
+
 ## Shows and ends every queued line at once (each still reaches the log and finishes its dialogue).
 func skip_all() -> void:
 	var guard: int = 0
@@ -467,6 +480,18 @@ func answer_request(accepted: bool) -> bool:
 		say(request["unit_id"] as StringName, "RADIO_ACK_EXECUTING" if accepted else "RADIO_ACK_CONTINUE_PATROL", PRIORITY_URGENT)
 	_close_request(request, RESULT_ACCEPTED if accepted else RESULT_DECLINED)
 	return true
+
+
+## Takes a request off the screen (or out of the queue) without an answer; its callback is not called.
+func cancel_request(request_id: int) -> void:
+	for i: int in range(pending_requests.size() - 1, -1, -1):
+		if int(pending_requests[i]["id"]) == request_id:
+			pending_requests.remove_at(i)
+	if active_request.is_empty() or int(active_request["id"]) != request_id:
+		return
+	active_request = {}
+	request_closed.emit(request_id, RESULT_TIMEOUT)
+	_open_next_request()
 
 
 ## True while a request waits for Y / N.
@@ -737,6 +762,7 @@ func _load_units() -> void:
 		}
 		if bool(row.get("radio_unit", false)) and not units.has(unit_id):
 			units[unit_id] = STATUS_FREE
+	CharacterCatalog.add_speakers(unit_info)
 	for item: Variant in data.get("groups", []) as Array:
 		var group: Dictionary = item as Dictionary
 		wheel_groups.append({"id": StringName(str(group["id"])), "label_key": str(group["label_key"])})

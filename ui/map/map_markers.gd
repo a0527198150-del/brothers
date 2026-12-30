@@ -27,6 +27,8 @@ const KIND_STORY: StringName = &"story"
 const KIND_SIDE: StringName = &"side"
 const KIND_DISPATCH: StringName = &"dispatch"
 const KIND_SPY: StringName = &"spy"
+## A partner's own mission (his badge).
+const KIND_PARTNER: StringName = &"partner"
 const KIND_UNIT: StringName = &"unit"
 const KIND_MARK: StringName = &"mark"
 const KIND_CAMERA: StringName = &"camera"
@@ -36,7 +38,7 @@ const KIND_STATION: StringName = &"station"
 const KIND_HOSPITAL: StringName = &"hospital"
 const KIND_GARAGE: StringName = &"garage"
 const KIND_WAYPOINT: StringName = &"waypoint"
-const KNOWN_KINDS: Array[StringName] = [KIND_STORY, KIND_SIDE, KIND_DISPATCH, KIND_SPY, KIND_UNIT, KIND_MARK,
+const KNOWN_KINDS: Array[StringName] = [KIND_PARTNER, KIND_STORY, KIND_SIDE, KIND_DISPATCH, KIND_SPY, KIND_UNIT, KIND_MARK,
 		KIND_CAMERA, KIND_CAMERA_BROKEN, KIND_CAMERA_FREE, KIND_STATION, KIND_HOSPITAL, KIND_GARAGE, KIND_WAYPOINT]
 ## Id of the one waypoint marker.
 const WAYPOINT_ID: StringName = &"waypoint"
@@ -45,6 +47,8 @@ static var _shared: MapMarkers = null
 
 ## marker id -> {"id", "kind", "position" (Vector3), "label" (String, already translated or ""), "order"}
 var markers: Dictionary = {}
+## circle id -> {"center" (Vector3), "radius" (metres), "color"}: mission areas and search circles.
+var circles: Dictionary = {}
 var _next_order: int = 0
 
 
@@ -103,6 +107,16 @@ static func get_waypoint() -> Vector3:
 	return entry.get("position", Vector3.ZERO)
 
 
+## Draws a circle on every map (a search area, a mission zone) until clear_circle().
+static func set_circle(circle_id: StringName, center: Vector3, radius_m: float, color: Color = Color(1.0, 0.42, 0.3)) -> void:
+	shared().circles[circle_id] = {"center": center, "radius": radius_m, "color": color}
+
+
+## Removes a circle.
+static func clear_circle(circle_id: StringName) -> void:
+	shared().circles.erase(circle_id)
+
+
 ## Adds or replaces a marker on this registry instance.
 func put(marker_id: StringName, kind: StringName, world_position: Vector3, label: String = "") -> void:
 	var order: int = _next_order
@@ -132,6 +146,7 @@ func move(marker_id: StringName, world_position: Vector3) -> void:
 ## Removes every marker (the waypoint too).
 func clear() -> void:
 	markers.clear()
+	circles.clear()
 	markers_cleared.emit()
 
 

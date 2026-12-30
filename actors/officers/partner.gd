@@ -861,6 +861,25 @@ func ask_to_chase(suspect: Suspect) -> int:
 	return last_request_id
 
 
+# --- mission stage ------------------------------------------------------------------------------------
+
+## Turns him to a point (a talk, a cut-scene).
+func look_at_point(point: Vector3) -> void:
+	_face(point - global_position)
+
+
+## Puts him somewhere at once, looking along the transform's -Z.
+func place_at(where: Transform3D) -> void:
+	if vehicle != null:
+		leave_vehicle()
+	global_position = where.origin + Vector3.UP * 0.1
+	velocity = Vector3.ZERO
+	_desired_velocity = Vector3.ZERO
+	_facing_yaw = where.basis.get_euler().y
+	model.rotation.y = _facing_yaw
+	steering.clear()
+
+
 # --- helpers -------------------------------------------------------------------------------------------
 
 func _should_take_cover() -> bool:

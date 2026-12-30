@@ -124,6 +124,13 @@ class MiniMapCanvas:
 		var center: Vector2 = size * 0.5
 		draw_circle(center, minimap.get_radius(), MiniMap.BACKDROP)
 		minimap.painter.draw_city(self, minimap.projection, false, true)
+		for circle: Dictionary in MapMarkers.shared().circles.values():
+			var c: Vector3 = circle["center"] as Vector3
+			var color: Color = circle["color"] as Color
+			var circle_at: Vector2 = minimap.projection.world_to_map(Vector2(c.x, c.z))
+			var radius_px: float = float(circle["radius"]) * minimap.projection.pixels_per_meter
+			draw_circle(circle_at, radius_px, Color(color, 0.2))
+			draw_arc(circle_at, radius_px, 0.0, TAU, 48, Color(color, 0.9), 2.0, true)
 		if MapMarkers.has_waypoint():
 			var target: Variant = minimap.place(MapMarkers.get_waypoint(), true)
 			if target != null:

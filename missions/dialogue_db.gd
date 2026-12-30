@@ -3,9 +3,11 @@ extends RefCounted
 ## Reads the two plain CSV tables of the radio and the missions (partG):
 ## res://data/dialogues.csv (dialogue_id, line_no, speaker, text_key) and
 ## res://data/voice/voice_lines.csv (line_id, text_key, speak_text, speaker).
-## Both files are imported with the "keep" importer, so they are read with FileAccess, not as translations.
+## More dialogues: every file of res://data/dialogues/ (same columns, one file per area; tools/merge_strings.py gives a
+## new file its "keep" import file). All are read with FileAccess, not as translations. A dialogue id lives in one file.
 
 const DIALOGUES_PATH: String = "res://data/dialogues.csv"
+const DIALOGUES_DIR: String = "res://data/dialogues/"
 const VOICE_LINES_PATH: String = "res://data/voice/voice_lines.csv"
 
 ## dialogue_id -> Array of { "line_no": int, "speaker": StringName, "text_key": String }, sorted by line_no.
@@ -19,13 +21,32 @@ var voice_lines: Dictionary = {}
 ## Loads both tables. Returns false if a file is missing.
 func load_all() -> bool:
 	var ok_dialogues: bool = load_dialogues(DIALOGUES_PATH)
+	for path: String in list_dialogue_files():
+		ok_dialogues = add_dialogues(path) and ok_dialogues
 	var ok_voice: bool = load_voice_lines(VOICE_LINES_PATH)
 	return ok_dialogues and ok_voice
 
 
-## Loads a dialogue table (header dialogue_id,line_no,speaker,text_key).
+## Paths of the area files in DIALOGUES_DIR.
+static func list_dialogue_files() -> Array[String]:
+	var paths: Array[String] = []
+	for file_name: String in DirAccess.get_files_at(DIALOGUES_DIR):
+		var plain: String = file_name.trim_suffix(".import").trim_suffix(".remap")
+		if plain.ends_with(".csv") and not paths.has(DIALOGUES_DIR + plain):
+			paths.append(DIALOGUES_DIR + plain)
+	paths.sort()
+	return paths
+
+
+## Loads a dialogue table (header dialogue_id,line_no,speaker,text_key) in place of what was loaded.
 func load_dialogues(path: String) -> bool:
 	dialogues.clear()
+	return add_dialogues(path)
+
+
+## Adds a dialogue table. A dialogue id that another file already has is an error (that row is dropped).
+func add_dialogues(path: String) -> bool:
+	var before: Dictionary = dialogues.duplicate()
 	var rows: Array[PackedStringArray] = read_csv(path)
 	if rows.is_empty():
 		return false
@@ -38,6 +59,9 @@ func load_dialogues(path: String) -> bool:
 			"speaker": StringName(row[2].strip_edges()),
 			"text_key": row[3].strip_edges(),
 		}
+		if before.has(dialogue_id):
+			push_error("DialogueDB: %s: dialogue %s is already in another file" % [path, dialogue_id])
+			continue
 		if not dialogues.has(dialogue_id):
 			dialogues[dialogue_id] = []
 		(dialogues[dialogue_id] as Array).append(entry)

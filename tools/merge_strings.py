@@ -16,6 +16,10 @@ Usage:
   python3 tools/merge_strings.py            merge and write strings.csv
   python3 tools/merge_strings.py --dry-run  print what would be added, write nothing
   python3 tools/merge_strings.py --check    exit 1 if strings.csv is missing keys from the parts
+  python3 tools/merge_strings.py --update   a text changed in a part file replaces the old text in strings.csv
+
+It also gives every new data/dialogues/*.csv its ".import" file with the "keep" importer (dialogue tables are read as
+plain files; without it Godot would take them for translations). Commit those .import files.
 
 Run "godot --headless --path . --import" afterwards so Godot rebuilds strings.he.translation.
 Standard library only.
@@ -31,6 +35,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MAIN_CSV = ROOT / "localization" / "strings.csv"
 PARTS_DIR = ROOT / "localization" / "parts"
+DIALOGUES_DIR = ROOT / "data" / "dialogues"
+KEEP_IMPORT = '[remap]\n\nimporter="keep"\n'
 KEY_PATTERN = re.compile(r"^[A-Z][A-Z0-9_]*$")
 
 
@@ -60,6 +66,34 @@ def read_csv(path: Path) -> tuple[list[str], list[list[str]]]:
             raise MergeError(f"{path}:{line_number}: key '{key}' is not UPPER_SNAKE")
         row[0] = key
     return header, body
+
+
+def keep_dialogue_files(folder: Path) -> int:
+    """Writes the missing / wrong ".csv.import" files of the dialogue tables. Returns how many."""
+    written = 0
+    for table in sorted(folder.glob("*.csv")) if folder.is_dir() else []:
+        import_file = table.with_name(table.name + ".import")
+        if not import_file.exists() or 'importer="keep"' not in import_file.read_text(encoding="utf-8"):
+            import_file.write_text(KEEP_IMPORT, encoding="utf-8")
+            print(f"+ {import_file.relative_to(folder.parent)}")
+            written += 1
+    return written
+
+
+def update_from_parts(main_path: Path, parts_dir: Path) -> int:
+    """Writes the texts of the parts over old texts of the same keys in strings.csv. Returns how many changed."""
+    header, main_rows = read_csv(main_path)
+    texts = {row[0]: row for part in sorted(parts_dir.glob("*.csv")) for row in read_csv(part)[1]}
+    changed = 0
+    for index, row in enumerate(main_rows):
+        newer = texts.get(row[0])
+        if newer is not None and newer != row:
+            print(f"~ {row[0]}")
+            main_rows[index] = newer
+            changed += 1
+    if changed:
+        write_csv(main_path, header, main_rows)
+    return changed
 
 
 def merge(main_path: Path, parts_dir: Path) -> tuple[list[str], list[list[str]], list[tuple[str, list[str]]]]:
@@ -115,11 +149,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry-run", action="store_true", help="print what would be added, write nothing")
     parser.add_argument("--check", action="store_true", help="exit 1 if strings.csv is missing keys from parts")
+    parser.add_argument("--update", action="store_true", help="texts changed in a part replace the old ones")
     parser.add_argument("--main", type=Path, default=MAIN_CSV, help="path of strings.csv")
     parser.add_argument("--parts", type=Path, default=PARTS_DIR, help="folder of part CSV files")
     args = parser.parse_args()
 
     try:
+        if args.update and not args.check and not args.dry_run:
+            update_from_parts(args.main, args.parts)
         header, merged, added = merge(args.main, args.parts)
     except MergeError as error:
         print(f"merge_strings: FAILED\n{error}", file=sys.stderr)
@@ -138,6 +175,7 @@ def main() -> int:
         return 0
     if added:
         write_csv(args.main, header, merged)
+    keep_dialogue_files(DIALOGUES_DIR)
     print(f"merge_strings: {len(added)} key(s) added, {len(merged)} key(s) in strings.csv")
     return 0
 

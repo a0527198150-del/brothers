@@ -42,6 +42,9 @@ const AUTOSAVE_FILES: Array[String] = ["auto_a.json", "auto_b.json"]
 const THUMBNAIL_FORMAT: String = "slot_%d.png"
 const TMP_SUFFIX: String = ".tmp"
 const BACKUP_SUFFIX: String = ".bak"
+## Autosave reasons that may save while a mission runs: its end, its checkpoints and leaving the game in the middle
+## (the file then holds the mission's last checkpoint, MissionManager.get_save_state "active").
+const MISSION_AUTOSAVE_REASONS: Array[StringName] = [&"mission_end", &"checkpoint", &"quit_mission"]
 const THUMBNAIL_SIZE: Vector2i = Vector2i(320, 180)
 
 ## Slot of the last save or load.
@@ -126,11 +129,13 @@ func unblock_autosave(reason: StringName) -> void:
 
 
 ## Autosaves now for [param reason] (&"mission_end", &"station", &"rank_up"...) when allowed.
-## The end of a mission always may save. Returns true when it saved.
+## The end of a mission, its checkpoints and quitting inside it may save too. Returns true when it saved.
 func request_autosave(reason: StringName) -> bool:
 	if not autosave_enabled:
 		return false
-	if reason != &"mission_end" and not can_autosave():
+	if not MISSION_AUTOSAVE_REASONS.has(reason) and not can_autosave():
+		return false
+	if reason == &"checkpoint" and not autosave_blockers.is_empty():
 		return false
 	autosave_timer = 0.0
 	return save_to_slot(AUTOSAVE_SLOT)

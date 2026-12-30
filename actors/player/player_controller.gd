@@ -17,6 +17,9 @@ signal cuff_progressed(target: Node3D, ratio: float)
 signal cuff_cancelled(target: Node3D)
 ## The cuffs closed (the suspect's ArrestableComponent also emitted arrested).
 signal suspect_cuffed(target: Node3D)
+## A silent takedown from behind started / the guard is down (then suspect_cuffed comes too).
+signal silent_takedown_started(target: Node3D)
+signal silent_takedown_done(target: Node3D)
 signal interaction_started(interactable: Interactable)
 signal interaction_progressed(interactable: Interactable, ratio: float)
 signal interaction_completed(interactable: Interactable)
@@ -41,6 +44,7 @@ enum Mode { NORMAL, LUNGE, TACKLE_RECOVER, FALLEN, CUFFING, INTERACTING, CLIMBIN
 const SHOUT_LINE_KEY: String = "PLAYER_SHOUT_POLICE"
 const KNEEL_LINE_KEY: String = "PLAYER_SHOUT_KNEEL"
 const PROMPT_CUFF_KEY: String = "PLAYER_ACTION_CUFF"
+const PROMPT_SILENT_KEY: String = "PLAYER_ACTION_SILENT_TAKEDOWN"
 const PROMPT_TACKLE_KEY: String = "PLAYER_ACTION_TACKLE"
 const PROMPT_SHOUT_KEY: String = "PLAYER_ACTION_SHOUT"
 const PROMPT_KNEEL_KEY: String = "PLAYER_ACTION_KNEEL"
@@ -50,6 +54,8 @@ const ACTION_TAKEDOWN: StringName = &"takedown_cuff"
 const ACTION_INTERACT: StringName = &"interact"
 const NO_ACTION: StringName = &""
 const HIDE_RING: float = -1.0
+## Things more than this above or below the officer (another floor, a roof) are out of reach.
+const INTERACT_HEIGHT_M: float = 2.4
 const SPRINT_FORWARD_DOT: float = 0.2
 
 ## Numbers; the shared defaults when empty.
@@ -87,6 +93,7 @@ var _pitch: float = -0.12
 var _shoulder_x: float = 0.0
 var _mode_left_s: float = 0.0
 var _target: ArrestableComponent = null
+var _silent_target: ArrestableComponent = null
 var _interactable: Interactable = null
 var _tackle_from: Vector3 = Vector3.ZERO
 var _tackle_to: Vector3 = Vector3.ZERO
@@ -244,6 +251,16 @@ func press_takedown() -> bool:
 		return true
 	if mode != Mode.NORMAL:
 		return false
+	var silent_target: ArrestableComponent = find_silent_target()
+	if silent_target != null and silent_target.begin_cuff(true):
+		_leave_cover()
+		_target = silent_target
+		_silent_target = silent_target
+		_set_mode(Mode.CUFFING)
+		_face_point(silent_target.get_body_position(), true)
+		silent_takedown_started.emit(_target.body)
+		hold_progressed.emit(0.0)
+		return true
 	var tackle_target: ArrestableComponent = find_tackle_target()
 	if tackle_target == null:
 		return false
@@ -275,6 +292,9 @@ func hold_takedown(delta: float) -> bool:
 		_target = null
 		_set_mode(Mode.NORMAL)
 		hold_progressed.emit(HIDE_RING)
+		if _silent_target != null:
+			_silent_target = null
+			silent_takedown_done.emit(target_body)
 		suspect_cuffed.emit(target_body)
 		_scan_s = 0.0
 	return done
@@ -289,6 +309,7 @@ func release_takedown() -> void:
 		target_body = _target.body
 		_target.cancel_cuff()
 	_target = null
+	_silent_target = null
 	_set_mode(Mode.NORMAL)
 	hold_progressed.emit(HIDE_RING)
 	cuff_cancelled.emit(target_body)
@@ -464,6 +485,14 @@ func find_cuff_target() -> ArrestableComponent:
 	return best
 
 
+## The guard that can be taken down silently now (behind him, in cuff range, he has not noticed), or null.
+func find_silent_target() -> ArrestableComponent:
+	for comp: ArrestableComponent in get_arrestables_in_radius(arrest_tuning.cuff_range_m):
+		if comp.can_be_taken_silently(global_position):
+			return comp
+	return null
+
+
 ## The nearest enabled Interactable in reach and roughly in front, or null.
 func find_interactable() -> Interactable:
 	if not is_inside_tree():
@@ -476,6 +505,8 @@ func find_interactable() -> Interactable:
 		if item == null or not item.enabled or not item.is_inside_tree():
 			continue
 		var to_item: Vector3 = item.global_position - global_position
+		if absf(to_item.y) > INTERACT_HEIGHT_M:
+			continue
 		to_item.y = 0.0
 		var distance: float = to_item.length()
 		if distance > item.range_m:
@@ -771,6 +802,15 @@ func set_view(yaw: float, pitch: float) -> void:
 		_update_camera(0.0)
 
 
+## Yaw / pitch of the camera (radians).
+func get_view_yaw() -> float:
+	return _yaw
+
+
+func get_view_pitch() -> float:
+	return _pitch
+
+
 func _scan_targets() -> void:
 	# Surrendered suspects who were not told to kneel may run when the officer comes close (partE §3.3).
 	for comp: ArrestableComponent in get_arrestables_in_radius(arrest_tuning.flee_on_approach_m):
@@ -789,6 +829,9 @@ func _scan_targets() -> void:
 			if find_cuff_target() != null:
 				action = ACTION_TAKEDOWN
 				key = PROMPT_CUFF_KEY
+			elif mode == Mode.NORMAL and find_silent_target() != null:
+				action = ACTION_TAKEDOWN
+				key = PROMPT_SILENT_KEY
 			elif mode == Mode.NORMAL and find_tackle_target() != null:
 				action = ACTION_TAKEDOWN
 				key = PROMPT_TACKLE_KEY

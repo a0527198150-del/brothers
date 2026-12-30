@@ -5,9 +5,9 @@ extends Node3D
 ## Avenue (front on Street 4, the police car parked behind its garage door), the officer, traffic, people,
 ## the basketball-court boys and the lookouts (DistrictLife), the day / weather rig driven by TimeWeather,
 ## the HUD layers (status, prompts, radio, mission tracker, briefing card), the pause menu, the monitor
-## seat, mission 0.1 (Mission01Director, now in the district) and the extension scenes listed in
-## data/world/game_world_extensions.tres (each gets bind_world(self)). New game starts in the lobby facing
-## Rafi; "continue" / loading a slot puts the officer and the car back where the save says (GameState flag
+## seat, the people who are always there (WorldPeople: Rafi, Meir and Raam, Buddy, Shalom) and the extension scenes
+## listed in data/world/game_world_extensions.tres (each gets bind_world(self); MissionStage runs the missions). New
+## game starts in the lobby facing Rafi; "continue" / loading a slot puts the officer and the car back where the save says (GameState flag
 ## "world_state", see capture_world_state).
 ## Command line after `--`: --demo (plays 0.1 by itself), --fast (skips radio lines, 3x time), --quit (quit
 ## when the demo ends: exit 0 = completed), --world_shot=<name> with --world_out=<png> (stages one honest
@@ -29,6 +29,7 @@ const PROMPTS_SCENE_PATH: String = "res://ui/hud/prompts_hud.tscn"
 const PAUSE_MENU_SCENE: String = "res://ui/menus/pause_menu.tscn"
 const MAIN_MENU_SCENE_PATH: String = "res://ui/menus/main_menu.tscn"
 const CAR_ID: StringName = &"police_car"
+const FIRST_MISSION_ID: StringName = &"m_0_1"
 const POLICE_VEHICLE_GROUP: StringName = &"police_vehicle"
 ## GameState flag that keeps the officer / car state between saves (JSON-safe dictionary).
 const WORLD_STATE_FLAG: StringName = &"world_state"
@@ -97,7 +98,10 @@ var station: StationBuilding
 var car: PoliceCar
 var car_door: Interactable
 var life: DistrictLife
-var director: Mission01Director
+## Rafi, Meir, Raam, Buddy and Shalom.
+var people: WorldPeople
+## The bot that plays by itself (--demo, tests), null when nobody asked for it.
+var bot: MissionBot = null
 var monitor_seat: StationMonitorSeat
 var pause_menu: PauseMenu
 var prompts: PromptsHud
@@ -121,7 +125,6 @@ var restored_from_save: bool = false
 
 var _locations: Dictionary[StringName, Transform3D] = {}
 var _partners: Dictionary[StringName, Node3D] = {}
-var _rafi_riding: bool = false
 var _cooldown_s: float = 0.0
 var _state_timer_s: float = 0.0
 var _relocate_pending: bool = false
@@ -159,7 +162,7 @@ func _ready() -> void:
 	_build_streamer()
 	_build_ui()
 	_build_pause_menu()
-	_build_director()
+	_build_people()
 	_build_monitor_seat()
 	_register_locations()
 	_build_world_edges()
@@ -173,9 +176,9 @@ func _ready() -> void:
 	is_ready = true
 	world_ready.emit.call_deferred()
 	if auto_demo:
-		director.run_demo()
+		run_demo.call_deferred()
 	elif show_briefing and _shot.is_empty() and not _measure and not restored_from_save \
-			and not MissionManager.is_completed(Mission01Director.MISSION_ID):
+			and not MissionManager.is_completed(FIRST_MISSION_ID) and MissionManager.pending_resume.is_empty():
 		open_briefing()
 	_set_mouse_captured(not briefing.visible)
 
@@ -310,17 +313,15 @@ func _build_pause_menu() -> void:
 	pause_menu.quit_to_menu_requested.connect(leave_to_menu)
 
 
-func _build_director() -> void:
-	director = Mission01Director.new()
-	director.name = "Mission01"
-	director.station = station
-	world_root.add_child(director)
-	director.setup_district(layout, player, slice_settings)
-	director.demo_finished.connect(_on_demo_finished)
-	director.briefing_wanted.connect(_on_briefing_wanted)
-	for person: SlicePartner in [director.rafi, director.meir, director.buddy, director.shalom]:
-		if person != null:
-			_partners[person.person_id] = person
+func _build_people() -> void:
+	# The AI finds the player through his group, before the partners are built.
+	ActorFactory.register_player(player)
+	people = WorldPeople.new()
+	people.name = "People"
+	world_root.add_child(people)
+	people.setup(self)
+	for id: StringName in [WorldPeople.RAFI, WorldPeople.MEIR, WorldPeople.BUDDY, WorldPeople.SHALOM, WorldPeople.RAAM]:
+		_partners[id] = people.get_person(id)
 
 
 func _build_monitor_seat() -> void:
@@ -372,7 +373,7 @@ func check_fall() -> bool:
 		car.angular_velocity = Vector3.ZERO
 	else:
 		var door: Vector3 = get_location(LOC_STATION_DOOR).origin if has_location(LOC_STATION_DOOR) \
-				else director.player_start.origin
+				else station.get_player_start().origin
 		player.global_position = door + Vector3.UP * SPAWN_LIFT_M
 		player.velocity = Vector3.ZERO
 	return true
@@ -389,15 +390,16 @@ func _build_life() -> void:
 ## Lobby start (new game) or the saved place (continue / load after 0.1).
 func _place_at_start() -> void:
 	restored_from_save = false
-	if restore_saved_state and MissionManager.is_completed(Mission01Director.MISSION_ID):
+	if restore_saved_state and (MissionManager.is_completed(FIRST_MISSION_ID) or not MissionManager.pending_resume.is_empty()):
 		var saved: Variant = GameState.get_flag(WORLD_STATE_FLAG, null)
 		if saved is Dictionary:
 			restored_from_save = apply_world_state(saved)
 	if not restored_from_save:
-		player.global_transform = director.player_start
-		player.set_facing_yaw(director.player_start.basis.get_euler().y)
+		var start: Transform3D = station.get_player_start()
+		player.global_transform = start
+		player.set_facing_yaw(start.basis.get_euler().y)
 		# First look: Rafi in the lobby, the counter and the dispatch desk behind him.
-		player.set_view(director.player_start.basis.get_euler().y + START_VIEW_YAW, START_VIEW_PITCH)
+		player.set_view(start.basis.get_euler().y + START_VIEW_YAW, START_VIEW_PITCH)
 		MissionManager.register_player(player)
 	_in_station = is_player_in_station()
 	_store_world_state()
@@ -503,7 +505,7 @@ func _spawn_kid(cfg: Dictionary, at: Vector3) -> Node3D:
 	return kid
 
 
-## A partner by id: rafi, meir, buddy and shalom are the station people of 0.1 (its director drives them); any
+## A partner by id: rafi, meir, raam, buddy and shalom are the people of WorldPeople; any
 ## other id (a recruited officer, e.g. officer_3) is an AI partner (ActorFactory.spawn_partner) who appears
 ## beside the player and follows him. Returns the same node for the same id.
 func spawn_partner(id: StringName) -> Node3D:
@@ -567,21 +569,17 @@ func _load_extensions() -> void:
 
 # --- Briefing / UI -----------------------------------------------------------------------------------------
 
-## Shows the briefing card of mission 0.1 (the officer waits while it is open).
-func open_briefing() -> void:
-	briefing.show_mission(MissionManager.load_mission(Mission01Director.MISSION_ID))
+## Shows the briefing card of a mission (the officer waits while it is open).
+func open_briefing(mission_id: StringName = FIRST_MISSION_ID) -> void:
+	briefing.show_mission(MissionManager.load_mission(mission_id))
 	player.input_enabled = false
 	_set_mouse_captured(false)
 
 
-func _on_briefing_wanted(_mission_id: StringName) -> void:
-	if not briefing.visible and not driving:
-		open_briefing()
-
-
+## "Start": the briefing card starts only what may start now (hours, rank, rest: it shows the reason itself).
 func _on_briefing_start(mission_id: StringName) -> void:
-	MissionManager.start_mission(mission_id, true)
 	_after_briefing()
+	MissionManager.start_mission(mission_id)
 
 
 func _on_briefing_closed(_mission_id: StringName) -> void:
@@ -589,7 +587,7 @@ func _on_briefing_closed(_mission_id: StringName) -> void:
 
 
 func _after_briefing() -> void:
-	if not driving and not director.is_demo_running():
+	if not driving:
 		player.input_enabled = true
 	_set_mouse_captured(true)
 
@@ -611,7 +609,7 @@ func _on_monitor_stood_up() -> void:
 # --- Car: enter / exit ---------------------------------------------------------------------------------------
 
 ## The officer gets into the police car: he is hidden, the car takes the input, its camera and the streaming;
-## Rafi, when he walks with the officer, rides along, and the AI partners who follow him get in too.
+## the partners who follow him get in too.
 func enter_car() -> bool:
 	if driving or _cooldown_s > 0.0:
 		return false
@@ -628,7 +626,6 @@ func enter_car() -> bool:
 	car.set_controlled(true)
 	if not gameplay_input_enabled:
 		_apply_car_input_lock()
-	_set_rafi_riding(true)
 	if not partners_boarded_by_extension:
 		ActorFactory.partners_board(get_tree(), car)
 	streamer.target = car
@@ -658,10 +655,9 @@ func exit_car() -> bool:
 	var car_forward: Vector3 = car.global_basis.z
 	player.set_facing_yaw(atan2(-car_forward.x, -car_forward.z))
 	player.visible = true
-	player.input_enabled = not director.is_demo_running() and not briefing.visible
+	player.input_enabled = not briefing.visible
 	player.camera.current = true
 	car_door.enabled = true
-	_set_rafi_riding(false)
 	if not partners_boarded_by_extension:
 		ActorFactory.partners_leave(get_tree())
 	streamer.target = player
@@ -674,26 +670,11 @@ func exit_car() -> bool:
 	return true
 
 
-## Rafi gets in with the officer when he follows him and is near (true), and steps out at the passenger
-## door (false).
-func _set_rafi_riding(riding: bool) -> void:
-	var rafi: SlicePartner = director.rafi if director != null else null
-	if rafi == null or not is_instance_valid(rafi):
-		return
-	if riding:
-		if not rafi.following or rafi.global_position.distance_to(car.global_position) > settings.partner_catch_up_m:
-			return
-		_rafi_riding = true
-		rafi.visible = false
-		rafi.process_mode = Node.PROCESS_MODE_DISABLED
-		rafi.collision_layer = 0
-	elif _rafi_riding:
-		_rafi_riding = false
-		rafi.global_position = car.global_transform * settings.partner_ride_offset
-		rafi.velocity = Vector3.ZERO
-		rafi.collision_layer = Constants.PHYSICS_LAYER_CHARACTERS
-		rafi.process_mode = Node.PROCESS_MODE_INHERIT
-		rafi.visible = true
+## Out of the car at once, also right after getting in (a checkpoint is put back).
+func force_exit_car() -> void:
+	_cooldown_s = 0.0
+	exit_car()
+	_cooldown_s = 0.0
 
 
 func _on_vehicle_enter_requested(vehicle: Node) -> void:
@@ -765,8 +746,8 @@ func apply_world_state(state: Dictionary) -> bool:
 		_cooldown_s = 0.0
 		enter_car()
 		_cooldown_s = 0.0
-	elif director.rafi != null and director.rafi.following:
-		director.rafi.global_position = player.global_transform * settings.partner_ride_offset + Vector3.UP * SPAWN_LIFT_M
+	else:
+		people.gather(player.global_position)
 	return true
 
 
@@ -837,13 +818,31 @@ func _input(event: InputEvent) -> void:
 		leave_to_menu()
 
 
-## Back to the main menu. A running mission is left (it stays available) and the radio goes quiet.
+## Back to the main menu. Inside a mission the game is saved first (the file holds the mission's last checkpoint, so
+## "continue" goes on from there); then the mission is left and the radio goes quiet.
 func leave_to_menu() -> void:
 	_store_world_state()
 	if MissionManager.has_active_mission():
+		SaveSystem.request_autosave(&"quit_mission")
 		MissionManager.abandon_mission()
 	RadioSystem.reset()
 	get_tree().change_scene_to_file.call_deferred(MAIN_MENU_SCENE_PATH)
+
+
+## Plays mission 0.1 by itself with the MissionBot (--demo).
+func run_demo(mission_id: StringName = FIRST_MISSION_ID) -> void:
+	if briefing.visible:
+		briefing.visible = false
+		_after_briefing()
+	bot = MissionBot.new()
+	bot.name = "MissionBot"
+	add_child(bot)
+	bot.finished.connect(func(report: Dictionary) -> void: _on_demo_finished(bool(report["ok"])))
+	bot.play(mission_id)
+
+
+func is_demo_running() -> bool:
+	return bot != null and bot.is_playing
 
 
 func _on_demo_finished(completed: bool) -> void:
@@ -916,20 +915,21 @@ func _stage_shot() -> bool:
 			_place_player_for_shot(settings.shot_station_front_pos, settings.shot_station_front_yaw, 0.08)
 			return true
 		"chase":
-			if not director.is_demo_running():
+			if not is_demo_running():
 				_name_for_shots()
 				fast = true
-				director.demo_tackle_after_m = settings.shot_chase_from_door_m + settings.shot_chase_tackle_margin_m
-				director.run_demo()
+				run_demo()
+				bot.hold_tackle_m = settings.shot_chase_from_door_m + settings.shot_chase_tackle_margin_m
 				return false
 			var chase_step: MissionStep = MissionManager.get_current_step()
-			if chase_step == null or chase_step.step_type != &"chase_foot" or director.thief == null:
+			var runner: Suspect = bot.get_actor(&"thief") as Suspect
+			if chase_step == null or chase_step.step_type != &"chase_foot" or runner == null:
 				return false
-			if director.thief.arrestable.state != ArrestableComponent.State.FLEEING:
+			if runner.arrestable.state != ArrestableComponent.State.FLEEING:
 				return false
-			if director.thief.global_position.distance_to(director.grocery_point) < settings.shot_chase_from_door_m:
+			if runner.global_position.distance_to(get_location(&"loc_grocery").origin) < settings.shot_chase_from_door_m:
 				return false
-			var ahead: Vector3 = director.thief.global_position - player.global_position
+			var ahead: Vector3 = runner.global_position - player.global_position
 			ahead.y = 0.0
 			if ahead.length() > settings.shot_chase_distance_m:
 				return false
@@ -939,25 +939,23 @@ func _stage_shot() -> bool:
 			player.set_view(atan2(-ahead.x, -ahead.z), settings.shot_chase_pitch)
 			return true
 		"cuff":
-			if not director.is_demo_running():
+			if not is_demo_running():
 				_name_for_shots()
 				fast = true
-				director.run_demo()
+				run_demo()
 				return false
 			var step: MissionStep = MissionManager.get_current_step()
-			if step == null or step.step_type != &"arrest":
+			var held: Suspect = bot.get_actor(&"thief") as Suspect
+			if step == null or step.step_type != &"arrest" or held == null or player.mode != PlayerController.Mode.CUFFING:
 				return false
-			if player.mode != PlayerController.Mode.CUFFING:
+			if held.arrestable.get_cuff_ratio() < 0.5:
 				return false
-			var cuff_ratio: float = director.thief.arrestable.get_cuff_ratio()
-			if cuff_ratio < 0.5:
-				return false
-			director.set_physics_process(false)
-			Engine.time_scale = 1.0
+			bot.stop()
+			Engine.time_scale = 0.0
 			fast = false
-			var to_thief: Vector3 = director.thief.global_position - player.global_position
+			var to_thief: Vector3 = held.global_position - player.global_position
 			player.set_view(atan2(-to_thief.x, -to_thief.z) + 0.9, -0.28)
-			player.hold_progressed.emit(cuff_ratio)
+			player.hold_progressed.emit(held.arrestable.get_cuff_ratio())
 			return true
 		"night_rain":
 			_name_for_shots()
@@ -981,7 +979,7 @@ func _stage_shot() -> bool:
 		"hud":
 			_name_for_shots()
 			if not MissionManager.has_active_mission():
-				MissionManager.start_mission(Mission01Director.MISSION_ID, true)
+				MissionManager.start_mission(FIRST_MISSION_ID, true)
 			_place_player_for_shot(settings.shot_hud_pos, settings.shot_hud_yaw, 0.0)
 			return true
 	return true

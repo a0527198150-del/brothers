@@ -178,6 +178,13 @@ func _draw() -> void:
 
 func _draw_markers() -> void:
 	var font: Font = painter.bold_font
+	for circle: Dictionary in MapMarkers.shared().circles.values():
+		var c: Vector3 = circle["center"] as Vector3
+		var color: Color = circle["color"] as Color
+		var center: Vector2 = projection.world_to_map(Vector2(c.x, c.z))
+		var radius_px: float = float(circle["radius"]) * projection.pixels_per_meter
+		draw_circle(center, radius_px, Color(color, 0.18))
+		draw_arc(center, radius_px, 0.0, TAU, 48, Color(color, 0.9), 2.0, true)
 	for entry: Dictionary in MapMarkers.shared().get_entries():
 		var p: Vector3 = entry["position"] as Vector3
 		var at: Vector2 = projection.world_to_map(Vector2(p.x, p.z))
