@@ -110,6 +110,7 @@ var hold_fire: bool = false
 var mood: int = 70
 ## Riding in this vehicle (null on foot).
 var vehicle: Node3D = null
+var _seat: int = -1
 ## Kneeling after a hit: seconds left (0 = fine).
 var hit_left_s: float = 0.0
 ## Tests: when true, _physics_process does nothing and the test calls step().
@@ -745,6 +746,9 @@ func board_vehicle(car: Node3D) -> void:
 		return
 	if order != ORDER_FOLLOW and order != ORDER_BOARD:
 		return
+	# A motorcycle or a full car: he stays behind.
+	if car is DrivableVehicle and (car as DrivableVehicle).find_free_seat() < 0:
+		return
 	if _flat_distance(car.global_position, global_position) > BOARD_TELEPORT_M:
 		_enter_vehicle(car)
 		return
@@ -764,6 +768,10 @@ func leave_vehicle() -> void:
 	collision_mask = Constants.PHYSICS_LAYER_WORLD | Constants.PHYSICS_LAYER_VEHICLES
 	if is_instance_valid(car):
 		global_position = get_seat_door_point(car)
+		if car is DrivableVehicle:
+			var seat: int = _seat
+			(car as DrivableVehicle).release_person(self)
+			global_position = (car as DrivableVehicle).get_exit_position(maxi(seat, 1))
 	give_order(ORDER_FOLLOW)
 	left_vehicle.emit(self, car)
 
@@ -782,6 +790,13 @@ func _enter_vehicle(car: Node3D) -> void:
 	collision_mask = 0
 	_stop()
 	global_position = car.global_position
+	if car is DrivableVehicle:
+		var who: int = VehicleModel.Who.POLICE
+		if partner_id == PartnerProfile.RAFI:
+			who = VehicleModel.Who.RAFI
+		elif partner_id == PartnerProfile.MEIR:
+			who = VehicleModel.Who.MEIR
+		_seat = (car as DrivableVehicle).seat_person(self, who, false, 1 if partner_id == PartnerProfile.RAFI else -1)
 	boarded.emit(self, car)
 
 

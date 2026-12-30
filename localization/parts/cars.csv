@@ -106,3 +106,126 @@ GARAGE_PAINT_COVERT,אפור סמוי
 GARAGE_PAINT_COVERT_FX,פושעים מזהים את הרכב רק מקרוב
 GARAGE_PAINT_SEVEN,משמר השבעה
 GARAGE_PAINT_SEVEN_FX,כחול כהה עם פס זהב - צבע הניצחון
+DRIVE_KMH,קמ״ש
+DRIVE_LIGHTS_OFF,אורות כבויים
+CHASE_START,יחידות! רכב בורח ב{street}: {car}. מתחיל מרדף!
+CHASE_TURN,"חשוד פונה מ{from} ל{to}, {dir}"
+CHASE_DIR_NORTH,צפונה
+CHASE_DIR_SOUTH,דרומה
+CHASE_DIR_EAST,מזרחה
+CHASE_DIR_WEST,מערבה
+CHASE_STREET_UNKNOWN,האזור שלך
+CHASE_SAW_BLOCK,הוא ראה את המחסום ומחפש דרך אחרת
+CHASE_LOST_SIGHT,איבדנו קשר עין ליד {street}. תחפשו ברחובות סביב
+CHASE_SEEN_AGAIN,יש קשר עין! הוא ב{street}
+CHASE_UNIT_JOINS,עוד ניידת בדרך אליך
+CHASE_SPIKES_READY,הדוקרנים מוכנים ב{street}
+CHASE_BLOCK_READY,המחסום עומד ב{street}
+CHASE_NO_SPIKES,אין לנו דוקרנים. צריך לקנות בחנות הציוד
+CHASE_SPIKES_HIT,הוא עלה על הדוקרנים! הצמיגים שלו נגמרו
+CHASE_HIT_BLOCK,הוא נתקע במחסום!
+CHASE_PIT,יפה! הוא הסתובב!
+CHASE_SCORE_PIT,סיבוב הרכב הבורח
+CHASE_TIRE,יש לו תקר בצמיג
+CHASE_STOPPED,הרכב נעצר ב{street}. לצאת אליהם בזהירות
+CHASE_ESCAPED,הוא נעלם. נרשום את הלוחית ונחכה לו
+CHASE_HUD_TITLE,מרדף
+CHASE_HUD_METERS,{m}
+CHASE_HUD_SEEN,רואים אותו
+CHASE_HUD_UNSEEN,אין קשר עין
+CHASE_HUD_SEARCH,מחפשים אותו
+CHASE_HUD_SEARCH_NOTE,חפש ברחובות סביב המקום האחרון
+TAIL_HUD_TITLE,מעקב שקט
+TAIL_HUD_NEAR,קרוב מדי
+TAIL_HUD_FAR,הוא מתרחק
+RACE_HUD_PLACE,מקום {place} מתוך {count}
+RACE_HUD_LAP,סיבוב {lap} מתוך {laps}
+RACE_HUD_GATES,שער {done} מתוך {all}
+PLATE_CHECKING,בודק
+PLATE_CLEAN,הכול תקין
+PLATE_STOLEN,רכב גנוב
+PLATE_WANTED,בעל הרכב מבוקש
+PLATE_FAKE,לוחית מזויפת
+PLATE_FAMILY,קשור למשפחת פשע
+PLATE_FAMILY_SNAKE,קשור לכנופיית הנחש
+PLATE_FAMILY_BARON,קשור לאנשי הברון
+PLATE_FAMILY_CAPTAIN,קשור לאנשי הקפטן
+PLATE_FAMILY_FOX,קשור לאנשי השועל
+PLATE_FAMILY_SHADOW,קשור לאנשי הצל
+PLATE_OWNER,על שם {owner}
+PLATE_LAST_SEEN,נראה לאחרונה ב{street}
+PLATE_RADIO_CLEAN,"בדקתי. הכול תקין, הרכב של {owner}"
+PLATE_RADIO_STOLEN,זה רכב גנוב! לעצור אותו
+PLATE_RADIO_WANTED,"בעל הרכב, {owner}, מבוקש. לעצור אותו"
+PLATE_RADIO_FAKE,הלוחית לא שייכת לרכב הזה. משהו לא בסדר
+PLATE_RADIO_FAMILY,הרכב {family}. היזהר
+PLATE_RADIO_GONE,איבדתי את הרכב הזה. תסמן אותו שוב
+PLATE_FIRST_1,יעקב
+PLATE_FIRST_2,דוד
+PLATE_FIRST_3,משה
+PLATE_FIRST_4,אברהם
+PLATE_FIRST_5,שלמה
+PLATE_FIRST_6,אהרן
+PLATE_FIRST_7,נחמן
+PLATE_FIRST_8,ישראל
+PLATE_FIRST_9,ברוך
+PLATE_FIRST_10,אפרים
+PLATE_FIRST_11,מרדכי
+PLATE_FIRST_12,צבי
+PLATE_LAST_1,גרין
+PLATE_LAST_2,הארט
+PLATE_LAST_3,ברוקס
+PLATE_LAST_4,קליין
+PLATE_LAST_5,פרקר
+PLATE_LAST_6,וולטרס
+PLATE_LAST_7,סטון
+PLATE_LAST_8,בייקר
+PLATE_LAST_9,רוס
+PLATE_LAST_10,פלדמן
+PLATE_LAST_11,הופר
+PLATE_LAST_12,מילר
+STOP_DRIVER_NAME,הנהג
+STOP_PROMPT_TALK,לדבר עם הנהג
+STOP_RADIO,"מוקד, עצרתי רכב לבדיקה"
+STOP_TITLE,מה עושים איתו?
+STOP_HOW,בחר מספר או לחץ על כפתור. אפשר לחזור לרכב ולבדוק את הלוחית קודם
+STOP_LICENCE,רישיון נהיגה
+STOP_LICENCE_NAME,שם
+STOP_LICENCE_CAR,רכב
+STOP_CHOICE_RELEASE,1. לשחרר אותו לדרכו
+STOP_CHOICE_TICKET,2. לתת דו״ח
+STOP_CHOICE_SEARCH,3. לבדוק בתא המטען
+STOP_CHOICE_ARREST,4. לעצור אותו
+STOP_LOOKS_NERVOUS,הוא מסתכל הצידה והידיים שלו רועדות
+STOP_VIOLATION_LAMP,פנס אחד לא עובד
+STOP_VIOLATION_LICENSE,תוקף הרישיון נגמר
+STOP_VIOLATION_BELT,נסע בלי חגורה
+STOP_VIOLATION_PHONE,דיבר בטלפון בנסיעה
+STOP_VIOLATION_SPEED,נסע מהר מדי
+STOP_FIND_TOOLS,מצאת כלי פריצה וחוטים שלופים מההגה
+STOP_FIND_WEAPON,מצאת נשק לא חוקי מתחת לשמיכה
+STOP_FIND_GOODS,מצאת ארגזים של סחורה מוברחת
+STOP_FIND_MONEY,מצאת חבילות של שטרות מזויפים
+STOP_FIND_LOOT,מצאת את השלל מהשוד
+STOP_FIND_NOTHING,תא המטען ריק
+STOP_FOUND,"יש כאן משהו שלא אמור להיות. עכשיו יש סיבה לעצור אותו"
+STOP_FOUND_NOTHING,"לא מצאת שום דבר חשוד"
+STOP_DRIVER_HELLO_1,"שלום השוטר, קרה משהו?"
+STOP_DRIVER_HELLO_2,"שלום השוטר. הנה הרישיון שלי"
+STOP_DRIVER_HELLO_3,"סליחה, לא שמתי לב. עשיתי משהו?"
+STOP_DRIVER_HELLO_4,"אני רק בדרך הביתה מהעבודה"
+STOP_DRIVER_NERVOUS_1,"אה... שלום. הרכב? של חבר שלי"
+STOP_DRIVER_NERVOUS_2,"אין לי זמן לזה, אני ממהר"
+STOP_DRIVER_NERVOUS_3,"מה? לא, אין שום דבר בתא המטען"
+STOP_SAY_THANKS,"תודה רבה, השוטר. נסיעה טובה"
+STOP_SAY_RELIEF,"באמת? טוב... להתראות"
+STOP_SAY_TICKET_FAIR,"אתה צודק. אני אתקן את זה עוד היום"
+STOP_SAY_TICKET_UNFAIR,"דו״ח? אבל לא עשיתי כלום!"
+STOP_SAY_ARREST,צא מהרכב בידיים למעלה!
+STOP_SAY_NO_REASON,"לעצור אותי? על מה? אין לך שום סיבה!"
+CAR_HIT_SAY_1,"הרכב שלי! תסתכל לאן אתה נוסע!"
+CAR_HIT_SAY_2,"ככה נוהגת המשטרה?"
+CAR_HIT_SAY_3,"אני מצלם את זה!"
+CAR_HIT_SAY_4,"מי ישלם לי על הפגוש?"
+GARAGE_READY_BOUGHT,"הרכב החדש בחצר: {car}, מספר {number}"
+GARAGE_READY_REPAIRED,"סיימתי לעבוד על הרכב: {car}, מספר {number}. הוא מחכה בחצר"

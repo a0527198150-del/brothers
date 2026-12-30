@@ -25,7 +25,7 @@ func _register_world_actors() -> void:
 
 
 func _on_player_entered_vehicle(vehicle: Node3D) -> void:
-	if vehicle is PoliceCar:
+	if vehicle is DrivableVehicle and (vehicle as DrivableVehicle).spec.is_police():
 		ActorFactory.register_police_car(vehicle)
 	ActorFactory.partners_board(get_tree(), vehicle)
 

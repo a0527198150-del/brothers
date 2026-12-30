@@ -64,6 +64,7 @@ const EXIT_CLEAR_RADIUS_M: float = 0.38
 const EXIT_SIDE_GAP_M: float = 0.95
 const STABILITY_BY_DIFFICULTY: Array[float] = [2.6, 1.0, 0.0]
 const RUMBLE_CRASH_S: float = 0.35
+const UPRIGHT_AFTER_S: float = 2.0
 const SPIN_OUT_GRIP: float = 0.35
 const SPIN_OUT_RATE: float = 3.2
 const SPIN_OUT_TORQUE: float = 9.0
@@ -117,6 +118,8 @@ var carried_by: DrivableVehicle = null
 var cargo: DrivableVehicle = null
 ## The keys do nothing (the tablet is open); the pedals come from set_drive_input().
 var toggles_locked: bool = false
+## The player is only a passenger: his keys change the camera and let him out, the driver drives.
+var passenger: bool = false
 
 var _pivot: Node3D = null
 var _throttle_in: float = 0.0
@@ -146,6 +149,7 @@ var _dust: CPUParticles3D = null
 var _surface_timer: float = 0.0
 var _wheel_offsets: Vector4 = Vector4.ZERO
 var _spin_out_s: float = 0.0
+var _flipped_s: float = 0.0
 var _spin_out_side: float = 0.0
 
 
@@ -521,6 +525,14 @@ func get_prisoner_capacity() -> int:
 	return spec.prisoner_seats.size()
 
 
+## Where prisoners are put in (car space): the rear door on the right of a cruiser, the back doors of a van.
+func get_prisoner_door() -> Vector3:
+	if spec.prisoner_seats.size() > 2:
+		return Vector3(0.0, 1.0, -spec.length * 0.5 - 0.35)
+	var z: float = spec.seats[spec.prisoner_seats[0]].z if not spec.prisoner_seats.is_empty() else -0.6
+	return Vector3(-spec.width * 0.5 - 0.2, 1.0, z)
+
+
 ## Fills it with nameless figures (traffic, a gang car): [param count] people from the driver on.
 func seat_figures(count: int, who: int = VehicleModel.Who.CIVILIAN) -> void:
 	for i: int in mini(count, spec.seat_count()):
@@ -614,7 +626,10 @@ func _follow_truck() -> void:
 # ------------------------------------------------------------------------------------------- frame loop
 func _process(delta: float) -> void:
 	if controlled and not toggles_locked:
-		_read_toggles(delta)
+		if passenger:
+			_read_passenger_keys()
+		else:
+			_read_toggles(delta)
 	_env_timer -= delta
 	if _env_timer <= 0.0:
 		_env_timer = ENVIRONMENT_POLL_S
@@ -655,7 +670,9 @@ func _physics_process(delta: float) -> void:
 		return
 	if not simulated:
 		return
-	if controlled and not _external_input:
+	if controlled:
+		_keep_upright(delta)
+	if controlled and not _external_input and not passenger:
 		_throttle_in = Input.get_action_strength(&"throttle")
 		_brake_in = Input.get_action_strength(&"brake")
 		_steer_in = Input.get_action_strength(&"steer_left") - Input.get_action_strength(&"steer_right")
@@ -736,6 +753,23 @@ func _apply_brakes(delta: float, speed_kmh: float, drive_pedal: float, brake_ped
 	for wheel: VehicleWheel3D in rear_wheels:
 		wheel.brake = rear_brake
 	_braking_visual = brake_pedal > BRAKE_LIGHT_THRESHOLD and (absf(speed_kmh) > 1.0 or _external_input)
+
+
+## On its roof or side and not moving: after a moment it is put back on its wheels.
+func _keep_upright(delta: float) -> void:
+	if global_basis.y.y > 0.35 or linear_velocity.length() > 3.0:
+		_flipped_s = 0.0
+		return
+	_flipped_s += delta
+	if _flipped_s > UPRIGHT_AFTER_S:
+		_flipped_s = 0.0
+		var ahead: Vector3 = global_basis.z
+		ahead.y = 0.0
+		if ahead.length_squared() < 0.01:
+			ahead = Vector3.BACK
+		global_transform = Transform3D(Basis.looking_at(ahead.normalized(), Vector3.UP, true), global_position + Vector3.UP * 0.5)
+		linear_velocity = Vector3.ZERO
+		angular_velocity = Vector3.ZERO
 
 
 ## 0..1 how hot the brakes are (heavy trucks lose force).
@@ -934,6 +968,13 @@ func _read_toggles(delta: float) -> void:
 	var rough: float = VehicleSurface.roughness(surface)
 	if rough > 0.3 and absf(get_speed_kmh()) > 25.0 and not Input.get_connected_joypads().is_empty():
 		_rumble(rough * 0.25, 0.1)
+
+
+func _read_passenger_keys() -> void:
+	if Input.is_action_just_pressed(&"vehicle_camera"):
+		set_camera_mode(camera_mode + 1)
+	if Input.is_action_just_pressed(&"exit_vehicle"):
+		exit_requested.emit()
 
 
 func _clear_input() -> void:

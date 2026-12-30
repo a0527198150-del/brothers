@@ -561,6 +561,29 @@ def tire_burst():
     return norm_peak([bang[i] * 3.0 + hiss[i] * 0.6 * flap[i] for i in range(n)], -3.0)
 
 
+def computer_tone(notes):
+    """Short soft tones of the police computer: [(frequency, start s, length s)]."""
+    n = int((max(a + d for _, a, d in notes) + 0.06) * SR)
+    out = [0.0] * n
+    for f, start, length in notes:
+        s0 = int(start * SR)
+        m = int(length * SR)
+        for i in range(m):
+            env = min(i / 90.0, 1.0) * min((m - i) / 500.0, 1.0)
+            t = i / SR
+            if s0 + i < n:
+                out[s0 + i] += env * (math.sin(TWO_PI * f * t) + 0.25 * math.sin(TWO_PI * 2 * f * t)) * 0.5
+    return norm_peak(out, -9.0)
+
+
+def computer_ok():
+    return computer_tone([(740, 0.0, 0.09), (988, 0.1, 0.16)])
+
+
+def computer_alert():
+    return computer_tone([(880, 0.0, 0.11), (660, 0.13, 0.11), (880, 0.26, 0.11), (660, 0.39, 0.16)])
+
+
 def build_all(root, only):
     sfx = os.path.join(root, "audio", "sfx")
     amb = os.path.join(root, "audio", "ambience")
@@ -579,6 +602,8 @@ def build_all(root, only):
         ("car_door_close", sfx, car_door_close, False),
         ("car_crash", sfx, car_crash, False),
         ("tire_burst", sfx, tire_burst, False),
+        ("computer_ok", sfx, computer_ok, False),
+        ("computer_alert", sfx, computer_alert, False),
         ("rain_loop", amb, rain_loop, True),
         ("city_night_loop", amb, city_night_loop, True),
     ]

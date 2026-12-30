@@ -584,6 +584,12 @@ func empty_car(vehicle: DrivableVehicle, opts: Dictionary = {}, nerve: float = 0
 		if not vehicle.is_seat_taken(seat):
 			continue
 		number += 1
+		var known: Suspect = vehicle.get_person(seat) as Suspect
+		if known != null:
+			# Somebody we already know drove it (a suspect who ran to his car).
+			known.leave_car(vehicle.get_exit_position(seat), rng.randf() < surrender)
+			people.append(known)
+			continue
 		var config: Dictionary = {
 			"id": StringName("%s_%d" % [vehicle.get_vehicle_id(), number]), "suspect_type": type,
 			"name": "%sMan%d" % [vehicle.name, number], "home_district": _district(), "look_seed": absi(vehicle.plate.hash() + number * 17),
