@@ -17,6 +17,8 @@ const JOB_DISCIPLINE_STEP: float = 0.012
 const JOB_RANK_STEP: float = 0.015
 const JOB_CREW_BONUS: float = 0.06
 const JOB_MIN: float = 0.1
+## What one point of a job's difficulty (0-10) takes off the chance.
+const DIFFICULTY_STEP: float = 0.04
 const JOB_MAX: float = 0.97
 
 

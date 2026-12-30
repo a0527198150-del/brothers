@@ -68,6 +68,11 @@ func unit_jobs() -> Array[Dictionary]:
 	return []
 
 
+## True while a unit that finished its jobs still has to wait for somebody (a messenger on his way, a technician).
+func unit_waits() -> bool:
+	return false
+
+
 ## Cars that may take the call far away from its place (the call stays open while the player is near one of them).
 func get_moving_things() -> Array[Node3D]:
 	return []
@@ -147,6 +152,8 @@ func unit_step(agent: UnitAgent, delta: float) -> StringName:
 		open = open or (is_instance_valid(node) and node is Suspect and not (node as Suspect).arrestable.is_arrested())
 	if open:
 		return agent.arrest(suspects)
+	if unit_waits():
+		return &"busy"
 	if not done:
 		finish(true)
 	return &"done"

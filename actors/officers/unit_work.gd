@@ -418,6 +418,37 @@ func _step_chase(unit: PoliceUnit, agent: UnitAgent, task: UnitTask, delta: floa
 	_report_chase(unit, task, target, delta)
 
 
+## Somebody of the unit's call drives away: into the car, after him with the siren, ram him when it is safe, and out
+## again when he stands. True while that goes on (the crew decides alone here, nobody is asked).
+func chase_in_call(unit: PoliceUnit, agent: UnitAgent, task: UnitTask, man: Suspect, delta: float) -> bool:
+	var car: UnitVehicle = agent.vehicle
+	if man != null and is_instance_valid(man) and man.mode == Suspect.Mode.DRIVING and man.vehicle != null:
+		task.data["in_call"] = true
+		task.data["pit"] = "yes"
+		if not agent.crew_in(delta):
+			return true
+		car.set_siren(true)
+		if car.chase_target != man.vehicle:
+			car.chase(man.vehicle, sim.get_near_speed(unit) * 1.05, 5.0)
+		var distance: float = car.global_position.distance_to(man.vehicle.global_position)
+		if distance < STOP_CAR_M and _speed_of(man.vehicle, task, delta) < STOP_SPEED:
+			man.get_out_of_car()
+			return true
+		_try_pit(unit, agent, task, man.vehicle, man, distance, delta)
+		_report_chase(unit, task, man.vehicle, delta)
+		return true
+	if not task.data.has("in_call"):
+		return false
+	if man != null and is_instance_valid(man) and man.is_at_large() and car.global_position.distance_to(man.global_position) > CLOSE_ON_FOOT_M:
+		if car.chase_target != man:
+			car.chase(man, sim.get_near_speed(unit), 7.0)
+		return true
+	task.data.erase("in_call")
+	car.stop()
+	agent.crew_out()
+	return false
+
+
 ## Ram at the rear corner: only on a clear road, after some seconds close behind, by a good driver; a disciplined crew
 ## asks first (partD "driving").
 func _try_pit(unit: PoliceUnit, agent: UnitAgent, task: UnitTask, target: Node3D, driver: Suspect, distance: float, delta: float) -> void:
@@ -488,9 +519,7 @@ func _stop_car(unit: PoliceUnit, agent: UnitAgent, task: UnitTask, target: Node3
 	if traffic_car == null:
 		var driver: Suspect = task.data.get("driver") as Suspect if is_instance_valid(task.data.get("driver")) else null
 		if driver != null:
-			var getaway: GetawayDriver = target.get_node_or_null("GetawayDriver") as GetawayDriver
-			if getaway != null:
-				getaway.force_stop()
+			driver.get_out_of_car()
 			task.set_target(driver)
 			task.phase = UnitTask.PHASE_WORK
 			task.elapsed_s = 0.0
@@ -866,7 +895,8 @@ func _chance(unit: PoliceUnit, skill: StringName, difficulty: float) -> float:
 	if crew.is_empty():
 		return 0.0
 	return UnitOutcomes.success_chance(sim.force.get_unit_skill(unit, skill), sim.force.get_unit_skill(unit, OfficerConfig.DISCIPLINE),
-			crew[0].rank, crew.size(), UnitOutcomes.crew_mood(crew), UnitOutcomes.crew_energy(crew), difficulty)
+			crew[0].rank, crew.size(), UnitOutcomes.crew_mood(crew), UnitOutcomes.crew_energy(crew),
+			difficulty * UnitOutcomes.DIFFICULTY_STEP)
 
 
 func get_chance(unit: PoliceUnit, skill: StringName, difficulty: float) -> float:

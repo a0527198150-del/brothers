@@ -715,6 +715,15 @@ func _enter_getaway_car() -> void:
 	entered_getaway_car.emit(self, vehicle)
 
 
+## Police stand at his car after it stopped (end of the road, out of fuel, rammed): he gets out, hands up or running.
+func get_out_of_car() -> void:
+	var driver: GetawayDriver = vehicle.get_node_or_null("GetawayDriver") as GetawayDriver if vehicle != null and is_instance_valid(vehicle) else null
+	if driver != null and driver.active:
+		driver.force_stop()
+	if mode == Mode.DRIVING:
+		_on_car_stopped(&"blocked")
+
+
 func _on_car_stopped(reason: StringName) -> void:
 	if reason != &"blocked" or mode != Mode.DRIVING:
 		return

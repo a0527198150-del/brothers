@@ -55,6 +55,7 @@ var traffic: TrafficManager = null
 var chase_target: Node3D = null
 var chase_speed: float = 18.0
 var chase_gap_m: float = 4.0
+var _target_pace: float = 0.0
 var driving: bool = false
 var parked: bool = true
 ## Seconds without moving although it wants to.
@@ -284,6 +285,9 @@ func _step_chase(delta: float) -> void:
 		if route == null:
 			driving = false
 		return
+	if delta > 0.0:
+		var moved: Vector3 = chase_target.global_position - last_seen
+		_target_pace = lerpf(_target_pace, minf(Vector2(moved.x, moved.z).length() / delta, 45.0), minf(1.0, delta * 6.0))
 	last_seen = chase_target.global_position
 	var to: Vector3 = last_seen - global_position
 	to.y = 0.0
@@ -293,7 +297,7 @@ func _step_chase(delta: float) -> void:
 	if clear:
 		_direct = true
 		route = null
-		var wanted: float = chase_speed if distance > chase_gap_m + 10.0 else clampf((distance - chase_gap_m) * 1.8, 0.0, chase_speed)
+		var wanted: float = chase_speed if distance > chase_gap_m + 10.0 else clampf(_target_pace + (distance - chase_gap_m) * 1.4, 0.0, chase_speed)
 		wanted = minf(wanted, sqrt(2.0 * BRAKE * 0.6 * maxf(_gap - GAP_M * 0.6, 0.0)) if _gap < distance - 3.0 else chase_speed)
 		speed = move_toward(speed, wanted, (SIREN_ACCELERATION if wanted > speed else BRAKE * 1.4) * delta)
 		var dir: Vector3 = to.normalized() if distance > 0.1 else _heading

@@ -22,6 +22,7 @@ const FOLLOW_REROUTE_S: float = 4.0
 const PARTNERS_ON_STREET: int = 2
 const LEAVE_STATION_MIN_M: float = 120.0
 const STATION_HIDE_M: float = 110.0
+const FOOT_WORK_M: float = Constants.AI_MID_RADIUS_M - 2.0
 const POP_IN_M: float = 90.0
 const OFF_MAP_M: float = 140.0
 ## Straight distance to road distance outside the known road graph.
@@ -465,10 +466,12 @@ func _update_visibility() -> void:
 		var distance: float = unit.position.distance_to(player) if player != Vector3.INF else INF
 		if agents.has(unit.id):
 			var parked: bool = unit.state == PoliceUnit.STATE_STATION or unit.state == PoliceUnit.STATE_OUT
-			if distance > cfg.hide_m or data_only or (parked and (distance > STATION_HIDE_M or not is_in_view(unit.position))):
+			# Men on foot don't think beyond the AI radius (AILod): their work goes on as data out there.
+			var on_foot: bool = distance > FOOT_WORK_M and _works_on_foot(unit)
+			if distance > cfg.hide_m or on_foot or data_only or (parked and (distance > STATION_HIDE_M or not is_in_view(unit.position))):
 				_hide(unit.id)
 			continue
-		if not data_only and distance < cfg.show_m and can_show(unit) and (distance > POP_IN_M or not is_in_view(unit.position)):
+		if not data_only and distance < cfg.show_m and not (distance > FOOT_WORK_M - 15.0 and _works_on_foot(unit)) and can_show(unit) and (distance > POP_IN_M or not is_in_view(unit.position)):
 			near.append(unit)
 	near.sort_custom(func(a: PoliceUnit, b: PoliceUnit) -> bool:
 		return _show_rank(a, player) < _show_rank(b, player))
@@ -476,6 +479,13 @@ func _update_visibility() -> void:
 		if count_full_sim() + unit.officer_ids.size() > get_full_sim_cap() and not _make_room(unit, player):
 			continue
 		show_unit(unit)
+
+
+func _works_on_foot(unit: PoliceUnit) -> bool:
+	if unit.task == null or unit.task.phase != UnitTask.PHASE_WORK:
+		return false
+	var agent: UnitAgent = get_agent(unit)
+	return agent == null or (agent.is_crew_out() and not agent.vehicle.driving)
 
 
 ## Whether the active camera looks at [param at] (nothing appears or vanishes in front of the player).

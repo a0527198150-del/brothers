@@ -133,6 +133,10 @@ class UnitJob:
 	var staged: bool = false
 	var arrived: bool = false
 	var work_s: float = 0.0
+	## Arrested before the player went away and the unit became data.
+	var caught: int = 0
+	## The unit's own chase inside the call (UnitWork.chase_in_call keeps its data here).
+	var chase: UnitTask = UnitTask.make(UnitTask.PURSUE)
 
 
 func _ready() -> void:
@@ -642,14 +646,19 @@ func step_unit_call(call_id: int, unit: PoliceUnit, agent: UnitAgent, delta: flo
 		var skill: int = office.force.get_unit_skill(unit, call_type.unit_skill)
 		if job.work_s < call_type.unit_work_s * (1.35 - 0.07 * float(skill)):
 			return
-		var ok: bool = office.sim.rng.randf() < office.sim.work.get_chance(unit, call_type.unit_skill, call_type.unit_difficulty)
+		var ok: bool = job.caught > 0 or office.sim.rng.randf() < get_unit_chance(unit, call_type)
 		_maybe_wound(job, unit)
 		_finish_unit_job(job, unit, null, ok, (maxi(job.dispatch_call.suspects_count, 1) if call_type.is_crime and not call_type.kid_call else 0) if ok else 0)
 		return
 	if not job.staged:
 		_stage_unit_job(job)
 	var how: StringName = &"busy"
-	if job.scene != null:
+	if office.sim.work.chase_in_call(unit, agent, job.chase, _driver_of_job(job), delta):
+		if job.scene != null:
+			job.scene.step(delta)
+			if job.scene.is_done():
+				how = &"done" if job.scene.ok else &"lost"
+	elif job.scene != null:
 		how = job.scene.unit_step(agent, delta)
 	elif call_type.kid_call:
 		how = _unit_talks_to_boy(job, agent)
@@ -663,7 +672,30 @@ func step_unit_call(call_id: int, unit: PoliceUnit, agent: UnitAgent, delta: flo
 	for node: Node3D in job.suspects:
 		if is_instance_valid(node) and node is Suspect and (node as Suspect).arrestable.is_arrested():
 			arrested += 1
-	_finish_unit_job(job, unit, agent, how == &"done", arrested)
+	_finish_unit_job(job, unit, agent, how == &"done" or arrested > 0, arrested)
+
+
+## Chance (0..1) that [param unit] solves a call of [param call_type] out of the player's sight.
+func get_unit_chance(unit: PoliceUnit, call_type: DispatchCallType) -> float:
+	return office.sim.work.get_chance(unit, call_type.unit_skill, call_type.unit_difficulty)
+
+
+## The first suspect of a unit's call who drives (or drove and is still free).
+func _driver_of_job(job: UnitJob) -> Suspect:
+	var free: Suspect = null
+	for node: Node3D in job.suspects:
+		var man: Suspect = node as Suspect if is_instance_valid(node) else null
+		if man == null or not (man.is_at_large() or man.mode == Suspect.Mode.DRIVING):
+			continue
+		if man.mode == Suspect.Mode.DRIVING:
+			free = man
+		elif man.arrestable.state in [ArrestableComponent.State.SURRENDERED, ArrestableComponent.State.KNEELING, ArrestableComponent.State.DOWN] \
+				and not job.chase.data.has("in_call") and man.global_position.distance_to(office.force.get_unit(job.unit_id).position) < 25.0:
+			# First the one who gave up gets his cuffs, then the crew drives after the other.
+			return null
+		elif free == null:
+			free = man
+	return free
 
 
 ## An officer walks to the boy, talks, and brings him back to the club: never a hand on him.
@@ -704,6 +736,7 @@ func _unstage_unit_job(job: UnitJob) -> void:
 	job.staged = false
 	for node: Node3D in job.suspects:
 		if is_instance_valid(node):
+			job.caught += 1 if node is Suspect and (node as Suspect).arrestable.is_arrested() else 0
 			node.queue_free()
 	job.suspects = []
 	if job.scene != null:

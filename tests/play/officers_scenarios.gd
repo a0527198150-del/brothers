@@ -344,8 +344,19 @@ func _run_unit_call(type_id: StringName) -> void:
 			if agent != null:
 				for man: UnitOfficer in agent.officers:
 					men += " %s@%.0f,%.0f" % [man.order, man.global_position.x - dispatch_call.position.x, man.global_position.z - dispatch_call.position.z]
+			if job != null:
+				for node: Node3D in job.suspects:
+					if is_instance_valid(node) and node is Suspect:
+						var man: Suspect = node as Suspect
+						var ride: Node3D = man.vehicle
+						men += " | %s@%.0f,%.0f lod %d wish %.1f mode %d state %d car %.1f m speed %.1f close %s" % [man.name, man.global_position.x - dispatch_call.position.x, man.global_position.z - dispatch_call.position.z, man.lod.level, man._desired_velocity.length(), man.mode, man.arrestable.state, agent.vehicle.global_position.distance_to(ride.global_position) if ride != null and agent != null else -1.0,
+								(ride.get_node("GetawayDriver") as GetawayDriver).speed if ride != null and ride.has_node("GetawayDriver") else -1.0, job.chase.data.get("close_s", "-")]
 			print("      %5.1f unit %s at %.0f m visible %s men%s | scene %s time %.0f" % [waited, unit.state, unit.position.distance_to(dispatch_call.position), agent != null, men,
 					job != null and job.scene != null, job.work_s if job != null else -1.0])
+	if dispatch_call.outcome == DispatchCall.OUTCOME_ESCAPED and sim.get_agent(unit) == null:
+		# Out of sight the crew's skill decides, and sometimes he gets away.
+		print("   %s by a unit out of sight: %.0f s, he got away" % [type_id, waited])
+		return
 	ok(dispatch_call.outcome == DispatchCall.OUTCOME_RESOLVED, "solved by the unit ('%s' after %.0f s, unit %s)" % [dispatch_call.outcome, waited, unit.state])
 	ok(EconomySystem.station_funds - funds == roundi(float(dispatch_call.money) * 0.5), "half the money: $%d of $%d" % [EconomySystem.station_funds - funds, dispatch_call.money])
 	ok(RankSystem.xp == xp, "the XP is the officers', not the player's")
@@ -553,3 +564,98 @@ func _drive_after(car: Node3D) -> void:
 		world.car.global_position = world.car.global_position.move_toward(spot, 34.0 / FPS)
 		world.car.global_basis = car.global_basis.orthonormalized().rotated(Vector3.UP, PI * 0.5 if block and i > 30 else 0.0)
 		await get_tree().physics_frame
+
+
+# --- partners -------------------------------------------------------------------------------------------------------------------
+
+func _hidden_man(id: StringName, at: Vector3, more: Dictionary = {}) -> Suspect:
+	var config: Dictionary = {"id": id, "archetype": &"thief", "position": at, "report_to_mission": false, "may_shoot": false, "courage": 0.3}
+	config.merge(more, true)
+	return world.spawn_suspect(config) as Suspect
+
+
+## Rafi scans and finds a hidden man; Raam finds him by scent; Meir sends Raam after a runner; not at an armed one.
+func play_partner_skills() -> void:
+	var j: Vector3 = junction(world.player.global_position)
+	await player_at(j + Vector3(12.0, 0.0, 12.0))
+	ok(await wait_for(func() -> bool: return office.get_partner(&"rafi") != null and office.get_partner(&"meir") != null, 5.0), "Rafi and Meir are here")
+	var rafi: Partner = office.get_partner(&"rafi")
+	var meir: Partner = office.get_partner(&"meir")
+	await wait_frames(60)
+	var raam: StageDog = meir.skills.get_dog()
+	if not ok(raam != null and raam.visible, "Raam is with Meir"):
+		return
+	ok(await wait_for(func() -> bool: return raam.global_position.distance_to(meir.global_position) < 4.0, 10.0), "beside him (%.1f m)" % raam.global_position.distance_to(meir.global_position))
+	var hidden: Suspect = _hidden_man(&"hidden", j + Vector3(24.0, 0.0, 12.5))
+	await wait_frames(6)
+	hidden.mode = Suspect.Mode.HIDE
+	hidden.process_mode = Node.PROCESS_MODE_DISABLED
+	# Rafi: scan the area.
+	var scans: Array = []
+	rafi.skills.scan_finished.connect(func(_p: Partner, found: Array) -> void: scans.append(found))
+	ok(RadioSystem.send_command(&"rafi", &"scan_area"), "scan the area")
+	ok(rafi.skills.job == &"", "at trust 50 he starts after a moment")
+	ok(await wait_for(func() -> bool: return rafi.skills.job == &"scan_area", 2.0), "he scans")
+	ok(await wait_for(func() -> bool: return not scans.is_empty(), 40.0), "done")
+	ok(not scans.is_empty() and (scans[0] as Array).has(hidden), "found the hidden man")
+	ok(RadioSystem.marks.size() >= 1, "marked him")
+	RadioSystem.clear_all_marks()
+	# Meir: Raam, search.
+	var finds: Array = []
+	raam.found.connect(func(who: Node3D) -> void: finds.append(who))
+	ok(RadioSystem.send_command(&"meir", &"dog_search"), "Raam, search")
+	ok(await wait_for(func() -> bool: return finds.has(hidden), 60.0), "Raam found him (mode %d, %.1f m)" % [raam.mode, raam.global_position.distance_to(hidden.global_position)])
+	hidden.queue_free()
+	# A runner: Raam brings him down, Meir cuffs him.
+	raam.follow(meir)
+	var runner: Suspect = _hidden_man(&"runner", j + Vector3(20.0, 0.0, 9.5), {"escape_distance_m": 900.0})
+	await wait_frames(6)
+	runner.arrestable.force_state(ArrestableComponent.State.FLEEING)
+	await wait_frames(20)
+	RadioSystem.place_mark(runner.global_position, &"runner", &"person")
+	ok(RadioSystem.send_command(&"meir", &"send_dog"), "send Raam")
+	ok(await wait_for(func() -> bool: return runner.arrestable.state == ArrestableComponent.State.DOWN or runner.arrestable.is_arrested(), 25.0), "Raam holds him (state %d)" % runner.arrestable.state)
+	ok(await wait_for(func() -> bool: return runner.arrestable.is_arrested(), 30.0), "Meir cuffs him")
+	# Never at a man with a gun.
+	var armed: Suspect = _hidden_man(&"armed", j + Vector3(20.0, 0.0, 9.5), {"armed": true})
+	await wait_frames(6)
+	ok(not meir.skills.send_dog(armed), "not sent at an armed man")
+	armed.queue_free()
+	# A pat on the head with the E key.
+	raam.follow(meir)
+	await wait_frames(60)
+	var pet: Interactable = raam.get_node("Pet") as Interactable
+	await _do({"do": &"go", "at": raam.global_position})
+	world.player.set_facing_yaw(_yaw_to(raam.global_position))
+	ok(pet != null and pet.enabled, "he can be petted")
+
+
+## Trust: cold = slow, close = covers by himself; the car talk; leaving a partner alone.
+func play_partner_trust() -> void:
+	var bond: PartnerBond = PartnerBond.shared()
+	ok(await wait_for(func() -> bool: return office.get_partner(&"meir") != null, 5.0), "partners are here")
+	var rafi: Partner = office.get_partner(&"rafi")
+	bond.change(&"rafi", -30)
+	RadioSystem.send_command(&"rafi", &"hold")
+	await wait_frames(60)
+	ok(rafi.order == Partner.ORDER_FOLLOW, "cold: a second later he still stands")
+	ok(await wait_for(func() -> bool: return rafi.order == Partner.ORDER_HOLD, 1.5), "then he does it")
+	bond.change(&"rafi", 60)
+	ok(rafi.skills.covers_by_himself(), "80: covers without a word")
+	RadioSystem.send_command(&"rafi", &"follow_me")
+	ok(await wait_for(func() -> bool: return rafi.order == Partner.ORDER_FOLLOW, 0.4), "quick now")
+	# The talk on the road.
+	var talks: Array[String] = []
+	office.life.talk_started.connect(func(id: String) -> void: talks.append(id))
+	office.life._pause_s = 0.0
+	await player_at(world.car.global_position + world.car.global_basis.x * 1.9)
+	ok(world.enter_car(), "into the car")
+	RadioSystem.reset()
+	ok(await wait_for(func() -> bool: return not talks.is_empty(), 90.0), "they talk on the road")
+	print("      talk: ", talks)
+	ok(await wait_for(func() -> bool: return RadioSystem.log_entries.any(func(e: Dictionary) -> bool: return str(e["text_key"]).begins_with("OFF_ROAD")), 20.0), "with subtitles and in the log")
+	# He was hit yesterday: a bandage until the morning.
+	bond.note_hit(&"meir")
+	world.exit_car()
+	await wait_frames(60)
+	ok(office.get_partner(&"meir").model.skeleton.has_node("Bandage"), "a small bandage on his arm")

@@ -54,14 +54,11 @@ func tick(delta: float) -> void:
 
 
 func unit_jobs() -> Array[Dictionary]:
-	return [{"at": at(-1.4, 0.8), "s": 16.0, "pose": HumanModel.Pose.TALK, "face": old_man.global_position}]
+	return [{"at": at(-1.4, 0.8), "s": 16.0, "pose": HumanModel.Pose.TALK, "face": old_man.global_position, "then": func() -> void: warned = true}]
 
 
-func unit_step(agent: UnitAgent, delta: float) -> StringName:
-	if messenger == null and _jobs_ready and _jobs.is_empty() and _busy_jobs.is_empty() and time_s < 60.0:
-		step(delta)
-		return &"busy"
-	return super(agent, delta)
+func unit_waits() -> bool:
+	return messenger == null and time_s < 120.0
 
 
 func get_bot_action() -> Dictionary:
