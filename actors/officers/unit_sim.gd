@@ -402,6 +402,12 @@ func _drive_near(unit: PoliceUnit, agent: UnitAgent, task: UnitTask, delta: floa
 	var target: Node3D = task.get_target()
 	if work.drives_itself(unit, agent, task, delta):
 		return
+	if bool(task.data.get("rolling", false)):
+		if car.speed > UnitWork.GET_OUT_MPS:
+			return
+		task.data.erase("rolling")
+		_arrive(unit, task)
+		return
 	if target != null or task.kind == UnitTask.FOLLOW:
 		_refresh_moving(unit, task, delta)
 	if car.route != unit.route or not car.driving:
@@ -421,10 +427,10 @@ func _drive_near(unit: PoliceUnit, agent: UnitAgent, task: UnitTask, delta: floa
 		return
 	unit.route_offset = car.offset
 	unit.speed = car.speed
-	car.max_speed = speed
+	car.max_speed = minf(speed, work.get_approach_limit(unit, task, car))
 	if work.is_close_enough(unit, task, car):
 		car.stop()
-		_arrive(unit, task)
+		task.data["rolling"] = true
 
 
 ## Top speed of the visible car (the average over ground of get_travel_speed includes lights and turns).

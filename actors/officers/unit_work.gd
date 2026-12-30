@@ -12,6 +12,8 @@ signal building_searched(unit: PoliceUnit, world_position: Vector3, found: Strin
 const SEARCH_ROOMS: int = 3
 const ROOM_S: float = 7.0
 const CLOSE_ON_FOOT_M: float = 16.0
+## The crew gets out when the car is slower than this.
+const GET_OUT_MPS: float = 1.5
 const FOLLOW_CAR_GAP_M: float = 9.0
 const TAIL_GAP_M: float = 38.0
 const TAIL_REPORT_S: float = 22.0
@@ -364,10 +366,17 @@ func is_close_enough(unit: PoliceUnit, task: UnitTask, car: UnitVehicle) -> bool
 		UnitTask.FOLLOW, UnitTask.BACKUP, UnitTask.COVER, UnitTask.FLANK:
 			return distance < CLOSE_ON_FOOT_M
 		UnitTask.ARREST:
-			return distance < CLOSE_ON_FOOT_M and car.speed < 9.0
+			return distance < CLOSE_ON_FOOT_M
 		UnitTask.CALL, UnitTask.GUARD, UnitTask.MOVE_TO, UnitTask.SEARCH:
 			return distance < 9.0
 	return false
+
+
+## Tasks whose goal is a man beside the road: the car slows down towards him instead of the end of its route.
+func get_approach_limit(unit: PoliceUnit, task: UnitTask, car: UnitVehicle) -> float:
+	if task.kind not in [UnitTask.FOLLOW, UnitTask.BACKUP, UnitTask.COVER, UnitTask.FLANK, UnitTask.ARREST]:
+		return INF
+	return UnitVehicle.approach_speed(car.global_position.distance_to(sim.get_destination(unit, task)), CLOSE_ON_FOOT_M * 0.6)
 
 
 func _step_chase(unit: PoliceUnit, agent: UnitAgent, task: UnitTask, delta: float) -> void:
@@ -388,7 +397,15 @@ func _step_chase(unit: PoliceUnit, agent: UnitAgent, task: UnitTask, delta: floa
 		if not man.is_at_large():
 			task.phase = UnitTask.PHASE_WORK
 			return
-		if distance < sim.cfg.chase_catch_m or (distance < 24.0 and not car.driving):
+		if bool(task.data.get("stopping", false)) and car.speed > GET_OUT_MPS:
+			return
+		if distance < sim.cfg.chase_catch_m and not bool(task.data.get("stopping", false)):
+			# Brakes first, then the doors open.
+			car.stop()
+			task.data["stopping"] = true
+			return
+		if bool(task.data.get("stopping", false)) or (distance < 24.0 and not car.driving):
+			task.data.erase("stopping")
 			car.stop()
 			task.phase = UnitTask.PHASE_WORK
 			task.elapsed_s = 0.0

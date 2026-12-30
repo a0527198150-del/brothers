@@ -26,6 +26,7 @@ const SIREN_ACCELERATION: float = 5.0
 const BRAKE: float = 6.0
 const TURN_GRIP: float = 4.6
 const RED_PASS_MPS: float = 4.5
+const PERSON_STOP_M: float = 9.0
 const LOOK_AHEAD_M: float = 26.0
 const GAP_M: float = 3.2
 const SENSE_INTERVAL_S: float = 0.12
@@ -213,7 +214,7 @@ func step(delta: float) -> void:
 # --- on the route ----------------------------------------------------------------------------------------
 
 func _step_route(delta: float) -> void:
-	var limit: float = max_speed if chase_target == null else chase_speed
+	var limit: float = max_speed if chase_target == null else minf(chase_speed, _person_limit(global_position.distance_to(last_seen)))
 	var remaining: float = route.length - offset
 	for turn: Dictionary in route.turns:
 		var ahead: float = float(turn["offset"]) - offset
@@ -303,6 +304,7 @@ func _step_chase(delta: float) -> void:
 		route = null
 		var wanted: float = chase_speed if distance > chase_gap_m + 10.0 else clampf(_target_pace + (distance - chase_gap_m) * 1.4, 0.0, chase_speed)
 		wanted = minf(wanted, sqrt(2.0 * BRAKE * 0.6 * maxf(_gap - GAP_M * 0.6, 0.0)) if _gap < distance - 3.0 else chase_speed)
+		wanted = minf(wanted, _person_limit(distance))
 		speed = move_toward(speed, wanted, (SIREN_ACCELERATION if wanted > speed else BRAKE * 1.4) * delta)
 		var dir: Vector3 = to.normalized() if distance > 0.1 else _heading
 		var angle: float = _heading.signed_angle_to(dir, Vector3.UP)
@@ -317,6 +319,18 @@ func _step_chase(delta: float) -> void:
 		route = routes.find_route(global_position, _guess_target(), _heading)
 		offset = 0.0
 		_lateral = 0.0
+
+
+## Nobody races up to a man on foot: slow enough at [param distance] metres to stop beside him.
+func _person_limit(distance: float) -> float:
+	if not chase_target is CharacterBody3D:
+		return INF
+	return approach_speed(distance, PERSON_STOP_M) + _target_pace
+
+
+## Speed from which the car stops within [param distance] - [param short_m] metres, never less than a walk.
+static func approach_speed(distance: float, short_m: float) -> float:
+	return sqrt(2.0 * BRAKE * 0.8 * maxf(distance - short_m, 0.0)) + 2.0
 
 
 ## Where the runner will be in a moment (a good driver aims ahead of him).
