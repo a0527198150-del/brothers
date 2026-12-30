@@ -1,0 +1,199 @@
+{
+	"base_cells": 4,
+	"base_parking": 4,
+	"base_radio_range_m": 1200,
+	"upgraded_radio_range_m": 2000,
+	"city_radio_rank": 10,
+	"all_radio_rank": 18,
+	"hq_cells": 40,
+	"rank_cell_bonus": {
+		"5": 2,
+		"9": 4,
+		"19": 10
+	},
+	"helicopter_eta_min": 3,
+	"rooms": [
+		{
+			"id": "monitor_corner",
+			"build_hours": 0,
+			"where": "station",
+			"effects": {}
+		},
+		{
+			"id": "armory",
+			"build_hours": 0,
+			"where": "station",
+			"effects": {}
+		},
+		{
+			"id": "armory_2",
+			"build_hours": 12,
+			"where": "station",
+			"effects": {}
+		},
+		{
+			"id": "cells_1",
+			"build_hours": 12,
+			"where": "station",
+			"effects": {
+				"cells": 8
+			}
+		},
+		{
+			"id": "cells_2",
+			"build_hours": 24,
+			"where": "station",
+			"effects": {
+				"cells": 16
+			}
+		},
+		{
+			"id": "garage",
+			"build_hours": 6,
+			"where": "station",
+			"effects": {}
+		},
+		{
+			"id": "youth_club",
+			"build_hours": 12,
+			"where": "club",
+			"effects": {
+				"trust_south": 5,
+				"weekly_tips": 1
+			}
+		},
+		{
+			"id": "shooting_range",
+			"build_hours": 12,
+			"where": "station",
+			"effects": {
+				"training": "shooting"
+			}
+		},
+		{
+			"id": "interrogation_room",
+			"build_hours": 12,
+			"where": "station",
+			"effects": {
+				"training": "investigation"
+			}
+		},
+		{
+			"id": "dispatch_room",
+			"build_hours": 12,
+			"where": "station",
+			"effects": {
+				"radio_range_m": 1000
+			}
+		},
+		{
+			"id": "gym",
+			"build_hours": 12,
+			"where": "station",
+			"effects": {
+				"training": "fitness",
+				"mood": 3,
+				"energy": 1.5
+			}
+		},
+		{
+			"id": "briefing_room",
+			"build_hours": 12,
+			"where": "station",
+			"effects": {
+				"training": "discipline",
+				"briefing_mood": 5
+			}
+		},
+		{
+			"id": "parking_1",
+			"build_hours": 24,
+			"where": "yard",
+			"effects": {
+				"parking": 10
+			}
+		},
+		{
+			"id": "parking_2",
+			"build_hours": 24,
+			"where": "yard",
+			"effects": {
+				"parking": 20
+			}
+		},
+		{
+			"id": "clinic",
+			"build_hours": 12,
+			"where": "station",
+			"effects": {
+				"injury_time": 0.7
+			}
+		},
+		{
+			"id": "driving_track",
+			"build_hours": 24,
+			"where": "yard",
+			"effects": {
+				"training": "driving"
+			}
+		},
+		{
+			"id": "kennel",
+			"build_hours": 12,
+			"where": "yard",
+			"effects": {
+				"k9": true
+			}
+		},
+		{
+			"id": "drone_room",
+			"build_hours": 12,
+			"where": "station",
+			"effects": {
+				"drone_city": true
+			}
+		},
+		{
+			"id": "forensic_lab_room",
+			"build_hours": 24,
+			"where": "station",
+			"effects": {
+				"lab": true
+			}
+		},
+		{
+			"id": "camera_room",
+			"build_hours": 24,
+			"where": "station",
+			"effects": {
+				"camera_room": true
+			}
+		},
+		{
+			"id": "harbor_substation",
+			"build_hours": 24,
+			"where": "harbor",
+			"effects": {
+				"response_harbor": 0.5,
+				"boats": 4
+			}
+		},
+		{
+			"id": "district_substation",
+			"build_hours": 24,
+			"where": "district",
+			"effects": {
+				"response": 0.5,
+				"crime_day": -1
+			}
+		},
+		{
+			"id": "helipad",
+			"build_hours": 36,
+			"where": "roof",
+			"effects": {
+				"helicopter_eta_min": 1
+			}
+		}
+	]
+}

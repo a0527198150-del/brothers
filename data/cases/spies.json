@@ -1,0 +1,334 @@
+{
+	"spies": [
+		{
+			"id": "noam",
+			"name_key": "SPY_NAME_NOAM",
+			"nick_key": "SPY_NICK_NOAM",
+			"district": 0,
+			"age": 11,
+			"mission": "m_1_3",
+			"where_key": "SPY_WHERE_NOAM",
+			"special_key": "SPY_SPECIAL_NOAM",
+			"best_task": "map"
+		},
+		{
+			"id": "eli",
+			"name_key": "SPY_NAME_ELI",
+			"nick_key": "SPY_NICK_ELI",
+			"district": 0,
+			"age": 11,
+			"mission": "spy_2",
+			"where_key": "SPY_WHERE_ELI",
+			"special_key": "SPY_SPECIAL_ELI",
+			"best_task": "rumours"
+		},
+		{
+			"id": "shmulik",
+			"name_key": "SPY_NAME_SHMULIK",
+			"nick_key": "SPY_NICK_SHMULIK",
+			"district": 0,
+			"age": 13,
+			"mission": "spy_3",
+			"where_key": "SPY_WHERE_SHMULIK",
+			"special_key": "SPY_SPECIAL_SHMULIK",
+			"best_task": "photo_cars"
+		},
+		{
+			"id": "barak",
+			"name_key": "SPY_NAME_BARAK",
+			"nick_key": "SPY_NICK_BARAK",
+			"district": 1,
+			"age": 12,
+			"mission": "spy_4",
+			"where_key": "SPY_WHERE_BARAK",
+			"special_key": "SPY_SPECIAL_BARAK",
+			"best_task": "observe"
+		},
+		{
+			"id": "yoni",
+			"name_key": "SPY_NAME_YONI",
+			"nick_key": "SPY_NICK_YONI",
+			"district": 2,
+			"age": 12,
+			"mission": "spy_5",
+			"where_key": "SPY_WHERE_YONI",
+			"special_key": "SPY_SPECIAL_YONI",
+			"best_task": "observe"
+		},
+		{
+			"id": "dudi",
+			"name_key": "SPY_NAME_DUDI",
+			"nick_key": "SPY_NICK_DUDI",
+			"district": 3,
+			"age": 13,
+			"mission": "spy_6",
+			"where_key": "SPY_WHERE_DUDI",
+			"special_key": "SPY_SPECIAL_DUDI",
+			"best_task": "observe"
+		},
+		{
+			"id": "itamar",
+			"name_key": "SPY_NAME_ITAMAR",
+			"nick_key": "SPY_NICK_ITAMAR",
+			"district": 4,
+			"age": 13,
+			"mission": "spy_7",
+			"where_key": "SPY_WHERE_ITAMAR",
+			"special_key": "SPY_SPECIAL_ITAMAR",
+			"best_task": "find_place"
+		},
+		{
+			"id": "tzvika",
+			"name_key": "SPY_NAME_TZVIKA",
+			"nick_key": "SPY_NICK_TZVIKA",
+			"district": 5,
+			"age": 11,
+			"mission": "spy_8",
+			"where_key": "SPY_WHERE_TZVIKA",
+			"special_key": "SPY_SPECIAL_TZVIKA",
+			"best_task": "observe"
+		}
+	],
+	"tasks": [
+		{
+			"id": "observe",
+			"name_key": "SPY_TASK_OBSERVE",
+			"note_key": "SPY_TASK_OBSERVE_NOTE",
+			"hours": [
+				2,
+				4
+			],
+			"cover": 12,
+			"once": false
+		},
+		{
+			"id": "photo_cars",
+			"name_key": "SPY_TASK_PHOTO_CARS",
+			"note_key": "SPY_TASK_PHOTO_CARS_NOTE",
+			"hours": [
+				1,
+				2
+			],
+			"cover": 10,
+			"once": false
+		},
+		{
+			"id": "rumours",
+			"name_key": "SPY_TASK_RUMOURS",
+			"note_key": "SPY_TASK_RUMOURS_NOTE",
+			"hours": [
+				3,
+				3
+			],
+			"cover": 8,
+			"once": false
+		},
+		{
+			"id": "find_place",
+			"name_key": "SPY_TASK_FIND_PLACE",
+			"note_key": "SPY_TASK_FIND_PLACE_NOTE",
+			"hours": [
+				4,
+				6
+			],
+			"cover": 15,
+			"once": false
+		},
+		{
+			"id": "map",
+			"name_key": "SPY_TASK_MAP",
+			"note_key": "SPY_TASK_MAP_NOTE",
+			"hours": [
+				5,
+				5
+			],
+			"cover": 10,
+			"once": true
+		}
+	],
+	"reports": [
+		{
+			"id": "van",
+			"spies": [
+				"noam",
+				"shmulik",
+				"eli"
+			],
+			"weather": "any",
+			"kind": "car",
+			"text_key": "SPY_REPORT_VAN"
+		},
+		{
+			"id": "corner",
+			"spies": [
+				"noam",
+				"eli"
+			],
+			"weather": "any",
+			"kind": "hotspot",
+			"text_key": "SPY_REPORT_CORNER"
+		},
+		{
+			"id": "rumour",
+			"spies": [
+				"eli"
+			],
+			"weather": "any",
+			"kind": "rumour",
+			"text_key": "SPY_REPORT_RUMOUR"
+		},
+		{
+			"id": "photo",
+			"spies": [
+				"shmulik"
+			],
+			"weather": "clear",
+			"kind": "photo",
+			"text_key": "SPY_REPORT_PHOTO"
+		},
+		{
+			"id": "photo_rain",
+			"spies": [
+				"shmulik"
+			],
+			"weather": "rain",
+			"kind": "none",
+			"text_key": "SPY_REPORT_PHOTO_RAIN"
+		},
+		{
+			"id": "shortcut",
+			"spies": [
+				"noam"
+			],
+			"weather": "any",
+			"kind": "none",
+			"text_key": "SPY_REPORT_SHORTCUT"
+		},
+		{
+			"id": "market",
+			"spies": [
+				"barak"
+			],
+			"weather": "any",
+			"kind": "hotspot",
+			"text_key": "SPY_REPORT_MARKET"
+		},
+		{
+			"id": "roof_rain",
+			"spies": [
+				"barak"
+			],
+			"weather": "rain",
+			"kind": "none",
+			"text_key": "SPY_REPORT_ROOF_RAIN"
+		},
+		{
+			"id": "train",
+			"spies": [
+				"yoni"
+			],
+			"weather": "any",
+			"kind": "train",
+			"text_key": "SPY_REPORT_TRAIN"
+		},
+		{
+			"id": "wagon",
+			"spies": [
+				"yoni"
+			],
+			"weather": "any",
+			"kind": "evidence",
+			"text_key": "SPY_REPORT_WAGON"
+		},
+		{
+			"id": "boats",
+			"spies": [
+				"dudi"
+			],
+			"weather": "clear",
+			"kind": "boats",
+			"text_key": "SPY_REPORT_BOATS"
+		},
+		{
+			"id": "fog",
+			"spies": [
+				"dudi"
+			],
+			"weather": "fog",
+			"kind": "boats",
+			"text_key": "SPY_REPORT_FOG"
+		},
+		{
+			"id": "files",
+			"spies": [
+				"itamar"
+			],
+			"weather": "any",
+			"kind": "evidence",
+			"text_key": "SPY_REPORT_FILES"
+		},
+		{
+			"id": "villa",
+			"spies": [
+				"tzvika"
+			],
+			"weather": "any",
+			"kind": "hotspot",
+			"text_key": "SPY_REPORT_VILLA"
+		},
+		{
+			"id": "quiet",
+			"spies": [
+				"noam",
+				"eli",
+				"shmulik",
+				"barak",
+				"yoni",
+				"dudi",
+				"itamar",
+				"tzvika"
+			],
+			"weather": "any",
+			"kind": "none",
+			"text_key": "SPY_REPORT_QUIET"
+		}
+	],
+	"report_hour": 8,
+	"work_from": 8,
+	"work_to": 19,
+	"cover_warning": 70,
+	"cover_max": 100,
+	"cover_rest_per_day": 25,
+	"rumour_true_chance": 0.75,
+	"rumour_true_chance_gold": 1.0,
+	"success_chance": [
+		0.6,
+		0.7,
+		0.8,
+		0.9,
+		1.0
+	],
+	"tasks_per_day": [
+		0,
+		1,
+		2,
+		2,
+		3
+	],
+	"points_per_task": 10,
+	"club_points": {
+		"club_hoops": 50,
+		"club_computers": 0,
+		"club_darkroom": 80,
+		"club_kitchen": 100,
+		"club_indoor_court": 250
+	},
+	"train_base_minutes": [
+		860,
+		1230
+	],
+	"network_mission": "spy_9",
+	"rumour_map_mission": "spy_14",
+	"plate_mark_minutes": 10,
+	"youth_after_kids": 3
+}

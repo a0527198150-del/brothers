@@ -692,7 +692,10 @@ func _check_plates() -> void:
 
 ## True when the camera room was built (recording, automatic plates, REC).
 func has_camera_room() -> bool:
-	return economy != null and bool(economy.call(&"owns", settings.camera_room_item_id))
+	if economy == null or not bool(economy.call(&"owns", settings.camera_room_item_id)):
+		return false
+	var ops: Node = get_node_or_null(^"/root/StationOps")
+	return ops == null or economy.name != &"EconomySystem" or not (ops.get(&"rooms") as StationRooms).is_building(settings.camera_room_item_id)
 
 
 ## Adds a plate to the "wanted vehicles" list. Returns false when it was already there.

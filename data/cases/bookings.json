@@ -1,0 +1,235 @@
+{
+	"charges": [
+		"theft",
+		"robbery",
+		"weapon",
+		"forgery",
+		"smuggling",
+		"assault",
+		"fleeing",
+		"protection",
+		"car_theft",
+		"burglary",
+		"bribery"
+	],
+	"items": {
+		"wallet": {
+			"name_key": "ITEM_WALLET",
+			"evidence": false,
+			"charges": [],
+			"evidence_def": ""
+		},
+		"house_keys": {
+			"name_key": "ITEM_HOUSE_KEYS",
+			"evidence": false,
+			"charges": [],
+			"evidence_def": ""
+		},
+		"comb": {
+			"name_key": "ITEM_COMB",
+			"evidence": false,
+			"charges": [],
+			"evidence_def": ""
+		},
+		"bus_ticket": {
+			"name_key": "ITEM_BUS_TICKET",
+			"evidence": false,
+			"charges": [],
+			"evidence_def": ""
+		},
+		"sandwich": {
+			"name_key": "ITEM_SANDWICH",
+			"evidence": false,
+			"charges": [],
+			"evidence_def": ""
+		},
+		"watch_own": {
+			"name_key": "ITEM_WATCH_OWN",
+			"evidence": false,
+			"charges": [],
+			"evidence_def": ""
+		},
+		"glasses": {
+			"name_key": "ITEM_GLASSES",
+			"evidence": false,
+			"charges": [],
+			"evidence_def": ""
+		},
+		"newspaper": {
+			"name_key": "ITEM_NEWSPAPER",
+			"evidence": false,
+			"charges": [],
+			"evidence_def": ""
+		},
+		"stolen_watch": {
+			"name_key": "ITEM_STOLEN_WATCH",
+			"evidence": true,
+			"charges": [
+				"theft",
+				"robbery"
+			],
+			"evidence_def": "stolen_goods"
+		},
+		"stolen_wallets": {
+			"name_key": "ITEM_STOLEN_WALLETS",
+			"evidence": true,
+			"charges": [
+				"theft"
+			],
+			"evidence_def": "stolen_goods"
+		},
+		"crowbar": {
+			"name_key": "ITEM_CROWBAR",
+			"evidence": true,
+			"charges": [
+				"burglary",
+				"car_theft"
+			],
+			"evidence_def": "burglary_tools"
+		},
+		"screwdriver": {
+			"name_key": "ITEM_SCREWDRIVER",
+			"evidence": true,
+			"charges": [
+				"burglary",
+				"car_theft"
+			],
+			"evidence_def": "burglary_tools"
+		},
+		"knife": {
+			"name_key": "ITEM_KNIFE",
+			"evidence": true,
+			"charges": [
+				"weapon",
+				"robbery"
+			],
+			"evidence_def": "weapon"
+		},
+		"pistol": {
+			"name_key": "ITEM_PISTOL",
+			"evidence": true,
+			"charges": [
+				"weapon"
+			],
+			"evidence_def": "weapon"
+		},
+		"fake_bills": {
+			"name_key": "ITEM_FAKE_BILLS",
+			"evidence": true,
+			"charges": [
+				"forgery"
+			],
+			"evidence_def": "fake_bill"
+		},
+		"ledger_page": {
+			"name_key": "ITEM_LEDGER_PAGE",
+			"evidence": true,
+			"charges": [
+				"protection"
+			],
+			"evidence_def": "ledger"
+		},
+		"car_keys": {
+			"name_key": "ITEM_CAR_KEYS",
+			"evidence": true,
+			"charges": [
+				"car_theft"
+			],
+			"evidence_def": "keys"
+		},
+		"plates": {
+			"name_key": "ITEM_PLATES",
+			"evidence": true,
+			"charges": [
+				"car_theft",
+				"forgery"
+			],
+			"evidence_def": "plate"
+		},
+		"seal": {
+			"name_key": "ITEM_SEAL",
+			"evidence": true,
+			"charges": [
+				"smuggling"
+			],
+			"evidence_def": "document"
+		},
+		"phone": {
+			"name_key": "ITEM_PHONE",
+			"evidence": true,
+			"charges": [
+				"smuggling",
+				"protection"
+			],
+			"evidence_def": "phone"
+		},
+		"envelope": {
+			"name_key": "ITEM_ENVELOPE",
+			"evidence": true,
+			"charges": [
+				"bribery"
+			],
+			"evidence_def": "document"
+		}
+	},
+	"call_charges": {
+		"shoplifting": [
+			"theft"
+		],
+		"street_fight": [
+			"assault"
+		],
+		"car_theft": [
+			"car_theft"
+		],
+		"burglary": [
+			"burglary"
+		],
+		"illegal_weapon": [
+			"weapon"
+		],
+		"counterfeit_sale": [
+			"forgery"
+		],
+		"smuggling_handoff": [
+			"smuggling"
+		],
+		"suspicious_vehicle": [
+			"car_theft"
+		],
+		"protection_money": [
+			"protection"
+		],
+		"store_robbery": [
+			"robbery"
+		],
+		"street_crime": [
+			"car_theft"
+		],
+		"hot_spot": [
+			"protection"
+		]
+	},
+	"first_names": 24,
+	"last_names": 24,
+	"alibis": 6,
+	"unit_seconds": [
+		30,
+		90
+	],
+	"van_seconds": [
+		120,
+		180
+	],
+	"van_capacity": 6,
+	"jail_run_hours": 3,
+	"jail_run_capacity": 4,
+	"court_hour": 9,
+	"hold_min_score": 50,
+	"bail_return_days": [
+		2,
+		4
+	],
+	"bail_return_chance": 0.5,
+	"auto_booking_quality": 0.5
+}

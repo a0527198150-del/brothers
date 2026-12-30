@@ -1,0 +1,81 @@
+{
+	"per_day": [
+		2,
+		4
+	],
+	"keep_notes": 8,
+	"visitors": [
+		{
+			"id": "lost_dog",
+			"min_trust": 0,
+			"max_trust": 100,
+			"text_key": "VISITOR_NOTE_LOST_DOG"
+		},
+		{
+			"id": "no_sleep",
+			"min_trust": 0,
+			"max_trust": 40,
+			"text_key": "VISITOR_NOTE_NO_SLEEP"
+		},
+		{
+			"id": "afraid",
+			"min_trust": 0,
+			"max_trust": 30,
+			"text_key": "VISITOR_NOTE_AFRAID"
+		},
+		{
+			"id": "lamp",
+			"min_trust": 0,
+			"max_trust": 60,
+			"text_key": "VISITOR_NOTE_LAMP"
+		},
+		{
+			"id": "thanks_quiet",
+			"min_trust": 35,
+			"max_trust": 100,
+			"text_key": "VISITOR_NOTE_THANKS_QUIET"
+		},
+		{
+			"id": "bike",
+			"min_trust": 20,
+			"max_trust": 100,
+			"text_key": "VISITOR_NOTE_BIKE"
+		},
+		{
+			"id": "grocery",
+			"min_trust": 40,
+			"max_trust": 100,
+			"text_key": "VISITOR_NOTE_GROCERY"
+		},
+		{
+			"id": "wave",
+			"min_trust": 60,
+			"max_trust": 100,
+			"text_key": "VISITOR_NOTE_WAVE"
+		},
+		{
+			"id": "cake",
+			"min_trust": 75,
+			"max_trust": 100,
+			"text_key": "VISITOR_NOTE_CAKE"
+		},
+		{
+			"id": "call_us",
+			"min_trust": 75,
+			"max_trust": 100,
+			"text_key": "VISITOR_NOTE_CALL_US"
+		},
+		{
+			"id": "old_days",
+			"min_trust": 50,
+			"max_trust": 100,
+			"text_key": "VISITOR_NOTE_OLD_DAYS"
+		},
+		{
+			"id": "parking",
+			"min_trust": 0,
+			"max_trust": 100,
+			"text_key": "VISITOR_NOTE_PARKING"
+		}
+	]
+}

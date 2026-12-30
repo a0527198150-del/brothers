@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="PriceTable" format=3]
+
+[ext_resource type="Script" path="res://data/economy/shop_item_data.gd" id="1_item"]
+[ext_resource type="Script" path="res://data/economy/price_table.gd" id="2_table"]
+
+[sub_resource type="Resource" id="Resource_hat_visor"]
+script = ExtResource("1_item")
+item_id = &"hat_visor"
+name_key = "SHOP_HAT_VISOR"
+category = &"accessory"
+wallet = &"personal"
+price = 40
+
+[sub_resource type="Resource" id="Resource_hat_winter"]
+script = ExtResource("1_item")
+item_id = &"hat_winter"
+name_key = "SHOP_HAT_WINTER"
+category = &"accessory"
+wallet = &"personal"
+price = 60
+rank_required = 3
+
+[sub_resource type="Resource" id="Resource_hat_dress"]
+script = ExtResource("1_item")
+item_id = &"hat_dress"
+name_key = "SHOP_HAT_DRESS"
+category = &"accessory"
+wallet = &"personal"
+price = 120
+rank_required = 5
+
+[sub_resource type="Resource" id="Resource_glasses_clear"]
+script = ExtResource("1_item")
+item_id = &"glasses_clear"
+name_key = "SHOP_GLASSES_CLEAR"
+category = &"accessory"
+wallet = &"personal"
+price = 70
+
+[sub_resource type="Resource" id="Resource_watch_steel"]
+script = ExtResource("1_item")
+item_id = &"watch_steel"
+name_key = "SHOP_WATCH_STEEL"
+category = &"accessory"
+wallet = &"personal"
+price = 150
+
+[sub_resource type="Resource" id="Resource_watch_field"]
+script = ExtResource("1_item")
+item_id = &"watch_field"
+name_key = "SHOP_WATCH_FIELD"
+category = &"accessory"
+wallet = &"personal"
+price = 450
+rank_required = 6
+
+[sub_resource type="Resource" id="Resource_watch_gold"]
+script = ExtResource("1_item")
+item_id = &"watch_gold"
+name_key = "SHOP_WATCH_GOLD"
+category = &"accessory"
+wallet = &"personal"
+price = 1200
+rank_required = 12
+
+[sub_resource type="Resource" id="Resource_coat_command"]
+script = ExtResource("1_item")
+item_id = &"coat_command"
+name_key = "SHOP_COAT_COMMAND"
+category = &"uniform"
+wallet = &"personal"
+price = 700
+rank_required = 14
+
+[sub_resource type="Resource" id="Resource_dress_white"]
+script = ExtResource("1_item")
+item_id = &"dress_white"
+name_key = "SHOP_DRESS_WHITE"
+category = &"uniform"
+wallet = &"personal"
+rank_required = 20
+given = true
+
+[sub_resource type="Resource" id="Resource_casual_clothes"]
+script = ExtResource("1_item")
+item_id = &"casual_clothes"
+name_key = "SHOP_CASUAL_CLOTHES"
+category = &"uniform"
+wallet = &"personal"
+given = true
+
+[resource]
+script = ExtResource("2_table")
+table_id = &"personal_extra"
+items = Array[ExtResource("1_item")]([SubResource("Resource_hat_visor"), SubResource("Resource_hat_winter"), SubResource("Resource_hat_dress"), SubResource("Resource_glasses_clear"), SubResource("Resource_watch_steel"), SubResource("Resource_watch_field"), SubResource("Resource_watch_gold"), SubResource("Resource_coat_command"), SubResource("Resource_dress_white"), SubResource("Resource_casual_clothes")])

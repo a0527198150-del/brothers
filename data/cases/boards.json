@@ -1,0 +1,1029 @@
+{
+	"bosses": {
+		"snake": {
+			"districts": [
+				0,
+				1
+			],
+			"chapter": 1,
+			"last_mission": "m_1_10"
+		},
+		"baron": {
+			"districts": [
+				2
+			],
+			"chapter": 2,
+			"last_mission": "m_2_10"
+		},
+		"captain": {
+			"districts": [
+				3
+			],
+			"chapter": 3,
+			"last_mission": "m_3_10"
+		},
+		"fox": {
+			"districts": [
+				4,
+				5
+			],
+			"chapter": 4,
+			"last_mission": "m_4_10"
+		},
+		"shadow": {
+			"districts": [
+				6
+			],
+			"chapter": 5,
+			"last_mission": "m_5_10"
+		}
+	},
+	"relations": [
+		"works_for",
+		"met_with",
+		"his_car",
+		"pays",
+		"owns",
+		"manages",
+		"stored_at",
+		"wrote",
+		"escape",
+		"hired",
+		"covers",
+		"sold_at",
+		"printed_at",
+		"signed",
+		"listed_in",
+		"takes_from"
+	],
+	"boards": {
+		"snake": {
+			"cards": [
+				{
+					"id": "boss",
+					"kind": "boss",
+					"title_key": "CARD_SNAKE_BOSS",
+					"sub_key": "CARD_SNAKE_BOSS_SUB",
+					"when": {
+						"always": true
+					},
+					"x": 500,
+					"y": 60
+				},
+				{
+					"id": "eddie",
+					"kind": "person",
+					"title_key": "CARD_SNAKE_EDDIE",
+					"sub_key": "CARD_SNAKE_EDDIE_SUB",
+					"when": {
+						"mission": "m_0_2"
+					},
+					"x": 190,
+					"y": 150
+				},
+				{
+					"id": "warehouse",
+					"kind": "place",
+					"title_key": "CARD_SNAKE_WAREHOUSE",
+					"sub_key": "CARD_SNAKE_WAREHOUSE_SUB",
+					"when": {
+						"mission": "m_0_2"
+					},
+					"x": 60,
+					"y": 330
+				},
+				{
+					"id": "notebook",
+					"kind": "document",
+					"title_key": "CARD_SNAKE_NOTEBOOK",
+					"sub_key": "CARD_SNAKE_NOTEBOOK_SUB",
+					"when": {
+						"mission": "m_1_1"
+					},
+					"x": 330,
+					"y": 330
+				},
+				{
+					"id": "grocery",
+					"kind": "place",
+					"title_key": "CARD_SNAKE_GROCERY",
+					"sub_key": "CARD_SNAKE_GROCERY_SUB",
+					"when": {
+						"mission": "m_1_1"
+					},
+					"x": 330,
+					"y": 470
+				},
+				{
+					"id": "franco",
+					"kind": "person",
+					"title_key": "CARD_SNAKE_FRANCO",
+					"sub_key": "CARD_SNAKE_FRANCO_SUB",
+					"when": {
+						"mission": "m_1_4"
+					},
+					"x": 640,
+					"y": 200
+				},
+				{
+					"id": "pawnshop",
+					"kind": "place",
+					"title_key": "CARD_SNAKE_PAWNSHOP",
+					"sub_key": "CARD_SNAKE_PAWNSHOP_SUB",
+					"when": {
+						"mission": "m_1_4"
+					},
+					"x": 640,
+					"y": 400
+				},
+				{
+					"id": "watch",
+					"kind": "object",
+					"title_key": "CARD_SNAKE_WATCH",
+					"sub_key": "CARD_SNAKE_WATCH_SUB",
+					"when": {
+						"mission": "m_1_4"
+					},
+					"x": 830,
+					"y": 470
+				},
+				{
+					"id": "marcus",
+					"kind": "person",
+					"title_key": "CARD_SNAKE_MARCUS",
+					"sub_key": "CARD_SNAKE_MARCUS_SUB",
+					"when": {
+						"mission": "m_1_6"
+					},
+					"x": 830,
+					"y": 140
+				},
+				{
+					"id": "tunnel",
+					"kind": "place",
+					"title_key": "CARD_SNAKE_TUNNEL",
+					"sub_key": "CARD_SNAKE_TUNNEL_SUB",
+					"when": {
+						"mission": "m_1_7"
+					},
+					"x": 880,
+					"y": 310
+				},
+				{
+					"id": "hat_man",
+					"kind": "question",
+					"title_key": "CARD_SNAKE_HAT_MAN",
+					"sub_key": "CARD_SNAKE_HAT_MAN_SUB",
+					"when": {
+						"evidence_kinds": [
+							"testimony",
+							"clip"
+						],
+						"count": 2
+					},
+					"x": 130,
+					"y": 470
+				}
+			],
+			"links": [
+				{
+					"a": "eddie",
+					"b": "warehouse",
+					"answer": "manages",
+					"options": [
+						"manages",
+						"owns",
+						"covers"
+					],
+					"rafi_key": "LINK_SNAKE_1",
+					"lead_key": "LEAD_SNAKE_1",
+					"lead_spot": "hs_0_1"
+				},
+				{
+					"a": "notebook",
+					"b": "grocery",
+					"answer": "listed_in",
+					"options": [
+						"signed",
+						"listed_in",
+						"printed_at"
+					],
+					"rafi_key": "LINK_SNAKE_2",
+					"lead_key": "LEAD_SNAKE_2",
+					"lead_spot": "hs_1_2"
+				},
+				{
+					"a": "watch",
+					"b": "pawnshop",
+					"answer": "sold_at",
+					"options": [
+						"stored_at",
+						"printed_at",
+						"sold_at"
+					],
+					"rafi_key": "LINK_SNAKE_3",
+					"lead_key": "LEAD_SNAKE_3",
+					"lead_spot": "hs_0_2"
+				},
+				{
+					"a": "franco",
+					"b": "pawnshop",
+					"answer": "manages",
+					"options": [
+						"met_with",
+						"manages",
+						"covers"
+					],
+					"rafi_key": "LINK_SNAKE_4",
+					"lead_key": "",
+					"lead_spot": ""
+				},
+				{
+					"a": "marcus",
+					"b": "boss",
+					"answer": "works_for",
+					"options": [
+						"hired",
+						"works_for",
+						"pays"
+					],
+					"rafi_key": "LINK_SNAKE_5",
+					"lead_key": "LEAD_SNAKE_5",
+					"lead_spot": "hs_0_4"
+				},
+				{
+					"a": "tunnel",
+					"b": "boss",
+					"answer": "escape",
+					"options": [
+						"escape",
+						"owns",
+						"stored_at"
+					],
+					"rafi_key": "LINK_SNAKE_6",
+					"lead_key": "LEAD_SNAKE_6",
+					"lead_spot": "hs_1_4"
+				}
+			]
+		},
+		"baron": {
+			"cards": [
+				{
+					"id": "boss",
+					"kind": "boss",
+					"title_key": "CARD_BARON_BOSS",
+					"sub_key": "CARD_BARON_BOSS_SUB",
+					"when": {
+						"always": true
+					},
+					"x": 500,
+					"y": 60
+				},
+				{
+					"id": "kobalsky",
+					"kind": "person",
+					"title_key": "CARD_BARON_KOBALSKY",
+					"sub_key": "CARD_BARON_KOBALSKY_SUB",
+					"when": {
+						"mission": "m_2_1"
+					},
+					"x": 170,
+					"y": 150
+				},
+				{
+					"id": "scrapyard",
+					"kind": "place",
+					"title_key": "CARD_BARON_SCRAPYARD",
+					"sub_key": "CARD_BARON_SCRAPYARD_SUB",
+					"when": {
+						"mission": "m_2_1"
+					},
+					"x": 60,
+					"y": 330
+				},
+				{
+					"id": "bill",
+					"kind": "object",
+					"title_key": "CARD_BARON_BILL",
+					"sub_key": "CARD_BARON_BILL_SUB",
+					"when": {
+						"mission": "m_2_2"
+					},
+					"x": 330,
+					"y": 440
+				},
+				{
+					"id": "truck",
+					"kind": "vehicle",
+					"title_key": "CARD_BARON_TRUCK",
+					"sub_key": "CARD_BARON_TRUCK_SUB",
+					"when": {
+						"mission": "m_2_3"
+					},
+					"x": 330,
+					"y": 280
+				},
+				{
+					"id": "carton",
+					"kind": "place",
+					"title_key": "CARD_BARON_CARTON",
+					"sub_key": "CARD_BARON_CARTON_SUB",
+					"when": {
+						"mission": "m_2_4"
+					},
+					"x": 560,
+					"y": 440
+				},
+				{
+					"id": "brenner",
+					"kind": "person",
+					"title_key": "CARD_BARON_BRENNER",
+					"sub_key": "CARD_BARON_BRENNER_SUB",
+					"when": {
+						"mission": "m_2_4"
+					},
+					"x": 660,
+					"y": 230
+				},
+				{
+					"id": "finch",
+					"kind": "person",
+					"title_key": "CARD_BARON_FINCH",
+					"sub_key": "CARD_BARON_FINCH_SUB",
+					"when": {
+						"mission": "m_2_8"
+					},
+					"x": 850,
+					"y": 170
+				},
+				{
+					"id": "blue_book",
+					"kind": "document",
+					"title_key": "CARD_BARON_BLUE_BOOK",
+					"sub_key": "CARD_BARON_BLUE_BOOK_SUB",
+					"when": {
+						"mission": "m_2_9"
+					},
+					"x": 860,
+					"y": 400
+				},
+				{
+					"id": "hg",
+					"kind": "question",
+					"title_key": "CARD_BARON_HG",
+					"sub_key": "CARD_BARON_HG_SUB",
+					"when": {
+						"mission": "m_2_9"
+					},
+					"x": 740,
+					"y": 490
+				}
+			],
+			"links": [
+				{
+					"a": "kobalsky",
+					"b": "scrapyard",
+					"answer": "manages",
+					"options": [
+						"met_with",
+						"manages",
+						"covers"
+					],
+					"rafi_key": "LINK_BARON_1",
+					"lead_key": "LEAD_BARON_1",
+					"lead_spot": "hs_2_1"
+				},
+				{
+					"a": "bill",
+					"b": "carton",
+					"answer": "printed_at",
+					"options": [
+						"stored_at",
+						"printed_at",
+						"sold_at"
+					],
+					"rafi_key": "LINK_BARON_2",
+					"lead_key": "LEAD_BARON_2",
+					"lead_spot": "hs_2_4"
+				},
+				{
+					"a": "truck",
+					"b": "carton",
+					"answer": "owns",
+					"options": [
+						"listed_in",
+						"owns",
+						"covers"
+					],
+					"rafi_key": "LINK_BARON_3",
+					"lead_key": "LEAD_BARON_3",
+					"lead_spot": "hs_2_3"
+				},
+				{
+					"a": "brenner",
+					"b": "boss",
+					"answer": "works_for",
+					"options": [
+						"hired",
+						"works_for",
+						"pays"
+					],
+					"rafi_key": "LINK_BARON_4",
+					"lead_key": "",
+					"lead_spot": ""
+				},
+				{
+					"a": "finch",
+					"b": "blue_book",
+					"answer": "wrote",
+					"options": [
+						"signed",
+						"wrote",
+						"printed_at"
+					],
+					"rafi_key": "LINK_BARON_5",
+					"lead_key": "LEAD_BARON_5",
+					"lead_spot": "hs_2_2"
+				}
+			]
+		},
+		"captain": {
+			"cards": [
+				{
+					"id": "boss",
+					"kind": "boss",
+					"title_key": "CARD_CAPTAIN_BOSS",
+					"sub_key": "CARD_CAPTAIN_BOSS_SUB",
+					"when": {
+						"always": true
+					},
+					"x": 500,
+					"y": 60
+				},
+				{
+					"id": "container",
+					"kind": "object",
+					"title_key": "CARD_CAPTAIN_CONTAINER",
+					"sub_key": "CARD_CAPTAIN_CONTAINER_SUB",
+					"when": {
+						"mission": "m_3_1"
+					},
+					"x": 90,
+					"y": 230
+				},
+				{
+					"id": "bar",
+					"kind": "place",
+					"title_key": "CARD_CAPTAIN_BAR",
+					"sub_key": "CARD_CAPTAIN_BAR_SUB",
+					"when": {
+						"mission": "m_3_2"
+					},
+					"x": 240,
+					"y": 400
+				},
+				{
+					"id": "dan",
+					"kind": "person",
+					"title_key": "CARD_CAPTAIN_DAN",
+					"sub_key": "CARD_CAPTAIN_DAN_SUB",
+					"when": {
+						"mission": "m_3_2"
+					},
+					"x": 330,
+					"y": 190
+				},
+				{
+					"id": "green_pen",
+					"kind": "object",
+					"title_key": "CARD_CAPTAIN_GREEN_PEN",
+					"sub_key": "CARD_CAPTAIN_GREEN_PEN_SUB",
+					"when": {
+						"mission": "m_3_2"
+					},
+					"x": 70,
+					"y": 440
+				},
+				{
+					"id": "wells",
+					"kind": "person",
+					"title_key": "CARD_CAPTAIN_WELLS",
+					"sub_key": "CARD_CAPTAIN_WELLS_SUB",
+					"when": {
+						"mission": "m_3_3"
+					},
+					"x": 500,
+					"y": 330
+				},
+				{
+					"id": "star",
+					"kind": "vehicle",
+					"title_key": "CARD_CAPTAIN_STAR",
+					"sub_key": "CARD_CAPTAIN_STAR_SUB",
+					"when": {
+						"mission": "m_3_6"
+					},
+					"x": 640,
+					"y": 460
+				},
+				{
+					"id": "holm",
+					"kind": "person",
+					"title_key": "CARD_CAPTAIN_HOLM",
+					"sub_key": "CARD_CAPTAIN_HOLM_SUB",
+					"when": {
+						"mission": "m_3_7"
+					},
+					"x": 690,
+					"y": 210
+				},
+				{
+					"id": "malone",
+					"kind": "person",
+					"title_key": "CARD_CAPTAIN_MALONE",
+					"sub_key": "CARD_CAPTAIN_MALONE_SUB",
+					"when": {
+						"mission": "m_3_7"
+					},
+					"x": 870,
+					"y": 180
+				},
+				{
+					"id": "fish",
+					"kind": "place",
+					"title_key": "CARD_CAPTAIN_FISH",
+					"sub_key": "CARD_CAPTAIN_FISH_SUB",
+					"when": {
+						"mission": "m_3_8"
+					},
+					"x": 880,
+					"y": 400
+				}
+			],
+			"links": [
+				{
+					"a": "green_pen",
+					"b": "wells",
+					"answer": "owns",
+					"options": [
+						"owns",
+						"printed_at",
+						"sold_at"
+					],
+					"rafi_key": "LINK_CAPTAIN_1",
+					"lead_key": "LEAD_CAPTAIN_1",
+					"lead_spot": "hs_3_1"
+				},
+				{
+					"a": "wells",
+					"b": "container",
+					"answer": "signed",
+					"options": [
+						"signed",
+						"wrote",
+						"stored_at"
+					],
+					"rafi_key": "LINK_CAPTAIN_2",
+					"lead_key": "LEAD_CAPTAIN_2",
+					"lead_spot": "hs_3_3"
+				},
+				{
+					"a": "dan",
+					"b": "bar",
+					"answer": "manages",
+					"options": [
+						"hired",
+						"met_with",
+						"manages"
+					],
+					"rafi_key": "LINK_CAPTAIN_3",
+					"lead_key": "LEAD_CAPTAIN_3",
+					"lead_spot": "hs_3_2"
+				},
+				{
+					"a": "holm",
+					"b": "star",
+					"answer": "manages",
+					"options": [
+						"manages",
+						"owns",
+						"covers"
+					],
+					"rafi_key": "LINK_CAPTAIN_4",
+					"lead_key": "",
+					"lead_spot": ""
+				},
+				{
+					"a": "malone",
+					"b": "boss",
+					"answer": "works_for",
+					"options": [
+						"hired",
+						"works_for",
+						"pays"
+					],
+					"rafi_key": "LINK_CAPTAIN_5",
+					"lead_key": "LEAD_CAPTAIN_5",
+					"lead_spot": "hs_3_4"
+				}
+			]
+		},
+		"fox": {
+			"cards": [
+				{
+					"id": "boss",
+					"kind": "boss",
+					"title_key": "CARD_FOX_BOSS",
+					"sub_key": "CARD_FOX_BOSS_SUB",
+					"when": {
+						"always": true
+					},
+					"x": 500,
+					"y": 60
+				},
+				{
+					"id": "kruger",
+					"kind": "person",
+					"title_key": "CARD_FOX_KRUGER",
+					"sub_key": "CARD_FOX_KRUGER_SUB",
+					"when": {
+						"mission": "m_4_1"
+					},
+					"x": 100,
+					"y": 170
+				},
+				{
+					"id": "safe",
+					"kind": "object",
+					"title_key": "CARD_FOX_SAFE",
+					"sub_key": "CARD_FOX_SAFE_SUB",
+					"when": {
+						"mission": "m_4_1"
+					},
+					"x": 70,
+					"y": 380
+				},
+				{
+					"id": "coleman",
+					"kind": "person",
+					"title_key": "CARD_FOX_COLEMAN",
+					"sub_key": "CARD_FOX_COLEMAN_SUB",
+					"when": {
+						"mission": "m_4_2"
+					},
+					"x": 290,
+					"y": 200
+				},
+				{
+					"id": "guard_co",
+					"kind": "place",
+					"title_key": "CARD_FOX_GUARD_CO",
+					"sub_key": "CARD_FOX_GUARD_CO_SUB",
+					"when": {
+						"mission": "m_4_2"
+					},
+					"x": 270,
+					"y": 430
+				},
+				{
+					"id": "reed",
+					"kind": "person",
+					"title_key": "CARD_FOX_REED",
+					"sub_key": "CARD_FOX_REED_SUB",
+					"when": {
+						"mission": "m_4_3"
+					},
+					"x": 480,
+					"y": 300
+				},
+				{
+					"id": "suite",
+					"kind": "place",
+					"title_key": "CARD_FOX_SUITE",
+					"sub_key": "CARD_FOX_SUITE_SUB",
+					"when": {
+						"mission": "m_4_4"
+					},
+					"x": 560,
+					"y": 470
+				},
+				{
+					"id": "stone",
+					"kind": "person",
+					"title_key": "CARD_FOX_STONE",
+					"sub_key": "CARD_FOX_STONE_SUB",
+					"when": {
+						"mission": "m_4_4"
+					},
+					"x": 690,
+					"y": 210
+				},
+				{
+					"id": "hale",
+					"kind": "person",
+					"title_key": "CARD_FOX_HALE",
+					"sub_key": "CARD_FOX_HALE_SUB",
+					"when": {
+						"mission": "m_4_6"
+					},
+					"x": 860,
+					"y": 180
+				},
+				{
+					"id": "bribe_book",
+					"kind": "document",
+					"title_key": "CARD_FOX_BRIBE_BOOK",
+					"sub_key": "CARD_FOX_BRIBE_BOOK_SUB",
+					"when": {
+						"mission": "m_4_7"
+					},
+					"x": 870,
+					"y": 420
+				}
+			],
+			"links": [
+				{
+					"a": "safe",
+					"b": "boss",
+					"answer": "owns",
+					"options": [
+						"escape",
+						"owns",
+						"stored_at"
+					],
+					"rafi_key": "LINK_FOX_1",
+					"lead_key": "LEAD_FOX_1",
+					"lead_spot": "hs_4_1"
+				},
+				{
+					"a": "coleman",
+					"b": "guard_co",
+					"answer": "manages",
+					"options": [
+						"met_with",
+						"manages",
+						"covers"
+					],
+					"rafi_key": "LINK_FOX_2",
+					"lead_key": "LEAD_FOX_2",
+					"lead_spot": "hs_5_1"
+				},
+				{
+					"a": "reed",
+					"b": "coleman",
+					"answer": "works_for",
+					"options": [
+						"met_with",
+						"works_for",
+						"pays"
+					],
+					"rafi_key": "LINK_FOX_3",
+					"lead_key": "LEAD_FOX_3",
+					"lead_spot": "hs_5_2"
+				},
+				{
+					"a": "stone",
+					"b": "suite",
+					"answer": "met_with",
+					"options": [
+						"met_with",
+						"manages",
+						"owns"
+					],
+					"rafi_key": "LINK_FOX_4",
+					"lead_key": "LEAD_FOX_4",
+					"lead_spot": "hs_4_4"
+				},
+				{
+					"a": "hale",
+					"b": "bribe_book",
+					"answer": "wrote",
+					"options": [
+						"signed",
+						"wrote",
+						"printed_at"
+					],
+					"rafi_key": "LINK_FOX_5",
+					"lead_key": "",
+					"lead_spot": ""
+				}
+			]
+		},
+		"shadow": {
+			"cards": [
+				{
+					"id": "boss",
+					"kind": "boss",
+					"title_key": "CARD_SHADOW_BOSS",
+					"sub_key": "CARD_SHADOW_BOSS_SUB",
+					"when": {
+						"always": true
+					},
+					"x": 500,
+					"y": 60
+				},
+				{
+					"id": "black_book",
+					"kind": "document",
+					"title_key": "CARD_SHADOW_BLACK_BOOK",
+					"sub_key": "CARD_SHADOW_BLACK_BOOK_SUB",
+					"when": {
+						"mission": "m_4_10"
+					},
+					"x": 90,
+					"y": 180
+				},
+				{
+					"id": "blue_book",
+					"kind": "document",
+					"title_key": "CARD_SHADOW_BLUE_BOOK",
+					"sub_key": "CARD_SHADOW_BLUE_BOOK_SUB",
+					"when": {
+						"mission": "m_4_10"
+					},
+					"x": 90,
+					"y": 330
+				},
+				{
+					"id": "log",
+					"kind": "document",
+					"title_key": "CARD_SHADOW_LOG",
+					"sub_key": "CARD_SHADOW_LOG_SUB",
+					"when": {
+						"mission": "m_4_10"
+					},
+					"x": 90,
+					"y": 470
+				},
+				{
+					"id": "bribe_book",
+					"kind": "document",
+					"title_key": "CARD_SHADOW_BRIBE_BOOK",
+					"sub_key": "CARD_SHADOW_BRIBE_BOOK_SUB",
+					"when": {
+						"mission": "m_4_10"
+					},
+					"x": 300,
+					"y": 470
+				},
+				{
+					"id": "km14",
+					"kind": "place",
+					"title_key": "CARD_SHADOW_KM14",
+					"sub_key": "CARD_SHADOW_KM14_SUB",
+					"when": {
+						"mission": "m_5_1"
+					},
+					"x": 330,
+					"y": 270
+				},
+				{
+					"id": "turbo",
+					"kind": "person",
+					"title_key": "CARD_SHADOW_TURBO",
+					"sub_key": "CARD_SHADOW_TURBO_SUB",
+					"when": {
+						"mission": "m_5_2"
+					},
+					"x": 560,
+					"y": 260
+				},
+				{
+					"id": "green",
+					"kind": "person",
+					"title_key": "CARD_SHADOW_GREEN",
+					"sub_key": "CARD_SHADOW_GREEN_SUB",
+					"when": {
+						"mission": "m_5_4"
+					},
+					"x": 560,
+					"y": 440
+				},
+				{
+					"id": "price",
+					"kind": "person",
+					"title_key": "CARD_SHADOW_PRICE",
+					"sub_key": "CARD_SHADOW_PRICE_SUB",
+					"when": {
+						"mission": "m_5_5"
+					},
+					"x": 760,
+					"y": 230
+				},
+				{
+					"id": "rook",
+					"kind": "object",
+					"title_key": "CARD_SHADOW_ROOK",
+					"sub_key": "CARD_SHADOW_ROOK_SUB",
+					"when": {
+						"mission": "m_5_6"
+					},
+					"x": 760,
+					"y": 470
+				},
+				{
+					"id": "graves",
+					"kind": "person",
+					"title_key": "CARD_SHADOW_GRAVES",
+					"sub_key": "CARD_SHADOW_GRAVES_SUB",
+					"when": {
+						"mission": "m_5_7"
+					},
+					"x": 890,
+					"y": 340
+				}
+			],
+			"links": [
+				{
+					"a": "black_book",
+					"b": "km14",
+					"answer": "pays",
+					"options": [
+						"wrote",
+						"pays",
+						"stored_at"
+					],
+					"rafi_key": "LINK_SHADOW_1",
+					"lead_key": "",
+					"lead_spot": ""
+				},
+				{
+					"a": "blue_book",
+					"b": "km14",
+					"answer": "pays",
+					"options": [
+						"escape",
+						"pays",
+						"stored_at"
+					],
+					"rafi_key": "LINK_SHADOW_2",
+					"lead_key": "",
+					"lead_spot": ""
+				},
+				{
+					"a": "log",
+					"b": "km14",
+					"answer": "pays",
+					"options": [
+						"manages",
+						"owns",
+						"pays"
+					],
+					"rafi_key": "LINK_SHADOW_3",
+					"lead_key": "LEAD_SHADOW_3",
+					"lead_spot": "hs_6_2"
+				},
+				{
+					"a": "bribe_book",
+					"b": "km14",
+					"answer": "pays",
+					"options": [
+						"signed",
+						"covers",
+						"pays"
+					],
+					"rafi_key": "LINK_SHADOW_4",
+					"lead_key": "LEAD_SHADOW_4",
+					"lead_spot": "hs_6_3"
+				},
+				{
+					"a": "price",
+					"b": "graves",
+					"answer": "works_for",
+					"options": [
+						"hired",
+						"met_with",
+						"works_for"
+					],
+					"rafi_key": "LINK_SHADOW_5",
+					"lead_key": "LEAD_SHADOW_5",
+					"lead_spot": "hs_6_4"
+				},
+				{
+					"a": "rook",
+					"b": "graves",
+					"answer": "owns",
+					"options": [
+						"hired",
+						"owns",
+						"sold_at"
+					],
+					"rafi_key": "LINK_SHADOW_6",
+					"lead_key": "",
+					"lead_spot": ""
+				}
+			]
+		}
+	},
+	"link_points": 2,
+	"hint_after_wrong": 3,
+	"thresholds": {
+		"phone": 30,
+		"search": 50,
+		"arrest": 80,
+		"sealed": 100
+	},
+	"sealed_money": 5000,
+	"sealed_xp": 500,
+	"escape_step": 5
+}

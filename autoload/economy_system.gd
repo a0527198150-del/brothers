@@ -10,7 +10,8 @@ signal funds_changed(station_funds: int, personal_funds: int)
 signal purchase_made(item_id: StringName, cost: int)
 @warning_ignore_restore("unused_signal")
 ## A purchase was refused. [param reason]: &"unknown_item", &"rank_too_low", &"mission_required",
-## &"item_required", &"already_owned", &"max_count", &"not_enough_money", &"station_frozen".
+## &"item_required", &"already_owned", &"max_count", &"not_enough_money", &"station_frozen", or what a guard
+## (see purchase_guards) says: &"item_building", &"no_parking", &"once_a_day", &"club_points".
 signal purchase_failed(item_id: StringName, reason: StringName)
 ## Money came in. [param wallet] is &"station" or &"personal"; [param source] says from what.
 signal income_received(wallet: StringName, amount: int, source: StringName)
@@ -48,6 +49,10 @@ var last_wage_day: int = 0
 ## Rules and prices.
 var config: EconomyConfig = null
 var price_tables: Array[PriceTable] = []
+
+## Rules of other systems: each is func(item_id: StringName) -> StringName, &"" = no objection. Asked before the
+## money check, so the shop can name what is missing (StationOps: a room still being built, no parking place...).
+var purchase_guards: Array[Callable] = []
 
 var _items_by_id: Dictionary = {}
 
@@ -221,6 +226,10 @@ func get_purchase_block_reason(item_id: StringName) -> StringName:
 		return &"max_count"
 	if item.wallet == WALLET_STATION and station_frozen and item.price > 0:
 		return &"station_frozen"
+	for guard: Callable in purchase_guards:
+		var objection: StringName = guard.call(item_id)
+		if objection != &"":
+			return objection
 	if item.price > 0 and get_funds(item.wallet) < item.price:
 		return &"not_enough_money"
 	return &""

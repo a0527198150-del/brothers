@@ -1,0 +1,409 @@
+{
+	"tiers": [
+		{
+			"id": "crime",
+			"from": 75,
+			"graffiti": 1.0,
+			"lamps": 0.4,
+			"shops": 0.3,
+			"people": 0.5
+		},
+		{
+			"id": "dangerous",
+			"from": 50,
+			"graffiti": 0.7,
+			"lamps": 0.6,
+			"shops": 0.5,
+			"people": 0.7
+		},
+		{
+			"id": "recovering",
+			"from": 25,
+			"graffiti": 0.4,
+			"lamps": 0.8,
+			"shops": 0.7,
+			"people": 0.9
+		},
+		{
+			"id": "almost",
+			"from": 1,
+			"graffiti": 0.15,
+			"lamps": 0.95,
+			"shops": 0.9,
+			"people": 1.0
+		},
+		{
+			"id": "clean",
+			"from": 0,
+			"graffiti": 0.0,
+			"lamps": 1.0,
+			"shops": 1.0,
+			"people": 1.2
+		}
+	],
+	"props": {
+		"0": [
+			{
+				"prop": "sofa",
+				"above": 60,
+				"place": "lamp",
+				"share": 0.06
+			},
+			{
+				"prop": "barrel",
+				"above": 50,
+				"place": "lamp",
+				"share": 0.06
+			},
+			{
+				"prop": "trash_bags",
+				"above": 40,
+				"place": "lamp",
+				"share": 0.16
+			},
+			{
+				"prop": "food_stall",
+				"below": 49,
+				"place": "at",
+				"at": [
+					1546.0,
+					1984.6
+				],
+				"yaw": 0.0
+			},
+			{
+				"prop": "flower_box",
+				"below": 24,
+				"place": "shop",
+				"share": 0.6
+			},
+			{
+				"prop": "bench",
+				"below": 24,
+				"place": "lamp",
+				"share": 0.22
+			},
+			{
+				"prop": "planter",
+				"below": 24,
+				"place": "lamp",
+				"share": 0.3
+			},
+			{
+				"prop": "court_net",
+				"below": 24,
+				"place": "loc",
+				"loc": "loc_court"
+			},
+			{
+				"prop": "mural",
+				"below": 0,
+				"place": "wall",
+				"count": 2
+			},
+			{
+				"prop": "bunting",
+				"below": 0,
+				"place": "loc",
+				"loc": "loc_court"
+			}
+		],
+		"1": [
+			{
+				"prop": "trash_bags",
+				"above": 40,
+				"place": "lamp",
+				"share": 0.2
+			},
+			{
+				"prop": "barrel",
+				"above": 60,
+				"place": "lamp",
+				"share": 0.05
+			},
+			{
+				"prop": "market_stall",
+				"below": 74,
+				"place": "shop",
+				"share": 0.2
+			},
+			{
+				"prop": "market_stall",
+				"below": 49,
+				"place": "shop",
+				"share": 0.2
+			},
+			{
+				"prop": "wall_lantern",
+				"below": 24,
+				"place": "wall",
+				"count": 14
+			},
+			{
+				"prop": "flower_box",
+				"below": 24,
+				"place": "shop",
+				"share": 0.5
+			},
+			{
+				"prop": "string_lights",
+				"below": 0,
+				"place": "lamp",
+				"share": 0.5
+			},
+			{
+				"prop": "bench",
+				"below": 24,
+				"place": "lamp",
+				"share": 0.15
+			}
+		],
+		"2": [
+			{
+				"prop": "wreck",
+				"above": 75,
+				"place": "lamp",
+				"share": 0.1
+			},
+			{
+				"prop": "wreck",
+				"above": 50,
+				"place": "lamp",
+				"share": 0.06
+			},
+			{
+				"prop": "trash_bags",
+				"above": 40,
+				"place": "lamp",
+				"share": 0.15
+			},
+			{
+				"prop": "carton_stack",
+				"below": 49,
+				"place": "shop",
+				"share": 0.3
+			},
+			{
+				"prop": "planter",
+				"below": 24,
+				"place": "lamp",
+				"share": 0.2
+			},
+			{
+				"prop": "bench",
+				"below": 24,
+				"place": "lamp",
+				"share": 0.12
+			},
+			{
+				"prop": "mural",
+				"below": 0,
+				"place": "wall",
+				"count": 2
+			}
+		],
+		"3": [
+			{
+				"prop": "barrel",
+				"above": 60,
+				"place": "lamp",
+				"share": 0.05
+			},
+			{
+				"prop": "trash_bags",
+				"above": 40,
+				"place": "lamp",
+				"share": 0.12
+			},
+			{
+				"prop": "barrier",
+				"below": 74,
+				"place": "loc",
+				"loc": "loc_customs"
+			},
+			{
+				"prop": "fish_crates",
+				"below": 49,
+				"place": "lamp",
+				"share": 0.14
+			},
+			{
+				"prop": "market_stall",
+				"below": 24,
+				"place": "shop",
+				"share": 0.3
+			},
+			{
+				"prop": "bench",
+				"below": 24,
+				"place": "lamp",
+				"share": 0.15
+			},
+			{
+				"prop": "string_lights",
+				"below": 0,
+				"place": "lamp",
+				"share": 0.35
+			}
+		],
+		"4": [
+			{
+				"prop": "barrier",
+				"above": 50,
+				"place": "lamp",
+				"share": 0.05
+			},
+			{
+				"prop": "news_screen",
+				"below": 49,
+				"place": "lamp",
+				"share": 0.05
+			},
+			{
+				"prop": "planter",
+				"below": 24,
+				"place": "lamp",
+				"share": 0.4
+			},
+			{
+				"prop": "flower_box",
+				"below": 24,
+				"place": "shop",
+				"share": 0.4
+			},
+			{
+				"prop": "city_flag",
+				"below": 0,
+				"place": "lamp",
+				"share": 0.35
+			},
+			{
+				"prop": "bench",
+				"below": 24,
+				"place": "lamp",
+				"share": 0.2
+			}
+		],
+		"5": [
+			{
+				"prop": "closed_sign",
+				"below": 49,
+				"place": "loc",
+				"loc": "loc_guard_company"
+			},
+			{
+				"prop": "bike",
+				"below": 24,
+				"place": "lamp",
+				"share": 0.18
+			},
+			{
+				"prop": "planter",
+				"below": 24,
+				"place": "lamp",
+				"share": 0.35
+			},
+			{
+				"prop": "telescope",
+				"below": 0,
+				"place": "loc",
+				"loc": "loc_hill_viewpoint"
+			},
+			{
+				"prop": "bench",
+				"below": 24,
+				"place": "lamp",
+				"share": 0.15
+			}
+		],
+		"6": [
+			{
+				"prop": "wreck",
+				"above": 60,
+				"place": "lamp",
+				"share": 0.05
+			},
+			{
+				"prop": "barrel",
+				"above": 50,
+				"place": "lamp",
+				"share": 0.05
+			},
+			{
+				"prop": "barrier",
+				"below": 49,
+				"place": "loc",
+				"loc": "loc_quarry_gate"
+			},
+			{
+				"prop": "planter",
+				"below": 24,
+				"place": "lamp",
+				"share": 0.12
+			},
+			{
+				"prop": "city_flag",
+				"below": 0,
+				"place": "lamp",
+				"share": 0.25
+			}
+		]
+	},
+	"changes": {
+		"0": [
+			"DISTRICT_CHANGE_0_0",
+			"DISTRICT_CHANGE_0_1",
+			"DISTRICT_CHANGE_0_2",
+			"DISTRICT_CHANGE_0_3",
+			"DISTRICT_CHANGE_0_4"
+		],
+		"1": [
+			"DISTRICT_CHANGE_1_0",
+			"DISTRICT_CHANGE_1_1",
+			"DISTRICT_CHANGE_1_2",
+			"DISTRICT_CHANGE_1_3",
+			"DISTRICT_CHANGE_1_4"
+		],
+		"2": [
+			"DISTRICT_CHANGE_2_0",
+			"DISTRICT_CHANGE_2_1",
+			"DISTRICT_CHANGE_2_2",
+			"DISTRICT_CHANGE_2_3",
+			"DISTRICT_CHANGE_2_4"
+		],
+		"3": [
+			"DISTRICT_CHANGE_3_0",
+			"DISTRICT_CHANGE_3_1",
+			"DISTRICT_CHANGE_3_2",
+			"DISTRICT_CHANGE_3_3",
+			"DISTRICT_CHANGE_3_4"
+		],
+		"4": [
+			"DISTRICT_CHANGE_4_0",
+			"DISTRICT_CHANGE_4_1",
+			"DISTRICT_CHANGE_4_2",
+			"DISTRICT_CHANGE_4_3",
+			"DISTRICT_CHANGE_4_4"
+		],
+		"5": [
+			"DISTRICT_CHANGE_5_0",
+			"DISTRICT_CHANGE_5_1",
+			"DISTRICT_CHANGE_5_2",
+			"DISTRICT_CHANGE_5_3",
+			"DISTRICT_CHANGE_5_4"
+		],
+		"6": [
+			"DISTRICT_CHANGE_6_0",
+			"DISTRICT_CHANGE_6_1",
+			"DISTRICT_CHANGE_6_2",
+			"DISTRICT_CHANGE_6_3",
+			"DISTRICT_CHANGE_6_4"
+		]
+	},
+	"graffiti_per_wall": 0.75,
+	"graffiti_max_per_chunk": 90,
+	"dawn_hour": 6,
+	"hidden_distance_m": 85.0,
+	"refresh_seconds": 1.0,
+	"items_per_refresh": 24
+}

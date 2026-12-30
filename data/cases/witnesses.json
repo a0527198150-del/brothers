@@ -1,0 +1,119 @@
+{
+	"questions": [
+		"what",
+		"who",
+		"where"
+	],
+	"answers": {
+		"0": {
+			"what": [
+				"WITNESS_0_WHAT_1",
+				"WITNESS_0_WHAT_2",
+				"WITNESS_0_WHAT_3"
+			],
+			"who": [
+				"WITNESS_0_WHO_1",
+				"WITNESS_0_WHO_2",
+				"WITNESS_0_WHO_3"
+			],
+			"where": [
+				"WITNESS_0_WHERE_1",
+				"WITNESS_0_WHERE_2",
+				"WITNESS_0_WHERE_3"
+			]
+		},
+		"1": {
+			"what": [
+				"WITNESS_1_WHAT_1",
+				"WITNESS_1_WHAT_2",
+				"WITNESS_1_WHAT_3"
+			],
+			"who": [
+				"WITNESS_1_WHO_1",
+				"WITNESS_1_WHO_2",
+				"WITNESS_1_WHO_3"
+			],
+			"where": [
+				"WITNESS_1_WHERE_1",
+				"WITNESS_1_WHERE_2",
+				"WITNESS_1_WHERE_3"
+			]
+		},
+		"2": {
+			"what": [
+				"WITNESS_2_WHAT_1",
+				"WITNESS_2_WHAT_2",
+				"WITNESS_2_WHAT_3"
+			],
+			"who": [
+				"WITNESS_2_WHO_1",
+				"WITNESS_2_WHO_2",
+				"WITNESS_2_WHO_3"
+			],
+			"where": [
+				"WITNESS_2_WHERE_1",
+				"WITNESS_2_WHERE_2",
+				"WITNESS_2_WHERE_3"
+			]
+		},
+		"3": {
+			"what": [
+				"WITNESS_3_WHAT_1",
+				"WITNESS_3_WHAT_2"
+			],
+			"who": [
+				"WITNESS_3_WHO_1",
+				"WITNESS_3_WHO_2"
+			],
+			"where": [
+				"WITNESS_3_WHERE_1",
+				"WITNESS_3_WHERE_2"
+			]
+		}
+	},
+	"lists": {
+		"color": [
+			"WITNESS_COLOR_1",
+			"WITNESS_COLOR_2",
+			"WITNESS_COLOR_3",
+			"WITNESS_COLOR_4",
+			"WITNESS_COLOR_5",
+			"WITNESS_COLOR_6"
+		],
+		"direction": [
+			"WITNESS_DIRECTION_1",
+			"WITNESS_DIRECTION_2",
+			"WITNESS_DIRECTION_3",
+			"WITNESS_DIRECTION_4"
+		],
+		"vehicle": [
+			"WITNESS_VEHICLE_1",
+			"WITNESS_VEHICLE_2",
+			"WITNESS_VEHICLE_3",
+			"WITNESS_VEHICLE_4",
+			"WITNESS_VEHICLE_5"
+		]
+	},
+	"meet_places": [
+		{
+			"location": "loc_grocery",
+			"name_key": "WITNESS_PLACE_1"
+		},
+		{
+			"location": "loc_club",
+			"name_key": "WITNESS_PLACE_2"
+		},
+		{
+			"location": "loc_station_door",
+			"name_key": "WITNESS_PLACE_3"
+		}
+	],
+	"scared_chance": 0.35,
+	"conflict_chance": 0.3,
+	"talk_chance": [
+		0.12,
+		0.65,
+		0.95,
+		1.0
+	]
+}

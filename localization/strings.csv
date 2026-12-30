@@ -1548,3 +1548,1336 @@ MAP_PLACE_TUNNEL,מנהרת הנהר
 MAP_PLACE_RIVER,הנהר
 MAP_PLACE_SEA,הים
 MAP_PLACE_RING,כביש הטבעת
+SHOP_UPG_ENGINE_1,מנוע רמה 1
+GARAGE_NOTE_UPG_ENGINE_1,תאוצה טובה יותר ב-8%
+SHOP_UPG_ENGINE_2,מנוע רמה 2
+GARAGE_NOTE_UPG_ENGINE_2,"תאוצה טובה יותר ב-15%, מהירות מרבית גבוהה ב-8%"
+SHOP_UPG_ENGINE_3,מנוע רמה 3
+GARAGE_NOTE_UPG_ENGINE_3,"תאוצה טובה יותר ב-25%, מהירות מרבית גבוהה ב-15%"
+SHOP_UPG_BRAKES_1,בלמים רמה 1
+GARAGE_NOTE_UPG_BRAKES_1,מרחק הבלימה מתקצר ב-10%
+SHOP_UPG_BRAKES_2,בלמים רמה 2
+GARAGE_NOTE_UPG_BRAKES_2,"מרחק הבלימה מתקצר ב-20%, פחות החלקה בגשם"
+SHOP_UPG_BRAKES_3,בלמים רמה 3
+GARAGE_NOTE_UPG_BRAKES_3,"מרחק הבלימה מתקצר ב-30%, והבלמים לא מתחממים במרדף ארוך"
+SHOP_UPG_TIRES_STREET,צמיגי רחוב
+GARAGE_NOTE_UPG_TIRES_STREET,אחיזה טובה יותר ב-5%
+SHOP_UPG_TIRES_PURSUIT,צמיגי מרדף
+GARAGE_NOTE_UPG_TIRES_PURSUIT,"אחיזה טובה יותר ב-12%, הרבה פחות החלקה בגשם"
+SHOP_UPG_TIRES_RUNFLAT,צמיגים נגד תקר
+GARAGE_NOTE_UPG_TIRES_RUNFLAT,"אחרי דוקרנים אפשר לנסוע עוד קילומטר אחד, לאט"
+SHOP_UPG_ARMOR_1,שריון רמה 1
+GARAGE_NOTE_UPG_ARMOR_1,"נזק לגוף הרכב קטן ב-20%, משקל גדול ב-5%"
+SHOP_UPG_ARMOR_2,שריון רמה 2
+GARAGE_NOTE_UPG_ARMOR_2,"נזק קטן ב-40%, חלונות חסיני ירי, משקל גדול ב-10%"
+SHOP_UPG_PUSH_BUMPER,פגוש דחיפה
+GARAGE_NOTE_UPG_PUSH_BUMPER,"תמרון ההסטה יציב יותר, והחזית לא נשברת"
+SHOP_UPG_SPOTLIGHT,זרקור צד
+GARAGE_NOTE_UPG_SPOTLIGHT,מאיר סמטאות וחלונות בלילה
+SHOP_UPG_COMPUTER,מחשב ניידת
+GARAGE_NOTE_UPG_COMPUTER,"קריאות עם כל הפרטים ותמונה, ובדיקת לוחית שמראה איפה הרכב נראה לאחרונה"
+SHOP_SIREN_YELP,סירנה יאפ – צפצוף מהיר
+GARAGE_NOTE_SIREN_YELP,לצמתים. רכבים מפנים דרך מהר יותר ב-10%
+SHOP_SIREN_HILO,סירנה היי-לו
+GARAGE_NOTE_SIREN_HILO,נשמעת רחוק יותר ב-20%
+SHOP_SIREN_RUMBLER,סירנה רועם – בס נמוך
+GARAGE_NOTE_SIREN_RUMBLER,"מרעידה רכבים מסביב, וגם נהג עם חלון סגור שם לב"
+SHOP_PAINT_CLASSIC,צביעה שחור-לבן קלאסית
+GARAGE_NOTE_PAINT_CLASSIC,ברירת המחדל של המשטרה
+SHOP_PAINT_CITY_BLUE,צביעה כחול-לבן עירונית
+GARAGE_NOTE_PAINT_CITY_BLUE,מראה חדש. אמון התושבים עולה ב-1 בשכונה שהרכב מסייר בה
+SHOP_PAINT_UNMARKED,צביעה סמויה בלי סימון
+GARAGE_NOTE_PAINT_UNMARKED,בלי סימון. חשודים מזהים את הרכב מאוחר יותר
+SHOP_PAINT_SEVEN,צביעת שבע השכונות – זהב וכחול
+GARAGE_NOTE_PAINT_SEVEN,"זהב וכחול עם סמל המשטרה, לטקסים"
+SHOP_HAT_VISOR,כובע מצחייה
+SHOP_HAT_WINTER,כובע צמר לחורף
+SHOP_HAT_DRESS,כובע טקס
+SHOP_GLASSES_CLEAR,משקפי ראייה דקים
+SHOP_WATCH_STEEL,שעון פלדה
+SHOP_WATCH_FIELD,שעון שטח
+SHOP_WATCH_GOLD,שעון זהב עם מד השכונה
+SHOP_COAT_COMMAND,מעיל שרד כחול ארוך
+SHOP_DRESS_WHITE,מדי שרד לבנים
+SHOP_CASUAL_CLOTHES,בגדים אזרחיים
+SHOP_CLUB_HOOPS,מועדון: סלים חדשים ורצפה
+SHOP_CLUB_COMPUTERS,מועדון: פינת מחשבים
+SHOP_CLUB_DARKROOM,מועדון: חדר צילום
+SHOP_CLUB_KITCHEN,מועדון: מטבח וארוחות
+SHOP_CLUB_INDOOR_COURT,מועדון: מגרש מקורה
+SHOP_HQ_ACADEMY,המטה הראשי: אקדמיה פנימית
+SHOP_HQ_HALL,המטה הראשי: היכל ההישגים
+ROOM_NOTE_MONITOR_CORNER,"קיר של 9 מסכים ליד השולחן של שלום, ו-4 מצלמות ראשונות ברובע הדרומי"
+ROOM_NOTE_ARMORY,דלת סורגים וארון נשק. בלי נשקייה אי אפשר לקנות נשק וציוד
+ROOM_NOTE_ARMORY_2,מקום לציוד כבד ולציוד של יחידה מיוחדת
+ROOM_NOTE_CELLS_1,מקום ל-8 עצורים במקום 4. עצור בתא אפשר לחקור
+ROOM_NOTE_CELLS_2,מקום ל-16 עצורים. פחות נסיעות לכלא המרכזי
+ROOM_NOTE_GARAGE,"באדי מתקן רכבים, מתקין שדרוגים ומשחזר את הניידת הישנה"
+ROOM_NOTE_YOUTH_CLUB,"חשמל, חימום וגג שלא דולף. עוד טיפ אחד בשבוע מהילדים, ואמון גבוה יותר ב-5 ברובע הדרומי"
+ROOM_NOTE_SHOOTING_RANGE,אימון קליעה לשוטרים ואתגרי מטווח
+ROOM_NOTE_INTERROGATION_ROOM,"חלון מראה, שולחן ושעון. רפי נותן רמזים מהצד השני של החלון"
+ROOM_NOTE_DISPATCH_ROOM,"מוקד אמיתי לשלום: טווח הקשר גדל בקילומטר, קריאות עם פרטים מלאים ומפת יחידות חיה"
+ROOM_NOTE_GYM,"חדר כושר, מלתחות ומטבחון. האנרגיה חוזרת מהר פי 1.5, ומצב הרוח עולה ב-3"
+ROOM_NOTE_BRIEFING_ROOM,"אימון משמעת, ותדריך לפני פשיטה שמעלה את מצב הרוח של המשתתפים ב-5"
+ROOM_NOTE_PARKING_1,מקום ל-10 רכבים בחצר במקום 4
+ROOM_NOTE_PARKING_2,מקום ל-20 רכבים
+ROOM_NOTE_CLINIC,"פצוע קל חוזר באותו יום, וזמן ההחלמה של השאר מתקצר ב-30%"
+ROOM_NOTE_DRIVING_TRACK,אימון נהיגה ואתגרי נהיגה בחצר האחורית
+ROOM_NOTE_KENNEL,בית ליחידת הכלבנים. בלי כלבייה רק רעם זמין
+ROOM_NOTE_DRONE_ROOM,"רחפן שממריא מהתחנה לכל העיר, וטעינת סוללות"
+ROOM_NOTE_FORENSIC_LAB_ROOM,"ניתוח ראיות בדקות במקום ביום שלם, וחובה ליחידת הבלשים"
+ROOM_NOTE_CAMERA_ROOM,"הקלטה אחורה עד יום משחק, זיהוי לוחיות אוטומטי ומעקב ממצלמה למצלמה"
+ROOM_NOTE_HARBOR_SUBSTATION,רציף לסירות ובסיס לצוות הימי. יחידות מגיעות לנמל מהר פי 2
+ROOM_NOTE_DISTRICT_SUBSTATION,"שתי ניידות חונות בשכונה שתבחר. זמן התגובה שם מתקצר בחצי, והפשע יורד עוד 1 ליום"
+ROOM_NOTE_HELIPAD,המסוק חונה על הגג. זמן ההגעה מתקצר משלוש דקות לדקה
+PERSONAL_NOTE_DAY_UNIFORM,המדים שאיתם מתחילים
+PERSONAL_NOTE_CASUAL_CLOTHES,לסיור שקט. תושבים וחשודים לא מזהים שוטר
+PERSONAL_NOTE_RAINCOAT,"בגשם אתה לא נרטב, והריצה לא נחלשת"
+PERSONAL_NOTE_WINTER_UNIFORM,לסערה ולערפל בנמל
+PERSONAL_NOTE_NIGHT_PATROL_UNIFORM,פסים מחזירי אור. נהגים רואים אותך מוקדם במחסום
+PERSONAL_NOTE_DRESS_UNIFORM,לטקסים. בטקס גדול לובשים אותם לבד
+PERSONAL_NOTE_MOTO_UNIFORM,מגפיים ומעיל עור
+PERSONAL_NOTE_MARINE_UNIFORM,לסירות ולנמל
+PERSONAL_NOTE_SPECIAL_UNIFORM,ליחידה המיוחדת
+PERSONAL_NOTE_COAT_COMMAND,מעיל ארוך לקצין בכיר
+PERSONAL_NOTE_DRESS_WHITE,"מדי המפקד, לטקסים"
+PERSONAL_NOTE_SUNGLASSES,פחות סנוור בזריחה ובשקיעה
+PERSONAL_NOTE_GLASSES_CLEAR,רק בשביל המראה
+PERSONAL_NOTE_HAT_VISOR,הכובע הרשמי
+PERSONAL_NOTE_HAT_WINTER,חם ופשוט
+PERSONAL_NOTE_HAT_DRESS,עם שוליים מוזהבים
+PERSONAL_NOTE_WATCH_STEEL,שעון פשוט ואמין
+PERSONAL_NOTE_WATCH_FIELD,"חזק, עם תאורה"
+PERSONAL_NOTE_WATCH_GOLD,מציג גם את מד הפשע של השכונה שאתה בה
+PERSONAL_NOTE_FIELD_BED,בחדר האחורי בתחנה. האנרגיה מתמלאת עד 70%
+PERSONAL_NOTE_STUDIO_APARTMENT,מעל הדיינר ברובע הדרומי. אנרגיה מלאה וארון מדים
+PERSONAL_NOTE_CITY_APARTMENT,"ליד הכיכר המרכזית. אנרגיה מלאה, מצב רוח אישי וחניה לרכב אחד"
+PERSONAL_NOTE_HILL_HOUSE,"נוף לים, חניה ל-4 רכבים ו""חדר התיקים"". נקודת יציאה מהירה לגבעה ולמרכז"
+PERSONAL_NOTE_OLD_SEDAN,אמין ואיטי
+PERSONAL_NOTE_WORK_PICKUP,נוח לשטח
+PERSONAL_NOTE_SPORTS_COUPE,מהיר מאוד. מאיר מתלהב ממנו
+PERSONAL_NOTE_BIG_SUV,"גדול, גבוה וחזק"
+PERSONAL_NOTE_CLASSIC_RESTORED,מאיר ובאדי משחזרים אותה יחד
+PERSONAL_NOTE_TEAM_PIZZA,מצב הרוח של כל המשמרת עולה ב-5. פעם ביום
+PERSONAL_NOTE_TEAM_PASTRIES,"מניסים האופה. מצב הרוח עולה ב-4, והאמון בשוק ב-1. פעם ביום"
+TROPHY_FATHER_PHOTO,התמונה של אבא
+TROPHY_NOTE_FATHER_PHOTO,"שמעון שגיא בפתח התחנה, לפני 15 שנה. מצאת אותה מאחורי ארון בחדר המפקד."
+TROPHY_FIRST_CUFFS,האזיקון הראשון
+TROPHY_NOTE_FIRST_CUFFS,"אזיקון הפלסטיק של רפי, מהמרדף ברחוב 3."
+TROPHY_WAREHOUSE_SIGN,השלט מרחוב 9
+TROPHY_NOTE_WAREHOUSE_SIGN,השלט של המחסן שבו היה כל ציוד התחנה.
+TROPHY_SNAKE_CHAIN,השרשרת של הנחש
+TROPHY_NOTE_SNAKE_CHAIN,שרשרת הכסף של טוני ריבס. מדליה ירוקה על המדים.
+TROPHY_BARON_CANE,המקל של הברון
+TROPHY_NOTE_BARON_CANE,מקל עם ראש פליז. מדליה אפורה על המדים.
+TROPHY_CAPTAIN_CAP,כובע הקברניט
+TROPHY_NOTE_CAPTAIN_CAP,"הקפטן הניח אותו על ההגה של ""הגל השחור"". מדליה כחולה."
+TROPHY_FOX_PIN,סיכת השועל
+TROPHY_NOTE_FOX_PIN,סיכה מכסף מהדש של ריצ'רד וויין. מדליה כסופה.
+TROPHY_BLACK_ROOK,הצריח השחור
+TROPHY_NOTE_BLACK_ROOK,הכלי שהיה חסר בלוח השחמט. מדליה שחורה עם כוכב זהב.
+TROPHY_CLEAN_SOUTH,מפתח הרובע הדרומי
+TROPHY_NOTE_CLEAN_SOUTH,התושבים נתנו אותו בבוקר שבו נדלקו כל הפנסים.
+TROPHY_CLEAN_MARKET,משקולת מהשוק
+TROPHY_NOTE_CLEAN_MARKET,"מאזני פליז מהשוק המקורה, מתנה מהסוחרים."
+TROPHY_CLEAN_INDUSTRIAL,בורג הזהב
+TROPHY_NOTE_CLEAN_INDUSTRIAL,מפועלי מפעל הפלדה.
+TROPHY_CLEAN_HARBOR,פנס המגדלור הקטן
+TROPHY_NOTE_CLEAN_HARBOR,"מאלברט פיין, שומר המגדלור."
+TROPHY_CLEAN_DOWNTOWN,דגם מגדל השעון
+TROPHY_NOTE_CLEAN_DOWNTOWN,מראש העיר פרנקלין.
+TROPHY_CLEAN_HILL,מפת הגבעה
+TROPHY_NOTE_CLEAN_HILL,ציור שמן של דרך הנוף בשקיעה.
+TROPHY_CLEAN_OUTSKIRTS,דגל המסלול
+TROPHY_NOTE_CLEAN_OUTSKIRTS,הדגל של מסלול המרוצים החוקי.
+TROPHY_HUNDRED_ARRESTS,לוחית 100 מעצרים
+TROPHY_NOTE_HUNDRED_ARRESTS,"חרוט עליה: ""100 מעצרים, תחנת הרובע הדרומי""."
+TROPHY_CLEAN_HANDS,כפפות לבנות
+TROPHY_NOTE_CLEAN_HANDS,"50 מעצרים נקיים, בלי אף פגיעה."
+TROPHY_LIFE_KEEPER,שומר החיים
+TROPHY_NOTE_LIFE_KEEPER,"10 חיים שניצלו. האות שד""ר לוי ביקש להעניק."
+TROPHY_KIDS_HOME,ציור מהמועדון
+TROPHY_NOTE_KIDS_HOME,20 בנים חזרו הביתה או למועדון. הם ציירו את התחנה.
+TROPHY_SEALED_CASE,תיק סגור הרמטית
+TROPHY_NOTE_SEALED_CASE,התיק הראשון שהגיע ל-100. דייוויס חתם עליו בעט שלו.
+FATHER_PHOTO_1,"אבא עומד מתחת לשלט של התחנה, עם אותו שעון שיש לך על היד. מישהו הוריד את התמונה מהקיר ודחף אותה מאחורי הארון."
+FATHER_PHOTO_2,"החזרת אותה לקיר. אבא בטלפון: ""שמעתי שהאורות בתחנה דלקו אתמול בלילה. חשבתי שאני חולם."""
+FATHER_PHOTO_3,"שאול מהמכולת עצר מול התמונה: ""הוא היה קונה אצלי לחמניות. אף פעם לא לקח בחינם."" בגב התמונה כתוב תאריך: יום לפני שהודח."
+FATHER_PHOTO_4,בספר הכחול מופיע תשלום מהחודש שבו אבא הודח. הוא לא קיבל אותו. מישהו שילם כדי שיאשימו אותו.
+FATHER_PHOTO_5,"קרל יוהנסון זיהה את האיש שעומד בקצה התמונה, חצי בצל. ""הוא היה אז סגן המפקד. חתכו אותו מהעותק שלי."""
+FATHER_PHOTO_6,"התיק מהחדר הסודי מוכיח: אבא סירב לשוחד, והאשימו אותו במקום. ליד התמונה תלוי עכשיו המכתב שמנקה את שמו."
+FATHER_PHOTO_7,"האיש שבקצה התמונה כבר לא בצל. התמונה חוזרת לקיר ""המפקדים של טרומדוור"", במקום הראשון."
+SENDER_DAVIES,התובע דייוויס
+SENDER_MAYOR,ראש העיר פרנקלין
+SENDER_GRAVES,ניצב גרייבס
+SENDER_FATHER,אבא – שמעון שגיא
+SENDER_SHALOM,המוקדן שלום
+SENDER_BUDDY,באדי המכונאי
+SENDER_LAB,המעבדה
+SENDER_GAVRIEL,המאמן גבריאל
+SENDER_LEVY,"ד""ר לוי"
+SENDER_CITY,עיריית טרומדוור
+SENDER_RAFI,רפי
+SENDER_MEIR,מאיר
+SENDER_JIMMY,ג'ימי
+SENDER_ACADEMY,האקדמיה לשוטרים
+SENDER_AGENT,סוכן הדירות
+SENDER_WATCH,חדר המצלמות
+MSG_GRAVES_WELCOME,ברוך הבא לתחנה
+MSG_GRAVES_WELCOME_BODY,"בן, קיבלתי את הדיווח על הגנב מהמכולת. התחלה יפה. התחנה הזאת ישנה, אל תצפה ממנה ליותר מדי. ניצב הרולד גרייבס."
+MSG_MAYOR_OPENING,תקציב שבועי לתחנה
+MSG_MAYOR_OPENING_BODY,"שמעתי שהאורות חזרו לתחנה ברחוב 4. מהשבוע העירייה מעבירה לכם תקציב שבועי: 500 דולר כפול הדרגה שלך. זה לא הרבה, אבל זה שלכם."
+MSG_FATHER_LIGHTS,האורות בתחנה
+MSG_FATHER_LIGHTS_BODY,"שמעתי שהאורות בתחנה דלקו אתמול בלילה. חשבתי שאני חולם. תשמור על הדלת האחורית, היא תמיד נתקעת כשקר. אבא."
+MSG_GRAVES_SLOW,עצה קטנה
+MSG_GRAVES_SLOW_BODY,"אל תתקדם מהר מדי, בן. עיר כזאת לא אוהבת שינויים. אם משהו נראה לך גדול מדי, תעביר אליי. ניצב גרייבס."
+MSG_DAVIES_INTRO,ככה עובד תיק
+MSG_DAVIES_INTRO_BODY,"קיבלתי את המחברת השחורה. לכל ראש משפחה יש תיק, ובתיק יש מד עד 100. ב-80 אני חותם על צו מעצר. לא לפני. אני לא חותם על ""אני בטוח שזה הוא"". תביא לי נייר."
+MSG_GAVRIEL_NOAM,הילדים שלי
+MSG_GAVRIEL_NOAM_BODY,"אבא של נועם הסכים. רק ביום, רק מרחוק, ותמיד הביתה לפני החושך. כל דיווח עובר דרכי. אם אתה מעמיס עליהם, אני אגיד לך לעצור."
+MSG_FATHER_SNAKE,הנחש
+MSG_FATHER_SNAKE_BODY,קראתי בעיתון על הבית ברחוב 11. שאול מהמכולת עוד שם? תגיד לו שאני זוכר את החוב על הלחמניות. אני גאה בך. אבא.
+MSG_GRAVES_SNAKE,"ברכות, ומילה אחת"
+MSG_GRAVES_SNAKE_BODY,"עצרת את ריבס. יפה. עכשיו תיתן לעיר לנוח קצת. אזור התעשייה הוא סיפור אחר לגמרי, ויש שם אנשים שתורמים לעיר."
+MSG_FATHER_BARON,הברון
+MSG_FATHER_BARON_BODY,הברון... פעם עצרתי את הנהג שלו. הוא יצא אחרי יום. עכשיו אני מבין למה. תבדוק מי חתם על השחרור. אבא.
+MSG_GRAVES_BARON,"דו""ח ביניים"
+MSG_GRAVES_BARON_BODY,אני צריך ממך רשימה של כל מי שעובד על תיק הנמל. בשביל הסדר הטוב. ניצב גרייבס.
+MSG_FATHER_CAPTAIN,הים
+MSG_FATHER_CAPTAIN_BODY,"הים לא סולח למי שממהר. טוב שלא מיהרת. כשתהיה לך שעה פנויה, בוא אליי לעיירה. השעון בחלון עוד מפגר בחמש דקות. אבא."
+MSG_MAYOR_PRESSURE,לוחצים עליי
+MSG_MAYOR_PRESSURE_BODY,במועצה רוצים שאקצץ לכם בתקציב. אני לא חותם. תביא לי סיבה שאי אפשר להתווכח איתה. פרנקלין.
+MSG_FATHER_TRUTH,המכתב
+MSG_FATHER_TRUTH_BODY,קראתי אותו שלוש פעמים. חיכיתי חמש עשרה שנה שמישהו יגיד את זה. לא חשבתי שזה יהיה הבן שלי. אבא.
+MSG_AGENT_HOUSE,הבית על הגבעה
+MSG_AGENT_HOUSE_BODY,"עד אתמול לא היו בתים פנויים. מהיום יש. נוף לים, חניה לארבעה רכבים. תגיד מילה והמפתח שלך."
+MSG_MAYOR_KEYS,המפתחות למטה הראשי
+MSG_MAYOR_KEYS_BODY,"הבניין עומד ריק כבר שנים. המפתחות אצלך. תיכנס, תסתכל. עוד לא מעבירים לשם רהיטים, אבל אני רוצה שתתחיל לדמיין. פרנקלין."
+MSG_GRAVES_SUSPENSION,הודעת השעיה
+MSG_GRAVES_SUSPENSION_BODY,"בעקבות תלונה, אתה מושעה עד הודעה חדשה. קופת התחנה מוקפאת. תחזיר את המפתחות של המטה. ניצב הרולד גרייבס."
+MSG_FATHER_SUSPENSION,אל תיתן להם
+MSG_FATHER_SUSPENSION_BODY,הם השעו גם אותי פעם. אל תיתן להם להחליט מי אתה. אבא.
+MSG_MAYOR_COMMANDER,המפקד
+MSG_MAYOR_COMMANDER_BODY,"חתמתי הבוקר על המסמך. אין יותר תחנה ריקה בעיר הזאת, ואין יותר מטה סגור. ברוך הבא למשרד שלך, המפקד. פרנקלין."
+MSG_SHALOM_JAIL,התאים מלאים
+MSG_SHALOM_JAIL_BODY,אין לי איפה לשים את העצור הבא. שלחתי אותו לכלא המרכזי עם ניידת. היא תחזור בעוד כמה שעות. הרחבה של התאים תפתור את זה.
+MSG_BUDDY_OLD_CAR,הזקנה במוסך
+MSG_BUDDY_OLD_CAR_BODY,"יש כאן ניידת ישנה מאחורי הברזנט. אני קורא לה ""הזקנה"". עם מוסך מסודר ו-1,500 דולר היא תיסע כמו לפני עשר שנים. טוב, כמעט."
+MSG_ACADEMY_OPEN,רשימת מועמדים
+MSG_ACADEMY_OPEN_BODY,"מהיום מגיעה אליך רשימה חדשה בתחילת כל שבוע. השוטר הראשון שלך כבר מחכה. הרשימה בטאבלט, בלשונית ""צוות""."
+MSG_LEVY_CLINIC,מרפאה בתחנה
+MSG_LEVY_CLINIC_BODY,"אני רואה את השוטרים שלך יותר מדי. עם מרפאה קטנה בתחנה, פצוע קל חוזר אליך באותו יום. תחשוב על זה. ד""ר לוי."
+MSG_WATCH_ROOM,חדר המצלמות
+MSG_WATCH_ROOM_BODY,"אישרו לנו חדר מצלמות. 30,000 דולר, ואני יכול להריץ אחורה יום שלם. תגיד מילה."
+VISITOR_NOTE_LOST_DOG,"הכלב שלי ברח ליד המגרש. חום, אוזן אחת עומדת. קוראים לו ברוש."
+VISITOR_NOTE_NO_SLEEP,כל לילה עוצר כאן רכב עם מנוע מרעיש. אתם עושים משהו?
+VISITOR_NOTE_AFRAID,אני לא כותב את השם שלי. רק תדעו שאנחנו רואים הכל.
+VISITOR_NOTE_LAMP,הפנס מול הבית שלי כבוי כבר חצי שנה. אבא שלי נפל שם אתמול. הוא בסדר.
+VISITOR_NOTE_THANKS_QUIET,אתמול בלילה היה שקט. פעם ראשונה מזה שנים. תודה.
+VISITOR_NOTE_BIKE,"גנבו לי את האופניים מהחצר. אדומים, עם פעמון. אם תמצאו, אני בבניין ב'."
+VISITOR_NOTE_GROCERY,שמעתי שהגובים כבר לא באים למכולת. שאול שר היום כשסידר את המדפים.
+VISITOR_NOTE_WAVE,הבן שלי רוצה להיות שוטר. הוא בן שבע. שמרתם לו מקום?
+VISITOR_NOTE_CAKE,השארתי לכם מגש מאפים אצל שלום. תאכלו כשהוא חם.
+VISITOR_NOTE_CALL_US,"אם אתם צריכים מישהו שיעמוד בפינה ויגיד לכם מה הוא רואה, אני פנוי אחרי ארבע."
+VISITOR_NOTE_OLD_DAYS,הכרתי את שמעון שגיא. אתה הולך כמוהו.
+VISITOR_NOTE_PARKING,"הניידת שלכם חוסמת לי את הכניסה. אני לא מתלונן, רק אומר."
+CLEAN_EVENT_0,"הבוקר נדלקו ברובע הדרומי כל הפנסים בבת אחת. שאול פתח את התריס לפני כולם, ובמגרש כבר כדררו."
+CLEAN_EVENT_1,"בשוק הישן תלו אורות בין הבניינים. ניסים מחלק לחמניות חמות, והדוכנים נשארים פתוחים עד הערב."
+CLEAN_EVENT_2,"הצפירה של הבוקר נשמעה אחרת. מפעל הקרטונים עובד באמת, והעשן מהארובות בהיר."
+CLEAN_EVENT_3,"הדייגים יצאו בשחר, כולם יחד. המגדלור נשאר דלוק כל הלילה, רק בשביל היופי."
+CLEAN_EVENT_4,"במסכי הכיכר כתוב ""תודה, משטרת טרומדוור"". השלט של וויין אחזקות ירד מהמגדל."
+CLEAN_EVENT_5,"שערי הווילות פתוחים. בנים רוכבים על אופניים ברחוב האורנים, והאחוזה תהפוך למוזיאון של העיר."
+CLEAN_EVENT_6,"כביש 9 שקט. הבסיס הנטוש נסגר בבטון, ומגדל הרדיו משדר מוזיקה והודעות לתושבים."
+CEREMONY_LINE_2,שוטר סיור. מהיום יש לך אזיקים אמיתיים.
+CEREMONY_ITEM_2,משרוקית שירות
+CEREMONY_PERK_2,סיבולת הריצה עולה ב-10%
+CEREMONY_LINE_3,אקדח זה לא כוח. זה אחריות. תזכור את זה.
+CEREMONY_ITEM_3,כובע מצחייה רשמי
+CEREMONY_PERK_3,טעינה מהירה יותר ב-10%
+CEREMONY_LINE_4,עכשיו יש לך על מי לפקד. תלמד את השם של כל אחד.
+CEREMONY_ITEM_4,שעון יד עם תאורה
+CEREMONY_PERK_4,טווח הקשר גדל ל-2 קילומטר
+CEREMONY_LINE_5,סמל. פס זהב ראשון. התחנה הזאת מתחילה להיראות כמו תחנה.
+CEREMONY_ITEM_5,אולר שירות
+CEREMONY_PERK_5,עוד 2 מקומות בתאי המעצר
+CEREMONY_LINE_6,"אל תתקדם מהר מדי, בן. עיר כזאת לא אוהבת שינויים."
+CEREMONY_ITEM_6,משקפי נהיגה
+CEREMONY_PERK_6,נזק לניידת שלך בהתנגשות קטן ב-10%
+CEREMONY_LINE_7,על אופנוע אין דלתות להתחבא מאחוריהן.
+CEREMONY_ITEM_7,כפפות רכיבה
+CEREMONY_PERK_7,יציבות באופנוע טובה יותר ב-15%
+CEREMONY_LINE_8,כלב טוב שווה שלושה שוטרים. אל תגיד להם שאמרתי.
+CEREMONY_ITEM_8,משרוקית כלבנים
+CEREMONY_PERK_8,הכלבים מוצאים ראיות מהר יותר ב-20%
+CEREMONY_LINE_9,קצין. אבא שלך עמד בדיוק כאן כשקיבל את העלה שלו.
+CEREMONY_ITEM_9,מפת העיר המקופלת של אבא
+CEREMONY_PERK_9,עוד 4 מקומות בתאי המעצר
+CEREMONY_LINE_10,מפקח. עכשיו רואים אותך מלמעלה. וגם אתה רואה.
+CEREMONY_ITEM_10,טאבלט שטח
+CEREMONY_PERK_10,הקשר מכסה את כל העיר בתוך כביש הטבעת
+CEREMONY_LINE_11,בלשים שואלים שאלות. לא כולם אוהבים תשובות.
+CEREMONY_ITEM_11,זכוכית מגדלת של בלש
+CEREMONY_PERK_11,איסוף ראיות מהיר יותר ב-25%
+CEREMONY_LINE_12,מצלמות בכל פינה. תיזהר ממה שאתה רואה.
+CEREMONY_ITEM_12,עט כסף מראש העיר
+CEREMONY_PERK_12,תור סבלנות נוסף בחדר החקירות
+CEREMONY_LINE_13,הים שייך למי שמכיר אותו. תכיר אותו.
+CEREMONY_ITEM_13,משקפת ימית עם מצפן
+CEREMONY_PERK_13,תמרון סירות טוב יותר ב-10%
+CEREMONY_LINE_14,רב-פקד. יש לך יותר אנשים ממה שהיה לי בגיל שלך.
+CEREMONY_ITEM_14,מעיל שרד לחורף
+CEREMONY_PERK_14,מצב הרוח של כל השוטרים עולה ב-5
+CEREMONY_LINE_15,שריון מגן מכדורים. לא מהחלטות.
+CEREMONY_ITEM_15,כובע קצינים עם שוליים מוזהבים
+CEREMONY_PERK_15,העמידות שלך עולה ב-15%
+CEREMONY_LINE_16,היחידה המיוחדת עומדת לרשותך. תבחר היטב מתי.
+CEREMONY_ITEM_16,קסדה טקטית עם מצלמה
+CEREMONY_PERK_16,היחידה המיוחדת מגיעה מהר יותר ב-25%
+CEREMONY_LINE_17,"ניצב. עכשיו אנחנו באותה דרגה, כמעט."
+CEREMONY_ITEM_17,אוזניות טייס
+CEREMONY_PERK_17,מטרה שסימנת מהמסוק מופיעה אצל כל היחידות
+CEREMONY_LINE_18,אני מעניק אותה בשם העיר. הפעם באמת בשם העיר.
+CEREMONY_ITEM_18,מחברת עור של המודיעין
+CEREMONY_PERK_18,אירוע פשע מופיע במפה חצי דקה לפני הדיווח
+CEREMONY_LINE_19,"סגן המפקד. עוד מדרגה אחת, והיא שלך."
+CEREMONY_ITEM_19,מקל פיקוד
+CEREMONY_PERK_19,"עוד 10 מקומות בתאים, ותחנות המשנה מגיבות לבד"
+CEREMONY_LINE_20,מפתח העיר הזאת היה אצלי במגירה. הוא תמיד חיכה למישהו כמוך.
+CEREMONY_ITEM_20,מפתח העיר
+CEREMONY_PERK_20,מצב הרוח של כל השוטרים עולה ב-10
+CEREMONY_BADGE_1,כותפת כחולה חלקה
+CEREMONY_BADGE_2,פס כסוף אחד
+CEREMONY_BADGE_3,שני פסים כסופים
+CEREMONY_BADGE_4,שלושה פסים כסופים
+CEREMONY_BADGE_5,פס זהב אחד
+CEREMONY_BADGE_6,שני פסי זהב
+CEREMONY_BADGE_7,שלושה פסי זהב
+CEREMONY_BADGE_8,שלושה פסי זהב וכוכב קטן
+CEREMONY_BADGE_9,עלה זהב אחד
+CEREMONY_BADGE_10,עלה זהב ופס
+CEREMONY_BADGE_11,שני עלי זהב
+CEREMONY_BADGE_12,כוכב זהב אחד
+CEREMONY_BADGE_13,כוכב זהב ופס
+CEREMONY_BADGE_14,שני כוכבי זהב
+CEREMONY_BADGE_15,שני כוכבים ופס
+CEREMONY_BADGE_16,שלושה כוכבי זהב
+CEREMONY_BADGE_17,כתר כסף
+CEREMONY_BADGE_18,כתר כסף וכוכב
+CEREMONY_BADGE_19,כתר זהב
+CEREMONY_BADGE_20,סמל המשטרה הכסוף עם כתר זהב
+CEREMONY_ITEM_1,פנקס דוחות ועט
+CEREMONY_PERK_1,מתחילים מאפס
+EVIDENCE_KIND_FINGERPRINT,טביעת אצבע
+EVIDENCE_KIND_CLIP,קטע מצלמה
+EVIDENCE_KIND_DOCUMENT,מסמך
+EVIDENCE_KIND_PHONE,רשומות טלפון
+EVIDENCE_KIND_TESTIMONY,עדות
+EVIDENCE_KIND_PHOTO,תמונה
+EVIDENCE_KIND_OBJECT,חפץ
+EV_STORY_1_1,המחברת השחורה
+EV_STORY_1_1_AT,"המוסך הנטוש, רחוב 11"
+EV_STORY_1_1_NOTE,רשימה של חנויות שמשלמות דמי חסות. ליד כל שם סכום ויום בשבוע.
+EV_STORY_1_2,הכסף המסומן של שאול
+EV_STORY_1_2_AT,"המכולת, רחוב 3"
+EV_STORY_1_2_NOTE,השטרות שרפי סימן נמצאו אצל אדי וולש.
+EV_STORY_1_3,מה שנועם ראה
+EV_STORY_1_3_AT,"מבניין א', רחוב 6"
+EV_STORY_1_3_NOTE,נועם מכיר כל רכב שחונה בלילה ליד המחסן ברחוב 9.
+EV_STORY_1_4,שעון מהשוד
+EV_STORY_1_4_AT,גג בשוק הישן
+EV_STORY_1_4_NOTE,שעון גנוב שנפל מהבורח. על הגב שלו חותם של משכון.
+EV_STORY_1_5,פנקס הקניות של פרנקו
+EV_STORY_1_5_AT,משכון פרנקו
+EV_STORY_1_5_NOTE,"כל סחורה גנובה, עם תאריך ועם האות ט'."
+EV_STORY_1_6,תמונות מהבאולינג
+EV_STORY_1_6_AT,רחוב 7
+EV_STORY_1_6_NOTE,ריבס ומרקוס באותו שולחן. אי אפשר להכחיש היכרות.
+EV_STORY_1_7,ההודאה של מרקוס
+EV_STORY_1_7_AT,חדר החקירות
+EV_STORY_1_7_NOTE,"מרקוס דלגדו: ""הנחש בחר את החנות. אני רק בחרתי את השעה."""
+EV_STORY_1_8,מפתחות ממנהרת הניקוז
+EV_STORY_1_8_AT,סמטת הכובסים
+EV_STORY_1_8_NOTE,צרור מפתחות וסירת גומי. דרך המילוט של הנחש.
+EV_STORY_1_9,הקלטה מהמלכודת
+EV_STORY_1_9_AT,השוק הישן
+EV_STORY_1_9_NOTE,"הקול של ריבס ברור. הוא מבטיח ""חלוקה כמו תמיד""."
+EV_STORY_2_1,לוחיות מגרש הגרוטאות
+EV_STORY_2_1_AT,מגרש הגרוטאות
+EV_STORY_2_1_NOTE,"32 לוחיות של רכבים גנובים, בתוך תיבת כלים של קובלסקי."
+EV_STORY_2_2,קטע מהמצלמה בדיינר
+EV_STORY_2_2_AT,הדיינר של מק
+EV_STORY_2_2_NOTE,הנהג משלם בשטרות חדשים. כולם עם אותו מספר.
+EV_STORY_2_3,המשאית הלילית
+EV_STORY_2_3_AT,קרטוני המזרח
+EV_STORY_2_3_NOTE,ארגזים שיוצאים ב-02:00 ולא מופיעים באף תעודת משלוח.
+EV_STORY_2_4,העדות של טום הארפר
+EV_STORY_2_4_AT,דירה בטוחה
+EV_STORY_2_4_NOTE,טום ראה את מכבש הדפוס מאחורי הקיר המזויף.
+EV_STORY_2_5,ארגז מרכבת המשא
+EV_STORY_2_5_AT,המסילה
+EV_STORY_2_5_NOTE,"נייר מיוחד לשטרות, מוסתר מתחת לברזל."
+EV_STORY_2_6,תצפית מהארובה
+EV_STORY_2_6_AT,הארובה המזרחית
+EV_STORY_2_6_NOTE,"סדר היום של המפעל, שעה אחרי שעה."
+EV_STORY_2_7,לוחות ההדפסה
+EV_STORY_2_7_AT,קרטוני המזרח
+EV_STORY_2_7_NOTE,"ארבעה לוחות נחושת. חמים, אבל שלמים."
+EV_STORY_2_8,רשימת המחסנים
+EV_STORY_2_8_AT,דרך המחסנים
+EV_STORY_2_8_NOTE,"8 מחסנים, ובכל אחד שם של חברה שלא קיימת."
+EV_STORY_2_9,הספר הכחול
+EV_STORY_2_9_AT,הרברט פינץ'
+EV_STORY_2_9_NOTE,"כל תשלום של הברון ב-12 שנים. בעמוד האחרון: ""ה.ג."", בלי שום פרט."
+EV_STORY_3_1,החותם של מכולה 4471
+EV_STORY_3_1_AT,מסוף המכולות
+EV_STORY_3_1_NOTE,מספר החותם לא מתאים לתעודת המשלוח. מישהו פתח אחרי המכס.
+EV_STORY_3_2,השיחה בבר המלחים
+EV_STORY_3_2_AT,העוגן החלוד
+EV_STORY_3_2_NOTE,"""הפקיד עם העט הירוק"" חותם על מה שהקפטן מבקש."
+EV_STORY_3_3,הטפסים בעט ירוק
+EV_STORY_3_3_AT,בית המכס
+EV_STORY_3_3_NOTE,"17 אישורים של הנרי וולס, כולם בלילות בלי בדיקה."
+EV_STORY_3_4,סירות בלי אורות
+EV_STORY_3_4_AT,מול הרציפים
+EV_STORY_3_4_NOTE,"שלוש סירות, אותו מסלול, אותה שעה."
+EV_STORY_3_5,ארגז מהנהר
+EV_STORY_3_5_AT,גשר הנמל
+EV_STORY_3_5_NOTE,נזרק מהסירה באמצע המרדף. בתוכו נשק לא חוקי עם מספרים שמחקו.
+EV_STORY_3_6,ההודאה של אוסקר דאן
+EV_STORY_3_6_AT,חדר החקירות
+EV_STORY_3_6_NOTE,דאן העביר לקפטן כל מילה שנאמרה בבר.
+EV_STORY_3_7,המטען של כוכב הצפון
+EV_STORY_3_7_AT,רציף 3
+EV_STORY_3_7_NOTE,מתחת לשקי הקמח: 4 רכבי יוקרה גנובים וארגזים בלי שם.
+EV_STORY_3_8,הדייגים מספרים
+EV_STORY_3_8_AT,המעגן
+EV_STORY_3_8_NOTE,אחרי הסערה כולם דיברו. הקפטן השאיר אותם לבד בים.
+EV_STORY_3_9,יומן המשלוחים של מאלון
+EV_STORY_3_9_AT,מחסן הדגים
+EV_STORY_3_9_NOTE,"וינס מאלון כתב הכל, כי הקפטן אף פעם לא זוכר."
+EV_STORY_4_1,הכסף מהבנק הלאומי
+EV_STORY_4_1_AT,רחוב הבנקים
+EV_STORY_4_1_NOTE,סטן קרוגר בא לקחת רק כספת אחת. היא רשומה על וויין אחזקות.
+EV_STORY_4_2,רשימת הבתים הריקים
+EV_STORY_4_2_AT,מגן הגבעה
+EV_STORY_4_2_NOTE,"חברת האבטחה ידעה מי בחופשה, וגם שלחה את הפורצים."
+EV_STORY_4_3,מפתחות של 11 רכבים
+EV_STORY_4_3_AT,דרך הנוף
+EV_STORY_4_3_NOTE,כולם נגנבו מחניות שמגן הגבעה שמר עליהן.
+EV_STORY_4_4,ההקלטה מהסוויטה
+EV_STORY_4_4_AT,"מלון הגרנד, קומה 12"
+EV_STORY_4_4_NOTE,וויין וסטון מסכמים איך המועצה תצביע.
+EV_STORY_4_5,העדות של סטון
+EV_STORY_4_5_AT,ביתו של סטון
+EV_STORY_4_5_NOTE,חבר המועצה מוכן לספר הכל. בתנאי שישמרו על הבית שלו.
+EV_STORY_4_6,מצלמות החניון
+EV_STORY_4_6_AT,החניון התת-קרקעי
+EV_STORY_4_6_NOTE,"מזוודה עוברת מרכב לרכב, שלוש פעמים באותו לילה."
+EV_STORY_4_7,ספר הראיות
+EV_STORY_4_7_AT,הרכבת התחתית
+EV_STORY_4_7_NOTE,"פנקס השוחד של השועל, בכתב היד של ויקטור הייל."
+EV_STORY_4_8,התיק של שמעון שגיא
+EV_STORY_4_8_AT,אחוזת השועל
+EV_STORY_4_8_NOTE,"אבא סירב לשוחד. בתחתית כתוב: ""הכל לפי בקשת צ."""
+EV_STORY_4_9,ישיבת המועצה
+EV_STORY_4_9_AT,בית העירייה
+EV_STORY_4_9_NOTE,ראש העיר הקריא את השמות בקול. אף אחד לא יצא מהאולם.
+EV_STORY_5_1,ארבעת הספרים
+EV_STORY_5_1_AT,לוח הראיות
+EV_STORY_5_1_NOTE,"פעם בחודש, ביום ראשון, הכסף עובר ל""צ."" בקילומטר 14 של כביש 9."
+EV_STORY_5_2,ההודאה של טורבו
+EV_STORY_5_2_AT,כביש 9
+EV_STORY_5_2_NOTE,ריי קרטר קיבל כסף כדי שהרעש של המרוצים יסתיר מטוסים.
+EV_STORY_5_3,ארגז מהמחצבה
+EV_STORY_5_3_AT,המחצבה
+EV_STORY_5_3_NOTE,"חומרי נפץ שנרשמו כ""הושמדו"". החתימה מהמטה."
+EV_STORY_5_4,השידור המפוענח
+EV_STORY_5_4_AT,מגדל הרדיו
+EV_STORY_5_4_NOTE,פיליקס גרין שידר הוראות. הקול בצד השני מוכר.
+EV_STORY_5_5,הטלפון של פרייס
+EV_STORY_5_5_AT,חניית המטה המחוזי
+EV_STORY_5_5_NOTE,"העוזר של גרייבס העביר כל מבצע שלך, שעה לפני שיצאת."
+EV_STORY_5_6,מטוס בלי תוכנית טיסה
+EV_STORY_5_6_AT,שדה התעופה
+EV_STORY_5_6_NOTE,על הזנב אין מספר. על הארגזים יש חותמת של צריח שחור.
+EV_STORY_5_8,כל העיר מעידה
+EV_STORY_5_8_AT,כל השכונות
+EV_STORY_5_8_NOTE,אנשים שפחדו 15 שנה נתנו שמות.
+EV_STORY_5_9,חדר הפיקוד בבונקר
+EV_STORY_5_9_AT,הבסיס הנטוש
+EV_STORY_5_9_NOTE,"לוח שחמט, חסר בו הצריח השחור. ומפה של התחנה שלך."
+EV_FINGERPRINT,טביעת אצבע
+EV_FINGERPRINT_NOTE,"אבקה, מדבקה, מעטפה. עכשיו צריך השוואה במעבדה."
+EV_SHELL,תרמיל
+EV_SHELL_NOTE,תרמיל שנמצא בזירה. המעבדה יודעת מאיזה נשק הוא יצא.
+EV_WEAPON,נשק לא חוקי
+EV_WEAPON_NOTE,"נשק שנתפס. לא נכנס לארון שלנו, רק לחדר הראיות."
+EV_FAKE_BILL,שטר מזויף
+EV_FAKE_BILL_NOTE,הנייר קצת עבה מדי. המעבדה תגיד מאיזה מכבש.
+EV_WET_DOCUMENT,מסמך רטוב ומקומט
+EV_WET_DOCUMENT_NOTE,"צריך לייבש, ליישר ולפענח."
+EV_DOCUMENT,מסמך
+EV_DOCUMENT_NOTE,צולם בזירה ונקרא בתחנה.
+EV_LEDGER,דף מפנקס
+EV_LEDGER_NOTE,"שמות, סכומים ותאריכים."
+EV_PHONE,טלפון של עצור
+EV_PHONE_NOTE,התובע צריך לאשר רשומות. זה לוקח יום.
+EV_CLIP,קטע ממצלמת אבטחה
+EV_CLIP_NOTE,20 שניות. שם המצלמה והשעה רשומים בפינה.
+EV_PHOTO,תמונת מעקב
+EV_PHOTO_NOTE,צולמה מרחוק.
+EV_SPY_PHOTO,תמונה של שמוליק
+EV_SPY_PHOTO_NOTE,צולמה מחלון הבית. חדה מאוד.
+EV_TESTIMONY,עדות מהרחוב
+EV_TESTIMONY_NOTE,נרשמה ונחתמה.
+EV_INFORMANT_TIP,מידע מג'ימי
+EV_INFORMANT_TIP_NOTE,לא בטוח שהוא יחזור על זה בבית המשפט.
+EV_STOLEN_GOODS,סחורה גנובה
+EV_STOLEN_GOODS_NOTE,מספרים סידוריים שמופיעים ברשימת הגניבות.
+EV_BURGLARY_TOOLS,כלי פריצה
+EV_BURGLARY_TOOLS_NOTE,"מברג ארוך, מוט וכפפות."
+EV_MASK,כובע גרב
+EV_MASK_NOTE,אולי נשארה עליו טביעה.
+EV_PLATE,לוחית מזויפת
+EV_PLATE_NOTE,הצבע עוד טרי.
+EV_KEYS,צרור מפתחות
+EV_KEYS_NOTE,לא ברור מה הם פותחים. עדיין.
+BOSS_NICK_SNAKE,הנחש
+BOSS_NAME_SNAKE,טוני ריבס
+BOSS_BUSINESS_SNAKE,"כנופיות רחוב, שוד, גניבות ודמי חסות"
+BOSS_NICK_BARON,הברון
+BOSS_NAME_BARON,ארתור קליין
+BOSS_BUSINESS_BARON,זיוף כסף ופירוק רכבים גנובים
+BOSS_NICK_CAPTAIN,הקפטן
+BOSS_NAME_CAPTAIN,ג'ק מרלו
+BOSS_BUSINESS_CAPTAIN,"הברחות בים, נשק לא חוקי וסחורה גנובה"
+BOSS_NICK_FOX,השועל
+BOSS_NAME_FOX,ריצ'רד וויין
+BOSS_BUSINESS_FOX,"שוחד, פריצות וגניבת רכבי יוקרה"
+BOSS_NICK_SHADOW,הצל
+BOSS_NAME_SHADOW,זהות לא ידועה
+BOSS_BUSINESS_SHADOW,מעל כל המשפחות. מקבל אחוז מכל עסק
+BOSS_NAME_SHADOW_KNOWN,ניצב הרולד גרייבס
+RELATION_WORKS_FOR,עובד אצל
+RELATION_MET_WITH,נפגש עם
+RELATION_HIS_CAR,זה הרכב של
+RELATION_PAYS,משלם ל
+RELATION_OWNS,שייך ל
+RELATION_MANAGES,מנהל את
+RELATION_STORED_AT,הסחורה נשמרת ב
+RELATION_WROTE,כתב את
+RELATION_ESCAPE,דרך המילוט של
+RELATION_HIRED,שכר את
+RELATION_COVERS,מסתיר את
+RELATION_SOLD_AT,נמכר ב
+RELATION_PRINTED_AT,הודפס ב
+RELATION_SIGNED,חתם על
+RELATION_LISTED_IN,מופיע ב
+RELATION_TAKES_FROM,גובה כסף מ
+CARD_SNAKE_BOSS,טוני ריבס – הנחש
+CARD_SNAKE_BOSS_SUB,אף פעם לא באותו מקום פעמיים
+CARD_SNAKE_EDDIE,"אדי ""צ'יפס"" וולש"
+CARD_SNAKE_EDDIE_SUB,מנהל את המחסן ברחוב 9
+CARD_SNAKE_WAREHOUSE,המחסן ברחוב 9
+CARD_SNAKE_WAREHOUSE_SUB,כאן היה ציוד התחנה
+CARD_SNAKE_NOTEBOOK,המחברת השחורה
+CARD_SNAKE_NOTEBOOK_SUB,"חנויות, סכומים, ימים"
+CARD_SNAKE_GROCERY,המכולת של שאול
+CARD_SNAKE_GROCERY_SUB,רחוב 3. משלם כל יום חמישי
+CARD_SNAKE_FRANCO,"לואי ""ביג לו"" פרנקו"
+CARD_SNAKE_FRANCO_SUB,קונה בלי לשאול שאלות
+CARD_SNAKE_PAWNSHOP,משכון פרנקו
+CARD_SNAKE_PAWNSHOP_SUB,השוק הישן
+CARD_SNAKE_WATCH,שעון מהשוד
+CARD_SNAKE_WATCH_SUB,חותם של משכון על הגב
+CARD_SNAKE_MARCUS,"מרקוס ""הניב"" דלגדו"
+CARD_SNAKE_MARCUS_SUB,יד ימינו. מתכנן השודים
+CARD_SNAKE_TUNNEL,מנהרת הניקוז
+CARD_SNAKE_TUNNEL_SUB,"סמטת הכובסים, עד הנהר"
+CARD_SNAKE_HAT_MAN,האיש בכובע – מי הוא?
+CARD_SNAKE_HAT_MAN_SUB,נראה פעמיים ליד המכולת. צריך עד או קטע מצלמה
+LINK_SNAKE_1,אז אדי הוא לא סתם שליח. הוא המפתח למחסן.
+LEAD_SNAKE_1,אנשי הכנופיה מתאספים גם בפינת רחוב 8 ושדרת הארזים.
+LINK_SNAKE_2,שאול לא לבד. יש כאן עוד 11 חנויות.
+LEAD_SNAKE_2,"סוחרים בשוק מוכנים לדבר, אם מישהו ישאל אותם."
+LINK_SNAKE_3,החותם על השעון הוא של פרנקו. טיק.
+LEAD_SNAKE_3,סחורה גנובה מחליפה ידיים מתחת לגשר העילית.
+LINK_SNAKE_4,"הוא הבעלים, והוא גם מי שקונה."
+LINK_SNAKE_5,"יד ימין. אם הוא מדבר, הנחש נשאר לבד."
+LEAD_SNAKE_5,תצפית של אנשי הכנופיה על גג בניין ג'.
+LINK_SNAKE_6,אז לשם הוא נעלם כל פעם. צריך לסגור את זה.
+LEAD_SNAKE_6,סירה קטנה אוספת משהו בלילה בגדת הנהר.
+CARD_BARON_BOSS,ארתור קליין – הברון
+CARD_BARON_BOSS_SUB,משרד מעל מפעל הפלדה
+CARD_BARON_KOBALSKY,"גאס ""המגנט"" קובלסקי"
+CARD_BARON_KOBALSKY_SUB,מגרש הגרוטאות
+CARD_BARON_SCRAPYARD,מגרש הגרוטאות
+CARD_BARON_SCRAPYARD_SUB,רכבים נכנסים ולא יוצאים
+CARD_BARON_BILL,שטר מזויף
+CARD_BARON_BILL_SUB,"אותו מספר, שוב ושוב"
+CARD_BARON_TRUCK,המשאית הכחולה
+CARD_BARON_TRUCK_SUB,"קרטוני המזרח, 02:00"
+CARD_BARON_CARTON,קרטוני המזרח
+CARD_BARON_CARTON_SUB,קיר מזויף באולם האחורי
+CARD_BARON_BRENNER,"אוטו ""המדפיס"" ברנר"
+CARD_BARON_BRENNER_SUB,דיו על האצבעות
+CARD_BARON_FINCH,הרברט פינץ'
+CARD_BARON_FINCH_SUB,רואה חשבון עם תיק כבד
+CARD_BARON_BLUE_BOOK,הספר הכחול
+CARD_BARON_BLUE_BOOK_SUB,12 שנים של תשלומים
+CARD_BARON_HG,"""ה.ג."" – מי זה?"
+CARD_BARON_HG_SUB,"תשלום חודשי גדול, בלי שום פרט"
+LINK_BARON_1,"הוא מפרק, והכסף עולה למעלה."
+LEAD_BARON_1,מוסך פירוק קטן בקצה דרך המחסנים.
+LINK_BARON_2,"הנייר, הדיו, המכבש. הכל שם."
+LEAD_BARON_2,מחסן של שטרות בקרון נטוש בחצר הרכבות.
+LINK_BARON_3,"קרטונים ביום, שטרות בלילה."
+LEAD_BARON_3,השוק השחור בחניון המשאיות.
+LINK_BARON_4,המדפיס לא עושה צעד בלי הברון.
+LINK_BARON_5,"כתב יד של רואה חשבון. נקי, ישר, מפליל."
+LEAD_BARON_5,מחליפים לוחיות מתחת לכביש הטבעת.
+CARD_CAPTAIN_BOSS,ג'ק מרלו – הקפטן
+CARD_CAPTAIN_BOSS_SUB,"גר על היאכטה ""הגל השחור"""
+CARD_CAPTAIN_CONTAINER,מכולה 4471
+CARD_CAPTAIN_CONTAINER_SUB,החותם הוחלף
+CARD_CAPTAIN_BAR,העוגן החלוד
+CARD_CAPTAIN_BAR_SUB,"קפה, מרק דגים ואוזניים"
+CARD_CAPTAIN_DAN,אוסקר דאן
+CARD_CAPTAIN_DAN_SUB,שומע כל מה שנאמר
+CARD_CAPTAIN_GREEN_PEN,העט הירוק
+CARD_CAPTAIN_GREEN_PEN_SUB,חתימות בלי בדיקה
+CARD_CAPTAIN_WELLS,הנרי וולס
+CARD_CAPTAIN_WELLS_SUB,קונה קפה לכולם
+CARD_CAPTAIN_STAR,"האונייה ""כוכב הצפון"""
+CARD_CAPTAIN_STAR_SUB,רציף 3
+CARD_CAPTAIN_HOLM,לארס הולם
+CARD_CAPTAIN_HOLM_SUB,הקברניט
+CARD_CAPTAIN_MALONE,"וינס ""העוגן"" מאלון"
+CARD_CAPTAIN_MALONE_SUB,מחסן הדגים. יד ימינו
+CARD_CAPTAIN_FISH,מחסן הדגים
+CARD_CAPTAIN_FISH_SUB,מסוע שעובד גם כשאין דגים
+LINK_CAPTAIN_1,שלושה פקידים עם עט כחול. אחד עם עט ירוק ושעון זהב.
+LEAD_CAPTAIN_1,סירות מבריחים פורקות ברציף 6 הישן.
+LINK_CAPTAIN_2,"הוא חתם עליה פעמיים. פעם לפני, פעם אחרי."
+LEAD_CAPTAIN_2,מחסן נשק זמני בין המכולות הריקות.
+LINK_CAPTAIN_3,הבר הוא האוזן של הקפטן.
+LEAD_CAPTAIN_3,מפגשי סוחרים בחצר האחורית.
+LINK_CAPTAIN_4,אונייה בלי קברניט לא יוצאת.
+LINK_CAPTAIN_5,"כשהקפטן צועק, מאלון כבר רץ."
+LEAD_CAPTAIN_5,מחליפים ארגזים במזח הדייגים הצפוני.
+CARD_FOX_BOSS,ריצ'רד וויין – השועל
+CARD_FOX_BOSS_SUB,"וויין אחזקות, מגדל הזכוכית"
+CARD_FOX_KRUGER,סטן קרוגר
+CARD_FOX_KRUGER_SUB,שדד רק כספת אחת
+CARD_FOX_SAFE,כספת 118
+CARD_FOX_SAFE_SUB,רשומה על וויין אחזקות
+CARD_FOX_COLEMAN,בראד קולמן
+CARD_FOX_COLEMAN_SUB,"מנכ""ל מגן הגבעה"
+CARD_FOX_GUARD_CO,מגן הגבעה
+CARD_FOX_GUARD_CO_SUB,חברת אבטחה שיודעת מי בחופשה
+CARD_FOX_REED,לוקאס ריד
+CARD_FOX_REED_SUB,"רכבי יוקרה, דרך הים"
+CARD_FOX_SUITE,הסוויטה בקומה 12
+CARD_FOX_SUITE_SUB,"מלון הגרנד, פעם בשבוע"
+CARD_FOX_STONE,חבר המועצה סטון
+CARD_FOX_STONE_SUB,מצביע כמו שמשלמים לו
+CARD_FOX_HALE,ויקטור הייל
+CARD_FOX_HALE_SUB,עורך הדין והגזבר
+CARD_FOX_BRIBE_BOOK,ספר הראיות
+CARD_FOX_BRIBE_BOOK_SUB,"כל שוחד, עם תאריך"
+LINK_FOX_1,"הוא שלח לגנוב את הכסף של עצמו, לפני הביקורת."
+LEAD_FOX_1,פגישות שוחד בקומה התחתונה של החניון.
+LINK_FOX_2,מי ששומר על המפתחות הוא מי שפותח.
+LEAD_FOX_2,רשימות של בתים ריקים במשרד ברחוב האורנים.
+LINK_FOX_3,ריד לוקח רק רכבים שקולמן שומר עליהם.
+LEAD_FOX_3,מסמנים רכבים בחניית מועדון הטניס.
+LINK_FOX_4,"כל יום שלישי. אותו שולחן, אותה תוצאה בהצבעה."
+LEAD_FOX_4,שמאי רכבים שמזייף מסמכים ברחוב המסחר.
+LINK_FOX_5,עורך דין שכותב הכל. זו הטעות שלו.
+CARD_SHADOW_BOSS,הצל
+CARD_SHADOW_BOSS_SUB,מי הוא?
+CARD_SHADOW_BLACK_BOOK,המחברת השחורה
+CARD_SHADOW_BLACK_BOOK_SUB,הנחש. עמוד קרוע אחד
+CARD_SHADOW_BLUE_BOOK,הספר הכחול
+CARD_SHADOW_BLUE_BOOK_SUB,"הברון. ""ה.ג."""
+CARD_SHADOW_LOG,יומן הקפטן
+CARD_SHADOW_LOG_SUB,"""אישור מעבר – מהמטה"""
+CARD_SHADOW_BRIBE_BOOK,ספר הראיות
+CARD_SHADOW_BRIBE_BOOK_SUB,"השועל. ""לפי בקשת צ."""
+CARD_SHADOW_KM14,"קילומטר 14, כביש 9"
+CARD_SHADOW_KM14_SUB,"פעם בחודש, ביום ראשון"
+CARD_SHADOW_TURBO,"ריי ""טורבו"" קרטר"
+CARD_SHADOW_TURBO_SUB,מרוצי לילה
+CARD_SHADOW_GREEN,"פיליקס גרין ""הטכנאי"""
+CARD_SHADOW_GREEN_SUB,שידורים מוצפנים
+CARD_SHADOW_PRICE,פקד אלן פרייס
+CARD_SHADOW_PRICE_SUB,העוזר האישי של גרייבס
+CARD_SHADOW_ROOK,הצריח השחור
+CARD_SHADOW_ROOK_SUB,חותמת על כל הודעה
+CARD_SHADOW_GRAVES,ניצב הרולד גרייבס
+CARD_SHADOW_GRAVES_SUB,לוח שחמט שחסר בו כלי
+LINK_SHADOW_1,"עמוד קרוע, אבל התאריכים מתאימים."
+LINK_SHADOW_2,אותו יום בחודש. אותו סכום.
+LINK_SHADOW_3,"גם הקפטן. ארבע משפחות, מקום אחד."
+LEAD_SHADOW_3,מוסך מרוצים באסם בדרך השדות.
+LINK_SHADOW_4,וגם השועל. כולם עובדים בשביל מישהו.
+LEAD_SHADOW_4,תצפית ממגדל השמירה בבסיס הנטוש.
+LINK_SHADOW_5,"שעה לפני כל מבצע שלנו, הטלפון שלו צלצל."
+LEAD_SHADOW_5,פריקה לילית בהאנגר 3.
+LINK_SHADOW_6,לוח שחמט בלי צריח. ראינו אותו ביום הראשון.
+CHARGE_THEFT,גניבה
+CHARGE_ROBBERY,שוד
+CHARGE_WEAPON,נשיאת נשק
+CHARGE_FORGERY,זיוף
+CHARGE_SMUGGLING,הברחה
+CHARGE_ASSAULT,תקיפת שוטר
+CHARGE_FLEEING,בריחה ממעצר
+CHARGE_PROTECTION,דמי חסות
+CHARGE_CAR_THEFT,גניבת רכב
+CHARGE_BURGLARY,פריצה
+CHARGE_BRIBERY,שוחד
+ITEM_WALLET,ארנק עם כמה שטרות
+ITEM_HOUSE_KEYS,מפתחות של בית
+ITEM_COMB,מסרק
+ITEM_BUS_TICKET,"כרטיס אוטובוס, קו 1"
+ITEM_SANDWICH,חצי כריך בנייר
+ITEM_WATCH_OWN,שעון יד ישן
+ITEM_GLASSES,משקפיים
+ITEM_NEWSPAPER,עיתון מקופל
+ITEM_STOLEN_WATCH,שעון חדש עם תווית מחיר
+ITEM_STOLEN_WALLETS,שלושה ארנקים של אנשים אחרים
+ITEM_CROWBAR,מוט פריצה קצר
+ITEM_SCREWDRIVER,מברג ארוך וכפפות
+ITEM_KNIFE,סכין גדולה
+ITEM_PISTOL,אקדח בלי רישיון
+ITEM_FAKE_BILLS,ערימת שטרות עם אותו מספר
+ITEM_LEDGER_PAGE,דף עם שמות חנויות וסכומים
+ITEM_CAR_KEYS,מפתחות של שלושה רכבים שונים
+ITEM_PLATES,זוג לוחיות רישוי מזויפות
+ITEM_SEAL,"חותם של מכס, שבור"
+ITEM_PHONE,טלפון עם הודעות מוצפנות
+ITEM_ENVELOPE,מעטפה עם מזומן ושם של פקיד
+SUSPECT_FIRST_1,ג'ייק
+SUSPECT_FIRST_2,טים
+SUSPECT_FIRST_3,ברנדון
+SUSPECT_FIRST_4,שון
+SUSPECT_FIRST_5,קייל
+SUSPECT_FIRST_6,רוי
+SUSPECT_FIRST_7,דרק
+SUSPECT_FIRST_8,ואלי
+SUSPECT_FIRST_9,ניל
+SUSPECT_FIRST_10,גלן
+SUSPECT_FIRST_11,אריק
+SUSPECT_FIRST_12,דין
+SUSPECT_FIRST_13,רודי
+SUSPECT_FIRST_14,פרנק
+SUSPECT_FIRST_15,לני
+SUSPECT_FIRST_16,טרוי
+SUSPECT_FIRST_17,ביל
+SUSPECT_FIRST_18,גארי
+SUSPECT_FIRST_19,קורט
+SUSPECT_FIRST_20,סאל
+SUSPECT_FIRST_21,טוד
+SUSPECT_FIRST_22,נורם
+SUSPECT_FIRST_23,רקס
+SUSPECT_FIRST_24,אל
+SUSPECT_LAST_1,ברדלי
+SUSPECT_LAST_2,קופלנד
+SUSPECT_LAST_3,דאנקן
+SUSPECT_LAST_4,אליס
+SUSPECT_LAST_5,פוסטר
+SUSPECT_LAST_6,גיבס
+SUSPECT_LAST_7,הוגן
+SUSPECT_LAST_8,ג'נסן
+SUSPECT_LAST_9,קמפ
+SUSPECT_LAST_10,לסטר
+SUSPECT_LAST_11,מרש
+SUSPECT_LAST_12,נולן
+SUSPECT_LAST_13,אוסבורן
+SUSPECT_LAST_14,פייטון
+SUSPECT_LAST_15,קוין
+SUSPECT_LAST_16,רוג'רס
+SUSPECT_LAST_17,שולץ
+SUSPECT_LAST_18,טילר
+SUSPECT_LAST_19,ורנון
+SUSPECT_LAST_20,ווקר
+SUSPECT_LAST_21,יאנג
+SUSPECT_LAST_22,בנטון
+SUSPECT_LAST_23,קלארק
+SUSPECT_LAST_24,דרו
+SUSPECT_ALIBI_1,הייתי בבית כל הלילה.
+SUSPECT_ALIBI_2,אני בכלל לא מכיר את האזור הזה.
+SUSPECT_ALIBI_3,מצאתי את זה על הרצפה.
+SUSPECT_ALIBI_4,"חיכיתי לאוטובוס, קו 1."
+SUSPECT_ALIBI_5,זה של חבר. הוא ביקש שאשמור.
+SUSPECT_ALIBI_6,אתה מתבלבל. יש לי פנים רגילות.
+INT_EDDIE_SAYS_1,אני בכלל לא מכיר את ריבס.
+INT_EDDIE_SAYS_2,המחסן ריק. תמיד היה ריק.
+INT_EDDIE_SAYS_3,בלילה אני ישן בבית.
+INT_EDDIE_NAME,"אדי ""צ'יפס"" וולש"
+INT_EDDIE_ROLE,ניהל את המחסן ברחוב 9
+INT_EDDIE_HELLO,אני רק מסדר ארגזים. אפשר לקבל את הצ'יפס שלי בחזרה?
+INT_EDDIE_CONFESS,טוב! ריבס אמר לי איפה לשים את הציוד שלכם. אני רק החזקתי את המפתח.
+INT_EDDIE_COOP,"אל תגיד שזה ממני. בימי חמישי הם אוספים כסף, מהחנויות ברחוב 3."
+INT_EDDIE_LEAD,אדי סימן פינה אחת שבה הם תמיד עומדים.
+INT_MARCUS_SAYS_1,הייתי בבית כל הלילה.
+INT_MARCUS_SAYS_2,ריבס? שמעתי את השם. לא מכיר.
+INT_MARCUS_SAYS_3,פרנקו מוכר שעונים. מה הקשר אליי?
+INT_MARCUS_NAME,"מרקוס ""הניב"" דלגדו"
+INT_MARCUS_ROLE,יד ימינו של הנחש
+INT_MARCUS_HELLO,יש לי את כל הלילה. לך יש?
+INT_MARCUS_CONFESS,"הנחש בחר את החנות. אני רק בחרתי את השעה. תכתוב את זה, לפני שאני מתחרט."
+INT_MARCUS_COOP,יש מנהרה מתחת לסמטת הכובסים. הוא לא יוצא מהדלת. אף פעם.
+INT_MARCUS_LEAD,מרקוס צייר על הנייר את היציאה לנהר.
+INT_FRANCO_SAYS_1,כל שעון אצלי הגיע עם תעודה.
+INT_FRANCO_SAYS_2,הפנקס? זה מתכונים של אבא שלי.
+INT_FRANCO_SAYS_3,מרקוס הוא לקוח. קנה פעם מטרייה.
+INT_FRANCO_NAME,"לואי ""ביג לו"" פרנקו"
+INT_FRANCO_ROLE,"משכון פרנקו, השוק הישן"
+INT_FRANCO_HELLO,"קצין! אצלי הכל רשום, הכל חוקי. חלק אפילו עם קבלה."
+INT_FRANCO_CONFESS,"בסדר, בסדר. האות ט' בפנקס זה טוני. טוני ריבס. עכשיו אפשר כוס מים?"
+INT_FRANCO_COOP,"הם מביאים אליי ביום שלישי. תמיד מהסמטה, אף פעם לא מהדלת."
+INT_FRANCO_LEAD,פרנקו סימן את הסמטה שממנה מגיעה הסחורה.
+INT_KOBALSKY_SAYS_1,כל רכב אצלי הגיע עם ניירות.
+INT_KOBALSKY_SAYS_2,את קליין ראיתי רק בטלוויזיה.
+INT_KOBALSKY_SAYS_3,בלילה המגרש סגור.
+INT_KOBALSKY_NAME,"גאס ""המגנט"" קובלסקי"
+INT_KOBALSKY_ROLE,מגרש הגרוטאות
+INT_KOBALSKY_HELLO,ברזל זה ברזל. הוא לא מספר מאיפה הוא בא.
+INT_KOBALSKY_CONFESS,"שלושים ושניים רכבים. הברון שילם על כל אחד, במזומן. במזומן חדש מאוד."
+INT_KOBALSKY_COOP,חלק מהרכבים אני אפילו לא רואה. הם מפורקים בקצה דרך המחסנים.
+INT_KOBALSKY_LEAD,קובלסקי נתן מספר של מחסן.
+INT_BRENNER_SAYS_1,הדיו על הידיים הוא מקופסאות של עוגיות.
+INT_BRENNER_SAYS_2,אין מכבש שני במפעל.
+INT_BRENNER_SAYS_3,אף פעם לא ראיתי משאית בלילה.
+INT_BRENNER_NAME,"אוטו ""המדפיס"" ברנר"
+INT_BRENNER_ROLE,המדפיס של הברון
+INT_BRENNER_HELLO,אני מדפיס קופסאות. קופסאות יפות מאוד.
+INT_BRENNER_CONFESS,"הלוחות שלי. גם הקו הדק ליד המספר, זה שאף אחד לא הצליח. אני כמעט גאה בזה. כמעט."
+INT_BRENNER_COOP,חלק מהשטרות לא יצאו ברכב. הם בקרון. חצר הרכבות.
+INT_BRENNER_LEAD,ברנר נתן מספר של קרון.
+INT_FINCH_SAYS_1,בתיק יש רק דוחות מס.
+INT_FINCH_SAYS_2,המחסנים שייכים לחברות אמיתיות.
+INT_FINCH_SAYS_3,אני לא יודע מי זה ה.ג.
+INT_FINCH_NAME,הרברט פינץ'
+INT_FINCH_ROLE,רואה החשבון של הברון
+INT_FINCH_HELLO,אני מבקש לציין שאני רק רושם מספרים. אני לא בוחר אותם.
+INT_FINCH_CONFESS,"שתים עשרה שנים אני כותב את זה. אתה יודע כמה זה מעייף? קח. הכל כאן, לפי תאריך."
+INT_FINCH_COOP,ה.ג. מקבל הכי הרבה. לפני כולם. את השם המלא אף אחד לא אמר לי.
+INT_FINCH_LEAD,פינץ' סימן איפה מחליפים לוחיות.
+INT_DAN_SAYS_1,"אני מוכר קפה, לא מילים."
+INT_DAN_SAYS_2,הקפטן? שם של מרק אצלי בתפריט.
+INT_DAN_SAYS_3,לא דיברתי עם אף אחד על המבצע שלכם.
+INT_DAN_NAME,אוסקר דאן
+INT_DAN_ROLE,"בעל ""העוגן החלוד"""
+INT_DAN_HELLO,קפה? אצלך אין? אצלי תמיד יש.
+INT_DAN_CONFESS,"שמעתי, אז סיפרתי. ככה זה בבר. פעם ראשונה שמישהו שואל אותי אם זה היה כדאי."
+INT_DAN_COOP,"הם נפגשים אצלי בחצר, אחרי שאני סוגר. מהצד של הארגזים לא רואים אתכם."
+INT_DAN_LEAD,דאן הסכים להשאיר את השער פתוח.
+INT_WELLS_SAYS_1,העט הירוק הוא של כולם.
+INT_WELLS_SAYS_2,השעון? מתנה מדוד שלי.
+INT_WELLS_SAYS_3,חתמתי רק אחרי בדיקה.
+INT_WELLS_NAME,הנרי וולס
+INT_WELLS_ROLE,פקיד בבית המכס
+INT_WELLS_HELLO,מי רוצה קפה? אני... אני תמיד קונה לכולם.
+INT_WELLS_CONFESS,בפעם הראשונה זה היה טופס אחד. אחר כך הם כבר לא ביקשו. הם אמרו.
+INT_WELLS_COOP,יש שלוש מכולות ריקות בקצה. הן לא ריקות.
+INT_WELLS_LEAD,וולס נתן שלושה מספרים של מכולות.
+INT_MALONE_SAYS_1,אני מוכר דגים.
+INT_MALONE_SAYS_2,הקפטן לא הסתובב אצלי.
+INT_MALONE_SAYS_3,היומן הזה לא שלי.
+INT_MALONE_NAME,"וינס ""העוגן"" מאלון"
+INT_MALONE_ROLE,יד ימינו של הקפטן
+INT_MALONE_HELLO,"אני גדול, אתה קטן. החדר הזה עוד יותר קטן."
+INT_MALONE_CONFESS,"כתבתי הכל, כי הוא אף פעם לא זוכר. ואז הוא צועק עליי. עכשיו שיצעק."
+INT_MALONE_COOP,הסירה המהירה שלו קשורה תמיד בצד שמאל של היאכטה. תמיד מוכנה לזוז.
+INT_MALONE_LEAD,מאלון סימן את המזח הצפוני.
+INT_KRUGER_SAYS_1,בחרתי כספת בלי לדעת של מי.
+INT_KRUGER_SAYS_2,עבדתי לבד.
+INT_KRUGER_SAYS_3,את מר וויין פגשתי רק בעיתון.
+INT_KRUGER_NAME,סטן קרוגר
+INT_KRUGER_ROLE,שודד הבנקים
+INT_KRUGER_HELLO,ערב טוב. החדר נקי. אני מעריך את זה.
+INT_KRUGER_CONFESS,הוא ביקש שאגנוב ממנו. לפני ביקורת. אמרתי לו שזה לא מנומס כלפי הבנק.
+INT_KRUGER_COOP,"הפגישה הייתה בחניון. הקומה הכי נמוכה, ליד העמוד עם הצבע הצהוב."
+INT_KRUGER_LEAD,קרוגר תיאר את מקום הפגישה.
+INT_COLEMAN_SAYS_1,רשימת החופשות נעולה בכספת.
+INT_COLEMAN_SAYS_2,ריד? הוא היה חניך אצלנו. שבוע.
+INT_COLEMAN_SAYS_3,הרכבים נגנבו בגלל התושבים. הם לא נועלים.
+INT_COLEMAN_NAME,בראד קולמן
+INT_COLEMAN_ROLE,"מנכ""ל מגן הגבעה"
+INT_COLEMAN_HELLO,אנחנו שומרים על הגבעה. זה הסלוגן. אני כתבתי אותו.
+INT_COLEMAN_CONFESS,"וויין קנה את החברה לפני שנתיים. מאז אנחנו שומרים בשבילו, לא בשבילם."
+INT_COLEMAN_COOP,הם מסמנים את הרכבים בטניס. חוט ירוק על המגב.
+INT_COLEMAN_LEAD,קולמן הראה איך נראה הסימון.
+INT_STONE_SAYS_1,ישבנו ושתינו קפה. זה הכל.
+INT_STONE_SAYS_2,הצבעתי לפי המצפון.
+INT_STONE_SAYS_3,אף אחד לא מאיים עליי.
+INT_STONE_NAME,חבר המועצה סטון
+INT_STONE_ROLE,נבחר ציבור
+INT_STONE_HELLO,אני מבקש שזה יישאר בין הקירות האלה.
+INT_STONE_CONFESS,התחלתי עם טובה קטנה. היום אני לא זוכר באיזו הצבעה באמת הרמתי את היד בעצמי.
+INT_STONE_COOP,"אני אעיד. תשמרו על הבית שלי, ואני אגיד הכל. שם אחרי שם."
+INT_STONE_LEAD,סטון נתן כתובת של שמאי מזויף.
+INT_HALE_SAYS_1,המזוודה ריקה. אני אוהב מזוודות.
+INT_HALE_SAYS_2,כתב היד בספר לא שלי.
+INT_HALE_SAYS_3,מר וויין לא יודע על מה אתה מדבר.
+INT_HALE_NAME,ויקטור הייל
+INT_HALE_ROLE,עורך הדין והגזבר של השועל
+INT_HALE_HELLO,אני עורך הדין של עצמי. זה חוסך זמן.
+INT_HALE_CONFESS,כתבתי הכל כדי שיהיה לי במה להגן על עצמי. עכשיו זה מגן עליך. אירוני.
+INT_HALE_COOP,באחוזה יש חדר מאחורי הספרייה. התיק שאתה מחפש שם. השם על התיק הוא שלך.
+INT_HALE_LEAD,הייל הסביר איך נכנסים משער השירות.
+INT_TURBO_SAYS_1,אנחנו נוסעים בשביל הכיף.
+INT_TURBO_SAYS_2,לא שמעתי שום מטוס.
+INT_TURBO_SAYS_3,הכסף הוא מספונסרים.
+INT_TURBO_NAME,"ריי ""טורבו"" קרטר"
+INT_TURBO_ROLE,ראש המרוצים של כביש 9
+INT_TURBO_HELLO,לפני הכל: נסעת יפה. באמת.
+INT_TURBO_CONFESS,"משלמים לנו כדי שנרעיש. כל עוד אנחנו מרעישים, אף אחד לא שואל מה נוחת."
+INT_TURBO_COOP,"המוסך שלנו באסם. תסתכלו מתחת לברזנט, לא על הרכבים."
+INT_TURBO_LEAD,טורבו צייר את הדרך לאסם.
+INT_GREEN_SAYS_1,אני משדר מוזיקה לנהגי משאיות.
+INT_GREEN_SAYS_2,אני לא מכיר את הקול בצד השני.
+INT_GREEN_SAYS_3,המגדל נטוש שנים.
+INT_GREEN_NAME,"פיליקס גרין ""הטכנאי"""
+INT_GREEN_ROLE,מגדל הרדיו
+INT_GREEN_HELLO,ההצפנה הזו הייתה טובה. מי פתח אותה? בן 13? לא יכול להיות.
+INT_GREEN_CONFESS,הוא אף פעם לא אמר שם. אבל שמעתי אותו פעם גם ברדיו הרגיל. בטקס של המשטרה.
+INT_GREEN_COOP,"כל הודעה מתחילה באותה מילה: ""צריח""."
+INT_GREEN_LEAD,גרין נתן את שעות השידור מהאנגר 3.
+INT_PRICE_SAYS_1,הטלפון הזה הוא של העבודה.
+INT_PRICE_SAYS_2,לא ידעתי על המבצעים שלכם.
+INT_PRICE_SAYS_3,ניצב גרייבס לא מעורב. בשום דבר.
+INT_PRICE_NAME,פקד אלן פרייס
+INT_PRICE_ROLE,העוזר האישי של ניצב גרייבס
+INT_PRICE_HELLO,"אתה יודע שאני בדרגה שלך, כן?"
+INT_PRICE_CONFESS,"הוא ביקש דוח קטן, כל יום. אחר כך הבנתי למי עוד הדוח מגיע. ושתקתי."
+INT_PRICE_COOP,תסתכל על לוח השחמט שלו. חסר בו צריח. שחור.
+INT_PRICE_LEAD,פרייס סימן מגדל שמירה בבסיס הישן.
+INT_NERVOUS_FRIENDLY_1,תודה. הידיים שלי רועדות מהבוקר.
+INT_NERVOUS_FRIENDLY_2,אתה לא מדבר כמו שחשבתי.
+INT_NERVOUS_FRIENDLY_3,אבא שלי תמיד אמר לי להתרחק מהם.
+INT_NERVOUS_PUSH_1,"רגע, רגע! אתה לא חייב לצעוק."
+INT_NERVOUS_PUSH_2,אני... אני צריך רגע.
+INT_NERVOUS_PUSH_3,אתם כבר יודעים? הכל?
+INT_NERVOUS_SILENCE_1,למה אתה שותק?
+INT_NERVOUS_SILENCE_2,השעון הזה תמיד ככה חזק?
+INT_NERVOUS_EVIDENCE_1,מאיפה יש לכם את זה?
+INT_NERVOUS_EVIDENCE_2,"לא. זה לא... זה לא נראה טוב, נכון?"
+INT_NERVOUS_UNRELATED_1,את זה אני בכלל לא מכיר.
+INT_NERVOUS_UNRELATED_2,מה זה קשור אליי?
+INT_NERVOUS_CAUGHT_1,אה. כן. אולי יצאתי. לרגע.
+INT_NERVOUS_CAUGHT_2,אמרתי את זה? לא התכוונתי לזה.
+INT_NERVOUS_MISSED_1,אבל זה לא סותר כלום. נכון?
+INT_NERVOUS_MISSED_2,"תראה, זה בדיוק מה שאמרתי."
+INT_NERVOUS_DEAL_1,"ואם אני מדבר, אתם שומרים עליי?"
+INT_NERVOUS_NO_DEAL_1,אני לא מכיר אתכם מספיק בשביל זה.
+INT_NERVOUS_LAWYER_1,"אני רוצה עורך דין. ככה עושים, לא?"
+INT_TOUGH_FRIENDLY_1,תה? נו. שניים סוכר.
+INT_TOUGH_FRIENDLY_2,אתה מדבר יפה. זה לא יעזור.
+INT_TOUGH_FRIENDLY_3,"גדלתי שני רחובות מכאן, אם אתה כבר שואל."
+INT_TOUGH_PUSH_1,"צעקו עליי כבר, וחזק יותר."
+INT_TOUGH_PUSH_2,תמשיך. אני סופר.
+INT_TOUGH_PUSH_3,אתה עוד תתעייף ראשון.
+INT_TOUGH_SILENCE_1,יפה. גם אני יודע לשתוק.
+INT_TOUGH_SILENCE_2,...
+INT_TOUGH_EVIDENCE_1,זה? זה כלום.
+INT_TOUGH_EVIDENCE_2,מי נתן לכם את זה?
+INT_TOUGH_UNRELATED_1,"תחזיר את זה למגירה, שוטר."
+INT_TOUGH_UNRELATED_2,אתה מנחש.
+INT_TOUGH_CAUGHT_1,...
+INT_TOUGH_CAUGHT_2,בסדר. אז לא הייתי בבית. מה עכשיו?
+INT_TOUGH_MISSED_1,ניסית יפה.
+INT_TOUGH_MISSED_2,לא. נסה שוב.
+INT_TOUGH_DEAL_1,תכתוב את זה. ואז נדבר.
+INT_TOUGH_NO_DEAL_1,עסקה? עם מי שלא מכבד אותי?
+INT_TOUGH_LAWYER_1,נגמר. עורך דין. עכשיו.
+INT_TALKER_FRIENDLY_1,סוף סוף מישהו ששואל! אז ככה...
+INT_TALKER_FRIENDLY_2,הבן שלי אוהב את הניידת שלכם. הוא בן שבע.
+INT_TALKER_FRIENDLY_3,קפה? תמיד.
+INT_TALKER_PUSH_1,"היי, היי, אנחנו מדברים יפה, לא?"
+INT_TALKER_PUSH_2,אתה גורם לי לשכוח מה רציתי להגיד.
+INT_TALKER_PUSH_3,לא צריך ככה. אני איש של שיחה.
+INT_TALKER_SILENCE_1,שקט מפחיד אותי. אתה יודע את זה?
+INT_TALKER_SILENCE_2,"אני אמלא את השקט, אין בעיה."
+INT_TALKER_EVIDENCE_1,אה. את זה אני יכול להסביר. כנראה.
+INT_TALKER_EVIDENCE_2,יפה. צילמתם טוב.
+INT_TALKER_UNRELATED_1,זה סיפור אחר לגמרי. רוצה לשמוע?
+INT_TALKER_UNRELATED_2,"לא קשור, קצין."
+INT_TALKER_CAUGHT_1,"אמרתי ""בבית""? התכוונתי בבית של מישהו."
+INT_TALKER_CAUGHT_2,"טוב, זה... מביך."
+INT_TALKER_MISSED_1,אתה רואה? הכל מסתדר.
+INT_TALKER_MISSED_2,זה דווקא עוזר לי.
+INT_TALKER_DEAL_1,עכשיו אתה מדבר בשפה שלי.
+INT_TALKER_NO_DEAL_1,עוד מוקדם. בוא נכיר קודם.
+INT_TALKER_LAWYER_1,"זה היה נעים. עכשיו עורך דין, בבקשה."
+INT_POLITE_FRIENDLY_1,נדיב מצידך.
+INT_POLITE_FRIENDLY_2,אני מעריך נימוס.
+INT_POLITE_FRIENDLY_3,כן. שני ילדים. שניהם מנגנים.
+INT_POLITE_PUSH_1,אין צורך להרים את הקול.
+INT_POLITE_PUSH_2,זה לא יקדם אותנו.
+INT_POLITE_PUSH_3,אני רושם לעצמי את הטון שלך.
+INT_POLITE_SILENCE_1,אני רגיל לישיבות ארוכות.
+INT_POLITE_SILENCE_2,בקצב שלך.
+INT_POLITE_EVIDENCE_1,מעניין. אפשר לראות מקרוב?
+INT_POLITE_EVIDENCE_2,זה מסמך פנימי.
+INT_POLITE_UNRELATED_1,אני לא רואה קשר.
+INT_POLITE_UNRELATED_2,"אתה מבזבז תור, קצין."
+INT_POLITE_CAUGHT_1,אני... אבקש לתקן את הדברים שלי.
+INT_POLITE_CAUGHT_2,ובכן. זו טעות שלי.
+INT_POLITE_MISSED_1,זה לא סותר את דבריי.
+INT_POLITE_MISSED_2,תקרא שוב מה אמרתי.
+INT_POLITE_DEAL_1,בכתב. עם חתימה של דייוויס.
+INT_POLITE_NO_DEAL_1,אין לי סיבה לבטוח בך.
+INT_POLITE_LAWYER_1,"מכאן והלאה, רק דרך עורך דין."
+INT_STREET_TOUGH_HELLO,תכתוב מה שאתה רוצה. אני לא חותם.
+INT_STREET_TOUGH_CONFESS,"טוב. זה היה אני. ומי ששלח אותי לא יבוא לשחרר אותי, נכון?"
+INT_STREET_TOUGH_COOP,תסתכלו איפה הם מתאספים. לא איפה שהם גרים.
+INT_STREET_TOUGH_LEAD,הוא סימן מקום על המפה.
+INT_STREET_TOUGH_SAYS_1,הייתי בבית כל הלילה.
+INT_STREET_TOUGH_SAYS_2,זה לא שלי. מצאתי על הרצפה.
+INT_STREET_TOUGH_SAYS_3,אני עובד לבד.
+INT_STREET_NERVOUS_HELLO,זו פעם ראשונה שלי כאן. אני לא יודע מה אומרים.
+INT_STREET_NERVOUS_CONFESS,אני מצטער. באמת. הם אמרו שזה רק פעם אחת.
+INT_STREET_NERVOUS_COOP,הם נפגשים כל ערב באותו מקום. אני אראה לכם.
+INT_STREET_NERVOUS_LEAD,הוא סימן מקום על המפה.
+INT_STREET_NERVOUS_SAYS_1,אני רק עמדתי שם.
+INT_STREET_NERVOUS_SAYS_2,חבר ביקש שאשמור את התיק.
+INT_STREET_NERVOUS_SAYS_3,אני לא מכיר אף אחד מהם.
+WITNESS_ASK_WHAT,מה ראית?
+WITNESS_ASK_WHO,איך הוא נראה?
+WITNESS_ASK_WHERE,לאן הוא ברח?
+WITNESS_0_WHAT_1,לא ראיתי כלום.
+WITNESS_0_WHAT_2,אני ממהר. סליחה.
+WITNESS_0_WHAT_3,מה אתה רוצה ממני? תשאל מישהו אחר.
+WITNESS_0_WHO_1,לא הסתכלתי.
+WITNESS_0_WHO_2,היה חושך.
+WITNESS_0_WHO_3,"אנשים כאן לא מסתכלים, שוטר."
+WITNESS_0_WHERE_1,לא יודע.
+WITNESS_0_WHERE_2,אני לא רוצה צרות.
+WITNESS_0_WHERE_3,"תעזוב אותי, בבקשה."
+WITNESS_1_WHAT_1,שמעתי צעקה ויצאתי. הוא כבר רץ.
+WITNESS_1_WHAT_2,ראיתי משהו. לא הרבה.
+WITNESS_1_WHAT_3,הוא עמד שם כמה דקות לפני.
+WITNESS_1_WHO_1,משהו {color}. זה כל מה שאני זוכר.
+WITNESS_1_WHO_2,"גבוה. {color}, אולי."
+WITNESS_1_WHO_3,ראיתי רק את הגב. {color}.
+WITNESS_1_WHERE_1,"לכיוון {direction}, נראה לי."
+WITNESS_1_WHERE_2,הוא פנה בפינה. {direction}?
+WITNESS_1_WHERE_3,לא בטוח. אולי {direction}.
+WITNESS_2_WHAT_1,ראיתי הכל מהחלון. הוא חיכה שהרחוב יתרוקן.
+WITNESS_2_WHAT_2,הם היו שניים. אחד שמר והשני עבד.
+WITNESS_2_WHAT_3,זה לא פעם ראשונה שלו כאן.
+WITNESS_2_WHO_1,"{color}, כובע, נעלי ספורט. הולך מהר."
+WITNESS_2_WHO_2,"בערך בן 30, {color}. יש לו צלקת קטנה ביד."
+WITNESS_2_WHO_3,{color}. ראיתי אותו כאן גם ביום שלישי.
+WITNESS_2_WHERE_1,"רץ {direction}, ונכנס לרכב {vehicle}."
+WITNESS_2_WHERE_2,"{direction}. חיכה לו {vehicle}, לוחית מתחילה ב-{plate}."
+WITNESS_2_WHERE_3,"{direction}, דרך החצר. {vehicle} אסף אותו."
+WITNESS_3_WHAT_1,"בדיוק התכוונתי להתקשר אליכם. הכל התחיל לפני עשר דקות, ואני כתבתי את השעה."
+WITNESS_3_WHAT_2,ישבנו כאן שלושה אנשים וכולנו ראינו. אני אדבר גם בבית המשפט.
+WITNESS_3_WHO_1,"{color}, כובע שחור, בערך מטר שמונים. השם שלו רוכסן, ככה קוראים לו ברחוב."
+WITNESS_3_WHO_2,"אני מכיר אותו. {color}, תמיד עם אותו תיק."
+WITNESS_3_WHERE_1,"{direction}. רכב {vehicle}, לוחית {plate}. כתבתי על היד."
+WITNESS_3_WHERE_2,"הבן שלי עקב מהחלון: {direction}, ואז {vehicle}. הלוחית {plate}."
+WITNESS_COLOR_1,חולצה כחולה
+WITNESS_COLOR_2,חולצה ירוקה
+WITNESS_COLOR_3,מעיל אפור
+WITNESS_COLOR_4,קפוצ'ון שחור
+WITNESS_COLOR_5,מעיל חום
+WITNESS_COLOR_6,חולצה אדומה
+WITNESS_DIRECTION_1,צפונה
+WITNESS_DIRECTION_2,דרומה
+WITNESS_DIRECTION_3,מזרחה
+WITNESS_DIRECTION_4,מערבה
+WITNESS_VEHICLE_1,סדאן לבן
+WITNESS_VEHICLE_2,טנדר ישן
+WITNESS_VEHICLE_3,מכונית שרירים ירוקה
+WITNESS_VEHICLE_4,ואן כחול
+WITNESS_VEHICLE_5,סדאן אפור
+WITNESS_SCARED,"לא כאן. רואים אותי. תבוא אליי ב-{hour} ל{place}, ואז נדבר."
+WITNESS_PLACE_1,מכולת של שאול
+WITNESS_PLACE_2,מועדון הנערים
+WITNESS_PLACE_3,כניסה של התחנה
+SPY_NAME_NOAM,נועם
+SPY_NICK_NOAM,המפה
+SPY_WHERE_NOAM,המדרגות של בניין א'
+SPY_SPECIAL_NOAM,מכיר כל קיצור דרך. מרדף רגלי מהיר ב-20%
+SPY_NAME_ELI,אלי
+SPY_NICK_ELI,האוזן
+SPY_WHERE_ELI,מגרש הכדורסל
+SPY_SPECIAL_ELI,פעם ביום מביא שמועה: איפה יהיה פשע הלילה. נכון ב-75%
+SPY_NAME_SHMULIK,שמוליק
+SPY_NICK_SHMULIK,הצלם
+SPY_WHERE_SHMULIK,חלון הבית מול התחנה העילית
+SPY_SPECIAL_SHMULIK,מצלם רכבים ולוחיות. הלוחית מסומנת על המפה
+SPY_NAME_BARAK,ברק
+SPY_NICK_BARAK,רץ הגגות
+SPY_WHERE_BARAK,המאפייה של ניסים
+SPY_SPECIAL_BARAK,שליח מהיר. דיווחים מהשוק מגיעים מהר פי 2
+SPY_NAME_YONI,יוני
+SPY_NICK_YONI,לוח הזמנים
+SPY_WHERE_YONI,הספסל ליד בודקת האיתות
+SPY_SPECIAL_YONI,יודע מתי עוברת רכבת המשא
+SPY_NAME_DUDI,דודי
+SPY_NICK_DUDI,עין הלילה
+SPY_WHERE_DUDI,המזח של אבא שלו
+SPY_SPECIAL_DUDI,מזהה סירות לפי הקול. ראות טובה יותר בערפל בנמל
+SPY_NAME_ITAMAR,איתמר
+SPY_NICK_ITAMAR,המוח
+SPY_WHERE_ITAMAR,המחשב במועדון
+SPY_SPECIAL_ITAMAR,מפענח מסמכים מהר ב-40% ומחבר מצלמות במרכז
+SPY_NAME_TZVIKA,צביקה
+SPY_NICK_TZVIKA,האופניים
+SPY_WHERE_TZVIKA,רחוב האורנים
+SPY_SPECIAL_TZVIKA,מכיר כל וילה. פעם ביום מזהה וילה חשודה
+SPY_TASK_OBSERVE,תצפית על מקום
+SPY_TASK_OBSERVE_NOTE,"מחלון הבית, מהמועדון או מגינה ציבורית. תמיד מרחוק"
+SPY_TASK_PHOTO_CARS,צלם רכבים
+SPY_TASK_PHOTO_CARS_NOTE,מחלון הבית או מהמועדון
+SPY_TASK_RUMOURS,הקשב לשמועות
+SPY_TASK_RUMOURS_NOTE,"משחק, מדבר, מקשיב"
+SPY_TASK_FIND_PLACE,מצא מקום לפי תיאור
+SPY_TASK_FIND_PLACE_NOTE,"ברחובות שהוא מכיר, ביום. לא נכנס לחצרות"
+SPY_TASK_MAP,מפה של קיצורי דרך
+SPY_TASK_MAP_NOTE,פעם אחת בכל שכונה
+SPY_REPORT_VAN,{spy}: ראיתי טנדר לבן עם צבע טרי ליד {place}. הלוחית {plate}.
+SPY_REPORT_CORNER,{spy}: הגדולים מתאספים שוב ב{hotspot}. בערך בשש בערב.
+SPY_REPORT_RUMOUR,"אלי: שמעתי במגרש שהלילה יקרה משהו ב{district}. הם אומרים את זה בקול, אז אולי הם סתם משוויצים."
+SPY_REPORT_PHOTO,"שמוליק: צילמתי שלוש פעמים. אחת יצאה מטושטשת, אבל הלוחית {plate} ברורה."
+SPY_REPORT_PHOTO_RAIN,שמוליק: בגשם העדשה מתמלאת טיפות. אני מנסה שוב מחר.
+SPY_REPORT_SHORTCUT,נועם: תיקנו את הגדר מאחורי בניין ב'. הקיצור ההוא סגור. סימנתי לך אחר.
+SPY_REPORT_MARKET,ברק: ניסים אומר שגובים כסף ב{hotspot}. והוא ביקש שתיקח לחמניה.
+SPY_REPORT_ROOF_RAIN,ברק: גבריאל לא נתן לי לעלות לשביל הגגות. רטוב שם. ישבתי במאפייה והקשבתי.
+SPY_REPORT_TRAIN,יוני: רכבת המשא היום ב-{time}. לא שש דקות אחרי. בדיוק ב-{time}.
+SPY_REPORT_WAGON,יוני: קרון אחד לא היה ברשימה. רשמתי את המספר שלו.
+SPY_REPORT_BOATS,"דודי: בשקיעה יצאו שתי סירות בלי אורות, לכיוון {hotspot}. שני מנועים. זה לא דייגים."
+SPY_REPORT_FOG,"דודי: לא רואים כלום בערפל, אבל שמעתי מנוע כבד מהכיוון של {hotspot}."
+SPY_REPORT_FILES,"איתמר: פתחתי את הקובץ שנתתם לי. זה לא קוד קשה, זה קוד עצלן. יש שם שמות."
+SPY_REPORT_VILLA,צביקה: בווילה עם הגדר הירוקה יש משאית שלא הייתה אתמול. זה ליד {hotspot}.
+SPY_REPORT_QUIET,"{spy}: היום היה שקט. גם זה דיווח, נכון?"
+HOTSPOT_0_1,פינת רחוב 8 ושדרת הארזים
+HOTSPOT_0_1_NOTE,פינת כנופיה עם ספה ישנה על המדרכה
+HOTSPOT_0_2,מתחת לגשר העילית
+HOTSPOT_0_2_NOTE,החלפת סחורה גנובה בשדרת הברושים
+HOTSPOT_0_3,החניון האחורי של תחנת הדלק
+HOTSPOT_0_3_NOTE,"מוסך פירוק קטן בלילה, רחוב 10"
+HOTSPOT_0_4,החצר של בניין ג'
+HOTSPOT_0_4_NOTE,"נקודת תצפית של אנשי הכנופיה, רחוב 6"
+HOTSPOT_1_1,סמטת הסנדלרים
+HOTSPOT_1_1_NOTE,שעונים ותיקים מזויפים מתוך מזוודות
+HOTSPOT_1_2,מחסן הקירור מאחורי השוק
+HOTSPOT_1_2_NOTE,גובי דמי החסות סופרים כאן כסף
+HOTSPOT_1_3,הגגות מעל רחוב התבלינים
+HOTSPOT_1_3_NOTE,מסלול הבריחה של הכייסים
+HOTSPOT_1_4,גדת הנהר ליד מנהרת הניקוז
+HOTSPOT_1_4_NOTE,סירה קטנה אוספת כאן בלילה
+HOTSPOT_2_1,חצר נטושה אחרי מחסן 8
+HOTSPOT_2_1_NOTE,מוסך פירוק רכבים גנובים
+HOTSPOT_2_2,מתחת לכביש הטבעת
+HOTSPOT_2_2_NOTE,החלפת לוחיות רישוי ליד רחוב הפחם
+HOTSPOT_2_3,החניון האחורי בתחנת המשאיות
+HOTSPOT_2_3_NOTE,השוק השחור בלילה
+HOTSPOT_2_4,קרון נטוש בחצר הרכבות
+HOTSPOT_2_4_NOTE,מחסן קטן של שטרות מזויפים
+HOTSPOT_2_5,מגרש המתכת ברחוב הברזל
+HOTSPOT_2_5_NOTE,גנבי נחושת וכבלים
+HOTSPOT_3_1,רציף 6 הישן
+HOTSPOT_3_1_NOTE,סירות מבריחים פורקות בלי אורות
+HOTSPOT_3_2,"החצר של ""העוגן החלוד"""
+HOTSPOT_3_2_NOTE,מפגשי סוחרים בלילה
+HOTSPOT_3_3,המכולות הריקות בקצה המסוף
+HOTSPOT_3_3_NOTE,מחסן נשק זמני
+HOTSPOT_3_4,מזח הדייגים הצפוני
+HOTSPOT_3_4_NOTE,ארגזים עוברים מסירה לטנדר
+HOTSPOT_4_1,הקומה התחתונה בחניון
+HOTSPOT_4_1_NOTE,פגישות שוחד ברכבים חונים
+HOTSPOT_4_2,מעבר הרכבת התחתית בכיכר
+HOTSPOT_4_2_NOTE,כייסים בשעות העומס
+HOTSPOT_4_3,שער השירות של מלון הגרנד
+HOTSPOT_4_3_NOTE,"משלוחים ""פרטיים"" בלילה"
+HOTSPOT_4_4,משרד השמאי ברחוב המסחר
+HOTSPOT_4_4_NOTE,מסמכים מזויפים לרכבי יוקרה
+HOTSPOT_5_1,"משרד ""מגן הגבעה"""
+HOTSPOT_5_1_NOTE,"רשימות של בתים ריקים, רחוב האורנים"
+HOTSPOT_5_2,חניית מועדון הטניס
+HOTSPOT_5_2_NOTE,סימון רכבי יוקרה לגניבה
+HOTSPOT_5_3,הווילה הריקה ברחוב הצוק
+HOTSPOT_5_3_NOTE,מחסן זמני של רכוש גנוב
+HOTSPOT_5_4,הפנייה השביעית בדרך הנוף
+HOTSPOT_5_4_NOTE,מפגש מרוצים לילי
+HOTSPOT_6_1,חניית מוטל הצומת
+HOTSPOT_6_1_NOTE,נהגי המרוצים נפגשים כאן לפני הזינוק
+HOTSPOT_6_2,האסם בדרך השדות
+HOTSPOT_6_2_NOTE,מוסך המרוצים
+HOTSPOT_6_3,מגדל השמירה הצפוני
+HOTSPOT_6_3_NOTE,תצפית של אנשי הצל בבסיס הנטוש
+HOTSPOT_6_4,האנגר 3
+HOTSPOT_6_4_NOTE,פריקה לילית בשדה התעופה
+HOTSPOT_6_5,מחסן חומרי הנפץ במחצבה
+HOTSPOT_6_5_NOTE,נקודה רגישה. אסור לירות לידה
+JIMMY_NAME,"ג'ימי ""החולדה"""
+JIMMY_HELLO,"אני לא ראיתי כלום, לא שמעתי כלום, ושום דבר מזה לא עולה פחות ממאה דולר."
+JIMMY_NOT_NOW,"ג'ימי לא מופיע בגשם, ולא לפני החושך."
+JIMMY_NO_MONEY,בלי כסף אני שותק טוב מאוד.
+JIMMY_NOTHING,היום אין לי כלום. תחזור מחר בלילה.
+JIMMY_OFFER_SMALL,שמועה קטנה
+JIMMY_OFFER_SMALL_NOTE,איפה מתאספים. נקודה חמה אחת על המפה
+JIMMY_OFFER_MEDIUM,מידע על רכב
+JIMMY_OFFER_MEDIUM_NOTE,"לוחית של רכב מבוקש, ומקום שבו הוא חונה"
+JIMMY_OFFER_BIG,מידע לתיק
+JIMMY_OFFER_BIG_NOTE,ראיה לתיק של ראש המשפחה בשכונה
+JIMMY_TIP_SPOT,תסתכל על {spot}. אבל לא שמעת את זה ממני.
+JIMMY_TIP_CAR,"{vehicle}, לוחית {plate}. עומד ליד {spot} כל ערב."
+JIMMY_TIP_CASE,"כתבתי לך שמות על המפית. תשרוף אותה אחרי שתקרא. טוב, אל תשרוף. תביא לדייוויס."
+JIMMY_LIE_CAUGHT,"ג'ימי שיקר. מישהו איים עליו. הכסף חזר, והוא חייב לך טובה."
+DISTRICT_CHANGE_0_0,"הגרפיטי בכל מקום, ורוב הפנסים כבויים"
+DISTRICT_CHANGE_0_1,"חלק מהגרפיטי על העילית נמחק, ושאול החליף את הנורה בשלט"
+DISTRICT_CHANGE_0_2,"דוכן האוכל חזר לפינת רחוב 4, והילדים חזרו למועדון"
+DISTRICT_CHANGE_0_3,"עציצים ליד החנויות, ספסלים חדשים ורשת חדשה במגרש"
+DISTRICT_CHANGE_0_4,"ציור קיר חדש של העיר, וטורניר כדורסל בכל שבוע"
+DISTRICT_CHANGE_1_0,רוב הדוכנים סגורים
+DISTRICT_CHANGE_1_1,"יותר דוכנים פתוחים, ופחות כייסים בהמון"
+DISTRICT_CHANGE_1_2,"עוד דוכנים נפתחו, והשוק מואר יותר"
+DISTRICT_CHANGE_1_3,"פנסים חדשים בסמטאות, והדוכנים פתוחים עד הערב"
+DISTRICT_CHANGE_1_4,שוק לילה עם אורות תלויים בין הבניינים
+DISTRICT_CHANGE_2_0,שלדי רכבים ברחוב
+DISTRICT_CHANGE_2_1,"פחות שלדי רכבים, והמגרש מסודר יותר"
+DISTRICT_CHANGE_2_2,מפעל הקרטונים עובד באמת
+DISTRICT_CHANGE_2_3,עציצים ליד שערי המפעלים
+DISTRICT_CHANGE_2_4,ציור קיר בצבעי העיר
+DISTRICT_CHANGE_3_0,רציפים חשוכים
+DISTRICT_CHANGE_3_1,"יותר פנסים על הרציפים, ובדיקת מכס בשער"
+DISTRICT_CHANGE_3_2,הדייגים יוצאים שוב בשחר
+DISTRICT_CHANGE_3_3,שוק דגים קטן ליד המעגן
+DISTRICT_CHANGE_3_4,המעגן מואר כל הלילה
+DISTRICT_CHANGE_4_0,מאבטחים בכל פינה
+DISTRICT_CHANGE_4_1,פחות מאבטחים סביב מגדל הזכוכית
+DISTRICT_CHANGE_4_2,על המסכים מופיעות חדשות על המשטרה
+DISTRICT_CHANGE_4_3,עציצים ופרחים לאורך השדרות
+DISTRICT_CHANGE_4_4,דגלי העיר חזרו לרחובות
+DISTRICT_CHANGE_5_0,אזעקות כל לילה
+DISTRICT_CHANGE_5_1,האזעקות שקטות יותר
+DISTRICT_CHANGE_5_2,"""מגן הגבעה"" נסגרה"
+DISTRICT_CHANGE_5_3,"שערים פתוחים, ובנים על אופניים"
+DISTRICT_CHANGE_5_4,משקפת חינם במצפה
+DISTRICT_CHANGE_6_0,מרוצים כל לילה
+DISTRICT_CHANGE_6_1,"פחות מכוניות מרוץ, וניידת קבועה במוטל"
+DISTRICT_CHANGE_6_2,"שער המחצבה ננעל, והחוואים חזרו לשדות"
+DISTRICT_CHANGE_6_3,תאורה חדשה בשדה התעופה
+DISTRICT_CHANGE_6_4,מסלול המרוצים החוקי נפתח
+SHOP_REASON_ITEM_BUILDING,בבנייה
+PURCHASE_FAIL_ITEM_BUILDING,עוד בבנייה
+PURCHASE_FAIL_NO_PARKING,"אין מקום חניה. מרחיבים את החצר, או את הבית"
+PURCHASE_FAIL_ONCE_A_DAY,כבר היה היום. מחר שוב
+PURCHASE_FAIL_CLUB_POINTS,צריך עוד נקודות מועדון מהילדים
+PURCHASE_FAIL_IN_WORKSHOP,הרכב במוסך עכשיו
+PURCHASE_FAIL_LEVEL_ORDER,קודם הרמה שלפניה
+PURCHASE_FAIL_NOT_DAMAGED,הרכב שלם
+PURCHASE_FAIL_WRONG_VEHICLE,לא מתאים לרכב הזה
+VEHICLE_OLD_CRUISER,"""הזקנה"" – הניידת המשוחזרת"
+VEHICLE_STATION_CAR,ניידת התחנה
+NOTICE_SALARY,המשכורת נכנסה: {amount}
+NOTICE_TROPHY,חדש בוויטרינה: {name}
+NOTICE_DEBT,התחנה בחוב גדול: {amount}. מצב הרוח יורד
+NOTICE_ROOM_BUILT,הבנייה הסתיימה: {name}
+NOTICE_FLEET_DELIVERY,"הרכב הגיע לחצר: {name}, מספר {side}"
+NOTICE_FLEET_UPGRADE,"השדרוג מותקן: {name}, מספר {side}"
+NOTICE_FLEET_REPAIR,"התיקון הסתיים: {name}, מספר {side}"
+NOTICE_EVIDENCE,ראיה חדשה: {name}
+RADIO_ROOM_BUILT,"הבנאים סיימו. בואו לראות, זה נראה טוב."
+RADIO_LAB_MATCH,המעבדה התקשרה. יש התאמה.
+RADIO_LAB_NO_MATCH,"המעבדה התקשרה. הדגימה מטושטשת, אין התאמה."
+MSG_COURT,מה הוחלט הבוקר
+MSG_COURT_BODY,עברתי על התיקים של אתמול. מספר העצורים: {count}.
+MSG_COURT_CHARGED,• {name} – כתב אישום. {reason}
+MSG_COURT_BAIL,• {name} – שוחרר בערבות. {reason}
+VERDICT_CONFESSED,"הוא הודה, והכל כתוב."
+VERDICT_STRONG,תיק חזק. עבודה יפה.
+VERDICT_ENOUGH,"מספיק לי. בקושי, אבל מספיק."
+VERDICT_WRONG_CHARGE,הסעיף לא מתאים לראיות.
+VERDICT_NO_ITEMS,לא סומנה אף ראיה.
+VERDICT_WEAK,"חלש מדי. בפעם הבאה: תמונה, טביעות וחפצים."
+MSG_RETURNED,ראו אותו שוב
+MSG_RETURNED_BODY,"{name}, זה ששוחרר בערבות, נראה שוב ב{district}. אותה פינה, אותו כובע."
+MSG_WEEKLY,דוח שבועי
+MSG_WEEKLY_BODY,הכספים של התחנה מיום {from} עד יום {to}:
+LEDGER_HEAD_INCOME,הכנסות
+LEDGER_HEAD_EXPENSE,הוצאות
+LEDGER_LINE,{source}: {amount}
+LEDGER_NET,סך הכל: {amount}
+LEDGER_SALARY,משכורת אישית
+LEDGER_WEEKLY_BUDGET,תקציב עירייה
+LEDGER_OFFICER_WAGES,שכר שוטרים
+LEDGER_MISSIONS,משימות
+LEDGER_DISPATCH_CALL,קריאות מוקד
+LEDGER_DISPATCH,קריאות מוקד
+LEDGER_OPEN_WORLD_ARREST,מעצרים ברחוב
+LEDGER_BOUNTY,פרס על ראש משפחה
+LEDGER_DISTRICT_CLEANED,מענק שכונה נקייה
+LEDGER_DONATION,תרומות
+LEDGER_HOSPITAL,בית חולים
+LEDGER_TOW,גרר
+LEDGER_VEHICLE_REPAIR,תיקוני רכב
+LEDGER_CAMERA_REPAIR,תיקוני מצלמות
+LEDGER_HELICOPTER_MAINTENANCE,תחזוקת מסוק
+LEDGER_SEALED_CASE,בונוס תיק סגור הרמטית
+LEDGER_INFORMANT,תשלום לג'ימי
+LEDGER_INFORMANT_REFUND,כסף שחזר מג'ימי
+LEDGER_BUY_ROOM,בנייה בתחנה
+LEDGER_BUY_VEHICLE,רכבים
+LEDGER_BUY_UPGRADE,שדרוגי רכב
+LEDGER_BUY_SERVICE,"מצלמות, גיוס ושירותים"
+LEDGER_BUY_PERSONAL,קניות אישיות
+LEDGER_BUY_EQUIPMENT,ציוד ונשק
+LEDGER_OTHER,אחר
+MOOD_LOW,ירוד
+MOOD_OK,בסדר
+MOOD_HIGH,מצוין
+MOOD_REASON_TEAM_PIZZA,פיצה למשמרת
+MOOD_REASON_TEAM_PASTRIES,מאפים מניסים
+MOOD_REASON_RANK,העלייה שלך בדרגה
+MOOD_REASON_ROOM,חדר חדש בתחנה
+MOOD_REASON_DEBT,הקופה במינוס
+EVIDENCE_FOUND_BY_YOU,אתה
+MSG_LAB,תוצאות מהמעבדה
+MSG_LAB_MATCH,{item}: יש התאמה. הראיה מאומתת ונוספה לתיק.
+MSG_LAB_NO_MATCH,"{item}: הדגימה מטושטשת, ואין התאמה. בפעם הבאה, אבקה לאט ומדבקה ישר."
+MSG_WARRANT_PHONE,צו לרשומות טלפון
+MSG_WARRANT_PHONE_BODY,התיק נגד {boss} עבר 30 נקודות. חתמתי על צו לרשומות טלפון וחשבונות.
+MSG_WARRANT_SEARCH,צו חיפוש
+MSG_WARRANT_SEARCH_BODY,התיק נגד {boss} עבר 50 נקודות. יש לך צו חיפוש. לא בבית שלו. במקומות שלו.
+MSG_WARRANT_ARREST,צו מעצר
+MSG_WARRANT_ARREST_BODY,"80 נקודות נגד {boss}. החתימה שלי למטה. תביא אותו, נקי ובלי טעויות. כל ראיה נוספת מכאן סוגרת לו עוד דרך מילוט."
+MSG_WARRANT_SEALED,תיק סגור הרמטית
+MSG_WARRANT_SEALED_BODY,"100 נקודות נגד {boss}. שלושים שנה אני תובע, וזה התיק הנקי ביותר שראיתי. 5,000 דולר עברו לקופה."
+MSG_SPY_TASK,דיווח מהמועדון
+MSG_SPY_TASK_NOTHING,"{spy} חזר למועדון, ולא ראה שום דבר מיוחד. הוא שתה שוקו וסיפר בדיחה."
+MSG_SPY_TASK_OBSERVE,{spy} חזר. הוא סימן מקום על המפה: שם הם מתאספים.
+MSG_SPY_TASK_PHOTO_CARS,{spy} הביא תמונה עם לוחית ברורה. היא כבר ברשימת הרכבים המבוקשים.
+MSG_SPY_TASK_RUMOURS,{spy} הקשיב כל אחר הצהריים. סימנתי על המפה את המקום שדיברו עליו.
+MSG_SPY_TASK_FIND_PLACE,{spy} מצא את המקום לפי התיאור. הוא מסומן על המפה.
+MSG_SPY_TASK_MAP,{spy} סיים את מפת הקיצורים. מהיום היא שכבה במפה שלך.
+MSG_SPY_REPORT,דוח הבוקר של הבנים
+MSG_SPY_REPORT_BODY,אספתי את הפתקים מהתיבה במועדון. כולם בבית הספר עכשיו.
+MSG_JIMMY_LIE,ג'ימי מתנצל
+LEAD_FROM_SPY,אחד הבנים ראה משהו. המקום מסומן על המפה.
+INT_YOU_EVIDENCE,תסתכל על זה: {item}.
+INT_YOU_CONTRADICT,אמרת משהו אחר. אז תסביר לי את זה: {item}.
+INT_YOU_FRIENDLY_1,קח תה. הוא חם. מאיפה אתה במקור?
+INT_YOU_FRIENDLY_2,אתה לא האיש שאני מחפש. אתה האיש שיכול לעזור לי.
+INT_YOU_FRIENDLY_3,גם אני גר בשכונה הזאת עכשיו. אני רוצה שיהיה בה שקט.
+INT_YOU_PUSH_1,אנחנו כבר יודעים הכל. השאלה היא אם זה יבוא ממך.
+INT_YOU_PUSH_2,אף אחד לא בא לשחרר אותך. שמת לב?
+INT_YOU_PUSH_3,הראיות על השולחן. עכשיו תורך.
+INT_YOU_SILENCE,(שותק ומסתכל על השעון)
+INT_YOU_DEAL,התובע מוכן להתחשב בך. תמורת כל מה שאתה יודע.
+INT_HINT_CONTRADICT,רפי: יש לנו משהו שסותר את מה שהוא אמר. תסתכל על ההצהרות.
+INT_HINT_EVIDENCE,רפי: הוא על הקצה. עכשיו ראיה חזקה.
+INT_HINT_FRIENDLY,רפי: תדבר איתו רגוע. הוא רוצה לדבר.
+INT_HINT_PUSH,רפי: הוא כבר מזיע. אפשר ללחוץ.
+INT_HINT_WAIT,רפי: אל תצעק עליו. זה רק יסגור אותו.
+PLATE_ANSWER_CLEAN,"{plate}: תקין. {vehicle}, רשום על {owner}."
+PLATE_ANSWER_STOLEN,"{plate}: גנוב! {vehicle}, שייך ל{owner}."
+PLATE_ANSWER_WANTED,"{plate}: מבוקש! {vehicle}, רשום על {owner}."

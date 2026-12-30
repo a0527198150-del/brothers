@@ -54,6 +54,20 @@ const JACKET_COLORS: Array[Color] = [Color(0.18, 0.18, 0.20), Color(0.30, 0.26, 
 @export var hat_color: Color = Color(0.2, 0.2, 0.22)
 ## Silver stripes on the shoulder boards (police ranks 2–4: one to three).
 @export_range(0, 3) var rank_stripes: int = 1
+## Rank whose insignia the shoulder boards show (0 = the plain [member rank_stripes] of other officers).
+@export_range(0, 20) var insignia_rank: int = 0
+## The jacket reaches the knees (raincoat, winter coat, commander's coat).
+@export var long_coat: bool = false
+## Gold cuffs and buttons (dress uniform), a gold band and peak on the cap, reflective stripes (night patrol).
+@export var gold_trim: bool = false
+@export var gold_hat: bool = false
+@export var reflective: bool = false
+## Colour of the glasses' frame and of the watch (transparent = none); sunglasses have dark lenses.
+@export var glasses_color: Color = Color.TRANSPARENT
+@export var sunglasses: bool = false
+@export var watch_color: Color = Color.TRANSPARENT
+## Colours of the medals on the right chest.
+@export var medals: PackedColorArray = PackedColorArray()
 
 
 ## True for the police uniform family (badge, belt, shoulder patches).
@@ -64,7 +78,9 @@ func is_police() -> bool:
 
 ## Text key that is the same for two looks that make the same mesh (used to share meshes).
 func get_signature() -> String:
-	return "%d|%.2f|%.2f|%s|%d|%s|%d|%d|%s|%s|%s|%s|%s|%s|%s|%d|%s|%d|%d" % [age, height_m, build,
+	var extras: String = "%d%d%d%d%d%d|%s|%s|%s" % [insignia_rank, int(long_coat), int(gold_trim), int(gold_hat), int(reflective), int(sunglasses),
+			glasses_color.to_html(), watch_color.to_html(), str(medals)]
+	return extras + "|%d|%.2f|%.2f|%s|%d|%s|%d|%d|%s|%s|%s|%s|%s|%s|%s|%d|%s|%d|%d" % [age, height_m, build,
 			skin_tone.to_html(false), hair_style, hair_color.to_html(false), beard, outfit,
 			shirt_color.to_html(false), str(long_sleeves), pants_color.to_html(false),
 			jacket_color.to_html(false), str(has_jacket), shoes_color.to_html(false), str(hat), rank_stripes,

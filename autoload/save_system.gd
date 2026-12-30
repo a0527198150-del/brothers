@@ -36,6 +36,8 @@ const SECTIONS: Array[Array] = [
 	["economy", "EconomySystem"],
 	["radio", "RadioSystem"],
 	["cameras", "CameraSystem"],
+	["station", "StationOps"],
+	["cases", "CaseFiles"],
 ]
 const MANUAL_FILE_FORMAT: String = "slot_%d.json"
 const AUTOSAVE_FILES: Array[String] = ["auto_a.json", "auto_b.json"]

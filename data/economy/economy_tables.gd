@@ -11,4 +11,7 @@ const PRICE_TABLE_PATHS: Array[String] = [
 	"res://data/economy/station_rooms.tres",
 	"res://data/economy/services_prices.tres",
 	"res://data/economy/personal_shop.tres",
+	"res://data/economy/garage_prices.tres",
+	"res://data/economy/personal_extra.tres",
+	"res://data/economy/station_extra.tres",
 ]
