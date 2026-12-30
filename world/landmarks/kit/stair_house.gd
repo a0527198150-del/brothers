@@ -137,7 +137,7 @@ func _roof() -> void:
 		k.build_storey(top_y)
 		k.enter(&"roof_hut")
 		k.lamp(&"bulb", Vector2(well.get_center().x, well.end.y + 0.8), {"energy": 0.5, "drop": 0.3})
-		k.rail(Vector3(well.position.x + 0.3, top_y, well.end.y + 0.03), Vector3(well.get_center().x - 0.06, top_y, well.end.y + 0.03))
+		k.rail(Vector3(well.get_center().x + 0.06, top_y, well.end.y + 0.03), Vector3(well.end.x - 0.3, top_y, well.end.y + 0.03))
 		k.enter_outside()
 		k.roof(well.merge(landing), top_y + 2.65, {"parapet": 0.0})
 	k.roof(whole, top_y, opts)

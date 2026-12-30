@@ -32,6 +32,8 @@ uniform sampler2D noise_tex : filter_linear_mipmap, repeat_enable;
 
 varying vec3 world_normal;
 varying flat int zone;
+// 0 in rooms without any daylight (cellars, inner rooms): the sun does not get there, whatever the shadow map says.
+varying flat float sun_share;
 
 float hash12(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -49,6 +51,7 @@ float grid_line(vec2 f, vec2 fw, float w) {
 void vertex() {
 	world_normal = normalize(mat3(MODEL_MATRIX) * NORMAL);
 	zone = clamp(int(UV2.x + 0.5), 0, 31);
+	sun_share = step(0.004, zone_light[zone].a);
 }
 
 void fragment() {
@@ -204,4 +207,15 @@ void fragment() {
 		}
 		EMISSION *= 0.85 + 0.15 * relief;
 	}
+}
+
+void light() {
+	float on = LIGHT_IS_DIRECTIONAL ? sun_share : 1.0;
+	float ndl = clamp(dot(NORMAL, LIGHT), 0.0, 1.0);
+	DIFFUSE_LIGHT += ndl * ATTENUATION * LIGHT_COLOR * on / PI;
+	vec3 h = normalize(LIGHT + VIEW);
+	float a = max(ROUGHNESS * ROUGHNESS, 0.02);
+	float ndh = clamp(dot(NORMAL, h), 0.0, 1.0);
+	float d = ndh * ndh * (a * a - 1.0) + 1.0;
+	SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * on * ndl * 0.7 * 0.05 * min(a * a / (PI * d * d), 40.0);
 }

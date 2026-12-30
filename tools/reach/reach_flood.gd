@@ -16,7 +16,7 @@ var radius: float = 0.3
 var height: float = 1.8
 var step_m: float = 0.32
 var edge_m: float = 0.16
-var max_cells: int = 60000
+var max_cells: int = 140000
 ## Area to stay in (world): the landmark's lot with a margin.
 var bounds: AABB = AABB()
 var ignore: Array[RID] = []

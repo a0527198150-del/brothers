@@ -86,6 +86,9 @@ var _door_meshes: Array[MeshInstance3D] = []
 var _bounds: AABB = AABB()
 var _has_bounds: bool = false
 var _finished: bool = false
+## Slabs between the storeys as one mesh that is only seen by the sun's shadow map: sun through a window upstairs
+## does not reach the room below.
+var _slabs: InteriorMesh = InteriorMesh.new()
 var _catalog_cache: Dictionary[StringName, GDScript] = {}
 ## Parts that can be shown and hidden: id -> {holder, body, glass, shown, index}.
 var _sets: Dictionary[StringName, Dictionary] = {}
@@ -1360,6 +1363,8 @@ func _build_ceiling(r: Dictionary, solid: bool) -> void:
 	var rect: Rect2 = r["rect"]
 	var y: float = floor_y + float(r.get("height", clear_h))
 	_flat(rect, y, key, Vector3.DOWN, _ceiling_holes, Group.CEILING)
+	for shade: Rect2 in cut_rect(rect, _ceiling_holes):
+		_slabs.add_box(&"in_solid", frame * Transform3D(Basis.IDENTITY, Vector3(shade.get_center().x, y + 0.12, shade.get_center().y)), Vector3(shade.size.x, 0.08, shade.size.y), WHITE, false)
 	if r.has("partition"):
 		var hall: Dictionary = _all_rooms[r["partition"]]
 		zone = hall["zone"]
@@ -1468,6 +1473,12 @@ func finish() -> void:
 		if g == Group.OUTER:
 			_grow(mi.mesh.get_aabb())
 	_meshes.clear()
+	if not _slabs.is_empty():
+		var shade: MeshInstance3D = MeshInstance3D.new()
+		shade.name = "SlabShadow"
+		shade.mesh = _slabs.build_bare()
+		shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		root.add_child(shade)
 	for b: StaticBody3D in [body, glass_body]:
 		root.add_child(b)
 	for id2: StringName in _sets.keys():

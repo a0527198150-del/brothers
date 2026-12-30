@@ -73,6 +73,7 @@ const DEFS: Dictionary = {
 	&"in_carpet_red": [P_CARPET, Color(0.36, 0.07, 0.07), Color(0.27, 0.05, 0.05), Color.WHITE, 1.0, 1.0, 0.0, 0.15],
 	&"in_carpet_blue": [P_CARPET, Color(0.13, 0.19, 0.3), Color(0.09, 0.14, 0.23), Color.WHITE, 1.0, 1.0, 0.0, 0.2],
 	&"in_carpet_grey": [P_CARPET, Color(0.31, 0.32, 0.33), Color(0.23, 0.24, 0.25), Color.WHITE, 1.0, 1.0, 0.0, 0.25],
+	&"in_grass": [P_CARPET, Color(0.2, 0.27, 0.1), Color(0.12, 0.17, 0.065), Color.WHITE, 1.0, 1.0, 0.0, 0.55],
 	&"in_earth": [P_CONCRETE, Color(0.3, 0.23, 0.16), Color(0.21, 0.16, 0.11), Color(0.12, 0.09, 0.06), 0.0, 1.0, 0.0, 0.6],
 	# Ceilings and roofs from inside.
 	&"in_ceiling": [P_PLAIN, Color(0.76, 0.75, 0.71), Color.WHITE, Color.WHITE, 1.0, 0.95, 0.0, 0.2],
