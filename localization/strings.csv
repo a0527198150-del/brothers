@@ -1609,3 +1609,80 @@ CITY_ST_TAILORS,רחוב החייטים
 CITY_ST_WAREHOUSES,דרך המחסנים
 CITY_ST_WEAVERS,רחוב האורגים
 CITY_ST_WORKSHOPS,רחוב בתי המלאכה
+BOAT_TEXT_POLICE,משטרה
+BOAT_TEXT_YACHT,הגל השחור
+BOAT_POLICE_BOAT,סירת משטרה
+BOAT_HARBOR_BOAT,סירת משטרת הנמל
+BOAT_SMUGGLER_BOAT,סירה מהירה
+BOAT_FISHING_BOAT,סירת דיג
+BOAT_TOUR_BOAT,סירת טיול
+BOAT_DINGHY,סירת גומי
+BOAT_BARGE,דוברת משא
+BOAT_YACHT,היאכטה הגל השחור
+BOAT_ESCORT_BOAT,סירת ליווי
+BOAT_PROMPT_RING,לזרוק גלגל הצלה
+BOAT_PROMPT_PICK_UP,לשלות מהמים
+BOAT_PROMPT_BOARD,לקפוץ לסיפון
+BOAT_PROMPT_TOW,לקשור חבל גרירה
+BOAT_PROMPT_CAST_OFF,לשחרר את החבל
+BOAT_PROMPT_MOOR,לעגון
+BOAT_PROMPT_ASHORE,לרדת לרציף
+BOAT_PROMPT_DECK,לעזוב את ההגה
+BOAT_PROMPT_HELM,לתפוס את ההגה
+BOAT_PROMPT_ENTER,לעלות לסירה
+RAIL_PROMPT_LADDER_UP,לטפס בסולם
+RAIL_PROMPT_LADDER_DOWN,לרדת בסולם
+RAIL_PROMPT_HANDBRAKE,להפעיל מעצור יד
+METRO_STATION_MARKET,השוק
+METRO_STATION_STREET_9,רחוב 9
+METRO_STATION_STREET_4,רחוב 4
+METRO_STATION_RIVER_GATE,שער הנהר
+METRO_STATION_CENTRAL_SQUARE,הכיכר המרכזית
+METRO_STATION_CITY_HALL,העירייה
+METRO_LINE_NAME,הקו האדום
+METRO_PROMPT_EXCUSE_ME,"סליחה, משטרה"
+METRO_PROMPT_UP,לעלות לרחוב
+METRO_PROMPT_DOWN,לרדת לרכבת התחתית
+METRO_SAY_EXCUSE_ME,"סליחה, משטרה! תנו לעבור."
+METRO_SAY_THAT_WAY,הוא רץ לשם!
+AIR_TEXT_POLICE,משטרה
+AIR_POLICE_HELICOPTER,מסוק משטרה
+AIR_PRIVATE_HELICOPTER,מסוק פרטי
+AIR_PROMPT_PILOT_DOOR,לפתוח את דלת הטייס
+SHIP_NORTH_STAR,כוכב הצפון
+SHIP_SOUTH_WIND,רוח דרומית
+SHIP_IRON_GULL,שחף הברזל
+SHIP_LONG_ROAD,הדרך הארוכה
+BOAT_SAY_CLOSER,רחוק מדי. צריך להתקרב.
+BOAT_SAY_SLOWER,מהר מדי. צריך ליישר קצב.
+BOAT_SAY_HOLDS_WHEEL,"ההגה אצלי. חכה לגל, ואז קפוץ!"
+BOAT_SAY_WET,"נרטבתי, אבל הכול בסדר."
+BOAT_SAY_LIMIT,"מוקד לסירה, אתם רחוקים מדי מהחוף. חזרו לאזור הנמל."
+BOAT_HUD_ENGINE_DEAD,המנוע כבה
+BOAT_HUD_SIREN,סירנה
+BOAT_HUD_TOW,בגרירה
+AIR_PROMPT_ENTER,לעלות למסוק
+AIR_PROMPT_EXIT,לצאת מהמסוק
+AIR_PROMPT_LAND,לנחות כאן
+AIR_PROMPT_RECALL,להחזיר את הרחפן
+AIR_PROMPT_TAKE_DRONE,להרים את הרחפן
+AIR_SAY_STORM,סערה. אי אפשר לטוס עכשיו.
+AIR_SAY_FOG,ערפל כבד מעל הנמל. לא ממריאים.
+AIR_SAY_BLOCKED,מישהו חוסם את ההמראה.
+AIR_SAY_CHARGING,הסוללה של הרחפן עוד נטענת.
+AIR_SAY_BATTERY,הסוללה כמעט נגמרה.
+AIR_HUD_KMH,קמ״ש
+AIR_HUD_HEIGHT,גובה
+AIR_HUD_DISTANCE,מרחק
+AIR_HUD_SIGNAL,קליטה
+AIR_HUD_WIND,רוח
+AIR_HUD_LIGHT,זרקור
+AIR_HUD_CAMERA,מצלמה
+AIR_HUD_LANDING,נוחת
+AIR_HUD_RETURN,חוזר אליך
+AIR_HUD_THERMAL,מצלמת חום
+AIR_HUD_METERS,%d מ׳
+AIR_HUD_N,צ
+AIR_HUD_E,מז
+AIR_HUD_S,ד
+AIR_HUD_W,מע
