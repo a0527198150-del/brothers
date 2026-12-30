@@ -1638,7 +1638,7 @@ STAGE_FAIL_LEFT_AREA,עזבת את המקום לזמן רב מדי
 STAGE_SCORE_CHOICE,החלטה טובה
 STAGE_SCORE_UNHARMED,עצור בלי שנפגע
 STAGE_SCORE_SHOUT,נכנע אחרי צעקה בלבד
-STAGE_SCORE_NO_SHOOTING,נעצר לפני שירה
+STAGE_SCORE_NO_SHOOTING,נעצר לפני שהספיק לירות
 STAGE_SCORE_CIVILIAN_HURT,אזרח נפגע
 STAGE_SCORE_NEEDLESS_SHOT,ירייה בלי סכנה
 STAGE_SCORE_LIFE_SAVED,חיים שניצלו
@@ -1678,7 +1678,7 @@ STAGE_WEEKDAY_2,יום שלישי
 STAGE_WEEKDAY_3,יום רביעי
 STAGE_WEEKDAY_4,יום חמישי
 STAGE_WEEKDAY_5,יום שישי
-STAGE_WEEKDAY_6,יום שבת
+STAGE_WEEKDAY_6,סוף השבוע
 STAGE_CHAT_RAFI_1,עוד סיבוב אחד ברגל. ככה מכירים שכונה.
 STAGE_CHAT_RAFI_2,לא הכול בבת אחת. רחוב אחד בכל פעם.
 STAGE_CHAT_RAFI_3,אבא שלך היה עומד בדיוק כאן ושותה תה.
