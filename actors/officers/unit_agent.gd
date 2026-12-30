@@ -7,6 +7,8 @@ extends Node3D
 signal officer_down(agent: UnitAgent, officer: UnitOfficer)
 signal prisoner_loaded(agent: UnitAgent, suspect: Node3D)
 
+const DOOR_NEAR_M: float = 4.2
+const DOOR_THINKS: int = 18
 const GET_IN_LIMIT_S: float = 14.0
 const RING_M: float = 3.2
 const FIGHT_HELP_M: float = 30.0
@@ -16,10 +18,11 @@ var sim: UnitSim = null
 var vehicle: UnitVehicle = null
 var officers: Array[UnitOfficer] = []
 ## Road furniture and other things this unit put down (removed when it leaves).
+var props: Array[Node3D] = []
 ## A K9 unit's dog (null for the others).
 var dog: StageDog = null
-var props: Array[Node3D] = []
 
+var _door_waits: int = 0
 var _get_in_s: float = 0.0
 var _getting_in: bool = false
 var _loaded: Array[int] = []
@@ -198,6 +201,7 @@ func load_prisoners(suspects: Array[Node3D]) -> bool:
 	for i: int in mini(waiting.size(), fit.size()):
 		var man: UnitOfficer = fit[i]
 		if man.order == Partner.ORDER_TRANSPORT and is_instance_valid(man.order_target) and man.order_target == waiting[i]:
+			_help_to_door(man, waiting[i], door)
 			continue
 		var taken: bool = false
 		for other: UnitOfficer in fit:
@@ -205,6 +209,16 @@ func load_prisoners(suspects: Array[Node3D]) -> bool:
 		if not taken:
 			man.give_order(Partner.ORDER_TRANSPORT, waiting[i].global_position, waiting[i])
 	return false
+
+
+## An officer with his man right beside the car who can't get round its corner: after a few seconds they are at the door.
+func _help_to_door(man: UnitOfficer, prisoner: Suspect, door: RearDoorPoint) -> void:
+	var at: Vector3 = vehicle.global_transform * RearDoorPoint.DOOR_OFFSET
+	var near: bool = prisoner.mode == Suspect.Mode.ESCORTED and Vector2(at.x - man.global_position.x, at.z - man.global_position.z).length() < DOOR_NEAR_M
+	_door_waits = _door_waits + 1 if near else 0
+	if _door_waits > DOOR_THINKS and door.get_free_seats() > 0 and prisoner.load_into(vehicle):
+		_door_waits = 0
+		man.stand_at(man.global_position)
 
 
 ## Suspects at large within [param radius] of [param at].

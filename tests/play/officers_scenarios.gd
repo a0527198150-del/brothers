@@ -74,6 +74,10 @@ func ok(condition: bool, text: String) -> bool:
 	if not condition:
 		_fails.append("%s: %s" % [_name, text])
 		print("   not ok: ", text)
+		var last: Array[String] = []
+		for entry: Dictionary in RadioSystem.log_entries.slice(-6):
+			last.append(str(entry["text_key"]))
+		print("      radio: ", ", ".join(last), " | request: ", RadioSystem.active_request.get("text_key", "-"))
 	return condition
 
 
@@ -659,3 +663,140 @@ func play_partner_trust() -> void:
 	world.exit_car()
 	await wait_frames(60)
 	ok(office.get_partner(&"meir").model.skeleton.has_node("Bandage"), "a small bandage on his arm")
+
+
+# --- roster, wounds, saves, squads ---------------------------------------------------------------------------------------------
+
+## The whole life of recruits through the real clock: hired from the list, a unit on patrol, one is wounded in the street,
+## three days in the hospital, back to work.
+func play_wounded_officer_returns() -> void:
+	GameState.difficulty = 1
+	EconomySystem.station_funds = 50000
+	force.refresh_list()
+	var men: Array[Officer] = []
+	for i: int in 2:
+		var officer: Officer = force.hire(force.candidates[0].id, force.get_free_picks() > 0)
+		if ok(officer != null, "hired %d" % i):
+			men.append(officer)
+	if men.size() < 2:
+		return
+	EconomySystem.owned_items["new_cruiser"] = 1
+	for man: Officer in men:
+		man.status = Officer.STATUS_READY
+	var unit: PoliceUnit = force.create_unit(OfficerConfig.KIND_PATROL, men)
+	if not ok(unit != null, "a patrol unit"):
+		return
+	force.assign_district(unit.id, 0)
+	ok(unit.home_district == 0, "it patrols the South Quarter")
+	unit.position = sim.routes.snap_to_road(world.player.global_position + Vector3(50.0, 0.0, 0.0)).origin
+	unit.set_state(PoliceUnit.STATE_PATROL)
+	ok(await wait_for(func() -> bool: return sim.get_agent(unit) != null, 20.0), "it drives in the street")
+	var agent: UnitAgent = sim.get_agent(unit)
+	if agent != null:
+		var who: UnitOfficer = agent.officers[0]
+		agent.vehicle.stop()
+		agent.crew_out()
+		await wait_frames(20)
+		who.take_hit(500.0)
+		ok(await wait_for(func() -> bool: return men[0].status == Officer.STATUS_HOSPITAL or men[1].status == Officer.STATUS_HOSPITAL or who.hit_left_s > 0.0, 3.0), "he is hit and kneels")
+	if men[0].status != Officer.STATUS_HOSPITAL:
+		force.wound_officer(men[0], &"hurt")
+	ok(men[0].status == Officer.STATUS_HOSPITAL, "in the hospital")
+	var until: int = men[0].until_day
+	ok(until - TimeWeather.day >= 1 and until - TimeWeather.day <= 7, "for %d days" % (until - TimeWeather.day))
+	ok(not force.is_on_street(unit) or force.get_crew(unit).any(func(o: Officer) -> bool: return o.is_available()), "the unit goes on without him")
+	var guard: int = 0
+	while TimeWeather.day < until and guard < 10:
+		guard += 1
+		TimeWeather.advance_time(24.0 * Constants.REAL_SECONDS_PER_GAME_HOUR)
+		await wait_frames(3)
+	TimeWeather.advance_time(1.5 * Constants.REAL_SECONDS_PER_GAME_HOUR)
+	await wait_frames(6)
+	ok(men[0].status != Officer.STATUS_HOSPITAL, "back after his days (status %s, day %d of %d)" % [men[0].status, TimeWeather.day, until])
+
+
+## A call waits, a unit works on another, the roster has people: all of it is there again in a new world after loading.
+func play_save_and_load() -> void:
+	EconomySystem.station_funds = 50000
+	force.refresh_list()
+	var name_before: String = ""
+	var officer: Officer = force.hire(force.candidates[0].id, force.get_free_picks() > 0)
+	if ok(officer != null, "hired"):
+		name_before = officer.get_full_name()
+		force.add_xp(officer, 120)
+	var waiting: DispatchCall = calls.generate_call(&"broken_light")
+	calls.queue_for_units(waiting)
+	var unit: PoliceUnit = add_unit(waiting.position + Vector3(300.0, 0.0, 0.0))
+	var taken: DispatchCall = calls.generate_call(&"accident")
+	calls.queue_for_units(taken)
+	ok(calls.assign_unit(taken, unit), "a unit is on its way")
+	PartnerBond.shared().change(&"meir", 17)
+	await wait_frames(60)
+	calls.store_open_calls()
+	var state: Dictionary = JSON.parse_string(JSON.stringify(SaveSystem.collect_save_data(1))) as Dictionary
+	var place: Vector3 = waiting.position
+	await end_world()
+	OfficerForce.shared().reset_state()
+	PartnerBond.shared().reset_state()
+	ok(OfficerForce.shared().officers.is_empty(), "empty before loading")
+	GameState.flags.clear()
+	SaveSystem.apply_save_data(state)
+	world = (load(WORLD_SCENE) as PackedScene).instantiate() as GameWorld
+	world.show_briefing = false
+	world.enable_autosave = false
+	world.capture_mouse = false
+	world.restore_saved_state = false
+	add_child(world)
+	await wait_frames(6)
+	force = OfficerForce.shared()
+	office = OfficerWorld.find(get_tree())
+	calls = get_tree().get_first_node_in_group(&"dispatch_director") as DispatchDirector
+	ok(force.officers.size() == 1, "the officer is back")
+	if not force.officers.is_empty() and officer != null:
+		var back: Officer = force.officers[0]
+		ok(back.get_full_name() == name_before and back.xp == officer.xp, "with his name and XP")
+	ok(PartnerBond.shared().get_trust(&"meir") == 67, "Meir's trust")
+	var kinds: Array[StringName] = []
+	for row: DispatchCall in calls.get_open_calls():
+		kinds.append(row.get_type_id())
+	ok(kinds.has(&"broken_light") and kinds.has(&"accident"), "both calls are open again: %s" % str(kinds))
+	for row: DispatchCall in calls.get_open_calls():
+		if row.get_type_id() == &"broken_light":
+			ok(row.position.distance_to(place) < 0.5, "at the same crossing")
+
+
+## An operation like 2.8: three teams, four buildings, one with armed guards (asks for help), one kept for the player.
+func play_squads_take_the_warehouses() -> void:
+	var squads: SquadController = office.squads
+	var home: Vector3 = world.player.global_position
+	var results: Dictionary = {}
+	var help: Array[StringName] = []
+	squads.site_resolved.connect(func(id: StringName, result: Dictionary) -> void: results[id] = result)
+	squads.help_requested.connect(func(letter: StringName, _site: StringName) -> void: help.append(letter))
+	squads.begin(&"play_test")
+	var lots: Array[Dictionary] = calls.generator.find_lots([] as Array[StringName], home, 40.0, 160.0)
+	var doors: Array[Vector3] = []
+	for i: int in 4:
+		doors.append(calls.generator.lot_front(lots[(i * 7) % lots.size()])["position"] as Vector3)
+	squads.add_site(&"w1", doors[0], {"name_key": "OFF_SITE_TEST", "name_args": {"n": 1}})
+	squads.add_site(&"w2", doors[1], {"name_key": "OFF_SITE_TEST", "name_args": {"n": 2}, "guards": 3})
+	squads.add_site(&"w3", doors[2], {"name_key": "OFF_SITE_TEST", "name_args": {"n": 3}, "guards": 7, "armed": true})
+	squads.add_site(&"w4", doors[3], {"name_key": "OFF_SITE_TEST", "name_args": {"n": 4}, "locked": true})
+	for letter: StringName in [&"A", &"B", &"C"]:
+		ok(squads.create_team(letter, 4) != null, "team %s" % letter)
+	RadioSystem.place_mark(doors[0], &"", &"building")
+	ok(RadioSystem.send_command(&"team_a", &"search_building"), "team A by the wheel")
+	ok(squads.send(&"B", &"w2"), "team B by the mission")
+	ok(squads.send(&"C", &"w3"), "team C by the mission")
+	ok(await wait_for(func() -> bool: return results.has(&"w1") and results.has(&"w2"), 240.0), "two buildings done: %s" % str(results.keys()))
+	ok(str(results.get(&"w1", {}).get("state", "")) == "clear", "the empty one is clear")
+	ok(int(results.get(&"w2", {}).get("arrested", 0)) >= 2, "the guards of the second one are arrested (%s)" % str(results.get(&"w2", {})))
+	if not results.has(&"w3"):
+		ok(await wait_for(func() -> bool: return not help.is_empty() or results.has(&"w3"), 240.0), "the third asks for help")
+		if not results.has(&"w3"):
+			press(&"radio_yes")
+			ok(await wait_for(func() -> bool: return results.has(&"w3"), 260.0), "with help it falls")
+	ok(not results.has(&"w4"), "the locked one waits for the player")
+	print("      ", results)
+	squads.end()
+	ok(force.units.all(func(u: PoliceUnit) -> bool: return not u.loaned), "lent units are gone")

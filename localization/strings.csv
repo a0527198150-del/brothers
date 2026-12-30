@@ -2392,3 +2392,5 @@ RADIO_ACK_THANKS_RAFI,תודה. רשמתי לעצמי.
 RADIO_ACK_THANKS_MEIR,"שמעת, רעם? אמרו לנו כל הכבוד!"
 RADIO_ACK_COLD_RAFI,קיבלתי.
 RADIO_ACK_COLD_MEIR,שמעתי.
+OFF_SITE_TEST,מחסן {n}
+OFF_SQ_NEED_YOU,"{player}, כאן {unit}. לא מצליחים להיכנס ל{site}. צריך אותך כאן."

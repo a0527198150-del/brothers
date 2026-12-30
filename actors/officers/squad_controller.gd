@@ -20,6 +20,8 @@ signal team_arrived(letter: StringName, site_id: StringName)
 signal team_entered(letter: StringName, site_id: StringName)
 signal room_cleared(letter: StringName, site_id: StringName, room: int, rooms: int)
 signal contact(letter: StringName, site_id: StringName, guards: int)
+## No team is left to send: the player has to come himself (the site is marked on the map).
+signal player_needed(letter: StringName, site_id: StringName)
 ## A team can't break the resistance: answer with reinforce() (the player's Y on the radio sends the nearest team).
 signal help_requested(letter: StringName, site_id: StringName)
 ## result: {state: &"clear"/&"arrested"/&"found", arrested: int, wounded: int, team: StringName, by_player: bool}
@@ -51,6 +53,8 @@ const SITE_REACH_M: float = 45.0
 const GUARD_POWER: float = 1.0
 const ARMED_POWER: float = 1.35
 const HELP_RATIO: float = 0.95
+const HOLD_WEAR: float = 0.16
+const ASK_AGAIN_ROUNDS: int = 6
 const HELP_AFTER_ROUNDS: int = 2
 const WIN_PROGRESS: float = 1.0
 const PLAYER_HELP_M: float = 26.0
@@ -78,6 +82,7 @@ class Site:
 	var wounded: int = 0
 	var extra_power: float = 0.0
 	var asked_help: bool = false
+	var needs_player: bool = false
 	var told_locked: bool = false
 	var rounds: int = 0
 
@@ -559,8 +564,13 @@ func _tick_fight(team: Team, site: Site) -> void:
 	var theirs: float = site.guards_left * (ARMED_POWER if site.armed else GUARD_POWER)
 	if ours / maxf(theirs, 0.1) >= HELP_RATIO:
 		site.guards_left -= clampf(ours / maxf(theirs, 0.1), 0.4, 2.0) * WIN_PROGRESS * sim.rng.randf_range(0.6, 1.2)
-	elif not site.asked_help and site.rounds >= HELP_AFTER_ROUNDS:
-		_ask_help(team, site)
+	else:
+		# Outnumbered: they hold them inside and wear them down slowly.
+		site.guards_left -= HOLD_WEAR * sim.rng.randf_range(0.5, 1.5)
+		if not site.asked_help and site.rounds >= HELP_AFTER_ROUNDS:
+			_ask_help(team, site)
+		elif site.asked_help and site.rounds % ASK_AGAIN_ROUNDS == 0 and _nearest_free_team(site, team) != null and not RadioSystem.has_active_request():
+			_ask_help(team, site)
 	_maybe_wound(team, site, theirs / maxf(ours, 0.1))
 	if site.guards_left <= 0.0:
 		site.arrested = site.guards
@@ -570,6 +580,12 @@ func _tick_fight(team: Team, site: Site) -> void:
 		team.state = STATE_BACK
 		site.rounds = 0
 		_say(team, "OFF_SQ_FELL_BACK", {"site": get_site_name(site)}, RadioSystem.PRIORITY_URGENT)
+		if not site.needs_player and _nearest_free_team(site, team) == null:
+			# Nobody is left to send: the commander himself, and he sees where.
+			site.needs_player = true
+			_say(team, "OFF_SQ_NEED_YOU", {"site": get_site_name(site)}, RadioSystem.PRIORITY_URGENT)
+			RadioSystem.place_mark(site.position, &"", &"building")
+			player_needed.emit(team.letter, site.id)
 
 
 func _tick_real_fight(team: Team, site: Site) -> void:
