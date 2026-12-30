@@ -102,6 +102,8 @@ func test_partner_beside_him_prisoner_behind() -> void:
 	await _spawn_world()
 	var car: DrivableVehicle = _world.spawn_vehicle(&"new_cruiser", Transform3D(Basis(Vector3.UP, PI * 0.5), STREET), &"beat_car")
 	_world.player.global_position = car.get_exit_position(0)
+	# Rafi walks with him from the first day and would take the seat.
+	_world.people.rafi.give_order(Partner.ORDER_HOLD, _world.people.rafi.global_position)
 	var partner: Partner = _world.spawn_partner(&"officer_3") as Partner
 	partner.global_position = car.global_position + Vector3(0.0, 0.2, 3.0)
 	partner.give_order(Partner.ORDER_FOLLOW)

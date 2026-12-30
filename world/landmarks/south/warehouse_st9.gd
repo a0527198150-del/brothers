@@ -47,7 +47,7 @@ static func get_spots() -> Dictionary[StringName, Vector3]:
 		&"roof_ladder": Vector3(-20.2, FLOOR, -27.0),
 		&"guard_front_1": Vector3(5.6, FLOOR, -0.6),
 		&"guard_front_2": Vector3(-13.6, FLOOR, -0.6),
-		&"guard_roof_1": Vector3(-14.0, ROOF_Y, -5.0),
+		&"guard_roof_1": Vector3(-11.0, ROOF_Y, -4.0),
 		&"guard_roof_2": Vector3(21.0, ROOF_Y, -28.0),
 		&"guard_bin": Vector3(-23.6, FLOOR, -6.4),
 		&"guard_hall_1": Vector3(-12.0, FLOOR, -11.2),
@@ -64,7 +64,7 @@ static func get_patrols() -> Dictionary[StringName, PackedVector3Array]:
 	return {
 		&"hall_west": PackedVector3Array([Vector3(-12.0, FLOOR, -11.2), Vector3(-17.4, FLOOR, -11.2), Vector3(-17.4, FLOOR, -23.4), Vector3(-4.0, FLOOR, -23.4), Vector3(-4.0, FLOOR, -11.2)]),
 		&"hall_east": PackedVector3Array([Vector3(6.4, FLOOR, -11.4), Vector3(14.0, FLOOR, -11.4), Vector3(14.0, FLOOR, -21.4), Vector3(6.4, FLOOR, -21.4)]),
-		&"roof": PackedVector3Array([Vector3(-14.0, ROOF_Y, -5.0), Vector3(20.0, ROOF_Y, -5.0), Vector3(21.0, ROOF_Y, -28.0), Vector3(-14.0, ROOF_Y, -28.0)]),
+		&"roof": PackedVector3Array([Vector3(-11.0, ROOF_Y, -4.0), Vector3(20.0, ROOF_Y, -5.0), Vector3(21.0, ROOF_Y, -28.0), Vector3(-14.0, ROOF_Y, -28.0)]),
 	}
 
 
