@@ -267,3 +267,41 @@ func test_squad_power_grows_with_teams_and_help() -> void:
 	squads.queue_free()
 	sim.queue_free()
 	await get_tree().process_frame
+
+
+## An officer walks over a 15 cm kerb, and a wall still stops him.
+func test_people_walk_over_a_kerb() -> void:
+	var root: Node3D = Node3D.new()
+	add_child(root)
+	root.global_position = Vector3(5000.0, 0.0, 5000.0)
+	for part: Array in [[Vector3(0.0, -0.5, 0.0), Vector3(20.0, 1.0, 20.0)], [Vector3(0.0, 0.075, 4.0), Vector3(20.0, 0.15, 4.0)], [Vector3(0.0, 1.0, 5.5), Vector3(20.0, 2.0, 0.4)]]:
+		var box: StaticBody3D = StaticBody3D.new()
+		var shape: CollisionShape3D = CollisionShape3D.new()
+		shape.shape = BoxShape3D.new()
+		(shape.shape as BoxShape3D).size = part[1] as Vector3
+		box.add_child(shape)
+		root.add_child(box)
+		box.position = part[0] as Vector3
+	for radius: float in [0.32, 0.24]:
+		var body: CharacterBody3D = CharacterBody3D.new()
+		var capsule: CollisionShape3D = CollisionShape3D.new()
+		capsule.shape = CapsuleShape3D.new()
+		(capsule.shape as CapsuleShape3D).radius = radius
+		(capsule.shape as CapsuleShape3D).height = 1.7
+		capsule.position = Vector3(0.0, 0.85, 0.0)
+		body.add_child(capsule)
+		body.collision_layer = 0
+		root.add_child(body)
+		KerbWalk.allow(body, radius)
+		body.position = Vector3(0.0, 0.02, 0.8)
+		await get_tree().physics_frame
+		for i: int in 150:
+			body.velocity = Vector3(0.0, body.velocity.y - 9.8 / 60.0 if not body.is_on_floor() else 0.0, 2.2)
+			body.move_and_slide()
+			if i % 10 == 0:
+				await get_tree().physics_frame
+		assert_true(absf(body.position.y - 0.15) < 0.03, "radius %.2f stands on the pavement (%.2f)" % [radius, body.position.y])
+		assert_true(body.position.z > 4.0 and body.position.z < 5.4, "radius %.2f stops at the wall (%.2f)" % [radius, body.position.z])
+		body.queue_free()
+	root.queue_free()
+	await get_tree().process_frame

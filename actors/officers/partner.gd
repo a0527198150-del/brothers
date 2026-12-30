@@ -184,6 +184,7 @@ func _build_body() -> void:
 	collision.shape = shape
 	collision.position = Vector3(0.0, profile.look.height_m * 0.5, 0.0)
 	add_child(collision)
+	KerbWalk.allow(self, CAPSULE_RADIUS)
 	model = HumanModel.new()
 	model.name = "Model"
 	model.look = profile.look

@@ -601,7 +601,7 @@ func play_partner_skills() -> void:
 	if not ok(raam != null and raam.visible, "Raam is with Meir"):
 		return
 	ok(await wait_for(func() -> bool: return raam.global_position.distance_to(meir.global_position) < 4.0, 10.0), "beside him (%.1f m)" % raam.global_position.distance_to(meir.global_position))
-	var hidden: Suspect = _hidden_man(&"hidden", j + Vector3(24.0, 0.0, 12.5))
+	var hidden: Suspect = _hidden_man(&"hidden", j + Vector3(24.0, 0.0, 9.5))
 	await wait_frames(6)
 	hidden.mode = Suspect.Mode.HIDE
 	hidden.process_mode = Node.PROCESS_MODE_DISABLED
@@ -826,7 +826,7 @@ func play_every_wheel_command() -> void:
 	var units: Dictionary = {}
 	for kind: StringName in [OfficerConfig.KIND_PATROL, OfficerConfig.KIND_DETECTIVE, OfficerConfig.KIND_SPECIAL, OfficerConfig.KIND_K9]:
 		units[kind] = add_unit(j + Vector3(-60.0 - 12.0 * units.size(), 0.0, 0.0), kind)
-	var man: Suspect = _hidden_man(&"wheel_man", j + Vector3(30.0, 0.0, 12.5))
+	var man: Suspect = _hidden_man(&"wheel_man", j + Vector3(30.0, 0.0, 9.5))
 	man.process_mode = Node.PROCESS_MODE_DISABLED
 	var car: Node3D = Node3D.new()
 	car.name = "wheel_car"

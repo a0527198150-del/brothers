@@ -20,6 +20,7 @@ const PULL_OVER_FROM_M: float = 12.0
 const JOIN_M: float = 5.0
 ## Connecting lanes this near to each other belong to one crossing.
 const JUNCTION_HALF_M: float = 13.0
+const JUNCTION_ROUNDS: int = 3
 const STOP_LINE_NEAR_M: float = 2.5
 
 var graph: TrafficLaneGraph = null
@@ -112,11 +113,16 @@ func find_route(from: Vector3, to: Vector3, heading: Vector3 = Vector3.ZERO) -> 
 
 ## The way of the whole-city roads (CityRoads), with the stop lines of its traffic lights and the kerb at the end.
 func _city_route(from: Vector3, to: Vector3, heading: Vector3) -> UnitRoute:
-	var with_heading: bool = int(_city_calls["find_route"]) >= 3
-	var found: Variant = _city.call(&"find_route", from, to, heading) if with_heading else _city.call(&"find_route", from, to)
-	if not (found is PackedVector3Array) or (found as PackedVector3Array).size() < 2:
+	var points: PackedVector3Array = _city.call(&"find_route", from, to) as PackedVector3Array
+	if heading.length_squared() > 0.01 and int(_city_calls["find_route"]) >= 3:
+		# Straight on when that is not much longer; a police car may also turn round in the street.
+		var ahead: PackedVector3Array = _city.call(&"find_route", from, to, heading) as PackedVector3Array
+		if ahead.size() >= 2 and (points.size() < 2 or _length_of(ahead) < _length_of(points) + U_TURN_COST_M):
+			points = ahead
+		else:
+			heading = Vector3.ZERO
+	if points.size() < 2:
 		return null
-	var points: PackedVector3Array = found as PackedVector3Array
 	var route: UnitRoute = UnitRoute.new()
 	if _flat(from, points[0]) > 1.0:
 		route.add_point(from)
@@ -127,6 +133,13 @@ func _city_route(from: Vector3, to: Vector3, heading: Vector3) -> UnitRoute:
 	_pull_over(route, to)
 	route.find_turns()
 	return route
+
+
+static func _length_of(points: PackedVector3Array) -> float:
+	var sum: float = 0.0
+	for i: int in range(1, points.size()):
+		sum += points[i - 1].distance_to(points[i])
+	return sum
 
 
 func _add_city_stops(route: UnitRoute, roads: TrafficLaneGraph, from: Vector3, to: Vector3, heading: Vector3) -> void:
@@ -246,13 +259,16 @@ func nearest_junction(at: Vector3, reach: float = 400.0) -> Vector3:
 			best = middle
 	if best == Vector3.INF:
 		return best
-	# The ends of all its connecting lanes stand around the middle.
-	var box: AABB = AABB(best, Vector3.ZERO)
-	for i: int in middles:
-		if _flat(middles[i], best) < JUNCTION_HALF_M:
-			var points: PackedVector3Array = graph.lane_points[i]
-			box = box.expand(points[0]).expand(points[points.size() - 1])
-	return box.get_center()
+	# The ends of all its connecting lanes stand around the middle; wide roads need a second look from there.
+	var center: Vector3 = best
+	for round: int in JUNCTION_ROUNDS:
+		var box: AABB = AABB(center, Vector3.ZERO)
+		for i: int in middles:
+			if _flat(middles[i], center) < JUNCTION_HALF_M:
+				var points: PackedVector3Array = graph.lane_points[i]
+				box = box.expand(points[0]).expand(points[points.size() - 1])
+		center = box.get_center()
+	return center
 
 
 ## The nearest lane at [param p] and the nearest lane of the other direction: [{lane, offset, point, cost}].

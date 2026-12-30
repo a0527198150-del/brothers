@@ -64,6 +64,7 @@ func _ready() -> void:
 	collision.shape = shape
 	collision.position.y = HEIGHT * 0.5
 	add_child(collision)
+	KerbWalk.allow(self, RADIUS)
 	model = DogModel.new()
 	model.name = "Model"
 	add_child(model)
