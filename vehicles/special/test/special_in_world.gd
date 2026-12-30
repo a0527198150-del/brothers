@@ -1,6 +1,7 @@
 extends Node
 ## The special vehicles inside the real game world with HUD, for pictures and for measuring. User args:
-## --do=boat|heli|heli_cam|drone|thermal|freight|ship|metro|metro_ride|station --out=<png> --night --storm --frames=N --at=x,y,z --yaw=deg.
+## --do=boat|heli|heli_cam|drone|thermal|freight|ship|metro|metro_ride|station --out=<png> --night --storm --frames=N --at=x,y,z --yaw=deg
+## --station=<id> --skip=<seconds of the ride>.
 ## Prints draw calls, primitives and the time of a physics step.
 
 var world: GameWorld = null
@@ -114,8 +115,18 @@ func _stage() -> void:
 			var run: MetroRun = link.metro.call_train(MetroPlan.STREET_4, 1, 1.5)
 			link.metro.show_run(run)
 		"station", "metro_ride":
-			var p: Transform3D = MetroPlan.get_platform(MetroPlan.STREET_4, 1)
-			var run: MetroRun = link.metro.call_train(MetroPlan.STREET_4, 1, 0.5)
+			var station: StringName = MetroPlan.STREET_4
+			var skip_s: float = 0.0
+			for arg: String in _args:
+				if arg.begins_with("--station="):
+					station = StringName(arg.get_slice("=", 1))
+				elif arg.begins_with("--skip="):
+					skip_s = arg.get_slice("=", 1).to_float()
+			var p: Transform3D = MetroPlan.get_platform(station, 1)
+			_move_player(p * Vector3(-2.2, 0.1, 10.0), _yaw)
+			for i: int in 60:
+				await get_tree().process_frame
+			var run: MetroRun = link.metro.call_train(station, 1, 0.5)
 			var train: MetroTrain = link.metro.show_run(run)
 			if _do == "station":
 				_move_player(p * Vector3(-2.2, 0.1, 10.0), _yaw)
@@ -124,3 +135,9 @@ func _stage() -> void:
 					await get_tree().physics_frame
 				_move_player(train.get_inside(2, -2.0), _yaw)
 				train.crowd = 9
+				for i: int in 20:
+					await get_tree().physics_frame
+				if skip_s > 0.0:
+					run.t += skip_s
+					await get_tree().physics_frame
+					_move_player(link.metro.show_run(run).get_inside(2, -2.0), _yaw)

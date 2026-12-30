@@ -12,6 +12,9 @@ const ROADS_PATH: String = "res://world/roads/city_roads.gd"
 const FRAME_PATH: String = "res://world/generator/frame/city_frame.gd"
 const RUNTIME_PATH: String = "res://world/city_frame_runtime.gd"
 const NEVER_M: float = 1000.0
+## Below this height (camera) the streets are hidden, and what is hidden (properties of GameWorld).
+const HIDE_STREETS_Y: float = -8.4
+const STREET_PARTS: Array[StringName] = [&"streamer", &"life", &"frame"]
 
 var world: Node = null
 var bridge: Node = null
@@ -21,6 +24,8 @@ var _ships: ShipTraffic = null
 var _settings: Resource = null
 var _depth_m: float = 0.0
 var _guarded: bool = false
+var _streets_hidden: bool = false
+var _hidden: Array[Node3D] = []
 
 
 func _init() -> void:
@@ -130,6 +135,26 @@ func guard_player(on: bool) -> void:
 		return
 	_guarded = on
 	_settings.set(&"water_depth_m", NEVER_M if on else _depth_m)
+
+
+# ------------------------------------------------------------------------------------------------- under the ground
+## Deep in the metro nothing of the streets can be seen: they aren't drawn there (half the draw calls of a ride).
+func update_streets(eye: Vector3) -> void:
+	var below: bool = MetroPlan.in_tube(eye) and eye.y < HIDE_STREETS_Y
+	if below == _streets_hidden:
+		return
+	_streets_hidden = below
+	if below:
+		for part: StringName in STREET_PARTS:
+			var node: Node3D = world.get(part) as Node3D
+			if node != null and node.visible:
+				node.visible = false
+				_hidden.append(node)
+		return
+	for node: Node3D in _hidden:
+		if is_instance_valid(node):
+			node.visible = true
+	_hidden.clear()
 
 
 func _exit_tree() -> void:

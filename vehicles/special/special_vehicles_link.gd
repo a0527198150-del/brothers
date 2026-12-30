@@ -805,6 +805,9 @@ func _process(delta: float) -> void:
 	if world == null:
 		return
 	var locked: bool = world.get(&"gameplay_input_enabled") == false
+	var view: Camera3D = get_viewport().get_camera_3d()
+	if view != null:
+		city.update_streets(view.global_position)
 	if vehicle != null:
 		vehicle.set(&"input_locked", locked or _busy)
 	if drone != null:
