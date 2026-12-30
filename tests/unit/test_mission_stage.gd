@@ -58,7 +58,14 @@ func test_every_place_of_every_mission_is_in_the_world() -> void:
 	await _frames(3)
 	for kind: StringName in [MissionCatalog.KIND_STORY, MissionCatalog.KIND_SIDE, MissionCatalog.KIND_SPY, MissionCatalog.KIND_PARTNER]:
 		for id: StringName in MissionManager.get_mission_ids_of(kind):
+			# The buildings the mission plays in stand there, as when MissionStage runs it.
+			var manager: LandmarkManager = _world.get_tree().get_first_node_in_group(&"landmark_manager") as LandmarkManager
+			for landmark: StringName in MissionManager.load_mission(id).landmarks:
+				manager.require(landmark, true)
+			await _frames(3)
 			var lines: Array[String] = MissionLint.check_world(id, _world)
+			for landmark: StringName in MissionManager.load_mission(id).landmarks:
+				manager.release(landmark)
 			assert_eq(lines.size(), 0, "\n          ".join(lines))
 
 
