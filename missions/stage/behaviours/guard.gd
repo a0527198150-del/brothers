@@ -108,9 +108,8 @@ func raise_alarm() -> void:
 	suspicion = 1.0
 	is_hidden = false
 	var choice: StringName = entry.params.get("choice", &"fight") as StringName
-	_suspect.mode = Suspect.Mode.FIGHT if choice == Suspect.CHOICE_FIGHT else Suspect.Mode.FLEE_FOOT
 	_suspect.choice = choice
-	_suspect.arrestable.force_state(ArrestableComponent.State.FLEEING)
+	stage.combat.set_mode(_suspect, Suspect.Mode.FIGHT if choice == Suspect.CHOICE_FIGHT else Suspect.Mode.FLEE_FOOT)
 
 
 ## The dog or the player found the hidden one. He stands up and stares at who found him.

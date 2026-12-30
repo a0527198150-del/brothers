@@ -4,7 +4,9 @@ extends Node
 ## points at: a person, a vehicle, a place; holding T clears), binoculars with B (zoom by wheel; marks work through
 ## them), the evidence camera with Z (viewfinder; left mouse / Enter takes the picture), the flashlight with L and a
 ## thrown can (weapon 1 = bare hands, left mouse) that draws guards away. Reports "marked" (RadioSystem), "spotted",
-## "photographed", "noise". Public functions do the same without keys (bot, tests, pad).
+## "photographed", "noise". Public functions do the same without keys (bot, tests, pad). When the combat area is there
+## (StageCombat), its PlayerGear has the keys, the lens and the torch; this class then only looks through its camera for
+## what the mission wants to know.
 
 signal photo_taken(ids: Array[StringName])
 signal view_changed()
@@ -69,6 +71,21 @@ func setup(owner_stage: MissionStage) -> void:
 	_light.shadow_enabled = false
 	_light.visible = false
 	add_child(_light)
+	if stage.combat.is_there():
+		stage.combat.gear.connect(&"view_changed", _on_gear_view)
+		stage.combat.gear.connect(&"photo_done", _on_gear_photo)
+
+
+## The officer took the binoculars or the camera up or down (PlayerGear.View has the same order as View).
+func _on_gear_view(mode: int) -> void:
+	view = mode as View
+	view_changed.emit()
+	if view != View.NONE:
+		stage.report(&"binoculars" if view == View.BINOCULARS else &"camera_up")
+
+
+func _on_gear_photo(_subjects: Array[StringName], _quality: int) -> void:
+	_judge_photo(get_eye())
 
 
 ## Everything off (a mission ended, a cut-scene starts).
@@ -85,11 +102,15 @@ func is_open() -> bool:
 
 ## B: binoculars before the eyes, or down.
 func toggle_binoculars() -> bool:
+	if stage.combat.is_there():
+		return bool(stage.combat.gear.call(&"toggle_binoculars"))
 	return _open_view(View.BINOCULARS, BINOCULARS_FOV)
 
 
 ## Z: the evidence camera up, or down.
 func toggle_camera() -> bool:
+	if stage.combat.is_there():
+		return bool(stage.combat.gear.call(&"toggle_camera"))
 	return _open_view(View.CAMERA, CAMERA_FOV)
 
 
@@ -112,6 +133,9 @@ func _open_view(wanted: View, start_fov: float) -> bool:
 
 func close_view() -> void:
 	if view == View.NONE:
+		return
+	if stage.combat.is_there():
+		stage.combat.gear.call(&"set_view", StageCombat.VIEW_NONE)
 		return
 	view = View.NONE
 	var player: PlayerController = stage.world.player
@@ -145,7 +169,7 @@ func _place_camera() -> void:
 
 ## The camera the officer looks through now.
 func get_eye() -> Camera3D:
-	if view != View.NONE:
+	if view != View.NONE and not stage.combat.is_there():
 		return _camera
 	var current: Camera3D = get_viewport().get_camera_3d()
 	return current if current != null else stage.world.player.camera
@@ -259,15 +283,21 @@ func take_photo() -> Array[StringName]:
 	if view != View.CAMERA or _photo_wait_s > 0.0:
 		return ids
 	_photo_wait_s = PHOTO_COOLDOWN_S
+	return _judge_photo(_camera)
+
+
+## What is in the picture of this lens, big enough and in sight.
+func _judge_photo(lens: Camera3D) -> Array[StringName]:
+	var ids: Array[StringName] = []
 	for node: Node3D in _photo_candidates():
 		var size: float = float(node.get_meta(&"size", 1.7))
 		var middle: Vector3 = node.global_position + (Vector3.UP * (1.0 if not node.has_meta(&"size") else 0.0))
-		var distance: float = _camera.global_position.distance_to(middle)
-		if distance > PHOTO_RANGE_M or not _camera.is_position_in_frustum(middle):
+		var distance: float = lens.global_position.distance_to(middle)
+		if distance > PHOTO_RANGE_M or not lens.is_position_in_frustum(middle):
 			continue
-		if size / maxf(distance, 0.1) / (2.0 * tan(deg_to_rad(fov) * 0.5)) < PHOTO_MIN_SIZE * 4.0:
+		if size / maxf(distance, 0.1) / (2.0 * tan(deg_to_rad(lens.fov) * 0.5)) < PHOTO_MIN_SIZE * 4.0:
 			continue
-		if _is_visible(_camera.global_position, middle, node):
+		if _is_visible(lens.global_position, middle, node):
 			ids.append(StringName(str(node.get_meta(&"cast_id", target_id(node)))))
 	for id: StringName in ids:
 		if not photos.has(id):
@@ -329,7 +359,7 @@ func toggle_flashlight() -> void:
 # --- Input and frame ------------------------------------------------------------------------------------------------------------------------
 
 func _unhandled_input(event: InputEvent) -> void:
-	if stage == null or stage.world == null or not stage.world.player.input_enabled or stage.world.driving:
+	if stage == null or stage.world == null or not stage.world.player.input_enabled or stage.world.driving or stage.combat.is_there():
 		return
 	if view != View.NONE and event is InputEventMouseButton and event.is_pressed():
 		match (event as InputEventMouseButton).button_index:
@@ -343,6 +373,10 @@ func _physics_process(delta: float) -> void:
 	_photo_wait_s = maxf(0.0, _photo_wait_s - delta)
 	_throw_wait_s = maxf(0.0, _throw_wait_s - delta)
 	if stage == null or stage.world == null:
+		return
+	if stage.combat.is_there():
+		fov = get_eye().fov
+		_update_spotting(delta)
 		return
 	var player: PlayerController = stage.world.player
 	if stage.world.driving or player.health.is_wounded or (view != View.NONE and player.mode != PlayerController.Mode.NORMAL):

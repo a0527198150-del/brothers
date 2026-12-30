@@ -92,6 +92,8 @@ func shots(_scene_id: StringName) -> Array[SceneShot]:
 
 
 func on_step(step_id: StringName) -> void:
+	if step_id in [&"guards", &"door"]:
+		stage.lend(&"old_binoculars")
 	if step_id == &"night":
 		TimeWeather.set_hour(maxf(TimeWeather.hour, 20.5))
 		stage.move_player(&"street")

@@ -63,6 +63,9 @@ func _on_arrested(suspect: Suspect, id: StringName) -> void:
 		return
 	var facts: Dictionary = _watched[id]
 	_watched.erase(id)
+	if stage.combat.is_there():
+		# CombatDirector gives the same lines (unhurt, by shout, shooting avoided).
+		return
 	if not bool(facts["harmed"]):
 		stage.score(UNHARMED, "STAGE_SCORE_UNHARMED")
 	if bool(facts["shouted"]) and not bool(facts["tackled"]) and not bool(facts["harmed"]) and not suspect.runner.blackboard.get_bool(&"tried_flee"):

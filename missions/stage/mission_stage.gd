@@ -46,6 +46,7 @@ var offers: MissionOffers = null
 var shortcuts: StageShortcuts = null
 var ways: StageWays = null
 var landmarks: StageLandmarks = null
+var combat: StageCombat = null
 var tools: PlayerTools = null
 var vehicles: StageVehicles = null
 var scoring: StageScoring = null
@@ -107,6 +108,7 @@ func bind_world(game_world: GameWorld) -> void:
 	people = world.people
 	ways = StageWays.new(world)
 	landmarks = StageLandmarks.new(get_tree())
+	combat = StageCombat.new(self)
 	vehicles = StageVehicles.new(self)
 	scoring = StageScoring.new(self)
 	chase = ChaseTracker.new(self)
@@ -326,11 +328,9 @@ func wake(id: StringName, how: StringName = &"react") -> void:
 	var guard: GuardBehaviour = behaviour(id) as GuardBehaviour
 	match how:
 		&"run":
-			suspect.mode = Suspect.Mode.FLEE_FOOT
-			suspect.arrestable.force_state(ArrestableComponent.State.FLEEING)
+			combat.set_mode(suspect, Suspect.Mode.FLEE_FOOT)
 		&"fight":
-			suspect.mode = Suspect.Mode.FIGHT
-			suspect.arrestable.force_state(ArrestableComponent.State.FLEEING)
+			combat.set_mode(suspect, Suspect.Mode.FIGHT)
 		&"surrender":
 			suspect.arrestable.force_state(ArrestableComponent.State.SURRENDERED)
 		_:
@@ -461,6 +461,8 @@ func move_group(where: Transform3D) -> void:
 ## Plain clothes for an undercover beat, or the uniform again (on = false). The mission's end brings the uniform back;
 ## a checkpoint keeps the clothes.
 func plain_clothes(on: bool = true) -> void:
+	if on != _in_plain_clothes:
+		combat.undercover(on)
 	_in_plain_clothes = on
 	var look: HumanLook = world.player.look
 	if on:
@@ -531,6 +533,22 @@ func swap_guards(a: StringName, a_new_post: StringName, b: StringName, b_new_pos
 		var guard: GuardBehaviour = behaviour(pair[0] as StringName) as GuardBehaviour
 		if guard != null and not is_resolved(pair[0] as StringName):
 			guard.take_post(place(pair[1] as StringName))
+
+
+## Lends the officer a tool or weapon before its rank, for this mission: lend(&"old_binoculars"). Call it in on_step(), so it
+## is there after a load too.
+func lend(item_id: StringName) -> void:
+	combat.lend(item_id)
+
+
+## Something loud (shot, thrown thing, broken door) from the combat area: the guards of the mission hear it.
+func on_combat_noise(at: Vector3, radius_m: float, _source: Node3D) -> void:
+	if story != null:
+		noise(at, radius_m)
+
+
+func on_combat_civilian_hit(_victim: Node3D) -> void:
+	scoring.civilians_hurt += 1
 
 
 ## A noise (dropped crate, thrown can): guards within radius_m go to look.
@@ -626,7 +644,7 @@ func is_player_lit() -> bool:
 
 
 func is_flashlight_on() -> bool:
-	return tools.flashlight_on
+	return tools.flashlight_on or (combat.is_there() and bool(combat.gear.get(&"torch_on")))
 
 
 func has_line_of_sight(from: Vector3, to: Vector3) -> bool:
@@ -1641,8 +1659,11 @@ func _on_event(event_id: StringName, subject_id: StringName) -> void:
 # --- The player is down (partE 2.4) ------------------------------------------------------------------------------------------------------------------------------
 
 func _on_player_down() -> void:
-	_down_left_s = Partner.revive_time_limit()
 	scoring.on_player_down()
+	if combat.is_there():
+		# Its own countdown, its own hospital.
+		return
+	_down_left_s = Partner.revive_time_limit()
 	hud.toast(tr("STAGE_PLAYER_DOWN"))
 
 

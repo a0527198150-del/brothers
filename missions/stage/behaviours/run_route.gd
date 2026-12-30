@@ -45,8 +45,7 @@ func start_running() -> void:
 	var suspect: Suspect = actor as Suspect
 	if suspect == null or not suspect.is_at_large():
 		return
-	suspect.mode = Suspect.Mode.FLEE_FOOT
-	suspect.arrestable.force_state(ArrestableComponent.State.FLEEING)
+	stage.combat.set_mode(suspect, Suspect.Mode.FLEE_FOOT)
 
 
 func end() -> void:

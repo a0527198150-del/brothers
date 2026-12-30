@@ -134,10 +134,12 @@ func _play(sound_id: StringName) -> void:
 
 
 func _on_view_changed() -> void:
-	binocular_mask.visible = stage.tools.view == PlayerTools.View.BINOCULARS
+	binocular_mask.visible = stage.tools.view == PlayerTools.View.BINOCULARS and not stage.combat.is_there()
 
 
 func _on_photo_taken(ids: Array[StringName]) -> void:
+	if stage.combat.is_there():
+		return
 	_flash_s = PHOTO_FLASH_S
 	_play(&"shutter")
 	_photo_text = tr("STAGE_PHOTO_GOOD" if not ids.is_empty() else "STAGE_PHOTO_NOTHING")
@@ -162,7 +164,7 @@ func _draw_canvas() -> void:
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	if camera == null:
 		return
-	match stage.tools.view:
+	match stage.tools.view if not stage.combat.is_there() else PlayerTools.View.NONE:
 		PlayerTools.View.BINOCULARS:
 			_draw_binoculars()
 		PlayerTools.View.CAMERA:
