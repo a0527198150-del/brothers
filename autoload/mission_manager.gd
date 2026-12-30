@@ -167,6 +167,8 @@ var last_result: Dictionary = {}
 
 var _runner: MissionStepRunner = null
 var _mission_cache: Dictionary = {}
+## MissionStage: func(who: StringName) -> bool, true = the escorted one is near the player.
+var escort_check: Callable = Callable()
 var _locations: Dictionary = {}
 var _player_ref: WeakRef = null
 var _player_position: Vector3 = Vector3.ZERO

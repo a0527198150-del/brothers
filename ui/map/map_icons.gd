@@ -18,7 +18,19 @@ const GARAGE_COLOR: Color = Color(0.5, 0.45, 0.38)
 const STAR_POINTS: int = 5
 const STAR_INNER: float = 0.45
 const LABEL_SIZE: int = 13
+const SHORTCUT_COLOR: Color = Color(0.16, 0.5, 0.3)
 const BALL_COLOR: Color = Color(0.93, 0.47, 0.13)
+
+
+## A passage: a green disc with an arrow up and an arrow down.
+static func draw_shortcut(ci: CanvasItem, at: Vector2, r: float) -> void:
+	ci.draw_circle(at, r * 0.86, OUTLINE)
+	ci.draw_circle(at, r * 0.86 - 1.5, SHORTCUT_COLOR)
+	for side: float in [-1.0, 1.0]:
+		var x: float = side * r * 0.3
+		var tip: Vector2 = at + Vector2(x, -side * r * 0.55)
+		ci.draw_line(at + Vector2(x, side * r * 0.45), tip, Color.WHITE, maxf(1.5, r * 0.16))
+		ci.draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-r * 0.24, side * r * 0.32), tip + Vector2(r * 0.24, side * r * 0.32)]), Color.WHITE)
 
 
 ## Draws the icon of a MapMarkers [param kind] at [param at] with radius [param r]; [param label] is the
@@ -55,6 +67,8 @@ static func draw_marker(ci: CanvasItem, kind: StringName, at: Vector2, r: float,
 			draw_badge(ci, at, r, GARAGE_COLOR, label, font)
 		MapMarkers.KIND_WAYPOINT:
 			draw_waypoint(ci, at, r)
+		MapMarkers.KIND_SHORTCUT:
+			draw_shortcut(ci, at, r)
 		_:
 			ci.draw_circle(at, r, OUTLINE)
 			ci.draw_circle(at, r - 2.0, SILVER)

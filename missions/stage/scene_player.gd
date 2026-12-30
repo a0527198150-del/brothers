@@ -19,6 +19,7 @@ const MIN_SHOT_S: float = 0.35
 const TITLE_SIZE: int = 64
 const SUBTITLE_SIZE: int = 30
 const EASE: float = 0.5
+const BLINK_S: float = 0.22
 const CAMERA_SHADER: String = "res://shaders/stage_camera_view.gdshader"
 const CAMERA_LABEL_SIZE: int = 26
 const CAMERA_LABEL_MARGIN: float = 34.0
@@ -43,6 +44,7 @@ var _subtitle: Label = null
 var _hint: Label = null
 ## The look of a street camera over the picture, and its name.
 var _camera_look: ColorRect = null
+var _blink: ColorRect = null
 var _camera_label: Label = null
 ## HUD layers hidden while the scene plays.
 var _hidden: Array[CanvasLayer] = []
@@ -104,6 +106,27 @@ func _make_label(font_size: int, font: StringName, color: Color, at: float) -> L
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_layer.add_child(label)
 	return label
+
+
+## A short black (shortcuts, doors into another place): dark, action(), light again. The player stands still.
+func blink(action: Callable) -> void:
+	if _blink == null:
+		var layer: CanvasLayer = CanvasLayer.new()
+		layer.name = "Blink"
+		layer.layer = LAYER
+		add_child(layer)
+		_blink = ColorRect.new()
+		_blink.color = Color(0.0, 0.0, 0.0, 0.0)
+		_blink.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_blink.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(_blink)
+	stage.lock_input(&"blink", true)
+	var tween: Tween = create_tween()
+	tween.tween_property(_blink, ^"color:a", 1.0, BLINK_S)
+	tween.tween_callback(action)
+	tween.tween_interval(BLINK_S * 0.5)
+	tween.tween_callback(stage.lock_input.bind(&"blink", false))
+	tween.tween_property(_blink, ^"color:a", 0.0, BLINK_S)
 
 
 func is_playing() -> bool:

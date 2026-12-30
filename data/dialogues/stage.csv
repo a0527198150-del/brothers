@@ -21,3 +21,13 @@ m12_early,1,rafi,DLG_M12_EARLY_1
 m12_guide,1,dispatch,DLG_M12_GUIDE_1
 m12_weak,1,rafi,DLG_M12_WEAK_1
 m12_weak,2,rafi,DLG_M12_WEAK_2
+m13_answer_here,1,noam,DLG_M13_ANSWER_HERE_1
+m13_answer_bikes,1,noam,DLG_M13_ANSWER_BIKES_1
+m13_answer_father,1,noam,DLG_M13_ANSWER_FATHER_1
+m13_way,1,noam,DLG_M13_WAY_1
+m13_way,2,noam,DLG_M13_WAY_2
+m13_court,1,noam,DLG_M13_COURT_1
+m13_warn,1,noam,DLG_M13_WARN_1
+m13_seen,1,noam,DLG_M13_SEEN_1
+m13_bikes,1,noam,DLG_M13_BIKES_1
+m13_later,1,gavriel,DLG_M13_LATER_1

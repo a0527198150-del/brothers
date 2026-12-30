@@ -534,6 +534,17 @@ func search(id: StringName) -> void:
 		await press_at(suspect.global_position)
 
 
+## Goes through a passage of Noam's alley map from the end that is nearer.
+func take_shortcut(id: StringName) -> void:
+	var here: Vector3 = player.global_position
+	var from_a: Transform3D = stage.shortcuts.get_end(id, 0)
+	var from_b: Transform3D = stage.shortcuts.get_end(id, 1)
+	var near: Transform3D = from_a if from_a.origin.distance_to(here) <= from_b.origin.distance_to(here) else from_b
+	await walk_to(near.origin + near.basis * Vector3.FORWARD * 1.0, 0.9)
+	await press_at(near.origin)
+	await wait(1.0)
+
+
 func _interactable_of(id: StringName, node: Node3D) -> Interactable:
 	if node != null:
 		for child: String in ["Use", "Talk"]:
@@ -746,7 +757,21 @@ func mark(id: StringName) -> void:
 
 ## Looks at a spot target until it counts.
 func spot(id: StringName) -> void:
+	await _get_in_sight(id)
 	await _aim_and(id, &"binoculars", func() -> void: await wait(1.3))
+
+
+## Behind a corner nothing can be marked, spotted or photographed: he goes nearer until he sees it.
+func _get_in_sight(id: StringName) -> void:
+	var index: int = _step_index
+	for i: int in 4:
+		var node: Node3D = stage.actor(id)
+		if node == null or step_over(index) or stage.tools.can_see(player.global_position + Vector3.UP * 1.7, node):
+			return
+		var distance: float = _flat(node.global_position)
+		if distance < 3.0:
+			return
+		await walk_to(node.global_position, distance * 0.6)
 
 
 ## Photographs a cast target with Z.
@@ -754,6 +779,7 @@ func photo(id: StringName) -> void:
 	var node: Node3D = stage.actor(id)
 	if node != null and _flat(node.global_position) > 14.0:
 		await walk_to(node.global_position, 7.0)
+	await _get_in_sight(id)
 	await _aim_and(id, &"evidence_camera", func() -> void:
 		Input.action_press(&"fire")
 		await frames(2)

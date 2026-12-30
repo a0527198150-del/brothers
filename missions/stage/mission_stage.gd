@@ -31,6 +31,8 @@ const LEFTOVER_S: float = 90.0
 const OPEN_WORLD_FLAG: StringName = &"unlock_open_world"
 const LANDMARKS_GROUP: StringName = &"landmark_manager"
 const STATE_GONE: StringName = &"gone"
+const WITH_ME_M: float = 18.0
+const ESCORT_NEAR_M: float = 9.0
 const PLAIN_SHIRT: Color = Color(0.86, 0.85, 0.8)
 const PLAIN_PANTS: Color = Color(0.21, 0.27, 0.38)
 const PLAIN_JACKET: Color = Color(0.33, 0.27, 0.2)
@@ -42,6 +44,7 @@ var story: MissionScript = null
 var data: MissionData = null
 var people: WorldPeople = null
 var offers: MissionOffers = null
+var shortcuts: StageShortcuts = null
 var tools: PlayerTools = null
 var vehicles: StageVehicles = null
 var scoring: StageScoring = null
@@ -116,12 +119,17 @@ func bind_world(game_world: GameWorld) -> void:
 	world.hud_root.add_child(hud)
 	hud.setup(self)
 	_register_world_points()
+	shortcuts = StageShortcuts.new()
+	shortcuts.name = "Shortcuts"
+	add_child(shortcuts)
+	shortcuts.setup(self)
 	offers = MissionOffers.new()
 	offers.name = "MissionOffers"
 	add_child(offers)
 	offers.setup(self)
 	_load_marked()
 	MissionManager.stage_state_provider = capture_state
+	MissionManager.escort_check = _is_escort_near
 	MissionManager.mission_started.connect(_on_mission_started)
 	MissionManager.step_started.connect(_on_step_started)
 	MissionManager.step_completed.connect(_on_step_completed)
@@ -429,6 +437,18 @@ func move_player(at_place: StringName) -> void:
 	bring_partners(where.origin)
 
 
+## Moves the player and everybody who walks with him (partners, an escort) to a place at once: behind a black picture.
+func move_group(where: Transform3D) -> void:
+	var from: Vector3 = world.get_player_position()
+	_place_player(where)
+	var side: float = 1.0
+	for id: StringName in _behaviours.keys():
+		if _behaviours[id] is FollowBehaviour and not _behaviours[id].is_done and _behaviours[id].distance_to(from) <= WITH_ME_M:
+			_place_node(_actors[id], Transform3D(where.basis, where.origin + where.basis * Vector3(0.9 * side, 0.0, 0.5)))
+			side = -side
+	bring_partners(where.origin)
+
+
 ## Plain clothes for an undercover beat, or the uniform again (on = false). The mission's end brings the uniform back;
 ## a checkpoint keeps the clothes.
 func plain_clothes(on: bool = true) -> void:
@@ -619,6 +639,11 @@ func is_flashlight_on() -> bool:
 func has_line_of_sight(from: Vector3, to: Vector3) -> bool:
 	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, to, SIGHT_MASK)
 	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
+func _is_escort_near(who: StringName) -> bool:
+	var node: Node3D = actor(who)
+	return node == null or node.global_position.distance_to(world.get_player_position()) <= ESCORT_NEAR_M
 
 
 ## A point about 10 m away in a direction that is open to walk to.
@@ -1174,6 +1199,8 @@ func _spawn(entry: CastEntry) -> Node3D:
 	if node == null:
 		return null
 	_actors[entry.id] = node
+	if entry.kind == CastEntry.SHORTCUT:
+		shortcuts.hold(entry.id, true)
 	if entry.kind == CastEntry.ZONE:
 		MapMarkers.set_circle(entry.id, node.global_position, float(entry.params["radius"]))
 	var short_name: StringName = entry.behaviour if entry.behaviour != &"" else StageBuilder.default_behaviour(entry)
@@ -1187,6 +1214,8 @@ func _spawn(entry: CastEntry) -> Node3D:
 
 func _entry_transform(entry: CastEntry) -> Transform3D:
 	var at: Transform3D = Transform3D.IDENTITY
+	if entry.kind == CastEntry.SHORTCUT:
+		return shortcuts.get_end(entry.id, 0)
 	if entry.place == &"":
 		at = world.player.global_transform
 		at.origin += Basis(Vector3.UP, world.player.get_view_yaw()) * Vector3(1.2, 0.0, 1.6)
@@ -1371,6 +1400,8 @@ func _despawn(id: StringName) -> void:
 		return
 	if entries.has(id) and entries[id].kind == CastEntry.ZONE:
 		MapMarkers.clear_circle(id)
+	if entries.has(id) and entries[id].kind == CastEntry.SHORTCUT:
+		shortcuts.hold(id, false)
 	vehicles.ended(id)
 	scoring.unwatch(id)
 	if is_instance_valid(node):

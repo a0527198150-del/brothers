@@ -224,7 +224,7 @@ func _think(delta: float) -> void:
 		_facing_yaw = atan2(-_velocity_wish.x, -_velocity_wish.z)
 	if global_position.distance_to(_last_pos) < speed * delta * 0.25:
 		_stuck_s += delta
-		if _stuck_s > STUCK_HELP_S and not _is_seen():
+		if _stuck_s > STUCK_HELP_S and not is_seen():
 			# A corner he can't get round while nobody looks: go on from the next point.
 			global_position = goal + Vector3.UP * 0.1
 			_stuck_s = 0.0
@@ -258,7 +258,7 @@ func _distance_to_player() -> float:
 
 
 ## True when the camera may see him now.
-func _is_seen() -> bool:
+func is_seen() -> bool:
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	return camera != null and camera.global_position.distance_to(global_position) < FAR_M \
 			and camera.is_position_in_frustum(global_position + Vector3.UP)

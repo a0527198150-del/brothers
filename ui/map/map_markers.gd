@@ -38,8 +38,10 @@ const KIND_STATION: StringName = &"station"
 const KIND_HOSPITAL: StringName = &"hospital"
 const KIND_GARAGE: StringName = &"garage"
 const KIND_WAYPOINT: StringName = &"waypoint"
+## An end of a passage through a block (Noam's alley map).
+const KIND_SHORTCUT: StringName = &"shortcut"
 const KNOWN_KINDS: Array[StringName] = [KIND_PARTNER, KIND_STORY, KIND_SIDE, KIND_DISPATCH, KIND_SPY, KIND_UNIT, KIND_MARK,
-		KIND_CAMERA, KIND_CAMERA_BROKEN, KIND_CAMERA_FREE, KIND_STATION, KIND_HOSPITAL, KIND_GARAGE, KIND_WAYPOINT]
+		KIND_CAMERA, KIND_CAMERA_BROKEN, KIND_CAMERA_FREE, KIND_STATION, KIND_HOSPITAL, KIND_GARAGE, KIND_WAYPOINT, KIND_SHORTCUT]
 ## Id of the one waypoint marker.
 const WAYPOINT_ID: StringName = &"waypoint"
 

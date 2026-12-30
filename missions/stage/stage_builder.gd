@@ -89,7 +89,7 @@ static func build(entry: CastEntry) -> Node3D:
 	if entry.params.has("label"):
 		root.add_child(_label(str(entry.params["label"]), entry))
 	if entry.params.has("color") and entry.kind in [CastEntry.PROP, CastEntry.ITEM]:
-		_tint(root, entry.params["color"] as Color)
+		tint(root, entry.params["color"] as Color)
 	return root
 
 
@@ -288,7 +288,8 @@ static func _scale(root: Node3D, factor: Vector3) -> void:
 			collision.position *= factor
 
 
-static func _tint(root: Node3D, color: Color) -> void:
+## Colours a small model.
+static func tint(root: Node3D, color: Color) -> void:
 	for child: Node in root.get_children():
 		var mesh: MeshInstance3D = child as MeshInstance3D
 		if mesh != null:

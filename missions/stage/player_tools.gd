@@ -235,6 +235,11 @@ func _candidates() -> Array[Node3D]:
 	return list
 
 
+## True when nothing stands between a point and a cast member or a thing.
+func can_see(from: Vector3, node: Node3D) -> bool:
+	return _is_visible(from, node.global_position + (Vector3.UP * 1.1 if not node.has_meta(&"size") else Vector3.ZERO), node)
+
+
 func _is_visible(from: Vector3, to: Vector3, target: Node3D) -> bool:
 	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, to, Constants.PHYSICS_LAYER_WORLD)
 	query.exclude = [stage.world.player.get_rid()]
@@ -242,7 +247,7 @@ func _is_visible(from: Vector3, to: Vector3, target: Node3D) -> bool:
 	if hit.is_empty():
 		return true
 	# A point on its own body or right at it counts as seen.
-	return hit["collider"] == target or (hit["position"] as Vector3).distance_to(to) < 0.9
+	return hit["collider"] == target or (hit["position"] as Vector3).distance_to(to) < maxf(0.9, float(target.get_meta(&"size", 0.0)) * 0.6)
 
 
 # --- Z: evidence photos ------------------------------------------------------------------------------------------------------------

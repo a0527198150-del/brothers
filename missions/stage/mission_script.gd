@@ -224,6 +224,11 @@ static func climb(entry_id: StringName, path: Array[StringName]) -> CastEntry:
 	return CastEntry.create(entry_id, CastEntry.CLIMB, path[0], &"").with({"path": path})
 
 
+## Opens a passage of Noam's alley map (data/world/shortcuts.json) during these steps.
+static func shortcut(shortcut_id: StringName) -> CastEntry:
+	return CastEntry.create(shortcut_id, CastEntry.SHORTCUT, &"", &"")
+
+
 ## A thing that blocks: a locked door, a barrier. Opens with stage.open_barrier(entry_id).
 static func barrier(entry_id: StringName, place: StringName, size: Vector3) -> CastEntry:
 	return CastEntry.create(entry_id, CastEntry.BARRIER, place, &"").with({"size": size})
