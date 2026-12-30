@@ -2,8 +2,8 @@
 .godot/
 
 # Build output and delivery zips (never committed)
-build/
-dist/
+/build/
+/dist/
 /android/
 
 # Temporary files (save files are written as .tmp and then renamed)
