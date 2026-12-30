@@ -51,6 +51,7 @@ const PAINTS: Dictionary[StringName, Array] = {
 	&"tank_white": [Color(0.62, 0.62, 0.6), 0.55, 0.15, 0.95],
 	&"gondola": [Color(0.17, 0.17, 0.18), 0.8, 0.2, 1.0],
 	&"coal": [Color(0.022, 0.022, 0.024), 0.95, 0.0, 0.5],
+	&"roof_grass": [Color(0.075, 0.115, 0.03), 1.0, 0.0, 0.7],
 	&"gravel": [Color(0.3, 0.28, 0.26), 1.0, 0.0, 0.6],
 	&"wagon_deck": [Color(0.23, 0.17, 0.11), 0.95, 0.0, 0.9],
 	&"wagon_roof": [Color(0.26, 0.25, 0.24), 0.8, 0.3, 0.95],

@@ -346,6 +346,12 @@ func _hood(kit: SpecialMeshKit, body: StaticBody3D, a: float, b: float) -> void:
 			kit.add_box(&"concrete_dark", Vector3(0.16, top - low, 0.5), flat * _at(side * (WALL_X + 0.44), (top + low) * 0.5))
 		kit.add_box(&"concrete_dark", Vector3(0.6, 0.22, l), m * _at(side * (WALL_X + 0.2), ROOF_IN + 0.6))
 	kit.add_box(&"concrete", Vector3(WALL_X * 2.0 + 0.5, 0.3, l), m * _at(0.0, ROOF_IN + 0.35))
+	# It lies in the green strip by the river: grass on the roof, a vent now and then.
+	kit.add_box(&"roof_grass", Vector3(WALL_X * 2.0 - 0.2, 0.12, l), m * _at(0.0, ROOF_IN + 0.52))
+	if int(floorf(a / 18.0)) != int(floorf(b / 18.0)):
+		kit.add_box(&"concrete", Vector3(1.9, 0.9, 1.9), m * _at(0.0, ROOF_IN + 0.95))
+		kit.add_box(&"steel_dark", Vector3(1.92, 0.3, 1.5), m * _at(0.0, ROOF_IN + 1.1))
+		kit.add_box(&"steel", Vector3(2.1, 0.1, 2.1), m * _at(0.0, ROOF_IN + 1.44))
 	if part_at(a - 1.0) != Part.RAMP:
 		# The mouth: thick frame with a warning stripe and the line's red disc.
 		var w: float = WALL_X + 0.75
