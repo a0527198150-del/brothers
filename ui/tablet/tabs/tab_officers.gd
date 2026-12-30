@@ -8,7 +8,8 @@ const PAGE_ROSTER: StringName = &"roster"
 const PAGE_ACADEMY: StringName = &"academy"
 const PAGE_UNITS: StringName = &"units"
 const PAGE_PARTNERS: StringName = &"partners"
-const PAGES: Array[StringName] = [PAGE_ROSTER, PAGE_ACADEMY, PAGE_UNITS, PAGE_PARTNERS]
+const PAGE_CALLS: StringName = &"calls"
+const PAGES: Array[StringName] = [PAGE_ROSTER, PAGE_ACADEMY, PAGE_UNITS, PAGE_CALLS, PAGE_PARTNERS]
 const LIST_WIDTH: float = 330.0
 const SKILL_BAR_WIDTH: float = 150.0
 const HISTORY_LINES: int = 6
@@ -20,6 +21,7 @@ var selected_unit: StringName = &""
 var new_crew: Array[int] = []
 var new_kind: StringName = OfficerConfig.KIND_PATROL
 var portrait: OfficerPortrait = null
+var calls_board: CallsBoard = null
 var _force: OfficerForce = null
 var _focus_name: String = ""
 var _stamp: String = ""
@@ -38,6 +40,8 @@ func refresh() -> void:
 			_build_academy()
 		PAGE_UNITS:
 			_build_units()
+		PAGE_CALLS:
+			_build_calls()
 		PAGE_PARTNERS:
 			_build_partners()
 		_:
@@ -61,11 +65,13 @@ func _exit_tree() -> void:
 
 ## Changes when something the page shows changed (rebuilding only then keeps the focus calm).
 func _make_stamp() -> String:
+	if page == PAGE_CALLS:
+		return calls_board.get_stamp() if calls_board != null else ""
 	var parts: PackedStringArray = PackedStringArray([String(page), str(RankSystem.rank), str(EconomySystem.station_funds), str(TimeWeather.day)])
 	for o: Officer in _force.officers:
 		parts.append("%d%s%d%d%d%d" % [o.id, o.status, o.rank, roundi(float(o.mood) / 5.0), roundi(o.energy / 5.0), o.get_skill_sum()])
 	for u: PoliceUnit in _force.units:
-		parts.append("%s%s%s%d%d" % [u.id, u.state, u.vehicle, u.home_district, u.officer_ids.size()])
+		parts.append("%s%s%s%d%d" % [u.id, u.state, u.vehicle, u.home_district, u.officer_ids.size() * 10 + u.kit.size()])
 	return "|".join(parts)
 
 
@@ -355,8 +361,30 @@ func _add_unit(parent: Control, unit: PoliceUnit) -> void:
 		_cycle_vehicle(unit))
 	_action(row, "Rest_" + String(unit.id), tr("OFF_REST"), OfficerForce.BLOCK_BUSY if unit.resting else &"", func() -> void: _force.rest_unit(unit))
 	_action(row, "Show_" + String(unit.id), tr("OFF_SHOW_ON_MAP"), &"", func() -> void: map_point_requested.emit(unit.position))
+	_add_kit(column, unit)
 	if unit.kind != OfficerConfig.KIND_AIR:
 		_action(row, "Close_" + String(unit.id), tr("OFF_CLOSE_UNIT"), &"", func() -> void: _force.disband_unit(unit))
+
+
+## What the car carries: a button per piece of the station's equipment, lit when it is in the car.
+func _add_kit(parent: Control, unit: PoliceUnit) -> void:
+	var items: Array[StringName] = _force.get_kit_items()
+	if items.is_empty() or unit.kind == OfficerConfig.KIND_AIR:
+		return
+	var row: HFlowContainer = HFlowContainer.new()
+	row.add_theme_constant_override(&"h_separation", 6)
+	parent.add_child(row)
+	TabletKit.add_text(row, tr("OFF_KIT").format({"n": TabletText.number_ltr(unit.kit.size()), "max": TabletText.number_ltr(_force.cfg.kit_slots)}), TabletKit.TINY_SIZE, TabletKit.SILVER)
+	for item: StringName in items:
+		var data: ShopItemData = EconomySystem.get_item(item)
+		var chip: Button = TabletKit.add_button(row, tr(data.name_key) if data != null else String(item), TabletKit.TINY_SIZE)
+		_named(chip, "Kit_%s_%s" % [unit.id, item])
+		chip.toggle_mode = true
+		chip.button_pressed = unit.kit.has(item)
+		chip.pressed.connect(func() -> void:
+			if not _force.toggle_kit(unit, item):
+				notice_requested.emit(tr("OFF_KIT_FULL"))
+			refresh())
 
 
 func _next_district(now: int) -> int:
@@ -429,6 +457,19 @@ func _build_new_unit(parent: Control) -> void:
 			_force.assign_district(unit.id, _force.get_default_district())
 			notice_requested.emit(tr("OFF_UNIT_READY").format({"unit": unit.get_call_sign()}))
 		refresh())
+
+
+# --- Calls -------------------------------------------------------------------------------------------------------------------
+
+func _build_calls() -> void:
+	var giving: int = calls_board.giving_id if is_instance_valid(calls_board) else -1
+	calls_board = CallsBoard.new()
+	calls_board.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	calls_board.giving_id = giving
+	TabletKit.add_scroll_column(self, 0).add_child(calls_board)
+	calls_board.setup(get_tree().get_first_node_in_group(DispatchDirector.GROUP) as DispatchDirector if is_inside_tree() else null,
+			func(text: String) -> void: notice_requested.emit(text), func(at: Vector3) -> void: map_point_requested.emit(at))
+	calls_board.changed.connect(func() -> void: _stamp = _make_stamp())
 
 
 # --- Partners ----------------------------------------------------------------------------------------------------------------

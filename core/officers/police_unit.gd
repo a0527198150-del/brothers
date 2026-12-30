@@ -40,6 +40,8 @@ var prisoners: int = 0
 var hold_fire: bool = false
 ## Repair stages of the car (0 fine). 10% of the price each.
 var damage: int = 0
+## Station equipment in the car (item ids of OfficerConfig.kit_effects).
+var kit: Array[StringName] = []
 var arrests: int = 0
 ## Set while the unit can't move (slid into a pole): real seconds.
 var stuck_s: float = 0.0
@@ -82,8 +84,17 @@ func get_free_seats() -> int:
 	return maxi(seats - prisoners, 0)
 
 
+## Sum of [param effect] of what it carries (&"safety", &"arrest", &"evidence", &"search").
+func get_kit_bonus(effect: StringName) -> float:
+	var sum: float = 0.0
+	for item: StringName in kit:
+		sum += float((OfficerConfig.shared().kit_effects.get(item, {}) as Dictionary).get(effect, 0.0))
+	return sum
+
+
 func get_state() -> Dictionary:
 	return {
+		"kit": kit.map(func(item: StringName) -> String: return String(item)),
 		"id": String(id), "kind": String(kind), "number": number, "officers": officer_ids.duplicate(), "vehicle": String(vehicle),
 		"home": home_district, "state": String(state), "at": [position.x, position.y, position.z], "heading": heading,
 		"shift": shift_hours, "asked": asked_rest, "resting": resting, "task": task.get_state() if task != null else {},
@@ -100,6 +111,9 @@ static func from_state(data: Dictionary) -> PoliceUnit:
 		unit.officer_ids.append(int(item))
 	unit.vehicle = StringName(str(data.get("vehicle", OfficerConfig.VEHICLE_LOANER)))
 	unit.home_district = int(data.get("home", NO_DISTRICT))
+	for item: Variant in data.get("kit", []) as Array:
+		if OfficerConfig.shared().kit_effects.has(StringName(str(item))):
+			unit.kit.append(StringName(str(item)))
 	unit.state = StringName(str(data.get("state", "station")))
 	if not STATES.has(unit.state):
 		unit.state = STATE_STATION

@@ -574,6 +574,11 @@ func get_call_to_give() -> DispatchCall:
 	return best
 
 
+## Units that can take [param dispatch_call] now, the nearest first (tablet).
+func get_units_for(dispatch_call: DispatchCall) -> Array[PoliceUnit]:
+	return _free_units(dispatch_call.position, dispatch_call)
+
+
 ## The nearest free unit takes [param dispatch_call] ("who takes it?"). False when nobody is free.
 func give_to_nearest(dispatch_call: DispatchCall) -> bool:
 	if dispatch_call == null:
@@ -747,6 +752,7 @@ func _unstage_unit_job(job: UnitJob) -> void:
 ## An armed or violent call may cost an officer some days, more often a weak or careless one.
 func _maybe_wound(job: UnitJob, unit: PoliceUnit) -> void:
 	var danger: float = 0.5 if job.dispatch_call.armed else (0.15 if job.dispatch_call.type.is_crime else 0.0)
+	danger *= 1.0 - minf(unit.get_kit_bonus(&"safety"), 0.6)
 	for officer: Officer in office.force.get_crew(unit):
 		var chance: float = UnitOutcomes.wound_chance(danger, officer.get_skill(OfficerConfig.FITNESS), officer.get_skill(OfficerConfig.DISCIPLINE))
 		if office.sim.rng.randf() < chance:

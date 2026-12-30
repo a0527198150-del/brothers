@@ -28,6 +28,7 @@ func refresh() -> void:
 	view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	add_child(view)
 	view.setup(context.painter, context.map_settings, context.probe)
+	UnitOrdersPanel.attach(self, view)
 	view.waypoint_set.connect(func(_p: Vector3) -> void:
 		notice_requested.emit(tr("MAP_WAYPOINT_SET"))
 		_update_buttons())

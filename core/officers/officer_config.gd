@@ -176,6 +176,15 @@ const VEHICLE_LOANER: StringName = &"loaner_cruiser"
 	&"left_alone": -5, &"civilian_hit": -4, &"hurt_surrendered": -8, &"ignored_help": -3,
 }
 @export var trust_tiers: Array[int] = [0, 30, 60, 85]
+## Station equipment a unit can carry (kit_slots pieces at most; the station must own the item) and what it does:
+## safety = share of the danger it takes away, arrest / evidence = added to the chance of such jobs, search = share of the
+## search time it saves. [proposal]
+@export var kit_slots: int = 3
+@export var kit_effects: Dictionary = {
+	&"taser": {&"arrest": 0.05}, &"rubber_rifle": {&"arrest": 0.04, &"safety": 0.05}, &"shotgun": {&"arrest": 0.04, &"safety": 0.05},
+	&"vest_2": {&"safety": 0.2}, &"vest_3_helmet": {&"safety": 0.4}, &"riot_shield": {&"safety": 0.15, &"arrest": 0.02},
+	&"battering_ram": {&"search": 0.25}, &"forensic_kit_basic": {&"evidence": 0.05}, &"forensic_kit_advanced": {&"evidence": 0.1},
+}
 
 
 static var _shared: OfficerConfig = null

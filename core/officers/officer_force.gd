@@ -745,6 +745,29 @@ func set_vehicle(unit: PoliceUnit, vehicle: StringName) -> bool:
 	return true
 
 
+## Station equipment the units can take (owned items that do something for them).
+func get_kit_items() -> Array[StringName]:
+	var out: Array[StringName] = []
+	for item: Variant in cfg.kit_effects.keys():
+		if EconomySystem.owns(item as StringName):
+			out.append(item as StringName)
+	return out
+
+
+## Puts [param item] into the unit's car or takes it out. False: not owned, or the car is full.
+func toggle_kit(unit: PoliceUnit, item: StringName) -> bool:
+	if unit == null:
+		return false
+	if unit.kit.has(item):
+		unit.kit.erase(item)
+	elif not cfg.kit_effects.has(item) or not EconomySystem.owns(item) or unit.kit.size() >= cfg.kit_slots:
+		return false
+	else:
+		unit.kit.append(item)
+	units_changed.emit()
+	return true
+
+
 ## Posts a unit in a district (-1 = reserve at the station). It patrols there by itself, answers its calls and lowers
 ## the crime meter day by day (CrimeSystem.add_patrol_unit).
 func assign_district(unit_id: StringName, district: int) -> bool:

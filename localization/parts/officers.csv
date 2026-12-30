@@ -845,3 +845,37 @@ RADIO_ACK_COLD_RAFI,קיבלתי.
 RADIO_ACK_COLD_MEIR,שמעתי.
 OFF_SITE_TEST,מחסן {n}
 OFF_SQ_NEED_YOU,"{player}, כאן {unit}. לא מצליחים להיכנס ל{site}. צריך אותך כאן."
+OFF_KIT,ציוד בניידת {n}/{max}:
+OFF_KIT_FULL,אין עוד מקום בניידת. צריך להוציא משהו קודם.
+OFF_PAGE_CALLS,קריאות
+OFF_MAP_UNITS,היחידות שלי
+OFF_MAP_NO_UNITS,אין יחידות בשטח
+OFF_MAP_CHOOSE,לבחור מה לעשות
+OFF_MAP_TAP,{what}: ללחוץ על המקום במפה
+OFF_MAP_WITH_YOU,איתך
+OFF_MAP_SENT,{unit}: {what} – נשלח בקשר
+OFF_MAP_NOT_SENT,{unit}: הפקודה לא עברה
+OFF_CALLS_CLOSED,המוקד עוד לא פועל
+OFF_CALLS_OPEN,קריאות פתוחות {n}/{max}
+OFF_CALLS_NONE,אין קריאות פתוחות. שלום יקרא לך.
+OFF_CALLS_LAST,קריאות אחרונות
+OFF_CALLS_NO_HISTORY,עוד לא היו קריאות
+OFF_CALLS_TAKE,אני לוקח
+OFF_CALLS_GIVE,לתת ליחידה
+OFF_CALLS_NO_UNITS,אין יחידה פנויה לקריאה הזאת
+OFF_CALLS_CHANCE_0,לא בטוח שיצליחו
+OFF_CALLS_CHANCE_1,סיכוי טוב
+OFF_CALLS_CHANCE_2,סיכוי גבוה
+OFF_CALLS_STATE_OFFERED,מחכה לתשובה שלך
+OFF_CALLS_STATE_WAITING,"מחכה ליחידה, עוד {time}"
+OFF_CALLS_STATE_UNIT,אצל {unit}
+OFF_CALLS_STATE_YOURS,אצלך
+OFF_CALLS_END_GOOD,טופלה
+OFF_CALLS_END_BAD,לא הצליח
+OFF_CALLS_END_CANCELLED,בוטלה
+OFF_CALLS_TAKEN,הקריאה שלך. יש סימן במפה.
+OFF_CALLS_GIVEN,הקריאה עברה אל {unit}
+OFF_CALLS_CANT,אי אפשר כרגע
+TABLET_CALL_STATE_WAITING,מחכה ליחידה
+TABLET_CALL_STATE_UNIT,אצל יחידה
+TABLET_CALL_END_FAILED,נסגרה בלי תוצאה

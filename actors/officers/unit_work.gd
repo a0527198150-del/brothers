@@ -259,7 +259,7 @@ func _step_timed(unit: PoliceUnit, agent: UnitAgent, task: UnitTask, _delta: flo
 
 func _room_time(unit: PoliceUnit) -> float:
 	var skill: int = sim.force.get_unit_skill(unit, OfficerConfig.INVESTIGATION)
-	return ROOM_S * (1.3 - 0.06 * float(skill)) * (0.6 if unit.kind == OfficerConfig.KIND_K9 else 1.0)
+	return ROOM_S * (1.3 - 0.06 * float(skill)) * (0.6 if unit.kind == OfficerConfig.KIND_K9 else 1.0) * (1.0 - unit.get_kit_bonus(&"search"))
 
 
 ## "Room clear", room after room; a man who hides near the building is found, and a sharp crew finds evidence.
@@ -894,9 +894,10 @@ func _chance(unit: PoliceUnit, skill: StringName, difficulty: float) -> float:
 	var crew: Array[Officer] = sim.force.get_crew(unit)
 	if crew.is_empty():
 		return 0.0
-	return UnitOutcomes.success_chance(sim.force.get_unit_skill(unit, skill), sim.force.get_unit_skill(unit, OfficerConfig.DISCIPLINE),
+	var kit: float = unit.get_kit_bonus(&"evidence" if skill == OfficerConfig.INVESTIGATION else &"arrest")
+	return minf(kit + UnitOutcomes.success_chance(sim.force.get_unit_skill(unit, skill), sim.force.get_unit_skill(unit, OfficerConfig.DISCIPLINE),
 			crew[0].rank, crew.size(), UnitOutcomes.crew_mood(crew), UnitOutcomes.crew_energy(crew),
-			difficulty * UnitOutcomes.DIFFICULTY_STEP)
+			difficulty * UnitOutcomes.DIFFICULTY_STEP), UnitOutcomes.JOB_MAX)
 
 
 func get_chance(unit: PoliceUnit, skill: StringName, difficulty: float) -> float:
