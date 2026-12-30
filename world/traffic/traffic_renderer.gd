@@ -7,8 +7,9 @@ const START_CAPACITY: int = 8
 const BEAM_SIZE: Vector2 = Vector2(4.4, 11.0)
 const BEAM_Y: float = 0.07
 const BEAM_SHADER_PATH: String = "res://shaders/headlight_pool.gdshader"
-## Floats per instance in the buffer: transform 12, colour 4, custom data 4.
+## Floats per instance: cars (transform, colour, custom data) and light pools (transform only).
 const STRIDE: int = 20
+const BEAM_STRIDE: int = 12
 
 var _multi: Dictionary[StringName, MultiMesh] = {}
 var _count: Dictionary[StringName, int] = {}
@@ -35,7 +36,7 @@ func add(model: StringName, xform: Transform3D, paint: Color, flags: int) -> voi
 	var mm: MultiMesh = _multi[model]
 	var i: int = _count[model]
 	if i >= mm.instance_count:
-		_grow(mm, i)
+		_grow(mm, i, STRIDE)
 	mm.set_instance_transform(i, xform)
 	mm.set_instance_color(i, Color.WHITE)
 	mm.set_instance_custom_data(i, Color(paint.r, paint.g, paint.b, float(flags)))
@@ -59,12 +60,7 @@ func add_beam(xform: Transform3D, half_len: float) -> void:
 	if _beams == null:
 		_make_beams()
 	if _beam_count >= _beams.instance_count:
-		var used: PackedFloat32Array = _beams.buffer
-		_beams.instance_count *= 2
-		var fresh: PackedFloat32Array = _beams.buffer
-		for i: int in used.size():
-			fresh[i] = used[i]
-		_beams.buffer = fresh
+		_grow(_beams, _beam_count, BEAM_STRIDE)
 	_beams.set_instance_transform(_beam_count, xform * Transform3D(Basis.IDENTITY, Vector3(0.0, BEAM_Y, half_len + BEAM_SIZE.y * 0.5 - 0.3)))
 	_beam_count += 1
 
@@ -115,11 +111,13 @@ func _make(model: StringName) -> void:
 	_nodes[model] = node
 
 
-static func _grow(mm: MultiMesh, used: int) -> void:
-	# Changing instance_count clears the buffer: keep what was written this frame.
+static func _grow(mm: MultiMesh, used: int, stride: int) -> void:
+	# Changing instance_count clears the buffer: keep what was written this frame. (Headless runs have no buffer.)
 	var old: PackedFloat32Array = mm.buffer
 	mm.instance_count = maxi(mm.instance_count * 2, used + 1)
 	var fresh: PackedFloat32Array = mm.buffer
-	for i: int in mini(old.size(), used * STRIDE):
+	if fresh.size() < used * stride or old.size() < used * stride:
+		return
+	for i: int in used * stride:
 		fresh[i] = old[i]
 	mm.buffer = fresh

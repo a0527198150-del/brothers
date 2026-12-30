@@ -1,6 +1,6 @@
 class_name TrafficMix
 extends Resource
-## What drives where and when (partA "העיר חיה"): how many cars a district has at an hour (rush hours 07:30-09:00 and
+## What drives where and when (partA, the living city): how many cars a district has at an hour (rush hours 07:30-09:00 and
 ## 16:30-18:30 are 1.5 times a normal day, after 23:00 the roads are almost empty) and which kinds: taxis, lorries round
 ## the factories and the harbour, garbage lorries at dawn, delivery vans by day, tow trucks, ambulances, fire engines.
 ## data/traffic/traffic_mix.tres holds the values. District order = CityPlan (South Quarter first).

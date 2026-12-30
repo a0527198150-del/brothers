@@ -1,6 +1,6 @@
 class_name MapEdge
 extends Node3D
-## The real limits of the map (partA "גבולות המפה"), always loaded: wooded hills behind the northern ring road, thick pine
+## The real limits of the map (partA, map limits), always loaded: wooded hills behind the northern ring road, thick pine
 ## forest behind the airfield and the radio hill in the east, a rocky ridge in the south round the old base. A steep rock
 ## foot that nobody can climb or drive up follows the border, with collision; behind it the ground rises out of sight. The
 ## river leaves through a gorge in the east. In the west there is the sea (CityFrameRuntime turns boats back).
