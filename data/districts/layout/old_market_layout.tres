@@ -121,6 +121,14 @@ streets = Array[Dictionary]([{
 "to": 1627.0
 }])
 lots = Array[Dictionary]([{
+"facing": 0.0,
+"floors_max": 0,
+"floors_min": 0,
+"id": &"lot_market_roofs",
+"kind": &"landmark",
+"landmark": &"market_roofs",
+"rect": Rect2(878.5, 1554.5, 100, 62)
+}, {
 "facing": 3.141592653589793,
 "id": &"market_ave_480_market_street_1_n_0",
 "kind": &"building",
@@ -4287,46 +4295,6 @@ lots = Array[Dictionary]([{
 "kind": &"building",
 "rect": Rect2(858.4758, 1554.5, 12.420616, 14.98881)
 }, {
-"facing": 3.141592653589793,
-"id": &"ol_q_b_n_7",
-"kind": &"building",
-"rect": Rect2(871.49646, 1554.5, 10.582983, 17.513243)
-}, {
-"facing": 3.141592653589793,
-"id": &"ol_q_b_n_8",
-"kind": &"building",
-"rect": Rect2(882.67944, 1554.5, 12.682777, 16.975039)
-}, {
-"facing": 3.141592653589793,
-"id": &"ol_q_b_n_9",
-"kind": &"building",
-"rect": Rect2(895.9622, 1554.5, 9.262279, 17.085968)
-}, {
-"facing": 3.141592653589793,
-"id": &"ol_q_b_n_10",
-"kind": &"building",
-"rect": Rect2(905.82446, 1554.5, 16.001604, 16.2556)
-}, {
-"facing": 3.141592653589793,
-"id": &"ol_q_b_n_11",
-"kind": &"building",
-"rect": Rect2(922.4261, 1554.5, 16.210836, 17.636486)
-}, {
-"facing": 3.141592653589793,
-"id": &"ol_q_b_n_12",
-"kind": &"building",
-"rect": Rect2(939.23694, 1554.5, 8.831381, 16.807146)
-}, {
-"facing": 3.141592653589793,
-"id": &"ol_q_b_n_13",
-"kind": &"building",
-"rect": Rect2(948.6683, 1554.5, 12.560486, 17.502697)
-}, {
-"facing": 3.141592653589793,
-"id": &"ol_q_b_n_14",
-"kind": &"building",
-"rect": Rect2(961.8288, 1554.5, 16.37121, 14.78141)
-}, {
 "facing": 0.0,
 "id": &"ol_q_b_s_0",
 "kind": &"building",
@@ -4367,56 +4335,10 @@ lots = Array[Dictionary]([{
 "kind": &"building",
 "rect": Rect2(862.1063, 1602.01, 10.3565645, 14.490019)
 }, {
-"facing": 0.0,
-"id": &"ol_q_b_s_8",
-"kind": &"building",
-"rect": Rect2(873.06287, 1601.1489, 11.583172, 15.351093)
-}, {
-"facing": 0.0,
-"id": &"ol_q_b_s_9",
-"kind": &"building",
-"rect": Rect2(885.24603, 1598.8251, 10.86296, 17.674934)
-}, {
-"facing": 0.0,
-"id": &"ol_q_b_s_10",
-"kind": &"building",
-"rect": Rect2(896.709, 1600.0809, 11.795237, 16.419012)
-}, {
-"facing": 0.0,
-"id": &"ol_q_b_s_11",
-"kind": &"building",
-"rect": Rect2(909.10425, 1601.4614, 14.6539135, 15.038568)
-}, {
-"facing": 0.0,
-"id": &"ol_q_b_s_12",
-"kind": &"building",
-"rect": Rect2(924.35815, 1600.8604, 13.950756, 15.639632)
-}, {
-"facing": 0.0,
-"id": &"ol_q_b_s_13",
-"kind": &"building",
-"rect": Rect2(938.9089, 1602.0581, 15.754395, 14.441894)
-}, {
-"facing": 0.0,
-"id": &"ol_q_b_s_14",
-"kind": &"building",
-"rect": Rect2(955.2633, 1598.9182, 22.936703, 17.581814)
-}, {
 "facing": -1.5707963267948966,
 "id": &"ol_q_b_w_0",
 "kind": &"building",
 "rect": Rect2(770.5, 1574.3, 16.698677, 22.4)
-}, {
-"facing": 1.5707963267948966,
-"id": &"ol_q_b_e_0",
-"kind": &"building",
-"rect": Rect2(963.951, 1574.3, 14.549042, 22.4)
-}, {
-"clutter": true,
-"facing": 0.0,
-"id": &"ol_q_b_c",
-"kind": &"yard",
-"rect": Rect2(790.5, 1575, 168, 21)
 }, {
 "facing": 3.141592653589793,
 "id": &"ol_south_0",
@@ -4652,6 +4574,14 @@ lots = Array[Dictionary]([{
 "id": &"ol_south_50",
 "kind": &"building",
 "rect": Rect2(951.81354, 2457.5, 25.886465, 17.122313)
+}])
+landmarks = Array[Dictionary]([{
+"district": 1,
+"id": &"market_roofs",
+"position": Vector3(928.5, 0, 1616.5),
+"script": "res://world/landmarks/market/market_roofs.gd",
+"slab": false,
+"yaw": 0.0
 }])
 cameras = Array[Dictionary]([{
 "fov_deg": 62.0,

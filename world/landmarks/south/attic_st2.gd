@@ -128,11 +128,14 @@ func _furnish(s: int, k: InteriorKit, house: StairHouse) -> void:
 func _roof_b(k: InteriorKit) -> void:
 	k.enter_outside(ROOF_B, 3)
 	k.roof(B, ROOF_B, {"parapet": 0.7, "gaps": [[&"left", PLANK_Z - 0.7, PLANK_Z + 0.7], [&"right", -3.4, -1.8]]})
+	k.roof_guard(B, ROOF_B, [[&"left", PLANK_Z - 0.7, PLANK_Z + 0.7], [&"right", -26.0, 0.0]])
+	for side: float in [-0.78, 0.78]:
+		k.guard_line(Vector3(-24.2, ROOF_B, PLANK_Z + side), Vector3(-19.8, ROOF_B, PLANK_Z + side))
 	# The plank to the neighbour across the district border.
 	k.group = InteriorKit.Group.DETAIL
 	for z: float in [-0.24, 0.0, 0.24]:
 		k.box(&"in_crate", Vector3(-22.0, ROOF_B - 0.03, PLANK_Z + z), Vector3(4.6, 0.06, 0.22), Color(0.95, 0.9, 0.82), false, false)
-	k.collide(Vector3(-22.0, ROOF_B - 0.06, PLANK_Z), Vector3(4.6, 0.12, 0.9))
+	k.collide(Vector3(-22.0, ROOF_B - 0.06, PLANK_Z), Vector3(4.6, 0.12, 1.5))
 	k.group = InteriorKit.Group.FURNITURE
 	k.put(&"clothes_line", Vector3(-8.6, 0.0, -4.0), PI * 0.5, {"w": 4.6})
 	k.put(&"clothes_line", Vector3(-12.6, 0.0, -14.0), 0.0, {"w": 5.4})

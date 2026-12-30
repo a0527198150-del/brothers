@@ -20,6 +20,12 @@ extends Resource
 @export var climb_min_height: float = 0.35
 @export var climb_probe_distance: float = 0.9
 @export var climb_time_s: float = 0.6
+@export_group("Falls")
+## A deeper fall than this puts him on the ground for a moment, then he limps for a few seconds (partC 1.4). Never hurt.
+@export var stumble_fall_m: float = 4.0
+@export var stumble_s: float = 0.9
+@export var limp_s: float = 4.5
+@export var limp_speed_factor: float = 0.55
 @export_group("Body")
 @export var capsule_radius: float = 0.3
 @export var stand_height: float = 1.8

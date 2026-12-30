@@ -363,7 +363,7 @@ that stands still for four minutes fails with its step, the hint and who is wher
 He knows every step type. Where your mission needs more, write `autoplay(bot, step_id)`: do the special thing and return `true` (step
 done by you) or `false` (now his own way). Useful: `await bot.walk_to(point, reach, run, sneak)`, `walk_to_place(name)`, `use(id)`,
 `talk(id)`, `photo(id)`, `mark(id)`, `spot(id)`, `arrest(id)`, `take_down(id)`, `search(id)`, `take_shortcut(id)`, `drive_to(point)`,
-`command(who, order, place)`, `wait(s)`, `until(func, s)`, `wait_for(event, subject, s)`; before a choice `bot.answers[&"step"] = &"answer"`.
+`command(who, order, place)`, `run_course([places])` (roofs and fences: jumps over gaps, climbs, takes a ladder after a fall), `wait(s)`, `until(func, s)`, `wait_for(event, subject, s)`; before a choice `bot.answers[&"step"] = &"answer"`.
 Give every branch a variant:
 ```gdscript
 func variants() -> Array[StringName]:
@@ -378,13 +378,16 @@ to fail once first: `bot.may_fail = 1`.
 xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3 --audio-driver Dummy --resolution 960x540 \
   --fixed-fps 8 -s res://tests/play/run_play.gd -- m_1_4 --shots=/tmp/shots
 ```
-One picture per step and per shot of a scene. Look for: people inside furniture, things in the air, dark faces, a camera in a wall, a
+One picture per step and per shot of a scene; `--every=2` adds one every two seconds of play (chases). Look for: people inside furniture, things in the air, dark faces, a camera in a wall, a
 hint that says something else than the picture.
 
 ## 10. Mistakes everybody makes once
 
 - **The corner is a wall.** Blocks are solid; use the map tool, not your imagination. Alleys between houses are 3–4 m.
 - **Prefix clash**: `take_down(&"guard", 3)` and a `guard_hidden` on stage → he counts too. Name them `guard_in_1 …`.
+- **A roof chase**: copy `m_1_4.gd` – a landmark with `k.roof_guard()` (nobody falls off by mistake), gaps of at most 3 m with something soft and a
+  ladder below, `^` places in his route, his speed by the distance in `on_tick`, one step (checkpoint) per part of the way.
+- **After a load he stands at his first place**: a man who runs through several steps needs `_goes_on(place, rest of the way)` in each of them (`m_1_4.gd`).
 - **He runs before the player is there**: a suspect without `.calm()` reacts to a shout from 20 m. With `.calm()` he waits for `wake()`.
 - **The chase is over in two seconds** because the route starts behind the player. The first point lies away from where he comes.
 - **State in a member variable**: gone after a load. Use `vars`.

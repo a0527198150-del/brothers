@@ -235,6 +235,12 @@ static func _place(data: MissionData, place_id: StringName, where: String, say: 
 
 # --- With the built world ------------------------------------------------------------------------------------------------------------------
 
+## Buildings that stand while the mission runs.
+static func get_landmarks(id: StringName) -> Array[StringName]:
+	var data: MissionData = MissionManager.load_mission(id)
+	return data.landmarks if data != null else [] as Array[StringName]
+
+
 ## Checks in a running GameWorld: every place can be found, people stand on a floor and not inside a wall. Call it after a few
 ## physics frames.
 static func check_world(id: StringName, world: Node3D) -> Array[String]:

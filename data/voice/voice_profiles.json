@@ -93,6 +93,8 @@
 		"hill_guard": {"pitch": 1.0, "speed": 1.1},
 		"racer": {"pitch": 1.0, "speed": 1.1},
 		"shadow_man": {"pitch": 1.0, "speed": 1.1},
-		"tall_collector": {"pitch": 0.95, "speed": 1.1}
+		"tall_collector": {"pitch": 0.95, "speed": 1.1},
+		"barber": {"pitch": 0.94, "speed": 0.95},
+		"franco": {"pitch": 0.86, "speed": 0.95}
 	}
 }

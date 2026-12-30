@@ -24,6 +24,9 @@ const DEFAULT_SLAB: float = 0.3
 const DOOR_H: float = 2.12
 const STEP_RISE: float = 0.175
 const RAIL_H: float = 1.0
+## Height and thickness of a roof guard (roof_guard()).
+const GUARD_M: float = 2.6
+const GUARD_T: float = 0.14
 ## Solid for people and cars, but looks, shots of the camera arm and sight rays pass: glass, bars, wire mesh.
 const SEE_THROUGH_LAYER: int = Constants.PHYSICS_LAYER_VEHICLES
 const GROUP_COVER: StringName = &"cover_points"
@@ -906,6 +909,36 @@ func roof(rect: Rect2, y: float, opts: Dictionary = {}) -> void:
 				cursor = cut.y
 	group = g
 	zone = before_zone
+
+
+## The guard nobody sees along the edges of a roof one can walk on: nobody falls off by mistake (partE, roofs). It lets
+## looks and shots through. [param gaps] = [side, from, to] like in roof(): where the way goes on.
+func roof_guard(rect: Rect2, y: float, gaps: Array = []) -> void:
+	var r: Rect2 = rect.abs().grow(-0.12)
+	for side: StringName in [&"front", &"back", &"left", &"right"]:
+		var along_x: bool = side == &"front" or side == &"back"
+		var from: float = r.position.x if along_x else r.position.y
+		var to: float = r.end.x if along_x else r.end.y
+		var cuts: Array[Vector2] = []
+		for gap: Variant in gaps:
+			if StringName(str((gap as Array)[0])) == side:
+				cuts.append(Vector2(float((gap as Array)[1]), float((gap as Array)[2])))
+		cuts.sort()
+		cuts.append(Vector2(to, to))
+		for cut: Vector2 in cuts:
+			if cut.x - from > 0.05:
+				if along_x:
+					var z: float = r.end.y if side == &"front" else r.position.y
+					guard_line(Vector3(from, y, z), Vector3(cut.x, y, z))
+				else:
+					var x: float = r.end.x if side == &"right" else r.position.x
+					guard_line(Vector3(x, y, from), Vector3(x, y, cut.x))
+			from = maxf(from, cut.y)
+
+
+## One piece of such a guard between two floor points in line with the axes (beside a plank).
+func guard_line(a: Vector3, b: Vector3) -> void:
+	collide((a + b) * 0.5 + Vector3.UP * GUARD_M * 0.5, Vector3(maxf(absf(b.x - a.x), GUARD_T), GUARD_M, maxf(absf(b.z - a.z), GUARD_T)), true)
 
 
 ## Upper floors nobody enters: a block with the city's window shader from y0 to y1 over [param rect] (walls only, one
