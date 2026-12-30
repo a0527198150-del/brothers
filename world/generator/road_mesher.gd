@@ -337,7 +337,7 @@ static func _pillars(ctx: ChunkContext, l: RoadNetwork.Link) -> void:
 
 static func _far(ctx: ChunkContext, road: RoadNetwork.Road, a: Frame, b: Frame) -> void:
 	var e: float = road.half + road.sidewalk
-	var c: Color = Color(0.3, 0.3, 0.3, 0.0) if road.surface != &"dirt" else Color(0.38, 0.3, 0.2, 0.0)
+	var c: Color = Color(0.17, 0.17, 0.17, 0.0) if road.surface != &"dirt" else Color(0.38, 0.3, 0.2, 0.0)
 	var up: Vector3 = Vector3(0.0, 0.05 if road.axis < 0 else 0.0, 0.0)
 	ctx.far_quad(a.p - a.r * e + up, b.p - b.r * e + up, b.p + b.r * e + up, a.p + a.r * e + up, c)
 
@@ -405,7 +405,7 @@ static func _node(ctx: ChunkContext, net: RoadNetwork, n: RoadNetwork.RoadNode) 
 	var g: float = 0.0
 	for arm2: RoadNetwork.Arm in n.arms:
 		g = maxf(g, arm2.link.road.half + 3.0)
-	ctx.far_rect(Rect2(o - Vector2.ONE * g, Vector2.ONE * g * 2.0), y + 0.01, Color(0.3, 0.3, 0.3, 0.0))
+	ctx.far_rect(Rect2(o - Vector2.ONE * g, Vector2.ONE * g * 2.0), y + 0.01, Color(0.17, 0.17, 0.17, 0.0))
 
 
 static func _push(list: PackedVector2Array, p: Vector2) -> void:

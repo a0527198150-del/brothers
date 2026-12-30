@@ -11,7 +11,7 @@ const X_EAST: float = 2820.0
 
 
 static func build(seed_value: int = SEED) -> DistrictLayout:
-	var lay: DistrictLayout = LayoutKit.start(CityPlan.INDUSTRIAL, seed_value, &"industrial_metal", &"concrete")
+	var lay: DistrictLayout = LayoutKit.start(CityPlan.INDUSTRIAL, seed_value, &"industrial_metal", &"asphalt_old")
 	lay.sidewalk_width = 3.0
 	var old: Dictionary = {"surface": "asphalt_old"}
 	LayoutKit.street_x(lay, "ind_steel", "CITY_ST_STEEL", 1627.0, 2000.0, X_MAIN, 7.0, old)

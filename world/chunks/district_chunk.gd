@@ -375,6 +375,9 @@ func _build_lamps() -> void:
 		var o: int = i * 6
 		var p: Vector3 = Vector3(a[o], a[o + 1], a[o + 2])
 		var kind: int = int(a[o + 4])
+		if kind == LampKit.LIGHT_ONLY:
+			_lit_lamps.append(position + p)
+			continue
 		var lit: bool = a[o + 5] >= share
 		var tile: int = ChunkContext._tile_of(p)
 		var center: Vector3 = ChunkContext._tile_center(tile)

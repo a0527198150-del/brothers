@@ -7,6 +7,7 @@ extends SceneTree
 ## --district=all    every district (also the default)
 ## --chunk=x,y       only that chunk of the district (quick look while working)
 ## --layout-only     save the layout, bake nothing
+## --bake-only       do not save the layout (tools/build_city.sh: several districts bake side by side)
 ## --props           only rebuild the shared prop meshes (parked cars; after TrafficCar's bodies changed)
 
 
@@ -14,6 +15,7 @@ func _initialize() -> void:
 	var only: String = "all"
 	var chunk: Vector2i = Vector2i(-99, -99)
 	var bake: bool = true
+	var save_layout: bool = true
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--district="):
 			only = arg.get_slice("=", 1)
@@ -22,6 +24,8 @@ func _initialize() -> void:
 			chunk = Vector2i(int(v.get_slice(",", 0)), int(v.get_slice(",", 1)))
 		elif arg == "--layout-only":
 			bake = false
+		elif arg == "--bake-only":
+			save_layout = false
 		elif arg == "--props":
 			ParkedCarKit.bake_meshes()
 			quit(0)
@@ -41,7 +45,7 @@ func _initialize() -> void:
 				else load(CityLayout.path_of(id2)) as DistrictLayout)
 	for id3: StringName in ids:
 		var lay: DistrictLayout = layouts[CityPlan.DISTRICT_IDS.find(id3)]
-		var err: Error = ResourceSaver.save(lay, CityLayout.path_of(id3))
+		var err: Error = ResourceSaver.save(lay, CityLayout.path_of(id3)) if save_layout else OK
 		print("%s: layout %s (%d streets, %d paths, %d lots)" % [id3, error_string(err), lay.streets.size(), lay.paths.size(), lay.lots.size()])
 	if not bake:
 		quit(0)

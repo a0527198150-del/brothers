@@ -19,11 +19,11 @@ const OPEN_KINDS: Dictionary[StringName, StringName] = {
 	&"gravel": &"gravel", &"dirt": &"dirt", &"concrete": &"concrete", &"field_wheat": &"wheat", &"field_corn": &"corn",
 	&"forest": &"dry_grass", &"sand": &"sand", &"planks": &"planks"}
 const FAR_COLORS: Dictionary[StringName, Color] = {
-	&"grass": Color(0.27, 0.36, 0.16, 0.0), &"wheat": Color(0.68, 0.54, 0.26, 0.0), &"corn": Color(0.32, 0.4, 0.16, 0.0),
-	&"dry_grass": Color(0.46, 0.41, 0.22, 0.0), &"gravel": Color(0.48, 0.45, 0.39, 0.0), &"dirt": Color(0.38, 0.29, 0.19, 0.0),
-	&"sand": Color(0.7, 0.62, 0.46, 0.0), &"rock": Color(0.46, 0.42, 0.35, 0.0), &"ground": Color(0.27, 0.26, 0.25, 0.0),
+	&"grass": Color(0.105, 0.14, 0.058, 0.0), &"wheat": Color(0.48, 0.36, 0.155, 0.0), &"corn": Color(0.16, 0.2, 0.07, 0.0),
+	&"dry_grass": Color(0.26, 0.235, 0.12, 0.0), &"gravel": Color(0.48, 0.45, 0.39, 0.0), &"dirt": Color(0.38, 0.29, 0.19, 0.0),
+	&"sand": Color(0.7, 0.62, 0.46, 0.0), &"rock": Color(0.46, 0.42, 0.35, 0.0), &"ground": Color(0.13, 0.125, 0.12, 0.0),
 	&"concrete": Color(0.45, 0.45, 0.43, 0.0), &"plaza": Color(0.56, 0.52, 0.46, 0.0), &"sidewalk": Color(0.48, 0.47, 0.44, 0.0),
-	&"asphalt_old": Color(0.3, 0.3, 0.3, 0.0), &"planks": Color(0.38, 0.31, 0.22, 0.0)}
+	&"asphalt_old": Color(0.17, 0.165, 0.16, 0.0), &"planks": Color(0.38, 0.31, 0.22, 0.0)}
 
 
 # --- Lots (also used by the game world) --------------------------------------------------------------------------------

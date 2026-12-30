@@ -121,6 +121,12 @@ func add_lamp(position: Vector3, yaw: float, kind: int = 0) -> void:
 	col.add_pole(position, 0.15, 6.0)
 
 
+## A place for one of the few real lights without a lamp of its own (the fitting is drawn by the builder).
+func add_light(position: Vector3) -> void:
+	var p: Vector3 = position - origin
+	data.lamps.append_array(PackedFloat32Array([p.x, p.y, p.z, 0.0, float(LampKit.LIGHT_ONLY), 1.0]))
+
+
 ## A prop of PropCatalog. Its collision comes from the catalog.
 func add_prop(kind: StringName, position: Vector3, yaw: float = 0.0, scale: float = 1.0) -> void:
 	var list: PackedFloat32Array = data.props.get(kind, PackedFloat32Array())

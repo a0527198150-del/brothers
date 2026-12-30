@@ -12,7 +12,7 @@ const NAMES: Dictionary[float, String] = {1310.0: "CITY_ST_CONTAINERS", 1050.0: 
 
 
 static func build(seed_value: int = SEED) -> DistrictLayout:
-	var lay: DistrictLayout = LayoutKit.start(CityPlan.HARBOR, seed_value, &"harbor_sheds", &"concrete")
+	var lay: DistrictLayout = LayoutKit.start(CityPlan.HARBOR, seed_value, &"harbor_sheds", &"asphalt_old")
 	lay.sidewalk_width = 3.5
 	var zs: Array[StringName] = []
 	for z: float in [270.0, 530.0, 790.0, 1050.0, 1310.0]:

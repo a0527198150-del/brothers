@@ -35,6 +35,8 @@ const LOWER_WALK_W: float = 3.0
 const LOWER_WALK_Y: float = -1.25
 const RIVER_RECT: Rect2 = Rect2(150.0, 1380.0, 3850.0, 120.0)
 const SEA_RECT: Rect2 = Rect2(-2600.0, -900.0, 2750.0, 5000.0)
+const TRACK_CORNER_M: float = 45.0
+const TRACK_STEP_M: float = 6.0
 const GATE_HARBOR_BRIDGE: StringName = &"harbor_bridge"
 const GATE_CROSSING_LIBERTY: StringName = &"crossing_liberty"
 
@@ -304,6 +306,39 @@ static func _same_strip(a: Rect2, b: Rect2) -> bool:
 			or (is_equal_approx(a.position.y, b.position.y) and is_equal_approx(a.size.y, b.size.y))
 
 
+## The freight line as it is really built: CityPlan.FREIGHT_LINE with rounded corners, a point every few metres, and
+## lowered to the road at every level crossing. Trains must follow this polyline (y = top of the rails).
+static func freight_track(net: RoadNetwork) -> PackedVector3Array:
+	var line: Array[Vector3] = CityPlan.FREIGHT_LINE
+	var out: PackedVector3Array = PackedVector3Array([line[0]])
+	for i: int in range(1, line.size() - 1):
+		var a: Vector3 = line[i - 1]
+		var p: Vector3 = line[i]
+		var b: Vector3 = line[i + 1]
+		var r: float = minf(TRACK_CORNER_M, minf(a.distance_to(p), p.distance_to(b)) * 0.45)
+		var p0: Vector3 = p + (a - p).normalized() * r
+		var p1: Vector3 = p + (b - p).normalized() * r
+		_add_straight(out, p0)
+		for k: int in range(1, 9):
+			var t: float = float(k) / 8.0
+			out.append(p0.lerp(p, t).lerp(p.lerp(p1, t), t))
+	_add_straight(out, line[line.size() - 1])
+	for c: Dictionary in rail_crossings(net):
+		var q: Vector3 = c["position"]
+		for i2: int in out.size():
+			var d: float = Vector2(out[i2].x - q.x, out[i2].z - q.z).length()
+			if d < 60.0:
+				out[i2].y = lerpf(q.y + 0.03, out[i2].y, smoothstep(12.0, 60.0, d))
+	return out
+
+
+static func _add_straight(out: PackedVector3Array, to: Vector3) -> void:
+	var from: Vector3 = out[out.size() - 1]
+	var n: int = maxi(1, ceili(from.distance_to(to) / TRACK_STEP_M))
+	for k: int in range(1, n + 1):
+		out.append(from.lerp(to, float(k) / float(n)))
+
+
 ## Level crossings of the freight line: {id (gate), position, yaw of the track, road_id}. Roads that cross the
 ## track at about its height; the rail agent puts the barriers there and closes the gate for a train.
 static func rail_crossings(net: RoadNetwork) -> Array[Dictionary]:
@@ -322,7 +357,7 @@ static func rail_crossings(net: RoadNetwork) -> Array[Dictionary]:
 				var id: StringName = l.road.gate if l.road.gate != &"" else StringName("crossing_%s" % l.road.id)
 				var d: Vector3 = line[i + 1] - line[i]
 				out.append({"id": id, "position": Vector3(rail.x, road.y, rail.z), "yaw": atan2(d.x, d.z),
-						"road_id": l.road.id, "link": l.index})
+						"road_id": l.road.id, "link": l.index, "half": l.road.half + l.road.sidewalk + 0.5})
 	return out
 
 

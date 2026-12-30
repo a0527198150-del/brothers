@@ -10,6 +10,6 @@ for d in $LIST; do
 done
 fail=0
 printf "%s\n" $LIST | xargs -P "${CITY_JOBS:-4}" -I{} sh -c \
-	'timeout 900 godot --headless --path . -s res://world/generator/district_build.gd -- --district={} | grep -v "^Godot\|^$" || exit 255' || fail=1
+	'timeout 900 godot --headless --path . -s res://world/generator/district_build.gd -- --district={} --bake-only | grep -v "^Godot\|^$" || exit 255' || fail=1
 du -sh world/chunks world/hlod
 exit $fail

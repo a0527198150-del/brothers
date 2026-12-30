@@ -125,7 +125,7 @@ static func _link(ctx: ChunkContext, l: RoadNetwork.Link, st: Dictionary, clear:
 			_every(l, float(st["benches"]), s0, s1, rng, CurbSide.new(), 1.2, func(s: float) -> void: _prop(ctx, l, &"bench", s, near + side * 0.55, lift, side, 0.0))
 		if road.parking:
 			_park(ctx, l, st, s0, s1, side, rng, clear, bus, free, near, lift)
-	if bool(st["power"]) and road.kind != RoadNetwork.KIND_AVENUE:
+	if bool(st["power"]) and road.kind != RoadNetwork.KIND_AVENUE and road.kind != RoadNetwork.KIND_HIGHWAY:
 		_poles(ctx, l, s0, s1)
 	if road.median > 0.9 and road.trees:
 		var s2: float = maxf(l.cut_a, l.stop_a) + 5.0

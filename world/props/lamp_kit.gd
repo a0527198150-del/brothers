@@ -5,7 +5,8 @@ extends RefCounted
 
 const COBRA: int = 0
 const LANTERN: int = 1
-const KIND_COUNT: int = 2
+## No mesh, only a place for a real light (tunnel).
+const LIGHT_ONLY: int = 2
 const LANTERN_H: float = 3.9
 const LANTERN_LIGHT: Vector3 = Vector3(0.0, 3.75, 0.0)
 
@@ -21,6 +22,8 @@ static func mesh(kind: int, lit: bool) -> ArrayMesh:
 
 ## Where the light sits, in the lamp's local frame.
 static func light_offset(kind: int) -> Vector3:
+	if kind == LIGHT_ONLY:
+		return Vector3.ZERO
 	return LANTERN_LIGHT if kind == LANTERN else PropKit.LAMP_LIGHT_OFFSET
 
 
