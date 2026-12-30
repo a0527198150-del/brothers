@@ -142,7 +142,7 @@ func wait_for(condition: Callable, seconds: float) -> bool:
 
 ## A patrol unit with two good officers at [param at] on patrol in the South Quarter.
 func add_unit(at: Vector3, kind: StringName = OfficerConfig.KIND_PATROL, skill: int = 8) -> PoliceUnit:
-	var unit: PoliceUnit = force.add_loaned_unit(kind, 2 if kind == OfficerConfig.KIND_PATROL else 1, skill)
+	var unit: PoliceUnit = force.add_loaned_unit(kind, maxi(int(force.cfg.kind_row(kind).get("crew", 1)), 2 if kind == OfficerConfig.KIND_PATROL else 1), skill)
 	unit.loaned = false
 	unit.home_district = 0
 	unit.vehicle = &"new_cruiser"
@@ -800,3 +800,81 @@ func play_squads_take_the_warehouses() -> void:
 	print("      ", results)
 	squads.end()
 	ok(force.units.all(func(u: PoliceUnit) -> bool: return not u.loaned), "lent units are gone")
+
+
+## Every order of the wheel that a unit, a partner or the dispatcher can get is understood: the unit takes a task of that
+## name, the partner or the dispatcher answers. What each task does is checked in the other scenarios.
+func play_every_wheel_command() -> void:
+	RankSystem.rank = 18
+	for item: String in ["spike_strip", "drone", "drone_room", "helipad", "helicopter", "armory", "k9_room"]:
+		EconomySystem.owned_items[item] = 1
+	EconomySystem.add_income(&"station", 50000, &"debug")
+	var j: Vector3 = junction(world.player.global_position)
+	await player_at(j + Vector3(12.0, 0.0, 12.0))
+	ok(await wait_for(func() -> bool: return office.get_partner(&"meir") != null, 5.0), "the partners are here")
+	var units: Dictionary = {}
+	for kind: StringName in [OfficerConfig.KIND_PATROL, OfficerConfig.KIND_DETECTIVE, OfficerConfig.KIND_SPECIAL, OfficerConfig.KIND_K9]:
+		units[kind] = add_unit(j + Vector3(-60.0 - 12.0 * units.size(), 0.0, 0.0), kind)
+	var man: Suspect = _hidden_man(&"wheel_man", j + Vector3(30.0, 0.0, 12.5))
+	man.process_mode = Node.PROCESS_MODE_DISABLED
+	var car: Node3D = Node3D.new()
+	car.name = "wheel_car"
+	car.add_to_group(&"markable_vehicles")
+	world.add_child(car)
+	car.global_position = j + Vector3(26.0, 0.0, 3.0)
+	var point: CameraPoint = CameraSystem.points.filter(func(p: CameraPoint) -> bool: return CameraSystem.is_district_open(p.district) and not CameraSystem.installed.has(p.id))[0] as CameraPoint
+	await wait_frames(30)
+	var checked: int = 0
+	for command_id: StringName in RadioSystem.command_order:
+		var command: Dictionary = RadioSystem.commands[command_id] as Dictionary
+		if command_id == &"take_call":
+			continue
+		var contexts: Array = command["contexts"] as Array
+		RadioSystem.set_context(StringName(str(contexts[0])) if not contexts.is_empty() else &"normal")
+		var kinds: Array = command["mark_kinds"] as Array
+		for who: String in command["recipients"] as Array:
+			if who == "all" and (command["recipients"] as Array).size() > 1:
+				continue
+			RadioSystem.clear_all_marks()
+			if bool(command["needs_mark"]):
+				if kinds.has("vehicle"):
+					RadioSystem.place_mark(car.global_position, &"wheel_car", &"vehicle")
+				elif kinds.has("person"):
+					RadioSystem.place_mark(man.global_position, &"wheel_man", &"person")
+				elif command_id == &"install_camera":
+					RadioSystem.place_mark(CameraSystem.get_point_position(point.id), &"", &"ground")
+				elif command_id == &"repair_camera":
+					CameraSystem.installed.append(point.id)
+					CameraSystem.broken.append(point.id)
+					RadioSystem.place_mark(CameraSystem.get_point_position(point.id), &"", &"ground")
+				else:
+					RadioSystem.place_mark(j + Vector3(22.0, 0.0, 12.0), &"", StringName(str(kinds[0])) if not kinds.is_empty() else &"ground")
+			var unit: PoliceUnit = null
+			var recipient: StringName = StringName(who)
+			if who == "unit":
+				unit = units[OfficerConfig.KIND_PATROL] as PoliceUnit
+				var fits: Array = command.get("unit_kinds", ["patrol"]) as Array
+				if not fits.has("patrol"):
+					for kind: StringName in units:
+						if fits.has(String(kind)):
+							unit = units[kind] as PoliceUnit
+				unit.asked_rest = false
+				for officer: Officer in force.get_crew(unit):
+					officer.energy = 100.0
+					officer.mood = 80
+				recipient = unit.id
+			var lines: int = RadioSystem.log_entries.size()
+			if not ok(RadioSystem.send_command(recipient, command_id), "%s takes '%s'" % [who, command_id]):
+				continue
+			checked += 1
+			if unit != null and command_id != &"well_done":
+				if unit.task != null and unit.task.kind != command_id:
+					# Busy with the last order: the same order twice means "leave it and come".
+					await wait_frames(20)
+					RadioSystem.send_command(recipient, command_id)
+				var got: bool = await wait_for(func() -> bool: return unit.task != null and (unit.task.kind == command_id or (command_id == &"return_patrol" and unit.task.kind == UnitTask.PATROL)), 6.0)
+				ok(got, "unit: '%s' becomes its task (%s)" % [command_id, unit.task.kind if unit.task != null else &"none"])
+			else:
+				ok(await wait_for(func() -> bool: return RadioSystem.log_entries.size() > lines, 14.0), "%s answers '%s'" % [who, command_id])
+	RadioSystem.set_context(&"normal")
+	ok(checked >= 60, "%d orders went out" % checked)
