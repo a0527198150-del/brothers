@@ -129,7 +129,7 @@ func begin_storey(index: int, y: float, height: float, slab_t: float = DEFAULT_S
 	_holes.clear()
 	_ceiling_holes.clear()
 	if not _storey_info.has(index):
-		_storey_info[index] = {"y0": y, "y1": y + height, "clear": height, "nodes": [], "stairs": PackedVector3Array()}
+		_storey_info[index] = {"y0": y, "y1": y + height, "clear": height, "nodes": [], "stairs": PackedVector3Array(), "closed": true}
 	else:
 		_storey_info[index]["y0"] = minf(y, float(_storey_info[index]["y0"]))
 		_storey_info[index]["y1"] = maxf(y + height, float(_storey_info[index]["y1"]))
@@ -253,6 +253,8 @@ func enter_outside(y: float = 0.0, storey_index: int = 0) -> void:
 	zone = 0
 	storey = storey_index
 	floor_y = y
+	if _storey_info.has(storey):
+		_storey_info[storey]["closed"] = false
 
 
 ## Everything made from here to [method end_set] can be shown and hidden together, collision included (dust and
@@ -480,6 +482,8 @@ func door(id: StringName, at: Vector3, yaw: float, width: float, opts: Dictionar
 		(_sets[_set_id]["doors"] as Array).append(d)
 	doors[id] = d
 	_door_meshes.append_array(d.meshes)
+	if _storey_info.has(storey) and zone != 0:
+		(_storey_info[storey]["nodes"] as Array).append_array(d.meshes)
 	return d
 
 
@@ -1089,6 +1093,8 @@ func _wall_run(axis: int, c: float, run: Dictionary, outer_y0: float) -> void:
 		var inner: float = c - wall_t if room_low else c + wall_t
 		y1 = floor_y + float(r.get("height", clear_h))
 		zone = r["zone"]
+		if not mine.is_empty():
+			_storey_info[storey]["closed"] = false
 		_note_face(axis, r, room_low, s0, s1, inner)
 		# Outside face, inside face, solid.
 		_face(axis, c, s0, s1, outer_y0, floor_y + clear_h + slab, 1.0 if room_low else -1.0, r.get("facade", facade), mine, false, Group.OUTER)

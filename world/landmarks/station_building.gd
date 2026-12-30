@@ -189,6 +189,9 @@ func build() -> void:
 	add_child(props.to_instance("Furniture", room_lights))
 	_clutter = clutter.to_instance("Clutter", room_lights, false)
 	add_child(_clutter)
+	(get_node(^"Interior") as MeshInstance3D).visibility_range_end = 75.0
+	(get_node(^"Furniture") as MeshInstance3D).visibility_range_end = 45.0
+	_clutter.visibility_range_end = 45.0
 	_build_lights()
 	_build_screens()
 	_build_interaction_points()

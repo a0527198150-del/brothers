@@ -13,7 +13,8 @@ const SLEEP_M: float = 60.0
 var landmark: Node3D
 var lights: LandmarkLights
 var doors: Array[LandmarkDoor] = []
-## Storey index -> {y0, y1, nodes: Array[Node3D]}: hidden while the camera is inside on another storey.
+## Storey index -> {y0, y1, nodes: Array[Node3D], closed}: hidden while the camera is inside on another storey, and
+## from outside when it has no real window or door outward (closed).
 var storeys: Dictionary[int, Dictionary] = {}
 ## Local bounds of the building (camera inside = storey culling on).
 var bounds: AABB = AABB()
@@ -83,7 +84,7 @@ func _cull_storeys(eye: Vector3, inside: bool) -> void:
 		var y1: float = s["y1"]
 		var on_it: bool = eye.y > y0 - 0.6 and eye.y < y1 + 0.6
 		# Outside at street level: the cellar and rooms high above are not seen into.
-		var show_it: bool = on_it if inside else (y1 > 0.0 and y0 < eye.y + 14.0)
+		var show_it: bool = on_it if inside else (y1 > 0.0 and y0 < eye.y + 14.0 and not bool(s.get("closed", false)))
 		var near_stairs: bool = false
 		if inside and not on_it:
 			for p: Vector3 in s.get("stairs", PackedVector3Array()) as PackedVector3Array:

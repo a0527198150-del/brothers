@@ -48,5 +48,39 @@ func run(args: Dictionary) -> void:
 		get_viewport().get_texture().get_image().save_png(path)
 		print("WORLD_SHOT %s draws=%d prims=%d" % [path, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
 				RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])
+		if args.has("count"):
+			_print_count(world, cam)
 		n += 1
 	get_tree().quit()
+
+
+## Surfaces in view per part of the world (without the shadow pass): which building costs how many draw calls.
+func _print_count(world: Node, cam: Camera3D) -> void:
+	var planes: Array[Plane] = cam.get_frustum()
+	var by_part: Dictionary = {}
+	for node: Node in world.find_children("*", "GeometryInstance3D", true, false):
+		var gi: GeometryInstance3D = node as GeometryInstance3D
+		if not gi.is_visible_in_tree():
+			continue
+		var box: AABB = gi.global_transform * gi.get_aabb()
+		if gi.visibility_range_end > 0.0 and box.get_center().distance_to(cam.global_position) > gi.visibility_range_end:
+			continue
+		var out: bool = false
+		for pl: Plane in planes:
+			if pl.is_point_over(box.get_support(-pl.normal)):
+				out = true
+				break
+		if out:
+			continue
+		var surfaces: int = 1
+		if gi is MeshInstance3D and (gi as MeshInstance3D).mesh != null:
+			surfaces = (gi as MeshInstance3D).mesh.get_surface_count()
+		elif gi is MultiMeshInstance3D and (gi as MultiMeshInstance3D).multimesh != null and (gi as MultiMeshInstance3D).multimesh.mesh != null:
+			surfaces = (gi as MultiMeshInstance3D).multimesh.mesh.get_surface_count()
+		var path: PackedStringArray = String(world.get_path_to(gi)).split("/")
+		var key: String = "/".join(path.slice(0, mini(4, path.size() - 1)))
+		by_part[key] = int(by_part.get(key, 0)) + surfaces
+	var keys: Array = by_part.keys()
+	keys.sort_custom(func(a: String, b: String) -> bool: return int(by_part[a]) > int(by_part[b]))
+	for k: String in keys.slice(0, 40):
+		print("   %4d  %s" % [by_part[k], k])
