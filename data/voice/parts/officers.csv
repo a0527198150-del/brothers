@@ -363,3 +363,4 @@ radio_ack_thanks_rafi,RADIO_ACK_THANKS_RAFI,,rafi
 radio_ack_thanks_meir,RADIO_ACK_THANKS_MEIR,,meir
 radio_ack_cold_rafi,RADIO_ACK_COLD_RAFI,,rafi
 radio_ack_cold_meir,RADIO_ACK_COLD_MEIR,,meir
+off_clip_saved,OFF_CLIP_SAVED,הקטע מהמצלמה נשמר כראיה.,dispatch

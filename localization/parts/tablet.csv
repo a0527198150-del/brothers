@@ -137,8 +137,8 @@ MAP_LEGEND_UNIT,יחידה
 MAP_LEGEND_WAYPOINT,יעד
 MAP_LEGEND_CAMERA,מצלמה
 MAP_DISTRICT_CLOSED,עוד לא נפתח
-MAP_HINT_MOUSE,קליק ימני – יעד · גלגלת – זום · גרירה – הזזה
-MAP_HINT_PAD,A – יעד באמצע · סטיק ימני – זום · סטיק שמאלי – הזזה
+MAP_HINT_MOUSE,קליק ימני – יעד · T – סימון לפקודה · גלגלת – זום · גרירה – הזזה
+MAP_HINT_PAD,A – יעד באמצע · חץ למעלה – סימון לפקודה · סטיק ימני – זום · סטיק שמאלי – הזזה
 MAP_HINT_CLOSE,{key} – סגירה
 MAP_CENTER_ON_ME,אליי
 MAP_CLEAR_WAYPOINT,מחק יעד

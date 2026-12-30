@@ -213,6 +213,20 @@ func test_an_order_from_the_map_goes_over_the_radio() -> void:
 	await get_tree().process_frame
 
 
+func test_an_order_waits_for_its_mark_and_the_newest_mark_counts() -> void:
+	var got: Array = []
+	var listen: Callable = func(who: StringName, what: StringName, mark: int) -> void: got.append([who, what, mark])
+	RadioSystem.command_issued.connect(listen)
+	assert_false(RadioSystem.send_command(&"rafi", &"guard"), "no mark yet")
+	RadioSystem.place_mark(Vector3(5.0, 0.0, 5.0))
+	await get_tree().process_frame
+	assert_eq(got.size(), 1, "it went out with the mark")
+	RadioSystem.place_mark(Vector3(50.0, 0.0, 5.0))
+	assert_true(RadioSystem.send_command(&"rafi", &"guard"), "again")
+	assert_eq((RadioSystem.get_mark(int(got[-1][2]))["position"] as Vector3).x, 50.0, "the newest mark is meant")
+	RadioSystem.command_issued.disconnect(listen)
+
+
 func test_a_unit_speaks_under_its_own_number() -> void:
 	var unit: PoliceUnit = _unit()
 	RadioSystem.register_unit(unit.id, unit.get_sign_key(), unit.get_sign_key(), unit.kind, 1.0, {"n": unit.number})

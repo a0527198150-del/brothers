@@ -879,3 +879,5 @@ OFF_CALLS_CANT,אי אפשר כרגע
 TABLET_CALL_STATE_WAITING,מחכה ליחידה
 TABLET_CALL_STATE_UNIT,אצל יחידה
 TABLET_CALL_END_FAILED,נסגרה בלי תוצאה
+OFF_MAP_MARKED,סימון {letter} על המפה. עכשיו אפשר לתת פקודה בקשר.
+OFF_CLIP_SAVED,הקטע מהמצלמה נשמר כראיה.

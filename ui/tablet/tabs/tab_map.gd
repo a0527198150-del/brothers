@@ -32,6 +32,8 @@ func refresh() -> void:
 	view.waypoint_set.connect(func(_p: Vector3) -> void:
 		notice_requested.emit(tr("MAP_WAYPOINT_SET"))
 		_update_buttons())
+	view.marked.connect(func(_p: Vector3, index: int) -> void:
+		notice_requested.emit(tr("OFF_MAP_MARKED").format({"letter": ["A", "B", "C"][clampi(index, 0, 2)]})))
 	view.waypoint_cleared.connect(func() -> void:
 		notice_requested.emit(tr("MAP_WAYPOINT_CLEARED"))
 		_update_buttons())

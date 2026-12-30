@@ -41,6 +41,7 @@ signal dialogue_finished(dialogue_id: StringName)
 signal context_changed(context: StringName)
 
 ## How many marks (T) can exist at the same time.
+const WAIT_FOR_MARK_S: float = 20.0
 const MARK_SLOTS: int = 3
 ## Letters shown on the marks (partD: A, B, C).
 const MARK_LETTERS: Array[String] = ["A", "B", "C"]
@@ -105,6 +106,9 @@ var current_message: Dictionary = {}
 var active_request: Dictionary = {}
 ## Requests waiting for the screen.
 var pending_requests: Array[Dictionary] = []
+## The order that waits for a mark ({recipient_id, command_id, until_ms}); empty = none.
+var waiting_command: Dictionary = {}
+var _mark_count: int = 0
 ## Each slot: {} when free, else { position: Vector3, target_id: StringName, kind: StringName }.
 var mark_slots: Array[Dictionary] = []
 ## Command context for the wheel filter.
@@ -171,6 +175,7 @@ func reset() -> void:
 	_gap_left_s = 0.0
 	_busy_wait_left_s = 0.0
 	last_command = {}
+	waiting_command = {}
 	context = &"normal"
 	reception = 1.0
 	aimed_unit = &""
@@ -618,12 +623,29 @@ func place_mark(world_position: Vector3, target_id: StringName = &"", kind: Stri
 		index = _next_mark_slot
 		_next_mark_slot = (_next_mark_slot + 1) % MARK_SLOTS
 		mark_cleared.emit(index)
-	mark_slots[index] = {"position": world_position, "target_id": target_id, "kind": kind}
+	_mark_count += 1
+	mark_slots[index] = {"position": world_position, "target_id": target_id, "kind": kind, "n": _mark_count}
 	_rebuild_marks()
 	mark_placed.emit(index, world_position)
 	if target_id != &"":
 		target_marked.emit(target_id, kind, index)
+	if not waiting_command.is_empty():
+		_send_waiting_command.call_deferred(kind)
 	return index
+
+
+## An order that waited for its mark goes out as soon as a mark of the right kind stands (partD: "the game asks for a
+## mark and waits").
+func _send_waiting_command(kind: StringName) -> void:
+	if waiting_command.is_empty():
+		return
+	var kinds: Array = (commands[waiting_command["command_id"]] as Dictionary)["mark_kinds"] as Array
+	if not kinds.is_empty() and not kinds.has(String(kind)):
+		return
+	var waiting: Dictionary = waiting_command
+	waiting_command = {}
+	if Time.get_ticks_msec() <= int(waiting["until_ms"]):
+		send_command(waiting["recipient_id"] as StringName, waiting["command_id"] as StringName)
 
 
 ## Moves a mark that follows a moving target.
@@ -672,13 +694,16 @@ func get_mark(index: int) -> Dictionary:
 
 ## First used slot whose kind fits (any kind if kinds is empty), -1 if none.
 func find_mark_for_kinds(kinds: Array) -> int:
+	var best: int = -1
+	var newest: int = -1
 	for i: int in MARK_SLOTS:
 		var slot: Dictionary = mark_slots[i] as Dictionary
-		if slot.is_empty():
+		if slot.is_empty() or not (kinds.is_empty() or kinds.has(String(slot["kind"]))):
 			continue
-		if kinds.is_empty() or kinds.has(String(slot["kind"])):
-			return i
-	return -1
+		if int(slot.get("n", 0)) > newest:
+			newest = int(slot.get("n", 0))
+			best = i
+	return best
 
 
 func _rebuild_marks() -> void:
@@ -700,7 +725,8 @@ func set_context(new_context: StringName) -> void:
 		_open_next_request()
 
 
-## Commands the wheel shows for a recipient (outer ring id), filtered by rank, context and flags.
+## Commands the wheel shows for a recipient (outer ring id), filtered by rank, context and flags; those that fit the
+## context ("first_in") or the newest mark ("first_marks") come first.
 func get_commands_for(recipient_id: StringName) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	var rank: int = _player_rank()
@@ -723,7 +749,16 @@ func get_commands_for(recipient_id: StringName) -> Array[Dictionary]:
 		if not flag.is_empty() and not _flag_is_true(StringName(flag)):
 			continue
 		result.append(command)
-	return result
+	var newest: int = find_mark_for_kinds([])
+	var mark_kind: String = String((mark_slots[newest] as Dictionary)["kind"]) if newest >= 0 else ""
+	var first: Array[Dictionary] = []
+	for command: Dictionary in result:
+		if (command.get("first_in", []) as Array).has(String(context)) or (command.get("first_marks", []) as Array).has(mark_kind):
+			first.append(command)
+	for command: Dictionary in result:
+		if not first.has(command):
+			first.append(command)
+	return first
 
 
 ## Outer ring entries: groups from units.json, then the registered units, the nearest first ({id, label_key, label,
@@ -754,6 +789,7 @@ func send_command(recipient_id: StringName, command_id: StringName) -> bool:
 	if not commands.has(command_id):
 		command_rejected.emit(recipient_id, command_id, "RADIO_UNKNOWN_COMMAND")
 		return false
+	waiting_command = {}
 	var allowed: bool = false
 	for command: Dictionary in get_commands_for(recipient_id):
 		if command["id"] == command_id:
@@ -767,6 +803,7 @@ func send_command(recipient_id: StringName, command_id: StringName) -> bool:
 	if bool(command_data["needs_mark"]):
 		mark_index = find_mark_for_kinds(command_data["mark_kinds"] as Array)
 		if mark_index < 0:
+			waiting_command = {"recipient_id": recipient_id, "command_id": command_id, "until_ms": Time.get_ticks_msec() + int(WAIT_FOR_MARK_S * 1000.0)}
 			command_rejected.emit(recipient_id, command_id, "RADIO_NEED_MARK")
 			return false
 	last_command = {"recipient_id": recipient_id, "command_id": command_id}

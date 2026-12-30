@@ -7,6 +7,8 @@ extends Control
 
 signal waypoint_set(world_position: Vector3)
 signal waypoint_cleared
+## T on the map (up on the pad): a mark for the next order stands there.
+signal marked(world_position: Vector3, mark_index: int)
 ## A left click without dragging (or A on the pad while pick_mode is on).
 signal point_clicked(world_position: Vector3)
 
@@ -28,6 +30,8 @@ var settings: MapSettings = null
 var probe: MapWorldProbe = null
 var projection: MapProjection = MapProjection.new()
 ## Shows the centre cross (pad mode: A sets the waypoint there).
+const OPEN_LOTS: Array[String] = ["court", "yard", "park", "plaza", "parking", "quay", "pier", "dock", "lot"]
+
 var show_cross: bool = false
 ## Someone waits for a point (an order to a unit): A gives the point of the cross instead of a waypoint.
 var pick_mode: bool = false
@@ -126,8 +130,26 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 
+## Puts a mark (A, B, C) at [param map_point]: a house when a building stands there, else the ground (T on the map).
+func mark_at(map_point: Vector2) -> int:
+	var at: Vector3 = get_world_point(map_point)
+	var kind: StringName = &"ground"
+	for layout: DistrictLayout in painter.layouts:
+		for lot: Dictionary in layout.lots:
+			if not OPEN_LOTS.has(str(lot.get("kind", ""))) and (lot.get("rect", Rect2()) as Rect2).has_point(Vector2(at.x, at.z)):
+				kind = &"building"
+	var index: int = RadioSystem.place_mark(at, &"", kind)
+	marked.emit(at, index)
+	return index
+
+
 func _gui_input(event: InputEvent) -> void:
 	if settings == null:
+		return
+	if event.is_action_pressed(&"mark"):
+		var from_mouse: bool = event is InputEventKey and Rect2(Vector2.ZERO, size).has_point(get_local_mouse_position())
+		mark_at(get_local_mouse_position() if from_mouse else size * 0.5)
+		accept_event()
 		return
 	if event is InputEventMouseButton:
 		var button: InputEventMouseButton = event as InputEventMouseButton

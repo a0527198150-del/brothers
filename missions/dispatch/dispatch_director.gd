@@ -1678,6 +1678,9 @@ func _say_result(dispatch_call: DispatchCall) -> void:
 
 
 func _push_history(dispatch_call: DispatchCall) -> void:
+	# What a camera saw of an arrest is kept as evidence (partD, sending units from the camera).
+	if dispatch_call.camera_id != &"" and dispatch_call.arrested_count > 0 and not CameraSystem.save_clip(dispatch_call.camera_id).is_empty():
+		RadioSystem.say(SPEAKER_DISPATCH, "OFF_CLIP_SAVED", RadioSystem.PRIORITY_NORMAL)
 	history.push_front(dispatch_call)
 	while history.size() > HISTORY_SIZE:
 		history.pop_back()
