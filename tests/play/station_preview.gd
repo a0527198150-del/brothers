@@ -76,8 +76,103 @@ func _prepare() -> void:
 	StationOps.wardrobe.wear(&"day_uniform")
 
 
+## A tab of the tablet ("tab_board", "tab_station-cameras") or the monitor wall ("wall", "wall-back").
+func _shoot_tablet(id: String) -> void:
+	var tablet: Tablet = (load("res://ui/tablet/tablet.tscn") as PackedScene).instantiate() as Tablet
+	add_child(tablet)
+	await get_tree().process_frame
+	var parts: PackedStringArray = id.trim_prefix("tab_").split("-")
+	var tab_id: StringName = StringName(parts[0])
+	if tab_id == TabletModel.TAB_CAMERAS:
+		_open_camera_room()
+	tablet.open(tab_id)
+	var tab: TabletTab = tablet.get_tab(tab_id)
+	if parts.size() > 1:
+		match parts[0]:
+			"station":
+				(tab as TabStation).page = StringName(parts[1])
+				tab.refresh()
+			"board":
+				if parts[1] == "list":
+					(tab as TabBoard).show_list = true
+					tab.refresh()
+				else:
+					(tab as TabBoard)._on_pair(&"watch", &"pawnshop")
+			"shop":
+				TabShop.ask_to_buy(tab, &"pepper_spray")
+			"cameras":
+				(tab as TabCameras).choose_watcher()
+			"guide":
+				(tab as TabGuide).show_topic(StringName(parts[1]))
+	for _n: int in SETTLE_FRAMES:
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out_dir, id])
+	tablet.close()
+	tablet.queue_free()
+	await get_tree().process_frame
+
+
+func _open_camera_room() -> void:
+	GameState.set_chapter(3)
+	if not CameraSystem.has_camera_room():
+		RankSystem.add_xp(&"debug", RankSystem.get_xp_required(12))
+		EconomySystem.owned_items[&"camera_room"] = 1
+	CameraSystem.grant_cameras([&"south_station_entrance", &"south_grocery_corner", &"south_basketball_court", &"south_street_9", &"south_rail_bridge"] as Array[StringName])
+	CameraSystem.break_camera(&"south_rail_bridge")
+	CameraSystem.add_wanted_plate("4KDR291")
+
+
+func _shoot_wall(id: String) -> void:
+	_open_camera_room()
+	TimeWeather.day = 3
+	TimeWeather.set_hour(14.5)
+	CameraSystem.recorder.add_mark(&"south_grocery_corner", StationData.now_hours() - 6.2, "CAM_MARK_STOLEN")
+	CameraSystem.recorder.add_mark(&"south_grocery_corner", StationData.now_hours() - 15.0, "CAM_SIGHT_1")
+	var wall: MonitorWall = (load("res://ui/monitors/monitor_wall.tscn") as PackedScene).instantiate() as MonitorWall
+	add_child(wall)
+	wall.open()
+	wall.snapshot_interval_s = 0.05
+	wall.select_slot(1)
+	if id != "wall":
+		wall.enlarge()
+		wall.seek(StationData.now_hours() - (15.2 if id == "wall-night" else 4.03))
+		wall.set_paused(true)
+	for _n: int in SETTLE_FRAMES * 2:
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out_dir, id])
+	wall.close()
+	wall.queue_free()
+	await get_tree().process_frame
+
+
+func _shoot_clip(id: String) -> void:
+	_open_camera_room()
+	var clip: Dictionary = CameraSystem.save_clip(&"south_grocery_corner", StationData.now_hours() - 3.0)
+	var host: Control = Control.new()
+	host.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(host)
+	var player: ClipPlayer = ClipPlayer.open_on(host, int(clip["id"]))
+	for _n: int in SETTLE_FRAMES:
+		await get_tree().process_frame
+	player.set_paused(true)
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out_dir, id])
+	host.queue_free()
+
+
 func _run() -> void:
 	for id: String in screens:
+		if id.begins_with("tab_"):
+			await _shoot_tablet(id)
+			continue
+		if id.begins_with("wall"):
+			await _shoot_wall(id)
+			continue
+		if id == "clip":
+			await _shoot_clip(id)
+			continue
 		var screen: StationScreen = make_screen(id)
 		if screen == null:
 			print("unknown screen ", id)

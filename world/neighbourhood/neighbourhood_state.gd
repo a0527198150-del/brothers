@@ -9,6 +9,7 @@ extends Node3D
 const TAG: StringName = &"tag"
 const SHUTTER: StringName = &"shutter"
 const LAMP: StringName = &"dead_lamp"
+const ALL_LAMPS: StringName = &"all_lamps"
 const TAG_SHADER: String = "res://shaders/street_tag.gdshader"
 const VIEW_M: float = 95.0
 const FAR_VIEW_M: float = 190.0
@@ -44,6 +45,7 @@ var _nodes: Dictionary[StringName, MultiMeshInstance3D] = {}
 var _body: StaticBody3D = null
 var _all_lamps: Array[Transform3D] = []
 var _cursor: int = 0
+var _lamps_asked: bool = false
 var _origin: Vector3 = Vector3.ZERO
 
 static var _lamp_dead: ArrayMesh = null
@@ -86,7 +88,10 @@ func _get_lamps() -> Array[Transform3D]:
 			var o: int = index * LAMP_STRIDE
 			result.append(Transform3D(Basis(Vector3.UP, data[o + 3]), Vector3(data[o], data[o + 1], data[o + 2])))
 	elif chunk.get(&"lamp_transforms") is Array:
-		for lamp: Transform3D in chunk.get(&"lamp_transforms"):
+		# The chunk's own list loses the dead lamps later, so the full one is kept on it.
+		if not chunk.has_meta(ALL_LAMPS):
+			chunk.set_meta(ALL_LAMPS, (chunk.get(&"lamp_transforms") as Array).duplicate())
+		for lamp: Transform3D in chunk.get_meta(ALL_LAMPS):
 			result.append(lamp)
 	return result
 
@@ -364,9 +369,16 @@ func _apply_lamps(dead: Array) -> void:
 		for index: int in list.size():
 			var lamp: Transform3D = list[index]
 			lamps.multimesh.set_instance_transform(index, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * 0.0001), lamp.origin) if off.has(lamp.origin.snappedf(0.01)) else lamp)
-	var streamer: Node = chunk.get_parent()
-	if streamer != null and streamer.has_method(&"_refresh_lamps"):
-		streamer.call_deferred(&"_refresh_lamps")
+	if not _lamps_asked:
+		_lamps_asked = true
+		_refresh_light_pool.call_deferred()
+
+
+func _refresh_light_pool() -> void:
+	_lamps_asked = false
+	var streamer: Node = chunk.get_parent() if is_instance_valid(chunk) else null
+	if streamer != null and streamer.is_inside_tree() and streamer.has_method(&"_refresh_lamps"):
+		streamer.call(&"_refresh_lamps")
 
 
 func _rebuild_solids(prop: StringName, shown: Array) -> void:

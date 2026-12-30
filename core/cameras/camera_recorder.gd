@@ -228,10 +228,7 @@ func _make_mover(rng: RandomNumberGenerator, kind: StringName, paths: Array, who
 	var path: PackedVector3Array = paths[pick]
 	var speed: float = rng.randf_range(speeds.x, speeds.y)
 	if kind == KIND_PERSON:
-		var middle: Vector3 = (path[0] + path[1]) * 0.5
-		var dir: Vector3 = (path[1] - path[0]).normalized()
-		var half: float = minf(BACKGROUND_REACH, path[0].distance_to(path[1]) * 0.5)
-		path = PackedVector3Array([middle - dir * half, middle + dir * half])
+		path = _near_middle(path)
 	return {"kind": kind, "who": StringName(who), "look": rng.randi_range(1, 1000000), "plate": PlateLookup.make_plate(rng) if kind == KIND_CAR else "",
 		"start_s": rng.randf_range(0.0, REAL_S_PER_HOUR), "speed": speed, "path": path, "side": rng.randf_range(-0.6, 0.6) if kind == KIND_PERSON else 0.0}
 
@@ -271,7 +268,15 @@ static func _scene_path(entry: Dictionary, kind: StringName, camera_id: StringNa
 			points.append(point as Vector3)
 		return points
 	var lanes: Array = CameraSites.get_paths(camera_id)["cars" if kind == KIND_CAR else "walks"]
-	return lanes[int(entry.get("lane", 0)) % lanes.size()]
+	return lanes[int(entry.get("lane", 0)) % lanes.size()] if kind == KIND_CAR else _near_middle(lanes[int(entry.get("lane", 0)) % lanes.size()])
+
+
+## The part of a pavement that the picture shows: a man does not walk three streets to get into it.
+static func _near_middle(path: PackedVector3Array) -> PackedVector3Array:
+	var middle: Vector3 = (path[0] + path[1]) * 0.5
+	var dir: Vector3 = (path[1] - path[0]).normalized()
+	var half: float = minf(BACKGROUND_REACH, path[0].distance_to(path[1]) * 0.5)
+	return PackedVector3Array([middle - dir * half, middle + dir * half])
 
 
 ## Place on a path after [param gone_s] seconds; [param stop_s] = how long it stands in the middle of the way.

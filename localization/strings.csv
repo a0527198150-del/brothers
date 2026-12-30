@@ -3448,3 +3448,28 @@ GUIDE_ACTION_HORN,צופר
 GUIDE_ACTION_PLATE_CHECK,לבדוק לוחית
 GUIDE_ACTION_HANDBRAKE,בלם יד
 PERSON_SAYS,{text}
+STAT_ARRESTS,מעצרים
+STAT_CLEAN_ARRESTS,מעצרים נקיים
+STAT_CLEAN_STREAK,רצף נקי עכשיו
+STAT_BEST_CLEAN_STREAK,הרצף הנקי הארוך
+STAT_BOOKED,נקלטו בתחנה
+STAT_CHARGED,כתבי אישום
+STAT_BAILED,שוחררו בערבות
+STAT_CALLS_DONE,קריאות שטופלו
+STAT_CALLS_MISSED,קריאות שהוחמצו
+STAT_MISSIONS_DONE,משימות שהושלמו
+STAT_EVIDENCE_FOUND,ראיות שנאספו
+STAT_LAB_MATCHES,התאמות במעבדה
+STAT_CONFESSIONS,הודאות
+STAT_CASES_80,צווי מעצר
+STAT_SEALED_CASES,תיקים סגורים הרמטית
+STAT_LIVES_SAVED,חיים שניצלו
+STAT_SHOOTINGS_PREVENTED,ירי שנמנע
+STAT_KIDS_RETURNED,בנים שחזרו הביתה
+STAT_CAMERAS_REPAIRED,מצלמות שתוקנו
+STAT_PLATES_READ,לוחיות שנקראו
+STAT_HOT_SPOTS,נקודות חמות שנוקו
+STAT_DISTRICTS_CLEAN,שכונות נקיות
+STAT_DONATED,תרומות לתחנה
+STAT_DISTANCE_KM,קילומטרים בניידת
+CAM_WALL_TITLE_ROOM,חדר המצלמות

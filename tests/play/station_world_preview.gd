@@ -99,6 +99,52 @@ func _take(shot: String) -> void:
 				print("nobody at ", shot)
 				return
 			_look(who.global_position + Vector3(2.0, 1.9, 4.2) * (1.4 if shot == "hotspot" else 0.8), who.global_position + Vector3(0.0, 1.1, 0.0))
+	if shot.begins_with("street-") or shot.begins_with("mural") or shot.begins_with("court") or shot.begins_with("stall"):
+		await _shoot_street(shot)
+	if shot.begins_with("gallery"):
+		_build_gallery(int(shot.trim_prefix("gallery")))
 	await _frames(50)
 	get_viewport().get_texture().get_image().save_png("%s/w_%s.png" % [out, shot])
 	print("shot ", shot)
+
+
+## The same corner at a crime level: "street-85", "mural-0", "court-10", "stall-40".
+func _shoot_street(shot: String) -> void:
+	var parts: PackedStringArray = shot.split("-")
+	TimeWeather.set_hour(13.0 if parts.size() < 3 else 21.0)
+	CrimeSystem.boss_free[0] = false
+	CrimeSystem.set_crime(0, float(parts[1]))
+	link.find_child("Neighbourhood", false, false).call(&"rebuild")
+	var at: Vector3 = Vector3(1486.0, 0.3, 1881.0)
+	world.player.global_position = at
+	world.streamer.update_now()
+	await _frames(30)
+	var state: NeighbourhoodState = (link.find_child("Neighbourhood", false, false) as Neighbourhood).states.values()[0]
+	print(shot, " tags ", state.count_on(&"tag"), "/", state.count_all(&"tag"), " shutters ", state.count_on(&"shutter"), "/", state.count_all(&"shutter"), " dead lamps ", state.count_on(&"dead_lamp"), "/", state.count_all(&"dead_lamp"), " things ", state.items.size())
+	match parts[0]:
+		"street":
+			_look(at + Vector3(0.0, 2.3, -17.0), at + Vector3(-21.0, 1.6, 2.0))
+		_:
+			var prop: StringName = {"mural": &"mural", "court": &"court_net", "stall": &"food_stall"}[parts[0]]
+			for candidate: NeighbourhoodState in (link.find_child("Neighbourhood", false, false) as Neighbourhood).states.values():
+				for item: NeighbourhoodState.Item in candidate.items:
+					if item.prop == prop and item.on:
+						var place: Transform3D = candidate.global_transform * item.at
+						world.player.global_position = place * Vector3(1.0, 0.3, 10.0)
+						world.streamer.update_now()
+						await _frames(20)
+						_look(place * Vector3(3.0, 2.2, 9.0), place * Vector3(0.0, 1.4, 0.0))
+						return
+
+
+func _build_gallery(page: int) -> void:
+	TimeWeather.set_hour(12.0)
+	var kinds: Array = StreetProps.SOLID_SIZES.keys() if page == 1 else [&"trash_bags", &"flower_box", &"mural", &"court_net", &"bunting", &"wall_lantern", &"string_lights", &"city_flag", &"closed_sign", &"bike"]
+	var root: Node3D = world.world_root
+	var at: Vector3 = world.station.to_global(Vector3(-9.0, 0.1, 9.5))
+	for index: int in kinds.size():
+		var prop: MeshInstance3D = MeshInstance3D.new()
+		prop.mesh = StreetProps.get_mesh(kinds[index])
+		root.add_child(prop)
+		prop.global_position = at + Vector3(float(index % 6) * 3.4, 1.8 if kinds[index] == &"wall_lantern" else 0.0, float(floori(float(index) / 6.0)) * 4.0)
+	_look(at + Vector3(8.5, 4.6, 16.0), at + Vector3(8.5, 0.6, 2.5))

@@ -46,6 +46,17 @@ func uses_left_stick() -> bool:
 	return false
 
 
+## After a rebuild: the focus goes back to the button that carries [param value] in its meta [param key].
+func focus_by_meta(key: StringName, value: Variant, node: Node = self) -> bool:
+	for child: Node in node.get_children():
+		if not child.is_queued_for_deletion() and child is Control and child.has_meta(key) and child.get_meta(key) == value and (child as Control).is_visible_in_tree():
+			(child as Control).grab_focus.call_deferred()
+			return true
+		if focus_by_meta(key, value, child):
+			return true
+	return false
+
+
 func _find_focusable(node: Node) -> Control:
 	for child: Node in node.get_children():
 		if child is Control and (child as Control).focus_mode == Control.FOCUS_ALL and (child as Control).is_visible_in_tree():

@@ -15,6 +15,16 @@ static func fill_tabs(row: HBoxContainer, case_id: StringName, on_case: Callable
 			button.text += "  ✓"
 
 
+## "the watch - sold in - the pawnshop". A relation that ends with a one-letter word (in, to, from) is tied to the name
+## with a Hebrew hyphen, as one writes it.
+static func join_relation(first: String, relation: String, second: String) -> String:
+	return first + "  " + relation + ("\u05be" if ends_with_letter(relation) else "  ") + second
+
+
+static func ends_with_letter(relation: String) -> bool:
+	return relation.length() > 2 and relation[relation.length() - 2] == " "
+
+
 static func fill_side(column: VBoxContainer, case_id: StringName, answer_line: String = "") -> void:
 	TabletKit.clear_children(column)
 	var up: String = String(case_id).to_upper()
@@ -50,7 +60,7 @@ static func add_options(column: VBoxContainer, case_id: StringName, link: Dictio
 	var first: Dictionary = CaseFiles.board.get_card(case_id, StringName(str(link["a"])))
 	var second: Dictionary = CaseFiles.board.get_card(case_id, StringName(str(link["b"])))
 	for option: Variant in StationData.list(link["options"]):
-		var button: Button = TabletKit.add_button(column, "%s  %s  %s" % [StationData.text(str(first["title_key"])), StationData.text("RELATION_" + str(option).to_upper()), StationData.text(str(second["title_key"]))], TabletKit.SMALL_SIZE)
+		var button: Button = TabletKit.add_button(column, join_relation(StationData.text(str(first["title_key"])), StationData.text("RELATION_" + str(option).to_upper()), StationData.text(str(second["title_key"]))), TabletKit.SMALL_SIZE)
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.set_meta(&"relation", str(option))
 		button.pressed.connect(on_choice.bind(StringName(str(option))))

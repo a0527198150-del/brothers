@@ -151,6 +151,7 @@ func _process(delta: float) -> void:
 func open() -> void:
 	is_open = true
 	visible = true
+	_header_title.text = tr("CAM_WALL_TITLE_ROOM" if CameraSystem.has_camera_room() else "CAM_WALL_TITLE")
 	enlarged = false
 	zoom_view.visible = false
 	_grid.visible = true

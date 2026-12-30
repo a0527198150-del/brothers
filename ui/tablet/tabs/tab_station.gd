@@ -20,7 +20,8 @@ func refresh() -> void:
 		button.set_meta(&"page", id)
 		button.pressed.connect(func() -> void:
 			page = id
-			refresh())
+			refresh()
+			focus_by_meta(&"page", id))
 	_holder = TabletKit.add_scroll_column(self, 8)
 	match page:
 		&"rooms":

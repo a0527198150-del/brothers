@@ -86,7 +86,8 @@ func _add_pages() -> void:
 		button.set_meta(&"district", d)
 		button.pressed.connect(func() -> void:
 			district = d
-			refresh())
+			refresh()
+			focus_by_meta(&"district", d))
 
 
 func _add_list() -> void:

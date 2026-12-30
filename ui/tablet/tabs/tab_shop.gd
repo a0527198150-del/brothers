@@ -29,6 +29,7 @@ func refresh() -> void:
 		var button: Button = TabletKit.add_button(sections, tr(str(section["key"])))
 		button.toggle_mode = true
 		button.button_pressed = section_id == _section
+		button.set_meta(&"section", section_id)
 		button.pressed.connect(show_section.bind(section_id))
 	var holder: VBoxContainer = TabletKit.add_scroll_column(self, 6)
 	_list = ShopList.new()
@@ -45,6 +46,7 @@ func refresh() -> void:
 func show_section(section_id: StringName) -> void:
 	_section = section_id
 	refresh()
+	focus_by_meta(&"section", section_id)
 
 
 func _add_wallet(parent: Control, wallet: StringName) -> void:

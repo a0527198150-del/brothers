@@ -215,6 +215,8 @@ func _thread(from: Vector2, to: Vector2, part: float) -> void:
 ## Small paper tag with the relation in the middle of a thread.
 func _relation_tag(link: Dictionary) -> void:
 	var text: String = StationData.text("RELATION_" + str(link["answer"]).to_upper())
+	if CaseBoardPanel.ends_with_letter(text):
+		text += "\u05be…"
 	var font: Font = UIManager.get_font(&"ui_bold")
 	var font_size: int = 13
 	var width: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, font_size).x + 12.0

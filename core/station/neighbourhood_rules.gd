@@ -5,6 +5,9 @@ extends RefCounted
 
 const PATH: String = "res://data/districts/neighbourhood.json"
 
+## Lower part of a level where its look goes over to the next level's.
+const CHANGE_BAND: float = 0.4
+
 static var _data: Dictionary = {}
 
 
@@ -35,9 +38,9 @@ static func get_share(what: StringName, crime: float) -> float:
 			if index == tiers.size() - 1:
 				return here
 			var next: float = StationData.f(tiers[index + 1][String(what)])
-			# The upper half of a level holds its value, the lower half goes over to the next one.
+			# Most of a level holds its value; near its lower end it goes over to the next one, so nothing jumps.
 			var place: float = clampf((crime - from) / maxf(upper - from, 1.0), 0.0, 1.0)
-			return lerpf((here + next) * 0.5, here, clampf(place * 2.0, 0.0, 1.0))
+			return lerpf(next, here, clampf(place / CHANGE_BAND, 0.0, 1.0))
 		upper = from
 	return 1.0
 
