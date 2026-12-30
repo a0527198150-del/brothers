@@ -389,8 +389,13 @@ func _act_follow(_bb: BTBlackboard, delta: float) -> int:
 	var way: Array[Vector3] = _trail.get_way(self, player.global_position, delta, [get_rid()])
 	if way.size() > 1 and behind > TRAIL_FROM_M:
 		# A wall between them: after him the way he went.
-		steering.waypoints = way
-		_desired_velocity = steering.desired_velocity(self, speed, delta, [get_rid()])
+		var hop: Vector3 = _trail.get_hop(global_position, way, delta)
+		if hop != Vector3.INF:
+			global_position = hop + Vector3.UP * 0.1
+		_desired_velocity = FollowTrail.get_velocity(global_position, way, speed)
+		if _desired_velocity == Vector3.ZERO:
+			steering.waypoints = way
+			_desired_velocity = steering.desired_velocity(self, speed, delta, [get_rid()])
 		_face(_desired_velocity)
 		return BTNode.Status.RUNNING
 	_walk_to(slot, speed, delta, true)

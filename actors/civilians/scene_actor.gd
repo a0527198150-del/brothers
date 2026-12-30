@@ -150,6 +150,9 @@ func step(delta: float) -> void:
 		elif _flat(follow_target.global_position) > follow_gap_m:
 			goal = follow_target.global_position
 			steering.waypoints = _trail.get_way(self, goal, delta, [get_rid()])
+			var hop: Vector3 = _trail.get_hop(global_position, steering.waypoints, delta)
+			if hop != Vector3.INF:
+				global_position = hop + Vector3.UP * 0.1
 		elif follow_target.visible:
 			face(follow_target.global_position)
 	var wanted: Vector3 = Vector3.ZERO
@@ -160,7 +163,10 @@ func step(delta: float) -> void:
 			model.set_pose(_rest_pose as HumanModel.Pose)
 			arrived.emit(self)
 		else:
-			wanted = steering.desired_velocity(self, _speed, delta, [get_rid()])
+			if follow_target != null:
+				wanted = FollowTrail.get_velocity(global_position, steering.waypoints, _speed)
+			if wanted == Vector3.ZERO:
+				wanted = steering.desired_velocity(self, _speed, delta, [get_rid()])
 			if wanted.length() < 0.05:
 				var direct: Vector3 = goal - global_position
 				direct.y = 0.0
