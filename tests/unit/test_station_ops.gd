@@ -177,15 +177,7 @@ func test_a_whole_week_in_the_books() -> void:
 	complete(&"m_0_4")
 	set_rank(5)
 	# Three men on the roster (the payroll is the officers' own list): the quota of rank 5 is full.
-	OfficerForce.shared().reset_state()
-	for id: int in 3:
-		var man: Officer = Officer.new()
-		man.id = OfficerForce.shared().next_id
-		OfficerForce.shared().next_id += 1
-		for skill: StringName in OfficerConfig.SKILLS:
-			man.skills[skill] = 5
-		OfficerForce.shared().officers.append(man)
-	OfficerForce.shared().sync_payroll()
+	fill_roster(3)
 	assert_eq(EconomySystem.paid_officers, 3)
 	EconomySystem.last_wage_day = TimeWeather.day
 	var station_before: int = EconomySystem.station_funds

@@ -320,6 +320,11 @@ func play_world_alone_to_hospital() -> void:
 	EconomySystem.add_income(EconomySystem.WALLET_PERSONAL, 500, &"test")
 	var money: int = EconomySystem.personal_funds
 	var hour: float = TimeWeather.hour
+	# Alone: Rafi, who walks with him from the first day, and Meir wait far away.
+	var people: WorldPeople = arena.world.people
+	for partner: Partner in [people.rafi, people.meir]:
+		partner.global_position = arena.player.global_position + Vector3(400.0, 0.0, 0.0)
+		partner.give_order(Partner.ORDER_HOLD, partner.global_position)
 	arena.player.take_shot(500.0, null)
 	var hospital: HospitalFlow = arena.get_director().hospital
 	var start: float = arena.time_s

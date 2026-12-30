@@ -55,3 +55,17 @@ func give_money(station: int, personal: int = 0) -> void:
 ## A save state that went through JSON, like a real save file.
 func through_json(state: Dictionary) -> Dictionary:
 	return JSON.parse_string(JSON.stringify(state)) as Dictionary
+
+
+## [param count] ready men on the officers' roster (the payroll follows it).
+func fill_roster(count: int) -> void:
+	var force: OfficerForce = OfficerForce.shared()
+	force.reset_state()
+	for _i: int in count:
+		var man: Officer = Officer.new()
+		man.id = force.next_id
+		force.next_id += 1
+		for skill: StringName in OfficerConfig.SKILLS:
+			man.skills[skill] = 5
+		force.officers.append(man)
+	force.sync_payroll()

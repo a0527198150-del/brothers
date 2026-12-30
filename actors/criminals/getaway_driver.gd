@@ -9,6 +9,11 @@ extends Node
 
 signal stopped(reason: StringName)
 
+## Held so close at a crawl for so long, he gives up (partE §5: boxed in).
+const PRESSED_M: float = 5.6
+const PRESSED_MPS: float = 6.5
+const PRESSED_GIVE_UP_S: float = 12.0
+
 @export var max_speed: float = 13.0
 @export var acceleration: float = 4.5
 @export var turn_rate: float = 1.6
@@ -26,6 +31,7 @@ var active: bool = false
 ## After a spike strip: metres he still crawls before the car stops for good (0 = tyres are fine).
 var flat_tyres_m: float = 0.0
 var _blocked_s: float = 0.0
+var _pressed_s: float = 0.0
 var _heading: Vector3 = Vector3.FORWARD
 
 
@@ -36,6 +42,7 @@ func start(vehicle: Node3D, points: Array[Vector3] = []) -> void:
 	speed = 0.0
 	driven_m = 0.0
 	_blocked_s = 0.0
+	_pressed_s = 0.0
 	_heading = _forward()
 	var rigid: RigidBody3D = car as RigidBody3D
 	if rigid != null:
@@ -89,8 +96,25 @@ func step(delta: float) -> void:
 			return
 	else:
 		_blocked_s = 0.0
+	if active and _is_pressed(moved / maxf(delta, 0.0001)):
+		_pressed_s += delta
+		if _pressed_s >= PRESSED_GIVE_UP_S:
+			_stop(&"blocked")
+			return
+	else:
+		_pressed_s = maxf(0.0, _pressed_s - delta * 0.5)
 	if driven_m >= max_distance_m:
 		_stop(&"far")
+
+
+## He only crawls, with a police car at his bumper or door.
+func _is_pressed(speed_now: float) -> bool:
+	if speed_now > PRESSED_MPS or not car.is_inside_tree():
+		return false
+	for node: Node in car.get_tree().get_nodes_in_group(&"police_vehicle"):
+		if node is Node3D and (node as Node3D).global_position.distance_to(car.global_position) < PRESSED_M:
+			return true
+	return false
 
 
 func _forward() -> Vector3:

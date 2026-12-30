@@ -115,7 +115,7 @@ func test_evidence_to_the_warrant() -> void:
 func test_a_week_of_money() -> void:
 	await spawn_world()
 	set_rank(5)
-	EconomySystem.paid_officers = 3
+	fill_roster(3)
 	var station: int = EconomySystem.station_funds
 	var personal: int = EconomySystem.personal_funds
 	TimeWeather.set_hour(12.0)
@@ -127,11 +127,12 @@ func test_a_week_of_money() -> void:
 	var report: Dictionary = StationOps.ledger.make_report(1, 7)
 	assert_false(report.is_empty(), "the weekly report lies in the messages and in the office")
 	assert_eq(StationData.i(report["income"].get("weekly_budget", 0)), budget, "the city's part")
-	EconomySystem.paid_officers = 40
+	fill_roster(40)
 	pass_hours(24.0 * 5.0)
 	assert_true(EconomySystem.station_funds < 0, "a station that spends too much is in debt")
 	assert_true(StationOps.buy(&"taser") != &"", "and buys nothing")
 	assert_true(StationOps.mood.value < 65, "the men feel it")
+	OfficerForce.shared().reset_state()
 
 
 func test_buying_at_the_counter_with_the_keys() -> void:

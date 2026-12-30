@@ -618,11 +618,20 @@ func _hidden_man(id: StringName, at: Vector3, more: Dictionary = {}) -> Suspect:
 	return world.spawn_suspect(config) as Suspect
 
 
+## Meir and Raam wait at the station until they are called (WorldPeople): now both men and the dog are with the player.
+func call_partners() -> void:
+	for id: StringName in [&"rafi", &"meir"]:
+		office.get_partner(id).give_order(Partner.ORDER_FOLLOW)
+	world.people.raam.follow(world.people.meir)
+	world.people.gather(world.player.global_position)
+
+
 ## Rafi scans and finds a hidden man; Raam finds him by scent; Meir sends Raam after a runner; not at an armed one.
 func play_partner_skills() -> void:
 	var j: Vector3 = junction(world.player.global_position)
 	await player_at(j + Vector3(12.0, 0.0, 12.0))
 	ok(await wait_for(func() -> bool: return office.get_partner(&"rafi") != null and office.get_partner(&"meir") != null, 5.0), "Rafi and Meir are here")
+	call_partners()
 	var rafi: Partner = office.get_partner(&"rafi")
 	var meir: Partner = office.get_partner(&"meir")
 	await wait_frames(60)
@@ -678,6 +687,7 @@ func play_partner_skills() -> void:
 func play_partner_trust() -> void:
 	var bond: PartnerBond = PartnerBond.shared()
 	ok(await wait_for(func() -> bool: return office.get_partner(&"meir") != null, 5.0), "partners are here")
+	call_partners()
 	var rafi: Partner = office.get_partner(&"rafi")
 	bond.change(&"rafi", -30)
 	RadioSystem.send_command(&"rafi", &"hold")
