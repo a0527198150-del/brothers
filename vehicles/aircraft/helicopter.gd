@@ -119,6 +119,7 @@ func _ready() -> void:
 	wash = RotorWash.new()
 	add_child(wash)
 	camera_rig = SpecialCamera.new()
+	camera_rig.fill_strength = 2.4
 	camera_rig.recentre = true
 	camera_rig.roll_share = 0.35
 	camera_rig.vertical_rate = 7.0

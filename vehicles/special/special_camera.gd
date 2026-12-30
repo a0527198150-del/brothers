@@ -13,6 +13,10 @@ const PAD_LOOK_RAD_S: float = 2.4
 const PROBE_RADIUS_M: float = 0.3
 const FAR_M: float = 1600.0
 const CLEAR_OF_WATER_M: float = 0.7
+## A faint light of the camera's own at night, so that a dark boat or helicopter still has a shape against dark water.
+const FILL_ENERGY: float = 1.1
+const FILL_RANGE_M: float = 32.0
+const FILL_COLOR: Color = Color(0.62, 0.72, 0.95)
 
 var distance: float = 11.0
 var height: float = 2.6
@@ -26,11 +30,14 @@ var position_rate: float = 14.0
 var recentre: bool = true
 ## Keep the camera above the waves.
 var over_water: bool = false
+## More of the night light for dark paint.
+var fill_strength: float = 1.0
 ## Roll with the vehicle a little (0 = never).
 var roll_share: float = 0.15
 
 var camera: Camera3D = null
 var arm: SpringArm3D = null
+var fill: OmniLight3D = null
 var look_yaw: float = 0.0
 var look_pitch: float = 0.0
 var active: bool = false
@@ -56,6 +63,16 @@ func _init() -> void:
 	camera.far = FAR_M
 	camera.cull_mask = Constants.PLAYER_CAMERA_CULL_MASK
 	arm.add_child(camera)
+	fill = OmniLight3D.new()
+	fill.name = "Fill"
+	fill.shadow_enabled = false
+	fill.light_specular = 0.25
+	fill.light_color = FILL_COLOR
+	fill.omni_range = FILL_RANGE_M
+	fill.omni_attenuation = 0.6
+	fill.position = Vector3(3.5, 4.5, 0.0)
+	fill.visible = false
+	camera.add_child(fill)
 
 
 func _ready() -> void:
@@ -70,6 +87,7 @@ func set_active(on: bool) -> void:
 		camera.make_current()
 	else:
 		camera.current = false
+		fill.visible = false
 
 
 func exclude(body: CollisionObject3D) -> void:
@@ -131,6 +149,9 @@ func follow(at: Vector3, heading: float, roll: float, speed_ratio: float, look_b
 		var water: float = WaterProbe.get_height(camera.global_position.x, camera.global_position.z) + CLEAR_OF_WATER_M
 		if WaterProbe.is_water(camera.global_position.x, camera.global_position.z) and camera.global_position.y < water:
 			global_position.y += water - camera.global_position.y
+	var night: float = SpecialWeather.night_factor() if active else 0.0
+	fill.visible = night > 0.05
+	fill.light_energy = FILL_ENERGY * night * fill_strength
 	_shake = maxf(0.0, _shake - delta * 1.5)
 	camera.h_offset = _rng.randf_range(-1.0, 1.0) * 0.06 * _shake
 	camera.v_offset = _rng.randf_range(-1.0, 1.0) * 0.06 * _shake

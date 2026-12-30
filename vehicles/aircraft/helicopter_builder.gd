@@ -116,7 +116,10 @@ static func body_mesh(police: bool) -> ArrayMesh:
 	var cowl: Array[PackedVector3Array] = []
 	for row: Array in [[1.35, 2.5, 0.2, 0.06], [1.05, 2.62, 0.46, 0.2], [0.5, 2.72, 0.56, 0.3], [-0.6, 2.72, 0.58, 0.32], [-1.5, 2.6, 0.5, 0.3], [-2.4, 2.36, 0.24, 0.16]]:
 		cowl.append(SpecialMeshKit.ellipse_ring(row[0], 0.0, row[1], row[2], row[3], 18, 0.8))
-	kit.add_skin(main, cowl, true, true, true)
+	# White back on the police machine: the pilot's chase view sees it against dark streets.
+	kit.add_skin(line if police else main, cowl, true, true, true)
+	if police:
+		patch(kit, line, -2.3, -5.9, 58.0, 122.0, 0.008)
 	for x: float in [-1.0, 1.0]:
 		kit.add_box(&"steel_dark", Vector3(0.06, 0.2, 0.42), _at(x * 0.54, 2.74, 0.45))
 		kit.add_cylinder(&"steel_dark", 0.13, 0.5, Transform3D(Basis(Vector3.RIGHT, PI * 0.5) * Basis(Vector3.BACK, x * 0.35), Vector3(x * 0.42, 2.72, -1.65)), 14)
@@ -128,7 +131,7 @@ static func body_mesh(police: bool) -> ArrayMesh:
 	# Tail: fin, stabiliser with end plates, guard.
 	_blade_surface(kit, main, Vector3(0.0, 1.55, -6.05), Vector3(0.0, 3.35, -6.75), 0.75, 0.5, 0.09)
 	_blade_surface(kit, line, Vector3(0.0, 2.75, -6.52), Vector3(0.0, 3.36, -6.76), 0.56, 0.5, 0.1)
-	_blade_surface(kit, main, Vector3(-1.25, 2.12, -5.1), Vector3(1.25, 2.12, -5.1), 0.42, 0.42, 0.06)
+	_blade_surface(kit, line if police else main, Vector3(-1.25, 2.12, -5.1), Vector3(1.25, 2.12, -5.1), 0.42, 0.42, 0.06)
 	for x: float in [-1.25, 1.25]:
 		_blade_surface(kit, line, Vector3(x, 1.85, -5.12), Vector3(x, 2.5, -5.2), 0.5, 0.38, 0.04)
 	kit.add_tube(&"steel_dark", PackedVector3Array([Vector3(0.0, 1.95, -5.9), Vector3(0.0, 1.4, -6.5), Vector3(0.0, 1.42, -6.9)]), 0.025, 6)
