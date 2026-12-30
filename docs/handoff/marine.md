@@ -87,7 +87,14 @@ for it; GameWorld's water rescue leaves an officer on a deck, at a helm or in th
   `_missions`).
 
 ## Verified
-RESULTS
+- `tools/ci/test_parallel.sh 3`: 560 passed, 0 failed, no script or engine errors. `content_check.py`: 0 findings. 81 of the tests are
+  this area's: boats 17, rail 11, metro 8, aircraft 11, link 17, missions 17.
+- The same 81 tests pass in the trial merge with w/city. There also by script, in the real city: the stairs of all 8 high platforms
+  reach the sidewalk on foot, a ride River Gate -> under the river stays in the car, the ship passes the bridge in 128 s.
+- Pictures of every type looked at, day and night, storm; three are in `docs/screenshots/marine_*.png` (taken in the trial merge).
+- Measured there: boat on the river 664 draw calls / 320k triangles, helicopter over the city 430-530 / 210-350k, level crossing
+  520 / 317k, platform 506 / 391k, underground platform 173 / 89k, crowded underground car 291 / 151k. Physics 1.3-8 ms per step here.
+- Not verified: a gamepad in the hand, sound by ear, a real graphics card, the merge with cars / combat / stage (only read their APIs).
 
 ## Limits
 - Measured with the software renderer only: draw calls and triangles are real, frame rates on the family's computer are not known.
