@@ -7,6 +7,7 @@ const STEEL: Color = Color(0.5, 0.52, 0.53)
 const DARK: Color = Color(0.15, 0.16, 0.17)
 const BLACK: Color = Color(0.05, 0.05, 0.055)
 const LEAVES: Color = Color(0.17, 0.27, 0.12)
+static var ZERO_UV: PackedVector2Array = PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
 const BARK: Color = Color(0.24, 0.18, 0.13)
 
 
@@ -77,22 +78,40 @@ static func graffiti(k: InteriorKit, o: Dictionary) -> void:
 	rng.seed = int(o.get("seed", 7))
 	var tones: Array[Color] = [Color(0.6, 0.16, 0.12), Color(0.14, 0.32, 0.5), Color(0.72, 0.55, 0.12), Color(0.16, 0.42, 0.24), Color(0.4, 0.2, 0.46)]
 	var c: Color = o.get("color", tones[rng.randi_range(0, tones.size() - 1)])
-	var n: int = maxi(3, int(w / 0.5))
-	var px: float = -w * 0.5
+	var n: int = maxi(3, int(w / 0.7))
+	var s: float = w / float(n)
 	for q: int in n:
-		var s: float = w / float(n)
-		var lean: float = rng.randf_range(-0.3, 0.3)
-		var y0: float = 0.55 + rng.randf_range(0.0, 0.12)
-		var hh: float = h * rng.randf_range(0.75, 1.0)
-		var z: float = 0.012 + 0.002 * float(q)
-		var stroke: Array[Vector2] = [Vector2(px, y0), Vector2(px + s * 0.3 + lean * 0.4, y0 + hh), Vector2(px + s * 0.75, y0 + hh * 0.45), Vector2(px + s * 1.05, y0 + hh * 0.9), Vector2(px + s, y0)]
-		for e: int in stroke.size() - 1:
-			_stroke(k, stroke[e], stroke[e + 1], 0.19, z, BLACK)
-			_stroke(k, stroke[e], stroke[e + 1], 0.12, z + 0.002, c.lightened(0.12 * float(q % 2)))
+		var px: float = -w * 0.5 + s * (float(q) + 0.5)
+		var hh: float = h * rng.randf_range(0.78, 1.0)
+		var cy: float = 0.6 + hh * 0.5 + rng.randf_range(-0.05, 0.1)
+		var z: float = 0.012 + 0.004 * float(q)
+		var stroke: PackedVector2Array = PackedVector2Array()
+		match rng.randi_range(0, 4):
+			0:
+				for e: int in 9:
+					var a: float = -0.4 + 5.4 * float(e) / 8.0
+					stroke.append(Vector2(px + cos(a) * s * 0.5, cy + sin(a) * hh * 0.5))
+			1:
+				for e: int in 11:
+					var t: float = float(e) / 10.0
+					stroke.append(Vector2(px + sin(t * 7.0) * s * 0.42, cy + hh * (0.5 - t)))
+			2:
+				stroke = PackedVector2Array([Vector2(px - s * 0.5, cy - hh * 0.35), Vector2(px + s * 0.4, cy + hh * 0.35), Vector2(px + s * 0.05, cy + hh * 0.42), Vector2(px + s * 0.4, cy + hh * 0.35), Vector2(px + s * 0.42, cy - hh * 0.02)])
+			3:
+				for e: int in 6:
+					var a2: float = PI * 0.5 + TAU * 2.0 * float(e) / 5.0
+					stroke.append(Vector2(px + cos(a2) * s * 0.55, cy + sin(a2) * hh * 0.5))
+			_:
+				for e: int in 12:
+					var a3: float = float(e) * 0.95
+					var r: float = 0.08 + 0.038 * float(e)
+					stroke.append(Vector2(px + cos(a3) * r * s, cy + sin(a3) * r * hh))
+		for e2: int in stroke.size() - 1:
+			_stroke(k, stroke[e2], stroke[e2 + 1], 0.17, z, BLACK)
+		for e3: int in stroke.size() - 1:
+			_stroke(k, stroke[e3], stroke[e3 + 1], 0.1, z + 0.002, c.lightened(0.14 * float(q % 2)))
 		if q % 2 == 0:
-			_stroke(k, Vector2(px + s * 0.5, y0), Vector2(px + s * 0.5, y0 - rng.randf_range(0.15, 0.4)), 0.025, z, c)
-		px += s
-	_stroke(k, Vector2(-w * 0.55, 0.45), Vector2(w * 0.55, 0.52), 0.06, 0.012, c)
+			_stroke(k, Vector2(px, cy - hh * 0.4), Vector2(px, cy - hh * 0.4 - rng.randf_range(0.15, 0.4)), 0.025, z, c)
 
 
 static func _stroke(k: InteriorKit, a: Vector2, b: Vector2, t: float, z: float, c: Color) -> void:
@@ -115,11 +134,11 @@ static func awning(k: InteriorKit, o: Dictionary) -> void:
 	var f: Transform3D = k.frame
 	var a: Array[Vector3] = [Vector3(-x, y - 0.55, d), Vector3(x, y - 0.55, d), Vector3(x, y, 0.02), Vector3(-x, y, 0.02)]
 	im.add_quad(key, f * a[0], f * a[1], f * a[2], f * a[3], f.basis * Vector3(0.0, 0.9, 0.42).normalized(),
-			PackedVector2Array([Vector2(0.0, 1.0), Vector2(w, 1.0), Vector2(w, 0.0), Vector2.ZERO]), PackedVector2Array(), Color.WHITE)
+			PackedVector2Array([Vector2(0.0, 1.0), Vector2(w, 1.0), Vector2(w, 0.0), Vector2.ZERO]), ZERO_UV, Color.WHITE)
 	im.add_quad(key, f * (a[0] - Vector3(0.0, 0.22, 0.0)), f * (a[1] - Vector3(0.0, 0.22, 0.0)), f * a[1], f * a[0], f.basis * Vector3.BACK,
-			PackedVector2Array([Vector2(0.0, 1.0), Vector2(w, 1.0), Vector2(w, 0.8), Vector2(0.0, 0.8)]), PackedVector2Array(), Color.WHITE)
+			PackedVector2Array([Vector2(0.0, 1.0), Vector2(w, 1.0), Vector2(w, 0.8), Vector2(0.0, 0.8)]), ZERO_UV, Color.WHITE)
 	im.add_quad(&"metal_dark", f * a[3], f * a[2], f * a[1], f * a[0], f.basis * Vector3(0.0, -0.9, -0.42).normalized(),
-			PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO]), PackedVector2Array(), Color.WHITE)
+			ZERO_UV, ZERO_UV, Color.WHITE)
 	k.group = InteriorKit.Group.DETAIL
 	for sx: float in [-x, x]:
 		k.rod(&"metal_dark", Vector3(sx, y - 0.6, 0.0), Vector3(sx, y - 0.55, d), 0.018)
@@ -339,3 +358,56 @@ static func dish(k: InteriorKit, o: Dictionary) -> void:
 	k.ball(&"in_metal", Vector3(0.0, 1.05, 0.12), Vector3(r, r, 0.12), Color(0.72, 0.72, 0.7), 4, 12)
 	k.rod(&"in_metal", Vector3(0.0, 0.8, 0.15), Vector3(0.0, 1.0, 0.55), 0.012, STEEL, 4)
 	k.box(&"in_solid", Vector3(0.0, 1.02, 0.57), Vector3(0.08, 0.08, 0.1), DARK)
+
+
+## A shop on the ground floor nobody enters: pillars, a lowered or lit front, sign band. Options: w, h, sign (tr
+## key), open (true = lit glass, false = shutter down), bg (sign colour), awning (key, &"" = none).
+static func shop_front(k: InteriorKit, o: Dictionary) -> void:
+	var w: float = float(o.get("w", 6.0))
+	var h: float = float(o.get("h", 4.0))
+	k.group = InteriorKit.Group.DETAIL
+	for sx: float in [-w * 0.5 + 0.16, w * 0.5 - 0.16]:
+		k.box(k.trim, Vector3(sx, h * 0.5, 0.06), Vector3(0.32, h, 0.12))
+	k.box(k.trim, Vector3(0.0, 0.22, 0.05), Vector3(w - 0.6, 0.44, 0.1))
+	k.box(&"sign_board", Vector3(0.0, h - 0.42, 0.09), Vector3(w - 0.1, 0.74, 0.18), Color.WHITE, false, false)
+	var gw: float = w - 0.7
+	var top: float = h - 0.85
+	if bool(o.get("open", false)):
+		k.box(&"shop_glass_lit", Vector3(-0.55, (0.44 + top) * 0.5, 0.03), Vector3(gw - 1.1, top - 0.44, 0.04))
+		k.box(&"shop_glass_dark", Vector3(gw * 0.5 - 0.5, 1.2, 0.02), Vector3(0.96, 2.3, 0.03))
+		k.box(&"metal_dark", Vector3(gw * 0.5 - 1.05, top * 0.5, 0.05), Vector3(0.08, top, 0.08))
+	else:
+		k.box(&"shutter", Vector3(0.0, (0.1 + top) * 0.5, 0.03), Vector3(gw, top - 0.1, 0.05))
+		k.box(&"metal_dark", Vector3(0.0, top + 0.05, 0.12), Vector3(gw + 0.1, 0.24, 0.2))
+	if o.has("sign"):
+		k.sign_board(str(o["sign"]), Vector2(minf(w - 0.8, 5.0), 0.56), Vector3(0.0, h - 0.42, 0.19), 0.0, {"bg": o.get("bg", Color(0.1, 0.16, 0.28)), "night": 0.9 if bool(o.get("open", false)) else 0.15})
+	if StringName(str(o.get("awning", ""))) != &"":
+		awning(k, {"w": w - 0.4, "d": 1.2, "y": h - 0.82, "key": StringName(str(o["awning"]))})
+
+
+## Dark tyre marks along points on the ground. Options: points (PackedVector3Array, piece frame), track (m).
+static func tyre_tracks(k: InteriorKit, o: Dictionary) -> void:
+	k.group = InteriorKit.Group.FURNITURE
+	var pts: PackedVector3Array = o.get("points", PackedVector3Array())
+	var half: float = float(o.get("track", 1.5)) * 0.5
+	if pts.size() < 2:
+		return
+	var curve: Curve3D = Curve3D.new()
+	for q: int in pts.size():
+		var tangent: Vector3 = (pts[mini(q + 1, pts.size() - 1)] - pts[maxi(q - 1, 0)]) * 0.18
+		curve.add_point(pts[q], -tangent, tangent)
+	var length: float = curve.get_baked_length()
+	var steps: int = maxi(1, int(length / 0.7))
+	var im: InteriorMesh = k.mesh_of(k.group)
+	var uvs: PackedVector2Array = PackedVector2Array([Vector2(0.0, 0.5), Vector2(0.0, 0.5), Vector2(1.0, 0.5), Vector2(1.0, 0.5)])
+	for q2: int in steps:
+		var a: Vector3 = curve.sample_baked(length * float(q2) / float(steps), true)
+		var b: Vector3 = curve.sample_baked(length * float(q2 + 1) / float(steps), true)
+		var before: Vector3 = curve.sample_baked(maxf(0.0, length * (float(q2) - 0.5) / float(steps)), true)
+		var after: Vector3 = curve.sample_baked(minf(length, length * (float(q2) + 1.5) / float(steps)), true)
+		var s0: Vector3 = Vector3.UP.cross((b - before).normalized())
+		var s1: Vector3 = Vector3.UP.cross((after - a).normalized())
+		for sx: float in [-half, half]:
+			var up: Vector3 = Vector3(0.0, 0.014, 0.0)
+			im.add_quad(&"in_contact", k.frame * (a + s0 * (sx - 0.12) + up), k.frame * (b + s1 * (sx - 0.12) + up), k.frame * (b + s1 * (sx + 0.12) + up),
+					k.frame * (a + s0 * (sx + 0.12) + up), Vector3.UP, uvs, uvs, Color(1.0, 1.0, 1.0, 1.4))

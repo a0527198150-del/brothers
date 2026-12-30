@@ -32,6 +32,7 @@ const P_CEILING_GRID: int = 11
 const P_WOOD_PANEL: int = 12
 const P_STRANDS: int = 13
 const P_GRATING: int = 14
+const P_ROOF: int = 15
 
 ## key -> [pattern, colour a, colour b, colour c, size (m), roughness, metallic, wear, lamp glow, self glow, sky glow].
 const DEFS: Dictionary = {
@@ -80,6 +81,7 @@ const DEFS: Dictionary = {
 	&"in_corrugated": [P_CORRUGATED, Color(0.5, 0.52, 0.53), Color.WHITE, Color.WHITE, 0.16, 0.5, 0.3, 0.6],
 	&"in_shutter": [P_RIBS, Color(0.58, 0.59, 0.6), Color.WHITE, Color.WHITE, 0.11, 0.5, 0.3, 0.5],
 	&"in_grating": [P_GRATING, Color(0.4, 0.41, 0.42), Color(0.04, 0.04, 0.045), Color.WHITE, 0.05, 0.6, 0.3, 0.3],
+	&"in_roof": [P_ROOF, Color(0.27, 0.275, 0.285), Color(0.215, 0.22, 0.23), Color(0.1, 0.1, 0.105), 1.0, 0.95, 0.0, 0.3],
 	# Furniture: white, tinted by the box colour.
 	&"in_solid": [P_PLAIN, Color.WHITE, Color.WHITE, Color.WHITE, 1.0, 0.75, 0.0, 0.12],
 	&"in_gloss": [P_PLAIN, Color.WHITE, Color.WHITE, Color.WHITE, 1.0, 0.25, 0.05, 0.05],

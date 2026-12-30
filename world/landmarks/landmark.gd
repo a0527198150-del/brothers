@@ -22,6 +22,7 @@ signal state_changed(key: StringName, value: Variant)
 const STATE_LIGHTS: StringName = &"lights"
 const LIGHTS_PREFIX: String = "lights:"
 const DOOR_PREFIX: String = "door:"
+const SET_PREFIX: String = "set:"
 
 ## Set by LandmarkManager from the layout's landmark entry.
 var landmark_id: StringName = &""
@@ -141,7 +142,7 @@ func get_spot_transform(spot: StringName) -> Transform3D:
 
 ## Named switches a mission may flip (lights off, door locked, alarm, vault open...). Known everywhere:
 ## "lights" / "lights:<room>" = "on" | "dim" | "off" | "blackout"; "door:<id>" = "open" | "closed" | "locked" |
-## "broken". Others go to [method _apply_state]. The value is remembered and saved (use JSON-safe values).
+## "broken"; "set:<id>" = true | false (parts made with kit.begin_set()). Others go to [method _apply_state]. The value is remembered and saved (use JSON-safe values).
 func set_state(key: StringName, value: Variant) -> void:
 	states[key] = value
 	_restoring = true
@@ -171,6 +172,10 @@ func _apply_known_state(key: StringName, value: Variant) -> void:
 		var d: LandmarkDoor = get_door(StringName(text.trim_prefix(DOOR_PREFIX)))
 		if d != null:
 			d.apply_state(str(value))
+		return
+	if text.begins_with(SET_PREFIX):
+		for k2: InteriorKit in _kits:
+			k2.set_shown(StringName(text.trim_prefix(SET_PREFIX)), bool(value))
 		return
 	_apply_state(key, value)
 

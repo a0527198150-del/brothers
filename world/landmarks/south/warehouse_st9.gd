@@ -4,7 +4,7 @@ extends Landmark
 ## can sneak, the truck gate and the guarded door on the street, the foremen's cabin with the delivery list and a
 ## gallery on top of it, the guard room, the back door with its old lock to the yard, a caged ladder to the flat
 ## roof with two guard posts. The station's stolen gear stands in crates with depot stickers near the cabin.
-## Guard spots: 2 at the front, 2 on the roof, 1 in the shade by the rubbish container, 2 in the hall.
+## Guard spots: 2 at the front, 2 on the roof, 1 in the shade by the rubbish container in the alley, 2 in the hall.
 
 const X0: float = -19.0
 const X1: float = 25.0
@@ -49,7 +49,7 @@ static func get_spots() -> Dictionary[StringName, Vector3]:
 		&"guard_front_2": Vector3(-13.6, FLOOR, -0.6),
 		&"guard_roof_1": Vector3(-14.0, ROOF_Y, -5.0),
 		&"guard_roof_2": Vector3(21.0, ROOF_Y, -28.0),
-		&"guard_bin": Vector3(16.6, FLOOR, -34.6),
+		&"guard_bin": Vector3(-23.6, FLOOR, -6.4),
 		&"guard_hall_1": Vector3(-12.0, FLOOR, -11.2),
 		&"guard_hall_2": Vector3(6.4, FLOOR, -11.4),
 		&"hidden_guard": Vector3(-17.4, FLOOR, -30.4),
@@ -57,7 +57,7 @@ static func get_spots() -> Dictionary[StringName, Vector3]:
 
 
 static func get_spot_yaws() -> Dictionary[StringName, float]:
-	return {&"guard_front_1": PI, &"guard_front_2": PI, &"guard_roof_1": PI, &"guard_roof_2": 0.0, &"guard_bin": 0.0, &"back": 0.0, &"list": 0.0}
+	return {&"guard_front_1": PI, &"guard_front_2": PI, &"guard_roof_1": PI, &"guard_roof_2": 0.0, &"guard_bin": PI, &"back": 0.0, &"list": 0.0}
 
 
 static func get_patrols() -> Dictionary[StringName, PackedVector3Array]:
@@ -219,7 +219,7 @@ func _outside(k: InteriorKit) -> void:
 	k.put(&"fence", Vector3(-25.0, 0.0, -55.8), 0.0, {"w": 8.0, "h": 2.4, "barbed": true})
 	k.put(&"fence", Vector3(-11.0, 0.0, -55.8), 0.0, {"w": 36.0, "h": 2.4, "barbed": true})
 	k.door(&"yard_gate", Vector3(-14.0, 0.15, -55.8), 0.0, 5.9, {"style": &"mesh", "h": 2.3, "start_open": true, "opens_for_people": false})
-	k.put(&"dumpster", Vector3(14.0, 0.0, Z1), PI, {})
+	k.put(&"dumpster", Vector3(-24.9, 0.0, -9.0), PI * 0.5, {})
 	k.put(&"dumpster", Vector3(18.9, 0.0, Z1), PI, {"color": Color(0.2, 0.2, 0.21)})
 	k.put(&"container", Vector3(-9.0, 0.0, -49.0), 0.0, {"l": 6.06})
 	k.put(&"container", Vector3(19.0, 0.0, -49.6), 0.04, {"l": 6.06, "color": Color(0.4, 0.16, 0.1)})

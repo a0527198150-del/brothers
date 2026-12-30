@@ -13,7 +13,7 @@ global uniform float night_factor;
 uniform vec4 zone_light[32];
 // 0 plain, 1 tiles, 2 planks, 3 blocks / bricks, 4 corrugated, 5 carpet, 6 terrazzo, 7 painted wall with a dado,
 // 8 wallpaper, 9 concrete, 10 ribs (roller shutter), 11 suspended ceiling, 12 wood panels, 13 oriented strands,
-// 14 grating.
+// 14 grating, 15 roofing felt.
 uniform int pattern = 0;
 uniform vec3 color_a : source_color = vec3(0.7, 0.7, 0.68);
 uniform vec3 color_b : source_color = vec3(0.5, 0.5, 0.48);
@@ -152,6 +152,19 @@ void fragment() {
 		float l = grid_line(fract(g), fw, 0.16);
 		float far = clamp(max(fw.x, fw.y) * 2.0, 0.0, 1.0);
 		col = mix(color_b, color_a, mix(l, 0.35, far));
+	}
+	else if (pattern == 15) {
+		float grit = texture(noise_tex, uv * 7.3).r;
+		col = mix(color_a, color_b, smoothstep(0.3, 0.7, n * 0.6 + n2 * 0.4)) * (0.9 + 0.2 * grit);
+		vec2 g = vec2(uv.x / pattern_size, uv.y / 7.0 + hash12(vec2(floor(uv.x / pattern_size), 5.0)));
+		vec2 fw = fwidth(g);
+		vec2 f = fract(g);
+		col *= 0.94 + 0.12 * hash12(floor(g) + 2.0);
+		float seam = max(1.0 - smoothstep(0.03, 0.03 + fw.x * 1.5, min(f.x, 1.0 - f.x)), 1.0 - smoothstep(0.006, 0.006 + fw.y * 1.5, min(f.y, 1.0 - f.y)));
+		col = mix(col, color_c, seam * 0.7 * (1.0 - clamp(fw.x * 1.5, 0.0, 1.0)));
+		float puddle = smoothstep(0.6, 0.64, texture(noise_tex, uv * 0.043 + 0.27).r);
+		col *= 1.0 - puddle * 0.3;
+		rough = mix(rough, 0.3, puddle * 0.8);
 	}
 	// Wear: stains, and grime where walls and furniture meet the floor.
 	float n3 = texture(noise_tex, uv * 0.061 + vec2(0.13, 0.41)).r;

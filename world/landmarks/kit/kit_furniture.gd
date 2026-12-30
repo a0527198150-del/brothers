@@ -37,7 +37,7 @@ static func desk(k: InteriorKit, o: Dictionary) -> void:
 			k.box(&"in_metal", Vector3(sx * (w * 0.5 - 0.23), 0.16 + 0.22 * float(y), d - 0.002), Vector3(0.12, 0.018, 0.02), STEEL)
 	k.collide(Vector3(0.0, 0.375, d * 0.5), Vector3(w, 0.75, d))
 	var top: float = 0.755
-	if bool(o.get("computer", false)):
+	if bool(o.get("computer", false)) or bool(o.get("old_computer", false)):
 		_computer(k, Vector3(0.12, top, d * 0.36), bool(o.get("old_computer", false)))
 	if bool(o.get("papers", true)):
 		k.group = InteriorKit.Group.SMALL
@@ -1054,3 +1054,45 @@ static func lectern(k: InteriorKit, o: Dictionary) -> void:
 	k.box_xf(&"in_wood", Transform3D(Basis(Vector3.RIGHT, 0.25), Vector3(0.0, 1.14, -0.02)), Vector3(0.66, 0.04, 0.5), WOOD)
 	k.box(&"in_metal", Vector3(0.0, 0.7, 0.215), Vector3(0.26, 0.3, 0.012), Color(0.7, 0.72, 0.75))
 	k.rod(&"in_metal", Vector3(0.1, 1.15, -0.05), Vector3(0.06, 1.42, -0.12), 0.008, BLACK, 4)
+
+
+## A door that leads nowhere we can go (flats, cupboards): frame, leaf, handle. Options: w, h, color, steel, text (tr
+## key on a plate), number (0 = none).
+static func closed_door(k: InteriorKit, o: Dictionary) -> void:
+	k.group = InteriorKit.Group.SHELL
+	var w: float = float(o.get("w", 0.92))
+	var h: float = float(o.get("h", 2.08))
+	var steel: bool = bool(o.get("steel", false))
+	var c: Color = o.get("color", Color(0.5, 0.52, 0.53) if steel else Color(0.36, 0.22, 0.13))
+	var key: StringName = &"in_metal" if steel else &"in_wood"
+	for sx: float in [-1.0, 1.0]:
+		k.box(key, Vector3(sx * (w * 0.5 + 0.05), h * 0.5, 0.035), Vector3(0.1, h + 0.1, 0.07), c * 0.75)
+	k.box(key, Vector3(0.0, h + 0.05, 0.035), Vector3(w + 0.2, 0.1, 0.07), c * 0.75)
+	k.box(key, Vector3(0.0, h * 0.5, 0.02), Vector3(w, h, 0.03), c)
+	if steel:
+		k.box(&"in_solid", Vector3(0.0, h * 0.5, 0.037), Vector3(0.012, h, 0.004), Color(0.08, 0.08, 0.08), false, false)
+	else:
+		for sy: float in [0.3, 0.72]:
+			for sx2: float in [-0.23, 0.23]:
+				k.box(key, Vector3(sx2 * w, h * sy, 0.04), Vector3(w * 0.34, h * 0.3, 0.016), c * 1.12)
+		k.ball(&"in_metal", Vector3(w * 0.4, 1.02, 0.07), Vector3(0.03, 0.03, 0.03), Color(0.65, 0.52, 0.25), 4, 7)
+	if o.has("text"):
+		k.box(&"in_solid", Vector3(0.0, 1.52, 0.045), Vector3(0.5, 0.17, 0.01), Color(0.86, 0.84, 0.76))
+		k.label(str(o["text"]), Vector3(0.0, 1.52, 0.053), 0.0, {"size": 0.06, "color": Color(0.12, 0.12, 0.13)})
+
+
+## Block of letter boxes on a wall. Options: nx, ny, y (lower edge).
+static func mail_boxes(k: InteriorKit, o: Dictionary) -> void:
+	var nx: int = int(o.get("nx", 5))
+	var ny: int = int(o.get("ny", 3))
+	var y0: float = float(o.get("y", 0.95))
+	var c: Color = Color(0.55, 0.5, 0.4)
+	k.box(&"in_metal", Vector3(0.0, y0 + 0.11 * float(ny), 0.07), Vector3(0.24 * float(nx) + 0.05, 0.22 * float(ny) + 0.05, 0.14), c * 0.7)
+	for x: int in nx:
+		for y: int in ny:
+			var p: Vector3 = Vector3((float(x) - float(nx - 1) * 0.5) * 0.24, y0 + 0.11 + 0.22 * float(y), 0.145)
+			k.box(&"in_metal", p, Vector3(0.22, 0.2, 0.012), c)
+			k.box(&"in_solid", p + Vector3(0.0, 0.05, 0.008), Vector3(0.13, 0.014, 0.003), Color(0.06, 0.06, 0.06), false, false)
+			k.box(&"in_solid", p + Vector3(0.0, -0.03, 0.008), Vector3(0.09, 0.03, 0.003), Color(0.85, 0.83, 0.75), false, false)
+	if k.rng.randf() < 0.8:
+		k.box(&"in_solid", Vector3(0.12, y0 + 0.24 + 0.05, 0.17), Vector3(0.12, 0.012, 0.08), Color(0.88, 0.87, 0.8))

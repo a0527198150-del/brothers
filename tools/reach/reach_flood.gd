@@ -136,7 +136,12 @@ func _floor_at(p: Vector3, near_y: float) -> float:
 	_ray.to = Vector3(p.x, near_y - 0.65, p.z)
 	var hit: Dictionary = space.intersect_ray(_ray)
 	if hit.is_empty():
-		return NAN
+		# A ray through the very seam of two boxes finds neither.
+		_ray.from += Vector3(0.03, 0.0, 0.03)
+		_ray.to += Vector3(0.03, 0.0, 0.03)
+		hit = space.intersect_ray(_ray)
+		if hit.is_empty():
+			return NAN
 	return (hit["position"] as Vector3).y
 
 

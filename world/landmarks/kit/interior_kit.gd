@@ -35,9 +35,12 @@ const WHITE: Color = Color.WHITE
 const LAMP_WARM: Color = Color(1.0, 0.82, 0.58)
 const LAMP_NEUTRAL: Color = Color(1.0, 0.94, 0.82)
 const LAMP_COLD: Color = Color(0.88, 0.95, 1.0)
+## Mesh keys of the parts made between begin_set() and end_set() start at multiples of this.
+const SET_STRIDE: int = 1024
 ## Which class makes which piece of put().
 const CATALOGS: Array[GDScript] = [preload("res://world/landmarks/kit/kit_furniture.gd"),
-		preload("res://world/landmarks/kit/kit_industrial.gd"), preload("res://world/landmarks/kit/kit_outdoor.gd")]
+		preload("res://world/landmarks/kit/kit_industrial.gd"), preload("res://world/landmarks/kit/kit_outdoor.gd"),
+		preload("res://world/landmarks/kit/kit_leisure.gd")]
 
 var root: Node3D
 var materials: InteriorMaterials = InteriorMaterials.new()
@@ -84,6 +87,9 @@ var _bounds: AABB = AABB()
 var _has_bounds: bool = false
 var _finished: bool = false
 var _catalog_cache: Dictionary[StringName, GDScript] = {}
+## Parts that can be shown and hidden: id -> {holder, body, glass, shown, index}.
+var _sets: Dictionary[StringName, Dictionary] = {}
+var _set_id: StringName = &""
 
 
 func _init(parent: Node3D, seed_value: int = 1) -> void:
@@ -230,11 +236,46 @@ func enter_outside(y: float = 0.0, storey_index: int = 0) -> void:
 	floor_y = y
 
 
+## Everything made from here to [method end_set] can be shown and hidden together, collision included (dust and
+## boards before a repair, a radio base that comes later). The landmark's state "set:<id>" = true / false does it.
+func begin_set(id: StringName, shown: bool = true) -> void:
+	if not _sets.has(id):
+		var holder: Node3D = Node3D.new()
+		holder.name = "Set_%s" % id
+		_sets[id] = {"holder": holder, "body": _make_body("Collision", Constants.PHYSICS_LAYER_WORLD),
+				"glass": _make_body("SeeThrough", SEE_THROUGH_LAYER), "shown": shown, "index": _sets.size() + 1, "uses": []}
+	_set_id = id
+
+
+func end_set() -> void:
+	_set_id = &""
+
+
+## Shows or hides a set; true when the kit has it.
+func set_shown(id: StringName, shown: bool) -> bool:
+	if not _sets.has(id):
+		return false
+	var part: Dictionary = _sets[id]
+	part["shown"] = shown
+	(part["holder"] as Node3D).visible = shown
+	(part["body"] as StaticBody3D).collision_layer = Constants.PHYSICS_LAYER_WORLD if shown else 0
+	(part["glass"] as StaticBody3D).collision_layer = SEE_THROUGH_LAYER if shown else 0
+	for item: Interactable in part["uses"]:
+		item.enabled = shown
+	return true
+
+
+func is_shown(id: StringName) -> bool:
+	return _sets.has(id) and bool(_sets[id]["shown"])
+
+
 # --- Pieces -------------------------------------------------------------------------------------------------
 
 func mesh_of(g: Group) -> InteriorMesh:
 	# Outer and detail meshes belong to the whole building, the rest to a storey.
 	var k: int = int(g) if g <= Group.DETAIL else int(g) + (storey + 8) * 16
+	if _set_id != &"":
+		k += int(_sets[_set_id]["index"]) * SET_STRIDE
 	var im: InteriorMesh = _meshes.get(k)
 	if im == null:
 		im = InteriorMesh.new()
@@ -256,7 +297,7 @@ func box(key: StringName, center: Vector3, size: Vector3, color: Color = WHITE, 
 func box_xf(key: StringName, xform: Transform3D, size: Vector3, color: Color = WHITE, solid: bool = false) -> void:
 	mesh_of(group).add_box(key, frame * xform, size, color, false)
 	if solid:
-		_add_shape(body, frame * xform, size)
+		_add_shape(_body_now(), frame * xform, size)
 
 
 ## A box with cut edges (cushions, counters, machines).
@@ -297,7 +338,13 @@ func rod(key: StringName, a: Vector3, b: Vector3, radius: float, color: Color = 
 
 ## Collision box in the current frame (see-through = glass, bars).
 func collide(center: Vector3, size: Vector3, see_through: bool = false) -> void:
-	_add_shape(glass_body if see_through else body, frame * Transform3D(Basis.IDENTITY, center), size)
+	_add_shape(_body_now(see_through), frame * Transform3D(Basis.IDENTITY, center), size)
+
+
+func _body_now(see_through: bool = false) -> StaticBody3D:
+	if _set_id != &"":
+		return _sets[_set_id]["glass" if see_through else "body"]
+	return glass_body if see_through else body
 
 
 func _add_shape(target: StaticBody3D, xform: Transform3D, size: Vector3) -> void:
@@ -425,6 +472,8 @@ func interact(id: StringName, at: Vector3, prompt_key: String, opts: Dictionary 
 	item.target = root
 	root.add_child(item)
 	interactables[id] = item
+	if _set_id != &"":
+		(_sets[_set_id]["uses"] as Array).append(item)
 	return item
 
 
@@ -502,14 +551,14 @@ func label(text_key: String, at: Vector3, yaw: float, opts: Dictionary = {}) -> 
 	_labels.append({"key": text_key, "xf": frame * Transform3D(Basis(Vector3.UP, yaw), at + Vector3(0.0, floor_y if frame == Transform3D.IDENTITY else 0.0, 0.0)),
 			"size": float(opts.get("size", 0.16)), "color": opts.get("color", Color(0.92, 0.9, 0.84)), "zone": zone,
 			"glow": bool(opts.get("glow", false)), "id": StringName(str(opts.get("id", text_key))), "range": float(opts.get("range", 24.0)),
-			"storey": storey if zone != 0 else 99})
+			"storey": storey if zone != 0 else 99, "set": _set_id})
 
 
 ## A painted / lit sign board (WorldSignFactory) of [param size] m, facing +Z turned by [param yaw].
 func sign_board(text_key: String, size: Vector2, at: Vector3, yaw: float, opts: Dictionary = {}) -> void:
 	_signs.append({"key": text_key, "size": size, "xf": frame * Transform3D(Basis(Vector3.UP, yaw), at), "bg": opts.get("bg", Color(0.08, 0.1, 0.12)),
 			"fg": opts.get("fg", Color(0.96, 0.93, 0.82)), "border": opts.get("border", Color(0.8, 0.72, 0.45)), "night": float(opts.get("night", 1.2)),
-			"day": float(opts.get("day", 0.1)), "id": StringName(str(opts.get("id", text_key)))})
+			"day": float(opts.get("day", 0.1)), "id": StringName(str(opts.get("id", text_key))), "set": _set_id})
 
 
 # --- Stairs, ladders, rails, roofs ---------------------------------------------------------------------------
@@ -550,8 +599,8 @@ func _flight(width: float, rise: float, run: float, opts: Dictionary) -> void:
 	var length: float = sqrt(rise * rise + run * run)
 	var up: Vector3 = Vector3(0.0, cos(angle), sin(angle))
 	var mid: Vector3 = Vector3(0.0, rise * 0.5, -run * 0.5 + t * 0.5) - up * 0.1
-	_add_shape(body, frame * Transform3D(Basis(Vector3.RIGHT, angle), mid), Vector3(width, 0.2, length))
-	_add_shape(body, frame * Transform3D(Basis.IDENTITY, Vector3(0.0, rise - 0.1, -run + t * 0.25)), Vector3(width, 0.2, t * 0.5))
+	_add_shape(_body_now(), frame * Transform3D(Basis(Vector3.RIGHT, angle), mid), Vector3(width, 0.2, length))
+	_add_shape(_body_now(), frame * Transform3D(Basis.IDENTITY, Vector3(0.0, rise - 0.1, -run + t * 0.25 - 0.06)), Vector3(width, 0.2, t * 0.5 + 0.12))
 	if open_style:
 		for sx: float in [-1.0, 1.0]:
 			box_xf(&"in_metal", Transform3D(Basis(Vector3.RIGHT, angle), Vector3(sx * (width * 0.5 + 0.02), rise * 0.5 - 0.08, -run * 0.5)), Vector3(0.05, 0.2, length), Color(0.2, 0.21, 0.22))
@@ -576,7 +625,7 @@ func _slope_rail(x: float, rise: float, run: float, angle: float, length: float,
 	for k: int in posts + 1:
 		var f: float = float(k) / float(posts)
 		box(&"in_metal", Vector3(x, rise * f + 0.47, -run * f), Vector3(0.035, 0.95, 0.035), color)
-	_add_shape(glass_body, frame * Transform3D(b, Vector3(x, rise * 0.5 + 0.55, -run * 0.5)), Vector3(0.05, 1.0, length))
+	_add_shape(_body_now(true), frame * Transform3D(b, Vector3(x, rise * 0.5 + 0.55, -run * 0.5)), Vector3(0.05, 1.0, length))
 
 
 ## A stair well with two flights and a landing, filling [param rect] (at least 2.5 x 4.2 m): the way in and the way
@@ -600,6 +649,10 @@ func stairs_u(rect: Rect2, front_yaw: float, y_top: float, rail_top: bool = true
 	var m: float = -1.0 if bool(opts.get("mirror", false)) else 1.0
 	var flight_opts: Dictionary = opts.duplicate()
 	flight_opts["rails"] = &"left" if m > 0.0 else &"right"
+	# Over another flight the space below must stay free (heads of people on the stairs there).
+	for hole: Rect2 in _holes:
+		if hole.intersects(r.grow(-0.2)):
+			flight_opts["closed"] = false
 	var tread_key: StringName = opts.get("tread", &"in_grating" if opts.get("style", &"solid") == &"open" else &"in_concrete")
 	# Lower flight on the right, landing at the back, upper flight on the left coming back.
 	frame = base * Transform3D(Basis.IDENTITY, Vector3(m * (lane + 0.12) * 0.5, 0.0, 0.0))
@@ -647,7 +700,7 @@ func _rail_line(a: Vector3, b: Vector3, color: Color) -> void:
 	var posts: int = maxi(1, int(length / 1.1))
 	for k: int in posts + 1:
 		box(&"in_metal", a.lerp(b, float(k) / float(posts)) + Vector3(0.0, RAIL_H * 0.5, 0.0), Vector3(0.04, RAIL_H, 0.04), color)
-	_add_shape(glass_body, frame * Transform3D(basis, mid + Vector3(0.0, RAIL_H * 0.5, 0.0)), Vector3(length, RAIL_H, 0.06))
+	_add_shape(_body_now(true), frame * Transform3D(basis, mid + Vector3(0.0, RAIL_H * 0.5, 0.0)), Vector3(length, RAIL_H, 0.06))
 
 
 ## A ladder: foot at [param foot] (absolute y), leaning on what is behind it (-Z turned by [param yaw]), [param
@@ -696,14 +749,14 @@ func ladder(foot: Vector3, yaw: float, height: float, opts: Dictionary = {}) -> 
 
 ## Fire escape on the front (z = [param z]) from x0 to x1 (at least 6.5 m): steel platforms at the [param levels]
 ## (absolute floor heights) joined by flights one can walk (up toward x0, back along the wall to x1), and at the
-## bottom a ladder (E) at the x1 end. Needs 2 m of free sidewalk. The last level may be the roof edge: give the
+## bottom a ladder (E) at the x1 end. Needs 3 m of free sidewalk. The last level may be the roof edge: give the
 ## roof a parapet gap from x0 to x0 + 1.05 (roof option "gaps": [&"front", x0, x0 + 1.05]).
 func fire_escape(x0: float, x1: float, z: float, levels: Array[float], opts: Dictionary = {}) -> LandmarkLadder:
 	var g: Group = group
 	group = Group.DETAIL
 	var before_zone: int = zone
 	zone = 0
-	var depth: float = float(opts.get("depth", 1.9))
+	var depth: float = float(opts.get("depth", 2.4))
 	var color: Color = Color(0.12, 0.13, 0.13)
 	var cx: float = (x0 + x1) * 0.5
 	var len_x: float = x1 - x0
@@ -773,7 +826,7 @@ func roof(rect: Rect2, y: float, opts: Dictionary = {}) -> void:
 	group = Group.OUTER
 	zone = 0
 	var im: InteriorMesh = mesh_of(Group.OUTER)
-	var key: StringName = opts.get("key", &"roof")
+	var key: StringName = opts.get("key", &"in_roof")
 	var holes: Array[Rect2] = []
 	for h: Variant in opts.get("holes", []) as Array:
 		holes.append((h as Rect2).abs())
@@ -919,7 +972,7 @@ func ground_slab(rect: Rect2, key: StringName = &"sidewalk", holes: Array[Rect2]
 			var f: Transform3D = frame
 			frame = f * Transform3D(Basis(Vector3.UP, float(side[1])), side[0] as Vector3)
 			var up: Vector3 = Vector3(0.0, cos(angle), sin(angle))
-			_add_shape(body, frame * Transform3D(Basis(Vector3.RIGHT, angle), Vector3(0.0, y * 0.5, w * 0.5) - up * 0.1), Vector3(float(side[2]), 0.2, ln))
+			_add_shape(_body_now(), frame * Transform3D(Basis(Vector3.RIGHT, angle), Vector3(0.0, y * 0.5, w * 0.5) - up * 0.1), Vector3(float(side[2]), 0.2, ln))
 			im.add_quad_auto(&"curb", frame * Vector3(-float(side[2]) * 0.5, y, 0.0), frame * Vector3(float(side[2]) * 0.5, y, 0.0),
 					frame * Vector3(float(side[2]) * 0.5, 0.0, w), frame * Vector3(-float(side[2]) * 0.5, 0.0, w), frame.basis * up)
 			frame = f
@@ -1391,6 +1444,11 @@ func finish() -> void:
 		var im: InteriorMesh = _meshes[k]
 		if im.is_empty():
 			continue
+		var part: Dictionary = {}
+		for id: StringName in _sets.keys():
+			if int(_sets[id]["index"]) == k / SET_STRIDE:
+				part = _sets[id]
+		k = k % SET_STRIDE
 		var g: int = k % 16
 		var index: int = k / 16 - 8
 		var mi: MeshInstance3D = MeshInstance3D.new()
@@ -1403,7 +1461,7 @@ func finish() -> void:
 		var reach: float = GROUP_RANGE_M[g]
 		if reach > 0.0:
 			mi.visibility_range_end = reach + mi.mesh.get_aabb().size.length() * 0.5
-		root.add_child(mi)
+		(part.get("holder", root) as Node3D).add_child(mi)
 		mesh_nodes.append(mi)
 		if g > Group.DETAIL and _storey_info.has(index):
 			(_storey_info[index]["nodes"] as Array).append(mi)
@@ -1412,6 +1470,12 @@ func finish() -> void:
 	_meshes.clear()
 	for b: StaticBody3D in [body, glass_body]:
 		root.add_child(b)
+	for id2: StringName in _sets.keys():
+		var part2: Dictionary = _sets[id2]
+		root.add_child(part2["holder"] as Node3D)
+		(part2["holder"] as Node3D).add_child(part2["body"] as StaticBody3D)
+		(part2["holder"] as Node3D).add_child(part2["glass"] as StaticBody3D)
+		set_shown(id2, bool(part2["shown"]))
 	runtime = LandmarkRuntime.new()
 	runtime.name = "Runtime"
 	runtime.landmark = root
@@ -1444,7 +1508,12 @@ func dress() -> void:
 
 ## The Label3D of a text placed with id (after dress()).
 func get_label(id: StringName) -> Label3D:
-	return root.get_node_or_null(NodePath("Text_%s" % id)) as Label3D
+	return root.find_child("Text_%s" % id, true, false) as Label3D
+
+
+func _holder_of(item: Dictionary) -> Node3D:
+	var id: StringName = item.get("set", &"")
+	return _sets[id]["holder"] if _sets.has(id) else root
 
 
 func _make_label(l: Dictionary) -> void:
@@ -1459,7 +1528,7 @@ func _make_label(l: Dictionary) -> void:
 	t.double_sided = false
 	t.transform = l["xf"]
 	t.visibility_range_end = float(l["range"])
-	root.add_child(t, true)
+	_holder_of(l).add_child(t, true)
 	if not bool(l["glow"]) and int(l["zone"]) != 0:
 		runtime.add_label(t, int(l["zone"]), l["color"])
 	var index: int = int(l["storey"])
@@ -1473,7 +1542,7 @@ func _make_sign(s: Dictionary) -> void:
 	var px: Vector2i = Vector2i(maxi(32, roundi(size.x * ppm)), maxi(24, roundi(size.y * ppm)))
 	var holder: Node3D = Node3D.new()
 	holder.name = "Sign_%s" % s["id"]
-	root.add_child(holder, true)
+	_holder_of(s).add_child(holder, true)
 	holder.transform = s["xf"]
 	var text: String = root.tr(str(s["key"]))
 	var font_px: int = roundi(minf(float(px.y) * 0.62, float(px.x) * 1.6 / float(maxi(text.length(), 1))))
