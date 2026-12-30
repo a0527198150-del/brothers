@@ -50,7 +50,7 @@ func uses_left_stick() -> bool:
 func focus_by_meta(key: StringName, value: Variant, node: Node = self) -> bool:
 	for child: Node in node.get_children():
 		if not child.is_queued_for_deletion() and child is Control and child.has_meta(key) and child.get_meta(key) == value and (child as Control).is_visible_in_tree():
-			(child as Control).grab_focus.call_deferred()
+			TabletKit.focus_later(child as Control)
 			return true
 		if focus_by_meta(key, value, child):
 			return true

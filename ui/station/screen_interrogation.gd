@@ -205,7 +205,7 @@ func _fill_actions() -> void:
 			TabletKit.add_paragraph(column, tr(str(talk.suspect["lead_key"])), TabletKit.SMALL_SIZE, TabletKit.GOLD)
 		var done: Button = TabletKit.add_button(column, tr("STATION_OK"), TabletKit.TEXT_SIZE)
 		done.pressed.connect(close)
-		done.grab_focus.call_deferred()
+		TabletKit.focus_later(done)
 		return
 	for action: StringName in ACTIONS:
 		if action == Interrogation.ACT_DEAL and not bool(talk.suspect.get("deal", false)):
@@ -232,7 +232,7 @@ func _after_turn() -> void:
 func _focus_meta(meta: StringName, value: Variant) -> void:
 	for node: Node in body.find_children("*", "Button", true, false):
 		if node.has_meta(meta) and node.get_meta(meta) == value and not (node as Button).disabled:
-			(node as Button).grab_focus.call_deferred()
+			TabletKit.focus_later(node as Button)
 			return
 
 

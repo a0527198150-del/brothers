@@ -115,7 +115,7 @@ static func _build(mb: WorldMeshBuilder, prop: StringName) -> void:
 				var x: float = -0.74 + float(crate) * 0.49
 				_box(mb, Vector3(x, 0.92, 0.12), Vector3(0.45, 0.16, 0.62), WOOD.lightened(0.12), Vector3(0.22, 0.0, 0.0))
 				for fruit: int in 9:
-					mb.add_sphere(SOLID, Vector3(x - 0.13 + float(fruit % 3) * 0.13, 1.03 - float(fruit / 3 - 1) * 0.04, -0.06 + float(fruit / 3) * 0.18), Vector3.ONE * 0.068, 4, 6, goods[crate].lightened(0.06 * float(fruit % 2)))
+					mb.add_sphere(SOLID, Vector3(x - 0.13 + float(fruit % 3) * 0.13, 1.03 - float(fruit / 3 - 1) * 0.04, -0.06 + float(fruit / 3) * 0.18), Vector3.ONE * 0.068, 3, 5, goods[crate].lightened(0.06 * float(fruit % 2)))
 		&"court_net":
 			for side: float in [-1.0, 1.0]:
 				_tube(mb, Vector3(0.0, 0.0, side * 7.0), Vector3(0.0, 3.0, side * 7.0), 0.05, Color(0.2, 0.32, 0.24), 8)
@@ -149,7 +149,7 @@ static func _build(mb: WorldMeshBuilder, prop: StringName) -> void:
 				if bulb < 20:
 					var u: float = float(bulb + 1) / 20.0
 					_tube(mb, at, Vector3(-1.0 + u * 13.0, 6.1 - sin(PI * u) * 1.1, 0.0), 0.012, IRON, 3)
-				mb.add_sphere(GLOW, at - Vector3(0.0, 0.1, 0.0), Vector3.ONE * 0.065, 4, 6, Color(1.0, 0.84, 0.55))
+				mb.add_sphere(GLOW, at - Vector3(0.0, 0.1, 0.0), Vector3.ONE * 0.065, 3, 4, Color(1.0, 0.84, 0.55))
 		&"wreck":
 			var paint: Color = Color(0.36, 0.3, 0.26)
 			_box(mb, Vector3(0.0, 0.55, 0.0), Vector3(1.72, 0.5, 4.1), paint)
@@ -228,8 +228,8 @@ static func _flowers(mb: WorldMeshBuilder, at: Vector3, area: Vector2, count: in
 		var x: float = (fposmod(float(index) * 0.618, 1.0) - 0.5) * area.x
 		var z: float = (fposmod(float(index) * 0.382 + 0.3, 1.0) - 0.5) * area.y
 		var high: float = 0.1 + 0.09 * fposmod(float(index) * 0.27, 1.0)
-		mb.add_sphere(SOLID, at + Vector3(x, high * 0.4, z), Vector3(0.09, high * 0.7, 0.09), 4, 6, LEAF.lightened(0.05 * float(index % 3)))
-		mb.add_sphere(SOLID, at + Vector3(x, high + 0.03, z), Vector3(0.055, 0.04, 0.055), 4, 6, FLOWERS[index % FLOWERS.size()])
+		mb.add_sphere(SOLID, at + Vector3(x, high * 0.4, z), Vector3(0.09, high * 0.7, 0.09), 3, 5, LEAF.lightened(0.05 * float(index % 3)))
+		mb.add_sphere(SOLID, at + Vector3(x, high + 0.03, z), Vector3(0.055, 0.045, 0.055), 2, 5, FLOWERS[index % FLOWERS.size()])
 
 
 static func _canopy(mb: WorldMeshBuilder, top: Vector3, radius: float, colors: Array[Color]) -> void:

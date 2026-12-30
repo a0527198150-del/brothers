@@ -99,7 +99,7 @@ func _take(shot: String) -> void:
 				print("nobody at ", shot)
 				return
 			_look(who.global_position + Vector3(2.0, 1.9, 4.2) * (1.4 if shot == "hotspot" else 0.8), who.global_position + Vector3(0.0, 1.1, 0.0))
-	if shot.begins_with("street-") or shot.begins_with("mural") or shot.begins_with("court") or shot.begins_with("stall"):
+	if shot.begins_with("street-") or shot.begins_with("mural") or shot.begins_with("court") or shot.begins_with("stall") or shot.begins_with("tag") or shot.begins_with("shutter"):
 		await _shoot_street(shot)
 	if shot.begins_with("gallery"):
 		_build_gallery(int(shot.trim_prefix("gallery")))
@@ -124,17 +124,18 @@ func _shoot_street(shot: String) -> void:
 	await _frames(30)
 	while hood.states.size() < world.streamer.loaded.size():
 		await _frames(5)
+	await _frames(40)
 	var state: NeighbourhoodState = hood.states.values()[0]
 	print(shot, " tags ", state.count_on(&"tag"), "/", state.count_all(&"tag"), " shutters ", state.count_on(&"shutter"), "/", state.count_all(&"shutter"), " dead lamps ", state.count_on(&"dead_lamp"), "/", state.count_all(&"dead_lamp"), " things ", state.items.size())
 	match parts[0]:
 		"street":
 			_look(at + Vector3(0.0, 2.3, -17.0), at + Vector3(-21.0, 1.6, 2.0))
 		_:
-			var prop: StringName = {"mural": &"mural", "court": &"court_net", "stall": &"food_stall"}[parts[0]]
+			var prop: StringName = {"mural": &"mural", "court": &"court_net", "stall": &"food_stall", "tag": NeighbourhoodState.TAG, "shutter": NeighbourhoodState.SHUTTER}[parts[0]]
 			for candidate: NeighbourhoodState in hood.states.values():
 				for item: NeighbourhoodState.Item in candidate.items:
 					if item.prop == prop and item.on:
-						var place: Transform3D = candidate.global_transform * item.at
+						var place: Transform3D = (candidate.global_transform * item.at).orthonormalized()
 						world.player.global_position = place * Vector3(1.0, 0.3, 10.0)
 						world.streamer.update_now()
 						await _frames(20)
@@ -148,6 +149,18 @@ func _measure(shot: String) -> void:
 	await _shoot_street("street-%s" % shot.trim_prefix("perf-"))
 	var hood: Neighbourhood = link.find_child("Neighbourhood", false, false) as Neighbourhood
 	hood.set_process(false)
+	var cells: int = 0
+	var slowest: int = 0
+	var start: int = Time.get_ticks_usec()
+	for state: NeighbourhoodState in hood.states.values():
+		state._dirty.assign(state._cells.keys())
+		var before: int = Time.get_ticks_usec()
+		while state.build_next(world.player.global_position):
+			slowest = maxi(slowest, Time.get_ticks_usec() - before)
+			before = Time.get_ticks_usec()
+			cells += 1
+	print("perf %s cells %d in %d us, the slowest %d us" % [shot, cells, Time.get_ticks_usec() - start, slowest])
+	await _frames(30)
 	for turn: int in 4:
 		var eye: Vector3 = Vector3(1486.0, 2.4, 1881.0)
 		_look(eye, eye + Vector3.FORWARD.rotated(Vector3.UP, float(turn) * PI * 0.5) * 20.0 + Vector3(0.0, -0.6, 0.0))

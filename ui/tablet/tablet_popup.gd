@@ -76,7 +76,7 @@ func add_cancel(parent: Control) -> Button:
 func focus_first() -> void:
 	var control: Control = StationScreen.find_focusable(column)
 	if control != null:
-		control.grab_focus.call_deferred()
+		TabletKit.focus_later(control)
 
 
 func close() -> void:

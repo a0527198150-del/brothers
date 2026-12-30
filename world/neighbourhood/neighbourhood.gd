@@ -50,6 +50,7 @@ func _get_streamer() -> Node:
 
 
 func _process(delta: float) -> void:
+	_build_one()
 	_left_s -= delta
 	if _left_s > 0.0:
 		return
@@ -63,6 +64,13 @@ func _process(delta: float) -> void:
 	_dawn = false
 	_update_people()
 	_update_residents(_left_s)
+
+
+## One square of street things a frame, so a new chunk or a dawn never stops the picture.
+func _build_one() -> void:
+	for state: Variant in states.values():
+		if is_instance_valid(state) and (state as NeighbourhoodState).build_next(link.get_player_position()):
+			return
 
 
 ## A new chunk gets its look at once; one per call, so a drive stays smooth.

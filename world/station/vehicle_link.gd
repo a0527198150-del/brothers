@@ -24,6 +24,8 @@ const PAINTS: Dictionary[StringName, Array] = {
 var link: StationLink = null
 var car: Node3D = null
 var vehicle_id: int = -1
+## The real fleet of the yard, when the vehicles area is there.
+var bridge: FleetBridge = FleetBridge.new()
 
 var _base_tuning: Resource = null
 var _step_left_s: float = 0.0
@@ -32,7 +34,10 @@ var _last_at: Vector3 = Vector3.INF
 
 func setup(station_link: StationLink) -> void:
 	link = station_link
-	StationOps.fleet.active_changed.connect(func(_id: int) -> void: apply())
+	StationOps.fleet.active_changed.connect(func(id: int) -> void:
+		apply()
+		bridge.bring_out(id))
+	StationOps.fleet.job_done.connect(bridge.note_job)
 	StationOps.fleet.vehicle_changed.connect(func(id: int) -> void:
 		if id == vehicle_id:
 			apply())
@@ -52,7 +57,9 @@ func _process(delta: float) -> void:
 func step() -> void:
 	if not is_instance_valid(link.world):
 		return
-	if car != link.world.get(&"car"):
+	if bridge.connect_to(get_tree()):
+		bridge.sync()
+	elif car != link.world.get(&"car"):
 		apply()
 	var driven: Node3D = link.get_vehicle()
 	if driven == null:
@@ -69,6 +76,9 @@ func step() -> void:
 ## Puts the active vehicle's upgrades, paint, number and tones on the car in the world.
 func apply() -> void:
 	if not is_instance_valid(link.world):
+		return
+	if bridge.connect_to(get_tree()):
+		bridge.sync()
 		return
 	var active: Dictionary = StationOps.fleet.get_active()
 	if active.is_empty():

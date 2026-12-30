@@ -24,6 +24,9 @@ const LANTERN_Y: float = 2.9
 ## Seen from far too: lights, flags, the mural.
 const FAR_PROPS: Array[StringName] = [&"mural", &"string_lights", &"city_flag", &"court_net", &"bunting", &"wreck", &"food_stall", &"market_stall"]
 const EPSILON_M: float = 0.06
+## The things of the street are joined into one mesh for every square of this size, so only the near ones are drawn.
+const CELL_M: float = 100.0
+const CELL_HALF_DIAGONAL_M: float = 71.0
 
 
 class Item:
@@ -42,6 +45,10 @@ var items: Array[Item] = []
 
 var _by_prop: Dictionary[StringName, Array] = {}
 var _nodes: Dictionary[StringName, MultiMeshInstance3D] = {}
+## (cell x, cell z, 1 = seen from far) -> its things, its mesh, and the cells that wait for a new mesh.
+var _cells: Dictionary[Vector3i, Array] = {}
+var _cell_nodes: Dictionary[Vector3i, MeshInstance3D] = {}
+var _dirty: Array[Vector3i] = []
 var _body: StaticBody3D = null
 var _all_lamps: Array[Transform3D] = []
 var _cursor: int = 0
@@ -71,6 +78,7 @@ func setup(loaded_chunk: Node3D, coord: Vector2i, district_layout: DistrictLayou
 		item.on = is_wanted(item, crime)
 	for prop: StringName in _by_prop:
 		_rebuild(prop)
+	_dirty.assign(_cells.keys())
 
 
 ## True when the chunk paints its own walls, lamps and shops (the cooked chunks of the whole city).
@@ -136,6 +144,20 @@ func _add(prop: StringName, row: Dictionary, threshold: float, at: Transform3D, 
 	if not _by_prop.has(prop):
 		_by_prop[prop] = []
 	_by_prop[prop].append(item)
+	if not _is_on_the_house(prop):
+		var cell: Vector3i = _get_cell(item)
+		if not _cells.has(cell):
+			_cells[cell] = []
+		_cells[cell].append(item)
+
+
+## Tags, shutters and lamps repeat one mesh; everything else is joined by cells.
+static func _is_on_the_house(prop: StringName) -> bool:
+	return prop == TAG or prop == SHUTTER or prop == LAMP
+
+
+static func _get_cell(item: Item) -> Vector3i:
+	return Vector3i(floori(item.at.origin.x / CELL_M), floori(item.at.origin.z / CELL_M), 1 if FAR_PROPS.has(item.prop) else 0)
 
 
 ## Old chunk format: tags on the walls, shutters on the shops, lamps that do not burn.
@@ -260,6 +282,8 @@ func refresh(can_change: Callable, budget: int) -> int:
 			continue
 		item.on = not item.on
 		touched[item.prop] = true
+		if not _is_on_the_house(item.prop) and not _dirty.has(_get_cell(item)):
+			_dirty.append(_get_cell(item))
 		changed += 1
 		if changed >= budget:
 			break
@@ -288,7 +312,7 @@ func _rebuild(prop: StringName) -> void:
 		_nodes[prop].queue_free()
 		_nodes.erase(prop)
 	_rebuild_solids(prop, shown)
-	if shown.is_empty():
+	if shown.is_empty() or not _is_on_the_house(prop):
 		return
 	var mm: MultiMesh = MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -305,9 +329,56 @@ func _rebuild(prop: StringName) -> void:
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.layers = Constants.RENDER_LAYER_WORLD
 	# Measured to the middle of the chunk's things, so the range covers the whole chunk.
-	node.visibility_range_end = (FAR_VIEW_M if FAR_PROPS.has(prop) or prop == LAMP else (TAG_VIEW_M if prop == TAG or prop == SHUTTER else VIEW_M)) + layout.chunk_size * 0.5
+	node.visibility_range_end = (FAR_VIEW_M if prop == LAMP else TAG_VIEW_M) + layout.chunk_size * 0.5
 	add_child(node)
 	_nodes[prop] = node
+
+
+## Joins the things of one waiting cell, the nearest to [param eye] first. False when nothing waits.
+func build_next(eye: Vector3) -> bool:
+	if _dirty.is_empty():
+		return false
+	var best: int = 0
+	var nearest: float = INF
+	for index: int in _dirty.size():
+		var middle: Vector3 = global_position + Vector3((float(_dirty[index].x) + 0.5) * CELL_M, eye.y - global_position.y, (float(_dirty[index].y) + 0.5) * CELL_M)
+		var distance: float = middle.distance_squared_to(eye)
+		if distance < nearest:
+			nearest = distance
+			best = index
+	_build_cell(_dirty.pop_at(best))
+	return true
+
+
+func _build_cell(cell: Vector3i) -> void:
+	if _cell_nodes.has(cell):
+		_cell_nodes[cell].queue_free()
+		_cell_nodes.erase(cell)
+	var tools: Dictionary[StringName, SurfaceTool] = {}
+	for item: Item in _cells[cell]:
+		if not item.on:
+			continue
+		var mesh: ArrayMesh = StreetProps.get_mesh(item.prop)
+		for surface: int in mesh.get_surface_count():
+			var key: StringName = StringName(mesh.surface_get_name(surface))
+			if not tools.has(key):
+				tools[key] = SurfaceTool.new()
+				tools[key].begin(Mesh.PRIMITIVE_TRIANGLES)
+			tools[key].append_from(mesh, surface, item.at)
+	if tools.is_empty():
+		return
+	var joined: ArrayMesh = ArrayMesh.new()
+	for key: StringName in tools:
+		tools[key].commit(joined)
+		joined.surface_set_material(joined.get_surface_count() - 1, WorldMaterials.get_material(key))
+	var node: MeshInstance3D = MeshInstance3D.new()
+	node.name = "Street_%d_%d_%d" % [cell.x, cell.y, cell.z]
+	node.mesh = joined
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	node.layers = Constants.RENDER_LAYER_WORLD
+	node.visibility_range_end = (FAR_VIEW_M if cell.z == 1 else VIEW_M) + CELL_HALF_DIAGONAL_M
+	add_child(node)
+	_cell_nodes[cell] = node
 
 
 static func _get_mesh(prop: StringName) -> Mesh:
@@ -331,7 +402,7 @@ static func _get_mesh(prop: StringName) -> Mesh:
 					var key: StringName = StringName(_lamp_dead.surface_get_name(surface))
 					_lamp_dead.surface_set_material(surface, WorldMaterials.get_material(&"metal_dark" if key == &"lamp_glow" else key))
 			return _lamp_dead
-	return StreetProps.get_mesh(prop)
+	return null
 
 
 ## A rolled-down shutter one metre wide (stretched to the shop): slats and a lock bar.
@@ -339,7 +410,8 @@ static func _make_shutter() -> ArrayMesh:
 	var mb: WorldMeshBuilder = WorldMeshBuilder.new()
 	var steel: Color = Color(0.4, 0.42, 0.44)
 	for slat: int in 13:
-		mb.add_box(&"person", Transform3D(Basis(Vector3.RIGHT, 0.22), Vector3(0.0, 0.66 + float(slat) * 0.185, 0.0)), Vector3(1.0, 0.18, 0.03), steel.darkened(0.06 * float(slat % 2)))
+		var low: float = 0.57 + float(slat) * 0.185
+		mb.add_quad_auto(&"person", Vector3(-0.5, low, 0.03), Vector3(0.5, low, 0.03), Vector3(0.5, low + 0.185, 0.0), Vector3(-0.5, low + 0.185, 0.0), Vector3(0.0, 0.16, 1.0).normalized(), steel.darkened(0.06 * float(slat % 2)))
 	mb.add_box(&"person", Transform3D(Basis.IDENTITY, Vector3(0.0, 0.57, 0.02)), Vector3(1.0, 0.07, 0.06), steel.darkened(0.45))
 	mb.add_box(&"person", Transform3D(Basis.IDENTITY, Vector3(0.0, 3.02, 0.0)), Vector3(1.0, 0.16, 0.12), steel.darkened(0.3))
 	var instance: MeshInstance3D = mb.commit_instance("Shutter", false)
@@ -365,10 +437,12 @@ func _apply_lamps(dead: Array) -> void:
 			for index: int in lamps.multimesh.instance_count:
 				all.append(lamps.multimesh.get_instance_transform(index))
 			lamps.set_meta(&"all", all)
-		var list: Array = lamps.get_meta(&"all")
-		for index: int in list.size():
-			var lamp: Transform3D = list[index]
-			lamps.multimesh.set_instance_transform(index, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * 0.0001), lamp.origin) if off.has(lamp.origin.snappedf(0.01)) else lamp)
+		var burning: int = 0
+		for lamp: Transform3D in lamps.get_meta(&"all"):
+			if not off.has(lamp.origin.snappedf(0.01)):
+				lamps.multimesh.set_instance_transform(burning, lamp)
+				burning += 1
+		lamps.multimesh.visible_instance_count = burning
 	if not _lamps_asked:
 		_lamps_asked = true
 		_refresh_light_pool.call_deferred()

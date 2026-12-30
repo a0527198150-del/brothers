@@ -180,3 +180,41 @@ func test_every_screen_with_the_pad() -> void:
 		if link.screen != null:
 			link.screen.close()
 		await get_tree().process_frame
+
+
+## Every call that docs/handoff/station_mgmt.md shows to the mission authors.
+func test_what_the_mission_authors_call() -> void:
+	await spawn_world()
+	assert_true(CaseFiles.add_evidence(&"ledger", {"district": 1, "quality": 80, "place_key": "DISTRICT_OLD_MARKET"}) != "", "evidence")
+	var at: Vector3 = world.player.global_position + Vector3(0.0, 0.0, 6.0)
+	var man: StationPerson = link.field.add_witness(at, 0, 77, {"color": 2, "plate": "4KTM518"}, at, {"force_talk": true, "stay_s": 600.0})
+	assert_not_null(man, "a witness on the street")
+	var box: EvidenceBox = link.field.drop_box(at + Vector3(1.0, 0.0, 0.0), &"weapon", 0)
+	assert_not_null(box, "evidence on the ground")
+	assert_true(StationOps.inbox.post(&"graves", "MSG_ACADEMY_OPEN", "MSG_ACADEMY_OPEN_BODY") > 0, "a message")
+	var cameras: Array[StringName] = CameraSystem.grant_mission_cameras(&"m_2_2")
+	assert_true(not cameras.is_empty() and CameraSystem.is_working(cameras[0]), "the camera of the diner")
+	var entries: Array[Dictionary] = [{"kind": &"car", "plate": "4KTM518", "lane": 0, "stop_s": 12.0}]
+	var now_h: float = StationData.now_hours()
+	CameraSystem.recorder.plant_scene(&"diner_van", cameras[0], now_h - 1.0, entries, "MSG_ACADEMY_OPEN", true)
+	var seen: Array[StringName] = []
+	CameraSystem.recorder.scene_seen.connect(func(scene_id: StringName, _camera_id: StringName) -> void: seen.append(scene_id))
+	for second: int in 30:
+		CameraSystem.recorder.look_at_moment(cameras[0], now_h - 1.0 + float(second) / 120.0)
+	assert_true(seen.has(&"diner_van"), "the van is on the recording")
+	var outcomes: Array[StringName] = []
+	CaseFiles.interrogation_finished.connect(func(_id: StringName, outcome: StringName) -> void: outcomes.append(outcome), CONNECT_ONE_SHOT)
+	var talk: Interrogation = CaseFiles.request_interrogation(&"my_man", {"case": "baron", "temper": "tough", "pressure": 20, "trust": 10,
+		"name_key": "INT_EDDIE_NAME", "role_key": "INT_EDDIE_ROLE", "hello_key": "INT_EDDIE_HELLO", "confess_key": "INT_EDDIE_CONFESS",
+		"coop_key": "INT_EDDIE_COOP", "lead_key": "INT_EDDIE_LEAD", "lead_spot": "", "deal": false, "right_hand": false,
+		"statements": [{"id": "s1", "text_key": "INT_EDDIE_SAYS_1", "against": ["clip", "ledger"]}]})
+	assert_not_null(talk, "an interrogation of the mission's own man")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_true(link.screen is ScreenInterrogation, "its screen opened")
+	for _n: int in 40:
+		if talk.is_over():
+			break
+		talk.act(Interrogation.ACT_PUSH)
+	assert_eq(outcomes.size(), 1, "the mission hears the end")
+	link.screen.close()

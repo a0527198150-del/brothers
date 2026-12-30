@@ -73,7 +73,7 @@ func open_message(id: int) -> void:
 	refresh()
 	for node: Node in _list.get_children():
 		if node is Button and StationData.i(node.get_meta(&"message", 0)) == id:
-			(node as Button).grab_focus.call_deferred()
+			TabletKit.focus_later(node as Button)
 
 
 func _fill_letter() -> void:

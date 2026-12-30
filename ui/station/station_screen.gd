@@ -201,7 +201,7 @@ func ask(title: String, text: String, accept_text: String, on_accept: Callable) 
 	accept.pressed.connect(_accept_overlay)
 	var cancel: Button = TabletKit.add_button(row, tr("STATION_CANCEL"), TabletKit.TEXT_SIZE)
 	cancel.pressed.connect(_close_overlay)
-	accept.grab_focus.call_deferred()
+	TabletKit.focus_later(accept)
 
 
 ## Asks about buying [param item_id] and shows the receipt. [param on_done] is called after a purchase.
@@ -248,7 +248,7 @@ func show_receipt(receipt: Dictionary) -> void:
 	_add_dashes(column)
 	var ok: Button = TabletKit.add_button(column, tr("STATION_OK"), TabletKit.TEXT_SIZE)
 	ok.pressed.connect(_close_overlay)
-	ok.grab_focus.call_deferred()
+	TabletKit.focus_later(ok)
 
 
 ## True while a question or a receipt is over the screen.
