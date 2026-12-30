@@ -12,6 +12,8 @@ const KIT_SHADER: Shader = preload("res://shaders/world_kit.gdshader")
 const SHOP_SHADER: Shader = preload("res://shaders/world_shop.gdshader")
 const FOLIAGE_SHADER: Shader = preload("res://shaders/world_foliage.gdshader")
 const FENCE_SHADER: Shader = preload("res://shaders/world_fence.gdshader")
+const GRAFFITI_SHADER: Shader = preload("res://shaders/world_graffiti.gdshader")
+const STEAM_SHADER: Shader = preload("res://shaders/world_steam.gdshader")
 const HLOD_SHADER: Shader = preload("res://shaders/city_hlod.gdshader")
 
 const NOISE_SIZE: int = 256
@@ -158,6 +160,7 @@ static func _awning(a: Color, b: Color, striped: float) -> ShaderMaterial:
 static func _plain(shader: Shader) -> ShaderMaterial:
 	var m: ShaderMaterial = ShaderMaterial.new()
 	m.shader = shader
+	m.set_shader_parameter(&"srgb_probe", Color(0.5, 0.5, 0.5))
 	return m
 
 
@@ -179,6 +182,8 @@ static func _create(key: StringName) -> Material:
 			return _plain(FOLIAGE_SHADER)
 		&"hlod":
 			return _plain(HLOD_SHADER)
+		&"steam":
+			return _plain(STEAM_SHADER)
 		&"chain_link":
 			return _plain(FENCE_SHADER)
 		&"facade_brick_red":
@@ -319,6 +324,8 @@ static func _create(key: StringName) -> Material:
 			return pm
 	if String(key).begins_with("shop_mix"):
 		return _plain(SHOP_SHADER)
+	if String(key).begins_with("graffiti"):
+		return _plain(GRAFFITI_SHADER)
 	if MaterialPalette.KIT.has(key):
 		return _std((MaterialPalette.KIT[key] as Array)[0], 0.8)
 	if MaterialPalette.facade_index(key) >= 0:

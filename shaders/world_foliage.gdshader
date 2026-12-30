@@ -6,6 +6,10 @@ render_mode cull_back;
 global uniform float wind_strength;
 global uniform float wetness;
 
+// Set to Color(0.5, 0.5, 0.5): tells whether this renderer turns source_color values into linear light, so the
+// vertex colours are treated the same way as every other material's colour.
+uniform vec3 srgb_probe : source_color = vec3(0.5);
+
 varying vec3 world_pos;
 
 float hash12(vec2 p) {
@@ -33,7 +37,9 @@ void vertex() {
 
 void fragment() {
 	vec3 c = COLOR.rgb;
-	c = mix(pow((c + vec3(0.055)) / 1.055, vec3(2.4)), c / 12.92, step(c, vec3(0.04045)));
+	if (srgb_probe.r < 0.35) {
+		c = mix(pow((c + vec3(0.055)) / 1.055, vec3(2.4)), c / 12.92, step(c, vec3(0.04045)));
+	}
 	if (COLOR.a > 0.05) {
 		vec2 q = vec2(world_pos.x + world_pos.z * 0.7, world_pos.y * 1.3 - world_pos.z * 0.4);
 		float leaf = vnoise(q * 5.0) * 0.6 + vnoise(q * 13.0) * 0.4;

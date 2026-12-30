@@ -47,8 +47,8 @@ uniform vec3 sky_reflect_color : source_color = vec3(0.42, 0.47, 0.55);
 // pal_a = colour 1 + puddles, pal_b = colour 2 + dry roughness, pal_c = slab size, paint, street details, pattern.
 // Patterns: 0 none, 1 cobbles, 2 crop rows, 3 grass, 4 gravel, 5 planks.
 uniform float use_palette = 0.0;
-uniform vec4 pal_a[24];
-uniform vec4 pal_b[24];
+uniform vec4 pal_a[24] : source_color;
+uniform vec4 pal_b[24] : source_color;
 uniform vec4 pal_c[24];
 
 varying vec3 world_pos;

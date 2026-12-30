@@ -193,42 +193,42 @@ static func facade_far_color(key: StringName) -> Color:
 	return c
 
 
-static func _lin(c: Color, w: float) -> Vector4:
-	var l: Color = c.srgb_to_linear()
-	return Vector4(l.r, l.g, l.b, w)
+static func _entry(c: Color, w: float) -> Color:
+	return Color(c.r, c.g, c.b, w)
 
 
-static func _pad(list: PackedVector4Array) -> PackedVector4Array:
+static func _pad(list: PackedColorArray) -> PackedColorArray:
 	list.resize(PALETTE_SIZE)
 	return list
 
 
 ## Fills the palette uniforms of the merged ground material.
 static func apply_ground(m: ShaderMaterial) -> void:
-	var a: PackedVector4Array = PackedVector4Array()
-	var b: PackedVector4Array = PackedVector4Array()
+	var a: PackedColorArray = PackedColorArray()
+	var b: PackedColorArray = PackedColorArray()
 	var c: PackedVector4Array = PackedVector4Array()
 	for e: Array in GROUND:
-		a.append(_lin(e[1], float(e[3])))
-		b.append(_lin(e[2], float(e[5])))
+		a.append(_entry(e[1], float(e[3])))
+		b.append(_entry(e[2], float(e[5])))
 		c.append(Vector4(float(e[4]), float(e[6]), float(e[7]), float(int(e[8]))))
 	m.set_shader_parameter(&"use_palette", 1.0)
 	m.set_shader_parameter(&"pal_a", _pad(a))
 	m.set_shader_parameter(&"pal_b", _pad(b))
-	m.set_shader_parameter(&"pal_c", _pad(c))
+	c.resize(PALETTE_SIZE)
+	m.set_shader_parameter(&"pal_c", c)
 
 
 ## Fills the palette uniforms of the merged facade material.
 static func apply_facades(m: ShaderMaterial) -> void:
-	var a: PackedVector4Array = PackedVector4Array()
-	var b: PackedVector4Array = PackedVector4Array()
-	var mo: PackedVector4Array = PackedVector4Array()
-	var f: PackedVector4Array = PackedVector4Array()
+	var a: PackedColorArray = PackedColorArray()
+	var b: PackedColorArray = PackedColorArray()
+	var mo: PackedColorArray = PackedColorArray()
+	var f: PackedColorArray = PackedColorArray()
 	for e: Array in FACADES:
-		a.append(_lin(e[1], float(int(e[5]))))
-		b.append(_lin(e[2], float(e[6])))
-		mo.append(_lin(e[3], float(e[7])))
-		f.append(_lin(e[4], float(e[8])))
+		a.append(_entry(e[1], float(int(e[5]))))
+		b.append(_entry(e[2], float(e[6])))
+		mo.append(_entry(e[3], float(e[7])))
+		f.append(_entry(e[4], float(e[8])))
 	m.set_shader_parameter(&"use_palette", 1.0)
 	m.set_shader_parameter(&"pal_a", _pad(a))
 	m.set_shader_parameter(&"pal_b", _pad(b))

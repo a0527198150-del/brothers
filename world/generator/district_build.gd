@@ -7,6 +7,7 @@ extends SceneTree
 ## --district=all    every district (also the default)
 ## --chunk=x,y       only that chunk of the district (quick look while working)
 ## --layout-only     save the layout, bake nothing
+## --props           only rebuild the shared prop meshes (parked cars; after TrafficCar's bodies changed)
 
 
 func _initialize() -> void:
@@ -21,6 +22,10 @@ func _initialize() -> void:
 			chunk = Vector2i(int(v.get_slice(",", 0)), int(v.get_slice(",", 1)))
 		elif arg == "--layout-only":
 			bake = false
+		elif arg == "--props":
+			ParkedCarKit.bake_meshes()
+			quit(0)
+			return
 	var ids: Array[StringName] = []
 	for id: StringName in CityPlan.DISTRICT_IDS:
 		if only == "all" or String(id) == only:

@@ -8,6 +8,10 @@ render_mode cull_back;
 global uniform float wetness;
 global uniform float night_factor;
 
+// Set to Color(0.5, 0.5, 0.5): tells whether this renderer turns source_color values into linear light, so the
+// vertex colours are treated the same way as every other material's colour.
+uniform vec3 srgb_probe : source_color = vec3(0.5);
+
 varying vec3 world_pos;
 varying vec3 world_normal;
 varying flat int kit_class;
@@ -34,7 +38,9 @@ void vertex() {
 
 void fragment() {
 	vec3 c = COLOR.rgb;
-	c = mix(pow((c + vec3(0.055)) / 1.055, vec3(2.4)), c / 12.92, step(c, vec3(0.04045)));
+	if (srgb_probe.r < 0.35) {
+		c = mix(pow((c + vec3(0.055)) / 1.055, vec3(2.4)), c / 12.92, step(c, vec3(0.04045)));
+	}
 	float rough = 0.9;
 	float metal = 0.0;
 	vec3 emit = vec3(0.0);

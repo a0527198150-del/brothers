@@ -37,10 +37,10 @@ uniform float canyon_height = 12.0;
 // Patterns: 0 brick, 1 stone blocks, 2 plaster, 3 corrugated sheet metal, 4 glass curtain wall, 5 planks,
 // 6 concrete panels.
 uniform float use_palette = 0.0;
-uniform vec4 pal_a[24];
-uniform vec4 pal_b[24];
-uniform vec4 pal_m[24];
-uniform vec4 pal_f[24];
+uniform vec4 pal_a[24] : source_color;
+uniform vec4 pal_b[24] : source_color;
+uniform vec4 pal_m[24] : source_color;
+uniform vec4 pal_f[24] : source_color;
 
 float hash12(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
