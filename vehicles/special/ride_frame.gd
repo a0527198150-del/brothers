@@ -53,7 +53,7 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
-	for rider: Node3D in riders.duplicate():
+	for rider: Node3D in get_riders():
 		_leave(rider)
 
 
@@ -78,11 +78,8 @@ func step(delta: float) -> void:
 		frame_velocity = moved / delta
 	if not riders.is_empty() and not now.is_equal_approx(_last):
 		var change: Transform3D = now * _last.affine_inverse()
-		for rider: Node3D in riders.duplicate():
-			if is_instance_valid(rider) and rider.is_inside_tree():
-				carry(rider, change)
-			else:
-				riders.erase(rider)
+		for rider: Node3D in get_riders():
+			carry(rider, change)
 	_last = now
 	_tick += 1
 	if _tick >= SCAN_INTERVAL:
@@ -111,8 +108,8 @@ static func carry(rider: Node3D, change: Transform3D) -> void:
 ## Checks who is inside the bounds now.
 func scan() -> void:
 	var inverse: Transform3D = body.global_transform.affine_inverse()
-	for rider: Node3D in riders.duplicate():
-		if not is_instance_valid(rider) or not rider.is_inside_tree() or not active \
+	for rider: Node3D in get_riders():
+		if not active \
 				or not bounds.grow(LEAVE_MARGIN_M).has_point(inverse * rider.global_position) \
 				or rider.process_mode == Node.PROCESS_MODE_DISABLED:
 			_leave(rider)
@@ -125,6 +122,18 @@ func scan() -> void:
 				continue
 			if bounds.has_point(inverse * person.global_position):
 				_enter(person)
+
+
+## Who rides now (freed people are dropped from the list).
+func get_riders() -> Array[Node3D]:
+	var out: Array[Node3D] = []
+	for i: int in range(riders.size() - 1, -1, -1):
+		var rider: Variant = riders[i]
+		if is_instance_valid(rider) and (rider as Node3D).is_inside_tree():
+			out.append(rider)
+		else:
+			riders.remove_at(i)
+	return out
 
 
 func is_riding(person: Node3D) -> bool:
@@ -144,9 +153,8 @@ func set_sealed(sealed: bool) -> void:
 	if _sealed == sealed:
 		return
 	_sealed = sealed
-	for rider: Node3D in riders:
-		if is_instance_valid(rider):
-			_apply_mask(rider, true)
+	for rider: Node3D in get_riders():
+		_apply_mask(rider, true)
 
 
 func is_sealed() -> bool:

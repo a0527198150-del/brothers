@@ -144,12 +144,13 @@ static func get_dirt_texture(heavy: bool = false) -> Texture2D:
 	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 	noise.frequency = 0.016
 	noise.fractal_octaves = 6
+	noise.fractal_gain = 0.62
 	noise.seed = 71
 	var ramp: Gradient = Gradient.new()
-	ramp.set_color(0, Color(0.52, 0.48, 0.44) if heavy else Color(0.8, 0.79, 0.77))
+	ramp.set_color(0, Color(0.7, 0.66, 0.61) if heavy else Color(0.86, 0.85, 0.83))
 	ramp.set_color(1, Color(1.0, 1.0, 1.0))
 	ramp.set_offset(0, 0.18)
-	ramp.set_offset(1, 0.55)
+	ramp.set_offset(1, 0.7)
 	var tex: NoiseTexture2D = NoiseTexture2D.new()
 	tex.width = DIRT_SIZE
 	tex.height = DIRT_SIZE

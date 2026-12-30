@@ -759,7 +759,7 @@ func _update_lod(delta: float) -> void:
 		return
 	_lod_timer_s = 0.5
 	var viewer: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
-	if controlled or tow_rope != null or not ride.riders.is_empty() or viewer == null:
+	if controlled or tow_rope != null or not ride.get_riders().is_empty() or viewer == null:
 		set_simple(false)
 		return
 	var d: float = viewer.global_position.distance_to(global_position)

@@ -1569,3 +1569,6 @@ BOAT_PROMPT_ASHORE,לרדת לרציף
 BOAT_PROMPT_DECK,לעזוב את ההגה
 BOAT_PROMPT_HELM,לתפוס את ההגה
 BOAT_PROMPT_ENTER,לעלות לסירה
+RAIL_PROMPT_LADDER_UP,לטפס בסולם
+RAIL_PROMPT_LADDER_DOWN,לרדת בסולם
+RAIL_PROMPT_HANDBRAKE,להפעיל מעצור יד

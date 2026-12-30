@@ -38,9 +38,9 @@ func add_loft(id: StringName, rings: Array[PackedVector3Array], closed: bool, ca
 	st.index()
 	append_mesh(id, st.commit(), Transform3D.IDENTITY)
 	if cap_start:
-		_fan(id, rings[0], not flip)
+		_fan(id, rings[0], rings[1])
 	if cap_end:
-		_fan(id, rings[rings.size() - 1], flip)
+		_fan(id, rings[rings.size() - 1], rings[rings.size() - 2])
 
 
 ## A round tube through [param path] (rails, masts, davits, skids).
@@ -108,18 +108,25 @@ func _quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, uv0:
 			st.add_vertex(tri[k + i][0])
 
 
-func _fan(id: StringName, ring: PackedVector3Array, flip: bool) -> void:
-	var center: Vector3 = Vector3.ZERO
-	for p: Vector3 in ring:
-		center += p
-	center /= float(ring.size())
+## Flat end of a loft, facing away from the ring next to it.
+func _fan(id: StringName, ring: PackedVector3Array, inner: PackedVector3Array) -> void:
+	var center: Vector3 = _middle(ring)
 	var normal: Vector3 = Vector3.ZERO
 	for i: int in ring.size():
 		normal += (ring[i] - center).cross(ring[(i + 1) % ring.size()] - center)
-	normal = normal.normalized() if not flip else -normal.normalized()
+	normal = normal.normalized()
+	if normal.dot(center - _middle(inner)) < 0.0:
+		normal = -normal
 	var st: SurfaceTool = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i: int in ring.size():
 		_add_tri(st, center, ring[i], ring[(i + 1) % ring.size()], normal)
 	st.index()
 	append_mesh(id, st.commit(), Transform3D.IDENTITY)
+
+
+static func _middle(ring: PackedVector3Array) -> Vector3:
+	var center: Vector3 = Vector3.ZERO
+	for p: Vector3 in ring:
+		center += p
+	return center / float(ring.size())
