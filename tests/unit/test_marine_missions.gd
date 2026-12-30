@@ -196,7 +196,7 @@ func test_mission_3_10_yacht() -> void:
 	assert_true(await _until(func() -> bool: return BoatBoarding.check(ours, yacht) == BoatBoarding.Result.OK, 20.0), "the wave that lifts both")
 	link.jump_to(yacht)
 	await _wait(1.2)
-	assert_true(yacht.to_local(player.global_position).length() < yacht.spec.length_m * 0.6, "on her deck")
+	assert_true(yacht.to_local(player.global_position).length() < yacht.spec.length_m * 0.6, "on the deck")
 	var bag: FloatingObject = FloatingObject.new()
 	bag.kind = FloatingObject.KIND_BAG
 	bag.object_id = &"m310_ledger"
@@ -314,22 +314,22 @@ func test_mission_5_10_runway_block() -> void:
 # ------------------------------------------------------------------------------------------------- side missions
 ## Harbour 1 (man overboard), 5 (boat without a crew), 6 (lighthouse relief), 7 (tour boat in tow).
 func test_harbor_side_missions() -> void:
-	# נ1: event "collected" with his id when he sits in the boat.
+	# Harbour 1: event "collected" with his id when he sits in the boat.
 	var man: Swimmer = link.spawn_swimmer(SEA + Vector3(5.0, 0.0, 0.0), &"n1_sailor")
 	var ours: Boat = link.spawn_boat(BoatCatalog.POLICE, SEA, 0.0, &"n1_boat")
 	man.rescued.connect(func(_s: Swimmer, _b: Boat) -> void: _note("rescued"))
 	await _wait(0.5)
 	LifeRing.throw_from(ours, man.global_position)
 	assert_true(await _until(func() -> bool: return events.has("rescued"), 25.0), "the ring, the ladder, a seat")
-	# נ5: a boat drifts with a dead engine and nobody on board: go beside it, jump over, look around.
+	# Harbour 5: a boat drifts with a dead engine and nobody on board: go beside it, jump over, look around.
 	var ghost: Boat = link.spawn_boat(BoatCatalog.FISHING, SEA + Vector3(0.0, 0.0, 60.0), 1.0, &"n5_ghost", false)
 	ghost.set_engine(false)
 	assert_true(ghost.seated.is_empty(), "nobody")
-	# נ7: the tour boat's engine is dead; E at the helm offers the rope, "boat_in_tow" comes, then the marina.
+	# Harbour 7: the tour boat's engine is dead; E at the helm offers the rope, "boat_in_tow" comes, then the marina.
 	var tour: Boat = link.spawn_boat(BoatCatalog.TOUR, SEA + Vector3(0.0, 0.0, -60.0), 0.0, &"n7_tour", false)
 	tour.damage_engine(9999.0)
 	assert_true(BoatActions.needs_tow(tour) and tour.seated.size() >= 6, "men on the benches: %d" % tour.seated.size())
-	# נ6: supplies to the lighthouse: a mooring at its foot is all that is needed.
+	# Harbour 6: supplies to the lighthouse: a mooring at its foot is all that is needed.
 	var foot: Mooring = Mooring.new()
 	foot.mooring_id = &"mooring_lighthouse"
 	link.root.add_child(foot)
