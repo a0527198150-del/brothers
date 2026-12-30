@@ -279,7 +279,7 @@ func _start_drive(unit: PoliceUnit, task: UnitTask) -> void:
 		unit.set_state(PoliceUnit.STATE_HOLD)
 		return
 	if unit.state == PoliceUnit.STATE_STATION:
-		unit.position = _leave_station_point()
+		unit.position = get_start_point()
 	if work.can_load_from_here(unit, get_agent(unit), task):
 		unit.set_state(state_for(task))
 		get_agent(unit).vehicle.stop()
@@ -316,7 +316,7 @@ func find_route(unit: PoliceUnit, to: Vector3) -> UnitRoute:
 
 ## Units leave the station from its street; when the player stands there they come from round the corner instead of
 ## appearing in front of him.
-func _leave_station_point() -> Vector3:
+func get_start_point() -> Vector3:
 	var station: Vector3 = OfficerForce.get_station_position()
 	var player: Vector3 = get_player_position()
 	if player != Vector3.INF and player.distance_to(station) < LEAVE_STATION_MIN_M:

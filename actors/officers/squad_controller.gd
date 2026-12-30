@@ -176,8 +176,8 @@ func create_team(letter: StringName, size: int = 4, kinds: Array[StringName] = [
 	while count < size:
 		var part: int = mini(size - count, 4 if wanted[0] == OfficerConfig.KIND_SPECIAL and count == 0 and size >= 4 else 2)
 		var lent: PoliceUnit = sim.force.add_loaned_unit(OfficerConfig.KIND_SPECIAL if part > 2 else wanted[wanted.size() - 1], part, level)
-		if at != Vector3.INF:
-			lent.position = at
+		# Lent men come by car from round the corner, not out of the station's front steps.
+		lent.position = at if at != Vector3.INF else sim.get_start_point()
 		team.units.append(lent)
 		count += part
 	teams[letter] = team

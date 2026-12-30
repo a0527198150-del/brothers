@@ -345,6 +345,11 @@ func snap_to_road(p: Vector3) -> Transform3D:
 func random_point(rng: RandomNumberGenerator, around: Vector3, min_m: float, max_m: float) -> Vector3:
 	if graph == null or graph.get_lane_count() == 0:
 		return around
+	if graph is CityLaneGraph:
+		# Thousands of lanes: only those near the place are drawn from.
+		var on_road: Vector3 = CityRoads.random_point_on_road(around, min_m, max_m, rng)
+		if on_road.is_finite():
+			return on_road
 	for attempt: int in 24:
 		var lane: int = rng.randi_range(0, graph.get_lane_count() - 1)
 		if graph.lane_junction[lane] or graph.lane_next[lane].is_empty():

@@ -854,6 +854,12 @@ func play_squads_take_the_warehouses() -> void:
 	ok(squads.send(&"B", &"w2"), "team B by the mission")
 	ok(squads.send(&"C", &"w3"), "team C by the mission")
 	ok(await wait_for(func() -> bool: return results.has(&"w1") and results.has(&"w2"), 240.0), "two buildings done: %s" % str(results.keys()))
+	if results.size() < 2:
+		for letter: StringName in [&"A", &"B"]:
+			var team: SquadController.Team = squads.get_team(letter)
+			print("      team %s %s at site %s (%s), home %s" % [letter, team.state, team.site_id, squads.get_site(team.site_id).position.snappedf(0.1) if squads.get_site(team.site_id) != null else "-", home.snappedf(0.1)])
+			for unit: PoliceUnit in team.units:
+				_print_unit(unit, squads.get_site(team.site_id).position if squads.get_site(team.site_id) != null else unit.position)
 	ok(str(results.get(&"w1", {}).get("state", "")) == "clear", "the empty one is clear")
 	ok(int(results.get(&"w2", {}).get("arrested", 0)) >= 2, "the guards of the second one are arrested (%s)" % str(results.get(&"w2", {})))
 	if not results.has(&"w3"):

@@ -36,8 +36,10 @@ func _init(world: Node3D) -> void:
 func release() -> void:
 	_waiting.clear()
 	_grid = null
-	AISteering.way_finder = Callable()
-	AISteering.passable = []
+	# A new world (a loaded game) may have taken the hook over already.
+	if AISteering.way_finder.get_object() == self:
+		AISteering.way_finder = Callable()
+		AISteering.passable = []
 
 
 func tick(delta: float) -> void:
