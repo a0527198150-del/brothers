@@ -48,6 +48,17 @@ func test_settings_round_trip_keeps_values_and_graphics_level() -> void:
 	assert_eq(GraphicsLevel.load_requested_level(SETTINGS_FILE), GraphicsLevel.Level.HIGH, "graphics level kept")
 
 
+func test_the_hardware_check_sets_the_automatic_level() -> void:
+	var settings: GameSettings = GameSettings.new(SETTINGS_FILE)
+	assert_eq(settings.resolve_quality_level(), Constants.QUALITY_DEFAULT, "nothing checked yet")
+	assert_eq(settings.save_auto_level(Constants.QUALITY_LOW), OK)
+	assert_eq(settings.resolve_quality_level(), Constants.QUALITY_LOW, "automatic = what the check said")
+	assert_eq(settings.save_file(), OK)
+	assert_eq(settings.resolve_quality_level(), Constants.QUALITY_LOW, "stays in the file")
+	settings.set_value(GameSettings.SECTION_GRAPHICS, "quality", Constants.QUALITY_HIGH, false)
+	assert_eq(settings.resolve_quality_level(), Constants.QUALITY_HIGH, "his own choice wins")
+
+
 func test_bad_values_are_clamped_and_missing_file_gives_defaults() -> void:
 	var settings: GameSettings = GameSettings.new(SETTINGS_FILE)
 	assert_eq(settings.load_file(), ERR_FILE_NOT_FOUND, "no file yet")

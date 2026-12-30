@@ -352,3 +352,13 @@ func test_district_lookup_and_signal() -> void:
 func _ray(world: GameWorld, from: Vector3, to: Vector3) -> Dictionary:
 	return world.get_world_3d().direct_space_state.intersect_ray(
 			PhysicsRayQueryParameters3D.create(from, to, Constants.PHYSICS_LAYER_WORLD))
+
+
+func test_the_crime_meter_follows_him_into_another_quarter() -> void:
+	var world: GameWorld = _spawn_world()
+	await get_tree().physics_frame
+	assert_eq(world.hud.district_label.text, tr(CrimeSystem.get_district_name_key(CityPlan.SOUTH_QUARTER)))
+	world.player.global_position = Vector3(500.0, 0.5, 2000.0)
+	for i: int in 90:
+		await get_tree().physics_frame
+	assert_eq(world.hud.district_label.text, tr(CrimeSystem.get_district_name_key(CityPlan.OLD_MARKET)), "the old market")

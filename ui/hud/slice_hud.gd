@@ -247,6 +247,14 @@ func _on_changed_2(_a: int, _b: int) -> void:
 	refresh()
 
 
+## The crime meter shows the quarter the officer is in (GameWorld calls this when he crosses into another one).
+func show_district(index: int) -> void:
+	if index < 0 or index == _district:
+		return
+	_district = index
+	refresh()
+
+
 func _on_crime_changed(district: int, _value: float) -> void:
 	if district == _district:
 		_refresh_crime()

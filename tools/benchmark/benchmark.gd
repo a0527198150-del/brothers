@@ -231,6 +231,10 @@ func _finish_all() -> void:
 	var error: Error = BenchmarkReport.save_report(report_text)
 	print("Benchmark report saved to %s: %s" % [ProjectSettings.globalize_path(Constants.BENCHMARK_REPORT_PATH),
 			error_string(error)])
+	# Settings > graphics > "automatic, by the check of the computer" means this level.
+	if GameSettings.get_current().save_auto_level(BenchmarkReport.recommend_level(results)) == OK:
+		GameSettings.get_current().apply_graphics(get_tree())
+		_saved_quality = GameState.quality_level
 	if auto_quit:
 		get_tree().quit(0 if error == OK else 1)
 		return
