@@ -19,6 +19,9 @@ const SEARCH_EVERY_S: float = 0.8
 const PROBE_M: float = 0.3
 const TRACE_S: float = 5.0
 const FLOOR_M: float = 2.4
+const LADDERS_GROUP: StringName = &"landmark_ladders"
+const LADDER_M: float = 45.0
+const LADDER_S: float = 20.0
 const STUCK_JUMP_S: float = 1.2
 const REPEAT_S: float = 1.0
 const TACKLE_M: float = 1.9
@@ -419,7 +422,7 @@ func _find_way(point: Vector3) -> void:
 		print("    no way found from %s to %s" % [player.global_position.snappedf(0.1), point.snappedf(0.1)])
 
 
-## Another floor or a roof: takes the cast climb that leads there, else is put there.
+## Another floor or a roof: takes the cast climb that leads there or the stairs, else is put there.
 func change_floor(point: Vector3) -> void:
 	for id: StringName in stage.get_actor_ids():
 		var climb: ClimbBehaviour = stage.behaviour(id) as ClimbBehaviour
@@ -439,9 +442,38 @@ func change_floor(point: Vector3) -> void:
 			await get_tree().physics_frame
 			left_s -= get_physics_process_delta_time()
 		return
+	# Real stairs: walk_to() takes them. A real ladder: up or down with E, the rest on foot.
+	_find_way(point)
+	if not _way.is_empty() or await _take_ladder(point):
+		return
 	helped += 1
 	put_near(point, 0.6)
 	await frames(2)
+
+
+## Climbs the landmark ladder from whose far end the point can be reached on foot. False = there is none.
+func _take_ladder(point: Vector3) -> bool:
+	for node: Node in get_tree().get_nodes_in_group(LADDERS_GROUP):
+		var ends: Array[Vector3] = [node.call(&"get_bottom"), node.call(&"get_top")]
+		var from_index: int = 0 if absf(ends[0].y - player.global_position.y) < absf(ends[1].y - player.global_position.y) else 1
+		var from: Vector3 = ends[from_index]
+		var to: Vector3 = ends[1 - from_index]
+		if not bool(node.get(&"enabled")) or absf(from.y - player.global_position.y) > FLOOR_M or _flat(from) > LADDER_M or from.distance_to(point) > LADDER_M:
+			continue
+		var grid: WalkGrid = WalkGrid.new(stage.get_world_3d().direct_space_state)
+		grid.passable = AISteering.passable
+		if absf(to.y - point.y) > WalkGrid.SAME_FLOOR_M or Vector2(to.x - point.x, to.z - point.z).length() > REACH_M:
+			if grid.find_path(to, point).is_empty():
+				continue
+		await walk_to(from, 0.7)
+		await press_at((node.get(&"_low" if from_index == 0 else &"_high") as Node3D).global_position)
+		var left_s: float = LADDER_S
+		while left_s > 0.0 and (absf(player.global_position.y - to.y) > 0.4 or player.mode != PlayerController.Mode.NORMAL):
+			await get_tree().physics_frame
+			left_s -= get_physics_process_delta_time()
+		if left_s > 0.0:
+			return true
+	return false
 
 
 ## Puts the player about SHORTEN_TO_M before the target, where the way to it is open.

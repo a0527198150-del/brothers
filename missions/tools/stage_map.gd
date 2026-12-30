@@ -3,6 +3,7 @@ extends SceneTree
 ##   godot --headless --path . -s res://missions/tools/stage_map.gd -- places [text]          world location ids
 ##   ... -- map x0 z0 x1 z1 [metres per letter] [height]   a map from above: # wall, . free, letters = locations
 ##   ... -- route x1 z1 x2 z2 [height]              a walkable way from one point to another as pos(...) lines
+##   ... -- route x1 y1 z1 x2 y2 z2                 the same over stairs and storeys
 ##   ... -- free x z                                 the nearest free spot
 ##   ... -- heights x z [x z ...]                    every floor and roof over these points
 ##   ... -- sees x y z x y z                         is the line of sight open, else where it is blocked
@@ -36,7 +37,10 @@ func _run() -> void:
 		"map":
 			await _print_map(Rect2(Vector2(_n(args, 1), _n(args, 2)), Vector2.ZERO).expand(Vector2(_n(args, 3), _n(args, 4))), _n(args, 5, 2.0), _n(args, 6))
 		"route":
-			await _print_route(Vector2(_n(args, 1), _n(args, 2)), Vector2(_n(args, 3), _n(args, 4)), _n(args, 5, 0.0))
+			if args.size() >= 7:
+				await _print_route(Vector3(_n(args, 1), _n(args, 2), _n(args, 3)), Vector3(_n(args, 4), _n(args, 5), _n(args, 6)))
+			else:
+				await _print_route(Vector3(_n(args, 1), _n(args, 5), _n(args, 2)), Vector3(_n(args, 3), _n(args, 5), _n(args, 4)))
 		"heights":
 			for i: int in range(1, args.size() - 1, 2):
 				await _print_heights(Vector2(_n(args, i), _n(args, i + 1)))
@@ -141,14 +145,14 @@ func _print_free(at: Vector2) -> void:
 	print("nothing free within 20 m")
 
 
-func _print_route(from: Vector2, to: Vector2, height: float) -> void:
-	await _go((from + to) * 0.5)
+func _print_route(from: Vector3, to: Vector3) -> void:
+	await _go(Vector2(from.x + to.x, from.z + to.z) * 0.5)
 	var grid: WalkGrid = _get_grid()
-	var way: PackedVector3Array = grid.find_path(Vector3(from.x, height, from.y), Vector3(to.x, height, to.y))
+	var way: PackedVector3Array = grid.find_path(from, to)
 	if way.is_empty():
 		print("no way (try other points or a shorter part, or -- map to look at the area)")
 		return
-	var length: float = from.distance_to(Vector2(way[0].x, way[0].z))
+	var length: float = from.distance_to(way[0])
 	for i: int in way.size():
 		if i > 0:
 			length += way[i].distance_to(way[i - 1])

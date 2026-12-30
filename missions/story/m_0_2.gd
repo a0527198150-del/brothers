@@ -7,6 +7,7 @@ const SHIFT_WALK_S: float = 14.0
 const ROOF_Y: float = 17.1
 const WAREHOUSE_ROOF_Y: float = 8.7
 const NO_WAREHOUSE: String = "not:loc_warehouse_st9_hall"
+const NO_LOOKOUT: String = "not:loc_lookout_st9_landing"
 
 var _shift_s: float = SHIFT_S * 0.5
 var _is_swapped: bool = false
@@ -20,7 +21,7 @@ func define(b: MissionBuilder) -> MissionData:
 	b.bonus(&"shift").done_when(&"guard_shift_seen").hidden()
 
 	b.step(&"stairs").go_to(&"street", 5.0).goal(&"roof")
-	b.step(&"roof").wait_for(&"climbed", &"fire_escape").goal(&"roof").marker(&"street")
+	b.step(&"roof").go_to(&"roof_top", 3.0).goal(&"roof").marker(&"ladder")
 	b.step(&"binoculars").talk(&"rafi")
 	b.step(&"guards").mark(&"guard_", 6).goal(&"guards")
 	b.step(&"door").spot(&"back_door").goal(&"door").opening(&"m02_look_west").closing(&"m02_back_door")
@@ -31,8 +32,10 @@ func define(b: MissionBuilder) -> MissionData:
 
 func places() -> Dictionary:
 	return {
-		# Fire escape of the housing block: street, landings, roof.
-		&"street": pos(Vector3(1446.0, 0.0, 2191.4), 0.0),
+		# Fire escape of the housing block: a real one in the enterable building, else the climb below.
+		&"street": pos(Vector3(1447.2, 0.0, 2193.6), 0.0),
+		&"ladder": spot("lookout_st9", "fire_escape").or_at(pos(Vector3(1446.0, 0.0, 2191.4))),
+		&"foot": pos(Vector3(1446.0, 0.0, 2191.4), 0.0),
 		&"landing_1": pos(Vector3(1449.4, 3.5, 2191.2)),
 		&"landing_2": pos(Vector3(1446.0, 7.0, 2191.2)),
 		&"landing_3": pos(Vector3(1449.4, 10.5, 2191.2)),
@@ -47,7 +50,7 @@ func places() -> Dictionary:
 		&"front_e": spot("warehouse_st9", "guard_front_2").or_at(pos(Vector3(1462.0, 0.0, 2212.3), 0.0)),
 		&"roof_w": spot("warehouse_st9", "guard_roof_1").or_at(pos(Vector3(1439.0, WAREHOUSE_ROOF_Y, 2221.0), 60.0)),
 		&"roof_e": spot("warehouse_st9", "guard_roof_2").or_at(pos(Vector3(1470.0, WAREHOUSE_ROOF_Y, 2229.0), -20.0)),
-		&"passage": pos(Vector3(1424.5, 0.0, 2215.5), 0.0),
+		&"passage": near(&"loc_warehouse_st9_alley", Vector3(-0.4, 0.0, -12.8)).or_at(pos(Vector3(1424.5, 0.0, 2215.5), 0.0)),
 		&"walk_w": pos(Vector3(1432.0, 0.0, 2209.8)),
 		&"walk_e": pos(Vector3(1470.0, 0.0, 2209.8)),
 		&"dumpster": pos(Vector3(1485.6, 0.0, 2219.5), 90.0),
@@ -55,13 +58,13 @@ func places() -> Dictionary:
 		&"gate": pos(Vector3(1424.5, 0.0, 2220.6), 0.0),
 		&"gate_w": pos(Vector3(1421.4, 0.0, 2220.6)),
 		&"gate_e": pos(Vector3(1427.6, 0.0, 2220.6)),
-		&"lock": pos(Vector3(1424.5, 1.1, 2220.4)),
+		&"lock": near(&"loc_warehouse_st9_alley", Vector3(-0.6, 1.2, -10.6)).or_at(pos(Vector3(1424.5, 1.1, 2220.4))),
 	}
 
 
 func cast() -> Array[CastEntry]:
 	return [
-		climb(&"fire_escape", [&"street", &"landing_1", &"landing_2", &"landing_3", &"landing_4", &"landing_5", &"roof_top"]),
+		climb(&"fire_escape", [&"foot", &"landing_1", &"landing_2", &"landing_3", &"landing_4", &"landing_5", &"roof_top"]).only_if(NO_LOOKOUT),
 		partner(&"rafi", &"rafi_roof").waits().looks_at(&"front_e"),
 		guard(&"guard_front_1", &"front_w").only_warns().sees(4.0, 7.0),
 		guard(&"guard_front_2", &"front_e").only_warns().sees(4.0, 7.0),
@@ -71,10 +74,10 @@ func cast() -> Array[CastEntry]:
 		guard(&"guard_in_2", &"walk_w").patrols([&"walk_w", &"walk_e"], 3.0).only_warns().sees(4.0, 7.0),
 		guard(&"guard_in_3", &"shade").sits().only_warns().sees(3.0, 5.0),
 		prop(&"dumpster", &"dumpster", &"dumpster").only_if(NO_WAREHOUSE),
-		prop(&"gate_w", &"gate_w", &"fence").sized(Vector3(1.6, 1.9, 1.0)),
-		prop(&"gate_e", &"gate_e", &"fence").sized(Vector3(1.6, 1.9, 1.0)),
-		prop(&"gate_door", &"gate", &"door").sized(Vector3(1.4, 1.05, 1.0)),
-		lamp(&"gate_lamp", &"gate", 7.0).moved(Vector3(0.0, 2.7, -0.3)),
+		prop(&"gate_w", &"gate_w", &"fence").sized(Vector3(1.6, 1.9, 1.0)).only_if(NO_WAREHOUSE),
+		prop(&"gate_e", &"gate_e", &"fence").sized(Vector3(1.6, 1.9, 1.0)).only_if(NO_WAREHOUSE),
+		prop(&"gate_door", &"gate", &"door").sized(Vector3(1.4, 1.05, 1.0)).only_if(NO_WAREHOUSE),
+		lamp(&"gate_lamp", &"gate", 7.0).moved(Vector3(0.0, 2.7, -0.3)).only_if(NO_WAREHOUSE),
 		spot_target(&"back_door", &"lock", 1.4),
 	]
 
@@ -112,7 +115,7 @@ func on_tick(delta: float) -> void:
 func autoplay(bot: MissionBot, step_id: StringName) -> bool:
 	match step_id:
 		&"roof":
-			await bot.change_floor(stage.place_position(&"roof_top"))
+			await bot.walk_to_place(&"roof_top", 1.5)
 			return true
 		&"guards":
 			# All seven, and the change of the guard before the sixth mark ends the step.

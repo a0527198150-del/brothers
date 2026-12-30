@@ -29,7 +29,6 @@ const ALARM_EVENT: StringName = &"detected"
 const LEFTOVER_M: float = 45.0
 const LEFTOVER_S: float = 90.0
 const OPEN_WORLD_FLAG: StringName = &"unlock_open_world"
-const LANDMARKS_GROUP: StringName = &"landmark_manager"
 const STATE_GONE: StringName = &"gone"
 const WITH_ME_M: float = 18.0
 const ESCORT_NEAR_M: float = 9.0
@@ -46,6 +45,7 @@ var people: WorldPeople = null
 var offers: MissionOffers = null
 var shortcuts: StageShortcuts = null
 var ways: StageWays = null
+var landmarks: StageLandmarks = null
 var tools: PlayerTools = null
 var vehicles: StageVehicles = null
 var scoring: StageScoring = null
@@ -79,6 +79,7 @@ var _minigame: Minigame = null
 var _minigame_step: StringName = &""
 var _down_left_s: float = -1.0
 var _is_ending: bool = false
+var _is_success: bool = false
 var _root: Node3D = null
 var _step_started_s: float = 0.0
 var _talking_to: StringName = &""
@@ -105,6 +106,7 @@ func bind_world(game_world: GameWorld) -> void:
 	add_child(_root)
 	people = world.people
 	ways = StageWays.new(world)
+	landmarks = StageLandmarks.new(get_tree())
 	vehicles = StageVehicles.new(self)
 	scoring = StageScoring.new(self)
 	chase = ChaseTracker.new(self)
@@ -181,6 +183,8 @@ func get_world_point(id: StringName) -> Interactable:
 
 func _exit_tree() -> void:
 	if story != null:
+		# The world goes, the mission stays (it was saved): what it changed in the buildings stays too.
+		_is_success = true
 		_cleanup()
 	if MissionManager.stage_state_provider == Callable(self, &"capture_state"):
 		MissionManager.stage_state_provider = Callable()
@@ -487,32 +491,16 @@ func set_light(id: StringName, on: bool) -> void:
 		StageBuilder.set_lamp(node, on)
 
 
-## The manager of the enterable buildings (group landmark_manager), null when this build has none.
-func _landmarks() -> Node:
-	return get_tree().get_first_node_in_group(LANDMARKS_GROUP)
-
-
 ## A built landmark (Landmark), null when it is unknown or still only a block in the distance.
 func landmark(id: StringName) -> Node3D:
-	var manager: Node = _landmarks()
-	return manager.call(&"get_landmark", id) as Node3D if manager != null else null
+	return landmarks.get_landmark(id)
 
 
 ## Flips a switch of a landmark: "lights" / "lights:<room>" = "on", "dim", "off", "blackout"; "door:<id>" = "open",
-## "closed", "locked"; "set:<id>" = true / false; or a word of its own (Landmark.set_state).
+## "closed", "locked"; "set:<id>" = true / false; or a word of its own (Landmark.set_state). Taken back when the mission
+## fails, is left or goes back to an earlier checkpoint.
 func set_landmark(id: StringName, key: StringName, value: Variant) -> void:
-	var manager: Node = _landmarks()
-	if manager != null and bool(manager.call(&"has_landmark", id)):
-		manager.call(&"set_state", id, key, value)
-
-
-func _hold_landmarks(on: bool) -> void:
-	var manager: Node = _landmarks()
-	if manager == null or data == null:
-		return
-	for id: StringName in data.landmarks:
-		if bool(manager.call(&"has_landmark", id)):
-			manager.call(&"require" if on else &"release", id)
+	landmarks.set_state(id, key, value)
 
 
 ## Opens a barrier / door of the cast: it turns aside and nothing blocks any more.
@@ -832,7 +820,7 @@ func _load_script(mission_id: StringName) -> void:
 	story.world = world
 	story.player = world.player
 	_bind_conditions(mission_id)
-	_hold_landmarks(true)
+	landmarks.hold(data.landmarks)
 	_register_places()
 	entries.clear()
 	_order.clear()
@@ -954,6 +942,7 @@ func _end(success: bool) -> void:
 	if story == null:
 		offers.refresh()
 		return
+	_is_success = success
 	story.on_end(success)
 	_save_marked()
 	if success:
@@ -1025,7 +1014,8 @@ func _cleanup() -> void:
 	_is_ending = true
 	scenes.stop()
 	_close_minigame()
-	_hold_landmarks(false)
+	landmarks.release(_is_success)
+	_is_success = false
 	_despawn_all()
 	for place_id: StringName in _place_ids:
 		MissionManager.unregister_location(place_id)
@@ -1078,6 +1068,7 @@ func capture_state() -> Dictionary:
 	state["health"] = world.player.health.health
 	state["orders"] = people.capture_orders()
 	state["plain_clothes"] = _in_plain_clothes
+	state["landmarks"] = landmarks.capture()
 	return state
 
 
@@ -1110,6 +1101,7 @@ func _on_checkpoint_restoring(mission_id: StringName, state: Dictionary) -> void
 	if world.player.health.is_wounded:
 		world.player.revive()
 	plain_clothes(bool(state.get("plain_clothes", false)))
+	landmarks.restore(state.get("landmarks", {}) as Dictionary)
 	if state.is_empty():
 		story.vars.clear()
 		story.on_start()

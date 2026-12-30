@@ -63,7 +63,7 @@ static func get_open_doors(tree: SceneTree) -> Array[RID]:
 ## AISteering.way_finder: looks for a way when the straight one is not free.
 func ask(steering: AISteering, from: Vector3, goal: Vector3) -> void:
 	var flat: float = Vector2(goal.x - from.x, goal.z - from.z).length()
-	if flat < NEAR_M or flat > FAR_M or is_straight(from, goal):
+	if (flat < NEAR_M and absf(goal.y - from.y) < WalkGrid.SAME_FLOOR_M) or flat > FAR_M or is_straight(from, goal):
 		return
 	for i: int in range(_waiting.size() - 1, -1, -1):
 		if (_waiting[i]["steering"] as WeakRef).get_ref() == steering:
