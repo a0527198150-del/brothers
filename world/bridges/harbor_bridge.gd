@@ -241,10 +241,10 @@ func _build_leaf(road: RoadNetwork.Road) -> AnimatableBody3D:
 	var mb: WorldMeshBuilder = WorldMeshBuilder.new()
 	var mid: Vector3 = Vector3(0.0, 0.0, -len * 0.5)
 	# Steel grating for the cars, planks for the people.
-	mb.add_box(&"steel_grey", Transform3D(Basis.IDENTITY, mid + Vector3(0.0, -THICK_M * 0.5, 0.0)), Vector3(_half * 2.0, THICK_M, len))
+	mb.add_box(&"metal_dark", Transform3D(Basis.IDENTITY, mid + Vector3(0.0, -THICK_M * 0.5, 0.0)), Vector3(_half * 2.0, THICK_M, len))
 	var bars: int = roundi(len / 0.8)
 	for k: int in bars:
-		mb.add_box(&"metal_dark", Transform3D(Basis.IDENTITY, Vector3(0.0, 0.004, -len * (float(k) + 0.5) / float(bars))), Vector3(_half * 2.0, 0.012, 0.22))
+		mb.add_box(&"metal_grey", Transform3D(Basis.IDENTITY, Vector3(0.0, 0.004, -len * (float(k) + 0.5) / float(bars))), Vector3(_half * 2.0, 0.012, 0.16))
 	for side: float in [-1.0, 1.0]:
 		var x: float = side * (_half + _walk * 0.5)
 		mb.add_box(&"wood_dark", Transform3D(Basis.IDENTITY, Vector3(x, RoadMesher.CURB_H - 0.15, -len * 0.5)), Vector3(_walk, 0.3, len))

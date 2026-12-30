@@ -21,8 +21,8 @@ const VIEW_M: Array[float] = [1500.0, 2300.0, 3500.0]
 const TREE_VIEW_M: Array[float] = [330.0, 480.0, 700.0]
 const TREES_PER_M: Array[float] = [0.55, 1.1, 0.22, 0.5]
 const TREE_BAND: Vector2 = Vector2(5.0, 62.0)
-const ROCK: Color = Color(0.36, 0.34, 0.31)
-const RIDGE: Color = Color(0.42, 0.37, 0.3)
+const ROCK: Color = Color(0.25, 0.235, 0.21)
+const RIDGE: Color = Color(0.33, 0.285, 0.225)
 const HILL_GREEN: Color = Color(0.2, 0.27, 0.13)
 const FOREST_GREEN: Color = Color(0.11, 0.17, 0.09)
 const SHORE_X: Vector2 = Vector2(40.0, 150.0)
@@ -91,7 +91,7 @@ func _section(side: int, a: Vector2, t: Vector2, n: Vector2, len: float, s0: flo
 				if end > 0 and i == cols and s1 >= len - 0.01:
 					along += d
 			var p: Vector2 = a + t * along + n * d
-			v.append(_height(p, row, d, look))
+			v.append(_height(p, row, d))
 			c.append(_color(p, row, look))
 	var nr: int = ROWS.size()
 	var normals: PackedVector3Array = PackedVector3Array()
@@ -130,7 +130,7 @@ func _section(side: int, a: Vector2, t: Vector2, n: Vector2, len: float, s0: flo
 	_trees(side, a, t, n, len, s0, s1, start, end, look)
 
 
-func _height(p: Vector2, row: Vector2, d: float, look: int) -> Vector3:
+func _height(p: Vector2, row: Vector2, d: float) -> Vector3:
 	var base: float = CityPlan.ground_height(p.x, p.y)
 	var rise: float = row.y
 	if d < row.x:
@@ -138,8 +138,6 @@ func _height(p: Vector2, row: Vector2, d: float, look: int) -> Vector3:
 		rise = _rise_at(maxf(d, 0.0))
 	var wild: float = clampf((d - 3.0) / 60.0, 0.0, 1.0)
 	rise *= 1.0 + _noise.get_noise_2d(p.x, p.y) * 0.75 * wild
-	if look == 3 and d > 2.0:
-		rise = maxf(rise, 9.0) * 0.85
 	if d > 0.5:
 		rise += _noise.get_noise_2d(p.x * 9.0, p.y * 9.0) * 1.3
 	# The capes run out into the sea.
@@ -155,10 +153,10 @@ static func _rise_at(d: float) -> float:
 
 
 func _color(p: Vector2, row: Vector2, look: int) -> Color:
-	var shade: float = 0.9 + 0.35 * _noise.get_noise_2d(p.x * 6.0, p.y * 6.0)
+	var shade: float = 0.92 + 0.6 * _noise.get_noise_2d(p.x * 11.0 + row.x * 7.0, p.y * 11.0)
 	var top: Color = [HILL_GREEN, FOREST_GREEN, RIDGE, FOREST_GREEN][look]
 	var base: Color = ROCK if look != 2 else RIDGE.darkened(0.15)
-	var col: Color = base.lerp(top, smoothstep(1.5, 9.0, row.x) if look != 2 else smoothstep(1.5, 60.0, row.x))
+	var col: Color = base.lerp(top, smoothstep(0.8, 5.0, row.x) if look != 2 else smoothstep(1.5, 60.0, row.x))
 	return Color(col.r * shade, col.g * shade, col.b * shade, 0.0)
 
 
@@ -199,7 +197,7 @@ func _trees(side: int, a: Vector2, t: Vector2, n: Vector2, len: float, s0: float
 			var p: Vector2 = a + t * s + n * d
 			if p.x < SHORE_X.y - 20.0:
 				continue
-			var h: Vector3 = _height(p, Vector2(d, _rise_at(d)), d, look)
+			var h: Vector3 = _height(p, Vector2(d, _rise_at(d)), d)
 			var size: float = rng.randf_range(0.85, 1.7)
 			spots.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size, size * rng.randf_range(0.9, 1.2), size)), h - Vector3(0.0, 0.5, 0.0)))
 		if spots.is_empty():

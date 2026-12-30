@@ -1,13 +1,11 @@
 class_name CityMapData
 extends Resource
-## The whole-city outline for the map views (CLAUDE.md §7.2, partA): district areas, sea, river, bridges,
-## ring road, coast road and the river tunnel, in WORLD metres (x = east, z = south), on the same grid as
-## DistrictLayout (chunk (cx, cy) = x cx*500.., z cy*500..; the South Quarter = x 1000-2000, z 1500-2500).
-## Only the South Quarter has real streets yet (its DistrictLayout); the other districts are areas with
-## their name until their layouts exist. Values are a map proposal in ui/map/data/city_map_data.tres.
+## The whole-city outline for the map views (CLAUDE.md §7.2, partA): map limits, district areas (tint, name, crime
+## number), sea and river, in WORLD metres (x = east, z = south). from_city() reads it from CityPlan; the streets, blocks
+## and rails come from CityMapMesh.
 
 ## Everything the map may show (pan limit and the "whole city" zoom).
-@export var map_bounds: Rect2 = Rect2(-300.0, 0.0, 3800.0, 3000.0)
+@export var map_bounds: Rect2 = Rect2(-450.0, 0.0, 3950.0, 3500.0)
 ## The city on land (the chunk grid).
 @export var city_bounds: Rect2 = Rect2(0.0, 0.0, 3500.0, 3000.0)
 ## District areas: rectangle i belongs to district district_rect_index[i] (0 South Quarter ... 6 Outskirts).
@@ -18,18 +16,21 @@ extends Resource
 @export var sea_rects: Array[Rect2] = []
 ## River band (flows east -> west into the sea).
 @export var river_rects: Array[Rect2] = []
-## Bridges over the river (drawn as road over water).
-@export var bridge_rects: Array[Rect2] = []
-## Ring road polyline (x, z).
-@export var ring_road: PackedVector2Array = PackedVector2Array()
-## Coast road polyline (x, z).
-@export var coast_road: PackedVector2Array = PackedVector2Array()
-## River tunnel (dashed) polyline (x, z).
-@export var tunnel_line: PackedVector2Array = PackedVector2Array()
-## Width of the ring and coast roads on the map (m).
-@export var main_road_width_m: float = 24.0
-## Paths of the district street layouts drawn in detail (DistrictLayout resources).
-@export var layout_paths: Array[String] = []
+
+
+## The outline of the real city (CityPlan).
+static func from_city() -> CityMapData:
+	var d: CityMapData = CityMapData.new()
+	for i: int in CityPlan.DISTRICT_RECTS.keys():
+		d.district_rects.append(CityPlan.DISTRICT_RECTS[i])
+		d.district_rect_index.append(i)
+	# The Outskirts: the strip south of the ring road first (their name goes there), the old base, the east wing.
+	for r: Rect2 in [Rect2(0.0, 2500.0, 3500.0, 500.0), Rect2(1500.0, 3000.0, 1000.0, 500.0), Rect2(2940.0, 0.0, 560.0, 1380.0), Rect2(2940.0, 1500.0, 560.0, 1000.0)]:
+		d.district_rects.append(r)
+		d.district_rect_index.append(CityPlan.OUTSKIRTS)
+	d.sea_rects = [Rect2(d.map_bounds.position.x, d.map_bounds.position.y, CityPlan.SHORE_X - d.map_bounds.position.x, d.map_bounds.size.y)]
+	d.river_rects = [Rect2(CityPlan.RIVER_X0, CityPlan.RIVER_Z0, d.map_bounds.end.x - CityPlan.RIVER_X0, CityPlan.RIVER_Z1 - CityPlan.RIVER_Z0)]
+	return d
 
 
 ## Area rectangles of [param district].
@@ -64,13 +65,6 @@ func district_at(world_xz: Vector2) -> int:
 	return -1
 
 
-## The DistrictLayout resources listed in layout_paths that exist.
+## The street layouts of all districts.
 func load_layouts() -> Array[DistrictLayout]:
-	var result: Array[DistrictLayout] = []
-	for path: String in layout_paths:
-		if not ResourceLoader.exists(path):
-			continue
-		var layout: DistrictLayout = load(path) as DistrictLayout
-		if layout != null:
-			result.append(layout)
-	return result
+	return CityLayout.get_city().layouts

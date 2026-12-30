@@ -1,19 +1,12 @@
 class_name CityMapPainter
 extends RefCounted
-## Draws the city on a CanvasItem through a MapProjection: sea, river and bridges, districts coloured by
-## their crime meter (with a pattern per tier, partF colour-blind rule) or grey while closed, the ring
-## and coast roads, streets and lots from the DistrictLayout data, landmarks, street names and district
-## names. Shared by the tablet map tab, the M map and the HUD minimap. Pure 2D drawing, no 3D render.
+## Draws the big city map on a CanvasItem through a MapProjection: the city itself (CityMapMesh: land, water, blocks,
+## roads, rails), districts coloured by their crime meter (with a pattern per tier, partF colour-blind rule) or grey while
+## closed, landmarks, street names and district names. Shared by the tablet map tab and the M map; the minimap takes only
+## the fonts and labels from here. Pure 2D drawing, no 3D render.
 
-const WATER: Color = Color(0.09, 0.19, 0.32)
 const WATER_EDGE: Color = Color(0.2, 0.35, 0.52)
-const LAND: Color = Color(0.15, 0.165, 0.19)
-const ROAD: Color = Color(0.42, 0.44, 0.48)
-const MAIN_ROAD: Color = Color(0.83, 0.67, 0.25)
-const BRIDGE: Color = Color(0.5, 0.52, 0.56)
-const BUILDING: Color = Color(0.25, 0.27, 0.31)
-const CLOSED_FILL: Color = Color(0.32, 0.33, 0.35, 0.75)
-const ELEVATED: Color = Color(0.62, 0.64, 0.68)
+const CLOSED_FILL: Color = Color(0.3, 0.31, 0.33, 0.58)
 const LABEL: Color = Color(0.96, 0.96, 0.93)
 const LABEL_DIM: Color = Color(0.75, 0.78, 0.82)
 const LABEL_SHADOW: Color = Color(0.0, 0.0, 0.0, 0.8)
@@ -23,9 +16,8 @@ const LABEL_JUSTIFY: int = TextServer.JUSTIFICATION_KASHIDA | TextServer.JUSTIFI
 const DISTRICT_ALPHA: float = 0.2
 const DISTRICT_ALPHA_CLOSE: float = 0.1
 const PATTERN_ALPHA: float = 0.28
-const MIN_ROAD_PX: float = 1.5
-const MIN_LOT_PX: float = 1.0
-const DASH_PX: float = 8.0
+## A street is named when its visible part is this much longer than its name.
+const STREET_NAME_ROOM: float = 1.5
 const HATCH_THIN_SPACING: float = 14.0
 const HATCH_THICK_SPACING: float = 22.0
 const HATCH_THIN_WIDTH: float = 1.5
@@ -49,19 +41,8 @@ const TIER_CONTROLLED: int = 0
 const TIER_DANGEROUS: int = 1
 const TIER_RECOVERING: int = 2
 
-const LOT_COLORS: Dictionary = {
-	&"station": Color(0.2, 0.37, 0.75),
-	&"yard": Color(0.3, 0.31, 0.33),
-	&"court": Color(0.27, 0.48, 0.33),
-	&"tower": Color(0.36, 0.33, 0.4),
-	&"warehouse": Color(0.45, 0.35, 0.24),
-	&"garage": Color(0.43, 0.38, 0.3),
-	&"tunnel": Color(0.08, 0.08, 0.1),
-	&"club": Color(0.4, 0.33, 0.52),
-	&"grocery": Color(0.24, 0.47, 0.5),
-	&"lookout": Color(0.3, 0.3, 0.36),
-}
-## Landmarks with a name on the map (one label per kind; the three towers share one).
+## Lots of the South Quarter with a name on the map (one label per kind; the three towers share one). Landmarks of all
+## districts are named by their layout entry's `name_key`.
 const LANDMARK_KEYS: Dictionary = {
 	&"station": "MAP_PLACE_STATION",
 	&"court": "MAP_PLACE_COURT",
@@ -102,35 +83,24 @@ func _init(map_data: CityMapData = null, map_settings: MapSettings = null) -> vo
 		bold_font = font
 
 
-## Draws everything below the markers. [param detail]: true for the big maps (lots, names, patterns),
-## false for the minimap (shapes only). [param with_lots] draws the building blocks without the names.
-## Draws the city. [param detail] adds landmark icons and (with [param with_names]) every name; a caller
-## that draws markers can pass [param with_names] false and call [method draw_names] after its markers, so
-## names stay readable on top.
-func draw_city(ci: CanvasItem, proj: MapProjection, detail: bool, with_lots: bool = false,
-		with_names: bool = true) -> void:
+## Draws the city below the markers. [param detail] adds the district tint and landmark icons and (with
+## [param with_names]) every name; a caller that draws markers can pass [param with_names] false and call
+## [method draw_names] after its markers, so names stay readable on top.
+func draw_city(ci: CanvasItem, proj: MapProjection, detail: bool, with_names: bool = true) -> void:
 	if data == null:
 		return
 	var view_world: Rect2 = proj.visible_world_rect()
-	_fill_rect(ci, proj, data.map_bounds, WATER)
-	_fill_rect(ci, proj, data.city_bounds, LAND)
+	_fill_rect(ci, proj, view_world.grow(10.0), CityMapMesh.OUTSIDE)
+	var xf: Transform2D = proj.world_transform()
+	for tile: Dictionary in CityMapMesh.get_tiles():
+		if (tile["rect"] as Rect2).intersects(view_world):
+			ci.draw_mesh(tile["mesh"], null, xf)
+	if not detail:
+		return
 	_draw_districts(ci, proj, view_world, detail)
-	for sea: Rect2 in data.sea_rects:
-		_fill_rect(ci, proj, sea, WATER)
-	for river: Rect2 in data.river_rects:
-		_fill_rect(ci, proj, river, WATER)
-	_draw_layout_streets(ci, proj, view_world)
-	_draw_polyline(ci, proj, data.coast_road, MAIN_ROAD, data.main_road_width_m)
-	_draw_polyline(ci, proj, data.ring_road, MAIN_ROAD, data.main_road_width_m)
-	for bridge: Rect2 in data.bridge_rects:
-		_fill_rect(ci, proj, bridge, BRIDGE)
-	_draw_dashed(ci, proj, data.tunnel_line, MAIN_ROAD.darkened(0.35), maxf(proj.meters_to_pixels(10.0), 2.0))
-	if (detail or with_lots) and proj.pixels_per_meter >= settings.lot_min_ppm:
-		_draw_lots(ci, proj, view_world)
-	_draw_elevated(ci, proj)
-	if detail and proj.pixels_per_meter >= settings.street_label_min_ppm:
+	if proj.pixels_per_meter >= settings.street_label_min_ppm:
 		_draw_landmark_icons(ci, proj)
-	if detail and with_names:
+	if with_names:
 		draw_names(ci, proj)
 
 
@@ -217,62 +187,58 @@ func _hatch(ci: CanvasItem, rect: Rect2, spacing: float, width: float, color: Co
 		x += spacing
 
 
-func _draw_layout_streets(ci: CanvasItem, proj: MapProjection, view_world: Rect2) -> void:
-	for layout: DistrictLayout in layouts:
-		for street: Dictionary in layout.streets:
-			var rect: Rect2 = layout.street_rect(street)
-			if not rect.intersects(view_world):
-				continue
-			var ends: PackedVector2Array = _street_ends(street)
-			var width: float = maxf(proj.meters_to_pixels(float(street.get("half_road", 6.0)) * 2.0), MIN_ROAD_PX)
-			ci.draw_line(proj.world_to_map(ends[0]), proj.world_to_map(ends[1]), ROAD, width)
-
-
-func _draw_lots(ci: CanvasItem, proj: MapProjection, view_world: Rect2) -> void:
-	for layout: DistrictLayout in layouts:
-		for lot: Dictionary in layout.lots:
-			var rect: Rect2 = lot.get("rect", Rect2()) as Rect2
-			if not rect.intersects(view_world):
-				continue
-			var kind: StringName = StringName(str(lot.get("kind", "building")))
-			var color: Color = LOT_COLORS.get(kind, BUILDING) as Color
-			if proj.meters_to_pixels(minf(rect.size.x, rect.size.y)) < MIN_LOT_PX:
-				continue
-			_fill_rect(ci, proj, rect, color)
-
-
-func _draw_elevated(ci: CanvasItem, proj: MapProjection) -> void:
-	for layout: DistrictLayout in layouts:
-		for segment: Dictionary in layout.elevated:
-			var a: Vector3 = segment.get("from", Vector3.ZERO) as Vector3
-			var b: Vector3 = segment.get("to", Vector3.ZERO) as Vector3
-			var line: PackedVector2Array = PackedVector2Array([Vector2(a.x, a.z), Vector2(b.x, b.z)])
-			_draw_dashed(ci, proj, line, ELEVATED, maxf(proj.meters_to_pixels(4.0), 1.5))
-
-
+## Names of streets, roads and bridges on their visible part, once per street.
 func _draw_street_names(ci: CanvasItem, proj: MapProjection, view_world: Rect2) -> void:
-	for layout: DistrictLayout in layouts:
-		for street: Dictionary in layout.streets:
-			var key: String = str(street.get("name_key", ""))
-			if key == "":
-				continue
-			var ends: PackedVector2Array = _street_ends(street)
-			var a: Vector2 = ends[0]
-			var b: Vector2 = ends[1]
-			# Middle of the part that is on screen, so a long street keeps its name in view.
-			var seg_rect: Rect2 = Rect2(a, Vector2.ZERO).expand(b).grow(1.0)
-			var part: Rect2 = seg_rect.intersection(view_world)
-			if part.size.x <= 0.0 or part.size.y <= 0.0:
-				continue
-			var mid_world: Vector2 = part.get_center()
-			var is_avenue: bool = int(street.get("axis", DistrictLayout.AXIS_X)) == DistrictLayout.AXIS_Z
-			if is_avenue:
-				mid_world.x = a.x
-			else:
-				mid_world.y = a.y
-			var angle: float = (-PI * 0.5 if is_avenue else 0.0) + proj.rotation
-			draw_label(ci, TranslationServer.translate(key), proj.world_to_map(mid_world), STREET_NAME_SIZE,
-				LABEL_DIM, angle, false)
+	var view: Rect2 = view_world.grow(-20.0 / maxf(proj.pixels_per_meter, 0.001))
+	var done: Dictionary[String, bool] = {}
+	for road: RoadNetwork.Road in CityRoads.get_network().roads:
+		if road.name_key == "":
+			continue
+		# The piece with the most room in view.
+		var best: float = 0.0
+		var mid: Vector2 = Vector2.ZERO
+		var dir: Vector2 = Vector2.RIGHT
+		for i: int in road.pts.size() - 1:
+			var a: Vector2 = Vector2(road.pts[i].x, road.pts[i].z)
+			var b: Vector2 = Vector2(road.pts[i + 1].x, road.pts[i + 1].z)
+			var part: PackedVector2Array = clip_segment(a, b, view)
+			if part.size() == 2 and part[0].distance_to(part[1]) > best:
+				best = part[0].distance_to(part[1])
+				mid = (part[0] + part[1]) * 0.5
+				dir = (b - a).normalized()
+		var length: float = maxf(best, minf(road.length(), view.size.x) * 0.5 if road.pts.size() > 2 and best > 0.0 else 0.0)
+		var text: String = TranslationServer.translate(road.name_key)
+		var width: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, STREET_NAME_SIZE).x
+		if proj.meters_to_pixels(length) < width * STREET_NAME_ROOM:
+			continue
+		var key: String = "%s|%d" % [road.name_key, road.district]
+		if done.has(key):
+			continue
+		done[key] = true
+		# Never upside down.
+		var angle: float = wrapf(dir.angle() + proj.rotation, -PI * 0.5, PI * 0.5)
+		if absf(absf(angle) - PI * 0.5) < 0.02:
+			angle = -PI * 0.5
+		draw_label(ci, text, proj.world_to_map(mid), STREET_NAME_SIZE, LABEL_DIM, angle, false)
+
+
+## The part of a segment inside [param r] (two points, or none).
+static func clip_segment(a: Vector2, b: Vector2, r: Rect2) -> PackedVector2Array:
+	var t0: float = 0.0
+	var t1: float = 1.0
+	var d: Vector2 = b - a
+	for axis: int in 2:
+		if absf(d[axis]) < 0.0001:
+			if a[axis] < r.position[axis] or a[axis] > r.end[axis]:
+				return PackedVector2Array()
+			continue
+		var u: float = (r.position[axis] - a[axis]) / d[axis]
+		var w: float = (r.end[axis] - a[axis]) / d[axis]
+		t0 = maxf(t0, minf(u, w))
+		t1 = minf(t1, maxf(u, w))
+	if t0 >= t1:
+		return PackedVector2Array()
+	return PackedVector2Array([a + d * t0, a + d * t1])
 
 
 func _draw_landmark_icons(ci: CanvasItem, proj: MapProjection) -> void:
@@ -290,7 +256,7 @@ func _draw_landmark_names(ci: CanvasItem, proj: MapProjection) -> void:
 
 
 func _draw_landmark_icon(ci: CanvasItem, at: Vector2, kind: StringName) -> void:
-	var color: Color = LOT_COLORS.get(kind, BUILDING) as Color
+	var color: Color = CityMapMesh.LOT_COLORS.get(kind, CityMapMesh.LANDMARK)
 	if kind == &"station":
 		MapIcons.draw_station(ci, at, LANDMARK_ICON_PX * 1.3)
 		return
@@ -367,6 +333,11 @@ func _build_landmarks() -> void:
 	var sums: Dictionary = {}
 	var counts: Dictionary = {}
 	for layout: DistrictLayout in layouts:
+		for m: Dictionary in layout.landmarks:
+			if str(m.get("name_key", "")) != "":
+				_landmarks.append({"kind": &"landmark", "key": str(m["name_key"]), "point": LayoutKit.landmark_rect(m).get_center()})
+		if layout.district_index != CityPlan.SOUTH_QUARTER:
+			continue
 		for lot: Dictionary in layout.lots:
 			var kind: StringName = StringName(str(lot.get("kind", "building")))
 			if not LANDMARK_KEYS.has(kind):
@@ -377,15 +348,6 @@ func _build_landmarks() -> void:
 	for kind: StringName in sums:
 		_landmarks.append({"kind": kind, "key": LANDMARK_KEYS[kind],
 			"point": (sums[kind] as Vector2) / float(counts[kind])})
-
-
-static func _street_ends(street: Dictionary) -> PackedVector2Array:
-	var c: float = float(street.get("coord", 0.0))
-	var a: float = float(street.get("from", 0.0))
-	var b: float = float(street.get("to", 0.0))
-	if int(street.get("axis", DistrictLayout.AXIS_X)) == DistrictLayout.AXIS_X:
-		return PackedVector2Array([Vector2(a, c), Vector2(b, c)])
-	return PackedVector2Array([Vector2(c, a), Vector2(c, b)])
 
 
 func _screen_rect(proj: MapProjection, rect: Rect2) -> Rect2:
@@ -405,17 +367,3 @@ func _fill_rect(ci: CanvasItem, proj: MapProjection, rect: Rect2, color: Color) 
 		proj.world_to_map(Vector2(rect.position.x, rect.end.y)),
 	])
 	ci.draw_colored_polygon(points, color)
-
-
-func _draw_polyline(ci: CanvasItem, proj: MapProjection, line: PackedVector2Array, color: Color, width_m: float) -> void:
-	if line.size() < 2:
-		return
-	var points: PackedVector2Array = PackedVector2Array()
-	for p: Vector2 in line:
-		points.append(proj.world_to_map(p))
-	ci.draw_polyline(points, color, maxf(proj.meters_to_pixels(width_m), MIN_ROAD_PX * 1.5))
-
-
-func _draw_dashed(ci: CanvasItem, proj: MapProjection, line: PackedVector2Array, color: Color, width: float) -> void:
-	for i: int in line.size() - 1:
-		ci.draw_dashed_line(proj.world_to_map(line[i]), proj.world_to_map(line[i + 1]), color, width, DASH_PX)

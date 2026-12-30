@@ -10,7 +10,6 @@ signal full_map_opened
 signal full_map_closed
 
 const SETTINGS_PATH: String = "res://ui/map/data/map_settings.tres"
-const MAP_DATA_PATH: String = "res://ui/map/data/city_map_data.tres"
 const LAYER: int = 12
 const OBJECTIVE_MARKER_ID: StringName = &"mission_objective"
 const STATION_MARKER_ID: StringName = &"station"
@@ -50,7 +49,7 @@ func _ready() -> void:
 	if settings == null:
 		settings = load(SETTINGS_PATH) as MapSettings
 	if map_data == null:
-		map_data = load(MAP_DATA_PATH) as CityMapData
+		map_data = CityMapData.from_city()
 	painter = CityMapPainter.new(map_data, settings)
 	var holder: Control = Control.new()
 	holder.set_anchors_preset(Control.PRESET_FULL_RECT)

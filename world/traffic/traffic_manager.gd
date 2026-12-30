@@ -38,6 +38,8 @@ const CRIME_RED_LIGHT: StringName = &"red_light"
 const CRIME_SPEEDING: StringName = &"speeding"
 const GROUP_OBSTACLE: StringName = &"traffic_obstacle"
 const GROUP_SIREN: StringName = &"siren_vehicle"
+## Length of road behind a closed gate where no car may appear.
+const SHUT_OFF_M: float = 100.0
 const FLAG_BRAKE: int = 1
 const FLAG_HAZARD: int = 2
 const FLAG_BEACON: int = 4
@@ -1181,6 +1183,14 @@ func _maintain_population(ppos: Vector3) -> void:
 	var lane_pick: Lane = options[_rng.randi_range(0, options.size() - 1)]
 	var want_criminal: bool = get_criminal_count() < get_criminal_target()
 	spawn_car(lane_pick, 0.0, want_criminal)
+
+
+## [param offset] is behind a closed gate (on an open bridge, on the rails): nobody may appear there.
+func is_shut_off(lane: Lane, offset: float) -> bool:
+	for g: Array in lane.gates:
+		if offset > float(g[1]) - 1.0 and offset < float(g[1]) + SHUT_OFF_M and CityRoads.is_gate_closed(g[0]):
+			return true
+	return false
 
 
 ## No car on [param lane] within [param clear_m] of [param offset].

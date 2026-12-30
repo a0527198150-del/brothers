@@ -14,7 +14,6 @@ signal tab_changed(tab_id: StringName)
 
 const SETTINGS_PATH: String = "res://ui/tablet/data/tablet_settings.tres"
 const MAP_SETTINGS_PATH: String = "res://ui/map/data/map_settings.tres"
-const MAP_DATA_PATH: String = "res://ui/map/data/city_map_data.tres"
 const LAYER: int = 40
 const GROUP: StringName = &"police_tablet"
 const SCREEN_NAME: StringName = &"tablet"
@@ -80,7 +79,7 @@ func _ready() -> void:
 	if map_settings == null:
 		map_settings = load(MAP_SETTINGS_PATH) as MapSettings
 	if map_data == null:
-		map_data = load(MAP_DATA_PATH) as CityMapData
+		map_data = CityMapData.from_city()
 	context.settings = settings
 	context.map_settings = map_settings
 	context.painter = CityMapPainter.new(map_data, map_settings)

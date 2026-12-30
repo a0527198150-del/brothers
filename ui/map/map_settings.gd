@@ -26,8 +26,8 @@ extends Resource
 ## Margin of the minimap from the bottom-right corner (pixels). Size + margin stay under 190 px so the
 ## minimap clears the radio subtitle panel (900 px wide, centred) at the 1280x720 base size.
 @export var minimap_margin_px: float = 18.0
-## The minimap redraws this often (real seconds) – cheap 2D, no extra 3D render.
-@export var minimap_redraw_s: float = 0.1
+## The minimap moves this often (real seconds; 0 = every frame) – it only moves a node, no extra 3D render.
+@export var minimap_redraw_s: float = 0.0
 ## The waypoint is cleared when the player gets this close (m, ground plane).
 @export var waypoint_reached_m: float = 15.0
 ## Mission objective marker is refreshed this often (real seconds).

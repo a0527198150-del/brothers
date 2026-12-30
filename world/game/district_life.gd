@@ -174,7 +174,8 @@ func spawn_in_ring(at: Vector3, min_m: float, max_m: float, anywhere: bool = fal
 		if _rng.randf() > lane.length / FAST_LANES_M:
 			continue
 		var off: float = _rng.randf_range(4.0, maxf(lane.length - 12.0, 4.5))
-		if off > lane.length or not _good_spot(lane.sample(off), at, min_m, max_m, anywhere) or not traffic.is_clear(lane, off, traffic.tuning.spawn_clear_m):
+		if off > lane.length or not _good_spot(lane.sample(off), at, min_m, max_m, anywhere) or not traffic.is_clear(lane, off, traffic.tuning.spawn_clear_m) \
+				or traffic.is_shut_off(lane, off):
 			continue
 		var want_criminal: bool = traffic.get_criminal_count() < traffic.get_criminal_target()
 		return traffic.spawn_car(lane, off, want_criminal)
@@ -196,7 +197,7 @@ func _spawn_bus(at: Vector3, min_m: float, max_m: float, anywhere: bool) -> Traf
 	for i: int in r.lanes.size():
 		var lane: TrafficManager.Lane = traffic.lanes[r.lanes[i]]
 		if not lane.is_junction and lane.length > 24.0 and _good_spot(lane.sample(lane.length * 0.5), at, min_m, max_m, anywhere) \
-				and traffic.is_clear(lane, lane.length * 0.5, traffic.tuning.spawn_clear_m):
+				and traffic.is_clear(lane, lane.length * 0.5, traffic.tuning.spawn_clear_m) and not traffic.is_shut_off(lane, lane.length * 0.5):
 			options.append(i)
 	if options.is_empty():
 		return null

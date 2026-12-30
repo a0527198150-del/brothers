@@ -146,7 +146,7 @@ func test_fit_speed_zoom_and_circle_clamp() -> void:
 
 
 func test_city_map_data_districts_and_layout() -> void:
-	var data: CityMapData = load("res://ui/map/data/city_map_data.tres") as CityMapData
+	var data: CityMapData = CityMapData.from_city()
 	assert_not_null(data)
 	for d: int in Constants.DISTRICT_COUNT:
 		assert_true(data.get_district_rects(d).size() > 0, "district %d has an area" % d)
@@ -186,7 +186,7 @@ func test_district_names_fit_their_area() -> void:
 
 
 func test_district_label_goes_on_its_main_area() -> void:
-	var data: CityMapData = load("res://ui/map/data/city_map_data.tres") as CityMapData
+	var data: CityMapData = CityMapData.from_city()
 	for d: int in Constants.DISTRICT_COUNT:
 		var area: Rect2 = data.get_district_label_rect(d)
 		assert_eq(area, data.get_district_rects(d)[0], "district %d: its first area" % d)

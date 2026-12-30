@@ -1,8 +1,10 @@
 shader_type canvas_item;
-// Round mask for the HUD minimap: everything this canvas item draws outside the circle is discarded.
+// Round mask for the HUD minimap: everything outside the circle is cut away. The minimap's meshes are in world metres, so
+// the circle is too: its middle is the player, its radius what the minimap shows, `edge` one pixel.
 
-uniform vec2 center = vec2(115.0, 115.0);
-uniform float radius = 110.0;
+uniform vec2 center = vec2(0.0, 0.0);
+uniform float radius = 100.0;
+uniform float edge = 1.0;
 
 varying vec2 local_pos;
 
@@ -15,5 +17,5 @@ void fragment() {
 	if (d > radius) {
 		discard;
 	}
-	COLOR.a *= clamp(radius - d, 0.0, 1.0);
+	COLOR.a *= clamp((radius - d) / edge, 0.0, 1.0);
 }

@@ -30,6 +30,13 @@ func map_to_world(map_point: Vector2) -> Vector2:
 	return center + (map_point - view_size * 0.5).rotated(-rotation) / maxf(pixels_per_meter, 0.000001)
 
 
+## The same mapping as a transform (world x, z -> pixels), for nodes and meshes in world metres.
+func world_transform() -> Transform2D:
+	var t: Transform2D = Transform2D(rotation, Vector2.ONE * pixels_per_meter, 0.0, Vector2.ZERO)
+	t.origin = view_size * 0.5 - t.basis_xform(center)
+	return t
+
+
 ## Screen length of [param meters] world metres.
 func meters_to_pixels(meters: float) -> float:
 	return meters * pixels_per_meter

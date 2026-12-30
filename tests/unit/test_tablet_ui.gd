@@ -379,7 +379,7 @@ func test_minimap_follows_the_officer_and_zooms_out_with_speed() -> void:
 
 func test_map_zoom_stops_at_the_whole_city() -> void:
 	var settings: MapSettings = load("res://ui/map/data/map_settings.tres") as MapSettings
-	var data: CityMapData = load("res://ui/map/data/city_map_data.tres") as CityMapData
+	var data: CityMapData = CityMapData.from_city()
 	var view: CityMapView = CityMapView.new()
 	add_child(view)
 	view.size = MAP_VIEW_SIZE
