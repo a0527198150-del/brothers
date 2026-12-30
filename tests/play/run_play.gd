@@ -116,6 +116,7 @@ func _play(full_name: StringName) -> void:
 			return
 	var bot: Node = (load("res://missions/stage/mission_bot.gd") as GDScript).new() as Node
 	bot.set("verbose", _verbose)
+	(root.get_tree().get_first_node_in_group(&"mission_stage").get("scenes") as Node).set("checks_views", true)
 	bot.set("variant", StringName(String(full_name).get_slice("@", 1)) if "@" in String(full_name) else &"")
 	world.add_child(bot)
 	var picture: Callable = _picture.bind(world, id)
@@ -147,6 +148,8 @@ func _play(full_name: StringName) -> void:
 		_passed += 1
 		var result: Dictionary = root.get_node(^"MissionManager").get("last_result") as Dictionary
 		print("  PASS  %-14s %5.0f s played, %3.0f s real, helped %d times, score %d" % [full_name, float(report["seconds"]), real_s, int(report["helped"]), int(result.get("score", 0))])
+		for note: Variant in report.get("notes", []) as Array:
+			print("        %s" % note)
 		var missed: Array[String] = _missed_goals(manager.call(&"load_mission", id) as Resource, result)
 		if not missed.is_empty():
 			print("        without: %s" % ", ".join(missed))

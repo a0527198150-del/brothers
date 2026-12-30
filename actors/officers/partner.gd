@@ -250,7 +250,7 @@ func step(delta: float) -> void:
 	if manual_step:
 		health.tick(delta)
 	var distance: float = global_position.distance_to(_focus_position())
-	if lod.update(delta, distance):
+	if lod.update(delta, AILod.with_scene(distance, global_position)):
 		think(lod.take_think_delta())
 	_move(delta)
 

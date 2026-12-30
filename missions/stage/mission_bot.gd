@@ -194,7 +194,7 @@ func _finish(ok: bool, reason: String) -> void:
 		return
 	var step: MissionStep = MissionManager.get_current_step()
 	report = {"ok": ok, "mission": _mission_id, "step": step.id if step != null and not ok else &"", "reason": reason,
-		"seconds": _total_s, "helped": helped}
+		"seconds": _total_s, "helped": helped, "notes": stage.scenes.notes.duplicate()}
 	stop()
 	finished.emit(report)
 

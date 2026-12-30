@@ -84,8 +84,10 @@ func cast() -> Array[CastEntry]:
 
 func shots(_scene_id: StringName) -> Array[SceneShot]:
 	return [
-		shot(&"rafi_roof", &"front_e", 5.0).from(Vector3(-1.2, 2.1, -2.4)).at(Vector3(-4.0, 2.0, 8.0)).moves_to(Vector3(-0.4, 2.3, -1.8)).lens(46.0)
+		# Over the edge at the lamps of the warehouse, then his face.
+		shot(&"rafi_roof", &"front_e", 4.4).from(Vector3(-1.6, 1.9, 1.5)).at(Vector3(-1.0, 1.5, 0.0)).moves_to(Vector3(-0.2, 1.8, 2.4)).lens(44.0)
 				.says(&"m02_night"),
+		shot(&"rafi_roof", &"rafi", 4.0).from(Vector3(1.0, 1.7, 1.5)).at(Vector3(0.0, 1.55, 0.0)).lens(36.0).says(&"m02_father"),
 	]
 
 

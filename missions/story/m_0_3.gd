@@ -66,7 +66,7 @@ func places() -> Dictionary:
 		&"van_park": near(&"loc_warehouse_st9_yard_gate", Vector3(0.6, 0.0, -8.5)).or_at(pos(Vector3(1464.0, 0.0, 2264.0))),
 		&"van_back": near(&"loc_warehouse_st9_yard_gate", Vector3(0.6, 0.0, -4.2)).or_at(pos(Vector3(1464.2, 0.0, 2270.3), 0.0)),
 		&"buddy_van": near(&"loc_warehouse_st9_yard_gate", Vector3(-1.7, 0.0, -2.6), -60.0).or_at(pos(Vector3(1461.4, 0.0, 2269.4), -60.0)),
-		&"eddie_in": pos(Vector3(1545.0, 0.0, 2279.6), 90.0),
+		&"eddie_in": pos(Vector3(1524.0, 0.0, 2279.6), 90.0),
 		&"eddie_stop": pos(Vector3(1482.0, 0.0, 2279.6)),
 		&"eddie_away": pos(Vector3(1340.0, 0.0, 2279.6)),
 		&"look_road": pos(Vector3(1469.0, 0.0, 2272.0), 180.0),

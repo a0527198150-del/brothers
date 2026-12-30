@@ -284,7 +284,7 @@ func step(delta: float) -> void:
 		return
 	_strike_pose_s = maxf(0.0, _strike_pose_s - delta)
 	var distance: float = global_position.distance_to(_focus_position())
-	if lod.update(delta, distance):
+	if lod.update(delta, AILod.with_scene(distance, global_position)):
 		think(lod.take_think_delta())
 	_update_escape(delta, distance)
 	_apply_visual_lod()
