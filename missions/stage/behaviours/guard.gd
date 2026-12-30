@@ -192,13 +192,7 @@ func _walk_towards(point: Vector3, speed: float, delta: float, reach: float) -> 
 		return true
 	if _suspect.model.pose == HumanModel.Pose.SIT_CHAIR:
 		_suspect.model.set_pose(HumanModel.Pose.LOCOMOTION)
-	var way: AISteering = _suspect.steering
-	if way.waypoints.is_empty() or way.waypoints[-1].distance_to(point) > 0.3:
-		way.set_goal(_suspect, point)
-	var velocity: Vector3 = way.desired_velocity(_suspect, speed, delta, [_suspect.get_rid()])
-	_suspect.set_desired_velocity(velocity)
-	if velocity.length() > 0.05:
-		_suspect.face(velocity)
+	steer(_suspect, point, speed, delta)
 	return false
 
 

@@ -1,8 +1,8 @@
 class_name WalkGrid
 extends RefCounted
 ## Finds a walkable way between two points of the built world by looking at its collision only (A* over a grid that is
-## tested as it goes): used by MissionBot and by missions/tools/stage_map.gd. Steps and kerbs up to STEP_UP_M are fine.
-## Not for the game's people (they steer by themselves); a search costs a few milliseconds up to 0.1 s.
+## tested as it goes): used by MissionBot, by missions/tools/stage_map.gd and, for short ways inside buildings, by the
+## game's people (StageWays). Steps and kerbs up to STEP_UP_M are fine. A search costs a few milliseconds up to 0.1 s.
 
 const CELL_M: float = 0.5
 const BODY: Vector3 = Vector3(0.62, 1.1, 0.62)
@@ -13,12 +13,29 @@ const DIRECTIONS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0
 	Vector2i(1, 1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(-1, -1)]
 
 var cell_m: float = CELL_M
+## The search gives up after so many cells.
+var max_cells: int = MAX_CELLS
+## Bodies that are no obstacle (leaves of unlocked doors).
+var passable: Array[RID] = []:
+	set(value):
+		passable = value
+		_box.exclude = value
 
 var _space: PhysicsDirectSpaceState3D = null
 var _mask: int = Constants.PHYSICS_LAYER_WORLD | Constants.PHYSICS_LAYER_VEHICLES
 var _box: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
 ## cell -> ground height, NAN = blocked.
 var _ground: Dictionary[Vector2i, float] = {}
+var _start: Vector2i = Vector2i.ZERO
+var _goal: Vector2i = Vector2i.ZERO
+var _to: Vector3 = Vector3.ZERO
+var _near_m: float = 0.1
+var _came: Dictionary[Vector2i, Vector2i] = {}
+var _cost: Dictionary[Vector2i, float] = {}
+var _heap: Array[Array] = []
+var _found: Vector2i = Vector2i.ZERO
+var _is_found: bool = false
+var _looked_at: int = 0
 
 
 func _init(space: PhysicsDirectSpaceState3D, new_cell_m: float = CELL_M) -> void:
@@ -33,25 +50,40 @@ func _init(space: PhysicsDirectSpaceState3D, new_cell_m: float = CELL_M) -> void
 ## Way from one point to another as corner points ([] = none). The first point is the start's neighbour, the last one the
 ## goal itself (or the nearest free cell to it within reach_m).
 func find_path(from: Vector3, to: Vector3, reach_m: float = 1.2) -> PackedVector3Array:
+	begin(from, to, reach_m)
+	advance(max_cells)
+	return get_path()
+
+
+## The same search in slices: begin(), then advance() until it says true, then get_path().
+func begin(from: Vector3, to: Vector3, reach_m: float = 1.2) -> void:
 	_ground.clear()
-	var start: Vector2i = _cell(from)
-	var goal: Vector2i = _cell(to)
-	_ground[start] = from.y
-	var came: Dictionary[Vector2i, Vector2i] = {}
-	var cost: Dictionary[Vector2i, float] = {start: 0.0}
-	var heap: Array[Array] = [[_guess(start, goal), start]]
-	var found: Vector2i = start
-	var is_found: bool = false
-	var count: int = 0
-	while not heap.is_empty() and count < MAX_CELLS:
-		count += 1
-		var cell: Vector2i = _pop(heap)
-		if _guess(cell, goal) * cell_m <= (0.1 if _is_free(goal, to.y) else reach_m):
-			found = cell
-			is_found = true
-			break
+	_start = _cell(from)
+	_goal = _cell(to)
+	_to = to
+	_ground[_start] = from.y
+	_came = {}
+	_cost = {_start: 0.0}
+	_heap = [[_guess(_start, _goal), _start]]
+	_is_found = false
+	_looked_at = 0
+	_near_m = 0.1 if _is_free(_goal, to.y) else reach_m
+
+
+## Looks at up to [param cells] more cells. True = the search is over (found or not).
+func advance(cells: int) -> bool:
+	var until: int = _looked_at + cells
+	while not _heap.is_empty() and _looked_at < max_cells:
+		if _looked_at >= until:
+			return false
+		_looked_at += 1
+		var cell: Vector2i = _pop(_heap)
+		if _guess(cell, _goal) * cell_m <= _near_m:
+			_found = cell
+			_is_found = true
+			return true
 		var height: float = _ground[cell]
-		var here: float = cost[cell]
+		var here: float = _cost[cell]
 		for direction: Vector2i in DIRECTIONS:
 			var next: Vector2i = cell + direction
 			var ground: float = _height(next, height)
@@ -60,17 +92,22 @@ func find_path(from: Vector3, to: Vector3, reach_m: float = 1.2) -> PackedVector
 			if direction.x != 0 and direction.y != 0 and (is_nan(_height(cell + Vector2i(direction.x, 0), height)) or is_nan(_height(cell + Vector2i(0, direction.y), height))):
 				continue
 			var new_cost: float = here + (1.414 if direction.x != 0 and direction.y != 0 else 1.0)
-			if new_cost < float(cost.get(next, INF)) - 0.001:
-				cost[next] = new_cost
-				came[next] = cell
-				_push(heap, [new_cost + _guess(next, goal) * 1.05, next])
-	if not is_found:
+			if new_cost < float(_cost.get(next, INF)) - 0.001:
+				_cost[next] = new_cost
+				_came[next] = cell
+				_push(_heap, [new_cost + _guess(next, _goal) * 1.05, next])
+	return true
+
+
+## Corner points of the way that was found ([] = none).
+func get_path() -> PackedVector3Array:
+	if not _is_found:
 		return PackedVector3Array()
-	var cells: Array[Vector2i] = [found]
-	while cells[-1] != start:
-		cells.append(came[cells[-1]])
+	var cells: Array[Vector2i] = [_found]
+	while cells[-1] != _start:
+		cells.append(_came[cells[-1]])
 	cells.reverse()
-	return _corners(cells, to)
+	return _corners(cells, _to)
 
 
 ## True when a person fits there.
@@ -124,6 +161,7 @@ func _height(cell: Vector2i, from_y: float) -> float:
 func _test(at: Vector2, from_y: float) -> float:
 	var top: Vector3 = Vector3(at.x, from_y + STEP_UP_M + 0.35, at.y)
 	var ray: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(top, top + Vector3.DOWN * (STEP_UP_M * 2.0 + 0.7), Constants.PHYSICS_LAYER_WORLD)
+	ray.exclude = passable
 	var hit: Dictionary = _space.intersect_ray(ray)
 	if hit.is_empty():
 		return NAN
