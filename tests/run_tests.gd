@@ -10,9 +10,13 @@ const TEST_PREFIX: String = "test_"
 const SCRIPT_EXTENSION: String = ".gd"
 ## Frames to wait before the first test, so every autoload has run _ready().
 const WARMUP_FRAMES: int = 2
+## "--shard=1/4" runs every fourth test file (see tools/ci/test_parallel.sh).
+const SHARD_ARG: String = "--shard="
 
 var _passed: int = 0
 var _failed: int = 0
+var _shard_index: int = 0
+var _shard_count: int = 1
 var _failed_names: Array[String] = []
 
 
@@ -25,10 +29,19 @@ func _run() -> void:
 		await process_frame
 	var name_filter: String = ""
 	var user_args: PackedStringArray = OS.get_cmdline_user_args()
-	if not user_args.is_empty():
-		name_filter = user_args[0]
+	for arg: String in user_args:
+		if arg.begins_with(SHARD_ARG):
+			var parts: PackedStringArray = arg.trim_prefix(SHARD_ARG).split("/")
+			_shard_index = parts[0].to_int()
+			_shard_count = maxi(1, parts[1].to_int())
+		else:
+			name_filter = arg
 	print("== Tests (Godot %s) ==" % Engine.get_version_info()["string"])
-	for file_name: String in _list_test_files():
+	var files: Array[String] = _list_test_files()
+	for i: int in files.size():
+		if i % _shard_count != _shard_index:
+			continue
+		var file_name: String = files[i]
 		await _run_file(TEST_DIR + file_name, name_filter)
 	print("== %d passed, %d failed ==" % [_passed, _failed])
 	for failed_name: String in _failed_names:
