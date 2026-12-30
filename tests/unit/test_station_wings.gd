@@ -82,6 +82,19 @@ func test_buying_opens_a_room() -> void:
 			assert_true(StationWings.ROOMS.has(item.item_id), "%s has a room here" % item.item_id)
 
 
+func test_club_renovation_reaches_the_club() -> void:
+	var m: LandmarkManager = LandmarkManager.new()
+	m.threaded = false
+	_nodes.append(m)
+	add_child(m)
+	m.setup(LandmarksSouthQuarter.ENTRIES)
+	var s: StationBuilding = _station(false)
+	s.set_room_built(&"youth_club", true)
+	assert_eq(m.get_state(&"club", &"set:renovated"), true, "bought at the station, seen at the club")
+	assert_eq(m.get_state(&"club", &"set:old"), false)
+	m.reset_states(&"club")
+
+
 func test_rooms_bought_before_the_wings_are_up() -> void:
 	var s: StationBuilding = _station(false)
 	assert_false(s.are_wings_ready(), "made on a worker thread")
@@ -166,3 +179,51 @@ func test_garage_gate_opens_after_the_garage_is_bought() -> void:
 	await get_tree().physics_frame
 	var q: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(Vector3(6.5, 1.6, -18.0), Vector3(6.5, 1.6, -26.0), Constants.PHYSICS_LAYER_WORLD)
 	assert_true(s.get_world_3d().direct_space_state.intersect_ray(q).is_empty(), "a car can drive out")
+
+
+## The officer himself, with the keys, through waypoints (local x / z), doors with E. Returns where he ended (local).
+func _walk(s: StationBuilding, from: Vector3, points: PackedVector2Array) -> Vector3:
+	var player: PlayerController = (load("res://actors/player/player.tscn") as PackedScene).instantiate() as PlayerController
+	_nodes.append(player)
+	add_child(player)
+	player.global_position = from
+	Engine.time_scale = 5.0
+	for p: Vector2 in points:
+		var frames: int = 0
+		while frames < 500:
+			var here: Vector2 = Vector2(player.global_position.x, player.global_position.z)
+			if here.distance_to(p) < 0.35:
+				break
+			var dir: Vector2 = p - here
+			player.set_view(atan2(-dir.x, -dir.y), 0.0)
+			Input.action_press(&"move_forward")
+			for d: LandmarkDoor in s.wings.get_doors():
+				if not d.is_open() and not d.locked and d.usable and d.global_position.distance_to(player.global_position) < 1.6:
+					d.use(player)
+			await get_tree().physics_frame
+			frames += 1
+		if frames >= 500:
+			break
+	Input.action_release(&"move_forward")
+	Engine.time_scale = 1.0
+	return player.global_position
+
+
+func test_officer_walks_down_to_the_fuse_box() -> void:
+	var s: StationBuilding = _station()
+	await get_tree().physics_frame
+	var end: Vector3 = await _walk(s, Vector3(-3.1, 0.6, -8.8), PackedVector2Array([Vector2(-3.1, -10.6), Vector2(-2.7, -11.3), Vector2(-2.7, -15.2), Vector2(-1.0, -15.2),
+			Vector2(-1.0, -11.0), Vector2(-3.0, -9.8), Vector2(-5.0, -10.0), Vector2(-7.0, -10.0), Vector2(-9.6, -9.6)]))
+	assert_true(end.distance_to(StationWings.SPOTS[&"power_room"]) < 1.2, "in the fuse box room: %s" % end)
+
+
+func test_officer_walks_up_to_the_roof() -> void:
+	var s: StationBuilding = _station()
+	await get_tree().physics_frame
+	var up: PackedVector2Array = PackedVector2Array([Vector2(-1.0, -10.9), Vector2(-1.0, -15.2), Vector2(-2.7, -15.2), Vector2(-2.7, -11.0)])
+	var way: PackedVector2Array = up.duplicate()
+	way.append_array(up)
+	way.append_array(up)
+	way.append_array(PackedVector2Array([Vector2(-1.2, -10.4), Vector2(1.4, -10.4)]))
+	var end: Vector3 = await _walk(s, Vector3(-3.1, 0.6, -10.7), way)
+	assert_true(end.y > StationWings.ROOF_Y - 0.2 and end.x > 0.8, "on the roof: %s" % end)

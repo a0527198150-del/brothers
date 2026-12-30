@@ -19,6 +19,12 @@ var zones: Array[Dictionary] = []
 ## {zone, position (local), color, energy, range}.
 var fixtures: Array[Dictionary] = []
 var materials: InteriorMaterials
+## Multiplies the daylight of every room: a big building without power is read by its windows, and the eye gets used
+## to it (the empty headquarters).
+var day_gain: float = 1.0:
+	set(value):
+		day_gain = value
+		_dirty = true
 var pool: Array[OmniLight3D] = []
 var _pool_fixture: Array[int] = []
 var _index: Dictionary[StringName, int] = {}
@@ -101,7 +107,7 @@ func apply() -> void:
 		var z: Dictionary = zones[k]
 		var c: Color = z["color"]
 		var f: float = float(z["level"]) * get_lamp_factor(k)
-		var day: float = float(z["day"]) * (0.25 if int(z["state"]) == State.BLACKOUT else 1.0)
+		var day: float = minf(float(z["day"]) * day_gain, 1.0) * (0.25 if int(z["state"]) == State.BLACKOUT else 1.0)
 		out[k] = Vector4(c.r * f, c.g * f, c.b * f, day)
 	materials.set_zones(out)
 

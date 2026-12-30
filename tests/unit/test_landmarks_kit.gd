@@ -228,15 +228,17 @@ func test_landmark_scripts_name_no_autoload() -> void:
 	var names: PackedStringArray = ["GameState", "MissionManager", "CrimeSystem", "EconomySystem", "RankSystem", "RadioSystem", "TimeWeather", "SaveSystem", "AudioDirector",
 			"UIManager", "CameraSystem"]
 	var dirs: Array[String] = [KIT_DIR + "kit", KIT_DIR + "south", KIT_DIR + "downtown", KIT_DIR + "station"]
+	var files: Array[String] = [KIT_DIR + "landmark.gd", KIT_DIR + "station_building.gd", KIT_DIR + "police_station.gd"]
 	for dir: String in dirs:
 		for f: String in DirAccess.get_files_at(dir):
-			if not f.ends_with(".gd"):
-				continue
-			for line: String in FileAccess.get_file_as_string(dir.path_join(f)).split("\n"):
-				var code: String = line.get_slice("#", 0)
-				for n: String in names:
-					if code.contains(n + "."):
-						bad.append("%s: %s" % [f, line.strip_edges()])
+			if f.ends_with(".gd"):
+				files.append(dir.path_join(f))
+	for f: String in files:
+		for line: String in FileAccess.get_file_as_string(f).split("\n"):
+			var code: String = line.get_slice("#", 0)
+			for n: String in names:
+				if code.contains(n + "."):
+					bad.append("%s: %s" % [f.get_file(), line.strip_edges()])
 	assert_true(bad.is_empty(), "use KitServices instead: %s" % str(bad))
 
 
@@ -257,3 +259,20 @@ func test_every_piece_of_the_catalogs_builds() -> void:
 	assert_true(n > 100, "pieces: %d" % n)
 	add_child(t)
 	assert_true(t.get_surface_count() < 60, "merged by material: %d surfaces for %d pieces" % [t.get_surface_count(), n])
+
+
+func test_officer_climbs_the_ladder() -> void:
+	var t: TwoRooms = _spawn()
+	var ladder: LandmarkLadder = t.kit.ladders[0]
+	var player: PlayerController = (load("res://actors/player/player.tscn") as PackedScene).instantiate() as PlayerController
+	t.add_child(player)
+	player.global_position = ladder.get_bottom() + Vector3.UP * 0.05
+	await get_tree().physics_frame
+	assert_true(ladder.climb(player, true), "he takes hold of it")
+	Engine.time_scale = 5.0
+	var frames: int = 0
+	while player.global_position.distance_to(ladder.get_top()) > 0.4 and frames < 400:
+		await get_tree().physics_frame
+		frames += 1
+	Engine.time_scale = 1.0
+	assert_true(player.global_position.y > 6.6, "on the roof after %d frames: %s" % [frames, player.global_position])
