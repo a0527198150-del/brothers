@@ -6,6 +6,7 @@ extends StageBehaviour
 ## calls the others and acts like any suspect (fights() / runs()). From behind, while he has not noticed, holding F takes
 ## him down silently: events "arrested" and "neutralized". Marked with T he stays marked (also in later missions,
 ## stage.marked). hidden(): crouches behind something, not shown, until the dog or the player finds him ("found").
+## only_warns(): never an alarm, he only sends the officer away (a guard who is just watched from far).
 ## Example: guard(&"guard_1", &"gate").patrols([&"gate", &"corner"], 4.0).sees(7.0)
 
 enum State { POST, LOOK, INVESTIGATE, RETURN, ALARM }
@@ -31,6 +32,7 @@ const CHECK_SPEED: float = 1.7
 const BOUND_CHECK_S: float = 0.7
 const FOUND_M: float = 2.2
 const FULL_CONE: float = 360.0
+const WARN_AGAIN_S: float = 9.0
 
 ## 0-1, drawn by StageHud over his head.
 var suspicion: float = 0.0
@@ -48,6 +50,7 @@ var _look_s: float = 0.0
 var _check_point: Vector3 = Vector3.ZERO
 var _bound_s: float = 0.0
 var _bound_seen: Dictionary = {}
+var _warn_wait_s: float = 0.0
 
 
 func begin() -> void:
@@ -77,6 +80,15 @@ func can_be_taken_from(officer: Vector3) -> bool:
 		return false
 	to_officer.y = 0.0
 	return is_hidden or to_officer.length() < 0.2 or to_officer.normalized().dot(_suspect.get_facing()) < BEHIND_DOT
+
+
+## Another post for him (change of the guard): he walks there and stays, looking where the place looks.
+func take_post(where: Transform3D) -> void:
+	_post = where.origin
+	_post_facing = -where.basis.z
+	_route.clear()
+	if state != State.ALARM:
+		state = State.RETURN
 
 
 ## A noise at a point (dropped crate, thrown can, running boots): he goes to look.
@@ -156,7 +168,7 @@ func _do_round(delta: float) -> void:
 	if _route.is_empty():
 		_suspect.set_desired_velocity(Vector3.ZERO)
 		_suspect.face(_post_facing)
-		if entry.params.get("pose", &"") as StringName == &"sit":
+		if (entry.params.get("pose", &"") as StringName) == &"sit":
 			_suspect.model.set_pose(HumanModel.Pose.SIT_CHAIR)
 		return
 	if _pause_s > 0.0:
@@ -216,8 +228,15 @@ func _sense(delta: float) -> void:
 	if _bound_s <= 0.0:
 		_bound_s = BOUND_CHECK_S
 		_look_for_bound_friends()
+	_warn_wait_s = maxf(0.0, _warn_wait_s - delta)
 	suspicion = clampf(suspicion + (rise if rise > 0.0 else -FALL_PER_S) * delta, 0.0, 1.0)
-	if suspicion >= 1.0:
+	if suspicion >= 1.0 and bool(entry.params.get("only_warns", false)):
+		suspicion = 0.6
+		if _warn_wait_s <= 0.0:
+			_warn_wait_s = WARN_AGAIN_S
+			RadioSystem.say(entry.model, "STAGE_GUARD_MOVE_ON", RadioSystem.PRIORITY_NORMAL, {}, RadioSystem.CHANNEL_VOICE)
+			stage.report(&"warned", entry.id)
+	elif suspicion >= 1.0:
 		stage.guard_alarm(entry.id, true)
 	elif suspicion >= INVESTIGATE_AT and rise > 0.0 and state != State.INVESTIGATE:
 		_go_and_look(_check_point)

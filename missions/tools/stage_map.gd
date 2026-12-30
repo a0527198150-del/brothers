@@ -4,6 +4,8 @@ extends SceneTree
 ##   ... -- map x0 z0 x1 z1 [metres per letter] [height]   a map from above: # wall, . free, letters = locations
 ##   ... -- route x1 z1 x2 z2 [height]              a walkable way from one point to another as pos(...) lines
 ##   ... -- free x z                                 the nearest free spot
+##   ... -- heights x z [x z ...]                    every floor and roof over these points
+##   ... -- sees x y z x y z                         is the line of sight open, else where it is blocked
 
 
 ## The GameWorld. Not typed: scripts started with -s are compiled before the autoloads exist.
@@ -35,6 +37,11 @@ func _run() -> void:
 			await _print_map(Rect2(Vector2(_n(args, 1), _n(args, 2)), Vector2.ZERO).expand(Vector2(_n(args, 3), _n(args, 4))), _n(args, 5, 2.0), _n(args, 6))
 		"route":
 			await _print_route(Vector2(_n(args, 1), _n(args, 2)), Vector2(_n(args, 3), _n(args, 4)), _n(args, 5, 0.0))
+		"heights":
+			for i: int in range(1, args.size() - 1, 2):
+				await _print_heights(Vector2(_n(args, i), _n(args, i + 1)))
+		"sees":
+			await _print_sight(Vector3(_n(args, 1), _n(args, 2), _n(args, 3)), Vector3(_n(args, 4), _n(args, 5), _n(args, 6)))
 		"free":
 			await _print_free(Vector2(_n(args, 1), _n(args, 2)))
 	quit()
@@ -88,6 +95,27 @@ func _print_map(area: Rect2, step: float, height: float) -> void:
 	print("x from %.1f, %.1f m per letter" % [area.position.x, step])
 	for text: String in names:
 		print(text)
+
+
+func _print_heights(at: Vector2) -> void:
+	await _go(at)
+	var found: Array[String] = []
+	var from: float = 120.0
+	while from > -10.0 and found.size() < 12:
+		var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(Vector3(at.x, from, at.y), Vector3(at.x, -10.0, at.y), Constants.PHYSICS_LAYER_WORLD)
+		var hit: Dictionary = _world.get_world_3d().direct_space_state.intersect_ray(query)
+		if hit.is_empty():
+			break
+		found.append("%.2f" % (hit["position"] as Vector3).y)
+		from = (hit["position"] as Vector3).y - 0.4
+	print("(%.1f, %.1f): %s" % [at.x, at.y, ", ".join(found)])
+
+
+func _print_sight(from: Vector3, to: Vector3) -> void:
+	await _go(Vector2((from.x + to.x) * 0.5, (from.z + to.z) * 0.5))
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, to, Constants.PHYSICS_LAYER_WORLD)
+	var hit: Dictionary = _world.get_world_3d().direct_space_state.intersect_ray(query)
+	print("open" if hit.is_empty() else "blocked at %s" % (hit["position"] as Vector3).snappedf(0.1))
 
 
 func _print_free(at: Vector2) -> void:

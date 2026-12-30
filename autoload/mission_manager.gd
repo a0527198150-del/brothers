@@ -274,6 +274,9 @@ func load_mission(mission_id: StringName) -> MissionData:
 			return built
 		push_error("MissionManager: %s.define() returned no data (end it with return b.done())" % mission_id)
 		return null
+	if not catalog.get_script_path(mission_id).is_empty():
+		# A script that does not compile: said above. An old .tres must not hide it.
+		return null
 	var path: String = MISSION_DIR + String(mission_id) + MISSION_EXT
 	if not ResourceLoader.exists(path):
 		push_warning("MissionManager: no mission file %s" % path)
@@ -1273,9 +1276,11 @@ func get_seen_subjects(event_id: StringName, prefix: StringName = &"") -> Array[
 	return result
 
 
-## True if the event with this subject was reported during the running mission (a suspect cuffed early).
-func was_event_seen(event_id: StringName, subject_id: StringName) -> bool:
-	return _events_seen.has("%s|%s" % [event_id, subject_id])
+## True if the event was reported during the running mission: with this subject, or without one for any subject.
+func was_event_seen(event_id: StringName, subject_id: StringName = &"") -> bool:
+	if _events_seen.has("%s|%s" % [event_id, subject_id]):
+		return true
+	return subject_id == &"" and not get_seen_subjects(event_id, "").is_empty()
 
 
 ## A suspect was cuffed (ArrestableComponent, arrest system).

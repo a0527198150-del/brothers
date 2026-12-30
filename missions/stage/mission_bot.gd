@@ -37,6 +37,8 @@ var is_playing: bool = false
 var skip_lines: bool = true
 ## Do not tackle a running suspect before he is this far from where he started (pictures).
 var hold_tackle_m: float = 0.0
+## How long he looks at each picture of a cut-scene.
+var scene_shot_s: float = 0.4
 ## How often he had to be helped over an obstacle.
 var helped: int = 0
 ## What he answers in ask() steps: step id -> answer id (default the first), and in yes_no() steps: step id -> bool.
@@ -152,7 +154,7 @@ func _run() -> void:
 		if not is_done and not step_over(index):
 			await do_step(step)
 		release_all()
-		if not step_over(index):
+		if not step_over(index) and step.step_type != &"scene":
 			await wait(REPEAT_S)
 
 
@@ -195,7 +197,7 @@ func do_step(step: MissionStep) -> void:
 		&"minigame":
 			await solve_minigame(step.params.get("at", &"") as StringName)
 		&"scene":
-			await frames(12)
+			await wait(scene_shot_s)
 			stage.scenes.skip_shot()
 		&"choice":
 			await choose(step)

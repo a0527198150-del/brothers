@@ -1,0 +1,132 @@
+extends MissionScript
+## 0.2 "תצפית": at sunset on the roof across from the warehouse on Street 9. Rafi's own binoculars, seven guards to
+## count, a change of the guard every twenty game minutes, and a back gate with an old lock.
+
+const SHIFT_S: float = 20.0 * 2.0
+const SHIFT_WALK_S: float = 14.0
+const ROOF_Y: float = 17.1
+const WAREHOUSE_ROOF_Y: float = 8.7
+
+var _shift_s: float = SHIFT_S * 0.5
+var _is_swapped: bool = false
+
+
+func define(b: MissionBuilder) -> MissionData:
+	b.in_district(SOUTH).reward(400, 500).peaceful().starts_at(18.6).par(260.0)
+	b.goal(&"roof").goal(&"guards").goal(&"door").goal(&"report")
+	b.bonus(&"all7").done_when(&"marked", "guard_", 7)
+	b.bonus(&"shift").done_when(&"guard_shift_seen").hidden()
+
+	b.step(&"stairs").go_to(&"loc_fire_escape_st9", 5.0).goal(&"roof")
+	b.step(&"roof").wait_for(&"climbed", &"fire_escape").goal(&"roof").marker(&"street")
+	b.step(&"binoculars").talk(&"rafi")
+	b.step(&"guards").mark(&"guard_", 6).goal(&"guards")
+	b.step(&"door").spot(&"back_door").goal(&"door").opening(&"m02_look_west").closing(&"m02_back_door")
+	b.step(&"report").command(&"rafi").goal(&"report").closing(&"m02_report")
+	b.step(&"night").scene()
+	return b.done()
+
+
+func places() -> Dictionary:
+	return {
+		# Fire escape of the housing block: street, landings, roof.
+		&"street": pos(Vector3(1446.0, 0.0, 2191.4), 0.0),
+		&"landing_1": pos(Vector3(1449.4, 3.5, 2191.2)),
+		&"landing_2": pos(Vector3(1446.0, 7.0, 2191.2)),
+		&"landing_3": pos(Vector3(1449.4, 10.5, 2191.2)),
+		&"landing_4": pos(Vector3(1446.0, 14.0, 2191.2)),
+		&"landing_5": pos(Vector3(1449.4, ROOF_Y + 0.6, 2191.0)),
+		&"roof_top": pos(Vector3(1449.4, ROOF_Y, 2188.2), 180.0),
+		&"rafi_roof": pos(Vector3(1452.4, ROOF_Y, 2188.8), 180.0),
+		&"roof_mid": pos(Vector3(1450.6, ROOF_Y, 2189.4), 180.0),
+		&"roof_west": pos(Vector3(1441.2, ROOF_Y, 2189.4), 180.0),
+		&"roof_east": pos(Vector3(1460.8, ROOF_Y, 2189.4), 180.0),
+		# The warehouse: front door, roof, passage to the yard with the gate, the dumpster in the shade.
+		&"front_w": pos(Vector3(1448.0, 0.0, 2212.3), 0.0),
+		&"front_e": pos(Vector3(1462.0, 0.0, 2212.3), 0.0),
+		&"roof_w": pos(Vector3(1439.0, WAREHOUSE_ROOF_Y, 2221.0), 60.0),
+		&"roof_e": pos(Vector3(1470.0, WAREHOUSE_ROOF_Y, 2229.0), -20.0),
+		&"passage": pos(Vector3(1424.5, 0.0, 2217.5), 0.0),
+		&"walk_w": pos(Vector3(1432.0, 0.0, 2209.8)),
+		&"walk_e": pos(Vector3(1478.0, 0.0, 2209.8)),
+		&"dumpster": pos(Vector3(1485.6, 0.0, 2219.5), 90.0),
+		&"shade": pos(Vector3(1484.0, 0.0, 2217.6), 10.0),
+		&"gate": pos(Vector3(1424.5, 0.0, 2220.6), 0.0),
+		&"gate_w": pos(Vector3(1421.4, 0.0, 2220.6)),
+		&"gate_e": pos(Vector3(1427.6, 0.0, 2220.6)),
+		&"lock": pos(Vector3(1424.5, 1.1, 2220.4)),
+	}
+
+
+func cast() -> Array[CastEntry]:
+	return [
+		climb(&"fire_escape", [&"street", &"landing_1", &"landing_2", &"landing_3", &"landing_4", &"landing_5", &"roof_top"]),
+		partner(&"rafi", &"rafi_roof").waits().looks_at(&"front_e"),
+		guard(&"guard_front_1", &"front_w").only_warns().sees(4.0, 7.0),
+		guard(&"guard_front_2", &"front_e").only_warns().sees(4.0, 7.0),
+		guard(&"guard_roof_1", &"roof_w").only_warns(),
+		guard(&"guard_roof_2", &"roof_e").only_warns(),
+		guard(&"guard_in_1", &"passage").only_warns().sees(4.0, 7.0),
+		guard(&"guard_in_2", &"walk_w").patrols([&"walk_w", &"walk_e"], 3.0).only_warns().sees(4.0, 7.0),
+		guard(&"guard_in_3", &"shade").sits().only_warns().sees(3.0, 5.0),
+		prop(&"dumpster", &"dumpster", &"dumpster"),
+		prop(&"gate_w", &"gate_w", &"fence").sized(Vector3(1.6, 1.9, 1.0)),
+		prop(&"gate_e", &"gate_e", &"fence").sized(Vector3(1.6, 1.9, 1.0)),
+		prop(&"gate_door", &"gate", &"door").sized(Vector3(1.4, 1.05, 1.0)),
+		lamp(&"gate_lamp", &"gate", 7.0).moved(Vector3(0.0, 2.7, -0.3)),
+		spot_target(&"back_door", &"lock", 1.4),
+	]
+
+
+func shots(_scene_id: StringName) -> Array[SceneShot]:
+	return [
+		shot(&"roof_top", &"front_e", 5.0).from(Vector3(1.8, 2.1, 1.6)).at(Vector3(-6.0, 2.0, 8.0)).moves_to(Vector3(0.6, 2.4, 1.9)).lens(46.0)
+				.says(&"m02_night"),
+	]
+
+
+func on_step(step_id: StringName) -> void:
+	if step_id == &"night":
+		TimeWeather.set_hour(maxf(TimeWeather.hour, 20.5))
+		stage.move_player(&"street")
+
+
+func on_tick(delta: float) -> void:
+	if MissionManager.step_index < 2:
+		return
+	_shift_s += delta
+	if _shift_s >= SHIFT_S:
+		_shift_s = 0.0
+		_is_swapped = not _is_swapped
+		if _is_swapped:
+			stage.swap_guards(&"guard_front_1", &"passage", &"guard_in_1", &"front_w")
+		else:
+			stage.swap_guards(&"guard_front_1", &"front_w", &"guard_in_1", &"passage")
+	elif _shift_s < SHIFT_WALK_S and stage.tools.is_open() and not MissionManager.was_event_seen(&"guard_shift_seen"):
+		if stage.tools.is_watching(stage.actor(&"guard_front_1")) or stage.tools.is_watching(stage.actor(&"guard_in_1")):
+			stage.report(&"guard_shift_seen")
+			stage.dialogue(&"m02_shift")
+
+
+func autoplay(bot: MissionBot, step_id: StringName) -> bool:
+	match step_id:
+		&"roof":
+			await bot.change_floor(stage.place_position(&"roof_top"))
+			return true
+		&"guards":
+			# All seven, and the change of the guard before the sixth mark ends the step.
+			await bot.walk_to_place(&"roof_east", 0.5, false)
+			await bot.mark(&"guard_in_3")
+			await bot.mark(&"guard_roof_2")
+			await bot.walk_to_place(&"roof_west", 0.5, false)
+			for id: StringName in [&"guard_in_1", &"guard_roof_1", &"guard_in_2"]:
+				await bot.mark(id)
+			while not MissionManager.was_event_seen(&"guard_shift_seen") and not bot.step_over():
+				bot.look_at(stage.actor(&"guard_front_1").global_position + Vector3.UP)
+				await bot.wait(0.3)
+			await bot.mark(&"guard_front_1")
+			await bot.mark(&"guard_front_2")
+			return true
+		&"door":
+			await bot.mark(&"guard_front_2")
+	return false

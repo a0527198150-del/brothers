@@ -386,6 +386,19 @@ func open_barrier(id: StringName) -> void:
 			tween.parallel().tween_property(door, ^"position", Vector3(-0.5, 0.0, 0.5), 0.8)
 
 
+## True while everything is being taken off the stage.
+func is_ending() -> bool:
+	return _is_ending
+
+
+## Change of the guard: two guards take each other's posts (places).
+func swap_guards(a: StringName, a_new_post: StringName, b: StringName, b_new_post: StringName) -> void:
+	for pair: Array in [[a, a_new_post], [b, b_new_post]]:
+		var guard: GuardBehaviour = behaviour(pair[0] as StringName) as GuardBehaviour
+		if guard != null and not is_resolved(pair[0] as StringName):
+			guard.take_post(place(pair[1] as StringName))
+
+
 ## A noise (dropped crate, thrown can): guards within radius_m go to look.
 func noise(point: Vector3, radius_m: float) -> void:
 	for id: StringName in _behaviours.keys():

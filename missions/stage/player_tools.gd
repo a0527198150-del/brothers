@@ -210,6 +210,17 @@ func _pick(eye: Camera3D) -> Node3D:
 	return best
 
 
+## True while he has this in the picture of his binoculars or camera (or, without them, near the crosshair) and in sight.
+func is_watching(node: Node3D) -> bool:
+	if node == null or not node.is_inside_tree():
+		return false
+	var eye: Camera3D = get_eye()
+	var at: Vector3 = node.global_position + Vector3.UP
+	var way: Vector3 = at - eye.global_position
+	var cone: float = eye.fov * 0.8 if is_open() else SPOT_CONE_DEG * 2.0
+	return way.length() < SPOT_FAR_RANGE_M and rad_to_deg((-eye.global_basis.z).angle_to(way)) < cone and _is_visible(eye.global_position, at, node)
+
+
 func _candidates() -> Array[Node3D]:
 	var list: Array[Node3D] = []
 	for group: StringName in [Suspect.GROUP, &"markable", &"suspect_vehicles"]:

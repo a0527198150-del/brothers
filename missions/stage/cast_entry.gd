@@ -210,6 +210,12 @@ func hidden() -> CastEntry:
 	return self
 
 
+## Never raises an alarm: he only sends the officer away when he comes too near (watching from far, by day).
+func only_warns() -> CastEntry:
+	params["only_warns"] = true
+	return self
+
+
 ## Dozes: sees half as far and half as wide.
 func sleepy() -> CastEntry:
 	params["sleepy"] = true

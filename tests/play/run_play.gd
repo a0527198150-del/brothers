@@ -10,6 +10,7 @@ extends SceneTree
 
 const LIMIT_S: float = 1500.0
 const SETTLE_FRAMES: int = 20
+const SHOT_S: float = 1.6
 
 var _missions: Array[StringName] = []
 var _verbose: bool = false
@@ -75,6 +76,9 @@ func _play(id: StringName) -> void:
 	var before: int = Time.get_ticks_msec()
 	# A fresh game in which this mission is open: everything before it is done, the rank and the hour fit.
 	(load("res://missions/mission_setup.gd") as GDScript).call(&"prepare", id)
+	if root.get_node(^"MissionManager").call(&"load_mission", id) == null:
+		_failed.append("%s: the mission does not load (see the errors above)" % id)
+		return
 	var world: Node3D = (load("res://world/game/game_world.tscn") as PackedScene).instantiate() as Node3D
 	world.set("show_briefing", false)
 	world.set("capture_mouse", false)
@@ -89,6 +93,10 @@ func _play(id: StringName) -> void:
 	var stage: Node = root.get_tree().get_first_node_in_group(&"mission_stage")
 	if not _shots_dir.is_empty():
 		stage.connect(&"step_staged", picture)
+		bot.set("scene_shot_s", SHOT_S * 1.6)
+		(stage.get("scenes") as Node).connect(&"shot_started", func(index: int) -> void:
+			await create_timer(SHOT_S).timeout
+			_picture(StringName("scene_%s_%d" % [str((root.get_node(^"MissionManager").call(&"get_current_step_id"))), index]), world, id))
 	bot.call(&"play", id)
 	var ticks: int = 0
 	while bool(bot.get("is_playing")) and float(ticks) / float(Engine.physics_ticks_per_second) < LIMIT_S:

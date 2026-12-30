@@ -8,6 +8,8 @@ extends StageBehaviour
 const SPEED: float = 2.6
 const SPEED_FAST: float = 4.2
 const POINT_M: float = 0.06
+const TOP_NEAR_M: float = 2.6
+const TOP_AREA_M: float = 45.0
 
 var _points: Array[Vector3] = []
 var _bottom: Interactable = null
@@ -40,6 +42,20 @@ func _make_point(point_name: String, at: Vector3, key: String) -> Interactable:
 func end() -> void:
 	if not _way.is_empty():
 		_finish()
+	# The mission is over while he is still up there: nobody stays on a roof without a way down.
+	if stage.is_ending() and _is_player_on_top():
+		stage.world.player.global_position = _points[0] + Vector3.UP * 0.2
+		stage.world.player.velocity = Vector3.ZERO
+		stage.bring_partners(_points[0])
+
+
+func _is_player_on_top() -> bool:
+	var at: Vector3 = stage.world.player.global_position
+	return _points[-1].y - _points[0].y > TOP_NEAR_M and absf(at.y - _points[-1].y) < TOP_NEAR_M and distance_to_player(_points[-1]) < TOP_AREA_M
+
+
+func distance_to_player(point: Vector3) -> float:
+	return Vector2(stage.world.player.global_position.x - point.x, stage.world.player.global_position.z - point.z).length()
 
 
 ## True while he climbs.

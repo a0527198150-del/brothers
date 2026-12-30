@@ -5,13 +5,15 @@ extends Node
 ## move meanwhile; the world goes on.
 
 signal started()
+## A picture of the scene begins (index from 0).
+signal shot_started(index: int)
 signal finished()
 
 const BAR_SHARE: float = 0.115
 const BAR_S: float = 0.35
 const FADE_S: float = 0.7
 const LAYER: int = 18
-const TITLE_LAYER: int = 23
+const HIDE_UP_TO_LAYER: int = 19
 const HOLD_SKIP_S: float = 0.7
 const MIN_SHOT_S: float = 0.35
 const TITLE_SIZE: int = 64
@@ -36,7 +38,8 @@ var _black: ColorRect = null
 var _title: Label = null
 var _subtitle: Label = null
 var _hint: Label = null
-var _was_tool_open: bool = false
+## HUD layers hidden while the scene plays.
+var _hidden: Array[CanvasLayer] = []
 
 
 func setup(owner_stage: MissionStage) -> void:
@@ -64,8 +67,8 @@ func setup(owner_stage: MissionStage) -> void:
 	_black.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_black.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_layer.add_child(_black)
-	_title = _make_label(TITLE_SIZE, &"title_black", Color(1.0, 0.93, 0.76), 0.40)
-	_subtitle = _make_label(SUBTITLE_SIZE, &"ui_bold", Color(0.9, 0.93, 1.0), 0.53)
+	_title = _make_label(TITLE_SIZE, &"title_black", Color(1.0, 0.93, 0.76), 0.60)
+	_subtitle = _make_label(SUBTITLE_SIZE, &"ui_bold", Color(0.9, 0.93, 1.0), 0.73)
 	_hint = _make_label(18, &"ui", Color(1.0, 1.0, 1.0, 0.55), 0.935)
 
 
@@ -104,6 +107,7 @@ func play(list: Array[SceneShot], done: Callable) -> void:
 	_hint.text = tr("STAGE_SCENE_SKIP").format({"key": GameState.get_action_prompt(&"jump")})
 	stage.lock_input(&"scene", true)
 	stage.world.prompts.visible = false
+	_show_hud(false)
 	RadioSystem.dialogue_finished.connect(_on_dialogue_finished)
 	started.emit()
 	_start_shot(0)
@@ -122,12 +126,28 @@ func stop() -> void:
 	camera.current = false
 	var world: GameWorld = stage.world
 	world.prompts.visible = true
+	_show_hud(true)
 	if world.driving:
 		world.car.set_controlled(true)
 	else:
 		world.player.camera.make_current()
 	stage.lock_input(&"scene", false)
 	finished.emit()
+
+
+## The map, the panels and the marks go away for the scene; subtitles and the pause menu stay.
+func _show_hud(on: bool) -> void:
+	if on:
+		for layer: CanvasLayer in _hidden:
+			if is_instance_valid(layer):
+				layer.visible = true
+		_hidden.clear()
+		return
+	for node: Node in stage.world.find_children("*", "CanvasLayer", true, false):
+		var layer: CanvasLayer = node as CanvasLayer
+		if layer.visible and layer != _layer and layer.layer <= HIDE_UP_TO_LAYER and not layer is StageHud:
+			layer.visible = false
+			_hidden.append(layer)
 
 
 ## Goes on to the next shot (Space / E, the bot).
@@ -166,6 +186,7 @@ func _start_shot(index: int) -> void:
 	if shot.dialogue_id != &"":
 		_waits_for = shot.dialogue_id
 		RadioSystem.play_dialogue(shot.dialogue_id, shot.channel)
+	shot_started.emit(index)
 
 
 func _on_dialogue_finished(dialogue_id: StringName) -> void:

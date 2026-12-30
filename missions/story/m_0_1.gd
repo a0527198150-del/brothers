@@ -34,9 +34,9 @@ func define(b: MissionBuilder) -> MissionData:
 func places() -> Dictionary:
 	var table: Dictionary = {
 		# The street in front of the station.
-		&"bus_stop": pos(Vector3(1584.0, 0.0, 1787.6), 90.0),
+		&"bus_stop": pos(Vector3(1594.0, 0.0, 1787.6), 90.0),
 		&"bus_away": pos(Vector3(1470.0, 0.0, 1787.6)),
-		&"across": pos(Vector3(1604.0, 0.0, 1799.5)),
+		&"across": pos(Vector3(1586.0, 0.0, 1799.0)),
 		&"outside": at(&"loc_station_door", Vector3(0.0, 0.0, 3.2)),
 		# The station.
 		&"lobby": at(&"loc_station_room_lobby"),
@@ -69,9 +69,10 @@ func places() -> Dictionary:
 
 func cast() -> Array[CastEntry]:
 	var list: Array[CastEntry] = [
-		vehicle(&"bus", &"bus_stop", &"bus").colored(BUS_COLOR).drives([&"bus_away"], 24.0).to(&"opening"),
+		vehicle(&"bus", &"bus_stop", &"bus").colored(BUS_COLOR).drives([&"bus_away"], 16.0).to(&"opening"),
 		prop(&"office", &"office", &"office_set").solid(false).to(&"opening"),
 		prop(&"board", &"office_board", &"chessboard").to(&"opening"),
+		lamp(&"office_lamp", &"office_board", 4.5).moved(Vector3(1.4, 0.75, -0.6)).to(&"opening"),
 		barrier(&"office_floor", &"office_floor", Vector3(6.0, 0.4, 4.0)).to(&"opening"),
 		person(&"graves", &"office_chair").sits().to(&"opening"),
 		prop(&"father_photo", &"photo_wall", &"photo").solid(false).sized(Vector3(2.2, 2.2, 1.6)),
@@ -90,9 +91,9 @@ func cast() -> Array[CastEntry]:
 
 func shots(_scene_id: StringName) -> Array[SceneShot]:
 	return [
-		shot(&"across", &"bus", 5.0).from(Vector3(0.0, 1.5, 0.0)).at(Vector3(0.0, 2.0, 0.0)).moves_to(Vector3(-3.0, 1.7, -0.5)).lens(52.0)
+		shot(&"across", &"bus_stop", 5.0).from(Vector3(-3.0, 1.5, 0.0)).at(Vector3(4.0, 3.6, 0.0)).moves_to(Vector3(-1.0, 1.8, -0.6)).lens(58.0)
 				.title("GAME_TITLE", "STAGE_CHAPTER_0").fades_in(),
-		shot(&"outside", &"outside", 4.0).from(Vector3(1.5, 1.7, 4.6)).at(Vector3(0.3, 3.4, -3.0)).moves_to(Vector3(0.9, 1.65, 3.4)).lens(58.0),
+		shot(&"outside", &"outside", 4.0).from(Vector3(-1.9, 1.6, 3.6)).at(Vector3(0.4, 3.3, -3.0)).moves_to(Vector3(-1.4, 1.6, 2.7)).lens(58.0),
 		shot(&"office", &"graves", 3.0).from(Vector3(0.25, 1.42, 2.1)).at(Vector3(0.2, 1.15, 0.0)).moves_to(Vector3(0.2, 1.4, 1.75)).lens(44.0)
 				.says(&"m01_graves", &"phone"),
 		shot(&"photo_wall", &"photo_wall", 4.5).from(Vector3(-2.3, 0.35, 0.5)).at(Vector3(0.0, 0.3, 0.0)).moves_to(Vector3(-0.95, 0.32, 0.05)).lens(40.0),

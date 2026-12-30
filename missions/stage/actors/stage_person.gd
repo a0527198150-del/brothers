@@ -21,7 +21,7 @@ const HIDE_MODEL_M: float = 140.0
 const NAME_TAG_M: float = 9.0
 const TALK_RANGE_M: float = 2.6
 const NAME_FONT_SIZE: int = 44
-const NAME_PIXEL_SIZE: float = 0.0045
+const NAME_PIXEL_SIZE: float = 0.00062
 const NAME_OUTLINE: int = 12
 ## Stuck this long on the way: he is put a little further (never where the player looks).
 const STUCK_HELP_S: float = 6.0
@@ -116,6 +116,8 @@ static func make_name_tag(key: String, height_m: float) -> Label3D:
 	label.outline_size = NAME_OUTLINE
 	label.modulate = Color(0.93, 0.95, 1.0)
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	# The same small size on the screen near and far.
+	label.fixed_size = true
 	label.position.y = height_m
 	label.visibility_range_end = NAME_TAG_M
 	label.visibility_range_end_margin = 1.0
