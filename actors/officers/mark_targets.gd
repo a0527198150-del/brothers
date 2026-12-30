@@ -7,6 +7,7 @@ const KIND_PERSON: StringName = &"person"
 const KIND_VEHICLE: StringName = &"vehicle"
 const KIND_BUILDING: StringName = &"building"
 const KIND_GROUND: StringName = &"ground"
+const ID_PROPERTIES: Array[StringName] = [&"suspect_id", &"person_id", &"car_id"]
 const VEHICLE_GROUPS: Array[StringName] = [&"suspect_vehicles", &"markable_vehicles"]
 
 
@@ -20,13 +21,22 @@ static func find_node(tree: SceneTree, target_id: StringName, traffic: TrafficMa
 			return suspect
 	for group: StringName in VEHICLE_GROUPS + [&"markable"] as Array[StringName]:
 		for node: Node in tree.get_nodes_in_group(group):
-			if node is Node3D and node.name == String(target_id):
+			if node is Node3D and id_of(node) == target_id:
 				return node as Node3D
 	if traffic != null:
 		for car: TrafficManager.Car in traffic.cars:
 			if car.id == target_id and is_instance_valid(car.node):
 				return car.node
 	return null
+
+
+## Mark id of a node: its own person_id / car_id when it has one (mission stage), else its name.
+static func id_of(node: Node) -> StringName:
+	for property: StringName in ID_PROPERTIES:
+		var value: Variant = node.get(property)
+		if value is StringName and (value as StringName) != &"":
+			return value as StringName
+	return StringName(String(node.name))
 
 
 ## What [param collider] is for a mark: {id, kind, node}; {} for walls and ground.
@@ -37,10 +47,10 @@ static func describe(collider: Object, traffic: TrafficManager = null) -> Dictio
 		if suspect != null:
 			return {"id": suspect.suspect_id, "kind": KIND_PERSON, "node": suspect}
 		if node.is_in_group(&"markable") and node is Node3D:
-			return {"id": StringName(String(node.name)), "kind": KIND_PERSON, "node": node}
+			return {"id": id_of(node), "kind": KIND_PERSON, "node": node}
 		for group: StringName in VEHICLE_GROUPS:
 			if node.is_in_group(group) and node is Node3D:
-				return {"id": StringName(String(node.name)), "kind": KIND_VEHICLE, "node": node}
+				return {"id": id_of(node), "kind": KIND_VEHICLE, "node": node}
 		if traffic != null and node is Node3D:
 			for car: TrafficManager.Car in traffic.cars:
 				if car.node == node or car.body == node:

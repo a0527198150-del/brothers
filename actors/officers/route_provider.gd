@@ -33,6 +33,8 @@ func setup(lane_graph: TrafficLaneGraph, light_nodes: Array[TrafficLight] = []) 
 	lights = light_nodes
 	_astar.clear()
 	_lengths.clear()
+	if graph == null:
+		graph = TrafficLaneGraph.new()
 	for i: int in graph.get_lane_count():
 		_astar.add_point(i, graph.lane_points[i][0])
 		_lengths.append(graph.get_lane_length(i))

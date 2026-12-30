@@ -53,8 +53,18 @@ func _process(delta: float) -> void:
 		_read_aimed_unit()
 
 
+## The mission stage has eyes and hands of its own on foot (PlayerTools: marks through binoculars too); then this tool
+## only draws the diamonds there, and reads T in the car.
+func _has_other_tool() -> bool:
+	if world == null or world.get(&"driving") == true:
+		return false
+	var stage: Node = get_tree().get_first_node_in_group(&"mission_stage")
+	var tools: Object = stage.get(&"tools") as Object if stage != null else null
+	return tools != null and tools.has_method(&"mark")
+
+
 func _read_key(delta: float) -> void:
-	if not InputMap.has_action(ACTION) or _is_blocked():
+	if not InputMap.has_action(ACTION) or _is_blocked() or _has_other_tool():
 		_held_s = -1.0
 		return
 	if Input.is_action_just_pressed(ACTION):

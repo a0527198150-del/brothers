@@ -59,7 +59,7 @@ func live_update() -> void:
 	if view == null:
 		return
 	var pad: bool = GameState.last_input_device == "pad"
-	view.show_cross = pad
+	view.show_cross = pad or view.pick_mode
 	_hint.text = tr("MAP_HINT_PAD") if pad else tr("MAP_HINT_MOUSE")
 	_update_buttons()
 
