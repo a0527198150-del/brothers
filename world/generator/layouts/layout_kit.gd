@@ -278,3 +278,18 @@ static func sign_board(lay: DistrictLayout, text_key: String, at: Vector3, yaw: 
 ## A hot spot (partA): a named place where crime gathers.
 static func hot_spot(lay: DistrictLayout, id: String, name_key: String, at: Vector3) -> void:
 	lay.hot_spots.append({"id": StringName(id), "name_key": name_key, "position": at})
+
+
+## Lets another script add to the layout when it exists: `static func <method>(lay: DistrictLayout) -> void`. (The
+## landmarks area keeps its lists in data/districts/landmarks_<district>.gd with apply_lots() and apply_locations().)
+static func call_extra(lay: DistrictLayout, path: String, method: StringName) -> void:
+	if not ResourceLoader.exists(path):
+		return
+	var script: GDScript = load(path) as GDScript
+	if script != null and script.has_method(method):
+		script.call(method, lay)
+
+
+## Path of the landmark list of [param lay]'s district (data/districts/landmarks_<id>.gd; may not exist).
+static func landmark_list_path(lay: DistrictLayout) -> String:
+	return "res://data/districts/landmarks_%s.gd" % String(lay.district_id)

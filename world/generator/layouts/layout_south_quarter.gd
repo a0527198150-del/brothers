@@ -52,11 +52,13 @@ static func build(seed: int = SEED) -> DistrictLayout:
 				float(a["half"]), {"kind": "avenue", "lanes": 3, "median": CityFrame.LIBERTY_MEDIAN, "speed_kmh": 50.0, "surface": "asphalt",
 				"furniture": {"lamp_step": 28.0}} if liberty else {"surface": "asphalt_old"})
 	_add_landmarks(lay)
+	LayoutKit.call_extra(lay, LayoutKit.landmark_list_path(lay), &"apply_lots")
 	_add_generic_lots(lay, seed)
 	_add_edges(lay)
 	_add_life(lay)
 	_add_cameras(lay)
 	_add_locations(lay)
+	LayoutKit.call_extra(lay, LayoutKit.landmark_list_path(lay), &"apply_locations")
 	lay.elevated = [
 		{"from": Vector3(1300.0, 0.0, Z_MIN), "to": Vector3(1300.0, 0.0, 2000.0)},
 		{"from": Vector3(1300.0, 0.0, 2000.0), "to": Vector3(1300.0, 0.0, Z_MAX)},

@@ -10,6 +10,8 @@ const COURT_POST_M: float = 3.0
 const HOUSING_FACADE: StringName = &"facade_stone_beige"
 const WAREHOUSE_FACADE: StringName = &"facade_brick_dark"
 const SLAB_H: float = 0.1
+const LANDMARK_SLAB_H: float = 0.05
+const STATION_SCRIPT: String = "res://world/landmarks/station_building.gd"
 const FAR_GROUND: Color = Color(0.4, 0.4, 0.38, 0.0)
 const TERRAIN_CELL_M: float = 10.0
 const FAR_CELL_M: float = 41.6667
@@ -192,7 +194,7 @@ static func build_context(lay: DistrictLayout, coord: Vector2i, net: CityRoadNet
 	for p: Dictionary in plan_chunk(lay, coord):
 		_lot(ctx, lay, p)
 	for l: Dictionary in lay.landmarks:
-		_landmark(ctx, l)
+		_landmark(ctx, lay, l)
 	for pr: Dictionary in lay.props:
 		var at: Vector3 = pr["position"]
 		if ctx.owns(at):
@@ -241,14 +243,48 @@ static func cut_rects(area: Rect2, holes: Array[Rect2]) -> Array[Rect2]:
 	return list
 
 
-static func _ground(ctx: ChunkContext, lay: DistrictLayout, net: CityRoadNet) -> void:
-	var holes: Array[Rect2] = CityFrame.ground_holes()
+## Where the ground (and the slab on it) stays open: cellars of landmarks and lots, whole lots with "hole": true. World
+## rectangles.
+static func cellar_holes(lay: DistrictLayout) -> Array[Rect2]:
+	var out: Array[Rect2] = []
 	for l: Dictionary in lay.landmarks:
-		if l.has("hole"):
-			holes.append(l["hole"])
+		if l.has("holes"):
+			out.append_array(l["holes"] as Array)
+		elif l.has("hole"):
+			out.append(l["hole"])
+		else:
+			for h: Rect2 in _script_holes(str(l["script"])):
+				out.append(_turn_rect(Transform3D(Basis(Vector3.UP, float(l.get("yaw", 0.0))), l["position"]), h))
 	for lot: Dictionary in lay.lots:
 		if bool(lot.get("hole", false)):
-			holes.append(lot["rect"])
+			out.append(lot["rect"])
+		if lot.has("holes"):
+			out.append_array(lot["holes"] as Array)
+		elif lot.get("kind", &"") == &"station":
+			for h2: Rect2 in _script_holes(STATION_SCRIPT):
+				out.append(_turn_rect(lot_transform(lot, Vector3.ZERO), h2))
+	return out
+
+
+## Local rectangles a landmark script wants open (its optional `static func get_ground_holes() -> Array[Rect2]`).
+static func _script_holes(path: String) -> Array[Rect2]:
+	var script: GDScript = load(path) as GDScript if ResourceLoader.exists(path) else null
+	var out: Array[Rect2] = []
+	if script != null and script.has_method(&"get_ground_holes"):
+		out.assign(script.call(&"get_ground_holes") as Array)
+	return out
+
+
+## A local x / z rectangle in the world (quarter turns).
+static func _turn_rect(xf: Transform3D, r: Rect2) -> Rect2:
+	var a: Vector3 = xf * Vector3(r.position.x, 0.0, r.position.y)
+	var b: Vector3 = xf * Vector3(r.end.x, 0.0, r.end.y)
+	return Rect2(Vector2(a.x, a.z), Vector2(b.x - a.x, b.z - a.z)).abs()
+
+
+static func _ground(ctx: ChunkContext, lay: DistrictLayout, net: CityRoadNet) -> void:
+	var holes: Array[Rect2] = CityFrame.ground_holes()
+	holes.append_array(cellar_holes(lay))
 	var key: StringName = lay.ground
 	var far: Color = FAR_COLORS.get(key, FAR_GROUND)
 	if not CityFrame.is_flat(ctx.rect):
@@ -267,6 +303,13 @@ static func _ground(ctx: ChunkContext, lay: DistrictLayout, net: CityRoadNet) ->
 		ctx.far_rect(r, -0.06, far)
 
 
+## A thin paved slab without the cellar holes.
+static func _open_slab(ctx: ChunkContext, r: Rect2, key: StringName, h: float, holes: Array[Rect2]) -> void:
+	for piece: Rect2 in cut_rects(r, holes):
+		if piece.size.x > 0.05 and piece.size.y > 0.05:
+			_slab(ctx, piece, key, h)
+
+
 static func _slab(ctx: ChunkContext, r: Rect2, key: StringName, h: float) -> void:
 	ctx.flat.add_quad_auto(key, Vector3(r.position.x, h, r.position.y), Vector3(r.end.x, h, r.position.y),
 			Vector3(r.end.x, h, r.end.y), Vector3(r.position.x, h, r.end.y), Vector3.UP)
@@ -279,13 +322,17 @@ static func _slab(ctx: ChunkContext, r: Rect2, key: StringName, h: float) -> voi
 
 static func _lot(ctx: ChunkContext, lay: DistrictLayout, p: Dictionary) -> void:
 	var kind: StringName = p["kind"]
+	if p.has("landmark") or kind == &"landmark":
+		# LandmarkManager puts the real place here; from far one sees its box (_landmark) and this slab.
+		_open_slab(ctx, p["rect"], StringName(str(p.get("ground", "sidewalk"))), LANDMARK_SLAB_H, cellar_holes(lay))
+		return
 	if OPEN_KINDS.has(kind):
 		LandKit.open_lot(ctx, p, OPEN_KINDS[kind])
 		return
 	match kind:
 		&"station":
 			var r: Rect2 = p["rect"]
-			_slab(ctx, r, &"sidewalk", SLAB_H)
+			_open_slab(ctx, r, &"sidewalk", SLAB_H, cellar_holes(lay))
 			ctx.far_box(Vector3(r.get_center().x, 6.5, r.get_center().y), Vector3(r.size.x, 13.0, r.size.y), Color(0.42, 0.2, 0.15, 1.0))
 			return
 		&"court":
@@ -348,7 +395,7 @@ static func _graffiti(ctx: ChunkContext, p: Dictionary, xf: Transform3D) -> void
 		ctx.add_graffiti(at2, float(p["facing"]) + PI, 4.0, 1.7)
 
 
-static func _landmark(ctx: ChunkContext, l: Dictionary) -> void:
+static func _landmark(ctx: ChunkContext, lay: DistrictLayout, l: Dictionary) -> void:
 	var at: Vector3 = l["position"]
 	var yaw: float = float(l.get("yaw", 0.0))
 	var script: GDScript = load(str(l["script"])) as GDScript if ResourceLoader.exists(str(l["script"])) else null
@@ -360,13 +407,26 @@ static func _landmark(ctx: ChunkContext, l: Dictionary) -> void:
 	var center: Vector3 = at + Basis(Vector3.UP, yaw) * Vector3(0.0, 0.0, -size.y * 0.5)
 	if not ctx.owns(center):
 		return
-	if not l.has("hole") and bool(l.get("slab", true)):
+	if bool(l.get("slab", true)):
+		var key: StringName = StringName(str(l.get("ground", "concrete")))
 		var b: Basis = Basis(Vector3.UP, yaw)
 		var h: Vector3 = Vector3(size.x * 0.5, 0.0, size.y * 0.5)
-		var y: Vector3 = Vector3(0.0, 0.06, 0.0)
-		ctx.flat.add_quad_auto(StringName(str(l.get("ground", "concrete"))), center + b * Vector3(-h.x, 0, -h.z) + y, center + b * Vector3(h.x, 0, -h.z) + y,
-				center + b * Vector3(h.x, 0, h.z) + y, center + b * Vector3(-h.x, 0, h.z) + y, Vector3.UP)
-	if height > 0.5:
+		if absf(sin(yaw * 2.0)) < 0.001:
+			var turned: Rect2 = _turn_rect(Transform3D(b, at), Rect2(-h.x, -size.y, size.x, size.y))
+			var y0: float = at.y
+			for piece: Rect2 in cut_rects(turned, cellar_holes(lay)):
+				if piece.size.x > 0.05 and piece.size.y > 0.05:
+					var o: Vector3 = Vector3(piece.position.x, y0 + LANDMARK_SLAB_H, piece.position.y)
+					ctx.flat.add_quad_auto(key, o, o + Vector3(piece.size.x, 0, 0), o + Vector3(piece.size.x, 0, piece.size.y), o + Vector3(0, 0, piece.size.y), Vector3.UP)
+		else:
+			var y: Vector3 = Vector3(0.0, LANDMARK_SLAB_H, 0.0)
+			ctx.flat.add_quad_auto(key, center + b * Vector3(-h.x, 0, -h.z) + y, center + b * Vector3(h.x, 0, -h.z) + y,
+					center + b * Vector3(h.x, 0, h.z) + y, center + b * Vector3(-h.x, 0, h.z) + y, Vector3.UP)
+	# From far: the boxes the script describes, else one box of its size.
+	var boxes: Array = script.call(&"get_far_boxes") if script != null and script.has_method(&"get_far_boxes") else []
+	for fb: Dictionary in boxes:
+		ctx.far_box(Transform3D(Basis(Vector3.UP, yaw), at) * (fb["center"] as Vector3), fb["size"], MaterialPalette.facade_far_color(StringName(str(fb.get("facade", "")))), yaw)
+	if boxes.is_empty() and height > 0.5:
 		ctx.far_box(center + Vector3(0.0, height * 0.5, 0.0), Vector3(size.x * 0.92, height, size.y * 0.92), l.get("far_color", Color(0.5, 0.48, 0.44, 1.0)), yaw)
 
 
