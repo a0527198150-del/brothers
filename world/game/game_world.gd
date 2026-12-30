@@ -1,7 +1,8 @@
 class_name GameWorld
 extends Node3D
-## The playable world (docs/AGENT_BRIEF.md, "The game world contract"): the whole South Quarter streamed in
-## chunks around the player (ChunkStreamer + HLOD), the police station on its lot at Street 4 × Liberty
+## The playable world (docs/AGENT_BRIEF.md, "The game world contract"): the whole city (CityLayout: seven districts)
+## streamed in chunks around the player (ChunkStreamer + HLOD), what connects the districts (CityFrameRuntime: water,
+## the opening bridge, the tunnel, the edges of the map), the police station on its lot at Street 4 × Liberty
 ## Avenue (front on Street 4, the police car parked behind its garage door), the officer, traffic, people,
 ## the basketball-court boys and the lookouts (DistrictLife), the day / weather rig driven by TimeWeather,
 ## the HUD layers (status, prompts, radio, mission tracker, briefing card), the pause menu, the monitor
@@ -17,12 +18,15 @@ extends Node3D
 signal player_entered_vehicle(vehicle: Node3D)
 signal player_exited_vehicle(vehicle: Node3D)
 signal world_ready()
+## The player came into another district (CityPlan index).
+signal district_changed(district: int)
+## The officer (or his car) fell into the water and stands on the quay again.
+signal rescued_from_water()
 
 const GROUP: StringName = &"game_world"
 const SCENE_PATH: String = "res://world/game/game_world.tscn"
 const SETTINGS_PATH: String = "res://data/world/game_world_settings.tres"
 const EXTENSIONS_PATH: String = "res://data/world/game_world_extensions.tres"
-const LAYOUT_PATH: String = "res://data/districts/layout/south_quarter_layout.tres"
 const PLAYER_SCENE_PATH: String = "res://actors/player/player.tscn"
 const POLICE_CAR_SCENE_PATH: String = "res://vehicles/police_car.tscn"
 const PROMPTS_SCENE_PATH: String = "res://ui/hud/prompts_hud.tscn"
@@ -86,7 +90,12 @@ const LOC_STATION_PREFIX: String = "loc_station_room_"
 
 ## The officer (PlayerController).
 var player: PlayerController
+## The South Quarter's layout (the station's district; use city / get_district_layout() for the others).
 var layout: DistrictLayout
+## All districts, the roads and every location.
+var city: CityLayout
+## District the player is in (CityPlan index).
+var district: int = CityPlan.SOUTH_QUARTER
 ## Parent of the 3D world objects (chunks, station, car, life, mission props); extensions may add here.
 var world_root: Node3D
 ## Parent of the HUD layers (CanvasLayers); extensions may add their own layers here.
@@ -97,6 +106,7 @@ var station: StationBuilding
 var car: PoliceCar
 var car_door: Interactable
 var life: DistrictLife
+var frame: CityFrameRuntime
 var director: Mission01Director
 var monitor_seat: StationMonitorSeat
 var pause_menu: PauseMenu
@@ -124,7 +134,7 @@ var _partners: Dictionary[StringName, Node3D] = {}
 var _rafi_riding: bool = false
 var _cooldown_s: float = 0.0
 var _state_timer_s: float = 0.0
-var _relocate_pending: bool = false
+var _fade: ColorRect = null
 var _in_station: bool = false
 var _quit_when_done: bool = false
 var _shot: String = ""
@@ -151,7 +161,8 @@ func _ready() -> void:
 		MissionManager.abandon_mission()
 	RadioSystem.reset()
 	TimeWeather.set_clock_paused(false)
-	layout = load(LAYOUT_PATH) as DistrictLayout
+	city = CityLayout.get_city()
+	layout = city.get_layout(settings.district_index)
 	_build_roots()
 	_build_station()
 	_build_player()
@@ -162,10 +173,11 @@ func _ready() -> void:
 	_build_director()
 	_build_monitor_seat()
 	_register_locations()
-	_build_world_edges()
+	_build_frame()
 	if with_life:
 		_build_life()
 	_place_at_start()
+	TimeWeather.auto_weather = record_world_state and not _measure and _shot.is_empty()
 	SaveSystem.autosave_enabled = enable_autosave and not auto_demo and _shot.is_empty() and not _measure
 	if fast:
 		Engine.time_scale = FAST_TIME_SCALE
@@ -182,6 +194,7 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	Engine.time_scale = 1.0
+	TimeWeather.auto_weather = false
 	SaveSystem.autosave_enabled = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
@@ -267,15 +280,14 @@ func get_car_park_transform() -> Transform3D:
 func _build_streamer() -> void:
 	streamer = ChunkStreamer.new()
 	streamer.name = "ChunkStreamer"
-	streamer.layout_path = LAYOUT_PATH
+	streamer.city = city
+	streamer.layout = layout
 	streamer.target = player
 	streamer.use_threads = false
 	world_root.add_child(streamer)
 	# The chunks around the start load at once (ground, buildings, collision before the first physics step).
-	streamer.update_now()
+	streamer.load_around_now(player.global_position)
 	streamer.use_threads = stream_with_threads
-	streamer.chunk_loaded.connect(_on_chunk_changed)
-	streamer.chunk_unloaded.connect(_on_chunk_changed)
 
 
 func _build_ui() -> void:
@@ -333,43 +345,38 @@ func _build_monitor_seat() -> void:
 	monitor_seat.stood_up.connect(_on_monitor_stood_up)
 
 
-## Invisible walls round the district's layout bounds (on the world physics layer), so nobody walks or drives
-## off the built ground; the other districts come later.
-func _build_world_edges() -> void:
-	var body: StaticBody3D = StaticBody3D.new()
-	body.name = "WorldEdges"
-	body.collision_layer = Constants.PHYSICS_LAYER_WORLD
-	body.collision_mask = 0
-	world_root.add_child(body)
-	var r: Rect2 = layout.bounds
-	var h: float = settings.edge_wall_height_m
-	var t: float = settings.edge_wall_thickness_m
-	var c: Vector2 = r.get_center()
-	# North, south (along X) and west, east (along Z) walls, each just outside the bounds.
-	var walls: Array[Array] = [
-		[Vector3(c.x, 0.0, r.position.y - t * 0.5), Vector3(r.size.x + 2.0 * t, h, t)],
-		[Vector3(c.x, 0.0, r.end.y + t * 0.5), Vector3(r.size.x + 2.0 * t, h, t)],
-		[Vector3(r.position.x - t * 0.5, 0.0, c.y), Vector3(t, h, r.size.y + 2.0 * t)],
-		[Vector3(r.end.x + t * 0.5, 0.0, c.y), Vector3(t, h, r.size.y + 2.0 * t)],
-	]
-	for wall: Array in walls:
-		var shape: CollisionShape3D = CollisionShape3D.new()
-		var box: BoxShape3D = BoxShape3D.new()
-		box.size = wall[1]
-		shape.shape = box
-		shape.position = (wall[0] as Vector3) + Vector3.UP * (h * 0.5 - t)
-		body.add_child(shape)
+## Water, the opening bridge, the edges of the map, storms; follows the player.
+func _build_frame() -> void:
+	frame = CityFrameRuntime.new()
+	frame.name = "CityFrame"
+	frame.rig = environment_rig
+	frame.lamp_pool = streamer.lamp_pool
+	world_root.add_child(frame)
+	frame.set_player(player)
+	var layer: CanvasLayer = CanvasLayer.new()
+	layer.name = "Fade"
+	layer.layer = settings.fade_layer
+	hud_root.add_child(layer)
+	_fade = ColorRect.new()
+	_fade.color = Color.BLACK
+	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fade.visible = false
+	layer.add_child(_fade)
 
 
-## Puts the officer back when he (or the car he drives) has fallen below settings.fall_reset_y: on foot at the
-## station door, in the car at its parking place. Returns true when it moved him.
+## Puts the officer back when he (or the car he drives) is in the water - on the quay or the nearest street, after a
+## short fade, with nothing shown - or has fallen below settings.fall_reset_y (on foot at the station door, in the car at
+## its parking place). Returns true when it moved him.
 func check_fall() -> bool:
-	if get_player_position().y > settings.fall_reset_y:
+	var at: Vector3 = get_player_position()
+	if is_in_water(at):
+		_rescue_from_water(at)
+		return true
+	if at.y > settings.fall_reset_y:
 		return false
 	if driving:
-		car.global_transform = get_car_park_transform()
-		car.linear_velocity = Vector3.ZERO
-		car.angular_velocity = Vector3.ZERO
+		_move_car(get_car_park_transform())
 	else:
 		var door: Vector3 = get_location(LOC_STATION_DOOR).origin if has_location(LOC_STATION_DOOR) \
 				else director.player_start.origin
@@ -378,12 +385,68 @@ func check_fall() -> bool:
 	return true
 
 
+## True when [param p] (a man's feet, a car's middle) is under the surface of the sea or the river.
+func is_in_water(p: Vector3) -> bool:
+	return WaterSurface.is_water(p) and p.y < CityPlan.WATER_Y - settings.water_depth_m and CityFrameRuntime.tunnel_depth(p) <= 0.0 \
+			and p.y > CityPlan.WATER_Y - settings.water_search_m
+
+
+func _rescue_from_water(at: Vector3) -> void:
+	var back: Transform3D = get_dry_place(at, driving)
+	if driving:
+		_move_car(back)
+	else:
+		player.global_position = back.origin
+		player.velocity = Vector3.ZERO
+		player.set_facing_yaw(back.basis.get_euler().y)
+	streamer.update_now()
+	RadioSystem.say(&"dispatch", "CITY_RADIO_WATER_CAR" if driving else "CITY_RADIO_WATER_MAN")
+	rescued_from_water.emit()
+	if _fade != null and is_inside_tree():
+		_fade.visible = true
+		_fade.modulate.a = 1.0
+		var tween: Tween = create_tween()
+		tween.tween_interval(settings.fade_hold_s)
+		tween.tween_property(_fade, "modulate:a", 0.0, settings.fade_out_s)
+		tween.tween_callback(func() -> void: _fade.visible = false)
+
+
+## The nearest place on dry land: for a car the nearest traffic lane, on foot the sidewalk of the nearest street.
+func get_dry_place(at: Vector3, for_car: bool) -> Transform3D:
+	# From the open water look towards the land first (the nearest road could be the bridge overhead).
+	var from: Vector3 = Vector3(maxf(at.x, CityPlan.SHORE_X + 20.0), 0.0, at.z)
+	if from.z > CityPlan.RIVER_Z0 and from.z < CityPlan.RIVER_Z1:
+		from.z = CityPlan.RIVER_Z0 - 30.0 if from.z < (CityPlan.RIVER_Z0 + CityPlan.RIVER_Z1) * 0.5 else CityPlan.RIVER_Z1 + 30.0
+	var lane: Dictionary = CityRoads.nearest_lane(from)
+	if lane.is_empty():
+		return get_car_park_transform()
+	var dir: Vector3 = lane["direction"]
+	var spot: Vector3 = lane["point"]
+	if for_car:
+		return Transform3D(Basis.looking_at(-dir, Vector3.UP), spot + Vector3.UP * CAR_SPAWN_LIFT_M)
+	var net: CityRoadNet = CityRoads.get_network()
+	var near: Dictionary = CityRoads.nearest_link(spot)
+	var road: CityRoadNet.Road = net.links[int(near["link"])].road
+	var right: Vector3 = dir.cross(Vector3.UP).normalized()
+	var center: Vector3 = near["point"]
+	var side: Vector3 = center + right * (road.half + maxf(road.sidewalk * 0.5, 1.0))
+	return Transform3D(Basis.looking_at(dir, Vector3.UP), side + Vector3.UP * (SPAWN_LIFT_M + 0.15))
+
+
+func _move_car(to: Transform3D) -> void:
+	car.global_transform = to
+	car.linear_velocity = Vector3.ZERO
+	car.angular_velocity = Vector3.ZERO
+
+
 func _build_life() -> void:
 	life = DistrictLife.new()
 	life.name = "Life"
 	world_root.add_child(life)
 	life.setup(layout, settings, layout.seed + settings.life_seed_offset)
+	life.prepare_people(settings.district_index)
 	life.set_player(player)
+	frame.bridge.traffic = life.traffic
 
 
 ## Lobby start (new game) or the saved place (continue / load after 0.1).
@@ -400,6 +463,7 @@ func _place_at_start() -> void:
 		player.set_view(director.player_start.basis.get_euler().y + START_VIEW_YAW, START_VIEW_PITCH)
 		MissionManager.register_player(player)
 	_in_station = is_player_in_station()
+	district = get_district_at(get_player_position())
 	_store_world_state()
 
 
@@ -429,6 +493,16 @@ func get_player_position() -> Vector3:
 	if driving and car != null:
 		return car.global_position
 	return player.global_position
+
+
+## District (CityPlan index) at [param pos]; every point has one (the open parts belong to the Outskirts).
+func get_district_at(pos: Vector3) -> int:
+	return city.district_at(pos)
+
+
+## Layout of district [param index] (default: the one the player is in).
+func get_district_layout(index: int = -1) -> DistrictLayout:
+	return city.get_layout(district if index < 0 else index)
 
 
 ## The vehicle the officer sits in (null on foot).
@@ -518,14 +592,13 @@ func spawn_partner(id: StringName) -> Node3D:
 
 # --- Locations ---------------------------------------------------------------------------------------------
 
-## Registers every layout location (station ones at the real rooms) and the station rooms with MissionManager.
-## Chunks register / unregister their district ids as they stream, so this runs again after each change.
+## Registers every location of all districts (landmark spots included), the station's at the real rooms, with
+## MissionManager: a mission can point anywhere in the city, also where no chunk is loaded.
 func _register_locations() -> void:
 	_locations.clear()
-	for loc: Dictionary in layout.locations:
-		var id: StringName = loc.get("id", &"")
-		var pos: Vector3 = loc.get("position", Vector3.ZERO)
-		_locations[id] = Transform3D(Basis.IDENTITY, pos)
+	for id: StringName in city.get_location_ids():
+		var loc: Dictionary = city.get_location(id)
+		_locations[id] = Transform3D(Basis(Vector3.UP, float(loc.get("yaw", 0.0))), loc.get("position", Vector3.ZERO))
 	for id2: StringName in STATION_LOCATIONS.keys():
 		_locations[id2] = Transform3D(station.global_basis, station.get_room_point(STATION_LOCATIONS[id2]))
 	_locations[LOC_MONITOR_CORNER] = Transform3D(station.global_basis, station.to_global(StationBuilding.MONITOR_CHAIR_POS))
@@ -533,11 +606,6 @@ func _register_locations() -> void:
 		_locations[StringName(LOC_STATION_PREFIX + String(room))] = Transform3D(station.global_basis, station.get_room_point(room))
 	for id3: StringName in _locations.keys():
 		MissionManager.register_location_position(id3, _locations[id3].origin)
-
-
-func _on_chunk_changed(_coord: Vector2i) -> void:
-	# A chunk registers (or, freed at the end of this frame, unregisters) its district ids: assert ours next frame.
-	_relocate_pending = true
 
 
 # --- Extensions --------------------------------------------------------------------------------------------
@@ -632,6 +700,7 @@ func enter_car() -> bool:
 	if not partners_boarded_by_extension:
 		ActorFactory.partners_board(get_tree(), car)
 	streamer.target = car
+	frame.set_player(car)
 	if life != null:
 		life.set_player(car)
 	MissionManager.register_player(car)
@@ -665,6 +734,7 @@ func exit_car() -> bool:
 	if not partners_boarded_by_extension:
 		ActorFactory.partners_leave(get_tree())
 	streamer.target = player
+	frame.set_player(player)
 	if life != null:
 		life.set_player(player)
 	MissionManager.register_player(player)
@@ -760,7 +830,7 @@ func apply_world_state(state: Dictionary) -> bool:
 	player.set_view(facing_yaw, RESTORE_VIEW_PITCH)
 	MissionManager.register_player(player)
 	streamer.target = player
-	streamer.update_now()
+	streamer.load_around_now(player.global_position)
 	if bool(state.get("in_car", false)):
 		_cooldown_s = 0.0
 		enter_car()
@@ -778,8 +848,11 @@ func _store_world_state() -> void:
 
 
 func _inside_world(p: Vector3) -> bool:
-	var area: Rect2 = layout.bounds.grow(settings.world_margin_m)
-	return area.has_point(Vector2(p.x, p.z)) and p.y > -settings.world_margin_m and p.y < settings.world_margin_m
+	# Inside the map's real edges, not in the water, at a height that exists there (hills, viaduct, quarry, tunnel).
+	if not MapEdge.is_inside(p.x, p.z) or p.x < CityPlan.SHORE_X - settings.world_margin_m or is_in_water(p):
+		return false
+	var ground: float = CityPlan.ground_height(p.x, p.z)
+	return p.y > ground - settings.world_margin_m and p.y < ground + settings.world_margin_m
 
 
 static func _vec3_from(value: Variant) -> Variant:
@@ -801,19 +874,24 @@ func _process(delta: float) -> void:
 		_cooldown_s -= delta
 	if fast and RadioSystem.is_busy():
 		RadioSystem.skip_all()
-	if _relocate_pending:
-		_relocate_pending = false
-		_register_locations()
 	_state_timer_s -= delta
 	if _state_timer_s <= 0.0:
 		_state_timer_s = settings.world_state_interval_s
 		check_fall()
+		_check_district()
 		_store_world_state()
 		check_station_entry()
 	if not _shot.is_empty():
 		_shot_tick()
 	elif _measure:
 		_measure_tick()
+
+
+func _check_district() -> void:
+	var now: int = get_district_at(get_player_position())
+	if now != district:
+		district = now
+		district_changed.emit(district)
 
 
 ## Esc / Menu: the first press frees a captured mouse (PlayerController does that), the next one opens the
@@ -993,7 +1071,7 @@ func _place_player_for_shot(pos: Vector3, yaw: float, pitch: float) -> void:
 	player.velocity = Vector3.ZERO
 	player.set_facing_yaw(yaw)
 	player.set_view(yaw, pitch)
-	streamer.update_now()
+	streamer.load_around_now(pos)
 
 
 func _name_for_shots() -> void:

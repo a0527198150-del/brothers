@@ -1,0 +1,4686 @@
+[gd_resource type="Resource" script_class="DistrictLayout" format=3]
+
+[ext_resource type="Script" path="res://data/districts/layout/district_layout.gd" id="1_6wcpj"]
+
+[resource]
+script = ExtResource("1_6wcpj")
+district_id = &"old_market"
+district_index = 1
+style = &"market_old"
+seed = 5101
+chunks = Array[Vector2i]([Vector2i(0, 3), Vector2i(1, 3), Vector2i(0, 4), Vector2i(1, 4)])
+bounds = Rect2(150, 1500, 850, 1000)
+sidewalk_width = 3.5
+streets = Array[Dictionary]([{
+"axis": 0,
+"coord": 1627.0,
+"from": 230.0,
+"half_road": 7.0,
+"id": &"market_street_1",
+"name_key": "CITY_ST_COPPER",
+"speed_kmh": 30.0,
+"surface": "cobble",
+"to": 1000.0
+}, {
+"axis": 0,
+"coord": 1791.0,
+"from": 230.0,
+"half_road": 7.0,
+"id": &"market_street_2",
+"name_key": "CITY_ST_CLOTH",
+"speed_kmh": 30.0,
+"surface": "cobble",
+"to": 1000.0
+}, {
+"axis": 0,
+"coord": 1955.0,
+"from": 230.0,
+"half_road": 7.0,
+"id": &"market_street_3",
+"name_key": "CITY_ST_SPICE",
+"speed_kmh": 30.0,
+"surface": "cobble",
+"to": 1000.0
+}, {
+"axis": 0,
+"coord": 2119.0,
+"from": 230.0,
+"half_road": 7.0,
+"id": &"market_street_4",
+"name_key": "CITY_ST_BAKERS",
+"speed_kmh": 30.0,
+"surface": "cobble",
+"to": 1000.0
+}, {
+"axis": 0,
+"coord": 2283.0,
+"from": 230.0,
+"half_road": 7.0,
+"id": &"market_street_5",
+"name_key": "CITY_ST_STALLS",
+"speed_kmh": 30.0,
+"surface": "cobble",
+"to": 1000.0
+}, {
+"axis": 0,
+"coord": 2447.0,
+"from": 230.0,
+"half_road": 7.0,
+"id": &"market_street_6",
+"name_key": "CITY_ST_POTTERS",
+"speed_kmh": 30.0,
+"surface": "cobble",
+"to": 1000.0
+}, {
+"axis": 1,
+"coord": 480.0,
+"from": 1627.0,
+"half_road": 7.0,
+"id": &"market_ave_480",
+"name_key": "CITY_ST_WEAVERS",
+"surface": "asphalt_old",
+"to": 2500.0
+}, {
+"axis": 1,
+"coord": 760.0,
+"from": 1627.0,
+"half_road": 7.0,
+"id": &"market_ave_760",
+"name_key": "CITY_ST_BASKETS",
+"surface": "asphalt_old",
+"to": 2500.0
+}, {
+"axis": 1,
+"coord": 990.0,
+"from": 1545.0,
+"half_road": 6.0,
+"id": &"market_border",
+"name_key": "CITY_ST_TAILORS",
+"sidewalk": 3.0,
+"surface": "asphalt_old",
+"to": 2447.0
+}, {
+"axis": 0,
+"coord": 1545.0,
+"from": 480.0,
+"half_road": 6.0,
+"id": &"market_quay",
+"name_key": "CITY_ST_RIVER_QUAY",
+"speed_kmh": 30.0,
+"surface": "cobble",
+"to": 990.0
+}, {
+"axis": 1,
+"coord": 480.0,
+"from": 1545.0,
+"half_road": 6.0,
+"id": &"market_quay_link",
+"name_key": "CITY_ST_WEAVERS",
+"speed_kmh": 30.0,
+"surface": "cobble",
+"to": 1627.0
+}])
+lots = Array[Dictionary]([{
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_1_n_0",
+"kind": &"building",
+"rect": Rect2(490.8, 1637.5, 8.7396755, 15.015772)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_1_n_1",
+"kind": &"building",
+"rect": Rect2(500.13968, 1637.5, 10.054536, 15.502791)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_1_n_2",
+"kind": &"building",
+"rect": Rect2(510.79422, 1637.5, 15.578274, 15.885321)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_1_n_3",
+"kind": &"building",
+"rect": Rect2(526.9725, 1637.5, 15.531805, 16.064444)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_1_n_4",
+"kind": &"building",
+"rect": Rect2(543.1043, 1637.5, 8.760315, 17.329844)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_1_n_5",
+"kind": &"building",
+"rect": Rect2(552.4646, 1637.5, 11.430778, 16.730494)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_1_n_6",
+"kind": &"building",
+"rect": Rect2(564.49536, 1637.5, 10.376762, 17.240398)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_1_n_7",
+"kind": &"building",
+"rect": Rect2(575.47217, 1637.5, 15.7302265, 17.9871)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_1_n_8",
+"kind": &"building",
+"rect": Rect2(591.80237, 1637.5, 13.420134, 14.973739)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_1_n_9",
+"kind": &"building",
+"rect": Rect2(605.8225, 1637.5, 11.930847, 17.926533)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_1_n_10",
+"kind": &"building",
+"rect": Rect2(618.35333, 1637.5, 16.195875, 16.398329)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_1_n_11",
+"kind": &"building",
+"rect": Rect2(635.14923, 1637.5, 14.513888, 15.724529)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_1_n_12",
+"kind": &"building",
+"rect": Rect2(650.2631, 1637.5, 10.810207, 17.532944)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_1_n_13",
+"kind": &"building",
+"rect": Rect2(661.67334, 1637.5, 15.771103, 14.532284)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_1_n_14",
+"kind": &"building",
+"rect": Rect2(678.04443, 1637.5, 9.710143, 15.391903)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_1_n_15",
+"kind": &"building",
+"rect": Rect2(688.35455, 1637.5, 11.267764, 17.622662)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_1_n_16",
+"kind": &"building",
+"rect": Rect2(700.22235, 1637.5, 9.28119, 15.387341)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_1_n_17",
+"kind": &"building",
+"rect": Rect2(710.1035, 1637.5, 15.356442, 14.806597)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_1_n_18",
+"kind": &"building",
+"rect": Rect2(726.06, 1637.5, 8.425087, 16.824636)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_1_n_19",
+"kind": &"building",
+"rect": Rect2(735.0851, 1637.5, 14.11494, 17.898659)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_1_s_0",
+"kind": &"building",
+"rect": Rect2(490.8, 1765.721, 10.526905, 14.779106)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_1_s_1",
+"kind": &"building",
+"rect": Rect2(501.9269, 1762.693, 14.3278885, 17.806993)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_1_s_2",
+"kind": &"building",
+"rect": Rect2(516.8548, 1763.5226, 13.726271, 16.977373)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_1_s_3",
+"kind": &"building",
+"rect": Rect2(531.1811, 1763.9318, 13.17939, 16.56818)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_1_s_4",
+"kind": &"building",
+"rect": Rect2(544.96045, 1763.2969, 13.491036, 17.203167)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_1_s_5",
+"kind": &"building",
+"rect": Rect2(559.0515, 1763.6129, 12.3198395, 16.887093)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_1_s_6",
+"kind": &"building",
+"rect": Rect2(571.9713, 1766.008, 9.932839, 14.491902)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_1_s_7",
+"kind": &"building",
+"rect": Rect2(582.50415, 1765.4495, 14.408521, 15.050554)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_1_s_8",
+"kind": &"building",
+"rect": Rect2(597.5127, 1764.1523, 12.006834, 16.34769)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_1_s_9",
+"kind": &"building",
+"rect": Rect2(610.1195, 1763.215, 15.319092, 17.285078)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_1_s_10",
+"kind": &"building",
+"rect": Rect2(626.03864, 1764.2399, 11.670782, 16.260084)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_1_s_11",
+"kind": &"building",
+"rect": Rect2(638.3094, 1762.7545, 10.786186, 17.745462)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_1_s_12",
+"kind": &"building",
+"rect": Rect2(649.6956, 1765.1392, 15.331366, 15.36089)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_1_s_13",
+"kind": &"building",
+"rect": Rect2(665.62695, 1765.6771, 13.264393, 14.82285)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_1_s_14",
+"kind": &"building",
+"rect": Rect2(679.49133, 1762.8167, 11.574413, 17.683382)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_1_s_15",
+"kind": &"building",
+"rect": Rect2(691.6658, 1762.946, 13.902193, 17.55393)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_1_s_16",
+"kind": &"building",
+"rect": Rect2(706.16797, 1765.7307, 14.482605, 14.769273)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_1_s_17",
+"kind": &"building",
+"rect": Rect2(721.25055, 1763.1758, 13.973016, 17.324165)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_1_s_18",
+"kind": &"building",
+"rect": Rect2(735.82355, 1763.6328, 13.376423, 16.867239)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_1_w_0",
+"kind": &"building",
+"rect": Rect2(490.5, 1657.3, 17.49073, 11.217195)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_1_w_1",
+"kind": &"building",
+"rect": Rect2(490.5, 1669.1172, 14.567036, 11.830406)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_1_w_2",
+"kind": &"building",
+"rect": Rect2(490.5, 1681.5476, 15.669141, 14.349068)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_1_w_3",
+"kind": &"building",
+"rect": Rect2(490.5, 1696.4967, 16.983986, 9.422948)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_1_w_4",
+"kind": &"building",
+"rect": Rect2(490.5, 1706.5197, 14.865097, 12.432739)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_1_w_5",
+"kind": &"building",
+"rect": Rect2(490.5, 1719.5524, 17.357428, 10.774898)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_1_w_6",
+"kind": &"building",
+"rect": Rect2(490.5, 1730.9272, 16.407084, 9.3925)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_1_w_7",
+"kind": &"building",
+"rect": Rect2(490.5, 1740.9198, 14.952912, 19.780245)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_1_e_0",
+"kind": &"building",
+"rect": Rect2(733.4949, 1657.3, 16.005148, 9.626719)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_1_e_1",
+"kind": &"building",
+"rect": Rect2(731.7943, 1667.5267, 17.705677, 15.661171)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_1_e_2",
+"kind": &"building",
+"rect": Rect2(731.96216, 1683.7878, 17.537813, 11.320584)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_1_e_3",
+"kind": &"building",
+"rect": Rect2(732.9603, 1695.7085, 16.53965, 10.142738)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_1_e_4",
+"kind": &"building",
+"rect": Rect2(732.8921, 1706.4512, 16.6079, 12.424839)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_1_e_5",
+"kind": &"building",
+"rect": Rect2(732.1364, 1719.4761, 17.36356, 9.171649)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_1_e_6",
+"kind": &"building",
+"rect": Rect2(733.36285, 1729.2477, 16.13713, 13.1139965)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_1_e_7",
+"kind": &"building",
+"rect": Rect2(731.61914, 1742.9617, 17.880838, 17.7383)
+}, {
+"clutter": true,
+"facing": 0.0,
+"id": &"market_ave_480_market_street_1_c",
+"kind": &"yard",
+"rect": Rect2(510.5, 1658, 219, 102)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_2_n_0",
+"kind": &"building",
+"rect": Rect2(490.8, 1801.5, 12.129571, 14.510319)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_2_n_1",
+"kind": &"building",
+"rect": Rect2(503.52957, 1801.5, 9.182815, 14.821086)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_2_n_2",
+"kind": &"building",
+"rect": Rect2(513.3124, 1801.5, 14.993368, 17.828959)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_2_n_3",
+"kind": &"building",
+"rect": Rect2(528.90576, 1801.5, 15.832705, 17.273287)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_2_n_4",
+"kind": &"building",
+"rect": Rect2(545.33844, 1801.5, 15.277103, 15.583861)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_2_n_5",
+"kind": &"building",
+"rect": Rect2(561.2156, 1801.5, 12.156368, 15.178853)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_2_n_6",
+"kind": &"building",
+"rect": Rect2(573.9719, 1801.5, 11.052824, 15.147673)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_2_n_7",
+"kind": &"building",
+"rect": Rect2(585.62476, 1801.5, 9.330334, 17.369143)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_2_n_8",
+"kind": &"building",
+"rect": Rect2(595.5551, 1801.5, 13.970827, 17.221304)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_2_n_9",
+"kind": &"building",
+"rect": Rect2(610.1259, 1801.5, 15.635159, 16.537819)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_2_n_10",
+"kind": &"building",
+"rect": Rect2(626.3611, 1801.5, 12.187248, 15.974676)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_2_n_11",
+"kind": &"building",
+"rect": Rect2(639.1483, 1801.5, 12.6226015, 16.025106)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_2_n_12",
+"kind": &"building",
+"rect": Rect2(652.3709, 1801.5, 14.336035, 15.565796)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_2_n_13",
+"kind": &"building",
+"rect": Rect2(667.30695, 1801.5, 15.879486, 15.394392)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_2_n_14",
+"kind": &"building",
+"rect": Rect2(683.78644, 1801.5, 9.708027, 14.465958)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_2_n_15",
+"kind": &"building",
+"rect": Rect2(694.0945, 1801.5, 8.846403, 15.284323)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_2_n_16",
+"kind": &"building",
+"rect": Rect2(703.5409, 1801.5, 13.526964, 16.399996)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_2_n_17",
+"kind": &"building",
+"rect": Rect2(717.66785, 1801.5, 16.236574, 15.566359)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_2_n_18",
+"kind": &"building",
+"rect": Rect2(734.5044, 1801.5, 14.6955805, 16.835339)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_2_s_0",
+"kind": &"building",
+"rect": Rect2(490.8, 1929.5238, 8.494285, 14.976217)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_2_s_1",
+"kind": &"building",
+"rect": Rect2(499.8943, 1926.7338, 15.454609, 17.76627)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_2_s_2",
+"kind": &"building",
+"rect": Rect2(515.9489, 1927.4937, 10.033009, 17.006311)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_2_s_3",
+"kind": &"building",
+"rect": Rect2(526.5819, 1927.8704, 11.210561, 16.629593)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_2_s_4",
+"kind": &"building",
+"rect": Rect2(538.39246, 1927.92, 12.6906805, 16.579973)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_2_s_5",
+"kind": &"building",
+"rect": Rect2(551.68317, 1929.3502, 13.854099, 15.149801)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_2_s_6",
+"kind": &"building",
+"rect": Rect2(566.13727, 1929.8538, 15.705879, 14.646218)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_2_s_7",
+"kind": &"building",
+"rect": Rect2(582.4431, 1927.2587, 15.781885, 17.241383)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_2_s_8",
+"kind": &"building",
+"rect": Rect2(598.825, 1928.8647, 13.965564, 15.6353035)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_2_s_9",
+"kind": &"building",
+"rect": Rect2(613.39056, 1927.999, 8.478161, 16.501019)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_2_s_10",
+"kind": &"building",
+"rect": Rect2(622.46875, 1929.3922, 13.523608, 15.107828)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_2_s_11",
+"kind": &"building",
+"rect": Rect2(636.59235, 1927.2394, 11.15866, 17.260584)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_2_s_12",
+"kind": &"building",
+"rect": Rect2(648.351, 1927.3367, 14.961836, 17.163315)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_2_s_13",
+"kind": &"building",
+"rect": Rect2(663.91284, 1928.8094, 9.093114, 15.690556)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_2_s_14",
+"kind": &"building",
+"rect": Rect2(673.60596, 1927.9534, 11.763123, 16.546581)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_2_s_15",
+"kind": &"building",
+"rect": Rect2(685.96906, 1927.8994, 14.000119, 16.600626)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_2_s_16",
+"kind": &"building",
+"rect": Rect2(700.5692, 1929.066, 15.130959, 15.434002)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_2_s_17",
+"kind": &"building",
+"rect": Rect2(716.3002, 1929.2462, 13.306427, 15.253829)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_2_s_18",
+"kind": &"building",
+"rect": Rect2(730.2066, 1927.1753, 18.993416, 17.324675)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_2_w_0",
+"kind": &"building",
+"rect": Rect2(490.5, 1821.3, 17.283192, 15.405413)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_2_w_1",
+"kind": &"building",
+"rect": Rect2(490.5, 1837.3054, 14.87932, 11.958841)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_2_w_2",
+"kind": &"building",
+"rect": Rect2(490.5, 1849.8643, 15.110755, 13.927349)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_2_w_3",
+"kind": &"building",
+"rect": Rect2(490.5, 1864.3916, 16.147448, 9.176306)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_2_w_4",
+"kind": &"building",
+"rect": Rect2(490.5, 1874.168, 16.282705, 9.029688)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_2_w_5",
+"kind": &"building",
+"rect": Rect2(490.5, 1883.7976, 17.900415, 11.509046)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_2_w_6",
+"kind": &"building",
+"rect": Rect2(490.5, 1895.9066, 14.400366, 10.966839)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_2_w_7",
+"kind": &"building",
+"rect": Rect2(490.5, 1907.4735, 15.011784, 17.226517)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_2_e_0",
+"kind": &"building",
+"rect": Rect2(732.6018, 1821.3, 16.898218, 10.355642)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_2_e_1",
+"kind": &"building",
+"rect": Rect2(734.9921, 1832.2556, 14.507881, 11.281019)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_2_e_2",
+"kind": &"building",
+"rect": Rect2(734.2774, 1844.1367, 15.222587, 11.235932)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_2_e_3",
+"kind": &"building",
+"rect": Rect2(733.09045, 1855.9725, 16.409546, 15.641939)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_2_e_4",
+"kind": &"building",
+"rect": Rect2(734.1596, 1872.2145, 15.340384, 12.751457)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_2_e_5",
+"kind": &"building",
+"rect": Rect2(732.7123, 1885.566, 16.787716, 8.624486)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_2_e_6",
+"kind": &"building",
+"rect": Rect2(733.78125, 1894.7905, 15.718764, 12.693005)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_2_e_7",
+"kind": &"building",
+"rect": Rect2(734.70337, 1908.0835, 14.796619, 16.616516)
+}, {
+"clutter": true,
+"facing": 0.0,
+"id": &"market_ave_480_market_street_2_c",
+"kind": &"yard",
+"rect": Rect2(510.5, 1822, 219, 102)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_3_n_0",
+"kind": &"building",
+"rect": Rect2(490.8, 1965.5, 10.966877, 15.410577)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_3_n_1",
+"kind": &"building",
+"rect": Rect2(502.36688, 1965.5, 9.736935, 16.947752)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_3_n_2",
+"kind": &"building",
+"rect": Rect2(512.7038, 1965.5, 10.379282, 16.06361)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_3_n_3",
+"kind": &"building",
+"rect": Rect2(523.6831, 1965.5, 9.2485075, 17.426817)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_3_n_4",
+"kind": &"building",
+"rect": Rect2(533.5316, 1965.5, 16.0196, 14.401901)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_3_n_5",
+"kind": &"building",
+"rect": Rect2(550.1512, 1965.5, 9.619892, 17.084799)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_3_n_6",
+"kind": &"building",
+"rect": Rect2(560.3711, 1965.5, 9.03945, 16.957726)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_3_n_7",
+"kind": &"building",
+"rect": Rect2(570.01056, 1965.5, 11.937302, 14.6216345)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_3_n_8",
+"kind": &"building",
+"rect": Rect2(582.54785, 1965.5, 14.156763, 17.057146)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_3_n_9",
+"kind": &"building",
+"rect": Rect2(597.3046, 1965.5, 8.447331, 17.368769)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_3_n_10",
+"kind": &"building",
+"rect": Rect2(606.3519, 1965.5, 8.736705, 16.824566)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_3_n_11",
+"kind": &"building",
+"rect": Rect2(615.68866, 1965.5, 14.823404, 14.676485)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_3_n_12",
+"kind": &"building",
+"rect": Rect2(631.11206, 1965.5, 16.103157, 14.778083)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_3_n_13",
+"kind": &"building",
+"rect": Rect2(647.8152, 1965.5, 9.776464, 17.084658)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_3_n_14",
+"kind": &"building",
+"rect": Rect2(658.19165, 1965.5, 8.768258, 17.812992)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_3_n_15",
+"kind": &"building",
+"rect": Rect2(667.55994, 1965.5, 15.644203, 17.189125)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_3_n_16",
+"kind": &"building",
+"rect": Rect2(683.80414, 1965.5, 14.655497, 16.550247)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_3_n_17",
+"kind": &"building",
+"rect": Rect2(699.05963, 1965.5, 15.846531, 17.217512)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_3_n_18",
+"kind": &"building",
+"rect": Rect2(715.50616, 1965.5, 12.134283, 17.437656)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_3_n_19",
+"kind": &"building",
+"rect": Rect2(728.2405, 1965.5, 8.647534, 14.953831)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_3_n_20",
+"kind": &"building",
+"rect": Rect2(737.488, 1965.5, 11.712016, 15.627943)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_3_s_0",
+"kind": &"building",
+"rect": Rect2(490.8, 2092.7544, 12.352631, 15.745672)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_3_s_1",
+"kind": &"building",
+"rect": Rect2(503.75262, 2091.9775, 12.74192, 16.52257)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_3_s_2",
+"kind": &"building",
+"rect": Rect2(517.09454, 2091.1655, 9.556869, 17.334562)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_3_s_3",
+"kind": &"building",
+"rect": Rect2(527.2514, 2091.5745, 14.332317, 16.925554)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_3_s_4",
+"kind": &"building",
+"rect": Rect2(542.1837, 2090.6345, 10.793399, 17.865507)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_3_s_5",
+"kind": &"building",
+"rect": Rect2(553.57715, 2091.3972, 12.8870125, 17.10267)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_3_s_6",
+"kind": &"building",
+"rect": Rect2(567.06415, 2090.5508, 15.449854, 17.949244)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_3_s_7",
+"kind": &"building",
+"rect": Rect2(583.114, 2093.4573, 12.312471, 15.042712)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_3_s_8",
+"kind": &"building",
+"rect": Rect2(596.0265, 2093.9695, 9.449808, 14.530563)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_3_s_9",
+"kind": &"building",
+"rect": Rect2(606.0763, 2091.1091, 15.877993, 17.390764)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_3_s_10",
+"kind": &"building",
+"rect": Rect2(622.55426, 2090.904, 10.709405, 17.596045)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_3_s_11",
+"kind": &"building",
+"rect": Rect2(633.8637, 2091.4333, 14.1364155, 17.06653)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_3_s_12",
+"kind": &"building",
+"rect": Rect2(648.6001, 2093.879, 16.273672, 14.621114)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_3_s_13",
+"kind": &"building",
+"rect": Rect2(665.47375, 2093.907, 14.421444, 14.592993)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_3_s_14",
+"kind": &"building",
+"rect": Rect2(680.49524, 2093.8145, 11.302357, 14.685469)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_3_s_15",
+"kind": &"building",
+"rect": Rect2(692.3976, 2090.7202, 16.36558, 17.779745)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_3_s_16",
+"kind": &"building",
+"rect": Rect2(709.36316, 2090.6157, 8.514274, 17.884218)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_3_s_17",
+"kind": &"building",
+"rect": Rect2(718.4774, 2092.8372, 15.081457, 15.662854)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_3_s_18",
+"kind": &"building",
+"rect": Rect2(734.1589, 2092.5874, 15.041115, 15.912608)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_3_w_0",
+"kind": &"building",
+"rect": Rect2(490.5, 1985.3, 16.95113, 12.999327)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_3_w_1",
+"kind": &"building",
+"rect": Rect2(490.5, 1998.8993, 17.082531, 11.949609)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_3_w_2",
+"kind": &"building",
+"rect": Rect2(490.5, 2011.449, 14.630151, 14.959787)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_3_w_3",
+"kind": &"building",
+"rect": Rect2(490.5, 2027.0087, 14.635662, 9.442412)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_3_w_4",
+"kind": &"building",
+"rect": Rect2(490.5, 2037.0511, 15.232908, 10.450775)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_3_w_5",
+"kind": &"building",
+"rect": Rect2(490.5, 2048.1018, 16.252934, 9.029348)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_3_w_6",
+"kind": &"building",
+"rect": Rect2(490.5, 2057.7312, 17.773237, 13.940887)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_3_w_7",
+"kind": &"building",
+"rect": Rect2(490.5, 2072.2722, 16.907417, 16.42785)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_3_e_0",
+"kind": &"building",
+"rect": Rect2(731.6837, 1985.3, 17.81627, 9.197217)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_3_e_1",
+"kind": &"building",
+"rect": Rect2(733.26843, 1995.0972, 16.231552, 10.3062315)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_3_e_2",
+"kind": &"building",
+"rect": Rect2(734.06433, 2006.0034, 15.435674, 16.290144)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_3_e_3",
+"kind": &"building",
+"rect": Rect2(734.9921, 2022.8936, 14.507879, 13.526577)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_3_e_4",
+"kind": &"building",
+"rect": Rect2(733.77136, 2037.0201, 15.728664, 13.445564)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_3_e_5",
+"kind": &"building",
+"rect": Rect2(732.9568, 2051.0657, 16.54324, 16.071669)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_3_e_6",
+"kind": &"building",
+"rect": Rect2(733.5328, 2067.7373, 15.96721, 20.962595)
+}, {
+"clutter": true,
+"facing": 0.0,
+"id": &"market_ave_480_market_street_3_c",
+"kind": &"yard",
+"rect": Rect2(510.5, 1986, 219, 102)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_4_n_0",
+"kind": &"building",
+"rect": Rect2(490.8, 2129.5, 14.158434, 15.949697)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_4_n_1",
+"kind": &"building",
+"rect": Rect2(505.55844, 2129.5, 12.105371, 15.806971)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_4_n_2",
+"kind": &"building",
+"rect": Rect2(518.2638, 2129.5, 13.260599, 15.050234)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_4_n_3",
+"kind": &"building",
+"rect": Rect2(532.1244, 2129.5, 9.067379, 15.595214)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_4_n_4",
+"kind": &"building",
+"rect": Rect2(541.7918, 2129.5, 14.732788, 17.80398)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_4_n_5",
+"kind": &"building",
+"rect": Rect2(557.1246, 2129.5, 13.9413395, 17.2522)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_4_n_6",
+"kind": &"building",
+"rect": Rect2(571.6659, 2129.5, 12.127952, 17.330765)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_4_n_7",
+"kind": &"building",
+"rect": Rect2(584.39386, 2129.5, 14.762079, 16.580273)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_4_n_8",
+"kind": &"building",
+"rect": Rect2(599.7559, 2129.5, 15.918386, 14.816128)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_4_n_9",
+"kind": &"building",
+"rect": Rect2(616.27435, 2129.5, 10.601946, 14.437873)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_4_n_10",
+"kind": &"building",
+"rect": Rect2(627.47626, 2129.5, 9.865278, 17.932108)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_4_n_11",
+"kind": &"building",
+"rect": Rect2(637.9415, 2129.5, 13.598122, 14.817345)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_4_n_12",
+"kind": &"building",
+"rect": Rect2(652.13965, 2129.5, 10.978317, 16.462408)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_4_n_13",
+"kind": &"building",
+"rect": Rect2(663.718, 2129.5, 14.002171, 16.37326)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_4_n_14",
+"kind": &"building",
+"rect": Rect2(678.3202, 2129.5, 13.914574, 16.247366)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_4_n_15",
+"kind": &"building",
+"rect": Rect2(692.8347, 2129.5, 10.467125, 17.300438)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_4_n_16",
+"kind": &"building",
+"rect": Rect2(703.90186, 2129.5, 10.193251, 15.170027)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_4_n_17",
+"kind": &"building",
+"rect": Rect2(714.6951, 2129.5, 9.946764, 16.143116)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_4_n_18",
+"kind": &"building",
+"rect": Rect2(725.2419, 2129.5, 9.428757, 16.510448)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_4_n_19",
+"kind": &"building",
+"rect": Rect2(735.2706, 2129.5, 13.92936, 17.128763)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_4_s_0",
+"kind": &"building",
+"rect": Rect2(490.8, 2255.5464, 15.523409, 16.953583)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_4_s_1",
+"kind": &"building",
+"rect": Rect2(506.9234, 2254.724, 8.92467, 17.775782)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_4_s_2",
+"kind": &"building",
+"rect": Rect2(516.44806, 2255.791, 10.263492, 16.709103)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_4_s_3",
+"kind": &"building",
+"rect": Rect2(527.3116, 2256.0012, 9.252919, 16.498693)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_4_s_4",
+"kind": &"building",
+"rect": Rect2(537.1645, 2254.7268, 13.309609, 17.773272)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_4_s_5",
+"kind": &"building",
+"rect": Rect2(551.0741, 2257.5034, 13.248152, 14.996475)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_4_s_6",
+"kind": &"building",
+"rect": Rect2(564.92224, 2257.8162, 8.463822, 14.683945)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_4_s_7",
+"kind": &"building",
+"rect": Rect2(573.9861, 2258.0981, 13.703919, 14.4018955)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_4_s_8",
+"kind": &"building",
+"rect": Rect2(588.29, 2256.767, 8.727011, 15.732989)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_4_s_9",
+"kind": &"building",
+"rect": Rect2(597.617, 2256.2876, 11.56917, 16.212389)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_4_s_10",
+"kind": &"building",
+"rect": Rect2(609.7862, 2256.4143, 13.29819, 16.08569)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_4_s_11",
+"kind": &"building",
+"rect": Rect2(623.6844, 2254.5466, 15.561083, 17.953278)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_4_s_12",
+"kind": &"building",
+"rect": Rect2(639.84546, 2256.8425, 12.816913, 15.657564)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_4_s_13",
+"kind": &"building",
+"rect": Rect2(653.2624, 2257.5244, 14.141258, 14.975538)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_4_s_14",
+"kind": &"building",
+"rect": Rect2(668.0036, 2255.5303, 8.687292, 16.969727)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_4_s_15",
+"kind": &"building",
+"rect": Rect2(677.2909, 2256.5046, 13.6636505, 15.9954815)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_4_s_16",
+"kind": &"building",
+"rect": Rect2(691.55457, 2257.711, 13.609586, 14.788999)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_4_s_17",
+"kind": &"building",
+"rect": Rect2(705.76416, 2255.963, 13.861597, 16.537031)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_4_s_18",
+"kind": &"building",
+"rect": Rect2(720.22577, 2255.864, 9.957187, 16.635937)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_4_s_19",
+"kind": &"building",
+"rect": Rect2(730.78296, 2257.1614, 18.417063, 15.338744)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_4_w_0",
+"kind": &"building",
+"rect": Rect2(490.5, 2149.3, 17.760527, 10.209587)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_4_w_1",
+"kind": &"building",
+"rect": Rect2(490.5, 2160.1096, 15.185881, 10.973514)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_4_w_2",
+"kind": &"building",
+"rect": Rect2(490.5, 2171.683, 17.085155, 12.585056)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_4_w_3",
+"kind": &"building",
+"rect": Rect2(490.5, 2184.8682, 16.690441, 11.1935425)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_4_w_4",
+"kind": &"building",
+"rect": Rect2(490.5, 2196.6616, 17.53174, 12.635025)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_4_w_5",
+"kind": &"building",
+"rect": Rect2(490.5, 2209.8967, 14.405439, 16.29719)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_4_w_6",
+"kind": &"building",
+"rect": Rect2(490.5, 2226.794, 16.305382, 9.393855)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_4_w_7",
+"kind": &"building",
+"rect": Rect2(490.5, 2236.7878, 16.061935, 15.912228)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_4_e_0",
+"kind": &"building",
+"rect": Rect2(733.13416, 2149.3, 16.365873, 8.561178)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_4_e_1",
+"kind": &"building",
+"rect": Rect2(733.7918, 2158.4612, 15.708175, 15.040765)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_4_e_2",
+"kind": &"building",
+"rect": Rect2(732.4544, 2174.102, 17.045586, 8.532221)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_4_e_3",
+"kind": &"building",
+"rect": Rect2(731.97577, 2183.2341, 17.524206, 13.619357)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_4_e_4",
+"kind": &"building",
+"rect": Rect2(733.44183, 2197.4536, 16.058176, 8.62851)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_4_e_5",
+"kind": &"building",
+"rect": Rect2(732.5583, 2206.6821, 16.941685, 13.279205)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_4_e_6",
+"kind": &"building",
+"rect": Rect2(732.0012, 2220.5613, 17.498764, 15.22488)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_4_e_7",
+"kind": &"building",
+"rect": Rect2(732.71716, 2236.3862, 16.782854, 16.31388)
+}, {
+"clutter": true,
+"facing": 0.0,
+"id": &"market_ave_480_market_street_4_c",
+"kind": &"yard",
+"rect": Rect2(510.5, 2150, 219, 102)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_5_n_0",
+"kind": &"building",
+"rect": Rect2(490.8, 2293.5, 15.744474, 16.53917)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_5_n_1",
+"kind": &"building",
+"rect": Rect2(507.14447, 2293.5, 15.314005, 17.964584)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_5_n_2",
+"kind": &"building",
+"rect": Rect2(523.0585, 2293.5, 12.652836, 14.939381)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_5_n_3",
+"kind": &"building",
+"rect": Rect2(536.31134, 2293.5, 13.592983, 16.64028)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_5_n_4",
+"kind": &"building",
+"rect": Rect2(550.5043, 2293.5, 13.35136, 14.758271)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_5_n_5",
+"kind": &"building",
+"rect": Rect2(564.4557, 2293.5, 9.141748, 17.691057)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_5_n_6",
+"kind": &"building",
+"rect": Rect2(574.1974, 2293.5, 8.576036, 14.571648)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_5_n_7",
+"kind": &"building",
+"rect": Rect2(583.3735, 2293.5, 15.244733, 17.345016)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_5_n_8",
+"kind": &"building",
+"rect": Rect2(599.2182, 2293.5, 16.393305, 16.795593)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_5_n_9",
+"kind": &"building",
+"rect": Rect2(616.2115, 2293.5, 12.313814, 15.45974)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_5_n_10",
+"kind": &"building",
+"rect": Rect2(629.1253, 2293.5, 13.041935, 14.927101)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_5_n_11",
+"kind": &"building",
+"rect": Rect2(642.7672, 2293.5, 15.749304, 17.342934)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_5_n_12",
+"kind": &"building",
+"rect": Rect2(659.1165, 2293.5, 10.458487, 16.934345)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_5_n_13",
+"kind": &"building",
+"rect": Rect2(670.17505, 2293.5, 9.460333, 16.244972)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_5_n_14",
+"kind": &"building",
+"rect": Rect2(680.23535, 2293.5, 15.39581, 15.555427)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_5_n_15",
+"kind": &"building",
+"rect": Rect2(696.23114, 2293.5, 13.323854, 15.752613)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_5_n_16",
+"kind": &"building",
+"rect": Rect2(710.155, 2293.5, 10.464436, 15.39825)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_5_n_17",
+"kind": &"building",
+"rect": Rect2(721.2195, 2293.5, 13.241867, 15.703552)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_480_market_street_5_n_18",
+"kind": &"building",
+"rect": Rect2(735.06134, 2293.5, 14.138672, 17.914888)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_5_s_0",
+"kind": &"building",
+"rect": Rect2(490.8, 2418.8108, 14.526337, 17.689135)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_5_s_1",
+"kind": &"building",
+"rect": Rect2(505.92633, 2419.7444, 10.425552, 16.755495)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_5_s_2",
+"kind": &"building",
+"rect": Rect2(516.9519, 2420.1436, 13.690952, 16.356441)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_5_s_3",
+"kind": &"building",
+"rect": Rect2(531.24286, 2419.608, 13.0838585, 16.892021)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_5_s_4",
+"kind": &"building",
+"rect": Rect2(544.9267, 2422.0916, 13.587984, 14.408367)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_5_s_5",
+"kind": &"building",
+"rect": Rect2(559.1147, 2420.7373, 11.30262, 15.762604)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_5_s_6",
+"kind": &"building",
+"rect": Rect2(571.01733, 2418.9963, 12.785756, 17.503576)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_5_s_7",
+"kind": &"building",
+"rect": Rect2(584.4031, 2421.6162, 14.56386, 14.883892)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_5_s_8",
+"kind": &"building",
+"rect": Rect2(599.5669, 2421.3323, 13.928051, 15.1676235)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_5_s_9",
+"kind": &"building",
+"rect": Rect2(614.095, 2420.7712, 10.887053, 15.728701)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_5_s_10",
+"kind": &"building",
+"rect": Rect2(625.58203, 2419.3113, 13.218831, 17.188618)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_5_s_11",
+"kind": &"building",
+"rect": Rect2(639.4009, 2421.6936, 13.365053, 14.806343)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_5_s_12",
+"kind": &"building",
+"rect": Rect2(653.3659, 2419.0417, 14.133576, 17.458138)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_5_s_13",
+"kind": &"building",
+"rect": Rect2(668.0995, 2419.2788, 9.76159, 17.221304)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_5_s_14",
+"kind": &"building",
+"rect": Rect2(678.46106, 2420.3977, 13.698507, 16.102188)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_5_s_15",
+"kind": &"building",
+"rect": Rect2(692.7596, 2420.092, 10.865487, 16.408047)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_5_s_16",
+"kind": &"building",
+"rect": Rect2(704.2251, 2418.5452, 14.859951, 17.95485)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_5_s_17",
+"kind": &"building",
+"rect": Rect2(719.685, 2420.7468, 14.477278, 15.753081)
+}, {
+"facing": 0.0,
+"id": &"market_ave_480_market_street_5_s_18",
+"kind": &"building",
+"rect": Rect2(734.7623, 2419.1035, 14.4376955, 17.39647)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_5_w_0",
+"kind": &"building",
+"rect": Rect2(490.5, 2313.3, 17.13273, 8.513423)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_5_w_1",
+"kind": &"building",
+"rect": Rect2(490.5, 2322.4133, 15.389864, 11.736357)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_5_w_2",
+"kind": &"building",
+"rect": Rect2(490.5, 2334.7498, 14.98152, 10.42598)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_5_w_3",
+"kind": &"building",
+"rect": Rect2(490.5, 2345.776, 17.301733, 10.585745)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_5_w_4",
+"kind": &"building",
+"rect": Rect2(490.5, 2356.9614, 16.220383, 13.154028)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_5_w_5",
+"kind": &"building",
+"rect": Rect2(490.5, 2370.7156, 14.601575, 11.637055)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_5_w_6",
+"kind": &"building",
+"rect": Rect2(490.5, 2382.9526, 16.16327, 13.570307)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_480_market_street_5_w_7",
+"kind": &"building",
+"rect": Rect2(490.5, 2397.1228, 16.682306, 19.577103)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_5_e_0",
+"kind": &"building",
+"rect": Rect2(734.20825, 2313.3, 15.29175, 11.006832)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_5_e_1",
+"kind": &"building",
+"rect": Rect2(734.89435, 2324.9067, 14.605663, 14.604647)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_5_e_2",
+"kind": &"building",
+"rect": Rect2(734.32684, 2340.1116, 15.173187, 9.91103)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_5_e_3",
+"kind": &"building",
+"rect": Rect2(731.5726, 2350.6226, 17.927446, 8.822505)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_5_e_4",
+"kind": &"building",
+"rect": Rect2(734.18976, 2360.045, 15.310216, 11.114244)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_5_e_5",
+"kind": &"building",
+"rect": Rect2(732.0892, 2371.7593, 17.410835, 15.33869)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_5_e_6",
+"kind": &"building",
+"rect": Rect2(731.7821, 2387.698, 17.717886, 14.368427)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_480_market_street_5_e_7",
+"kind": &"building",
+"rect": Rect2(734.3662, 2402.6663, 15.133818, 14.033622)
+}, {
+"clutter": true,
+"facing": 0.0,
+"id": &"market_ave_480_market_street_5_c",
+"kind": &"yard",
+"rect": Rect2(510.5, 2314, 219, 102)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_1_n_0",
+"kind": &"building",
+"rect": Rect2(770.8, 1637.5, 12.490412, 17.497963)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_1_n_1",
+"kind": &"building",
+"rect": Rect2(783.89044, 1637.5, 12.281563, 16.913084)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_1_n_2",
+"kind": &"building",
+"rect": Rect2(796.772, 1637.5, 14.358975, 17.905468)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_1_n_3",
+"kind": &"building",
+"rect": Rect2(811.73096, 1637.5, 10.8753805, 15.06442)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_1_n_4",
+"kind": &"building",
+"rect": Rect2(823.20636, 1637.5, 12.646679, 17.350422)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_1_n_5",
+"kind": &"building",
+"rect": Rect2(836.453, 1637.5, 12.981625, 14.791143)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_1_n_6",
+"kind": &"building",
+"rect": Rect2(850.0346, 1637.5, 9.743616, 17.051641)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_1_n_7",
+"kind": &"building",
+"rect": Rect2(860.37823, 1637.5, 8.927866, 17.62477)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_1_n_8",
+"kind": &"building",
+"rect": Rect2(869.9061, 1637.5, 11.909625, 15.527929)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_1_n_9",
+"kind": &"building",
+"rect": Rect2(882.4158, 1637.5, 12.380852, 16.904408)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_1_n_10",
+"kind": &"building",
+"rect": Rect2(895.3966, 1637.5, 9.244563, 16.8669)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_1_n_11",
+"kind": &"building",
+"rect": Rect2(905.24115, 1637.5, 14.736589, 15.601958)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_1_n_12",
+"kind": &"building",
+"rect": Rect2(920.57776, 1637.5, 16.019762, 16.998304)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_1_n_13",
+"kind": &"building",
+"rect": Rect2(937.1975, 1637.5, 15.233095, 15.963388)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_1_n_14",
+"kind": &"building",
+"rect": Rect2(953.0306, 1637.5, 9.22258, 17.797161)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_1_n_15",
+"kind": &"building",
+"rect": Rect2(962.8532, 1637.5, 17.846811, 17.459143)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_1_s_0",
+"kind": &"building",
+"rect": Rect2(770.8, 1765.8398, 12.2040415, 14.660139)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_1_s_1",
+"kind": &"building",
+"rect": Rect2(783.60406, 1763.6609, 10.581999, 16.83906)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_1_s_2",
+"kind": &"building",
+"rect": Rect2(794.786, 1762.7421, 11.435909, 17.757938)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_1_s_3",
+"kind": &"building",
+"rect": Rect2(806.82196, 1762.6482, 15.146921, 17.85182)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_1_s_4",
+"kind": &"building",
+"rect": Rect2(822.56885, 1766.0498, 11.042927, 14.450171)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_1_s_5",
+"kind": &"building",
+"rect": Rect2(834.2118, 1766.0945, 15.056271, 14.4055395)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_1_s_6",
+"kind": &"building",
+"rect": Rect2(849.86804, 1764.9528, 14.588049, 15.547216)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_1_s_7",
+"kind": &"building",
+"rect": Rect2(865.0561, 1763.893, 9.550682, 16.607079)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_1_s_8",
+"kind": &"building",
+"rect": Rect2(875.2068, 1765.9075, 15.135275, 14.592495)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_1_s_9",
+"kind": &"building",
+"rect": Rect2(890.9421, 1764.4484, 14.381653, 16.05162)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_1_s_10",
+"kind": &"building",
+"rect": Rect2(905.9237, 1764.5779, 16.326244, 15.922098)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_1_s_11",
+"kind": &"building",
+"rect": Rect2(922.85, 1765.9601, 11.616232, 14.539906)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_1_s_12",
+"kind": &"building",
+"rect": Rect2(935.0662, 1764.7687, 11.566381, 15.731383)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_1_s_13",
+"kind": &"building",
+"rect": Rect2(947.2326, 1765.9644, 14.838352, 14.535585)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_1_s_14",
+"kind": &"building",
+"rect": Rect2(962.67096, 1765.6982, 18.029058, 14.801804)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_1_w_0",
+"kind": &"building",
+"rect": Rect2(770.5, 1657.3, 17.432968, 10.524933)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_1_w_1",
+"kind": &"building",
+"rect": Rect2(770.5, 1668.4249, 16.17144, 15.201362)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_1_w_2",
+"kind": &"building",
+"rect": Rect2(770.5, 1684.2263, 17.470385, 11.949648)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_1_w_3",
+"kind": &"building",
+"rect": Rect2(770.5, 1696.776, 14.437077, 11.763716)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_1_w_4",
+"kind": &"building",
+"rect": Rect2(770.5, 1709.1396, 15.937846, 11.031841)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_1_w_5",
+"kind": &"building",
+"rect": Rect2(770.5, 1720.7715, 17.534945, 12.031776)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_1_w_6",
+"kind": &"building",
+"rect": Rect2(770.5, 1733.4033, 16.587042, 11.865299)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_1_w_7",
+"kind": &"building",
+"rect": Rect2(770.5, 1745.8685, 15.5506115, 14.831422)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_1_e_0",
+"kind": &"building",
+"rect": Rect2(966.27606, 1657.3, 14.723928, 12.310501)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_1_e_1",
+"kind": &"building",
+"rect": Rect2(963.85345, 1670.2104, 17.146545, 9.487297)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_1_e_2",
+"kind": &"building",
+"rect": Rect2(965.43494, 1680.2979, 15.565092, 13.413424)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_1_e_3",
+"kind": &"building",
+"rect": Rect2(964.7243, 1694.3113, 16.275724, 11.5092125)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_1_e_4",
+"kind": &"building",
+"rect": Rect2(965.7069, 1706.4204, 15.293115, 10.460307)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_1_e_5",
+"kind": &"building",
+"rect": Rect2(964.807, 1717.4807, 16.192965, 13.049854)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_1_e_6",
+"kind": &"building",
+"rect": Rect2(964.7019, 1731.1306, 16.298113, 13.448665)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_1_e_7",
+"kind": &"building",
+"rect": Rect2(965.95447, 1745.1793, 15.045531, 15.520737)
+}, {
+"clutter": true,
+"facing": 0.0,
+"id": &"market_ave_760_market_street_1_c",
+"kind": &"yard",
+"rect": Rect2(790.5, 1658, 170.5, 102)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_2_n_0",
+"kind": &"building",
+"rect": Rect2(770.8, 1801.5, 9.289557, 17.767385)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_2_n_1",
+"kind": &"building",
+"rect": Rect2(780.6896, 1801.5, 15.727968, 15.802015)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_2_n_2",
+"kind": &"building",
+"rect": Rect2(797.0175, 1801.5, 15.079231, 14.93946)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_2_n_3",
+"kind": &"building",
+"rect": Rect2(812.6968, 1801.5, 11.252561, 14.895865)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_2_n_4",
+"kind": &"building",
+"rect": Rect2(824.5493, 1801.5, 12.796112, 14.868003)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_2_n_5",
+"kind": &"building",
+"rect": Rect2(837.94543, 1801.5, 12.729115, 15.690226)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_2_n_6",
+"kind": &"building",
+"rect": Rect2(851.27454, 1801.5, 9.972522, 14.644685)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_2_n_7",
+"kind": &"building",
+"rect": Rect2(861.84705, 1801.5, 13.345619, 17.902607)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_2_n_8",
+"kind": &"building",
+"rect": Rect2(875.79266, 1801.5, 14.521236, 15.401733)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_2_n_9",
+"kind": &"building",
+"rect": Rect2(890.91394, 1801.5, 11.938514, 15.213775)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_2_n_10",
+"kind": &"building",
+"rect": Rect2(903.45245, 1801.5, 12.5990095, 16.5018)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_2_n_11",
+"kind": &"building",
+"rect": Rect2(916.6514, 1801.5, 11.023613, 16.080805)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_2_n_12",
+"kind": &"building",
+"rect": Rect2(928.2751, 1801.5, 11.262771, 14.732432)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_2_n_13",
+"kind": &"building",
+"rect": Rect2(940.1378, 1801.5, 9.056526, 14.9200325)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_2_n_14",
+"kind": &"building",
+"rect": Rect2(949.7944, 1801.5, 12.201809, 16.944763)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_2_n_15",
+"kind": &"building",
+"rect": Rect2(962.5962, 1801.5, 18.10383, 16.48731)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_2_s_0",
+"kind": &"building",
+"rect": Rect2(770.8, 1929.7527, 9.976496, 14.747296)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_2_s_1",
+"kind": &"building",
+"rect": Rect2(781.3765, 1928.768, 16.191462, 15.73205)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_2_s_2",
+"kind": &"building",
+"rect": Rect2(798.16797, 1928.7367, 12.370848, 15.763247)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_2_s_3",
+"kind": &"building",
+"rect": Rect2(811.1388, 1928.1201, 15.440531, 16.379892)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_2_s_4",
+"kind": &"building",
+"rect": Rect2(827.1793, 1927.9463, 9.5348425, 16.553698)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_2_s_5",
+"kind": &"building",
+"rect": Rect2(837.3142, 1929.1837, 8.465996, 15.316255)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_2_s_6",
+"kind": &"building",
+"rect": Rect2(846.3802, 1929.4991, 8.434614, 15.000893)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_2_s_7",
+"kind": &"building",
+"rect": Rect2(855.4148, 1927.8125, 14.83996, 16.687443)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_2_s_8",
+"kind": &"building",
+"rect": Rect2(870.85474, 1929.3846, 16.28997, 15.115296)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_2_s_9",
+"kind": &"building",
+"rect": Rect2(887.74475, 1929.7246, 11.493775, 14.775417)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_2_s_10",
+"kind": &"building",
+"rect": Rect2(899.8385, 1927.9382, 8.516417, 16.561739)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_2_s_11",
+"kind": &"building",
+"rect": Rect2(908.9549, 1928.2461, 11.991163, 16.25388)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_2_s_12",
+"kind": &"building",
+"rect": Rect2(921.5461, 1929.4495, 14.656277, 15.050507)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_2_s_13",
+"kind": &"building",
+"rect": Rect2(936.80237, 1927.4388, 10.113119, 17.061104)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_2_s_14",
+"kind": &"building",
+"rect": Rect2(947.5155, 1929.0763, 13.249274, 15.423756)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_2_s_15",
+"kind": &"building",
+"rect": Rect2(961.36475, 1930.0366, 9.556427, 14.46341)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_2_s_16",
+"kind": &"building",
+"rect": Rect2(971.5212, 1929.783, 9.1788225, 14.7170725)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_2_w_0",
+"kind": &"building",
+"rect": Rect2(770.5, 1821.3, 16.73921, 15.531448)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_2_w_1",
+"kind": &"building",
+"rect": Rect2(770.5, 1837.4314, 14.842303, 9.074517)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_2_w_2",
+"kind": &"building",
+"rect": Rect2(770.5, 1847.106, 16.42751, 14.593411)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_2_w_3",
+"kind": &"building",
+"rect": Rect2(770.5, 1862.2994, 15.072311, 12.232597)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_2_w_4",
+"kind": &"building",
+"rect": Rect2(770.5, 1875.132, 15.389695, 15.961802)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_2_w_5",
+"kind": &"building",
+"rect": Rect2(770.5, 1891.6937, 15.665343, 9.019326)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_2_w_6",
+"kind": &"building",
+"rect": Rect2(770.5, 1901.3131, 17.705114, 12.983841)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_2_w_7",
+"kind": &"building",
+"rect": Rect2(770.5, 1914.897, 15.082904, 9.803054)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_2_e_0",
+"kind": &"building",
+"rect": Rect2(964.5856, 1821.3, 16.414412, 13.158717)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_2_e_1",
+"kind": &"building",
+"rect": Rect2(965.7518, 1835.0587, 15.248224, 9.495263)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_2_e_2",
+"kind": &"building",
+"rect": Rect2(966.16473, 1845.1539, 14.835249, 16.03583)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_2_e_3",
+"kind": &"building",
+"rect": Rect2(965.6116, 1861.7898, 15.388454, 11.12945)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_2_e_4",
+"kind": &"building",
+"rect": Rect2(963.0829, 1873.5193, 17.917141, 10.875169)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_2_e_5",
+"kind": &"building",
+"rect": Rect2(965.4376, 1884.9944, 15.562404, 9.885901)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_2_e_6",
+"kind": &"building",
+"rect": Rect2(966.3934, 1895.4803, 14.606604, 10.014577)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_2_e_7",
+"kind": &"building",
+"rect": Rect2(964.909, 1906.0948, 16.091, 9.361627)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_2_e_8",
+"kind": &"building",
+"rect": Rect2(963.5575, 1916.0565, 17.442513, 8.643463)
+}, {
+"clutter": true,
+"facing": 0.0,
+"id": &"market_ave_760_market_street_2_c",
+"kind": &"yard",
+"rect": Rect2(790.5, 1822, 170.5, 102)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_3_n_0",
+"kind": &"building",
+"rect": Rect2(770.8, 1965.5, 13.755961, 17.79041)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_3_n_1",
+"kind": &"building",
+"rect": Rect2(785.15594, 1965.5, 9.201594, 14.498751)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_3_n_2",
+"kind": &"building",
+"rect": Rect2(794.9576, 1965.5, 15.753027, 16.398352)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_3_n_3",
+"kind": &"building",
+"rect": Rect2(811.3106, 1965.5, 15.229708, 15.295957)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_3_n_4",
+"kind": &"building",
+"rect": Rect2(827.1403, 1965.5, 11.988538, 16.961775)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_3_n_5",
+"kind": &"building",
+"rect": Rect2(839.7288, 1965.5, 11.040776, 14.699702)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_3_n_6",
+"kind": &"building",
+"rect": Rect2(851.3696, 1965.5, 9.706091, 17.022085)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_3_n_7",
+"kind": &"building",
+"rect": Rect2(861.6757, 1965.5, 13.737478, 17.466583)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_3_n_8",
+"kind": &"building",
+"rect": Rect2(876.0132, 1965.5, 9.26657, 15.928141)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_3_n_9",
+"kind": &"building",
+"rect": Rect2(885.87976, 1965.5, 15.87694, 17.323141)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_3_n_10",
+"kind": &"building",
+"rect": Rect2(902.3567, 1965.5, 11.417911, 16.491388)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_3_n_11",
+"kind": &"building",
+"rect": Rect2(914.3746, 1965.5, 9.674454, 14.757468)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_3_n_12",
+"kind": &"building",
+"rect": Rect2(924.64905, 1965.5, 11.191295, 15.177408)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_3_n_13",
+"kind": &"building",
+"rect": Rect2(936.44037, 1965.5, 15.423082, 17.15045)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_3_n_14",
+"kind": &"building",
+"rect": Rect2(952.46344, 1965.5, 11.354097, 15.924873)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_3_n_15",
+"kind": &"building",
+"rect": Rect2(964.41754, 1965.5, 16.282473, 15.55367)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_3_s_0",
+"kind": &"building",
+"rect": Rect2(770.8, 2092.379, 16.346018, 16.1211)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_3_s_1",
+"kind": &"building",
+"rect": Rect2(787.74603, 2093.8394, 13.686239, 14.660746)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_3_s_2",
+"kind": &"building",
+"rect": Rect2(802.0323, 2091.059, 11.243472, 17.440989)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_3_s_3",
+"kind": &"building",
+"rect": Rect2(813.87573, 2092.2063, 14.489412, 16.293627)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_3_s_4",
+"kind": &"building",
+"rect": Rect2(828.96515, 2091.8335, 15.252537, 16.666473)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_3_s_5",
+"kind": &"building",
+"rect": Rect2(844.8177, 2093.0615, 14.07902, 15.438438)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_3_s_6",
+"kind": &"building",
+"rect": Rect2(859.4967, 2093.9685, 9.278741, 14.531437)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_3_s_7",
+"kind": &"building",
+"rect": Rect2(869.3754, 2093.4353, 9.266119, 15.064679)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_3_s_8",
+"kind": &"building",
+"rect": Rect2(879.2416, 2090.9524, 15.838442, 17.547684)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_3_s_9",
+"kind": &"building",
+"rect": Rect2(895.68, 2092.7324, 11.39933, 15.767544)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_3_s_10",
+"kind": &"building",
+"rect": Rect2(907.6793, 2091.7292, 15.8304825, 16.770773)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_3_s_11",
+"kind": &"building",
+"rect": Rect2(924.1098, 2093.7813, 12.216764, 14.718653)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_3_s_12",
+"kind": &"building",
+"rect": Rect2(936.9266, 2093.6619, 14.225932, 14.83825)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_3_s_13",
+"kind": &"building",
+"rect": Rect2(951.7525, 2092.469, 10.9602375, 16.03102)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_3_s_14",
+"kind": &"building",
+"rect": Rect2(963.31274, 2093.0024, 17.387249, 15.497669)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_3_w_0",
+"kind": &"building",
+"rect": Rect2(770.5, 1985.3, 16.444996, 9.579588)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_3_w_1",
+"kind": &"building",
+"rect": Rect2(770.5, 1995.4796, 17.144693, 8.657624)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_3_w_2",
+"kind": &"building",
+"rect": Rect2(770.5, 2004.7372, 15.250166, 15.662714)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_3_w_3",
+"kind": &"building",
+"rect": Rect2(770.5, 2020.9999, 16.795626, 16.232416)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_3_w_4",
+"kind": &"building",
+"rect": Rect2(770.5, 2037.8324, 16.554157, 8.888601)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_3_w_5",
+"kind": &"building",
+"rect": Rect2(770.5, 2047.3209, 17.694225, 13.306316)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_3_w_6",
+"kind": &"building",
+"rect": Rect2(770.5, 2061.2273, 15.81286, 13.668733)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_3_w_7",
+"kind": &"building",
+"rect": Rect2(770.5, 2075.496, 15.339415, 13.204004)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_3_e_0",
+"kind": &"building",
+"rect": Rect2(963.3749, 1985.3, 17.625092, 13.252499)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_3_e_1",
+"kind": &"building",
+"rect": Rect2(966.4049, 1999.1525, 14.595093, 15.926123)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_3_e_2",
+"kind": &"building",
+"rect": Rect2(963.3045, 2015.6786, 17.695515, 14.948564)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_3_e_3",
+"kind": &"building",
+"rect": Rect2(964.6041, 2031.2272, 16.395872, 11.510549)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_3_e_4",
+"kind": &"building",
+"rect": Rect2(965.71, 2043.3378, 15.289985, 11.442672)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_3_e_5",
+"kind": &"building",
+"rect": Rect2(965.8813, 2055.3804, 15.118743, 12.672981)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_3_e_6",
+"kind": &"building",
+"rect": Rect2(966.3147, 2068.6533, 14.685291, 20.046612)
+}, {
+"clutter": true,
+"facing": 0.0,
+"id": &"market_ave_760_market_street_3_c",
+"kind": &"yard",
+"rect": Rect2(790.5, 1986, 170.5, 102)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_4_n_0",
+"kind": &"building",
+"rect": Rect2(770.8, 2129.5, 11.173456, 16.759642)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_4_n_1",
+"kind": &"building",
+"rect": Rect2(782.5735, 2129.5, 14.457419, 16.842602)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_4_n_2",
+"kind": &"building",
+"rect": Rect2(797.63086, 2129.5, 15.013292, 17.828886)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_4_n_3",
+"kind": &"building",
+"rect": Rect2(813.24414, 2129.5, 10.742837, 14.625925)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_4_n_4",
+"kind": &"building",
+"rect": Rect2(824.58704, 2129.5, 14.899468, 15.872608)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_4_n_5",
+"kind": &"building",
+"rect": Rect2(840.0865, 2129.5, 12.294768, 15.393788)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_4_n_6",
+"kind": &"building",
+"rect": Rect2(852.98126, 2129.5, 14.345366, 15.240765)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_4_n_7",
+"kind": &"building",
+"rect": Rect2(867.92664, 2129.5, 15.122902, 15.704325)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_4_n_8",
+"kind": &"building",
+"rect": Rect2(883.64954, 2129.5, 10.507389, 17.333778)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_4_n_9",
+"kind": &"building",
+"rect": Rect2(894.7569, 2129.5, 11.388532, 14.793548)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_4_n_10",
+"kind": &"building",
+"rect": Rect2(906.7454, 2129.5, 16.3687, 14.539613)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_4_n_11",
+"kind": &"building",
+"rect": Rect2(923.7141, 2129.5, 10.740062, 15.667238)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_4_n_12",
+"kind": &"building",
+"rect": Rect2(935.0542, 2129.5, 11.55627, 15.17076)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_4_n_13",
+"kind": &"building",
+"rect": Rect2(947.21045, 2129.5, 16.172527, 17.40608)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_4_n_14",
+"kind": &"building",
+"rect": Rect2(963.983, 2129.5, 16.717007, 16.80021)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_4_s_0",
+"kind": &"building",
+"rect": Rect2(770.8, 2254.5044, 10.1002245, 17.995537)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_4_s_1",
+"kind": &"building",
+"rect": Rect2(781.50024, 2254.9377, 11.374287, 17.562218)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_4_s_2",
+"kind": &"building",
+"rect": Rect2(793.4745, 2258.016, 11.5829525, 14.483928)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_4_s_3",
+"kind": &"building",
+"rect": Rect2(805.6575, 2257.7668, 11.872317, 14.733072)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_4_s_4",
+"kind": &"building",
+"rect": Rect2(818.12976, 2255.8286, 10.828077, 16.671356)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_4_s_5",
+"kind": &"building",
+"rect": Rect2(829.55786, 2254.5308, 9.233419, 17.96923)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_4_s_6",
+"kind": &"building",
+"rect": Rect2(839.3913, 2256.472, 15.847189, 16.028025)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_4_s_7",
+"kind": &"building",
+"rect": Rect2(855.83844, 2255.0483, 15.592871, 17.45168)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_4_s_8",
+"kind": &"building",
+"rect": Rect2(872.0313, 2255.9233, 12.918852, 16.576658)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_4_s_9",
+"kind": &"building",
+"rect": Rect2(885.5502, 2256.8958, 9.523455, 15.604289)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_4_s_10",
+"kind": &"building",
+"rect": Rect2(895.67365, 2254.5273, 16.238417, 17.972631)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_4_s_11",
+"kind": &"building",
+"rect": Rect2(912.5121, 2257.2583, 8.703233, 15.241592)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_4_s_12",
+"kind": &"building",
+"rect": Rect2(921.8153, 2257.2878, 9.360596, 15.21223)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_4_s_13",
+"kind": &"building",
+"rect": Rect2(931.7759, 2257.648, 12.4327545, 14.851967)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_4_s_14",
+"kind": &"building",
+"rect": Rect2(944.80865, 2256.6191, 12.032429, 15.8809185)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_4_s_15",
+"kind": &"building",
+"rect": Rect2(957.4411, 2256.2822, 12.480438, 16.217663)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_4_s_16",
+"kind": &"building",
+"rect": Rect2(970.52155, 2254.5771, 10.178483, 17.922827)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_4_w_0",
+"kind": &"building",
+"rect": Rect2(770.5, 2149.3, 16.841978, 9.117815)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_4_w_1",
+"kind": &"building",
+"rect": Rect2(770.5, 2159.0178, 15.203911, 13.805539)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_4_w_2",
+"kind": &"building",
+"rect": Rect2(770.5, 2173.4233, 15.193165, 13.291024)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_4_w_3",
+"kind": &"building",
+"rect": Rect2(770.5, 2187.3145, 14.50894, 8.566013)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_4_w_4",
+"kind": &"building",
+"rect": Rect2(770.5, 2196.4805, 16.906918, 16.365934)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_4_w_5",
+"kind": &"building",
+"rect": Rect2(770.5, 2213.4463, 15.889404, 12.016068)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_4_w_6",
+"kind": &"building",
+"rect": Rect2(770.5, 2226.0625, 17.705439, 11.379178)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_4_w_7",
+"kind": &"building",
+"rect": Rect2(770.5, 2238.0415, 17.246614, 14.658424)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_4_e_0",
+"kind": &"building",
+"rect": Rect2(965.7019, 2149.3, 15.298073, 11.448592)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_4_e_1",
+"kind": &"building",
+"rect": Rect2(964.26086, 2161.3486, 16.739143, 15.076542)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_4_e_2",
+"kind": &"building",
+"rect": Rect2(964.586, 2177.0251, 16.414011, 8.928928)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_4_e_3",
+"kind": &"building",
+"rect": Rect2(965.4523, 2186.554, 15.547701, 15.129999)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_4_e_4",
+"kind": &"building",
+"rect": Rect2(966.5066, 2202.2842, 14.493395, 10.72782)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_4_e_5",
+"kind": &"building",
+"rect": Rect2(964.02795, 2213.6118, 16.972034, 15.410151)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_4_e_6",
+"kind": &"building",
+"rect": Rect2(963.31433, 2229.622, 17.68568, 23.077965)
+}, {
+"clutter": true,
+"facing": 0.0,
+"id": &"market_ave_760_market_street_4_c",
+"kind": &"yard",
+"rect": Rect2(790.5, 2150, 170.5, 102)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_5_n_0",
+"kind": &"building",
+"rect": Rect2(770.8, 2293.5, 10.470104, 17.985481)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_5_n_1",
+"kind": &"building",
+"rect": Rect2(781.8701, 2293.5, 13.323905, 17.981628)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_5_n_2",
+"kind": &"building",
+"rect": Rect2(795.794, 2293.5, 14.467226, 16.09971)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_5_n_3",
+"kind": &"building",
+"rect": Rect2(810.8612, 2293.5, 13.878095, 15.328817)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_5_n_4",
+"kind": &"building",
+"rect": Rect2(825.33936, 2293.5, 11.429803, 15.988308)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_5_n_5",
+"kind": &"building",
+"rect": Rect2(837.36914, 2293.5, 14.4775505, 16.553951)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_5_n_6",
+"kind": &"building",
+"rect": Rect2(852.44666, 2293.5, 9.419601, 17.641737)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_5_n_7",
+"kind": &"building",
+"rect": Rect2(862.4663, 2293.5, 16.178438, 17.099249)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_5_n_8",
+"kind": &"building",
+"rect": Rect2(879.24475, 2293.5, 12.93257, 16.169748)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_5_n_9",
+"kind": &"building",
+"rect": Rect2(892.7773, 2293.5, 13.505969, 15.431396)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_5_n_10",
+"kind": &"building",
+"rect": Rect2(906.88324, 2293.5, 14.998102, 17.04085)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_5_n_11",
+"kind": &"building",
+"rect": Rect2(922.4814, 2293.5, 14.036621, 17.906384)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_5_n_12",
+"kind": &"building",
+"rect": Rect2(937.118, 2293.5, 15.542917, 15.539455)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_5_n_13",
+"kind": &"building",
+"rect": Rect2(953.2609, 2293.5, 12.510507, 14.634207)
+}, {
+"facing": 3.141592653589793,
+"id": &"market_ave_760_market_street_5_n_14",
+"kind": &"building",
+"rect": Rect2(966.3714, 2293.5, 14.328585, 16.165522)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_5_s_0",
+"kind": &"building",
+"rect": Rect2(770.8, 2420.5242, 12.111652, 15.975814)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_5_s_1",
+"kind": &"building",
+"rect": Rect2(783.51166, 2420.3962, 12.684685, 16.103771)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_5_s_2",
+"kind": &"building",
+"rect": Rect2(796.7963, 2421.0444, 15.794764, 15.455662)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_5_s_3",
+"kind": &"building",
+"rect": Rect2(813.1911, 2419.4287, 10.083682, 17.071371)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_5_s_4",
+"kind": &"building",
+"rect": Rect2(823.87476, 2420.949, 13.8919735, 15.550978)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_5_s_5",
+"kind": &"building",
+"rect": Rect2(838.36676, 2421.494, 10.068624, 15.006052)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_5_s_6",
+"kind": &"building",
+"rect": Rect2(849.0354, 2421.8096, 14.640741, 14.6904)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_5_s_7",
+"kind": &"building",
+"rect": Rect2(864.2761, 2420.3425, 16.248747, 16.157593)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_5_s_8",
+"kind": &"building",
+"rect": Rect2(881.1249, 2419.8044, 11.759196, 16.695562)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_5_s_9",
+"kind": &"building",
+"rect": Rect2(893.4841, 2420.1316, 11.528006, 16.368486)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_5_s_10",
+"kind": &"building",
+"rect": Rect2(905.61206, 2419.1807, 12.573583, 17.31929)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_5_s_11",
+"kind": &"building",
+"rect": Rect2(918.78564, 2419.9915, 9.910506, 16.50854)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_5_s_12",
+"kind": &"building",
+"rect": Rect2(929.29614, 2418.7913, 10.131717, 17.708685)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_5_s_13",
+"kind": &"building",
+"rect": Rect2(940.0279, 2422.0452, 8.775343, 14.4549265)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_5_s_14",
+"kind": &"building",
+"rect": Rect2(949.4032, 2419.633, 14.449938, 16.866934)
+}, {
+"facing": 0.0,
+"id": &"market_ave_760_market_street_5_s_15",
+"kind": &"building",
+"rect": Rect2(964.4532, 2421.1301, 16.246838, 15.369854)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_5_w_0",
+"kind": &"building",
+"rect": Rect2(770.5, 2313.3, 17.909386, 11.026792)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_5_w_1",
+"kind": &"building",
+"rect": Rect2(770.5, 2324.9268, 16.908669, 10.269419)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_5_w_2",
+"kind": &"building",
+"rect": Rect2(770.5, 2335.7961, 17.488384, 9.328347)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_5_w_3",
+"kind": &"building",
+"rect": Rect2(770.5, 2345.7246, 15.87084, 15.868704)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_5_w_4",
+"kind": &"building",
+"rect": Rect2(770.5, 2362.1934, 17.106482, 11.968447)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_5_w_5",
+"kind": &"building",
+"rect": Rect2(770.5, 2374.7617, 17.077097, 11.008116)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_5_w_6",
+"kind": &"building",
+"rect": Rect2(770.5, 2386.3699, 15.057766, 12.805382)
+}, {
+"facing": -1.5707963267948966,
+"id": &"market_ave_760_market_street_5_w_7",
+"kind": &"building",
+"rect": Rect2(770.5, 2399.7751, 15.600201, 16.924791)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_5_e_0",
+"kind": &"building",
+"rect": Rect2(963.3663, 2313.3, 17.63371, 11.612503)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_5_e_1",
+"kind": &"building",
+"rect": Rect2(965.96594, 2325.5125, 15.034037, 13.516006)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_5_e_2",
+"kind": &"building",
+"rect": Rect2(966.18225, 2339.6284, 14.817768, 14.907296)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_5_e_3",
+"kind": &"building",
+"rect": Rect2(966.5964, 2355.1357, 14.40361, 9.637268)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_5_e_4",
+"kind": &"building",
+"rect": Rect2(965.3471, 2365.373, 15.65292, 14.04162)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_5_e_5",
+"kind": &"building",
+"rect": Rect2(966.49756, 2380.0146, 14.502449, 12.296129)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_5_e_6",
+"kind": &"building",
+"rect": Rect2(965.4382, 2392.911, 15.561817, 9.8435755)
+}, {
+"facing": 1.5707963267948966,
+"id": &"market_ave_760_market_street_5_e_7",
+"kind": &"building",
+"rect": Rect2(963.49646, 2403.3545, 17.503567, 13.345598)
+}, {
+"clutter": true,
+"facing": 0.0,
+"id": &"market_ave_760_market_street_5_c",
+"kind": &"yard",
+"rect": Rect2(790.5, 2314, 170.5, 102)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_0_n_0",
+"kind": &"building",
+"rect": Rect2(245.3, 1637.5, 11.322626, 16.356636)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_0_n_1",
+"kind": &"building",
+"rect": Rect2(257.22263, 1637.5, 15.190693, 15.374916)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_0_n_2",
+"kind": &"building",
+"rect": Rect2(273.0133, 1637.5, 14.189948, 16.284378)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_0_n_3",
+"kind": &"building",
+"rect": Rect2(287.80325, 1637.5, 9.3079, 17.977314)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_0_n_4",
+"kind": &"building",
+"rect": Rect2(297.71118, 1637.5, 15.5616455, 16.879683)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_0_n_5",
+"kind": &"building",
+"rect": Rect2(313.8728, 1637.5, 10.418999, 14.691877)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_0_n_6",
+"kind": &"building",
+"rect": Rect2(324.8918, 1637.5, 11.6830845, 17.109539)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_0_n_7",
+"kind": &"building",
+"rect": Rect2(337.1749, 1637.5, 9.950401, 16.734118)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_0_n_8",
+"kind": &"building",
+"rect": Rect2(347.7253, 1637.5, 11.389991, 17.642048)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_0_n_9",
+"kind": &"building",
+"rect": Rect2(359.7153, 1637.5, 14.692606, 15.343872)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_0_n_10",
+"kind": &"building",
+"rect": Rect2(375.0079, 1637.5, 14.61656, 16.295832)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_0_n_11",
+"kind": &"building",
+"rect": Rect2(390.22446, 1637.5, 15.261173, 16.028515)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_0_n_12",
+"kind": &"building",
+"rect": Rect2(406.08563, 1637.5, 9.368859, 14.441843)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_0_n_13",
+"kind": &"building",
+"rect": Rect2(416.0545, 1637.5, 9.828282, 14.752911)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_0_n_14",
+"kind": &"building",
+"rect": Rect2(426.4828, 1637.5, 13.75408, 16.298956)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_0_n_15",
+"kind": &"building",
+"rect": Rect2(440.83685, 1637.5, 10.005679, 14.681305)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_0_n_16",
+"kind": &"building",
+"rect": Rect2(451.44254, 1637.5, 17.757465, 17.192926)
+}, {
+"facing": 0.0,
+"id": &"ol_w_0_s_0",
+"kind": &"building",
+"rect": Rect2(245.3, 1764.6865, 9.5837555, 15.813439)
+}, {
+"facing": 0.0,
+"id": &"ol_w_0_s_1",
+"kind": &"building",
+"rect": Rect2(255.48375, 1763.8192, 15.0471, 16.680798)
+}, {
+"facing": 0.0,
+"id": &"ol_w_0_s_2",
+"kind": &"building",
+"rect": Rect2(271.13086, 1765.1948, 12.647625, 15.305195)
+}, {
+"facing": 0.0,
+"id": &"ol_w_0_s_3",
+"kind": &"building",
+"rect": Rect2(284.37848, 1762.6842, 9.941205, 17.815815)
+}, {
+"facing": 0.0,
+"id": &"ol_w_0_s_4",
+"kind": &"building",
+"rect": Rect2(294.91968, 1763.4081, 14.106451, 17.091879)
+}, {
+"facing": 0.0,
+"id": &"ol_w_0_s_5",
+"kind": &"building",
+"rect": Rect2(309.62613, 1765.9404, 9.68289, 14.559595)
+}, {
+"facing": 0.0,
+"id": &"ol_w_0_s_6",
+"kind": &"building",
+"rect": Rect2(319.90903, 1762.5142, 13.825907, 17.985834)
+}, {
+"facing": 0.0,
+"id": &"ol_w_0_s_7",
+"kind": &"building",
+"rect": Rect2(334.33493, 1763.653, 14.487661, 16.847006)
+}, {
+"facing": 0.0,
+"id": &"ol_w_0_s_8",
+"kind": &"building",
+"rect": Rect2(349.4226, 1762.8746, 11.872072, 17.625319)
+}, {
+"facing": 0.0,
+"id": &"ol_w_0_s_9",
+"kind": &"building",
+"rect": Rect2(361.89468, 1764.0365, 14.157572, 16.463459)
+}, {
+"facing": 0.0,
+"id": &"ol_w_0_s_10",
+"kind": &"building",
+"rect": Rect2(376.65225, 1764.4948, 11.98041, 16.005201)
+}, {
+"facing": 0.0,
+"id": &"ol_w_0_s_11",
+"kind": &"building",
+"rect": Rect2(389.23267, 1764.4218, 13.143213, 16.078257)
+}, {
+"facing": 0.0,
+"id": &"ol_w_0_s_12",
+"kind": &"building",
+"rect": Rect2(402.97586, 1762.8176, 11.67634, 17.682339)
+}, {
+"facing": 0.0,
+"id": &"ol_w_0_s_13",
+"kind": &"building",
+"rect": Rect2(415.2522, 1762.8862, 15.221616, 17.613722)
+}, {
+"facing": 0.0,
+"id": &"ol_w_0_s_14",
+"kind": &"building",
+"rect": Rect2(431.07382, 1764.4435, 12.521152, 16.056515)
+}, {
+"facing": 0.0,
+"id": &"ol_w_0_s_15",
+"kind": &"building",
+"rect": Rect2(444.19498, 1765.8687, 10.517717, 14.631355)
+}, {
+"facing": 0.0,
+"id": &"ol_w_0_s_16",
+"kind": &"building",
+"rect": Rect2(455.31268, 1763.3995, 13.887307, 17.100431)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_0_w_0",
+"kind": &"building",
+"rect": Rect2(245, 1657.3, 14.84355, 16.09664)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_0_w_1",
+"kind": &"building",
+"rect": Rect2(245, 1673.9966, 17.809523, 15.7883835)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_0_w_2",
+"kind": &"building",
+"rect": Rect2(245, 1690.385, 15.047722, 11.518563)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_0_w_3",
+"kind": &"building",
+"rect": Rect2(245, 1702.5035, 15.887919, 9.329784)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_0_w_4",
+"kind": &"building",
+"rect": Rect2(245, 1712.4333, 17.282873, 11.362484)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_0_w_5",
+"kind": &"building",
+"rect": Rect2(245, 1724.3959, 15.531323, 13.866577)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_0_w_6",
+"kind": &"building",
+"rect": Rect2(245, 1738.8624, 16.714321, 21.837566)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_0_e_0",
+"kind": &"building",
+"rect": Rect2(452.21588, 1657.3, 17.284111, 10.085169)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_0_e_1",
+"kind": &"building",
+"rect": Rect2(452.1694, 1667.9852, 17.330608, 12.248451)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_0_e_2",
+"kind": &"building",
+"rect": Rect2(454.7045, 1680.8336, 14.795491, 11.87072)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_0_e_3",
+"kind": &"building",
+"rect": Rect2(453.75903, 1693.3043, 15.740976, 12.765628)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_0_e_4",
+"kind": &"building",
+"rect": Rect2(455.05377, 1706.6699, 14.446213, 13.928186)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_0_e_5",
+"kind": &"building",
+"rect": Rect2(452.6094, 1721.1981, 16.890593, 11.95856)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_0_e_6",
+"kind": &"building",
+"rect": Rect2(451.61365, 1733.7567, 17.886341, 12.023221)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_0_e_7",
+"kind": &"building",
+"rect": Rect2(453.41006, 1746.3799, 16.089933, 14.320062)
+}, {
+"clutter": true,
+"facing": 0.0,
+"id": &"ol_w_0_c",
+"kind": &"yard",
+"rect": Rect2(265, 1658, 184.5, 102)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_1_n_0",
+"kind": &"building",
+"rect": Rect2(245.3, 1801.5, 10.763307, 17.06802)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_1_n_1",
+"kind": &"building",
+"rect": Rect2(256.6633, 1801.5, 16.113665, 16.612074)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_1_n_2",
+"kind": &"building",
+"rect": Rect2(273.37698, 1801.5, 11.741711, 17.080814)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_1_n_3",
+"kind": &"building",
+"rect": Rect2(285.7187, 1801.5, 13.566356, 17.699705)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_1_n_4",
+"kind": &"building",
+"rect": Rect2(299.88504, 1801.5, 12.391398, 16.84609)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_1_n_5",
+"kind": &"building",
+"rect": Rect2(312.87643, 1801.5, 11.0212145, 14.564447)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_1_n_6",
+"kind": &"building",
+"rect": Rect2(324.49765, 1801.5, 15.672033, 15.042532)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_1_n_7",
+"kind": &"building",
+"rect": Rect2(340.76968, 1801.5, 10.415742, 15.380831)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_1_n_8",
+"kind": &"building",
+"rect": Rect2(351.78543, 1801.5, 13.150245, 17.879477)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_1_n_9",
+"kind": &"building",
+"rect": Rect2(365.53568, 1801.5, 9.9004135, 15.0458145)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_1_n_10",
+"kind": &"building",
+"rect": Rect2(376.0361, 1801.5, 9.259215, 16.747139)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_1_n_11",
+"kind": &"building",
+"rect": Rect2(385.8953, 1801.5, 9.444099, 17.367393)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_1_n_12",
+"kind": &"building",
+"rect": Rect2(395.9394, 1801.5, 16.32669, 15.550387)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_1_n_13",
+"kind": &"building",
+"rect": Rect2(412.8661, 1801.5, 11.15808, 15.206669)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_1_n_14",
+"kind": &"building",
+"rect": Rect2(424.62418, 1801.5, 10.092748, 17.538939)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_1_n_15",
+"kind": &"building",
+"rect": Rect2(435.31693, 1801.5, 9.039169, 16.084995)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_1_n_16",
+"kind": &"building",
+"rect": Rect2(444.9561, 1801.5, 11.301764, 15.120425)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_1_n_17",
+"kind": &"building",
+"rect": Rect2(456.85785, 1801.5, 12.342143, 16.197218)
+}, {
+"facing": 0.0,
+"id": &"ol_w_1_s_0",
+"kind": &"building",
+"rect": Rect2(245.3, 1926.723, 16.291864, 17.776947)
+}, {
+"facing": 0.0,
+"id": &"ol_w_1_s_1",
+"kind": &"building",
+"rect": Rect2(262.19186, 1927.207, 11.767219, 17.293028)
+}, {
+"facing": 0.0,
+"id": &"ol_w_1_s_2",
+"kind": &"building",
+"rect": Rect2(274.55908, 1929.2853, 9.549883, 15.214705)
+}, {
+"facing": 0.0,
+"id": &"ol_w_1_s_3",
+"kind": &"building",
+"rect": Rect2(284.70895, 1927.0228, 16.337343, 17.477184)
+}, {
+"facing": 0.0,
+"id": &"ol_w_1_s_4",
+"kind": &"building",
+"rect": Rect2(301.6463, 1928.3064, 11.416632, 16.19362)
+}, {
+"facing": 0.0,
+"id": &"ol_w_1_s_5",
+"kind": &"building",
+"rect": Rect2(313.66293, 1930.0817, 15.535694, 14.418335)
+}, {
+"facing": 0.0,
+"id": &"ol_w_1_s_6",
+"kind": &"building",
+"rect": Rect2(329.79865, 1928.1295, 15.533323, 16.370535)
+}, {
+"facing": 0.0,
+"id": &"ol_w_1_s_7",
+"kind": &"building",
+"rect": Rect2(345.93195, 1929.3711, 16.029549, 15.128864)
+}, {
+"facing": 0.0,
+"id": &"ol_w_1_s_8",
+"kind": &"building",
+"rect": Rect2(362.56152, 1926.7427, 15.477253, 17.757332)
+}, {
+"facing": 0.0,
+"id": &"ol_w_1_s_9",
+"kind": &"building",
+"rect": Rect2(378.63876, 1928.7477, 9.697633, 15.752315)
+}, {
+"facing": 0.0,
+"id": &"ol_w_1_s_10",
+"kind": &"building",
+"rect": Rect2(388.9364, 1929.1936, 8.585201, 15.306356)
+}, {
+"facing": 0.0,
+"id": &"ol_w_1_s_11",
+"kind": &"building",
+"rect": Rect2(398.1216, 1929.5559, 11.729776, 14.944073)
+}, {
+"facing": 0.0,
+"id": &"ol_w_1_s_12",
+"kind": &"building",
+"rect": Rect2(410.4514, 1929.3105, 11.343383, 15.189477)
+}, {
+"facing": 0.0,
+"id": &"ol_w_1_s_13",
+"kind": &"building",
+"rect": Rect2(422.39474, 1926.9829, 16.350183, 17.517105)
+}, {
+"facing": 0.0,
+"id": &"ol_w_1_s_14",
+"kind": &"building",
+"rect": Rect2(439.34494, 1929.1174, 14.008707, 15.382566)
+}, {
+"facing": 0.0,
+"id": &"ol_w_1_s_15",
+"kind": &"building",
+"rect": Rect2(453.95364, 1928.6897, 15.24635, 15.810348)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_1_w_0",
+"kind": &"building",
+"rect": Rect2(245, 1821.3, 16.541409, 11.871574)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_1_w_1",
+"kind": &"building",
+"rect": Rect2(245, 1833.7716, 16.977877, 13.251194)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_1_w_2",
+"kind": &"building",
+"rect": Rect2(245, 1847.6228, 17.714722, 9.800514)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_1_w_3",
+"kind": &"building",
+"rect": Rect2(245, 1858.0233, 17.842485, 12.681902)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_1_w_4",
+"kind": &"building",
+"rect": Rect2(245, 1871.3052, 15.909822, 13.241606)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_1_w_5",
+"kind": &"building",
+"rect": Rect2(245, 1885.1469, 17.907358, 15.083017)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_1_w_6",
+"kind": &"building",
+"rect": Rect2(245, 1900.8298, 16.935947, 13.167453)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_1_w_7",
+"kind": &"building",
+"rect": Rect2(245, 1914.5973, 16.493347, 10.102736)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_1_e_0",
+"kind": &"building",
+"rect": Rect2(452.1707, 1821.3, 17.32933, 13.013458)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_1_e_1",
+"kind": &"building",
+"rect": Rect2(454.1424, 1834.9135, 15.357599, 10.799536)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_1_e_2",
+"kind": &"building",
+"rect": Rect2(453.50497, 1846.313, 15.995012, 10.733596)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_1_e_3",
+"kind": &"building",
+"rect": Rect2(454.68262, 1857.6466, 14.817376, 8.853509)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_1_e_4",
+"kind": &"building",
+"rect": Rect2(452.42535, 1867.1001, 17.07466, 14.527449)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_1_e_5",
+"kind": &"building",
+"rect": Rect2(453.88483, 1882.2275, 15.615183, 14.033874)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_1_e_6",
+"kind": &"building",
+"rect": Rect2(454.97946, 1896.8615, 14.520529, 8.485722)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_1_e_7",
+"kind": &"building",
+"rect": Rect2(451.5838, 1905.9471, 17.916208, 18.752855)
+}, {
+"clutter": true,
+"facing": 0.0,
+"id": &"ol_w_1_c",
+"kind": &"yard",
+"rect": Rect2(265, 1822, 184.5, 102)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_2_n_0",
+"kind": &"building",
+"rect": Rect2(245.3, 1965.5, 11.898846, 17.343466)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_2_n_1",
+"kind": &"building",
+"rect": Rect2(257.79886, 1965.5, 10.927645, 17.13762)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_2_n_2",
+"kind": &"building",
+"rect": Rect2(269.32648, 1965.5, 11.756641, 15.870566)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_2_n_3",
+"kind": &"building",
+"rect": Rect2(281.68314, 1965.5, 15.522516, 14.77813)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_2_n_4",
+"kind": &"building",
+"rect": Rect2(297.80566, 1965.5, 8.476596, 14.669956)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_2_n_5",
+"kind": &"building",
+"rect": Rect2(306.88223, 1965.5, 9.566673, 16.221651)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_2_n_6",
+"kind": &"building",
+"rect": Rect2(317.04892, 1965.5, 14.119099, 14.658466)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_2_n_7",
+"kind": &"building",
+"rect": Rect2(331.768, 1965.5, 11.276514, 17.87106)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_2_n_8",
+"kind": &"building",
+"rect": Rect2(343.64453, 1965.5, 15.213898, 14.664456)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_2_n_9",
+"kind": &"building",
+"rect": Rect2(359.45844, 1965.5, 10.744942, 17.125011)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_2_n_10",
+"kind": &"building",
+"rect": Rect2(370.80338, 1965.5, 13.827651, 14.558762)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_2_n_11",
+"kind": &"building",
+"rect": Rect2(385.23102, 1965.5, 8.500109, 15.132004)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_2_n_12",
+"kind": &"building",
+"rect": Rect2(394.33115, 1965.5, 8.930551, 16.0357)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_2_n_13",
+"kind": &"building",
+"rect": Rect2(403.8617, 1965.5, 13.952031, 16.49708)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_2_n_14",
+"kind": &"building",
+"rect": Rect2(418.41373, 1965.5, 14.701551, 15.744366)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_2_n_15",
+"kind": &"building",
+"rect": Rect2(433.71527, 1965.5, 15.852251, 15.23601)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_2_n_16",
+"kind": &"building",
+"rect": Rect2(450.1675, 1965.5, 19.03248, 16.684721)
+}, {
+"facing": 0.0,
+"id": &"ol_w_2_s_0",
+"kind": &"building",
+"rect": Rect2(245.3, 2093.1191, 8.737459, 15.380856)
+}, {
+"facing": 0.0,
+"id": &"ol_w_2_s_1",
+"kind": &"building",
+"rect": Rect2(254.63747, 2091.3323, 16.28075, 17.167786)
+}, {
+"facing": 0.0,
+"id": &"ol_w_2_s_2",
+"kind": &"building",
+"rect": Rect2(271.51822, 2092.9863, 12.510521, 15.513768)
+}, {
+"facing": 0.0,
+"id": &"ol_w_2_s_3",
+"kind": &"building",
+"rect": Rect2(284.62872, 2093.7124, 14.411196, 14.787656)
+}, {
+"facing": 0.0,
+"id": &"ol_w_2_s_4",
+"kind": &"building",
+"rect": Rect2(299.63992, 2092.6104, 13.292027, 15.889685)
+}, {
+"facing": 0.0,
+"id": &"ol_w_2_s_5",
+"kind": &"building",
+"rect": Rect2(313.53195, 2093.9097, 13.458343, 14.590353)
+}, {
+"facing": 0.0,
+"id": &"ol_w_2_s_6",
+"kind": &"building",
+"rect": Rect2(327.5903, 2092.8745, 11.105215, 15.625595)
+}, {
+"facing": 0.0,
+"id": &"ol_w_2_s_7",
+"kind": &"building",
+"rect": Rect2(339.2955, 2093.6245, 8.955517, 14.875574)
+}, {
+"facing": 0.0,
+"id": &"ol_w_2_s_8",
+"kind": &"building",
+"rect": Rect2(348.85104, 2092.0679, 11.723142, 16.432098)
+}, {
+"facing": 0.0,
+"id": &"ol_w_2_s_9",
+"kind": &"building",
+"rect": Rect2(361.17416, 2091.1753, 10.111081, 17.324617)
+}, {
+"facing": 0.0,
+"id": &"ol_w_2_s_10",
+"kind": &"building",
+"rect": Rect2(371.88525, 2093.2778, 12.657652, 15.222134)
+}, {
+"facing": 0.0,
+"id": &"ol_w_2_s_11",
+"kind": &"building",
+"rect": Rect2(385.1429, 2091.0964, 11.712847, 17.403551)
+}, {
+"facing": 0.0,
+"id": &"ol_w_2_s_12",
+"kind": &"building",
+"rect": Rect2(397.45575, 2094.0144, 9.181204, 14.485689)
+}, {
+"facing": 0.0,
+"id": &"ol_w_2_s_13",
+"kind": &"building",
+"rect": Rect2(407.23697, 2091.762, 9.194662, 16.737957)
+}, {
+"facing": 0.0,
+"id": &"ol_w_2_s_14",
+"kind": &"building",
+"rect": Rect2(417.03162, 2090.7468, 15.693636, 17.753164)
+}, {
+"facing": 0.0,
+"id": &"ol_w_2_s_15",
+"kind": &"building",
+"rect": Rect2(433.32526, 2092.7517, 12.385754, 15.74841)
+}, {
+"facing": 0.0,
+"id": &"ol_w_2_s_16",
+"kind": &"building",
+"rect": Rect2(446.311, 2091.1387, 22.888988, 17.361418)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_2_w_0",
+"kind": &"building",
+"rect": Rect2(245, 1985.3, 16.071804, 9.826396)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_2_w_1",
+"kind": &"building",
+"rect": Rect2(245, 1995.7264, 15.549129, 9.962649)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_2_w_2",
+"kind": &"building",
+"rect": Rect2(245, 2006.2891, 17.290396, 9.117241)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_2_w_3",
+"kind": &"building",
+"rect": Rect2(245, 2016.0063, 14.408318, 11.674238)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_2_w_4",
+"kind": &"building",
+"rect": Rect2(245, 2028.2805, 14.709026, 8.743499)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_2_w_5",
+"kind": &"building",
+"rect": Rect2(245, 2037.624, 17.377356, 14.100247)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_2_w_6",
+"kind": &"building",
+"rect": Rect2(245, 2052.3242, 15.412128, 10.373592)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_2_w_7",
+"kind": &"building",
+"rect": Rect2(245, 2063.2979, 15.962291, 13.971725)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_2_w_8",
+"kind": &"building",
+"rect": Rect2(245, 2077.8696, 14.714838, 10.830408)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_2_e_0",
+"kind": &"building",
+"rect": Rect2(452.63232, 1985.3, 16.86766, 12.196487)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_2_e_1",
+"kind": &"building",
+"rect": Rect2(451.83765, 1998.0964, 17.662352, 9.1438875)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_2_e_2",
+"kind": &"building",
+"rect": Rect2(453.27402, 2007.8403, 16.225983, 12.469713)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_2_e_3",
+"kind": &"building",
+"rect": Rect2(452.06906, 2020.91, 17.430937, 8.431475)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_2_e_4",
+"kind": &"building",
+"rect": Rect2(454.12384, 2029.9415, 15.3761635, 12.794651)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_2_e_5",
+"kind": &"building",
+"rect": Rect2(453.56622, 2043.3362, 15.933781, 14.319584)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_2_e_6",
+"kind": &"building",
+"rect": Rect2(453.51013, 2058.2559, 15.989858, 11.5514965)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_2_e_7",
+"kind": &"building",
+"rect": Rect2(453.259, 2070.4072, 16.24101, 18.292704)
+}, {
+"clutter": true,
+"facing": 0.0,
+"id": &"ol_w_2_c",
+"kind": &"yard",
+"rect": Rect2(265, 1986, 184.5, 102)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_3_n_0",
+"kind": &"building",
+"rect": Rect2(245.3, 2129.5, 14.656735, 17.647738)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_3_n_1",
+"kind": &"building",
+"rect": Rect2(260.55673, 2129.5, 10.917404, 14.887027)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_3_n_2",
+"kind": &"building",
+"rect": Rect2(272.07413, 2129.5, 8.963902, 17.36352)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_3_n_3",
+"kind": &"building",
+"rect": Rect2(281.63803, 2129.5, 15.600206, 16.98442)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_3_n_4",
+"kind": &"building",
+"rect": Rect2(297.83826, 2129.5, 10.5838995, 16.84084)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_3_n_5",
+"kind": &"building",
+"rect": Rect2(309.02216, 2129.5, 10.190637, 16.774956)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_3_n_6",
+"kind": &"building",
+"rect": Rect2(319.81277, 2129.5, 9.009505, 15.740741)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_3_n_7",
+"kind": &"building",
+"rect": Rect2(329.4223, 2129.5, 15.198496, 16.267057)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_3_n_8",
+"kind": &"building",
+"rect": Rect2(345.2208, 2129.5, 13.246519, 15.453041)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_3_n_9",
+"kind": &"building",
+"rect": Rect2(359.06732, 2129.5, 11.141286, 16.034931)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_3_n_10",
+"kind": &"building",
+"rect": Rect2(370.8086, 2129.5, 12.654205, 14.422411)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_3_n_11",
+"kind": &"building",
+"rect": Rect2(384.0628, 2129.5, 11.504903, 15.730989)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_3_n_12",
+"kind": &"building",
+"rect": Rect2(396.1677, 2129.5, 11.67586, 14.862907)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_3_n_13",
+"kind": &"building",
+"rect": Rect2(408.44357, 2129.5, 12.048993, 14.566467)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_3_n_14",
+"kind": &"building",
+"rect": Rect2(421.09256, 2129.5, 13.640442, 17.336231)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_3_n_15",
+"kind": &"building",
+"rect": Rect2(435.333, 2129.5, 15.531736, 16.41437)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_3_n_16",
+"kind": &"building",
+"rect": Rect2(451.46472, 2129.5, 17.735264, 14.770483)
+}, {
+"facing": 0.0,
+"id": &"ol_w_3_s_0",
+"kind": &"building",
+"rect": Rect2(245.3, 2256.7454, 9.369987, 15.754733)
+}, {
+"facing": 0.0,
+"id": &"ol_w_3_s_1",
+"kind": &"building",
+"rect": Rect2(255.26999, 2255.13, 10.329705, 17.370018)
+}, {
+"facing": 0.0,
+"id": &"ol_w_3_s_2",
+"kind": &"building",
+"rect": Rect2(266.1997, 2257.4087, 11.930447, 15.091379)
+}, {
+"facing": 0.0,
+"id": &"ol_w_3_s_3",
+"kind": &"building",
+"rect": Rect2(278.73013, 2255.6262, 9.253011, 16.873663)
+}, {
+"facing": 0.0,
+"id": &"ol_w_3_s_4",
+"kind": &"building",
+"rect": Rect2(288.58316, 2258.0503, 10.538605, 14.449816)
+}, {
+"facing": 0.0,
+"id": &"ol_w_3_s_5",
+"kind": &"building",
+"rect": Rect2(299.72174, 2256.431, 12.478859, 16.068996)
+}, {
+"facing": 0.0,
+"id": &"ol_w_3_s_6",
+"kind": &"building",
+"rect": Rect2(312.80063, 2254.7407, 9.168419, 17.759327)
+}, {
+"facing": 0.0,
+"id": &"ol_w_3_s_7",
+"kind": &"building",
+"rect": Rect2(322.56903, 2255.304, 10.461489, 17.195988)
+}, {
+"facing": 0.0,
+"id": &"ol_w_3_s_8",
+"kind": &"building",
+"rect": Rect2(333.63052, 2257.7178, 15.601982, 14.782231)
+}, {
+"facing": 0.0,
+"id": &"ol_w_3_s_9",
+"kind": &"building",
+"rect": Rect2(349.83252, 2256.5532, 12.893001, 15.946834)
+}, {
+"facing": 0.0,
+"id": &"ol_w_3_s_10",
+"kind": &"building",
+"rect": Rect2(363.3255, 2254.66, 10.224609, 17.840033)
+}, {
+"facing": 0.0,
+"id": &"ol_w_3_s_11",
+"kind": &"building",
+"rect": Rect2(374.15012, 2256.856, 15.875427, 15.64411)
+}, {
+"facing": 0.0,
+"id": &"ol_w_3_s_12",
+"kind": &"building",
+"rect": Rect2(390.62555, 2257.629, 14.978672, 14.8710575)
+}, {
+"facing": 0.0,
+"id": &"ol_w_3_s_13",
+"kind": &"building",
+"rect": Rect2(406.20422, 2256.7302, 9.04935, 15.7697115)
+}, {
+"facing": 0.0,
+"id": &"ol_w_3_s_14",
+"kind": &"building",
+"rect": Rect2(415.85358, 2256.0857, 9.497358, 16.414383)
+}, {
+"facing": 0.0,
+"id": &"ol_w_3_s_15",
+"kind": &"building",
+"rect": Rect2(425.95093, 2256.9648, 15.829206, 15.535276)
+}, {
+"facing": 0.0,
+"id": &"ol_w_3_s_16",
+"kind": &"building",
+"rect": Rect2(442.38013, 2257.3271, 14.981815, 15.172851)
+}, {
+"facing": 0.0,
+"id": &"ol_w_3_s_17",
+"kind": &"building",
+"rect": Rect2(457.96194, 2255.273, 11.238051, 17.227144)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_3_w_0",
+"kind": &"building",
+"rect": Rect2(245, 2149.3, 14.818264, 14.251453)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_3_w_1",
+"kind": &"building",
+"rect": Rect2(245, 2164.1514, 16.50564, 12.7666645)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_3_w_2",
+"kind": &"building",
+"rect": Rect2(245, 2177.518, 15.168951, 11.842129)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_3_w_3",
+"kind": &"building",
+"rect": Rect2(245, 2189.9602, 17.276604, 11.674146)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_3_w_4",
+"kind": &"building",
+"rect": Rect2(245, 2202.2344, 17.955559, 15.971592)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_3_w_5",
+"kind": &"building",
+"rect": Rect2(245, 2218.806, 16.419235, 13.135471)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_3_w_6",
+"kind": &"building",
+"rect": Rect2(245, 2232.5415, 15.958938, 20.158543)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_3_e_0",
+"kind": &"building",
+"rect": Rect2(451.9597, 2149.3, 17.540314, 12.355073)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_3_e_1",
+"kind": &"building",
+"rect": Rect2(454.39755, 2162.2551, 15.102461, 11.938853)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_3_e_2",
+"kind": &"building",
+"rect": Rect2(453.6794, 2174.794, 15.8206005, 11.659318)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_3_e_3",
+"kind": &"building",
+"rect": Rect2(452.47778, 2187.0532, 17.022203, 8.789492)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_3_e_4",
+"kind": &"building",
+"rect": Rect2(451.76395, 2196.4426, 17.736048, 9.984301)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_3_e_5",
+"kind": &"building",
+"rect": Rect2(453.89297, 2207.027, 15.607013, 12.315806)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_3_e_6",
+"kind": &"building",
+"rect": Rect2(453.48306, 2219.9429, 16.016935, 14.901495)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_3_e_7",
+"kind": &"building",
+"rect": Rect2(452.72296, 2235.4443, 16.77703, 17.25566)
+}, {
+"clutter": true,
+"facing": 0.0,
+"id": &"ol_w_3_c",
+"kind": &"yard",
+"rect": Rect2(265, 2150, 184.5, 102)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_4_n_0",
+"kind": &"building",
+"rect": Rect2(245.3, 2293.5, 12.047838, 15.1298685)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_4_n_1",
+"kind": &"building",
+"rect": Rect2(257.94785, 2293.5, 12.094837, 16.73465)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_4_n_2",
+"kind": &"building",
+"rect": Rect2(270.64267, 2293.5, 11.815862, 15.971193)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_4_n_3",
+"kind": &"building",
+"rect": Rect2(283.05853, 2293.5, 14.710717, 17.342688)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_4_n_4",
+"kind": &"building",
+"rect": Rect2(298.36926, 2293.5, 12.998529, 14.955818)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_4_n_5",
+"kind": &"building",
+"rect": Rect2(311.96777, 2293.5, 15.055575, 16.433538)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_4_n_6",
+"kind": &"building",
+"rect": Rect2(327.62335, 2293.5, 11.199787, 16.686056)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_4_n_7",
+"kind": &"building",
+"rect": Rect2(339.42316, 2293.5, 9.2585335, 16.924994)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_4_n_8",
+"kind": &"building",
+"rect": Rect2(349.28168, 2293.5, 12.163514, 14.779521)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_4_n_9",
+"kind": &"building",
+"rect": Rect2(362.0452, 2293.5, 9.968435, 16.637522)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_4_n_10",
+"kind": &"building",
+"rect": Rect2(372.61365, 2293.5, 12.481177, 17.933474)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_4_n_11",
+"kind": &"building",
+"rect": Rect2(385.69482, 2293.5, 11.699244, 15.692108)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_4_n_12",
+"kind": &"building",
+"rect": Rect2(397.99405, 2293.5, 10.091035, 17.615868)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_4_n_13",
+"kind": &"building",
+"rect": Rect2(408.6851, 2293.5, 9.42437, 15.164656)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_4_n_14",
+"kind": &"building",
+"rect": Rect2(418.70947, 2293.5, 13.327253, 16.149212)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_4_n_15",
+"kind": &"building",
+"rect": Rect2(432.63672, 2293.5, 15.841562, 16.749828)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_4_n_16",
+"kind": &"building",
+"rect": Rect2(449.07828, 2293.5, 10.480816, 16.570467)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_w_4_n_17",
+"kind": &"building",
+"rect": Rect2(460.1591, 2293.5, 9.040907, 17.12269)
+}, {
+"facing": 0.0,
+"id": &"ol_w_4_s_0",
+"kind": &"building",
+"rect": Rect2(245.3, 2421.5125, 9.758096, 14.987497)
+}, {
+"facing": 0.0,
+"id": &"ol_w_4_s_1",
+"kind": &"building",
+"rect": Rect2(255.6581, 2418.6672, 13.166069, 17.832685)
+}, {
+"facing": 0.0,
+"id": &"ol_w_4_s_2",
+"kind": &"building",
+"rect": Rect2(269.42416, 2421.5479, 11.966603, 14.9521055)
+}, {
+"facing": 0.0,
+"id": &"ol_w_4_s_3",
+"kind": &"building",
+"rect": Rect2(281.99078, 2421.2102, 8.858508, 15.289818)
+}, {
+"facing": 0.0,
+"id": &"ol_w_4_s_4",
+"kind": &"building",
+"rect": Rect2(291.44928, 2422.0498, 12.651372, 14.450159)
+}, {
+"facing": 0.0,
+"id": &"ol_w_4_s_5",
+"kind": &"building",
+"rect": Rect2(304.70065, 2420.47, 11.048542, 16.029913)
+}, {
+"facing": 0.0,
+"id": &"ol_w_4_s_6",
+"kind": &"building",
+"rect": Rect2(316.34918, 2421.3716, 8.702996, 15.1285)
+}, {
+"facing": 0.0,
+"id": &"ol_w_4_s_7",
+"kind": &"building",
+"rect": Rect2(325.6522, 2418.5085, 14.500647, 17.991537)
+}, {
+"facing": 0.0,
+"id": &"ol_w_4_s_8",
+"kind": &"building",
+"rect": Rect2(340.75284, 2419.5945, 10.469478, 16.905542)
+}, {
+"facing": 0.0,
+"id": &"ol_w_4_s_9",
+"kind": &"building",
+"rect": Rect2(351.82233, 2420.716, 15.150692, 15.78393)
+}, {
+"facing": 0.0,
+"id": &"ol_w_4_s_10",
+"kind": &"building",
+"rect": Rect2(367.573, 2420.6375, 16.065151, 15.862586)
+}, {
+"facing": 0.0,
+"id": &"ol_w_4_s_11",
+"kind": &"building",
+"rect": Rect2(384.23816, 2421.1873, 9.6202, 15.312675)
+}, {
+"facing": 0.0,
+"id": &"ol_w_4_s_12",
+"kind": &"building",
+"rect": Rect2(394.45834, 2419.5408, 13.463903, 16.95919)
+}, {
+"facing": 0.0,
+"id": &"ol_w_4_s_13",
+"kind": &"building",
+"rect": Rect2(408.52225, 2420.724, 10.412378, 15.775797)
+}, {
+"facing": 0.0,
+"id": &"ol_w_4_s_14",
+"kind": &"building",
+"rect": Rect2(419.53464, 2419.5977, 15.476913, 16.902258)
+}, {
+"facing": 0.0,
+"id": &"ol_w_4_s_15",
+"kind": &"building",
+"rect": Rect2(435.61154, 2418.8638, 8.724608, 17.636185)
+}, {
+"facing": 0.0,
+"id": &"ol_w_4_s_16",
+"kind": &"building",
+"rect": Rect2(444.93616, 2421.2185, 12.330702, 15.28148)
+}, {
+"facing": 0.0,
+"id": &"ol_w_4_s_17",
+"kind": &"building",
+"rect": Rect2(457.86685, 2421.5488, 11.333134, 14.951292)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_4_w_0",
+"kind": &"building",
+"rect": Rect2(245, 2313.3, 17.876875, 11.220106)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_4_w_1",
+"kind": &"building",
+"rect": Rect2(245, 2325.12, 17.42173, 11.352135)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_4_w_2",
+"kind": &"building",
+"rect": Rect2(245, 2337.0723, 15.173908, 15.529242)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_4_w_3",
+"kind": &"building",
+"rect": Rect2(245, 2353.2014, 16.365438, 8.753481)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_4_w_4",
+"kind": &"building",
+"rect": Rect2(245, 2362.555, 14.446176, 10.52946)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_4_w_5",
+"kind": &"building",
+"rect": Rect2(245, 2373.6843, 17.647041, 13.94237)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_4_w_6",
+"kind": &"building",
+"rect": Rect2(245, 2388.2268, 17.930658, 12.845306)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_w_4_w_7",
+"kind": &"building",
+"rect": Rect2(245, 2401.672, 17.018883, 15.027897)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_4_e_0",
+"kind": &"building",
+"rect": Rect2(453.83984, 2313.3, 15.66017, 10.974872)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_4_e_1",
+"kind": &"building",
+"rect": Rect2(452.5936, 2324.8748, 16.906399, 13.625363)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_4_e_2",
+"kind": &"building",
+"rect": Rect2(454.48984, 2339.1003, 15.01017, 8.411142)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_4_e_3",
+"kind": &"building",
+"rect": Rect2(452.2159, 2348.1113, 17.28408, 11.627926)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_4_e_4",
+"kind": &"building",
+"rect": Rect2(452.4328, 2360.3394, 17.067207, 8.604973)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_4_e_5",
+"kind": &"building",
+"rect": Rect2(453.0501, 2369.5442, 16.44988, 15.09833)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_4_e_6",
+"kind": &"building",
+"rect": Rect2(453.36432, 2385.2427, 16.135677, 16.09387)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_w_4_e_7",
+"kind": &"building",
+"rect": Rect2(455.0567, 2401.9365, 14.443312, 14.763521)
+}, {
+"clutter": true,
+"facing": 0.0,
+"id": &"ol_w_4_c",
+"kind": &"yard",
+"rect": Rect2(265, 2314, 184.5, 102)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_a_n_0",
+"kind": &"building",
+"rect": Rect2(490.8, 1554.5, 14.188465, 16.095413)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_a_n_1",
+"kind": &"building",
+"rect": Rect2(505.58847, 1554.5, 10.944865, 16.819588)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_a_n_2",
+"kind": &"building",
+"rect": Rect2(517.1333, 1554.5, 8.960088, 17.545744)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_a_n_3",
+"kind": &"building",
+"rect": Rect2(526.6934, 1554.5, 10.086115, 17.253633)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_a_n_4",
+"kind": &"building",
+"rect": Rect2(537.3795, 1554.5, 10.047307, 16.521036)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_a_n_5",
+"kind": &"building",
+"rect": Rect2(548.02686, 1554.5, 12.961441, 17.907967)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_a_n_6",
+"kind": &"building",
+"rect": Rect2(561.58826, 1554.5, 10.626348, 17.04231)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_a_n_7",
+"kind": &"building",
+"rect": Rect2(572.81464, 1554.5, 15.550558, 16.41499)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_a_n_8",
+"kind": &"building",
+"rect": Rect2(588.9652, 1554.5, 11.773096, 14.742226)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_a_n_9",
+"kind": &"building",
+"rect": Rect2(601.33826, 1554.5, 8.955944, 16.362194)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_a_n_10",
+"kind": &"building",
+"rect": Rect2(610.8942, 1554.5, 9.989033, 14.495136)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_a_n_11",
+"kind": &"building",
+"rect": Rect2(621.4833, 1554.5, 15.241552, 16.71512)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_a_n_12",
+"kind": &"building",
+"rect": Rect2(637.3248, 1554.5, 9.500855, 16.598885)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_a_n_13",
+"kind": &"building",
+"rect": Rect2(647.42566, 1554.5, 13.25156, 16.689138)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_a_n_14",
+"kind": &"building",
+"rect": Rect2(661.2772, 1554.5, 8.82566, 16.160175)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_a_n_15",
+"kind": &"building",
+"rect": Rect2(670.7029, 1554.5, 11.313768, 17.928617)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_a_n_16",
+"kind": &"building",
+"rect": Rect2(682.61664, 1554.5, 10.647712, 17.482738)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_a_n_17",
+"kind": &"building",
+"rect": Rect2(693.8644, 1554.5, 15.217026, 17.73283)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_a_n_18",
+"kind": &"building",
+"rect": Rect2(709.6814, 1554.5, 8.691708, 17.361982)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_a_n_19",
+"kind": &"building",
+"rect": Rect2(718.9731, 1554.5, 12.174671, 14.784534)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_a_n_20",
+"kind": &"building",
+"rect": Rect2(731.7478, 1554.5, 17.45222, 16.350391)
+}, {
+"facing": 0.0,
+"id": &"ol_q_a_s_0",
+"kind": &"building",
+"rect": Rect2(490.8, 1599.8254, 15.839632, 16.67458)
+}, {
+"facing": 0.0,
+"id": &"ol_q_a_s_1",
+"kind": &"building",
+"rect": Rect2(507.23962, 1601.8687, 8.408257, 14.631394)
+}, {
+"facing": 0.0,
+"id": &"ol_q_a_s_2",
+"kind": &"building",
+"rect": Rect2(516.24786, 1600.264, 15.230881, 16.235949)
+}, {
+"facing": 0.0,
+"id": &"ol_q_a_s_3",
+"kind": &"building",
+"rect": Rect2(532.0788, 1598.6608, 13.026136, 17.839283)
+}, {
+"facing": 0.0,
+"id": &"ol_q_a_s_4",
+"kind": &"building",
+"rect": Rect2(545.7049, 1599.9619, 12.132756, 16.538042)
+}, {
+"facing": 0.0,
+"id": &"ol_q_a_s_5",
+"kind": &"building",
+"rect": Rect2(558.4377, 1598.9885, 14.568104, 17.511486)
+}, {
+"facing": 0.0,
+"id": &"ol_q_a_s_6",
+"kind": &"building",
+"rect": Rect2(573.6058, 1598.9668, 10.619227, 17.533186)
+}, {
+"facing": 0.0,
+"id": &"ol_q_a_s_7",
+"kind": &"building",
+"rect": Rect2(584.825, 1601.807, 10.226372, 14.693049)
+}, {
+"facing": 0.0,
+"id": &"ol_q_a_s_8",
+"kind": &"building",
+"rect": Rect2(595.65137, 1599.6361, 12.779085, 16.863943)
+}, {
+"facing": 0.0,
+"id": &"ol_q_a_s_9",
+"kind": &"building",
+"rect": Rect2(609.03046, 1600.9429, 14.158695, 15.557151)
+}, {
+"facing": 0.0,
+"id": &"ol_q_a_s_10",
+"kind": &"building",
+"rect": Rect2(623.7891, 1601.6761, 15.505159, 14.823904)
+}, {
+"facing": 0.0,
+"id": &"ol_q_a_s_11",
+"kind": &"building",
+"rect": Rect2(639.8943, 1601.4125, 14.52407, 15.087507)
+}, {
+"facing": 0.0,
+"id": &"ol_q_a_s_12",
+"kind": &"building",
+"rect": Rect2(655.0184, 1601.9895, 12.428904, 14.510527)
+}, {
+"facing": 0.0,
+"id": &"ol_q_a_s_13",
+"kind": &"building",
+"rect": Rect2(668.0473, 1600.8406, 15.502081, 15.659363)
+}, {
+"facing": 0.0,
+"id": &"ol_q_a_s_14",
+"kind": &"building",
+"rect": Rect2(684.14935, 1601.1261, 11.777754, 15.373922)
+}, {
+"facing": 0.0,
+"id": &"ol_q_a_s_15",
+"kind": &"building",
+"rect": Rect2(696.5271, 1601.1235, 12.375469, 15.376522)
+}, {
+"facing": 0.0,
+"id": &"ol_q_a_s_16",
+"kind": &"building",
+"rect": Rect2(709.50256, 1601.6843, 11.652, 14.815706)
+}, {
+"facing": 0.0,
+"id": &"ol_q_a_s_17",
+"kind": &"building",
+"rect": Rect2(721.7546, 1599.9968, 13.401527, 16.503178)
+}, {
+"facing": 0.0,
+"id": &"ol_q_a_s_18",
+"kind": &"building",
+"rect": Rect2(735.7561, 1601.429, 13.443883, 15.071064)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_q_a_w_0",
+"kind": &"building",
+"rect": Rect2(490.5, 1574.3, 14.857827, 11.970158)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_q_a_w_1",
+"kind": &"building",
+"rect": Rect2(490.5, 1586.8701, 16.67014, 9.829842)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_q_a_e_0",
+"kind": &"building",
+"rect": Rect2(733.43463, 1574.3, 16.065386, 12.129674)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_q_a_e_1",
+"kind": &"building",
+"rect": Rect2(733.7307, 1587.0297, 15.769285, 9.670325)
+}, {
+"clutter": true,
+"facing": 0.0,
+"id": &"ol_q_a_c",
+"kind": &"yard",
+"rect": Rect2(510.5, 1575, 219, 21)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_b_n_0",
+"kind": &"building",
+"rect": Rect2(770.8, 1554.5, 11.940063, 17.46668)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_b_n_1",
+"kind": &"building",
+"rect": Rect2(783.3401, 1554.5, 14.454507, 14.529324)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_b_n_2",
+"kind": &"building",
+"rect": Rect2(798.3946, 1554.5, 16.358894, 14.474607)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_b_n_3",
+"kind": &"building",
+"rect": Rect2(815.35345, 1554.5, 12.640664, 17.203333)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_b_n_4",
+"kind": &"building",
+"rect": Rect2(828.5941, 1554.5, 14.184099, 16.363714)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_b_n_5",
+"kind": &"building",
+"rect": Rect2(843.37823, 1554.5, 14.497595, 14.798446)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_b_n_6",
+"kind": &"building",
+"rect": Rect2(858.4758, 1554.5, 12.420616, 14.98881)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_b_n_7",
+"kind": &"building",
+"rect": Rect2(871.49646, 1554.5, 10.582983, 17.513243)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_b_n_8",
+"kind": &"building",
+"rect": Rect2(882.67944, 1554.5, 12.682777, 16.975039)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_b_n_9",
+"kind": &"building",
+"rect": Rect2(895.9622, 1554.5, 9.262279, 17.085968)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_b_n_10",
+"kind": &"building",
+"rect": Rect2(905.82446, 1554.5, 16.001604, 16.2556)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_b_n_11",
+"kind": &"building",
+"rect": Rect2(922.4261, 1554.5, 16.210836, 17.636486)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_b_n_12",
+"kind": &"building",
+"rect": Rect2(939.23694, 1554.5, 8.831381, 16.807146)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_b_n_13",
+"kind": &"building",
+"rect": Rect2(948.6683, 1554.5, 12.560486, 17.502697)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_q_b_n_14",
+"kind": &"building",
+"rect": Rect2(961.8288, 1554.5, 16.37121, 14.78141)
+}, {
+"facing": 0.0,
+"id": &"ol_q_b_s_0",
+"kind": &"building",
+"rect": Rect2(770.8, 1601.6311, 14.301132, 14.868946)
+}, {
+"facing": 0.0,
+"id": &"ol_q_b_s_1",
+"kind": &"building",
+"rect": Rect2(785.7011, 1601.4856, 15.846197, 15.014417)
+}, {
+"facing": 0.0,
+"id": &"ol_q_b_s_2",
+"kind": &"building",
+"rect": Rect2(802.14734, 1599.0485, 11.24114, 17.45157)
+}, {
+"facing": 0.0,
+"id": &"ol_q_b_s_3",
+"kind": &"building",
+"rect": Rect2(813.98846, 1600.9741, 11.309448, 15.525832)
+}, {
+"facing": 0.0,
+"id": &"ol_q_b_s_4",
+"kind": &"building",
+"rect": Rect2(825.89795, 1599.4258, 11.549086, 17.074177)
+}, {
+"facing": 0.0,
+"id": &"ol_q_b_s_5",
+"kind": &"building",
+"rect": Rect2(838.047, 1600.69, 10.629353, 15.810045)
+}, {
+"facing": 0.0,
+"id": &"ol_q_b_s_6",
+"kind": &"building",
+"rect": Rect2(849.27637, 1599.7899, 12.2299385, 16.710026)
+}, {
+"facing": 0.0,
+"id": &"ol_q_b_s_7",
+"kind": &"building",
+"rect": Rect2(862.1063, 1602.01, 10.3565645, 14.490019)
+}, {
+"facing": 0.0,
+"id": &"ol_q_b_s_8",
+"kind": &"building",
+"rect": Rect2(873.06287, 1601.1489, 11.583172, 15.351093)
+}, {
+"facing": 0.0,
+"id": &"ol_q_b_s_9",
+"kind": &"building",
+"rect": Rect2(885.24603, 1598.8251, 10.86296, 17.674934)
+}, {
+"facing": 0.0,
+"id": &"ol_q_b_s_10",
+"kind": &"building",
+"rect": Rect2(896.709, 1600.0809, 11.795237, 16.419012)
+}, {
+"facing": 0.0,
+"id": &"ol_q_b_s_11",
+"kind": &"building",
+"rect": Rect2(909.10425, 1601.4614, 14.6539135, 15.038568)
+}, {
+"facing": 0.0,
+"id": &"ol_q_b_s_12",
+"kind": &"building",
+"rect": Rect2(924.35815, 1600.8604, 13.950756, 15.639632)
+}, {
+"facing": 0.0,
+"id": &"ol_q_b_s_13",
+"kind": &"building",
+"rect": Rect2(938.9089, 1602.0581, 15.754395, 14.441894)
+}, {
+"facing": 0.0,
+"id": &"ol_q_b_s_14",
+"kind": &"building",
+"rect": Rect2(955.2633, 1598.9182, 22.936703, 17.581814)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ol_q_b_w_0",
+"kind": &"building",
+"rect": Rect2(770.5, 1574.3, 16.698677, 22.4)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ol_q_b_e_0",
+"kind": &"building",
+"rect": Rect2(963.951, 1574.3, 14.549042, 22.4)
+}, {
+"clutter": true,
+"facing": 0.0,
+"id": &"ol_q_b_c",
+"kind": &"yard",
+"rect": Rect2(790.5, 1575, 168, 21)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_0",
+"kind": &"building",
+"rect": Rect2(245.3, 2457.5, 9.402907, 17.730474)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_1",
+"kind": &"building",
+"rect": Rect2(255.3029, 2457.5, 17.24858, 16.191713)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_2",
+"kind": &"building",
+"rect": Rect2(273.1515, 2457.5, 10.062016, 15.471946)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_3",
+"kind": &"building",
+"rect": Rect2(283.8135, 2457.5, 13.606004, 17.412035)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_4",
+"kind": &"building",
+"rect": Rect2(298.0195, 2457.5, 15.258089, 14.743478)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_5",
+"kind": &"building",
+"rect": Rect2(313.8776, 2457.5, 11.239777, 16.380175)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_6",
+"kind": &"building",
+"rect": Rect2(325.71738, 2457.5, 13.350432, 16.195572)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_7",
+"kind": &"building",
+"rect": Rect2(339.66782, 2457.5, 9.505262, 17.169546)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_8",
+"kind": &"building",
+"rect": Rect2(349.77307, 2457.5, 11.184684, 16.024054)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_9",
+"kind": &"building",
+"rect": Rect2(361.55777, 2457.5, 10.741234, 15.995407)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_10",
+"kind": &"building",
+"rect": Rect2(372.899, 2457.5, 9.884792, 14.804178)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_11",
+"kind": &"building",
+"rect": Rect2(383.3838, 2457.5, 10.478533, 17.089415)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_12",
+"kind": &"building",
+"rect": Rect2(394.4623, 2457.5, 15.86833, 17.81223)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_13",
+"kind": &"building",
+"rect": Rect2(410.93063, 2457.5, 13.066315, 15.062202)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_14",
+"kind": &"building",
+"rect": Rect2(424.59695, 2457.5, 12.505332, 16.771984)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_15",
+"kind": &"building",
+"rect": Rect2(437.7023, 2457.5, 14.644047, 15.878259)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_16",
+"kind": &"building",
+"rect": Rect2(452.94635, 2457.5, 15.542006, 16.616077)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_19",
+"kind": &"building",
+"rect": Rect2(502.36823, 2457.5, 16.009188, 15.6903105)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_20",
+"kind": &"building",
+"rect": Rect2(518.9774, 2457.5, 12.436869, 17.978987)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_21",
+"kind": &"building",
+"rect": Rect2(532.0143, 2457.5, 11.444436, 16.777308)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_22",
+"kind": &"building",
+"rect": Rect2(544.0587, 2457.5, 14.807546, 15.321358)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_23",
+"kind": &"building",
+"rect": Rect2(559.46625, 2457.5, 13.157654, 16.871313)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_24",
+"kind": &"building",
+"rect": Rect2(573.22394, 2457.5, 15.979269, 15.506808)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_25",
+"kind": &"building",
+"rect": Rect2(589.8032, 2457.5, 10.665071, 15.506147)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_26",
+"kind": &"building",
+"rect": Rect2(601.06824, 2457.5, 14.914448, 16.584934)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_27",
+"kind": &"building",
+"rect": Rect2(616.5827, 2457.5, 15.669828, 14.837797)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_28",
+"kind": &"building",
+"rect": Rect2(632.85254, 2457.5, 12.774074, 16.288546)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_29",
+"kind": &"building",
+"rect": Rect2(646.2266, 2457.5, 10.216748, 16.153816)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_30",
+"kind": &"building",
+"rect": Rect2(657.0434, 2457.5, 13.162806, 14.464456)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_31",
+"kind": &"building",
+"rect": Rect2(670.80615, 2457.5, 16.730833, 15.419346)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_32",
+"kind": &"building",
+"rect": Rect2(688.137, 2457.5, 12.404816, 15.48227)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_33",
+"kind": &"building",
+"rect": Rect2(701.14185, 2457.5, 15.750885, 17.418558)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_34",
+"kind": &"building",
+"rect": Rect2(717.49274, 2457.5, 11.793469, 16.32778)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_35",
+"kind": &"building",
+"rect": Rect2(729.88617, 2457.5, 16.828165, 14.579609)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_38",
+"kind": &"building",
+"rect": Rect2(771.3806, 2457.5, 16.935377, 17.074594)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_39",
+"kind": &"building",
+"rect": Rect2(788.916, 2457.5, 15.591536, 17.658253)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_40",
+"kind": &"building",
+"rect": Rect2(805.10754, 2457.5, 17.084305, 16.674978)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_41",
+"kind": &"building",
+"rect": Rect2(822.7919, 2457.5, 11.099322, 15.1299095)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_42",
+"kind": &"building",
+"rect": Rect2(834.49115, 2457.5, 9.905978, 16.348974)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_43",
+"kind": &"building",
+"rect": Rect2(844.99713, 2457.5, 16.315165, 16.89268)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_44",
+"kind": &"building",
+"rect": Rect2(861.9123, 2457.5, 16.230085, 15.409161)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_45",
+"kind": &"building",
+"rect": Rect2(878.7424, 2457.5, 13.383307, 16.590242)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_46",
+"kind": &"building",
+"rect": Rect2(892.7257, 2457.5, 15.593166, 14.995198)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_47",
+"kind": &"building",
+"rect": Rect2(908.9189, 2457.5, 13.330736, 16.299198)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_48",
+"kind": &"building",
+"rect": Rect2(922.8496, 2457.5, 16.534002, 17.521137)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_49",
+"kind": &"building",
+"rect": Rect2(939.9836, 2457.5, 11.229928, 17.065508)
+}, {
+"facing": 3.141592653589793,
+"id": &"ol_south_50",
+"kind": &"building",
+"rect": Rect2(951.81354, 2457.5, 25.886465, 17.122313)
+}])
+cameras = Array[Dictionary]([{
+"fov_deg": 62.0,
+"id": &"market_hall_entrance",
+"position": Vector3(770, 6, 1800),
+"target": Vector3(752, 1, 1775)
+}, {
+"fov_deg": 62.0,
+"id": &"market_pawn_shop",
+"position": Vector3(470, 6, 1964),
+"target": Vector3(500, 1, 1955)
+}, {
+"fov_deg": 62.0,
+"id": &"market_copper_street",
+"position": Vector3(640, 6, 1636),
+"target": Vector3(670, 1, 1627)
+}, {
+"fov_deg": 62.0,
+"id": &"market_bakery",
+"position": Vector3(850, 6, 2128),
+"target": Vector3(880, 1, 2119)
+}, {
+"fov_deg": 62.0,
+"id": &"market_laundry_alley",
+"position": Vector3(600, 6, 2292),
+"target": Vector3(630, 1, 2283)
+}, {
+"fov_deg": 62.0,
+"id": &"market_red_line_station",
+"position": Vector3(340, 6, 1800),
+"target": Vector3(370, 1, 1791)
+}])

@@ -146,7 +146,7 @@ func test_fit_speed_zoom_and_circle_clamp() -> void:
 
 
 func test_city_map_data_districts_and_layout() -> void:
-	var data: CityMapData = load("res://ui/map/data/city_map_data.tres") as CityMapData
+	var data: CityMapData = CityMapData.from_city()
 	assert_not_null(data)
 	for d: int in Constants.DISTRICT_COUNT:
 		assert_true(data.get_district_rects(d).size() > 0, "district %d has an area" % d)
@@ -156,7 +156,7 @@ func test_city_map_data_districts_and_layout() -> void:
 	assert_eq(data.district_at(Vector2(1500.0, 1450.0)), -1, "the river belongs to nobody")
 	assert_eq(data.district_at(Vector2(3000.0, 1000.0)), 6, "the east wing is the outskirts")
 	var layouts: Array[DistrictLayout] = data.load_layouts()
-	assert_eq(layouts.size(), 1)
+	assert_eq(layouts.size(), Constants.DISTRICT_COUNT, "street layouts of all districts")
 	assert_true(data.get_district_rects(0)[0].encloses(Rect2(layouts[0].bounds.position + Vector2(0.0, 20.0), layouts[0].bounds.size - Vector2(0.0, 20.0))), "the street layout sits inside the South Quarter area")
 
 
@@ -186,7 +186,7 @@ func test_district_names_fit_their_area() -> void:
 
 
 func test_district_label_goes_on_its_main_area() -> void:
-	var data: CityMapData = load("res://ui/map/data/city_map_data.tres") as CityMapData
+	var data: CityMapData = CityMapData.from_city()
 	for d: int in Constants.DISTRICT_COUNT:
 		var area: Rect2 = data.get_district_label_rect(d)
 		assert_eq(area, data.get_district_rects(d)[0], "district %d: its first area" % d)

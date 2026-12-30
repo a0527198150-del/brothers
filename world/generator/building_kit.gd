@@ -51,6 +51,10 @@ class Spec:
 	var has_water_tank: bool = false
 	var windowed_sides: bool = true
 	var random_value: float = 0.5
+	## City chunks only: the shop is open while the district's open share is above this (DistrictLook).
+	var shop_threshold: float = 0.5
+	## Sills, lintels and brackets on the front (off = fewer boxes, for plain modern buildings).
+	var has_trim: bool = true
 
 
 ## Picks a varied spec from [param rng] for a lot of [param width] x [param depth].
@@ -131,7 +135,7 @@ static func build(spec: Spec, node_name: String) -> Node3D:
 	if upper > 0:
 		mb.add_box(&"trim_stone", _at(Vector3(0.0, gf + 0.1, 0.06)), Vector3(w + 0.1, 0.22, 0.14))
 	# Sills and lintels on the front windows.
-	for f: int in upper:
+	for f: int in (upper if spec.has_trim else 0):
 		for k: int in cols:
 			var cx: float = -hw + (float(k) + 0.5) * cell_w
 			var ww: float = cell_w * spec.window_width
@@ -251,16 +255,21 @@ static func _shop_front(mb: WorldMeshBuilder, spec: Spec, root: Node3D) -> void:
 		var gx0: float = x0 + DOOR_WIDTH if door_left else x0
 		var gx1: float = x1 if door_left else x1 - DOOR_WIDTH
 		var glass_key: StringName = &"shop_glass_lit" if spec.shop_open else &"shutter"
+		var glass_color: Color = Color.WHITE
+		if WorldMeshBuilder.capture:
+			# Merged chunks: one shop material draws the window or the shutter, by the hour and the crime.
+			glass_key = &"shop_glass_lit"
+			glass_color = Color(spec.shop_threshold, fposmod(spec.random_value * 7.3 + float(u) * 0.37, 1.0), 0.0)
 		# Bulkhead under the display window, display glass, door.
 		mb.add_box(&"bulkhead", _at(Vector3((gx0 + gx1) * 0.5, SHOP_GLASS_BOTTOM * 0.5, 0.0)),
 				Vector3(gx1 - gx0, SHOP_GLASS_BOTTOM, 0.12))
 		mb.add_quad_auto(glass_key, Vector3(gx0, SHOP_GLASS_BOTTOM, -0.02), Vector3(gx1, SHOP_GLASS_BOTTOM, -0.02),
-				Vector3(gx1, SHOP_GLASS_TOP, -0.02), Vector3(gx0, SHOP_GLASS_TOP, -0.02), Vector3.BACK)
+				Vector3(gx1, SHOP_GLASS_TOP, -0.02), Vector3(gx0, SHOP_GLASS_TOP, -0.02), Vector3.BACK, glass_color)
 		mb.add_box(&"metal_dark", _at(Vector3((gx0 + gx1) * 0.5, SHOP_GLASS_TOP + 0.04, 0.0)),
 				Vector3(gx1 - gx0, 0.08, 0.1))
-		mb.add_quad_auto(&"shop_glass_lit" if spec.shop_open else &"door_wood",
+		mb.add_quad_auto(&"shop_glass_lit" if spec.shop_open or WorldMeshBuilder.capture else &"door_wood",
 				Vector3(dx0 + 0.08, 0.0, -0.03), Vector3(dx0 + DOOR_WIDTH - 0.08, 0.0, -0.03),
-				Vector3(dx0 + DOOR_WIDTH - 0.08, DOOR_HEIGHT, -0.03), Vector3(dx0 + 0.08, DOOR_HEIGHT, -0.03), Vector3.BACK)
+				Vector3(dx0 + DOOR_WIDTH - 0.08, DOOR_HEIGHT, -0.03), Vector3(dx0 + 0.08, DOOR_HEIGHT, -0.03), Vector3.BACK, glass_color)
 		mb.add_box(&"door_wood", _at(Vector3(dx0 + DOOR_WIDTH * 0.5, DOOR_HEIGHT + 0.06, 0.0)),
 				Vector3(DOOR_WIDTH, 0.12, 0.1))
 		# Wall between door top and the glass top line, above the door.

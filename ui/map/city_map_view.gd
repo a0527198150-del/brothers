@@ -24,6 +24,9 @@ const COMPASS_RADIUS: float = 20.0
 const REDRAW_INTERVAL_S: float = 0.2
 const KEY_PAN_PX: float = 60.0
 const DRAG_THRESHOLD_PX: float = 4.0
+const ROUTE_WIDTH_PX: float = 4.0
+## The way to the waypoint is worked out again after the player moved this far (m).
+const ROUTE_AGAIN_M: float = 40.0
 
 var painter: CityMapPainter = null
 var settings: MapSettings = null
@@ -40,6 +43,9 @@ var _dragging: bool = false
 var _drag_moved: float = 0.0
 var _redraw_left_s: float = 0.0
 var _registry: MapMarkers = null
+var _route: PackedVector3Array = PackedVector3Array()
+var _route_to: Vector3 = Vector3.INF
+var _route_from: Vector3 = Vector3.INF
 
 
 func _ready() -> void:
@@ -204,7 +210,8 @@ func _gui_input(event: InputEvent) -> void:
 func _draw() -> void:
 	if painter == null:
 		return
-	painter.draw_city(self, projection, true, false, false)
+	painter.draw_city(self, projection, true, false)
+	_draw_route()
 	_draw_markers()
 	painter.draw_names(self, projection)
 	_draw_player()
@@ -215,6 +222,25 @@ func _draw() -> void:
 		draw_line(c - Vector2(0.0, CROSS_PX), c + Vector2(0.0, CROSS_PX), MapIcons.OFF_WHITE, 2.0)
 	if has_focus():
 		draw_rect(Rect2(Vector2.ONE, size - Vector2(2.0, 2.0)), MapIcons.GOLD, false, 2.0)
+
+
+## The way from the player to the waypoint along the streets.
+func _draw_route() -> void:
+	if not MapMarkers.has_waypoint() or probe == null or not probe.has_world():
+		return
+	var w: Vector3 = MapMarkers.get_waypoint()
+	var p: Vector3 = probe.get_player_position()
+	if w != _route_to or p.distance_to(_route_from) > ROUTE_AGAIN_M:
+		_route_to = w
+		_route_from = p
+		_route = CityRoads.find_route(p, w)
+	if _route.size() < 2:
+		return
+	var points: PackedVector2Array = PackedVector2Array()
+	for q: Vector3 in _route:
+		points.append(projection.world_to_map(Vector2(q.x, q.z)))
+	points.append(projection.world_to_map(Vector2(w.x, w.z)))
+	draw_polyline(points, MapIcons.SIREN_BLUE.lightened(0.15), ROUTE_WIDTH_PX)
 
 
 func _draw_markers() -> void:

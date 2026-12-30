@@ -46,9 +46,12 @@ const NIGHT_AMBIENT: Color = Color(0.1, 0.12, 0.2)
 # Fog / haze: grey-blue by day, the colour of the city glow by night.
 const DAY_FOG: Color = Color(0.62, 0.67, 0.74)
 const NIGHT_FOG: Color = Color(0.05, 0.055, 0.07)
-const FOG_BASE_DENSITY: float = 0.0028
+## Haze on a clear and on a grey day; in rain, fog and storm the density follows TimeWeather.get_visibility_m().
+const FOG_BASE_DENSITY: float = 0.0013
+const FOG_CLOUDY_DENSITY: float = 0.0018
+## Nine tenths of the light are gone at the visibility distance.
+const FOG_VISIBILITY_K: float = 2.3
 const FOG_HEAVY_DENSITY: float = 0.03
-const FOG_RAIN_DENSITY: float = 0.006
 const MIST_HEIGHT_M: float = 1.6
 const MIST_DENSITY: float = 0.05
 const GLOW_DAY_INTENSITY: float = 0.3
@@ -60,8 +63,17 @@ const UPDATE_INTERVAL_S: float = 0.2
 const RAIN_AMOUNT: int = 2200
 const RAIN_BOX_HEIGHT: float = 14.0
 const CLOUD_NOISE_SIZE: int = 256
+## A closed sky takes this much of the colours of the rain sky; a storm darkens everything a little more.
+const CLOUDY_OVERCAST: float = 0.75
+const STORM_DARK: float = 0.35
+const STORM_RAIN_SPEED: float = 1.35
+const FLASH_FADE_PER_S: float = 3.2
+const FLASH_AMBIENT: float = 2.6
+const FLASH_SKY: Color = Color(0.72, 0.78, 0.95)
+const CAVE_AMBIENT: float = 0.3
+const CAVE_FOG: Color = Color(0.12, 0.075, 0.035)
 ## Road material keys that get the sky colour for their wet sheen.
-const ROAD_MATERIAL_KEYS: Array[StringName] = [&"asphalt", &"sidewalk", &"curb", &"ground", &"paint_white", &"paint_yellow"]
+const ROAD_MATERIAL_KEYS: Array[StringName] = [&"asphalt", &"sidewalk", &"curb", &"ground", &"paint_white", &"paint_yellow", &"ground_mix"]
 
 # HIGH (Forward+ only).
 const HIGH_SHADOW_DISTANCE_M: float = 140.0
@@ -92,9 +104,15 @@ var rain: CPUParticles3D
 var shadows_enabled: bool = true
 ## True when the HIGH-only effects are on (Forward+ really running).
 var high_features: bool = false
+## The water gets the sky's colour for its reflections (CityFrameRuntime sets it).
+var water: WaterSurface = null
+## 0..1: the camera is in the tunnel; 0..1: it is in the harbour or on the river, where fog is thick.
+var cave_factor: float = 0.0
+var harbor_fog: float = 0.0
+var _flash: float = 0.0
 var _sky_mat: ShaderMaterial
 var _timer: float = 0.0
-var _last_key: Vector3 = Vector3(-1.0, -1.0, -1.0)
+var _last_key: PackedFloat32Array = PackedFloat32Array()
 
 
 ## Number of real lamp lights a builder should give its LampLightPool for the renderer that runs.
@@ -108,7 +126,16 @@ func _ready() -> void:
 	update_now()
 
 
+## A flash of lightning ([param strength] 0..1).
+func flash(strength: float) -> void:
+	_flash = maxf(_flash, strength)
+
+
 func _process(delta: float) -> void:
+	if _flash > 0.0:
+		_flash = maxf(0.0, _flash - FLASH_FADE_PER_S * delta * (0.4 + _flash))
+		_last_key.clear()
+		_timer = 0.0
 	if rain.emitting:
 		var cam: Camera3D = get_viewport().get_camera_3d()
 		if cam != null:
@@ -158,7 +185,7 @@ func apply_high_features(enabled: bool) -> void:
 		var mat: ShaderMaterial = WorldMaterials.get_material(key) as ShaderMaterial
 		if mat != null:
 			mat.set_shader_parameter(&"streak_strength", HIGH_STREAK_STRENGTH if high_features else REGULAR_STREAK_STRENGTH)
-	_last_key = Vector3(-1.0, -1.0, -1.0)
+	_last_key.clear()
 
 
 func update_now() -> void:
@@ -171,20 +198,31 @@ func update_now() -> void:
 	if tw != null and tw.has_method(&"get_sun_elevation_degrees"):
 		var elev_value: float = tw.call(&"get_sun_elevation_degrees")
 		elevation = elev_value
-	var key: Vector3 = Vector3(snappedf(night, 0.01), snappedf(rain_amount, 0.02), snappedf(fog_amount + wet * 10.0, 0.02))
-	if key == _last_key and _last_key.x >= 0.0:
+	var cloud: float = _tw_float(&"cloud_amount")
+	var storm: float = _tw_float(&"storm_amount")
+	var key: PackedFloat32Array = PackedFloat32Array([snappedf(night, 0.01), snappedf(rain_amount, 0.02), snappedf(fog_amount, 0.02), snappedf(wet, 0.05),
+			snappedf(cloud, 0.02), snappedf(storm, 0.02), snappedf(cave_factor, 0.02), snappedf(harbor_fog, 0.02) * float(fog_amount > 0.0), _flash])
+	if key == _last_key:
 		_update_rain(rain_amount)
 		return
 	_last_key = key
+	# How closed the sky is: a grey day looks like rain without rain.
+	var overcast: float = maxf(rain_amount, cloud * CLOUDY_OVERCAST)
+	var dark: float = 1.0 - STORM_DARK * storm
 	var day_light: float = 1.0 - night
 	# Sky colours.
-	var top: Color = DAY_SKY_TOP.lerp(RAIN_SKY_TOP, rain_amount).lerp(NIGHT_SKY_TOP.lerp(NIGHT_RAIN_SKY_TOP, rain_amount), night)
-	var horizon: Color = DAY_SKY_HORIZON.lerp(RAIN_SKY_HORIZON, rain_amount).lerp(
-			NIGHT_SKY_HORIZON.lerp(NIGHT_RAIN_SKY_HORIZON, rain_amount), night)
-	var city_glow: Color = NIGHT_CITY_GLOW.lerp(NIGHT_RAIN_CITY_GLOW, maxf(rain_amount, fog_amount)) * night
-	var cloud_lit: Color = DAY_CLOUD_LIT.lerp(RAIN_CLOUD_LIT, rain_amount).lerp(NIGHT_CLOUD_LIT, night)
-	var cloud_dark: Color = DAY_CLOUD_DARK.lerp(RAIN_CLOUD_DARK, rain_amount).lerp(NIGHT_CLOUD_DARK, night)
-	var cover: float = lerpf(lerpf(DAY_CLOUD_COVER, NIGHT_CLOUD_COVER, night), RAIN_CLOUD_COVER, maxf(rain_amount, fog_amount))
+	var top: Color = (DAY_SKY_TOP.lerp(RAIN_SKY_TOP, overcast) * dark).lerp(NIGHT_SKY_TOP.lerp(NIGHT_RAIN_SKY_TOP, overcast), night)
+	var horizon: Color = (DAY_SKY_HORIZON.lerp(RAIN_SKY_HORIZON, overcast) * dark).lerp(
+			NIGHT_SKY_HORIZON.lerp(NIGHT_RAIN_SKY_HORIZON, overcast), night)
+	var city_glow: Color = NIGHT_CITY_GLOW.lerp(NIGHT_RAIN_CITY_GLOW, maxf(overcast, fog_amount)) * night
+	var cloud_lit: Color = (DAY_CLOUD_LIT.lerp(RAIN_CLOUD_LIT, overcast) * dark).lerp(NIGHT_CLOUD_LIT, night)
+	var cloud_dark: Color = (DAY_CLOUD_DARK.lerp(RAIN_CLOUD_DARK, overcast) * dark).lerp(NIGHT_CLOUD_DARK, night)
+	var cover: float = lerpf(lerpf(DAY_CLOUD_COVER, NIGHT_CLOUD_COVER, night), RAIN_CLOUD_COVER, maxf(maxf(rain_amount, fog_amount), cloud))
+	if _flash > 0.0:
+		top = top.lerp(FLASH_SKY, _flash * 0.6)
+		horizon = horizon.lerp(FLASH_SKY, _flash * 0.75)
+		cloud_lit = cloud_lit.lerp(FLASH_SKY, _flash)
+		cloud_dark = cloud_dark.lerp(FLASH_SKY, _flash * 0.7)
 	_sky_mat.set_shader_parameter(&"top_color", top)
 	_sky_mat.set_shader_parameter(&"horizon_color", horizon)
 	_sky_mat.set_shader_parameter(&"city_glow_color", city_glow)
@@ -192,23 +230,28 @@ func update_now() -> void:
 	_sky_mat.set_shader_parameter(&"cloud_lit_color", cloud_lit)
 	_sky_mat.set_shader_parameter(&"cloud_dark_color", cloud_dark)
 	_sky_mat.set_shader_parameter(&"cloud_cover", cover)
-	_sky_mat.set_shader_parameter(&"sun_amount", day_light * (1.0 - rain_amount))
-	_sky_mat.set_shader_parameter(&"moon_amount", night * (1.0 - rain_amount))
+	_sky_mat.set_shader_parameter(&"sun_amount", day_light * (1.0 - overcast))
+	_sky_mat.set_shader_parameter(&"moon_amount", night * (1.0 - overcast))
 	_sky_mat.set_shader_parameter(&"moon_color", MOON_DISC_COLOR)
 	_sky_mat.set_shader_parameter(&"sun_color", SUN_COLOR)
 	# Sun by day, moon by night (same light, smooth swap at dusk / dawn).
 	var sun_elev: float = maxf(elevation, 6.0) if night < 0.5 else MOON_ELEVATION_DEG
 	sun.rotation_degrees = Vector3(-sun_elev, SUN_YAW_DEG, 0.0)
 	sun.light_color = SUN_COLOR.lerp(MOON_COLOR, night)
-	sun.light_energy = lerpf(MOON_ENERGY, SUN_ENERGY * (1.0 - 0.55 * rain_amount), day_light)
+	sun.light_energy = lerpf(MOON_ENERGY, SUN_ENERGY * (1.0 - 0.55 * overcast) * dark, day_light) * (1.0 - cave_factor)
+	sun.visible = cave_factor < 0.98
 	_sky_mat.set_shader_parameter(&"light_dir", sun.transform.basis.z)
 	# Ambient light from the sky, lower at night.
-	environment.ambient_light_energy = lerpf(0.6, DAY_AMBIENT_ENERGY, day_light) * (1.0 - 0.2 * rain_amount)
+	environment.ambient_light_energy = lerpf(0.6, DAY_AMBIENT_ENERGY, day_light) * (1.0 - 0.2 * overcast) * dark
+	environment.ambient_light_energy = lerpf(environment.ambient_light_energy, CAVE_AMBIENT, cave_factor) + FLASH_AMBIENT * _flash * (1.0 - cave_factor)
 	environment.ambient_light_sky_contribution = lerpf(0.35, 1.0, day_light)
 	environment.ambient_light_color = NIGHT_AMBIENT.lerp(DAY_AMBIENT, day_light)
 	# Fog: light haze always, thicker in rain, heavy with the fog toggle; a low mist over wet streets at night.
-	var fog_col: Color = DAY_FOG.lerp(RAIN_SKY_HORIZON, rain_amount * 0.6).lerp(NIGHT_FOG + city_glow * 0.35, night)
-	environment.fog_density = FOG_BASE_DENSITY + FOG_RAIN_DENSITY * rain_amount + FOG_HEAVY_DENSITY * fog_amount
+	var fog_col: Color = (DAY_FOG.lerp(RAIN_SKY_HORIZON, overcast * 0.6) * dark).lerp(NIGHT_FOG + city_glow * 0.35, night)
+	if _flash > 0.0:
+		fog_col = fog_col.lerp(FLASH_SKY, _flash * 0.5)
+	fog_col = fog_col.lerp(CAVE_FOG, cave_factor)
+	environment.fog_density = _fog_density(cloud, maxf(maxf(rain_amount, fog_amount), storm))
 	environment.fog_light_color = fog_col
 	environment.fog_light_energy = 1.0
 	environment.fog_sky_affect = lerpf(0.3, 0.08, night) + 0.7 * fog_amount
@@ -224,13 +267,31 @@ func update_now() -> void:
 		var mat: ShaderMaterial = WorldMaterials.get_material(road_key) as ShaderMaterial
 		if mat != null:
 			mat.set_shader_parameter(&"sky_reflect_color", horizon + city_glow)
+	if water != null and is_instance_valid(water):
+		water.set_sky_color(horizon + city_glow)
 	_update_rain(rain_amount)
 
 
+## Fog density for the weather now ([param weight] = how much rain, fog or storm there is).
+func _fog_density(cloud: float, weight: float) -> float:
+	var haze: float = lerpf(FOG_BASE_DENSITY, FOG_CLOUDY_DENSITY, cloud)
+	var tw: Node = get_node_or_null(^"/root/TimeWeather")
+	if tw == null or weight <= 0.0:
+		return haze
+	var far: float = lerpf(float(tw.call(&"get_visibility_m", false)), float(tw.call(&"get_visibility_m", true)), harbor_fog)
+	return lerpf(haze, FOG_VISIBILITY_K / maxf(far, 20.0), weight)
+
+
 func _update_rain(rain_amount: float) -> void:
-	var on: bool = rain_amount > 0.05
+	var on: bool = rain_amount > 0.05 and cave_factor < 0.5
 	if rain.emitting != on:
 		rain.emitting = on
+	if not on:
+		return
+	# In a storm the rain is driven sideways by the wind from the sea.
+	var storm: float = _tw_float(&"storm_amount")
+	rain.direction = Vector3(0.08 + 0.55 * storm, -1.0, 0.03 + 0.1 * storm)
+	rain.speed_scale = lerpf(1.0, STORM_RAIN_SPEED, storm)
 
 
 func _build() -> void:

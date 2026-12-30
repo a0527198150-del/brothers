@@ -42,7 +42,17 @@ uniform float streak_strength = 2.4;
 // Colour of the sky near the horizon (set by WorldEnvironmentRig) for the grazing-angle sheen.
 uniform vec3 sky_reflect_color : source_color = vec3(0.42, 0.47, 0.55);
 
+// Palette mode (merged city chunks, MaterialPalette): one material for every ground kind. COLOR.r = kind / 255,
+// COLOR.g = brightness, and the pattern coordinates are the world x / z (no UV in the mesh).
+// pal_a = colour 1 + puddles, pal_b = colour 2 + dry roughness, pal_c = slab size, paint, street details, pattern.
+// Patterns: 0 none, 1 cobbles, 2 crop rows, 3 grass, 4 gravel, 5 planks.
+uniform float use_palette = 0.0;
+uniform vec4 pal_a[24] : source_color;
+uniform vec4 pal_b[24] : source_color;
+uniform vec4 pal_c[24];
+
 varying vec3 world_pos;
+varying flat int ground_kind;
 
 float hash12(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -52,19 +62,65 @@ float hash12(vec2 p) {
 
 void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	ground_kind = int(COLOR.r * 255.0 + 0.5);
 }
 
 void fragment() {
 	vec2 m = UV;
+	vec3 color_1 = base_color;
+	vec3 color_2 = base_color_2;
+	float puddles = puddle_amount;
+	float slab = slab_size;
+	float dry_r = dry_roughness;
+	float paint_on = paint;
+	float details = street_details;
+	int pattern = 0;
+	float tint = 1.0;
+	if (use_palette > 0.5) {
+		m = world_pos.xz;
+		color_1 = pal_a[ground_kind].rgb;
+		puddles = pal_a[ground_kind].a;
+		color_2 = pal_b[ground_kind].rgb;
+		dry_r = pal_b[ground_kind].a;
+		slab = pal_c[ground_kind].x;
+		paint_on = pal_c[ground_kind].y;
+		details = pal_c[ground_kind].z;
+		pattern = int(pal_c[ground_kind].w + 0.5);
+		tint = COLOR.g * 2.0;
+	}
 	float n = texture(noise_tex, m * noise_scale).r;
 	float n2 = texture(noise_tex, m * noise_scale * 6.1 + vec2(0.37, 0.71)).r;
 	float n3 = texture(noise_tex, m * noise_scale * 23.0 + vec2(0.13, 0.29)).r;
-	vec3 col = mix(base_color, base_color_2, clamp(n * 0.65 + n2 * 0.55 - 0.1, 0.0, 1.0));
+	vec3 col = mix(color_1, color_2, clamp(n * 0.65 + n2 * 0.55 - 0.1, 0.0, 1.0)) * tint;
 	// Fine aggregate grain and a few darker oil / patch stains.
 	col *= 0.9 + 0.2 * n3;
 	col *= 1.0 - 0.22 * smoothstep(0.62, 0.8, n2 * 0.6 + n * 0.5);
-	if (slab_size > 0.0) {
-		vec2 s = m / slab_size;
+	if (pattern == 1) {
+		// Cobbles: offset rows of small stones, darker joints, a different shade per stone.
+		vec2 cs = vec2(0.24, 0.16);
+		float crow = floor(m.y / cs.y);
+		vec2 cb = vec2(m.x / cs.x + mod(crow, 2.0) * 0.5, m.y / cs.y);
+		vec2 cf = fract(cb) - 0.5;
+		float cfade = 1.0 - clamp(max(fwidth(cb.x), fwidth(cb.y)) * 1.3, 0.0, 1.0);
+		float joint = smoothstep(0.3, 0.5, max(abs(cf.x), abs(cf.y)));
+		col *= mix(1.0, (0.78 + 0.44 * hash12(floor(cb))) * (1.0 - 0.55 * joint), cfade);
+	} else if (pattern == 2) {
+		// Crop rows along x: ears catch the light, dark earth between the rows.
+		float rows = 0.5 + 0.5 * sin(m.y * 8.4 + (n2 - 0.5) * 3.0);
+		float rfade = 1.0 - clamp(fwidth(m.y) * 2.4, 0.0, 1.0);
+		col *= mix(0.86, 0.55 + 0.6 * rows, rfade) * (0.85 + 0.3 * n);
+	} else if (pattern == 3) {
+		float blades = texture(noise_tex, m * 0.9).r;
+		col = mix(color_1, color_2, smoothstep(0.3, 0.7, n)) * tint * (0.72 + 0.5 * blades) * (0.9 + 0.2 * n3);
+	} else if (pattern == 4) {
+		col *= 0.7 + 0.6 * texture(noise_tex, m * 1.7).r;
+	} else if (pattern == 5) {
+		vec2 pl = vec2(m.x / 0.22, m.y / 3.0);
+		float pf = 1.0 - clamp(fwidth(pl.x) * 1.5, 0.0, 1.0);
+		col *= mix(1.0, (0.8 + 0.35 * hash12(floor(pl))) * (1.0 - 0.6 * smoothstep(0.42, 0.5, abs(fract(pl.x) - 0.5))), pf);
+	}
+	if (slab > 0.0) {
+		vec2 s = m / slab;
 		vec2 g = fract(s);
 		vec2 fw = fwidth(s);
 		float jx = 1.0 - smoothstep(0.0, 0.015 + fw.x, min(g.x, 1.0 - g.x));
@@ -74,7 +130,7 @@ void fragment() {
 		col *= 0.92 + 0.16 * fract(sin(dot(floor(s), vec2(12.9898, 78.233))) * 43758.5453);
 	}
 	float metal = 0.0;
-	if (street_details > 0.5) {
+	if (details > 0.5) {
 		vec2 fwm = fwidth(m);
 		float aa = max(fwm.x, fwm.y);
 		// Patched repairs: rectangles of fresher (darker) or older (greyer) asphalt with a dark seam.
@@ -108,10 +164,10 @@ void fragment() {
 			metal = disc;
 		}
 	}
-	if (slab_size > 0.0) {
+	if (slab > 0.0) {
 		// A few cracked or stained slabs.
-		vec2 sid = floor(m / slab_size);
-		vec2 sg = fract(m / slab_size);
+		vec2 sid = floor(m / slab);
+		vec2 sg = fract(m / slab);
 		float sh = hash12(sid + 77.0);
 		if (sh < 0.08) {
 			float line = sh < 0.04 ? abs(sg.x - sg.y) : abs(sg.x + sg.y - 1.0);
@@ -121,13 +177,13 @@ void fragment() {
 		}
 	}
 	// Worn paint: some speckle shows the asphalt through.
-	if (paint > 0.5) {
+	if (paint_on > 0.5) {
 		col *= 0.75 + 0.25 * smoothstep(0.25, 0.6, n2);
 	}
 	float wet = clamp(wetness, 0.0, 1.0);
 	// Puddles: soft, irregular edges (broken up by fine noise), only once the ground is really wet.
 	float p = texture(puddle_tex, m * puddle_scale).r + (n3 - 0.5) * 0.08;
-	float puddle = smoothstep(0.64, 0.74, p + (1.0 - wet) * 0.5) * puddle_amount * smoothstep(0.3, 0.9, wet);
+	float puddle = smoothstep(0.64, 0.74, p + (1.0 - wet) * 0.5) * puddles * smoothstep(0.3, 0.9, wet);
 	col *= mix(1.0, wet_darken, wet);
 	col = mix(col, col * 0.85, puddle);
 	ALBEDO = col;
@@ -173,7 +229,7 @@ void fragment() {
 		emit += fake * night_factor;
 	}
 	EMISSION = emit;
-	float r = mix(mix(dry_roughness, 0.55, metal), wet_roughness, wet);
+	float r = mix(mix(dry_r, 0.55, metal), wet_roughness, wet);
 	ROUGHNESS = mix(r, 0.05, puddle);
 	SPECULAR = mix(0.4, 0.7, wet);
 }

@@ -379,7 +379,7 @@ func test_minimap_follows_the_officer_and_zooms_out_with_speed() -> void:
 
 func test_map_zoom_stops_at_the_whole_city() -> void:
 	var settings: MapSettings = load("res://ui/map/data/map_settings.tres") as MapSettings
-	var data: CityMapData = load("res://ui/map/data/city_map_data.tres") as CityMapData
+	var data: CityMapData = CityMapData.from_city()
 	var view: CityMapView = CityMapView.new()
 	add_child(view)
 	view.size = MAP_VIEW_SIZE
@@ -419,10 +419,11 @@ func test_camera_markers_only_where_the_map_knows_the_point() -> void:
 	assert_near((moved.get("position", Vector3.ZERO) as Vector3).distance_to(registered), 0.0, EPSILON,
 		"marker moves to the registered pose")
 	CameraSystem.clear_point_transform(south_camera)
-	# Old Market (open, streets not built): catalog placeholders outside its area get no marker.
+	# Old Market (open, no chunk loaded): its cameras come from its own street layout.
 	for camera_id: StringName in CameraSystem.get_district_point_ids(OLD_MARKET):
 		var marker: StringName = StringName(CityMap.CAMERA_PREFIX + String(camera_id))
-		var catalog_at: Vector3 = CameraSystem.get_point_position(camera_id)
-		var inside: bool = data.district_at(Vector2(catalog_at.x, catalog_at.z)) == OLD_MARKET
-		assert_eq(MapMarkers.shared().has(marker), inside, "old market camera %s marked only inside its area" % camera_id)
+		if not assert_true(MapMarkers.shared().has(marker), "old market camera %s marked" % camera_id):
+			continue
+		var market_at: Vector3 = MapMarkers.shared().get_entry(marker)["position"] as Vector3
+		assert_eq(data.district_at(Vector2(market_at.x, market_at.z)), OLD_MARKET, "camera %s inside its area" % camera_id)
 	await _free_all([city_map, world])

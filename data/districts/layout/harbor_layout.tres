@@ -1,0 +1,2586 @@
+[gd_resource type="Resource" script_class="DistrictLayout" format=3]
+
+[ext_resource type="Script" path="res://data/districts/layout/district_layout.gd" id="1_xdkk2"]
+
+[resource]
+script = ExtResource("1_xdkk2")
+district_id = &"harbor"
+district_index = 3
+style = &"harbor_sheds"
+seed = 5301
+chunks = Array[Vector2i]([Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1), Vector2i(0, 2), Vector2i(1, 2)])
+bounds = Rect2(0, 90, 1000, 1290)
+sidewalk_width = 3.5
+ground = &"asphalt_old"
+streets = Array[Dictionary]([{
+"axis": 0,
+"coord": 270.0,
+"from": 230.0,
+"half_road": 7.0,
+"id": &"harbor_street_270",
+"name_key": "CITY_ST_LIGHTHOUSE",
+"surface": "asphalt_old",
+"to": 1000.0
+}, {
+"axis": 0,
+"coord": 530.0,
+"from": 230.0,
+"half_road": 7.0,
+"id": &"harbor_street_530",
+"name_key": "CITY_ST_FISHERMEN",
+"surface": "asphalt_old",
+"to": 1000.0
+}, {
+"axis": 0,
+"coord": 790.0,
+"from": 230.0,
+"half_road": 7.0,
+"id": &"harbor_street_790",
+"name_key": "CITY_ST_ANCHOR",
+"surface": "asphalt_old",
+"to": 1000.0
+}, {
+"axis": 0,
+"coord": 1050.0,
+"from": 230.0,
+"half_road": 7.0,
+"id": &"harbor_street_1050",
+"name_key": "CITY_ST_HARBOR",
+"surface": "asphalt_old",
+"to": 1000.0
+}, {
+"axis": 0,
+"coord": 1310.0,
+"from": 230.0,
+"half_road": 7.0,
+"id": &"harbor_street_1310",
+"name_key": "CITY_ST_CONTAINERS",
+"surface": "asphalt_old",
+"to": 1000.0
+}, {
+"axis": 1,
+"coord": 620.0,
+"from": 90.0,
+"half_road": 7.0,
+"id": &"harbor_ropes",
+"name_key": "CITY_ST_ROPES",
+"surface": "asphalt_old",
+"to": 1050.0
+}, {
+"axis": 1,
+"coord": 880.0,
+"from": 270.0,
+"half_road": 7.0,
+"id": &"harbor_customs_street",
+"name_key": "CITY_ST_CUSTOMS",
+"surface": "asphalt_old",
+"to": 1310.0
+}])
+lots = Array[Dictionary]([{
+"aisle": 9.0,
+"density": 0.8,
+"facing": 0.0,
+"high": 4,
+"id": &"harbor_container_yard",
+"kind": &"containers",
+"rect": Rect2(252, 1066, 250, 226)
+}, {
+"facing": 0.0,
+"id": &"harbor_rail_yard",
+"kind": &"gravel",
+"rect": Rect2(515, 1064, 70, 200)
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_0_n_0",
+"kind": &"building",
+"rect": Rect2(245.3, 280.5, 57.469223, 37.48135)
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_0_n_1",
+"kind": &"building",
+"rect": Rect2(303.36923, 280.5, 55.80282, 40.674194)
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_0_n_2",
+"kind": &"building",
+"rect": Rect2(359.77203, 280.5, 48.305756, 41.962082)
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_0_n_3",
+"kind": &"building",
+"rect": Rect2(408.6778, 280.5, 53.786476, 40.25082)
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_0_n_4",
+"kind": &"building",
+"rect": Rect2(463.06427, 280.5, 42.71773, 45.24627)
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_0_n_5",
+"kind": &"building",
+"rect": Rect2(506.382, 280.5, 43.43885, 40.13066)
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_0_n_6",
+"kind": &"building",
+"rect": Rect2(550.42084, 280.5, 58.779156, 43.79029)
+}, {
+"facing": 0.0,
+"id": &"ha_w_0_s_0",
+"kind": &"building",
+"rect": Rect2(245.3, 481.29636, 34.373444, 38.203648)
+}, {
+"facing": 0.0,
+"id": &"ha_w_0_s_1",
+"kind": &"building",
+"rect": Rect2(280.27344, 478.9926, 40.996788, 40.5074)
+}, {
+"facing": 0.0,
+"id": &"ha_w_0_s_2",
+"kind": &"building",
+"rect": Rect2(321.87024, 479.5015, 45.314865, 39.998512)
+}, {
+"facing": 0.0,
+"id": &"ha_w_0_s_3",
+"kind": &"building",
+"rect": Rect2(367.7851, 475.78085, 59.114243, 43.719154)
+}, {
+"facing": 0.0,
+"id": &"ha_w_0_s_4",
+"kind": &"building",
+"rect": Rect2(427.49933, 479.44675, 34.15262, 40.053257)
+}, {
+"facing": 0.0,
+"id": &"ha_w_0_s_5",
+"kind": &"building",
+"rect": Rect2(462.25195, 473.5672, 46.759434, 45.932785)
+}, {
+"facing": 0.0,
+"id": &"ha_w_0_s_6",
+"kind": &"building",
+"rect": Rect2(509.6114, 482.43423, 51.62412, 37.065773)
+}, {
+"facing": 0.0,
+"id": &"ha_w_0_s_7",
+"kind": &"building",
+"rect": Rect2(561.8355, 478.6808, 47.364502, 40.819214)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_w_0_w_0",
+"kind": &"building",
+"rect": Rect2(245, 328.3, 44.22772, 42.84325)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_w_0_w_1",
+"kind": &"building",
+"rect": Rect2(245, 371.74326, 38.9549, 41.93203)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_w_0_w_2",
+"kind": &"building",
+"rect": Rect2(245, 414.27527, 45.836308, 57.424725)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_w_0_e_0",
+"kind": &"building",
+"rect": Rect2(565.56885, 328.3, 43.93115, 48.890305)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_w_0_e_1",
+"kind": &"building",
+"rect": Rect2(566.76984, 377.7903, 42.730164, 58.974586)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_w_0_e_2",
+"kind": &"building",
+"rect": Rect2(566.96564, 437.3649, 42.53435, 34.335114)
+}, {
+"facing": 0.0,
+"id": &"ha_w_0_c",
+"kind": &"parking",
+"rect": Rect2(293, 329, 268.5, 142)
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_0",
+"kind": &"building",
+"rect": Rect2(245.3, 540.5, 16.99618, 17.98877),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_1",
+"kind": &"building",
+"rect": Rect2(262.89618, 540.5, 15.542271, 19.039196),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_2",
+"kind": &"building",
+"rect": Rect2(279.03845, 540.5, 18.636835, 19.475294),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_3",
+"kind": &"building",
+"rect": Rect2(298.2753, 540.5, 15.688295, 17.195404),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_4",
+"kind": &"building",
+"rect": Rect2(314.56357, 540.5, 14.245361, 17.862803),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_5",
+"kind": &"building",
+"rect": Rect2(329.40894, 540.5, 11.251497, 17.278694),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_6",
+"kind": &"building",
+"rect": Rect2(341.26044, 540.5, 13.842518, 18.104187),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_7",
+"kind": &"building",
+"rect": Rect2(355.70297, 540.5, 11.000066, 19.740297),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_8",
+"kind": &"building",
+"rect": Rect2(367.30304, 540.5, 18.823122, 19.818598),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_9",
+"kind": &"building",
+"rect": Rect2(386.72614, 540.5, 15.91287, 17.11077),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_10",
+"kind": &"building",
+"rect": Rect2(403.239, 540.5, 16.45127, 17.781687),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_11",
+"kind": &"building",
+"rect": Rect2(420.29028, 540.5, 12.984124, 19.318403),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_12",
+"kind": &"building",
+"rect": Rect2(433.87442, 540.5, 17.549782, 17.074352),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_13",
+"kind": &"building",
+"rect": Rect2(452.0242, 540.5, 17.624617, 19.96788),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_14",
+"kind": &"building",
+"rect": Rect2(470.2488, 540.5, 19.29444, 16.397686),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_15",
+"kind": &"building",
+"rect": Rect2(490.14325, 540.5, 11.730857, 16.56251),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_16",
+"kind": &"building",
+"rect": Rect2(502.47412, 540.5, 12.519262, 18.896387),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_17",
+"kind": &"building",
+"rect": Rect2(515.5934, 540.5, 11.577093, 18.3144),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_18",
+"kind": &"building",
+"rect": Rect2(527.77045, 540.5, 11.273353, 17.084902),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_19",
+"kind": &"building",
+"rect": Rect2(539.6438, 540.5, 15.134125, 16.950779),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_20",
+"kind": &"building",
+"rect": Rect2(555.3779, 540.5, 16.753954, 16.523237),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_21",
+"kind": &"building",
+"rect": Rect2(572.7319, 540.5, 18.833788, 18.01399),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_1_n_22",
+"kind": &"building",
+"rect": Rect2(592.1657, 540.5, 17.034313, 17.107845),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_0",
+"kind": &"building",
+"rect": Rect2(245.3, 759.6551, 17.235582, 19.84491),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_1",
+"kind": &"building",
+"rect": Rect2(263.1356, 761.17914, 12.193827, 18.320848),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_2",
+"kind": &"building",
+"rect": Rect2(275.9294, 760.2487, 11.162324, 19.251312),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_3",
+"kind": &"building",
+"rect": Rect2(287.69174, 759.94946, 18.483932, 19.550549),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_4",
+"kind": &"building",
+"rect": Rect2(306.77567, 763.38165, 11.798495, 16.118351),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_5",
+"kind": &"building",
+"rect": Rect2(319.17416, 762.48035, 16.449123, 17.019638),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_6",
+"kind": &"building",
+"rect": Rect2(336.2233, 760.6596, 19.134844, 18.840406),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_7",
+"kind": &"building",
+"rect": Rect2(355.95813, 761.097, 13.828815, 18.403017),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_8",
+"kind": &"building",
+"rect": Rect2(370.38693, 760.5578, 13.752094, 18.9422),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_9",
+"kind": &"building",
+"rect": Rect2(384.73904, 760.88153, 19.187265, 18.61845),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_10",
+"kind": &"building",
+"rect": Rect2(404.5263, 761.23785, 14.561293, 18.26213),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_11",
+"kind": &"building",
+"rect": Rect2(419.6876, 761.50104, 18.436907, 17.998976),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_12",
+"kind": &"building",
+"rect": Rect2(438.72452, 763.45667, 18.75183, 16.043316),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_13",
+"kind": &"building",
+"rect": Rect2(458.07632, 760.5178, 14.925516, 18.982203),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_14",
+"kind": &"building",
+"rect": Rect2(473.60187, 762.4707, 16.282427, 17.029299),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_15",
+"kind": &"building",
+"rect": Rect2(490.48428, 762.4723, 14.936499, 17.027733),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_16",
+"kind": &"building",
+"rect": Rect2(506.02078, 760.9603, 17.089098, 18.539686),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_17",
+"kind": &"building",
+"rect": Rect2(523.7099, 760.2969, 12.376435, 19.203144),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_18",
+"kind": &"building",
+"rect": Rect2(536.68634, 760.6213, 12.284538, 18.878744),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_19",
+"kind": &"building",
+"rect": Rect2(549.57086, 761.8551, 16.710917, 17.644901),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_20",
+"kind": &"building",
+"rect": Rect2(566.8818, 762.26556, 11.365971, 17.234426),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_21",
+"kind": &"building",
+"rect": Rect2(578.8477, 763.0806, 13.221282, 16.419357),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_s_22",
+"kind": &"building",
+"rect": Rect2(592.669, 760.785, 16.530977, 18.715044),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_w_1_w_0",
+"kind": &"building",
+"rect": Rect2(245, 562.3, 19.252642, 13.589261),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_w_1_w_1",
+"kind": &"building",
+"rect": Rect2(245, 576.48926, 16.737894, 10.588293),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_w_1_w_2",
+"kind": &"building",
+"rect": Rect2(245, 587.67755, 17.964014, 16.267237),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_w_1_w_3",
+"kind": &"building",
+"rect": Rect2(245, 604.5448, 17.166618, 13.558906),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_w_1_w_4",
+"kind": &"building",
+"rect": Rect2(245, 618.7037, 19.995699, 11.161421),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_w_1_w_5",
+"kind": &"building",
+"rect": Rect2(245, 630.46515, 19.786991, 14.275595),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_w_1_w_6",
+"kind": &"building",
+"rect": Rect2(245, 645.3407, 16.39931, 19.014284),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_w_1_w_7",
+"kind": &"building",
+"rect": Rect2(245, 664.955, 18.203173, 16.152222),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_w_1_w_8",
+"kind": &"building",
+"rect": Rect2(245, 681.7072, 16.274323, 16.830372),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_w_1_w_9",
+"kind": &"building",
+"rect": Rect2(245, 699.1376, 19.555315, 18.83722),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_w_1_w_10",
+"kind": &"building",
+"rect": Rect2(245, 718.5748, 17.262606, 17.495546),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_w_1_w_11",
+"kind": &"building",
+"rect": Rect2(245, 736.67035, 19.109913, 21.02964),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_w_1_e_0",
+"kind": &"building",
+"rect": Rect2(590.32886, 562.3, 19.171164, 14.671864),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_w_1_e_1",
+"kind": &"building",
+"rect": Rect2(591.664, 577.57184, 17.836016, 19.21347),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_w_1_e_2",
+"kind": &"building",
+"rect": Rect2(591.03906, 597.3853, 18.460932, 15.171805),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_w_1_e_3",
+"kind": &"building",
+"rect": Rect2(592.81934, 613.15717, 16.68067, 19.035395),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_w_1_e_4",
+"kind": &"building",
+"rect": Rect2(592.1116, 632.79254, 17.388412, 18.934217),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_w_1_e_5",
+"kind": &"building",
+"rect": Rect2(591.6293, 652.3268, 17.870712, 13.513167),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_w_1_e_6",
+"kind": &"building",
+"rect": Rect2(593.4184, 666.43994, 16.081629, 11.893811),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_w_1_e_7",
+"kind": &"building",
+"rect": Rect2(592.2657, 678.9337, 17.234283, 10.420141),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_w_1_e_8",
+"kind": &"building",
+"rect": Rect2(592.0415, 689.95386, 17.458487, 11.314361),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_w_1_e_9",
+"kind": &"building",
+"rect": Rect2(591.59937, 701.8682, 17.900616, 11.629528),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_w_1_e_10",
+"kind": &"building",
+"rect": Rect2(593.3644, 714.0978, 16.135628, 16.848516),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_w_1_e_11",
+"kind": &"building",
+"rect": Rect2(591.57104, 731.54626, 17.928959, 11.438059),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_w_1_e_12",
+"kind": &"building",
+"rect": Rect2(591.8122, 743.58435, 17.687817, 14.11566),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_w_1_c",
+"kind": &"yard",
+"rect": Rect2(267, 563, 320.5, 194)
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_2_n_0",
+"kind": &"building",
+"rect": Rect2(245.3, 800.5, 52.304863, 39.985966)
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_2_n_1",
+"kind": &"building",
+"rect": Rect2(298.20486, 800.5, 52.096786, 38.780846)
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_2_n_2",
+"kind": &"building",
+"rect": Rect2(350.90164, 800.5, 58.95447, 42.410786)
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_2_n_3",
+"kind": &"building",
+"rect": Rect2(410.45612, 800.5, 36.780186, 42.4181)
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_2_n_4",
+"kind": &"building",
+"rect": Rect2(447.8363, 800.5, 38.766594, 37.596558)
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_2_n_5",
+"kind": &"building",
+"rect": Rect2(487.20288, 800.5, 49.050125, 44.04358)
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_w_2_n_6",
+"kind": &"building",
+"rect": Rect2(536.853, 800.5, 72.346985, 41.446556)
+}, {
+"facing": 0.0,
+"id": &"ha_w_2_s_0",
+"kind": &"building",
+"rect": Rect2(245.3, 995.9892, 55.089207, 43.51078)
+}, {
+"facing": 0.0,
+"id": &"ha_w_2_s_1",
+"kind": &"building",
+"rect": Rect2(300.9892, 1002.2584, 58.439987, 37.241604)
+}, {
+"facing": 0.0,
+"id": &"ha_w_2_s_2",
+"kind": &"building",
+"rect": Rect2(360.0292, 997.14294, 47.5475, 42.35706)
+}, {
+"facing": 0.0,
+"id": &"ha_w_2_s_3",
+"kind": &"building",
+"rect": Rect2(408.1767, 1001.99457, 33.452908, 37.505424)
+}, {
+"facing": 0.0,
+"id": &"ha_w_2_s_4",
+"kind": &"building",
+"rect": Rect2(442.22958, 1002.0316, 54.571045, 37.468357)
+}, {
+"facing": 0.0,
+"id": &"ha_w_2_s_5",
+"kind": &"building",
+"rect": Rect2(497.40063, 995.92395, 47.536045, 43.57607)
+}, {
+"facing": 0.0,
+"id": &"ha_w_2_s_6",
+"kind": &"building",
+"rect": Rect2(545.5367, 1000.51086, 63.66332, 38.989147)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_w_2_w_0",
+"kind": &"building",
+"rect": Rect2(245, 848.3, 38.51737, 37.040123)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_w_2_w_1",
+"kind": &"building",
+"rect": Rect2(245, 885.9401, 36.873726, 60.94936)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_w_2_w_2",
+"kind": &"building",
+"rect": Rect2(245, 947.4895, 41.743557, 44.21052)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_w_2_e_0",
+"kind": &"building",
+"rect": Rect2(566.42236, 848.3, 43.077637, 54.59635)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_w_2_e_1",
+"kind": &"building",
+"rect": Rect2(568.32324, 903.49634, 41.17673, 37.570026)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_w_2_e_2",
+"kind": &"building",
+"rect": Rect2(570.61237, 941.6664, 38.887653, 50.033627)
+}, {
+"facing": 0.0,
+"id": &"ha_w_2_c",
+"kind": &"parking",
+"rect": Rect2(293, 849, 268.5, 142)
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_270_n_0",
+"kind": &"building",
+"rect": Rect2(630.8, 280.5, 17.187088, 17.270237),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_270_n_1",
+"kind": &"building",
+"rect": Rect2(648.5871, 280.5, 11.998332, 16.947603),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_270_n_2",
+"kind": &"building",
+"rect": Rect2(661.1854, 280.5, 16.363829, 16.63327),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_270_n_3",
+"kind": &"building",
+"rect": Rect2(678.14923, 280.5, 11.755023, 19.125265),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_270_n_4",
+"kind": &"building",
+"rect": Rect2(690.5043, 280.5, 18.21179, 19.201141),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_270_n_5",
+"kind": &"building",
+"rect": Rect2(709.31604, 280.5, 10.905236, 18.749098),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_270_n_6",
+"kind": &"building",
+"rect": Rect2(720.8213, 280.5, 11.421255, 19.06041),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_270_n_7",
+"kind": &"building",
+"rect": Rect2(732.8425, 280.5, 10.711845, 19.138073),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_270_n_8",
+"kind": &"building",
+"rect": Rect2(744.1544, 280.5, 13.391444, 16.905895),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_270_n_9",
+"kind": &"building",
+"rect": Rect2(758.1459, 280.5, 11.49986, 17.929924),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_270_n_10",
+"kind": &"building",
+"rect": Rect2(770.2457, 280.5, 17.858416, 17.444504),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_270_n_11",
+"kind": &"building",
+"rect": Rect2(788.7041, 280.5, 13.056034, 19.76019),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_270_n_12",
+"kind": &"building",
+"rect": Rect2(802.36017, 280.5, 11.228792, 17.269966),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_270_n_13",
+"kind": &"building",
+"rect": Rect2(814.18896, 280.5, 15.87447, 19.38252),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_270_n_14",
+"kind": &"building",
+"rect": Rect2(830.6634, 280.5, 15.938406, 16.448366),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_270_n_15",
+"kind": &"building",
+"rect": Rect2(847.20184, 280.5, 21.998175, 16.708685),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_270_s_0",
+"kind": &"building",
+"rect": Rect2(630.8, 501.6657, 12.801857, 17.834276),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_270_s_1",
+"kind": &"building",
+"rect": Rect2(644.20184, 502.535, 16.093313, 16.964987),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_270_s_2",
+"kind": &"building",
+"rect": Rect2(660.89514, 500.7482, 19.258768, 18.751808),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_270_s_3",
+"kind": &"building",
+"rect": Rect2(680.75397, 502.1799, 12.2471485, 17.320107),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_270_s_4",
+"kind": &"building",
+"rect": Rect2(693.6011, 500.49905, 14.332274, 19.00095),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_270_s_5",
+"kind": &"building",
+"rect": Rect2(708.5334, 499.67944, 14.1332855, 19.820543),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_270_s_6",
+"kind": &"building",
+"rect": Rect2(723.26666, 501.96075, 19.08625, 17.539259),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_270_s_7",
+"kind": &"building",
+"rect": Rect2(742.9529, 499.8137, 12.270632, 19.686316),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_270_s_8",
+"kind": &"building",
+"rect": Rect2(755.82355, 501.49417, 11.275182, 18.005836),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_270_s_9",
+"kind": &"building",
+"rect": Rect2(767.6987, 501.8729, 14.3782, 17.62711),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_270_s_10",
+"kind": &"building",
+"rect": Rect2(782.67694, 502.91513, 17.40913, 16.584864),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_270_s_11",
+"kind": &"building",
+"rect": Rect2(800.68604, 503.2049, 15.123926, 16.295095),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_270_s_12",
+"kind": &"building",
+"rect": Rect2(816.41, 500.1974, 16.79503, 19.302597),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_270_s_13",
+"kind": &"building",
+"rect": Rect2(833.805, 500.35535, 12.895863, 19.14465),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_270_s_14",
+"kind": &"building",
+"rect": Rect2(847.30084, 502.5798, 21.899136, 16.920197),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_w_0",
+"kind": &"building",
+"rect": Rect2(630.5, 302.3, 16.924, 15.74449),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_w_1",
+"kind": &"building",
+"rect": Rect2(630.5, 318.6445, 18.508688, 18.377232),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_w_2",
+"kind": &"building",
+"rect": Rect2(630.5, 337.62173, 18.86762, 19.14982),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_w_3",
+"kind": &"building",
+"rect": Rect2(630.5, 357.37155, 19.143127, 17.117632),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_w_4",
+"kind": &"building",
+"rect": Rect2(630.5, 375.08917, 17.942284, 16.20487),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_w_5",
+"kind": &"building",
+"rect": Rect2(630.5, 391.89404, 16.923748, 17.113539),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_w_6",
+"kind": &"building",
+"rect": Rect2(630.5, 409.60757, 16.598324, 16.234352),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_w_7",
+"kind": &"building",
+"rect": Rect2(630.5, 426.44193, 16.939531, 17.957417),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_w_8",
+"kind": &"building",
+"rect": Rect2(630.5, 444.99936, 18.796429, 14.37351),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_w_9",
+"kind": &"building",
+"rect": Rect2(630.5, 459.97287, 16.396248, 11.221291),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_w_10",
+"kind": &"building",
+"rect": Rect2(630.5, 471.79416, 19.152252, 11.736955),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_w_11",
+"kind": &"building",
+"rect": Rect2(630.5, 484.1311, 18.760141, 13.568889),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_e_0",
+"kind": &"building",
+"rect": Rect2(853.4191, 302.3, 16.080873, 15.139201),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_e_1",
+"kind": &"building",
+"rect": Rect2(849.56555, 318.0392, 19.934422, 17.179909),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_e_2",
+"kind": &"building",
+"rect": Rect2(852.8823, 335.81912, 16.617647, 19.348297),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_e_3",
+"kind": &"building",
+"rect": Rect2(853.00275, 355.7674, 16.49726, 18.912638),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_e_4",
+"kind": &"building",
+"rect": Rect2(850.555, 375.28006, 18.945007, 13.489988),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_e_5",
+"kind": &"building",
+"rect": Rect2(850.3672, 389.37003, 19.132833, 18.628975),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_e_6",
+"kind": &"building",
+"rect": Rect2(853.3378, 408.599, 16.162159, 12.747641),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_e_7",
+"kind": &"building",
+"rect": Rect2(853.12286, 421.94666, 16.377121, 13.176077),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_e_8",
+"kind": &"building",
+"rect": Rect2(850.54126, 435.72272, 18.958736, 11.951804),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_e_9",
+"kind": &"building",
+"rect": Rect2(851.45166, 448.27454, 18.04837, 13.301648),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_e_10",
+"kind": &"building",
+"rect": Rect2(851.7577, 462.17618, 17.742336, 15.5634365),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_270_e_11",
+"kind": &"building",
+"rect": Rect2(852.3985, 478.33963, 17.101513, 19.360382),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_270_c",
+"kind": &"yard",
+"rect": Rect2(652.5, 303, 195, 194)
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_530_n_0",
+"kind": &"building",
+"rect": Rect2(630.8, 540.5, 14.499981, 19.628073),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_530_n_1",
+"kind": &"building",
+"rect": Rect2(645.89996, 540.5, 11.767479, 18.730938),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_530_n_2",
+"kind": &"building",
+"rect": Rect2(658.26746, 540.5, 15.190712, 19.084488),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_530_n_3",
+"kind": &"building",
+"rect": Rect2(674.05817, 540.5, 19.20492, 17.774254),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_530_n_4",
+"kind": &"building",
+"rect": Rect2(693.8631, 540.5, 11.944207, 16.755312),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_530_n_5",
+"kind": &"building",
+"rect": Rect2(706.4073, 540.5, 11.324205, 17.014389),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_530_n_6",
+"kind": &"building",
+"rect": Rect2(718.3315, 540.5, 16.952469, 18.443419),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_530_n_7",
+"kind": &"building",
+"rect": Rect2(735.884, 540.5, 12.226882, 17.848057),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_530_n_8",
+"kind": &"building",
+"rect": Rect2(748.7109, 540.5, 15.944319, 16.816551),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_530_n_9",
+"kind": &"building",
+"rect": Rect2(765.2552, 540.5, 19.341639, 19.699642),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_530_n_10",
+"kind": &"building",
+"rect": Rect2(785.19684, 540.5, 13.591038, 17.234665),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_530_n_11",
+"kind": &"building",
+"rect": Rect2(799.3879, 540.5, 12.5160885, 17.223043),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_530_n_12",
+"kind": &"building",
+"rect": Rect2(812.50397, 540.5, 16.111341, 19.812248),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_530_n_13",
+"kind": &"building",
+"rect": Rect2(829.2153, 540.5, 11.652544, 19.778612),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_530_n_14",
+"kind": &"building",
+"rect": Rect2(841.46783, 540.5, 13.936253, 16.722763),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_530_n_15",
+"kind": &"building",
+"rect": Rect2(856.0041, 540.5, 13.195917, 16.617714),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_530_s_0",
+"kind": &"building",
+"rect": Rect2(630.8, 759.8567, 18.348566, 19.643333),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_530_s_1",
+"kind": &"building",
+"rect": Rect2(649.7486, 760.7912, 17.670973, 18.70878),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_530_s_2",
+"kind": &"building",
+"rect": Rect2(668.01953, 761.74194, 15.991238, 17.758081),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_530_s_3",
+"kind": &"building",
+"rect": Rect2(684.6108, 761.84985, 18.321177, 17.65017),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_530_s_4",
+"kind": &"building",
+"rect": Rect2(703.532, 761.0705, 17.045372, 18.4295),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_530_s_5",
+"kind": &"building",
+"rect": Rect2(721.1773, 762.42505, 11.5521, 17.074978),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_530_s_6",
+"kind": &"building",
+"rect": Rect2(733.3294, 760.1496, 13.082893, 19.350399),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_530_s_7",
+"kind": &"building",
+"rect": Rect2(747.0123, 761.6548, 17.989285, 17.84522),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_530_s_8",
+"kind": &"building",
+"rect": Rect2(765.6016, 761.3278, 17.577045, 18.17219),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_530_s_9",
+"kind": &"building",
+"rect": Rect2(783.7786, 763.40967, 18.90581, 16.090313),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_530_s_10",
+"kind": &"building",
+"rect": Rect2(803.2845, 761.50476, 11.075912, 17.99524),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_530_s_11",
+"kind": &"building",
+"rect": Rect2(814.9604, 760.1161, 17.654022, 19.383886),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_530_s_12",
+"kind": &"building",
+"rect": Rect2(833.2144, 759.7287, 14.8855295, 19.77131),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_530_s_13",
+"kind": &"building",
+"rect": Rect2(848.69995, 762.0045, 20.500072, 17.495478),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_w_0",
+"kind": &"building",
+"rect": Rect2(630.5, 562.3, 19.54836, 14.74387),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_w_1",
+"kind": &"building",
+"rect": Rect2(630.5, 577.64386, 18.259937, 15.202363),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_w_2",
+"kind": &"building",
+"rect": Rect2(630.5, 593.4462, 17.249237, 18.4241),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_w_3",
+"kind": &"building",
+"rect": Rect2(630.5, 612.47034, 16.813072, 15.685324),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_w_4",
+"kind": &"building",
+"rect": Rect2(630.5, 628.7557, 17.27853, 13.105461),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_w_5",
+"kind": &"building",
+"rect": Rect2(630.5, 642.4611, 16.358616, 18.99632),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_w_6",
+"kind": &"building",
+"rect": Rect2(630.5, 662.05743, 16.437805, 12.285976),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_w_7",
+"kind": &"building",
+"rect": Rect2(630.5, 674.9434, 16.968138, 13.1821575),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_w_8",
+"kind": &"building",
+"rect": Rect2(630.5, 688.7256, 19.206758, 11.239984),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_w_9",
+"kind": &"building",
+"rect": Rect2(630.5, 700.56555, 17.858292, 18.8319),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_w_10",
+"kind": &"building",
+"rect": Rect2(630.5, 719.99744, 19.979412, 14.560886),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_w_11",
+"kind": &"building",
+"rect": Rect2(630.5, 735.1583, 16.75071, 22.541653),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_e_0",
+"kind": &"building",
+"rect": Rect2(850.64813, 562.3, 18.851843, 18.970182),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_e_1",
+"kind": &"building",
+"rect": Rect2(852.7278, 581.8702, 16.772234, 16.019373),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_e_2",
+"kind": &"building",
+"rect": Rect2(851.53485, 598.48956, 17.965157, 17.356173),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_e_3",
+"kind": &"building",
+"rect": Rect2(853.3615, 616.44574, 16.13848, 11.317227),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_e_4",
+"kind": &"building",
+"rect": Rect2(852.25085, 628.363, 17.249144, 14.63178),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_e_5",
+"kind": &"building",
+"rect": Rect2(850.25073, 643.5947, 19.249252, 13.589781),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_e_6",
+"kind": &"building",
+"rect": Rect2(853.0084, 657.78455, 16.491549, 14.861702),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_e_7",
+"kind": &"building",
+"rect": Rect2(850.2486, 673.2462, 19.251415, 16.092035),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_e_8",
+"kind": &"building",
+"rect": Rect2(850.7876, 689.93823, 18.712408, 10.666034),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_e_9",
+"kind": &"building",
+"rect": Rect2(851.49414, 701.2043, 18.005882, 17.890997),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_e_10",
+"kind": &"building",
+"rect": Rect2(850.3681, 719.6953, 19.131916, 18.71965),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_530_e_11",
+"kind": &"building",
+"rect": Rect2(849.7716, 739.01495, 19.728373, 18.685062),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_530_c",
+"kind": &"yard",
+"rect": Rect2(652.5, 563, 195, 194)
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_790_n_0",
+"kind": &"building",
+"rect": Rect2(630.8, 800.5, 12.784217, 17.230066),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_790_n_1",
+"kind": &"building",
+"rect": Rect2(644.1842, 800.5, 10.515237, 18.340294),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_790_n_2",
+"kind": &"building",
+"rect": Rect2(655.29944, 800.5, 12.618906, 17.396305),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_790_n_3",
+"kind": &"building",
+"rect": Rect2(668.5184, 800.5, 10.585155, 19.403156),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_790_n_4",
+"kind": &"building",
+"rect": Rect2(679.7035, 800.5, 12.332336, 16.375933),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_790_n_5",
+"kind": &"building",
+"rect": Rect2(692.63586, 800.5, 16.323864, 17.298782),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_790_n_6",
+"kind": &"building",
+"rect": Rect2(709.5597, 800.5, 14.723402, 16.918303),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_790_n_7",
+"kind": &"building",
+"rect": Rect2(724.8831, 800.5, 18.715761, 17.080093),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_790_n_8",
+"kind": &"building",
+"rect": Rect2(744.19885, 800.5, 16.775324, 17.070572),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_790_n_9",
+"kind": &"building",
+"rect": Rect2(761.5742, 800.5, 12.841346, 17.18718),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_790_n_10",
+"kind": &"building",
+"rect": Rect2(775.01556, 800.5, 15.259494, 19.788858),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_790_n_11",
+"kind": &"building",
+"rect": Rect2(790.87506, 800.5, 14.0337925, 18.677155),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_790_n_12",
+"kind": &"building",
+"rect": Rect2(805.50885, 800.5, 16.005236, 17.288473),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_790_n_13",
+"kind": &"building",
+"rect": Rect2(822.1141, 800.5, 17.544739, 17.403975),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_790_n_14",
+"kind": &"building",
+"rect": Rect2(840.2588, 800.5, 10.448184, 18.456242),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"harbor_ropes_harbor_street_790_n_15",
+"kind": &"building",
+"rect": Rect2(851.307, 800.5, 17.893002, 16.318434),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_790_s_0",
+"kind": &"building",
+"rect": Rect2(630.8, 1020.37634, 15.427467, 19.123682),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_790_s_1",
+"kind": &"building",
+"rect": Rect2(646.82745, 1021.515, 11.016323, 17.984995),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_790_s_2",
+"kind": &"building",
+"rect": Rect2(658.4438, 1021.1147, 18.061415, 18.385332),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_790_s_3",
+"kind": &"building",
+"rect": Rect2(677.1052, 1021.2727, 10.808956, 18.22731),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_790_s_4",
+"kind": &"building",
+"rect": Rect2(688.51416, 1021.06006, 11.991791, 18.439915),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_790_s_5",
+"kind": &"building",
+"rect": Rect2(701.10596, 1023.17706, 11.583763, 16.322924),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_790_s_6",
+"kind": &"building",
+"rect": Rect2(713.28973, 1021.1014, 14.06059, 18.398607),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_790_s_7",
+"kind": &"building",
+"rect": Rect2(727.9503, 1022.9425, 18.181278, 16.557472),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_790_s_8",
+"kind": &"building",
+"rect": Rect2(746.73157, 1020.3095, 15.665136, 19.190487),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_790_s_9",
+"kind": &"building",
+"rect": Rect2(762.9967, 1020.60596, 16.910536, 18.89404),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_790_s_10",
+"kind": &"building",
+"rect": Rect2(780.50726, 1019.67285, 18.226656, 19.82717),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_790_s_11",
+"kind": &"building",
+"rect": Rect2(799.3339, 1022.90173, 13.35122, 16.598251),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_790_s_12",
+"kind": &"building",
+"rect": Rect2(813.28516, 1020.2506, 19.2974, 19.249405),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_790_s_13",
+"kind": &"building",
+"rect": Rect2(833.18256, 1020.9243, 16.139555, 18.575657),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_790_s_14",
+"kind": &"building",
+"rect": Rect2(849.9221, 1020.4058, 19.277908, 19.094204),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_w_0",
+"kind": &"building",
+"rect": Rect2(630.5, 822.3, 17.663353, 15.117455),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_w_1",
+"kind": &"building",
+"rect": Rect2(630.5, 838.01746, 17.38064, 11.74682),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_w_2",
+"kind": &"building",
+"rect": Rect2(630.5, 850.36426, 16.033281, 13.298799),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_w_3",
+"kind": &"building",
+"rect": Rect2(630.5, 864.26306, 18.405457, 11.360922),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_w_4",
+"kind": &"building",
+"rect": Rect2(630.5, 876.224, 19.911097, 13.318491),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_w_5",
+"kind": &"building",
+"rect": Rect2(630.5, 890.1425, 19.033554, 13.187672),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_w_6",
+"kind": &"building",
+"rect": Rect2(630.5, 903.9302, 16.456337, 16.664328),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_w_7",
+"kind": &"building",
+"rect": Rect2(630.5, 921.19446, 18.546732, 12.677334),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_w_8",
+"kind": &"building",
+"rect": Rect2(630.5, 934.4718, 16.884872, 13.242802),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_w_9",
+"kind": &"building",
+"rect": Rect2(630.5, 948.31464, 16.971542, 17.379725),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_w_10",
+"kind": &"building",
+"rect": Rect2(630.5, 966.2944, 19.74022, 14.7199745),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_w_11",
+"kind": &"building",
+"rect": Rect2(630.5, 981.6143, 17.426426, 10.888252),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_w_12",
+"kind": &"building",
+"rect": Rect2(630.5, 993.1026, 19.061092, 12.04918),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_w_13",
+"kind": &"building",
+"rect": Rect2(630.5, 1005.7518, 17.985983, 11.948242),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_e_0",
+"kind": &"building",
+"rect": Rect2(850.35376, 822.3, 19.146244, 17.821684),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_e_1",
+"kind": &"building",
+"rect": Rect2(851.96625, 840.7217, 17.53377, 18.034395),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_e_2",
+"kind": &"building",
+"rect": Rect2(850.01434, 859.3561, 19.48563, 12.328764),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_e_3",
+"kind": &"building",
+"rect": Rect2(849.6668, 872.28485, 19.833172, 19.017107),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_e_4",
+"kind": &"building",
+"rect": Rect2(852.0066, 891.902, 17.493408, 19.009161),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_e_5",
+"kind": &"building",
+"rect": Rect2(850.0884, 911.5111, 19.411608, 15.544188),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_e_6",
+"kind": &"building",
+"rect": Rect2(850.079, 927.6553, 19.421028, 12.012911),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_e_7",
+"kind": &"building",
+"rect": Rect2(850.69653, 940.2682, 18.803463, 12.564732),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_e_8",
+"kind": &"building",
+"rect": Rect2(851.2793, 953.4329, 18.220705, 18.797579),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_e_9",
+"kind": &"building",
+"rect": Rect2(851.93304, 972.8305, 17.566977, 12.095838),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_e_10",
+"kind": &"building",
+"rect": Rect2(850.8812, 985.52637, 18.618803, 11.599878),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"harbor_ropes_harbor_street_790_e_11",
+"kind": &"building",
+"rect": Rect2(850.65967, 997.72626, 18.840357, 19.97376),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"harbor_ropes_harbor_street_790_c",
+"kind": &"yard",
+"rect": Rect2(652.5, 823, 195, 194)
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_low_n_0",
+"kind": &"building",
+"rect": Rect2(660.3, 1060.5, 39.47002, 44.27138)
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_low_n_1",
+"kind": &"building",
+"rect": Rect2(700.37, 1060.5, 36.586735, 43.15537)
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_low_n_2",
+"kind": &"building",
+"rect": Rect2(737.55676, 1060.5, 44.19629, 45.751854)
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_low_n_3",
+"kind": &"building",
+"rect": Rect2(782.353, 1060.5, 49.757996, 37.607555)
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_low_n_4",
+"kind": &"building",
+"rect": Rect2(832.71106, 1060.5, 35.988968, 39.09)
+}, {
+"facing": 0.0,
+"id": &"ha_e_low_s_0",
+"kind": &"building",
+"rect": Rect2(660.3, 1258.5392, 52.523308, 40.96083)
+}, {
+"facing": 0.0,
+"id": &"ha_e_low_s_1",
+"kind": &"building",
+"rect": Rect2(713.4233, 1260.3951, 63.372726, 39.10486)
+}, {
+"facing": 0.0,
+"id": &"ha_e_low_s_2",
+"kind": &"building",
+"rect": Rect2(777.39606, 1256.2136, 53.583134, 43.286366)
+}, {
+"facing": 0.0,
+"id": &"ha_e_low_s_3",
+"kind": &"building",
+"rect": Rect2(831.57916, 1257.0626, 37.12084, 42.4374)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_low_w_0",
+"kind": &"building",
+"rect": Rect2(660, 1108.3, 38.20162, 53.474987)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_low_w_1",
+"kind": &"building",
+"rect": Rect2(660, 1162.375, 45.529266, 48.917732)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_low_w_2",
+"kind": &"building",
+"rect": Rect2(660, 1211.8927, 37.44147, 39.807285)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_low_e_0",
+"kind": &"building",
+"rect": Rect2(825.67126, 1108.3, 43.32872, 48.834396)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_low_e_1",
+"kind": &"building",
+"rect": Rect2(826.63293, 1157.7344, 42.367043, 54.911903)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_low_e_2",
+"kind": &"building",
+"rect": Rect2(826.3593, 1213.2463, 42.640686, 38.453705)
+}, {
+"facing": 0.0,
+"id": &"ha_e_low_c",
+"kind": &"parking",
+"rect": Rect2(708, 1109, 113, 142)
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_0_n_0",
+"kind": &"building",
+"rect": Rect2(890.8, 280.5, 17.864492, 25.704632),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_0_n_1",
+"kind": &"building",
+"rect": Rect2(909.26447, 280.5, 24.543612, 26.179443),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_0_n_2",
+"kind": &"building",
+"rect": Rect2(934.4081, 280.5, 21.716986, 25.341156),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_0_n_3",
+"kind": &"building",
+"rect": Rect2(956.7251, 280.5, 20.432428, 27.57116),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_0_n_4",
+"kind": &"building",
+"rect": Rect2(977.7575, 280.5, 18.44248, 24.94833),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_e_0_s_0",
+"kind": &"building",
+"rect": Rect2(890.8, 490.23013, 22.37765, 29.269869),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_e_0_s_1",
+"kind": &"building",
+"rect": Rect2(913.77765, 494.34766, 19.987696, 25.152336),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_e_0_s_2",
+"kind": &"building",
+"rect": Rect2(934.36536, 492.2973, 20.567404, 27.202698),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_e_0_s_3",
+"kind": &"building",
+"rect": Rect2(955.5328, 489.65976, 24.140131, 29.840227),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_e_0_s_4",
+"kind": &"building",
+"rect": Rect2(980.2729, 491.96457, 15.927118, 27.535425),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_0_w_0",
+"kind": &"building",
+"rect": Rect2(890.5, 312.3, 29.344433, 21.720156),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_0_w_1",
+"kind": &"building",
+"rect": Rect2(890.5, 334.62015, 24.09732, 24.923632),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_0_w_2",
+"kind": &"building",
+"rect": Rect2(890.5, 360.1438, 27.645918, 20.266954),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_0_w_3",
+"kind": &"building",
+"rect": Rect2(890.5, 381.01074, 25.830034, 16.286724),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_0_w_4",
+"kind": &"building",
+"rect": Rect2(890.5, 397.89746, 28.88299, 22.000639),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_0_w_5",
+"kind": &"building",
+"rect": Rect2(890.5, 420.4981, 24.573872, 20.39565),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_0_w_6",
+"kind": &"building",
+"rect": Rect2(890.5, 441.49374, 25.644184, 20.904776),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_0_w_7",
+"kind": &"building",
+"rect": Rect2(890.5, 462.99854, 24.666792, 24.701466),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_0_e_0",
+"kind": &"building",
+"rect": Rect2(970.9856, 312.3, 25.514393, 21.89344),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_0_e_1",
+"kind": &"building",
+"rect": Rect2(971.5162, 334.79343, 24.983803, 17.313263),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_0_e_2",
+"kind": &"building",
+"rect": Rect2(969.2206, 352.7067, 27.279404, 16.950499),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_0_e_3",
+"kind": &"building",
+"rect": Rect2(969.9874, 370.2572, 26.512543, 22.388475),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_0_e_4",
+"kind": &"building",
+"rect": Rect2(966.75055, 393.24567, 29.74944, 18.432005),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_0_e_5",
+"kind": &"building",
+"rect": Rect2(967.1253, 412.27768, 29.374722, 23.646164),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_0_e_6",
+"kind": &"building",
+"rect": Rect2(967.3388, 436.52383, 29.161177, 21.298717),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_0_e_7",
+"kind": &"building",
+"rect": Rect2(969.2714, 458.42258, 27.22855, 29.277433),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_1_n_0",
+"kind": &"building",
+"rect": Rect2(890.8, 540.5, 24.754253, 26.98657),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_1_n_1",
+"kind": &"building",
+"rect": Rect2(916.15424, 540.5, 25.267313, 24.241495),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_1_n_2",
+"kind": &"building",
+"rect": Rect2(942.02155, 540.5, 21.105562, 28.891829),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_1_n_3",
+"kind": &"building",
+"rect": Rect2(963.7271, 540.5, 32.47287, 27.186802),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_e_1_s_0",
+"kind": &"building",
+"rect": Rect2(890.8, 754.2523, 17.559969, 25.247684),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_e_1_s_1",
+"kind": &"building",
+"rect": Rect2(908.95996, 751.95233, 24.960133, 27.547665),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_e_1_s_2",
+"kind": &"building",
+"rect": Rect2(934.5201, 753.8716, 25.057775, 25.628407),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_e_1_s_3",
+"kind": &"building",
+"rect": Rect2(960.17786, 752.95557, 17.0764, 26.544443),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_e_1_s_4",
+"kind": &"building",
+"rect": Rect2(977.8543, 755.4266, 18.34572, 24.073454),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_1_w_0",
+"kind": &"building",
+"rect": Rect2(890.5, 572.3, 28.781967, 18.990538),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_1_w_1",
+"kind": &"building",
+"rect": Rect2(890.5, 591.89056, 27.735014, 16.12704),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_1_w_2",
+"kind": &"building",
+"rect": Rect2(890.5, 608.61755, 24.20863, 16.92549),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_1_w_3",
+"kind": &"building",
+"rect": Rect2(890.5, 626.14307, 27.76662, 23.699549),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_1_w_4",
+"kind": &"building",
+"rect": Rect2(890.5, 650.4426, 27.796259, 19.617302),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_1_w_5",
+"kind": &"building",
+"rect": Rect2(890.5, 670.6599, 25.96695, 17.849665),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_1_w_6",
+"kind": &"building",
+"rect": Rect2(890.5, 689.10956, 29.310043, 15.97739),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_1_w_7",
+"kind": &"building",
+"rect": Rect2(890.5, 705.68695, 25.979767, 18.026888),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_1_w_8",
+"kind": &"building",
+"rect": Rect2(890.5, 724.31384, 24.796097, 23.386135),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_1_e_0",
+"kind": &"building",
+"rect": Rect2(971.55255, 572.3, 24.947428, 17.582026),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_1_e_1",
+"kind": &"building",
+"rect": Rect2(971.80334, 590.48206, 24.696663, 16.188904),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_1_e_2",
+"kind": &"building",
+"rect": Rect2(967.71045, 607.27094, 28.789524, 21.67485),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_1_e_3",
+"kind": &"building",
+"rect": Rect2(968.59644, 629.5458, 27.903568, 16.467524),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_1_e_4",
+"kind": &"building",
+"rect": Rect2(969.0624, 646.6133, 27.437605, 17.486443),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_1_e_5",
+"kind": &"building",
+"rect": Rect2(968.5332, 664.69977, 27.96681, 16.70153),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_1_e_6",
+"kind": &"building",
+"rect": Rect2(969.0684, 682.0013, 27.431602, 21.403166),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_1_e_7",
+"kind": &"building",
+"rect": Rect2(971.48596, 704.00446, 25.014013, 15.783453),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_1_e_8",
+"kind": &"building",
+"rect": Rect2(968.6483, 720.3879, 27.851671, 27.312101),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_2_n_0",
+"kind": &"building",
+"rect": Rect2(890.8, 800.5, 16.752117, 26.116024),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_2_n_1",
+"kind": &"building",
+"rect": Rect2(908.1521, 800.5, 16.49303, 27.040373),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_2_n_2",
+"kind": &"building",
+"rect": Rect2(925.2452, 800.5, 18.50991, 26.739243),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_2_n_3",
+"kind": &"building",
+"rect": Rect2(944.35504, 800.5, 17.019156, 29.643114),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_2_n_4",
+"kind": &"building",
+"rect": Rect2(961.97424, 800.5, 17.439642, 28.997385),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_2_n_5",
+"kind": &"building",
+"rect": Rect2(980.01385, 800.5, 16.186142, 24.69791),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_e_2_s_0",
+"kind": &"building",
+"rect": Rect2(890.8, 1015.4588, 23.258545, 24.041176),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_e_2_s_1",
+"kind": &"building",
+"rect": Rect2(914.65857, 1013.75885, 19.886343, 25.741137),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_e_2_s_2",
+"kind": &"building",
+"rect": Rect2(935.1449, 1013.8288, 23.53658, 25.671196),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_e_2_s_3",
+"kind": &"building",
+"rect": Rect2(959.2815, 1010.3968, 20.81626, 29.103224),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_e_2_s_4",
+"kind": &"building",
+"rect": Rect2(980.69775, 1012.09076, 15.502272, 27.409212),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_2_w_0",
+"kind": &"building",
+"rect": Rect2(890.5, 832.3, 25.035915, 15.846453),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_2_w_1",
+"kind": &"building",
+"rect": Rect2(890.5, 848.74646, 24.015266, 20.373636),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_2_w_2",
+"kind": &"building",
+"rect": Rect2(890.5, 869.7201, 28.555176, 17.729488),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_2_w_3",
+"kind": &"building",
+"rect": Rect2(890.5, 888.04956, 27.455498, 16.216158),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_2_w_4",
+"kind": &"building",
+"rect": Rect2(890.5, 904.8657, 27.095726, 21.262003),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_2_w_5",
+"kind": &"building",
+"rect": Rect2(890.5, 926.7277, 25.934845, 24.945978),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_2_w_6",
+"kind": &"building",
+"rect": Rect2(890.5, 952.27374, 29.45157, 16.470907),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_2_w_7",
+"kind": &"building",
+"rect": Rect2(890.5, 969.3446, 28.440151, 38.355373),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_2_e_0",
+"kind": &"building",
+"rect": Rect2(968.07526, 832.3, 28.424728, 23.174742),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_2_e_1",
+"kind": &"building",
+"rect": Rect2(969.5824, 856.07477, 26.917578, 20.380354),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_2_e_2",
+"kind": &"building",
+"rect": Rect2(967.02374, 877.0551, 29.476229, 15.960554),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_2_e_3",
+"kind": &"building",
+"rect": Rect2(971.6583, 893.61566, 24.841671, 20.1749),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_2_e_4",
+"kind": &"building",
+"rect": Rect2(970.192, 914.39056, 26.307955, 18.110945),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_2_e_5",
+"kind": &"building",
+"rect": Rect2(969.41754, 933.1015, 27.082489, 24.134855),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_2_e_6",
+"kind": &"building",
+"rect": Rect2(968.96155, 957.83636, 27.538471, 24.020617),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_2_e_7",
+"kind": &"building",
+"rect": Rect2(966.6159, 982.457, 29.884111, 25.24303),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_3_n_0",
+"kind": &"building",
+"rect": Rect2(890.8, 1060.5, 21.398273, 29.59781),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_3_n_1",
+"kind": &"building",
+"rect": Rect2(912.7983, 1060.5, 18.567371, 28.394606),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_3_n_2",
+"kind": &"building",
+"rect": Rect2(931.96564, 1060.5, 20.359911, 24.710941),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_3_n_3",
+"kind": &"building",
+"rect": Rect2(952.92554, 1060.5, 24.514341, 29.011574),
+"style": &"harbor_town"
+}, {
+"facing": 3.141592653589793,
+"id": &"ha_e_3_n_4",
+"kind": &"building",
+"rect": Rect2(978.0399, 1060.5, 18.1601, 29.169737),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_e_3_s_0",
+"kind": &"building",
+"rect": Rect2(890.8, 1272.4662, 16.285217, 27.033798),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_e_3_s_1",
+"kind": &"building",
+"rect": Rect2(907.68524, 1270.5255, 18.07731, 28.974497),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_e_3_s_2",
+"kind": &"building",
+"rect": Rect2(926.36255, 1270.0693, 23.518667, 29.430607),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_e_3_s_3",
+"kind": &"building",
+"rect": Rect2(950.4812, 1269.9108, 21.27426, 29.589184),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_e_3_s_4",
+"kind": &"building",
+"rect": Rect2(972.35547, 1272.831, 23.844543, 26.668919),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_3_w_0",
+"kind": &"building",
+"rect": Rect2(890.5, 1092.3, 27.927845, 22.89071),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_3_w_1",
+"kind": &"building",
+"rect": Rect2(890.5, 1115.7908, 27.533697, 20.276379),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_3_w_2",
+"kind": &"building",
+"rect": Rect2(890.5, 1136.6671, 25.55698, 24.645521),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_3_w_3",
+"kind": &"building",
+"rect": Rect2(890.5, 1161.9126, 28.127522, 24.411062),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_3_w_4",
+"kind": &"building",
+"rect": Rect2(890.5, 1186.9237, 29.632957, 15.46999),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_3_w_5",
+"kind": &"building",
+"rect": Rect2(890.5, 1202.9937, 27.228485, 16.743822),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_3_w_6",
+"kind": &"building",
+"rect": Rect2(890.5, 1220.3375, 24.061142, 21.149168),
+"style": &"harbor_town"
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_e_3_w_7",
+"kind": &"building",
+"rect": Rect2(890.5, 1242.0867, 26.15146, 25.613344),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_3_e_0",
+"kind": &"building",
+"rect": Rect2(967.8099, 1092.3, 28.69013, 19.68614),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_3_e_1",
+"kind": &"building",
+"rect": Rect2(970.71063, 1112.5862, 25.789358, 21.725533),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_3_e_2",
+"kind": &"building",
+"rect": Rect2(969.56903, 1134.9116, 26.930962, 19.805857),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_3_e_3",
+"kind": &"building",
+"rect": Rect2(968.08527, 1155.3175, 28.41476, 24.2045),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_3_e_4",
+"kind": &"building",
+"rect": Rect2(970.8997, 1180.1221, 25.600273, 19.266317),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_3_e_5",
+"kind": &"building",
+"rect": Rect2(970.4194, 1199.9884, 26.080614, 23.206999),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_3_e_6",
+"kind": &"building",
+"rect": Rect2(968.9482, 1223.7953, 27.551825, 15.484261),
+"style": &"harbor_town"
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_e_3_e_7",
+"kind": &"building",
+"rect": Rect2(967.35675, 1239.8796, 29.143267, 27.82039),
+"style": &"harbor_town"
+}, {
+"facing": 0.0,
+"id": &"ha_north_a_s_0",
+"kind": &"building",
+"rect": Rect2(250.3, 226.49103, 50.610832, 32.50897)
+}, {
+"facing": 0.0,
+"id": &"ha_north_a_s_1",
+"kind": &"building",
+"rect": Rect2(301.51083, 221.73486, 46.210815, 37.26514)
+}, {
+"facing": 0.0,
+"id": &"ha_north_a_s_2",
+"kind": &"building",
+"rect": Rect2(348.32166, 219.34679, 44.58806, 39.653217)
+}, {
+"facing": 0.0,
+"id": &"ha_north_a_s_3",
+"kind": &"building",
+"rect": Rect2(393.5097, 222.28076, 42.100613, 36.71923)
+}, {
+"facing": 0.0,
+"id": &"ha_north_a_s_4",
+"kind": &"building",
+"rect": Rect2(436.21033, 225.69823, 55.67784, 33.301773)
+}, {
+"facing": 0.0,
+"id": &"ha_north_a_s_5",
+"kind": &"building",
+"rect": Rect2(492.48816, 226.81126, 45.513313, 32.188736)
+}, {
+"facing": 0.0,
+"id": &"ha_north_a_s_6",
+"kind": &"building",
+"rect": Rect2(538.60144, 226.23741, 70.09853, 32.76259)
+}, {
+"facing": 1.5707963267948966,
+"id": &"ha_north_a_e_1",
+"kind": &"building",
+"rect": Rect2(571.2543, 145.69179, 37.745735, 71.50821)
+}, {
+"facing": 0.0,
+"id": &"ha_north_b_s_0",
+"kind": &"building",
+"rect": Rect2(630.8, 222.0084, 39.70208, 36.99159)
+}, {
+"facing": 0.0,
+"id": &"ha_north_b_s_1",
+"kind": &"building",
+"rect": Rect2(671.10205, 226.80315, 41.64468, 32.196854)
+}, {
+"facing": 0.0,
+"id": &"ha_north_b_s_2",
+"kind": &"building",
+"rect": Rect2(713.34674, 219.14462, 53.10807, 39.85538)
+}, {
+"facing": 0.0,
+"id": &"ha_north_b_s_3",
+"kind": &"building",
+"rect": Rect2(767.0548, 220.33415, 37.679573, 38.665848)
+}, {
+"facing": 0.0,
+"id": &"ha_north_b_s_4",
+"kind": &"building",
+"rect": Rect2(805.3344, 222.29065, 40.244865, 36.70935)
+}, {
+"facing": 0.0,
+"id": &"ha_north_b_s_5",
+"kind": &"building",
+"rect": Rect2(846.17926, 226.41708, 34.47411, 32.582916)
+}, {
+"facing": 0.0,
+"id": &"ha_north_b_s_6",
+"kind": &"building",
+"rect": Rect2(881.25336, 224.35477, 44.28101, 34.645237)
+}, {
+"facing": 0.0,
+"id": &"ha_north_b_s_7",
+"kind": &"building",
+"rect": Rect2(926.1344, 225.33177, 64.06562, 33.668232)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_north_b_w_1",
+"kind": &"building",
+"rect": Rect2(630.5, 133.46596, 32.125076, 33.558434)
+}, {
+"facing": -1.5707963267948966,
+"id": &"ha_north_b_w_2",
+"kind": &"building",
+"rect": Rect2(630.5, 167.62439, 35.60111, 49.57562)
+}])
+cameras = Array[Dictionary]([{
+"fov_deg": 62.0,
+"id": &"harbor_container_gate",
+"position": Vector3(420, 6, 1319),
+"target": Vector3(400, 1, 1300)
+}, {
+"fov_deg": 62.0,
+"id": &"harbor_pier_4",
+"position": Vector3(215, 6, 640),
+"target": Vector3(200, 1, 610)
+}, {
+"fov_deg": 62.0,
+"id": &"harbor_pier_6",
+"position": Vector3(215, 6, 440),
+"target": Vector3(200, 1, 410)
+}, {
+"fov_deg": 62.0,
+"id": &"harbor_marina",
+"position": Vector3(215, 6, 300),
+"target": Vector3(200, 1, 330)
+}, {
+"fov_deg": 62.0,
+"id": &"harbor_anchor_street",
+"position": Vector3(680, 6, 799),
+"target": Vector3(710, 1, 790)
+}, {
+"fov_deg": 62.0,
+"id": &"harbor_customs",
+"position": Vector3(890, 6, 540),
+"target": Vector3(870, 1, 565)
+}])

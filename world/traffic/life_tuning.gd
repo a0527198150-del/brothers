@@ -22,8 +22,12 @@ extends Resource
 @export var obstacle_gap_m: float = 5.5
 @export var pedestrian_gap_m: float = 4.0
 ## Siren: cars this close to a police car with the siren on pull over to the right and stop.
-@export var siren_react_range_m: float = 45.0
-@export var siren_release_range_m: float = 60.0
+@export var siren_react_range_m: float = 80.0
+@export var siren_release_range_m: float = 100.0
+## A siren this far ahead of a car that moves away has passed: the car drives on.
+@export var siren_passed_m: float = 12.0
+## Cars waiting at a red light shift this far to the side when a siren comes.
+@export var red_gap_shift_m: float = 0.5
 @export var pull_over_offset_m: float = 1.7
 @export var pull_over_rate_mps: float = 1.2
 ## Honk after being blocked this long by the player car (not with the siren on).
@@ -39,6 +43,35 @@ extends Resource
 @export var physics_radius_m: float = 60.0
 @export var camera_feed_interval_s: float = 0.2
 @export var taxi_chance: float = 0.25
+## Sideways acceleration in bends, time gap when giving way, and how long a driver waits before he takes a smaller gap.
+@export var bend_side_accel_mps2: float = 2.6
+@export var yield_time_s: float = 4.2
+@export var yield_patience_s: float = 12.0
+## Obstacles higher or lower than this are on another level (bridges, tunnel).
+@export var obstacle_height_m: float = 3.0
+## Stopping at the curb (taxis, garbage, delivery, buses).
+@export var halt_offset_m: float = 1.2
+@export var halt_room_m: float = 28.0
+## Changing lanes.
+@export var lane_change_room_m: float = 24.0
+@export var lane_change_cooldown_s: float = 5.0
+@export var overtake_gap_m: float = 16.0
+@export var nervous_overtake_gap_m: float = 14.0
+@export var nervous_speed_factor: float = 1.18
+@export var nervous_gap_factor: float = 0.75
+## City traffic farther than this from the player thinks only every far_think_s.
+@export var far_think_m: float = 150.0
+@export var far_think_s: float = 0.045
+## A car that has not moved for this long and that nobody sees is taken away.
+@export var stuck_despawn_s: float = 70.0
+## Drawing city traffic (low / medium / high): detailed cars up to, all cars up to (m).
+@export var detail_view_by_quality: Array[float] = [28.0, 45.0, 70.0]
+@export var car_view_by_quality: Array[float] = [300.0, 380.0, 420.0]
+## City traffic lives inside this radius round the player (low / medium / high; at most Constants.TRAFFIC_RADIUS_M): on
+## low the few cars stay where one can see them.
+@export var city_radius_by_quality: Array[float] = [310.0, 380.0, 400.0]
+## Cars do not turn into criminal cars (or back) while the player sees them this near.
+@export var recolour_view_m: float = 220.0
 
 # --- criminal cars ---------------------------------------------------------------------------------
 @export var criminal_refresh_s: float = 2.0
@@ -46,6 +79,8 @@ extends Resource
 @export var criminal_gap_factor: float = 0.6
 @export var criminal_red_run_chance_day: float = 0.15
 @export var criminal_red_run_chance_night: float = 0.3
+## Share of criminals who only slow down at a stop sign.
+@export var criminal_rolling_stop_chance: float = 0.6
 @export var criminal_wanted_plate_chance: float = 0.35
 ## Speeding = faster than the lane limit times this.
 @export var speeding_factor: float = 1.15
@@ -73,6 +108,11 @@ extends Resource
 @export var boy_companion_every: int = 4
 @export var boy_side_offset_m: float = 0.75
 @export var walk_home_s: float = 6.0
+## Hours in which boys walk in the street (from, to); empty = all day until the curfew.
+@export var boy_hours: Array[Vector2] = []
+## People do not appear or disappear nearer than this in front of the camera; pause between two changes.
+@export var crowd_pop_m: float = 95.0
+@export var crowd_change_s: float = 0.7
 
 # --- kids ------------------------------------------------------------------------------------------
 ## Boys play at the court from this hour until Constants.KIDS_CURFEW_HOUR (19:30).
@@ -90,3 +130,12 @@ extends Resource
 ## A new instance with the default values (no shared static instance: it would outlive the scripts).
 static func get_default() -> LifeTuning:
 	return LifeTuning.new()
+
+
+## The values of the city (partA): boys walk to school and back (07:30-08:00, 13:00-14:00) and are outside in the
+## afternoon until 19:30; the court opens after school.
+static func for_city() -> LifeTuning:
+	var t: LifeTuning = LifeTuning.new()
+	t.boy_hours = [Vector2(7.5, 8.0), Vector2(13.0, 14.0), Vector2(15.0, 19.5)]
+	t.court_open_hour = 15.0
+	return t

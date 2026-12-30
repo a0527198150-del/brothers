@@ -7,8 +7,18 @@ extends RefCounted
 
 const DEFAULT_COLOR: Color = Color(1.0, 1.0, 1.0, 1.0)
 
+## Detail cylinders thinner than this go to the "<key>~" surface while capturing (ends sooner with distance).
+const CAPTURE_THIN_M: float = 0.2
+
+## While true (the chunk generator is running a kit), boxes of flat-coloured keys are kept as boxes instead of
+## vertices and commit_instance() hands the builder over (meta "builder") instead of making a mesh; ChunkContext
+## turns both into the chunk's merged meshes and box MultiMeshes.
+static var capture: bool = false
+
 var _surfaces: Dictionary = {}  # StringName -> SurfaceData
 var _order: Array[StringName] = []
+## Captured boxes: [kit index, Transform3D, size, brightness].
+var captured_boxes: Array[Array] = []
 
 
 ## Packed arrays of one surface. Appends happen inside this class so they change the members in place.
@@ -66,6 +76,11 @@ func add_quad_auto(mat_key: StringName, a: Vector3, b: Vector3, c: Vector3, d: V
 ## Axis-aligned box in the local frame of [param xform] (size = full extents, centred on the origin).
 func add_box(mat_key: StringName, xform: Transform3D, size: Vector3, color: Color = DEFAULT_COLOR,
 		skip_bottom: bool = true) -> void:
+	if capture:
+		var kit: int = MaterialPalette.kit_index(mat_key)
+		if kit >= 0:
+			captured_boxes.append([kit, xform, size, (color.r + color.g + color.b) / 3.0])
+			return
 	var h: Vector3 = size * 0.5
 	var corners: Array[Vector3] = []
 	for k: int in 8:
@@ -113,6 +128,8 @@ func add_hexahedron(mat_key: StringName, c: Array[Vector3], color: Color = DEFAU
 func add_cylinder(mat_key: StringName, base: Vector3, radius_bottom: float, radius_top: float,
 		height: float, segments: int, basis: Basis = Basis.IDENTITY, color: Color = DEFAULT_COLOR,
 		cap_top: bool = true) -> void:
+	if capture and maxf(radius_bottom, radius_top) < CAPTURE_THIN_M and not String(mat_key).ends_with("~"):
+		mat_key = StringName(String(mat_key) + "~")
 	var up: Vector3 = basis.y.normalized()
 	for k: int in segments:
 		var a0: float = TAU * float(k) / float(segments)
@@ -155,7 +172,7 @@ func add_sphere(mat_key: StringName, center: Vector3, radius: Vector3, rings: in
 
 
 func is_empty() -> bool:
-	return _order.is_empty()
+	return _order.is_empty() and captured_boxes.is_empty()
 
 
 ## Builds the ArrayMesh; each surface gets WorldMaterials.get_material(key).
@@ -184,6 +201,9 @@ func commit() -> ArrayMesh:
 func commit_instance(node_name: String, cast_shadows: bool = true) -> MeshInstance3D:
 	var mi: MeshInstance3D = MeshInstance3D.new()
 	mi.name = node_name
+	if capture:
+		mi.set_meta(&"builder", self)
+		return mi
 	mi.mesh = commit()
 	if not cast_shadows:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

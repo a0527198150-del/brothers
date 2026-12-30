@@ -115,9 +115,9 @@ const DUSK_END_HOUR: float = 20.0
 const KIDS_FIRST_HOUR: float = 7.0
 const KIDS_CURFEW_HOUR: float = 19.5
 const SUN_MAX_ELEVATION_DEG: float = 65.0
-## Road wetness easing (proposal): wet in ~20 s of rain, dries slowly (~4 real minutes).
+## Road wetness easing (partA): wet in ~20 s of rain, dry again after one game hour (2 real minutes).
 const WETNESS_WET_SECONDS: float = 20.0
-const WETNESS_DRY_SECONDS: float = 240.0
+const WETNESS_DRY_SECONDS: float = 120.0
 const RAIN_FADE_SECONDS: float = 4.0
 const FOG_FADE_SECONDS: float = 3.0
 ## Shader globals are pushed at most this often, and only when they change by more than the epsilon.

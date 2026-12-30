@@ -8,6 +8,13 @@ const ROAD_SHADER: Shader = preload("res://shaders/world_road.gdshader")
 const GLOW_SHADER: Shader = preload("res://shaders/world_glow.gdshader")
 const AWNING_SHADER: Shader = preload("res://shaders/world_awning.gdshader")
 const HALO_SHADER: Shader = preload("res://shaders/world_halo.gdshader")
+const KIT_SHADER: Shader = preload("res://shaders/world_kit.gdshader")
+const SHOP_SHADER: Shader = preload("res://shaders/world_shop.gdshader")
+const FOLIAGE_SHADER: Shader = preload("res://shaders/world_foliage.gdshader")
+const FENCE_SHADER: Shader = preload("res://shaders/world_fence.gdshader")
+const GRAFFITI_SHADER: Shader = preload("res://shaders/world_graffiti.gdshader")
+const STEAM_SHADER: Shader = preload("res://shaders/world_steam.gdshader")
+const HLOD_SHADER: Shader = preload("res://shaders/city_hlod.gdshader")
 
 const NOISE_SIZE: int = 256
 ## Roll-up shutter ribs (texture size and ribs per metre).
@@ -150,9 +157,35 @@ static func _awning(a: Color, b: Color, striped: float) -> ShaderMaterial:
 	return m
 
 
+static func _plain(shader: Shader) -> ShaderMaterial:
+	var m: ShaderMaterial = ShaderMaterial.new()
+	m.shader = shader
+	m.set_shader_parameter(&"srgb_probe", Color(0.5, 0.5, 0.5))
+	return m
+
+
 static func _create(key: StringName) -> Material:
 	var frame_light: Color = Color(0.74, 0.7, 0.62)
 	match key:
+		# Merged materials of the city chunks (MaterialPalette). "shop_mix:<district>" = one per district.
+		&"ground_mix":
+			var ground_mix: ShaderMaterial = _road(Color.BLACK, Color.BLACK, 0.5, 0.0, 0.9, 0.0)
+			MaterialPalette.apply_ground(ground_mix)
+			return ground_mix
+		&"facade_mix":
+			var facade_mix: ShaderMaterial = _plain(FACADE_SHADER)
+			MaterialPalette.apply_facades(facade_mix)
+			return facade_mix
+		&"kit":
+			return _plain(KIT_SHADER)
+		&"foliage":
+			return _plain(FOLIAGE_SHADER)
+		&"hlod":
+			return _plain(HLOD_SHADER)
+		&"steam":
+			return _plain(STEAM_SHADER)
+		&"chain_link":
+			return _plain(FENCE_SHADER)
 		&"facade_brick_red":
 			return _facade(Color(0.46, 0.17, 0.12), Color(0.34, 0.12, 0.09), Color(0.52, 0.49, 0.45), 0.0, frame_light)
 		&"facade_brick_brown":
@@ -289,5 +322,17 @@ static func _create(key: StringName) -> Material:
 			var pm: StandardMaterial3D = _std(Color.WHITE, 0.8)
 			pm.vertex_color_use_as_albedo = true
 			return pm
+	if String(key).begins_with("shop_mix"):
+		return _plain(SHOP_SHADER)
+	if String(key).begins_with("graffiti"):
+		return _plain(GRAFFITI_SHADER)
+	if MaterialPalette.KIT.has(key):
+		return _std((MaterialPalette.KIT[key] as Array)[0], 0.8)
+	if MaterialPalette.facade_index(key) >= 0:
+		var e: Array = MaterialPalette.FACADES[MaterialPalette.facade_index(key)]
+		return _facade(e[1], e[2], e[3], 1.0 if int(e[5]) == 1 else 0.0, e[4])
+	if MaterialPalette.ground_index(key) >= 0:
+		var g: Array = MaterialPalette.GROUND[MaterialPalette.ground_index(key)]
+		return _road(g[1], g[2], float(g[3]), float(g[4]), float(g[5]), float(g[6]))
 	push_warning("WorldMaterials: unknown material key %s" % key)
 	return _std(Color(0.5, 0.5, 0.5), 0.8)

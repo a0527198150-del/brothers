@@ -15,6 +15,7 @@ streets = Array[Dictionary]([{
 "half_road": 7.0,
 "id": &"street_1",
 "name_key": "DISTRICT_STREET_1",
+"surface": "asphalt_old",
 "to": 2000.0
 }, {
 "axis": 0,
@@ -23,6 +24,7 @@ streets = Array[Dictionary]([{
 "half_road": 7.0,
 "id": &"street_2",
 "name_key": "DISTRICT_STREET_2",
+"surface": "asphalt_old",
 "to": 2000.0
 }, {
 "axis": 0,
@@ -31,6 +33,7 @@ streets = Array[Dictionary]([{
 "half_road": 7.0,
 "id": &"street_3",
 "name_key": "DISTRICT_STREET_3",
+"surface": "asphalt_old",
 "to": 2000.0
 }, {
 "axis": 0,
@@ -39,6 +42,7 @@ streets = Array[Dictionary]([{
 "half_road": 7.0,
 "id": &"street_4",
 "name_key": "DISTRICT_STREET_4",
+"surface": "asphalt_old",
 "to": 2000.0
 }, {
 "axis": 0,
@@ -47,6 +51,7 @@ streets = Array[Dictionary]([{
 "half_road": 7.0,
 "id": &"street_5",
 "name_key": "DISTRICT_STREET_5",
+"surface": "asphalt_old",
 "to": 2000.0
 }, {
 "axis": 0,
@@ -55,6 +60,7 @@ streets = Array[Dictionary]([{
 "half_road": 7.0,
 "id": &"street_6",
 "name_key": "DISTRICT_STREET_6",
+"surface": "asphalt_old",
 "to": 2000.0
 }, {
 "axis": 0,
@@ -63,6 +69,7 @@ streets = Array[Dictionary]([{
 "half_road": 7.0,
 "id": &"street_7",
 "name_key": "DISTRICT_STREET_7",
+"surface": "asphalt_old",
 "to": 2000.0
 }, {
 "axis": 0,
@@ -71,6 +78,7 @@ streets = Array[Dictionary]([{
 "half_road": 7.0,
 "id": &"street_8",
 "name_key": "DISTRICT_STREET_8",
+"surface": "asphalt_old",
 "to": 2000.0
 }, {
 "axis": 0,
@@ -79,6 +87,7 @@ streets = Array[Dictionary]([{
 "half_road": 7.0,
 "id": &"street_9",
 "name_key": "DISTRICT_STREET_9",
+"surface": "asphalt_old",
 "to": 2000.0
 }, {
 "axis": 0,
@@ -87,6 +96,7 @@ streets = Array[Dictionary]([{
 "half_road": 7.0,
 "id": &"street_10",
 "name_key": "DISTRICT_STREET_10",
+"surface": "asphalt_old",
 "to": 2000.0
 }, {
 "axis": 0,
@@ -95,6 +105,7 @@ streets = Array[Dictionary]([{
 "half_road": 7.0,
 "id": &"street_11",
 "name_key": "DISTRICT_STREET_11",
+"surface": "asphalt_old",
 "to": 2000.0
 }, {
 "axis": 0,
@@ -103,39 +114,51 @@ streets = Array[Dictionary]([{
 "half_road": 7.0,
 "id": &"street_12",
 "name_key": "DISTRICT_STREET_12",
+"surface": "asphalt_old",
 "to": 2000.0
 }, {
 "axis": 1,
 "coord": 1060.0,
-"from": 1500.0,
+"from": 1545.0,
 "half_road": 7.0,
 "id": &"ave_oaks",
 "name_key": "DISTRICT_AVE_OAKS",
-"to": 2500.0
+"surface": "asphalt_old",
+"to": 2447.0
 }, {
 "axis": 1,
 "coord": 1300.0,
-"from": 1500.0,
+"from": 1545.0,
 "half_road": 7.0,
 "id": &"ave_cypress",
 "name_key": "DISTRICT_AVE_CYPRESS",
-"to": 2500.0
+"surface": "asphalt_old",
+"to": 2447.0
 }, {
 "axis": 1,
 "coord": 1560.0,
-"from": 1500.0,
-"half_road": 7.0,
+"from": 1545.0,
+"furniture": {
+"lamp_step": 28.0
+},
+"half_road": 12.5,
 "id": &"ave_liberty",
+"kind": "avenue",
+"lanes": 3,
+"median": 1.6,
 "name_key": "DISTRICT_AVE_LIBERTY",
+"speed_kmh": 50.0,
+"surface": "asphalt",
 "to": 2500.0
 }, {
 "axis": 1,
 "coord": 1820.0,
-"from": 1500.0,
+"from": 1545.0,
 "half_road": 7.0,
 "id": &"ave_cedars",
 "name_key": "DISTRICT_AVE_CEDARS",
-"to": 2500.0
+"surface": "asphalt_old",
+"to": 2447.0
 }])
 lots = Array[Dictionary]([{
 "facing": 0.0,
@@ -514,7 +537,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_2_0_10",
 "kind": &"building",
-"rect": Rect2(1521.8724, 1556, 26.827515, 21.619287)
+"rect": Rect2(1521.8724, 1556, 21.327515, 21.619287)
 }, {
 "block": 2,
 "facing": 0.0,
@@ -594,15 +617,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_2_1_9",
 "kind": &"building",
-"rect": Rect2(1502.0199, 1592.6053, 25.935707, 23.394642)
-}, {
-"block": 2,
-"facing": 0.0,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_2_1_10",
-"kind": &"building",
-"rect": Rect2(1528.5557, 1590.6622, 20.144392, 25.337715)
+"rect": Rect2(1502.0199, 1592.6053, 41.1801, 23.394642)
 }, {
 "block": 3,
 "facing": 3.141592653589793,
@@ -610,7 +625,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_3_0_0",
 "kind": &"building",
-"rect": Rect2(1571.3, 1556, 15.602308, 23.453926)
+"rect": Rect2(1576.8, 1556, 15.602308, 23.453926)
 }, {
 "block": 3,
 "facing": 3.141592653589793,
@@ -618,7 +633,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_3_0_1",
 "kind": &"building",
-"rect": Rect2(1587.5023, 1556, 16.113161, 21.731766)
+"rect": Rect2(1593.0023, 1556, 16.113161, 21.731766)
 }, {
 "block": 3,
 "facing": 3.141592653589793,
@@ -626,7 +641,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_3_0_2",
 "kind": &"building",
-"rect": Rect2(1604.2155, 1556, 20.671926, 24.56522)
+"rect": Rect2(1609.7155, 1556, 20.671926, 24.56522)
 }, {
 "block": 3,
 "facing": 3.141592653589793,
@@ -634,7 +649,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_3_0_3",
 "kind": &"building",
-"rect": Rect2(1625.4874, 1556, 16.07659, 25.583546)
+"rect": Rect2(1630.9874, 1556, 16.07659, 25.583546)
 }, {
 "block": 3,
 "facing": 3.141592653589793,
@@ -642,7 +657,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_3_0_4",
 "kind": &"building",
-"rect": Rect2(1642.164, 1556, 27.112223, 24.759735)
+"rect": Rect2(1647.664, 1556, 27.112223, 24.759735)
 }, {
 "block": 3,
 "facing": 3.141592653589793,
@@ -650,7 +665,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_3_0_5",
 "kind": &"building",
-"rect": Rect2(1669.8762, 1556, 18.706188, 23.581919)
+"rect": Rect2(1675.3762, 1556, 18.706188, 23.581919)
 }, {
 "block": 3,
 "facing": 3.141592653589793,
@@ -658,7 +673,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_3_0_6",
 "kind": &"building",
-"rect": Rect2(1689.1824, 1556, 18.479696, 23.192513)
+"rect": Rect2(1694.6824, 1556, 18.479696, 23.192513)
 }, {
 "block": 3,
 "facing": 3.141592653589793,
@@ -666,7 +681,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_3_0_7",
 "kind": &"building",
-"rect": Rect2(1708.2621, 1556, 23.821321, 24.61385)
+"rect": Rect2(1713.7621, 1556, 23.821321, 24.61385)
 }, {
 "block": 3,
 "facing": 3.141592653589793,
@@ -674,7 +689,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_3_0_10",
 "kind": &"building",
-"rect": Rect2(1782.3961, 1556, 26.303896, 25.750307)
+"rect": Rect2(1787.8961, 1556, 20.803896, 25.750307)
 }, {
 "block": 3,
 "facing": 0.0,
@@ -682,7 +697,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_3_1_0",
 "kind": &"building",
-"rect": Rect2(1571.3, 1591.8632, 22.228722, 24.136852)
+"rect": Rect2(1576.8, 1591.8632, 22.228722, 24.136852)
 }, {
 "block": 3,
 "facing": 0.0,
@@ -690,7 +705,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_3_1_1",
 "kind": &"building",
-"rect": Rect2(1594.1287, 1590.653, 23.89584, 25.346996)
+"rect": Rect2(1599.6287, 1590.653, 23.89584, 25.346996)
 }, {
 "block": 3,
 "facing": 0.0,
@@ -698,7 +713,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_3_1_2",
 "kind": &"building",
-"rect": Rect2(1618.6245, 1591.98, 25.47996, 24.019981)
+"rect": Rect2(1624.1245, 1591.98, 25.47996, 24.019981)
 }, {
 "block": 3,
 "facing": 0.0,
@@ -706,7 +721,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_3_1_3",
 "kind": &"building",
-"rect": Rect2(1644.7045, 1595.1676, 20.752573, 20.832384)
+"rect": Rect2(1650.2045, 1595.1676, 20.752573, 20.832384)
 }, {
 "block": 3,
 "facing": 0.0,
@@ -714,7 +729,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_3_1_4",
 "kind": &"building",
-"rect": Rect2(1666.0571, 1593.1141, 22.673113, 22.885859)
+"rect": Rect2(1671.5571, 1593.1141, 22.673113, 22.885859)
 }, {
 "block": 3,
 "facing": 0.0,
@@ -722,7 +737,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_3_1_5",
 "kind": &"building",
-"rect": Rect2(1689.3302, 1590.6777, 15.55084, 25.322235)
+"rect": Rect2(1694.8302, 1590.6777, 15.55084, 25.322235)
 }, {
 "block": 3,
 "facing": 0.0,
@@ -730,15 +745,15 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_3_1_6",
 "kind": &"building",
-"rect": Rect2(1705.4811, 1595.0914, 24.272703, 20.908592)
+"rect": Rect2(1710.9811, 1595.0914, 24.272703, 20.908592)
 }, {
 "block": 3,
 "facing": 0.0,
 "floors_max": 6,
 "floors_min": 3,
-"id": &"b_3_1_10",
+"id": &"b_3_1_9",
 "kind": &"building",
-"rect": Rect2(1789.4016, 1595.4703, 19.29839, 20.529604)
+"rect": Rect2(1776.9336, 1593.5475, 31.766388, 22.452568)
 }, {
 "block": 4,
 "facing": 3.141592653589793,
@@ -1146,7 +1161,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_7_0_10",
 "kind": &"building",
-"rect": Rect2(1521.5221, 1638, 27.177912, 22.182522)
+"rect": Rect2(1521.5221, 1638, 21.677912, 22.182522)
 }, {
 "block": 7,
 "facing": 0.0,
@@ -1226,7 +1241,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_7_1_9",
 "kind": &"building",
-"rect": Rect2(1516.8771, 1677.4626, 31.822886, 20.537361)
+"rect": Rect2(1516.8771, 1677.4626, 26.322886, 20.537361)
 }, {
 "block": 8,
 "facing": 3.141592653589793,
@@ -1234,7 +1249,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_8_0_0",
 "kind": &"building",
-"rect": Rect2(1571.3, 1638, 15.524456, 24.284494)
+"rect": Rect2(1576.8, 1638, 15.524456, 24.284494)
 }, {
 "block": 8,
 "facing": 3.141592653589793,
@@ -1242,7 +1257,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_8_0_1",
 "kind": &"building",
-"rect": Rect2(1587.4244, 1638, 20.048346, 23.251348)
+"rect": Rect2(1592.9244, 1638, 20.048346, 23.251348)
 }, {
 "block": 8,
 "facing": 3.141592653589793,
@@ -1250,7 +1265,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_8_0_2",
 "kind": &"building",
-"rect": Rect2(1608.0728, 1638, 23.945406, 20.798061)
+"rect": Rect2(1613.5728, 1638, 23.945406, 20.798061)
 }, {
 "block": 8,
 "facing": 3.141592653589793,
@@ -1258,7 +1273,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_8_0_3",
 "kind": &"building",
-"rect": Rect2(1632.6182, 1638, 27.200264, 23.844135)
+"rect": Rect2(1638.1182, 1638, 27.200264, 23.844135)
 }, {
 "block": 8,
 "facing": 3.141592653589793,
@@ -1266,7 +1281,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_8_0_4",
 "kind": &"building",
-"rect": Rect2(1660.4185, 1638, 18.567047, 21.761711)
+"rect": Rect2(1665.9185, 1638, 18.567047, 21.761711)
 }, {
 "block": 8,
 "facing": 3.141592653589793,
@@ -1274,7 +1289,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_8_0_5",
 "kind": &"building",
-"rect": Rect2(1679.5856, 1638, 21.965471, 22.181868)
+"rect": Rect2(1685.0856, 1638, 21.965471, 22.181868)
 }, {
 "block": 8,
 "facing": 3.141592653589793,
@@ -1282,7 +1297,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_8_0_6",
 "kind": &"building",
-"rect": Rect2(1702.151, 1638, 26.159101, 20.555777)
+"rect": Rect2(1707.651, 1638, 26.159101, 20.555777)
 }, {
 "block": 8,
 "facing": 3.141592653589793,
@@ -1290,7 +1305,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_8_0_7",
 "kind": &"building",
-"rect": Rect2(1728.91, 1638, 16.393034, 20.104916)
+"rect": Rect2(1734.41, 1638, 16.393034, 20.104916)
 }, {
 "block": 8,
 "facing": 3.141592653589793,
@@ -1298,7 +1313,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_8_0_8",
 "kind": &"building",
-"rect": Rect2(1745.9031, 1638, 19.717802, 22.117954)
+"rect": Rect2(1751.4031, 1638, 19.717802, 22.117954)
 }, {
 "block": 8,
 "facing": 3.141592653589793,
@@ -1306,15 +1321,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_8_0_9",
 "kind": &"building",
-"rect": Rect2(1766.221, 1638, 24.861101, 22.18803)
-}, {
-"block": 8,
-"facing": 3.141592653589793,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_8_0_10",
-"kind": &"building",
-"rect": Rect2(1791.682, 1638, 17.017967, 24.451916)
+"rect": Rect2(1771.721, 1638, 36.97907, 22.18803)
 }, {
 "block": 8,
 "facing": 0.0,
@@ -1322,7 +1329,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_8_1_0",
 "kind": &"building",
-"rect": Rect2(1571.3, 1674.106, 22.402708, 23.894056)
+"rect": Rect2(1576.8, 1673.5481, 21.98083, 24.451916)
 }, {
 "block": 8,
 "facing": 0.0,
@@ -1330,7 +1337,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_8_1_1",
 "kind": &"building",
-"rect": Rect2(1594.3027, 1675.1769, 24.803228, 22.82312)
+"rect": Rect2(1599.3809, 1674.106, 22.402708, 23.894056)
 }, {
 "block": 8,
 "facing": 0.0,
@@ -1338,7 +1345,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_8_1_2",
 "kind": &"building",
-"rect": Rect2(1619.7059, 1672.014, 25.879261, 25.98594)
+"rect": Rect2(1622.3835, 1675.1769, 24.803228, 22.82312)
 }, {
 "block": 8,
 "facing": 0.0,
@@ -1346,7 +1353,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_8_1_3",
 "kind": &"building",
-"rect": Rect2(1646.1852, 1674.5636, 19.460634, 23.436409)
+"rect": Rect2(1647.7867, 1672.014, 25.879261, 25.98594)
 }, {
 "block": 8,
 "facing": 0.0,
@@ -1354,7 +1361,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_8_1_4",
 "kind": &"building",
-"rect": Rect2(1666.2458, 1676.5416, 25.775148, 21.4584)
+"rect": Rect2(1674.266, 1674.5636, 19.460634, 23.436409)
 }, {
 "block": 8,
 "facing": 0.0,
@@ -1362,7 +1369,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_8_1_5",
 "kind": &"building",
-"rect": Rect2(1692.621, 1676.6139, 17.367275, 21.38614)
+"rect": Rect2(1694.3267, 1676.5416, 25.775148, 21.4584)
 }, {
 "block": 8,
 "facing": 0.0,
@@ -1370,7 +1377,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_8_1_6",
 "kind": &"building",
-"rect": Rect2(1710.5883, 1676.2909, 24.300966, 21.709118)
+"rect": Rect2(1720.7018, 1676.6139, 17.367275, 21.38614)
 }, {
 "block": 8,
 "facing": 0.0,
@@ -1378,7 +1385,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_8_1_7",
 "kind": &"building",
-"rect": Rect2(1735.4893, 1674.4692, 19.409887, 23.530722)
+"rect": Rect2(1738.6691, 1676.2909, 24.300966, 21.709118)
 }, {
 "block": 8,
 "facing": 0.0,
@@ -1386,7 +1393,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_8_1_8",
 "kind": &"building",
-"rect": Rect2(1755.4991, 1677.0298, 26.178072, 20.970163)
+"rect": Rect2(1763.5701, 1674.4692, 19.409887, 23.530722)
 }, {
 "block": 8,
 "facing": 0.0,
@@ -1394,7 +1401,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_8_1_9",
 "kind": &"building",
-"rect": Rect2(1782.2772, 1673.0261, 26.422815, 24.973919)
+"rect": Rect2(1783.58, 1677.0298, 25.120058, 20.970163)
 }, {
 "block": 9,
 "facing": 3.141592653589793,
@@ -1866,7 +1873,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_12_1_9",
 "kind": &"building",
-"rect": Rect2(1521.7417, 1755.694, 26.958261, 24.305977)
+"rect": Rect2(1521.7417, 1755.694, 21.458261, 24.305977)
 }, {
 "block": 13,
 "facing": 3.141592653589793,
@@ -1874,7 +1881,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_13_0_3",
 "kind": &"building",
-"rect": Rect2(1631.2523, 1720, 16.695738, 24.350855)
+"rect": Rect2(1636.7523, 1720, 16.695738, 24.350855)
 }, {
 "block": 13,
 "facing": 3.141592653589793,
@@ -1882,7 +1889,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_13_0_4",
 "kind": &"building",
-"rect": Rect2(1648.5481, 1720, 25.0521, 25.568672)
+"rect": Rect2(1654.0481, 1720, 25.0521, 25.568672)
 }, {
 "block": 13,
 "facing": 3.141592653589793,
@@ -1890,7 +1897,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_13_0_5",
 "kind": &"building",
-"rect": Rect2(1674.2002, 1720, 17.218699, 21.918274)
+"rect": Rect2(1679.7002, 1720, 17.218699, 21.918274)
 }, {
 "block": 13,
 "facing": 3.141592653589793,
@@ -1898,7 +1905,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_13_0_6",
 "kind": &"building",
-"rect": Rect2(1692.0189, 1720, 21.334547, 20.57948)
+"rect": Rect2(1697.5189, 1720, 21.334547, 20.57948)
 }, {
 "block": 13,
 "facing": 3.141592653589793,
@@ -1906,7 +1913,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_13_0_7",
 "kind": &"building",
-"rect": Rect2(1713.9535, 1720, 19.398483, 25.259993)
+"rect": Rect2(1719.4535, 1720, 19.398483, 25.259993)
 }, {
 "block": 13,
 "facing": 3.141592653589793,
@@ -1914,7 +1921,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_13_0_8",
 "kind": &"building",
-"rect": Rect2(1733.9519, 1720, 21.954288, 23.22607)
+"rect": Rect2(1739.4519, 1720, 21.954288, 23.22607)
 }, {
 "block": 13,
 "facing": 3.141592653589793,
@@ -1922,7 +1929,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_13_0_9",
 "kind": &"building",
-"rect": Rect2(1756.5062, 1720, 21.06437, 21.712849)
+"rect": Rect2(1762.0062, 1720, 21.06437, 21.712849)
 }, {
 "block": 13,
 "facing": 3.141592653589793,
@@ -1930,7 +1937,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_13_0_10",
 "kind": &"building",
-"rect": Rect2(1778.1707, 1720, 30.529402, 23.093096)
+"rect": Rect2(1783.6707, 1720, 25.029402, 23.093096)
 }, {
 "block": 13,
 "facing": 0.0,
@@ -1938,7 +1945,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_13_1_4",
 "kind": &"building",
-"rect": Rect2(1658.5842, 1759.1945, 15.682781, 20.805489)
+"rect": Rect2(1664.0842, 1759.1945, 15.682781, 20.805489)
 }, {
 "block": 13,
 "facing": 0.0,
@@ -1946,7 +1953,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_13_1_5",
 "kind": &"building",
-"rect": Rect2(1674.8671, 1758.894, 19.142696, 21.105925)
+"rect": Rect2(1680.3671, 1758.894, 19.142696, 21.105925)
 }, {
 "block": 13,
 "facing": 0.0,
@@ -1954,7 +1961,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_13_1_6",
 "kind": &"building",
-"rect": Rect2(1694.6097, 1757.7288, 18.036041, 22.27122)
+"rect": Rect2(1700.1097, 1757.7288, 18.036041, 22.27122)
 }, {
 "block": 13,
 "facing": 0.0,
@@ -1962,7 +1969,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_13_1_7",
 "kind": &"building",
-"rect": Rect2(1713.2458, 1757.5099, 23.116617, 22.490099)
+"rect": Rect2(1718.7458, 1757.5099, 23.116617, 22.490099)
 }, {
 "block": 13,
 "facing": 0.0,
@@ -1970,7 +1977,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_13_1_8",
 "kind": &"building",
-"rect": Rect2(1736.9624, 1757.586, 25.934877, 22.413916)
+"rect": Rect2(1742.4624, 1757.586, 25.934877, 22.413916)
 }, {
 "block": 13,
 "facing": 0.0,
@@ -1978,7 +1985,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_13_1_9",
 "kind": &"building",
-"rect": Rect2(1763.4973, 1759.6282, 21.613337, 20.371765)
+"rect": Rect2(1768.9973, 1759.6282, 21.613337, 20.371765)
 }, {
 "block": 13,
 "facing": 0.0,
@@ -1986,7 +1993,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_13_1_10",
 "kind": &"building",
-"rect": Rect2(1785.7106, 1759.003, 22.98937, 20.996983)
+"rect": Rect2(1791.2106, 1759.003, 17.48937, 20.996983)
 }, {
 "block": 14,
 "facing": 3.141592653589793,
@@ -2370,7 +2377,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_17_0_10",
 "kind": &"building",
-"rect": Rect2(1526.0597, 1802, 22.640314, 23.529354)
+"rect": Rect2(1526.0597, 1802, 17.140314, 23.529354)
 }, {
 "block": 17,
 "facing": 0.0,
@@ -2450,7 +2457,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_17_1_9",
 "kind": &"building",
-"rect": Rect2(1522.7878, 1837.6517, 25.912144, 24.348248)
+"rect": Rect2(1522.7878, 1837.6517, 20.412144, 24.348248)
 }, {
 "block": 18,
 "facing": 3.141592653589793,
@@ -2458,7 +2465,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_18_0_0",
 "kind": &"building",
-"rect": Rect2(1571.3, 1802, 25.711527, 25.547705)
+"rect": Rect2(1576.8, 1802, 25.711527, 25.547705)
 }, {
 "block": 18,
 "facing": 3.141592653589793,
@@ -2466,7 +2473,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_18_0_1",
 "kind": &"building",
-"rect": Rect2(1597.6116, 1802, 16.539948, 21.6556)
+"rect": Rect2(1603.1116, 1802, 16.539948, 21.6556)
 }, {
 "block": 18,
 "facing": 3.141592653589793,
@@ -2474,7 +2481,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_18_0_2",
 "kind": &"building",
-"rect": Rect2(1614.7515, 1802, 26.417446, 20.675156)
+"rect": Rect2(1620.2515, 1802, 26.417446, 20.675156)
 }, {
 "block": 18,
 "facing": 3.141592653589793,
@@ -2482,7 +2489,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_18_0_3",
 "kind": &"building",
-"rect": Rect2(1641.7689, 1802, 25.28572, 21.615406)
+"rect": Rect2(1647.2689, 1802, 25.28572, 21.615406)
 }, {
 "block": 18,
 "facing": 3.141592653589793,
@@ -2490,7 +2497,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_18_0_4",
 "kind": &"building",
-"rect": Rect2(1667.6547, 1802, 19.898993, 20.72321)
+"rect": Rect2(1673.1547, 1802, 19.898993, 20.72321)
 }, {
 "block": 18,
 "facing": 3.141592653589793,
@@ -2498,7 +2505,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_18_0_5",
 "kind": &"building",
-"rect": Rect2(1688.1537, 1802, 24.576958, 23.96284)
+"rect": Rect2(1693.6537, 1802, 24.576958, 23.96284)
 }, {
 "block": 18,
 "facing": 3.141592653589793,
@@ -2506,7 +2513,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_18_0_6",
 "kind": &"building",
-"rect": Rect2(1713.3306, 1802, 17.672358, 24.74572)
+"rect": Rect2(1718.8306, 1802, 17.672358, 24.74572)
 }, {
 "block": 18,
 "facing": 3.141592653589793,
@@ -2514,7 +2521,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_18_0_7",
 "kind": &"building",
-"rect": Rect2(1731.6029, 1802, 23.904787, 21.546654)
+"rect": Rect2(1737.1029, 1802, 23.904787, 21.546654)
 }, {
 "block": 18,
 "facing": 3.141592653589793,
@@ -2522,7 +2529,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_18_0_8",
 "kind": &"building",
-"rect": Rect2(1756.1078, 1802, 16.367458, 22.851908)
+"rect": Rect2(1761.6078, 1802, 16.367458, 22.851908)
 }, {
 "block": 18,
 "facing": 3.141592653589793,
@@ -2530,7 +2537,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_18_0_9",
 "kind": &"building",
-"rect": Rect2(1773.0752, 1802, 35.6248, 20.547607)
+"rect": Rect2(1778.5752, 1802, 30.124802, 20.547607)
 }, {
 "block": 18,
 "facing": 0.0,
@@ -2538,7 +2545,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_18_1_0",
 "kind": &"building",
-"rect": Rect2(1571.3, 1839.6259, 20.759893, 22.37415)
+"rect": Rect2(1576.8, 1839.6259, 20.759893, 22.37415)
 }, {
 "block": 18,
 "facing": 0.0,
@@ -2546,7 +2553,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_18_1_1",
 "kind": &"building",
-"rect": Rect2(1592.6599, 1836.309, 22.061209, 25.691076)
+"rect": Rect2(1598.1599, 1836.309, 22.061209, 25.691076)
 }, {
 "block": 18,
 "facing": 0.0,
@@ -2554,7 +2561,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_18_1_2",
 "kind": &"building",
-"rect": Rect2(1615.321, 1836.8442, 26.514359, 25.155725)
+"rect": Rect2(1620.821, 1836.8442, 26.514359, 25.155725)
 }, {
 "block": 18,
 "facing": 0.0,
@@ -2562,7 +2569,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_18_1_3",
 "kind": &"building",
-"rect": Rect2(1642.4354, 1838.854, 26.495821, 23.146027)
+"rect": Rect2(1647.9354, 1838.854, 26.495821, 23.146027)
 }, {
 "block": 18,
 "facing": 0.0,
@@ -2570,7 +2577,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_18_1_4",
 "kind": &"building",
-"rect": Rect2(1669.5313, 1839.6434, 23.33481, 22.35651)
+"rect": Rect2(1675.0313, 1839.6434, 23.33481, 22.35651)
 }, {
 "block": 18,
 "facing": 0.0,
@@ -2578,7 +2585,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_18_1_5",
 "kind": &"building",
-"rect": Rect2(1693.4661, 1841.9224, 19.55073, 20.077578)
+"rect": Rect2(1698.9661, 1841.9224, 19.55073, 20.077578)
 }, {
 "block": 18,
 "facing": 0.0,
@@ -2586,7 +2593,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_18_1_6",
 "kind": &"building",
-"rect": Rect2(1713.6168, 1837.8711, 16.052921, 24.12892)
+"rect": Rect2(1719.1168, 1837.8711, 16.052921, 24.12892)
 }, {
 "block": 18,
 "facing": 0.0,
@@ -2594,7 +2601,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_18_1_7",
 "kind": &"building",
-"rect": Rect2(1730.2698, 1840.7225, 17.272604, 21.277443)
+"rect": Rect2(1735.7698, 1840.7225, 17.272604, 21.277443)
 }, {
 "block": 18,
 "facing": 0.0,
@@ -2602,7 +2609,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_18_1_8",
 "kind": &"building",
-"rect": Rect2(1748.1423, 1837.1149, 26.743553, 24.885183)
+"rect": Rect2(1753.6423, 1837.1149, 26.743553, 24.885183)
 }, {
 "block": 18,
 "facing": 0.0,
@@ -2610,7 +2617,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_18_1_9",
 "kind": &"building",
-"rect": Rect2(1775.486, 1840.7771, 33.214096, 21.222961)
+"rect": Rect2(1780.986, 1840.7771, 27.714096, 21.222961)
 }, {
 "block": 19,
 "facing": 3.141592653589793,
@@ -2970,7 +2977,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_22_0_9",
 "kind": &"building",
-"rect": Rect2(1517.7708, 1884, 30.929237, 22.351244)
+"rect": Rect2(1517.7708, 1884, 25.429237, 22.351244)
 }, {
 "block": 22,
 "facing": 0.0,
@@ -3050,7 +3057,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_22_1_9",
 "kind": &"building",
-"rect": Rect2(1520.9487, 1918.5873, 27.751234, 25.4127)
+"rect": Rect2(1520.9487, 1918.5873, 22.251234, 25.4127)
 }, {
 "block": 23,
 "facing": 3.141592653589793,
@@ -3058,7 +3065,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_23_0_0",
 "kind": &"building",
-"rect": Rect2(1571.3, 1884, 17.258184, 24.953938)
+"rect": Rect2(1576.8, 1884, 17.258184, 24.953938)
 }, {
 "block": 23,
 "facing": 3.141592653589793,
@@ -3066,7 +3073,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_23_0_1",
 "kind": &"building",
-"rect": Rect2(1589.1582, 1884, 26.01758, 23.49969)
+"rect": Rect2(1594.6582, 1884, 26.01758, 23.49969)
 }, {
 "block": 23,
 "facing": 3.141592653589793,
@@ -3074,7 +3081,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_23_0_2",
 "kind": &"building",
-"rect": Rect2(1615.7758, 1884, 22.587683, 23.947145)
+"rect": Rect2(1621.2758, 1884, 22.587683, 23.947145)
 }, {
 "block": 23,
 "facing": 3.141592653589793,
@@ -3082,7 +3089,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_23_0_3",
 "kind": &"building",
-"rect": Rect2(1638.9635, 1884, 17.582724, 21.477968)
+"rect": Rect2(1644.4635, 1884, 17.582724, 21.477968)
 }, {
 "block": 23,
 "facing": 3.141592653589793,
@@ -3090,7 +3097,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_23_0_4",
 "kind": &"building",
-"rect": Rect2(1657.1461, 1884, 25.355494, 20.147514)
+"rect": Rect2(1662.6461, 1884, 25.355494, 20.147514)
 }, {
 "block": 23,
 "facing": 3.141592653589793,
@@ -3098,7 +3105,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_23_0_5",
 "kind": &"building",
-"rect": Rect2(1683.1017, 1884, 21.330128, 22.626173)
+"rect": Rect2(1688.6017, 1884, 21.330128, 22.626173)
 }, {
 "block": 23,
 "facing": 3.141592653589793,
@@ -3106,7 +3113,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_23_0_6",
 "kind": &"building",
-"rect": Rect2(1705.0317, 1884, 26.010468, 24.098637)
+"rect": Rect2(1710.5317, 1884, 26.010468, 24.098637)
 }, {
 "block": 23,
 "facing": 3.141592653589793,
@@ -3114,7 +3121,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_23_0_7",
 "kind": &"building",
-"rect": Rect2(1731.6422, 1884, 23.982738, 23.207443)
+"rect": Rect2(1737.1422, 1884, 23.982738, 23.207443)
 }, {
 "block": 23,
 "facing": 3.141592653589793,
@@ -3122,7 +3129,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_23_0_8",
 "kind": &"building",
-"rect": Rect2(1756.225, 1884, 21.782053, 22.47447)
+"rect": Rect2(1761.725, 1884, 21.782053, 22.47447)
 }, {
 "block": 23,
 "facing": 3.141592653589793,
@@ -3130,7 +3137,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_23_0_9",
 "kind": &"building",
-"rect": Rect2(1778.607, 1884, 30.092945, 22.182775)
+"rect": Rect2(1784.107, 1884, 24.592945, 22.182775)
 }, {
 "block": 23,
 "facing": 0.0,
@@ -3138,7 +3145,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_23_1_0",
 "kind": &"building",
-"rect": Rect2(1571.3, 1918.1309, 25.668627, 25.869081)
+"rect": Rect2(1576.8, 1918.1309, 25.668627, 25.869081)
 }, {
 "block": 23,
 "facing": 0.0,
@@ -3146,7 +3153,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_23_1_1",
 "kind": &"building",
-"rect": Rect2(1597.5686, 1918.416, 16.902122, 25.584026)
+"rect": Rect2(1603.0686, 1918.416, 16.902122, 25.584026)
 }, {
 "block": 23,
 "facing": 0.0,
@@ -3154,7 +3161,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_23_1_2",
 "kind": &"building",
-"rect": Rect2(1615.0708, 1921.598, 22.10723, 22.401936)
+"rect": Rect2(1620.5708, 1921.598, 22.10723, 22.401936)
 }, {
 "block": 23,
 "facing": 0.0,
@@ -3162,7 +3169,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_23_1_3",
 "kind": &"building",
-"rect": Rect2(1637.778, 1920.829, 26.228098, 23.170975)
+"rect": Rect2(1643.278, 1920.829, 26.228098, 23.170975)
 }, {
 "block": 23,
 "facing": 0.0,
@@ -3170,7 +3177,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_23_1_4",
 "kind": &"building",
-"rect": Rect2(1664.6061, 1918.6648, 23.239536, 25.33515)
+"rect": Rect2(1670.1061, 1918.6648, 23.239536, 25.33515)
 }, {
 "block": 23,
 "facing": 0.0,
@@ -3178,7 +3185,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_23_1_5",
 "kind": &"building",
-"rect": Rect2(1688.4456, 1921.4686, 22.946693, 22.531334)
+"rect": Rect2(1693.9456, 1921.4686, 22.946693, 22.531334)
 }, {
 "block": 23,
 "facing": 0.0,
@@ -3186,7 +3193,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_23_1_6",
 "kind": &"building",
-"rect": Rect2(1711.9923, 1919.2378, 27.29964, 24.762217)
+"rect": Rect2(1717.4923, 1919.2378, 27.29964, 24.762217)
 }, {
 "block": 23,
 "facing": 0.0,
@@ -3194,7 +3201,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_23_1_7",
 "kind": &"building",
-"rect": Rect2(1739.892, 1923.8048, 25.751892, 20.195206)
+"rect": Rect2(1745.392, 1923.8048, 25.751892, 20.195206)
 }, {
 "block": 23,
 "facing": 0.0,
@@ -3202,15 +3209,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_23_1_8",
 "kind": &"building",
-"rect": Rect2(1766.2439, 1920.6969, 25.664593, 23.303135)
-}, {
-"block": 23,
-"facing": 0.0,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_23_1_9",
-"kind": &"building",
-"rect": Rect2(1792.5084, 1920.3796, 16.191565, 23.620323)
+"rect": Rect2(1771.7439, 1920.6969, 36.956158, 23.303135)
 }, {
 "block": 24,
 "facing": 3.141592653589793,
@@ -3562,7 +3561,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_27_0_10",
 "kind": &"building",
-"rect": Rect2(1520.7607, 1966, 27.939205, 21.354958)
+"rect": Rect2(1520.7607, 1966, 22.439205, 21.354958)
 }, {
 "block": 27,
 "facing": 0.0,
@@ -3570,7 +3569,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_27_1_10",
 "kind": &"building",
-"rect": Rect2(1519.2231, 2000.1855, 29.476889, 25.814442)
+"rect": Rect2(1519.2231, 2000.1855, 23.976889, 25.814442)
 }, {
 "block": 28,
 "facing": 3.141592653589793,
@@ -3578,7 +3577,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_28_0_0",
 "kind": &"building",
-"rect": Rect2(1571.3, 1966, 18.986925, 22.686523)
+"rect": Rect2(1576.8, 1966, 18.986925, 22.686523)
 }, {
 "block": 28,
 "facing": 3.141592653589793,
@@ -3586,7 +3585,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_28_0_1",
 "kind": &"building",
-"rect": Rect2(1590.887, 1966, 16.320513, 21.76199)
+"rect": Rect2(1596.387, 1966, 16.320513, 21.76199)
 }, {
 "block": 28,
 "facing": 3.141592653589793,
@@ -3594,7 +3593,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_28_0_2",
 "kind": &"building",
-"rect": Rect2(1607.8075, 1966, 23.363703, 24.956867)
+"rect": Rect2(1613.3075, 1966, 23.363703, 24.956867)
 }, {
 "block": 28,
 "facing": 3.141592653589793,
@@ -3602,7 +3601,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_28_0_3",
 "kind": &"building",
-"rect": Rect2(1631.7711, 1966, 26.963476, 20.06625)
+"rect": Rect2(1637.2711, 1966, 26.963476, 20.06625)
 }, {
 "block": 28,
 "facing": 3.141592653589793,
@@ -3610,7 +3609,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_28_0_4",
 "kind": &"building",
-"rect": Rect2(1659.3346, 1966, 15.405437, 20.047792)
+"rect": Rect2(1664.8346, 1966, 15.405437, 20.047792)
 }, {
 "block": 28,
 "facing": 3.141592653589793,
@@ -3618,7 +3617,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_28_0_5",
 "kind": &"building",
-"rect": Rect2(1675.3401, 1966, 20.997198, 21.628384)
+"rect": Rect2(1680.8401, 1966, 20.997198, 21.628384)
 }, {
 "block": 28,
 "facing": 3.141592653589793,
@@ -3626,7 +3625,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_28_0_6",
 "kind": &"building",
-"rect": Rect2(1696.9373, 1966, 26.083338, 21.533607)
+"rect": Rect2(1702.4373, 1966, 26.083338, 21.533607)
 }, {
 "block": 28,
 "facing": 3.141592653589793,
@@ -3634,7 +3633,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_28_0_7",
 "kind": &"building",
-"rect": Rect2(1723.6206, 1966, 24.726267, 22.225994)
+"rect": Rect2(1729.1206, 1966, 24.726267, 22.225994)
 }, {
 "block": 28,
 "facing": 3.141592653589793,
@@ -3642,7 +3641,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_28_0_8",
 "kind": &"building",
-"rect": Rect2(1748.9469, 1966, 21.027805, 24.019558)
+"rect": Rect2(1754.4469, 1966, 21.027805, 24.019558)
 }, {
 "block": 28,
 "facing": 3.141592653589793,
@@ -3650,15 +3649,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_28_0_9",
 "kind": &"building",
-"rect": Rect2(1770.5747, 1966, 19.325087, 20.685257)
-}, {
-"block": 28,
-"facing": 3.141592653589793,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_28_0_10",
-"kind": &"building",
-"rect": Rect2(1790.4998, 1966, 18.200247, 20.501942)
+"rect": Rect2(1776.0747, 1966, 32.625336, 20.685257)
 }, {
 "block": 28,
 "facing": 0.0,
@@ -3666,7 +3657,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_28_1_0",
 "kind": &"building",
-"rect": Rect2(1571.3, 2002.7947, 17.127737, 23.205309)
+"rect": Rect2(1576.8, 2005.498, 24.511011, 20.501942)
 }, {
 "block": 28,
 "facing": 0.0,
@@ -3674,7 +3665,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_28_1_1",
 "kind": &"building",
-"rect": Rect2(1589.0277, 2005.63, 17.024069, 20.370018)
+"rect": Rect2(1601.911, 2002.7947, 17.127737, 23.205309)
 }, {
 "block": 28,
 "facing": 0.0,
@@ -3682,7 +3673,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_28_1_2",
 "kind": &"building",
-"rect": Rect2(1606.6519, 2001.4088, 19.673899, 24.591246)
+"rect": Rect2(1619.6388, 2005.63, 17.024069, 20.370018)
 }, {
 "block": 28,
 "facing": 0.0,
@@ -3690,7 +3681,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_28_1_3",
 "kind": &"building",
-"rect": Rect2(1626.9257, 2001.7596, 18.936506, 24.240305)
+"rect": Rect2(1637.2628, 2001.4088, 19.673899, 24.591246)
 }, {
 "block": 28,
 "facing": 0.0,
@@ -3698,7 +3689,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_28_1_4",
 "kind": &"building",
-"rect": Rect2(1646.4622, 2002.9764, 26.944567, 23.023575)
+"rect": Rect2(1657.5367, 2001.7596, 18.936506, 24.240305)
 }, {
 "block": 28,
 "facing": 0.0,
@@ -3706,7 +3697,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_28_1_5",
 "kind": &"building",
-"rect": Rect2(1674.0068, 2004.0547, 16.268003, 21.945362)
+"rect": Rect2(1677.0732, 2002.9764, 26.944567, 23.023575)
 }, {
 "block": 28,
 "facing": 0.0,
@@ -3714,7 +3705,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_28_1_6",
 "kind": &"building",
-"rect": Rect2(1690.8748, 2004.1367, 26.294489, 21.863245)
+"rect": Rect2(1704.6178, 2004.0547, 16.268003, 21.945362)
 }, {
 "block": 28,
 "facing": 0.0,
@@ -3722,7 +3713,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_28_1_7",
 "kind": &"building",
-"rect": Rect2(1717.7693, 2005.4683, 26.312065, 20.531736)
+"rect": Rect2(1721.4858, 2004.1367, 26.294489, 21.863245)
 }, {
 "block": 28,
 "facing": 0.0,
@@ -3730,7 +3721,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_28_1_8",
 "kind": &"building",
-"rect": Rect2(1744.6814, 2002.5955, 23.997501, 23.40453)
+"rect": Rect2(1748.3802, 2005.4683, 26.312065, 20.531736)
 }, {
 "block": 28,
 "facing": 0.0,
@@ -3738,7 +3729,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_28_1_9",
 "kind": &"building",
-"rect": Rect2(1769.2788, 2001.964, 39.42116, 24.035961)
+"rect": Rect2(1775.2924, 2002.5955, 33.40765, 23.40453)
 }, {
 "block": 29,
 "facing": 3.141592653589793,
@@ -4122,7 +4113,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_32_0_9",
 "kind": &"building",
-"rect": Rect2(1514.0897, 2048, 34.61032, 22.85712)
+"rect": Rect2(1514.0897, 2048, 29.11032, 22.85712)
 }, {
 "block": 32,
 "facing": 0.0,
@@ -4210,7 +4201,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_32_1_10",
 "kind": &"building",
-"rect": Rect2(1527.0756, 2083.7756, 21.624489, 24.224447)
+"rect": Rect2(1527.0756, 2083.7756, 16.124489, 24.224447)
 }, {
 "block": 33,
 "facing": 3.141592653589793,
@@ -4218,7 +4209,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_33_0_0",
 "kind": &"building",
-"rect": Rect2(1571.3, 2048, 26.741915, 25.004883)
+"rect": Rect2(1576.8, 2048, 26.741915, 25.004883)
 }, {
 "block": 33,
 "facing": 3.141592653589793,
@@ -4226,7 +4217,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_33_0_1",
 "kind": &"building",
-"rect": Rect2(1598.642, 2048, 25.448961, 25.096909)
+"rect": Rect2(1604.142, 2048, 25.448961, 25.096909)
 }, {
 "block": 33,
 "facing": 3.141592653589793,
@@ -4234,7 +4225,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_33_0_2",
 "kind": &"building",
-"rect": Rect2(1624.6909, 2048, 16.245409, 23.2257)
+"rect": Rect2(1630.1909, 2048, 16.245409, 23.2257)
 }, {
 "block": 33,
 "facing": 3.141592653589793,
@@ -4242,7 +4233,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_33_0_3",
 "kind": &"building",
-"rect": Rect2(1641.5363, 2048, 21.867458, 20.589104)
+"rect": Rect2(1647.0363, 2048, 21.867458, 20.589104)
 }, {
 "block": 33,
 "facing": 3.141592653589793,
@@ -4250,7 +4241,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_33_0_4",
 "kind": &"building",
-"rect": Rect2(1664.0038, 2048, 20.426544, 23.674751)
+"rect": Rect2(1669.5038, 2048, 20.426544, 23.674751)
 }, {
 "block": 33,
 "facing": 3.141592653589793,
@@ -4258,7 +4249,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_33_0_5",
 "kind": &"building",
-"rect": Rect2(1685.0303, 2048, 17.520828, 25.8002)
+"rect": Rect2(1690.5303, 2048, 17.520828, 25.8002)
 }, {
 "block": 33,
 "facing": 3.141592653589793,
@@ -4266,7 +4257,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_33_0_6",
 "kind": &"building",
-"rect": Rect2(1703.1511, 2048, 20.835348, 22.498034)
+"rect": Rect2(1708.6511, 2048, 20.835348, 22.498034)
 }, {
 "block": 33,
 "facing": 3.141592653589793,
@@ -4274,7 +4265,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_33_0_7",
 "kind": &"building",
-"rect": Rect2(1724.5864, 2048, 16.686502, 25.183622)
+"rect": Rect2(1730.0864, 2048, 16.686502, 25.183622)
 }, {
 "block": 33,
 "facing": 3.141592653589793,
@@ -4282,7 +4273,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_33_0_8",
 "kind": &"building",
-"rect": Rect2(1741.8729, 2048, 19.917927, 22.692448)
+"rect": Rect2(1747.3729, 2048, 19.917927, 22.692448)
 }, {
 "block": 33,
 "facing": 3.141592653589793,
@@ -4290,15 +4281,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_33_0_9",
 "kind": &"building",
-"rect": Rect2(1762.3909, 2048, 25.858946, 23.391575)
-}, {
-"block": 33,
-"facing": 3.141592653589793,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_33_0_10",
-"kind": &"building",
-"rect": Rect2(1788.8499, 2048, 19.850157, 24.233788)
+"rect": Rect2(1767.8909, 2048, 40.809105, 23.391575)
 }, {
 "block": 33,
 "facing": 0.0,
@@ -4306,7 +4289,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_33_1_0",
 "kind": &"building",
-"rect": Rect2(1571.3, 2083.2124, 20.630947, 24.787481)
+"rect": Rect2(1576.8, 2083.766, 20.59007, 24.233788)
 }, {
 "block": 33,
 "facing": 0.0,
@@ -4314,7 +4297,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_33_1_1",
 "kind": &"building",
-"rect": Rect2(1592.531, 2085.941, 15.809238, 22.05911)
+"rect": Rect2(1597.9901, 2083.2124, 20.630947, 24.787481)
 }, {
 "block": 33,
 "facing": 0.0,
@@ -4322,7 +4305,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_33_1_2",
 "kind": &"building",
-"rect": Rect2(1608.9402, 2086.1904, 21.814919, 21.809643)
+"rect": Rect2(1619.2211, 2085.941, 15.809238, 22.05911)
 }, {
 "block": 33,
 "facing": 0.0,
@@ -4330,7 +4313,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_33_1_3",
 "kind": &"building",
-"rect": Rect2(1631.3551, 2083.5522, 22.054844, 24.44777)
+"rect": Rect2(1635.6302, 2086.1904, 21.814919, 21.809643)
 }, {
 "block": 33,
 "facing": 0.0,
@@ -4338,7 +4321,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_33_1_4",
 "kind": &"building",
-"rect": Rect2(1654.01, 2085.708, 22.819918, 22.292109)
+"rect": Rect2(1658.0452, 2083.5522, 22.054844, 24.44777)
 }, {
 "block": 33,
 "facing": 0.0,
@@ -4346,7 +4329,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_33_1_5",
 "kind": &"building",
-"rect": Rect2(1677.4298, 2085.9797, 22.967272, 22.020271)
+"rect": Rect2(1680.7001, 2085.708, 22.819918, 22.292109)
 }, {
 "block": 33,
 "facing": 0.0,
@@ -4354,7 +4337,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_33_1_6",
 "kind": &"building",
-"rect": Rect2(1700.9972, 2083.8645, 23.61781, 24.135464)
+"rect": Rect2(1704.12, 2085.9797, 22.967272, 22.020271)
 }, {
 "block": 33,
 "facing": 0.0,
@@ -4362,7 +4345,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_33_1_7",
 "kind": &"building",
-"rect": Rect2(1725.215, 2085.6099, 22.93719, 22.390108)
+"rect": Rect2(1727.6873, 2083.8645, 23.61781, 24.135464)
 }, {
 "block": 33,
 "facing": 0.0,
@@ -4370,7 +4353,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_33_1_8",
 "kind": &"building",
-"rect": Rect2(1748.7522, 2084.3318, 18.410164, 23.66825)
+"rect": Rect2(1751.905, 2085.6099, 22.93719, 22.390108)
 }, {
 "block": 33,
 "facing": 0.0,
@@ -4378,15 +4361,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_33_1_9",
 "kind": &"building",
-"rect": Rect2(1767.7623, 2086.2678, 22.756098, 21.732298)
-}, {
-"block": 33,
-"facing": 0.0,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_33_1_10",
-"kind": &"building",
-"rect": Rect2(1791.1184, 2087.0198, 17.581598, 20.980305)
+"rect": Rect2(1775.4423, 2084.3318, 33.25779, 23.66825)
 }, {
 "block": 34,
 "facing": 3.141592653589793,
@@ -4786,15 +4761,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_37_0_8",
 "kind": &"building",
-"rect": Rect2(1508.168, 2130, 24.029833, 23.920193)
-}, {
-"block": 37,
-"facing": 3.141592653589793,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_37_0_9",
-"kind": &"building",
-"rect": Rect2(1532.7979, 2130, 15.902197, 25.094217)
+"rect": Rect2(1508.168, 2130, 35.032032, 23.920193)
 }, {
 "block": 37,
 "facing": 0.0,
@@ -4802,7 +4769,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_37_1_0",
 "kind": &"building",
-"rect": Rect2(1311.3, 2169.8901, 22.330992, 20.10994)
+"rect": Rect2(1311.3, 2164.9058, 26.772243, 25.094217)
 }, {
 "block": 37,
 "facing": 0.0,
@@ -4810,7 +4777,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_37_1_1",
 "kind": &"building",
-"rect": Rect2(1334.231, 2166.721, 20.840132, 23.278957)
+"rect": Rect2(1338.6722, 2169.8901, 22.330992, 20.10994)
 }, {
 "block": 37,
 "facing": 0.0,
@@ -4818,7 +4785,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_37_1_2",
 "kind": &"building",
-"rect": Rect2(1355.6711, 2168.6929, 25.342663, 21.30704)
+"rect": Rect2(1361.6033, 2166.721, 20.840132, 23.278957)
 }, {
 "block": 37,
 "facing": 0.0,
@@ -4826,7 +4793,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_37_1_3",
 "kind": &"building",
-"rect": Rect2(1381.6138, 2167.4326, 23.603998, 22.567373)
+"rect": Rect2(1383.0433, 2168.6929, 25.342663, 21.30704)
 }, {
 "block": 37,
 "facing": 0.0,
@@ -4834,7 +4801,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_37_1_4",
 "kind": &"building",
-"rect": Rect2(1405.8177, 2166.1921, 27.32466, 23.807802)
+"rect": Rect2(1408.9861, 2167.4326, 23.603998, 22.567373)
 }, {
 "block": 37,
 "facing": 0.0,
@@ -4842,7 +4809,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_37_1_7",
 "kind": &"building",
-"rect": Rect2(1477.8822, 2165.2917, 27.244371, 24.70821)
+"rect": Rect2(1480.1508, 2167.664, 24.50368, 22.33602)
 }, {
 "block": 37,
 "facing": 0.0,
@@ -4850,15 +4817,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_37_1_8",
 "kind": &"building",
-"rect": Rect2(1505.7266, 2164.1567, 25.59635, 25.843212)
-}, {
-"block": 37,
-"facing": 0.0,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_37_1_9",
-"kind": &"building",
-"rect": Rect2(1531.923, 2165.2878, 16.777075, 24.712141)
+"rect": Rect2(1505.2544, 2165.2917, 37.945553, 24.70821)
 }, {
 "block": 38,
 "facing": 3.141592653589793,
@@ -4866,7 +4825,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_38_0_0",
 "kind": &"building",
-"rect": Rect2(1571.3, 2130, 25.643278, 24.7607)
+"rect": Rect2(1576.8, 2130, 25.643278, 24.7607)
 }, {
 "block": 38,
 "facing": 3.141592653589793,
@@ -4874,7 +4833,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_38_0_1",
 "kind": &"building",
-"rect": Rect2(1597.5433, 2130, 21.323978, 24.512997)
+"rect": Rect2(1603.0433, 2130, 21.323978, 24.512997)
 }, {
 "block": 38,
 "facing": 3.141592653589793,
@@ -4882,7 +4841,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_38_0_2",
 "kind": &"building",
-"rect": Rect2(1619.4673, 2130, 15.507364, 22.101606)
+"rect": Rect2(1624.9673, 2130, 15.507364, 22.101606)
 }, {
 "block": 38,
 "facing": 3.141592653589793,
@@ -4890,7 +4849,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_38_0_3",
 "kind": &"building",
-"rect": Rect2(1635.5746, 2130, 20.899317, 22.593615)
+"rect": Rect2(1641.0746, 2130, 20.899317, 22.593615)
 }, {
 "block": 38,
 "facing": 3.141592653589793,
@@ -4898,7 +4857,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_38_0_4",
 "kind": &"building",
-"rect": Rect2(1657.074, 2130, 26.84265, 25.403215)
+"rect": Rect2(1662.574, 2130, 26.84265, 25.403215)
 }, {
 "block": 38,
 "facing": 3.141592653589793,
@@ -4906,7 +4865,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_38_0_5",
 "kind": &"building",
-"rect": Rect2(1684.5166, 2130, 26.313133, 24.407703)
+"rect": Rect2(1690.0166, 2130, 26.313133, 24.407703)
 }, {
 "block": 38,
 "facing": 3.141592653589793,
@@ -4914,7 +4873,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_38_0_6",
 "kind": &"building",
-"rect": Rect2(1711.4297, 2130, 20.108143, 25.273521)
+"rect": Rect2(1716.9297, 2130, 20.108143, 25.273521)
 }, {
 "block": 38,
 "facing": 3.141592653589793,
@@ -4922,7 +4881,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_38_0_7",
 "kind": &"building",
-"rect": Rect2(1732.1378, 2130, 21.176779, 23.409138)
+"rect": Rect2(1737.6378, 2130, 21.176779, 23.409138)
 }, {
 "block": 38,
 "facing": 3.141592653589793,
@@ -4930,7 +4889,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_38_0_8",
 "kind": &"building",
-"rect": Rect2(1753.9147, 2130, 25.433512, 23.41519)
+"rect": Rect2(1759.4147, 2130, 25.433512, 23.41519)
 }, {
 "block": 38,
 "facing": 3.141592653589793,
@@ -4938,7 +4897,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_38_0_9",
 "kind": &"building",
-"rect": Rect2(1779.9481, 2130, 28.751842, 22.703745)
+"rect": Rect2(1785.4481, 2130, 23.251842, 22.703745)
 }, {
 "block": 38,
 "facing": 0.0,
@@ -4946,7 +4905,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_38_1_0",
 "kind": &"building",
-"rect": Rect2(1571.3, 2165.5352, 20.674505, 24.464773)
+"rect": Rect2(1576.8, 2165.5352, 20.674505, 24.464773)
 }, {
 "block": 38,
 "facing": 0.0,
@@ -4954,7 +4913,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_38_1_1",
 "kind": &"building",
-"rect": Rect2(1592.5745, 2167.7185, 18.484013, 22.281458)
+"rect": Rect2(1598.0745, 2167.7185, 18.484013, 22.281458)
 }, {
 "block": 38,
 "facing": 0.0,
@@ -4962,7 +4921,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_38_1_2",
 "kind": &"building",
-"rect": Rect2(1611.6586, 2165.6375, 18.152842, 24.3625)
+"rect": Rect2(1617.1586, 2165.6375, 18.152842, 24.3625)
 }, {
 "block": 38,
 "facing": 0.0,
@@ -4970,7 +4929,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_38_1_3",
 "kind": &"building",
-"rect": Rect2(1630.4114, 2165.0728, 18.731308, 24.927267)
+"rect": Rect2(1635.9114, 2165.0728, 18.731308, 24.927267)
 }, {
 "block": 38,
 "facing": 0.0,
@@ -4978,7 +4937,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_38_1_4",
 "kind": &"building",
-"rect": Rect2(1649.7427, 2166.2954, 16.697428, 23.704702)
+"rect": Rect2(1655.2427, 2166.2954, 16.697428, 23.704702)
 }, {
 "block": 38,
 "facing": 0.0,
@@ -4986,7 +4945,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_38_1_5",
 "kind": &"building",
-"rect": Rect2(1667.04, 2168.6584, 22.514566, 21.341522)
+"rect": Rect2(1672.54, 2168.6584, 22.514566, 21.341522)
 }, {
 "block": 38,
 "facing": 0.0,
@@ -4994,7 +4953,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_38_1_6",
 "kind": &"building",
-"rect": Rect2(1690.1547, 2167.9548, 20.93876, 22.045202)
+"rect": Rect2(1695.6547, 2167.9548, 20.93876, 22.045202)
 }, {
 "block": 38,
 "facing": 0.0,
@@ -5002,7 +4961,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_38_1_7",
 "kind": &"building",
-"rect": Rect2(1711.6935, 2168.1409, 24.90186, 21.85906)
+"rect": Rect2(1717.1935, 2168.1409, 24.90186, 21.85906)
 }, {
 "block": 38,
 "facing": 0.0,
@@ -5010,7 +4969,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_38_1_8",
 "kind": &"building",
-"rect": Rect2(1737.1953, 2165.877, 17.378094, 24.122929)
+"rect": Rect2(1742.6953, 2165.877, 17.378094, 24.122929)
 }, {
 "block": 38,
 "facing": 0.0,
@@ -5018,7 +4977,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_38_1_9",
 "kind": &"building",
-"rect": Rect2(1755.1733, 2164.1892, 21.705687, 25.810757)
+"rect": Rect2(1760.6733, 2164.1892, 21.705687, 25.810757)
 }, {
 "block": 38,
 "facing": 0.0,
@@ -5026,7 +4985,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_38_1_10",
 "kind": &"building",
-"rect": Rect2(1777.4791, 2167.172, 31.220934, 22.827765)
+"rect": Rect2(1782.9791, 2167.172, 25.720934, 22.827765)
 }, {
 "block": 39,
 "facing": 3.141592653589793,
@@ -5386,15 +5345,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_42_0_9",
 "kind": &"building",
-"rect": Rect2(1505.3788, 2212, 25.709784, 25.98341)
-}, {
-"block": 42,
-"facing": 3.141592653589793,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_42_0_10",
-"kind": &"building",
-"rect": Rect2(1531.6885, 2212, 17.01149, 20.505802)
+"rect": Rect2(1505.3788, 2212, 37.821274, 25.98341)
 }, {
 "block": 42,
 "facing": 0.0,
@@ -5402,7 +5353,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_42_1_0",
 "kind": &"building",
-"rect": Rect2(1311.3, 2246.342, 21.14508, 25.657864)
+"rect": Rect2(1311.3, 2251.4941, 22.402227, 20.505802)
 }, {
 "block": 42,
 "facing": 0.0,
@@ -5410,7 +5361,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_42_1_1",
 "kind": &"building",
-"rect": Rect2(1333.045, 2246.2031, 16.72507, 25.796774)
+"rect": Rect2(1334.3022, 2246.342, 21.14508, 25.657864)
 }, {
 "block": 42,
 "facing": 0.0,
@@ -5418,7 +5369,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_42_1_2",
 "kind": &"building",
-"rect": Rect2(1350.3701, 2249.8647, 18.287672, 22.135315)
+"rect": Rect2(1356.0474, 2246.2031, 16.72507, 25.796774)
 }, {
 "block": 42,
 "facing": 0.0,
@@ -5426,7 +5377,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_42_1_3",
 "kind": &"building",
-"rect": Rect2(1369.2578, 2251.5603, 21.965757, 20.439604)
+"rect": Rect2(1373.3724, 2249.8647, 18.287672, 22.135315)
 }, {
 "block": 42,
 "facing": 0.0,
@@ -5434,7 +5385,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_42_1_4",
 "kind": &"building",
-"rect": Rect2(1391.8236, 2251.8809, 25.034924, 20.119156)
+"rect": Rect2(1392.26, 2251.5603, 21.965757, 20.439604)
 }, {
 "block": 42,
 "facing": 0.0,
@@ -5442,7 +5393,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_42_1_8",
 "kind": &"building",
-"rect": Rect2(1492.6272, 2248.2468, 23.284075, 23.753277)
+"rect": Rect2(1492.2312, 2247.0173, 22.798206, 24.98274)
 }, {
 "block": 42,
 "facing": 0.0,
@@ -5450,7 +5401,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_42_1_9",
 "kind": &"building",
-"rect": Rect2(1516.5114, 2249.2092, 32.1887, 22.790653)
+"rect": Rect2(1515.6294, 2248.2468, 27.570547, 23.753277)
 }, {
 "block": 43,
 "facing": 3.141592653589793,
@@ -5458,7 +5409,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_43_0_0",
 "kind": &"building",
-"rect": Rect2(1571.3, 2212, 16.223858, 21.710253)
+"rect": Rect2(1576.8, 2212, 16.223858, 21.710253)
 }, {
 "block": 43,
 "facing": 3.141592653589793,
@@ -5466,7 +5417,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_43_0_1",
 "kind": &"building",
-"rect": Rect2(1588.1239, 2212, 25.464588, 25.120106)
+"rect": Rect2(1593.6239, 2212, 25.464588, 25.120106)
 }, {
 "block": 43,
 "facing": 3.141592653589793,
@@ -5474,7 +5425,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_43_0_2",
 "kind": &"building",
-"rect": Rect2(1614.1885, 2212, 17.951216, 20.111406)
+"rect": Rect2(1619.6885, 2212, 17.951216, 20.111406)
 }, {
 "block": 43,
 "facing": 3.141592653589793,
@@ -5482,7 +5433,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_43_0_3",
 "kind": &"building",
-"rect": Rect2(1632.7396, 2212, 18.012186, 21.521448)
+"rect": Rect2(1638.2396, 2212, 18.012186, 21.521448)
 }, {
 "block": 43,
 "facing": 3.141592653589793,
@@ -5490,7 +5441,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_43_0_4",
 "kind": &"building",
-"rect": Rect2(1651.3518, 2212, 21.586031, 23.47242)
+"rect": Rect2(1656.8518, 2212, 21.586031, 23.47242)
 }, {
 "block": 43,
 "facing": 3.141592653589793,
@@ -5498,7 +5449,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_43_0_5",
 "kind": &"building",
-"rect": Rect2(1673.5378, 2212, 18.599394, 23.321638)
+"rect": Rect2(1679.0378, 2212, 18.599394, 23.321638)
 }, {
 "block": 43,
 "facing": 3.141592653589793,
@@ -5506,7 +5457,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_43_0_6",
 "kind": &"building",
-"rect": Rect2(1692.7373, 2212, 20.144114, 21.273169)
+"rect": Rect2(1698.2373, 2212, 20.144114, 21.273169)
 }, {
 "block": 43,
 "facing": 3.141592653589793,
@@ -5514,7 +5465,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_43_0_7",
 "kind": &"building",
-"rect": Rect2(1713.4814, 2212, 24.009825, 22.534555)
+"rect": Rect2(1718.9814, 2212, 24.009825, 22.534555)
 }, {
 "block": 43,
 "facing": 3.141592653589793,
@@ -5522,7 +5473,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_43_0_8",
 "kind": &"building",
-"rect": Rect2(1738.0912, 2212, 16.820679, 25.857397)
+"rect": Rect2(1743.5912, 2212, 16.820679, 25.857397)
 }, {
 "block": 43,
 "facing": 3.141592653589793,
@@ -5530,7 +5481,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_43_0_9",
 "kind": &"building",
-"rect": Rect2(1755.5118, 2212, 18.663982, 23.910099)
+"rect": Rect2(1761.0118, 2212, 18.663982, 23.910099)
 }, {
 "block": 43,
 "facing": 3.141592653589793,
@@ -5538,15 +5489,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_43_0_10",
 "kind": &"building",
-"rect": Rect2(1774.7759, 2212, 17.679138, 24.148499)
-}, {
-"block": 43,
-"facing": 3.141592653589793,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_43_0_11",
-"kind": &"building",
-"rect": Rect2(1793.055, 2212, 15.644985, 20.963963)
+"rect": Rect2(1780.2759, 2212, 28.424124, 24.148499)
 }, {
 "block": 43,
 "facing": 0.0,
@@ -5554,7 +5497,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_43_1_0",
 "kind": &"building",
-"rect": Rect2(1571.3, 2246.903, 22.024065, 25.096954)
+"rect": Rect2(1576.8, 2251.0361, 19.654345, 20.963963)
 }, {
 "block": 43,
 "facing": 0.0,
@@ -5562,7 +5505,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_43_1_1",
 "kind": &"building",
-"rect": Rect2(1593.9241, 2249.796, 17.793665, 22.20412)
+"rect": Rect2(1597.0543, 2246.903, 22.024065, 25.096954)
 }, {
 "block": 43,
 "facing": 0.0,
@@ -5570,7 +5513,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_43_1_2",
 "kind": &"building",
-"rect": Rect2(1612.3177, 2249.1035, 25.885057, 22.896418)
+"rect": Rect2(1619.6785, 2249.796, 17.793665, 22.20412)
 }, {
 "block": 43,
 "facing": 0.0,
@@ -5578,7 +5521,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_43_1_3",
 "kind": &"building",
-"rect": Rect2(1638.8027, 2248.9043, 21.677626, 23.095818)
+"rect": Rect2(1638.072, 2249.1035, 25.885057, 22.896418)
 }, {
 "block": 43,
 "facing": 0.0,
@@ -5586,7 +5529,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_43_1_4",
 "kind": &"building",
-"rect": Rect2(1661.0804, 2249.0173, 24.524181, 22.982628)
+"rect": Rect2(1664.5571, 2248.9043, 21.677626, 23.095818)
 }, {
 "block": 43,
 "facing": 0.0,
@@ -5594,7 +5537,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_43_1_5",
 "kind": &"building",
-"rect": Rect2(1686.2046, 2246.3333, 16.930931, 25.666714)
+"rect": Rect2(1686.8347, 2249.0173, 24.524181, 22.982628)
 }, {
 "block": 43,
 "facing": 0.0,
@@ -5602,7 +5545,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_43_1_6",
 "kind": &"building",
-"rect": Rect2(1703.7355, 2247.4824, 17.21327, 24.517563)
+"rect": Rect2(1711.959, 2246.3333, 16.930931, 25.666714)
 }, {
 "block": 43,
 "facing": 0.0,
@@ -5610,7 +5553,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_43_1_7",
 "kind": &"building",
-"rect": Rect2(1721.5488, 2246.9397, 19.689814, 25.060387)
+"rect": Rect2(1729.4899, 2247.4824, 17.21327, 24.517563)
 }, {
 "block": 43,
 "facing": 0.0,
@@ -5618,7 +5561,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_43_1_8",
 "kind": &"building",
-"rect": Rect2(1741.8386, 2247.622, 26.794186, 24.377811)
+"rect": Rect2(1747.3031, 2246.9397, 19.689814, 25.060387)
 }, {
 "block": 43,
 "facing": 0.0,
@@ -5626,15 +5569,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_43_1_9",
 "kind": &"building",
-"rect": Rect2(1769.2328, 2247.398, 17.808153, 24.602165)
-}, {
-"block": 43,
-"facing": 0.0,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_43_1_10",
-"kind": &"building",
-"rect": Rect2(1787.641, 2246.4795, 21.059048, 25.520521)
+"rect": Rect2(1767.593, 2247.622, 41.107044, 24.377811)
 }, {
 "block": 44,
 "facing": 3.141592653589793,
@@ -6026,7 +5961,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_47_0_9",
 "kind": &"building",
-"rect": Rect2(1508.6249, 2294, 40.07515, 22.886349)
+"rect": Rect2(1508.6249, 2294, 34.57515, 22.886349)
 }, {
 "block": 47,
 "facing": 0.0,
@@ -6114,7 +6049,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_47_1_10",
 "kind": &"building",
-"rect": Rect2(1522.4761, 2333.2998, 26.22387, 20.700253)
+"rect": Rect2(1522.4761, 2333.2998, 20.72387, 20.700253)
 }, {
 "block": 48,
 "facing": 3.141592653589793,
@@ -6122,7 +6057,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_48_0_0",
 "kind": &"building",
-"rect": Rect2(1571.3, 2294, 19.311588, 25.59287)
+"rect": Rect2(1576.8, 2294, 19.311588, 25.59287)
 }, {
 "block": 48,
 "facing": 3.141592653589793,
@@ -6130,7 +6065,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_48_0_1",
 "kind": &"building",
-"rect": Rect2(1591.2115, 2294, 27.249105, 22.570143)
+"rect": Rect2(1596.7115, 2294, 27.249105, 22.570143)
 }, {
 "block": 48,
 "facing": 3.141592653589793,
@@ -6138,7 +6073,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_48_0_2",
 "kind": &"building",
-"rect": Rect2(1619.0607, 2294, 23.60452, 24.160664)
+"rect": Rect2(1624.5607, 2294, 23.60452, 24.160664)
 }, {
 "block": 48,
 "facing": 3.141592653589793,
@@ -6146,7 +6081,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_48_0_3",
 "kind": &"building",
-"rect": Rect2(1643.2653, 2294, 24.141222, 23.684662)
+"rect": Rect2(1648.7653, 2294, 24.141222, 23.684662)
 }, {
 "block": 48,
 "facing": 3.141592653589793,
@@ -6154,7 +6089,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_48_0_4",
 "kind": &"building",
-"rect": Rect2(1668.0065, 2294, 24.38894, 20.764109)
+"rect": Rect2(1673.5065, 2294, 24.38894, 20.764109)
 }, {
 "block": 48,
 "facing": 3.141592653589793,
@@ -6162,7 +6097,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_48_0_5",
 "kind": &"building",
-"rect": Rect2(1692.9954, 2294, 23.792948, 20.953255)
+"rect": Rect2(1698.4954, 2294, 23.792948, 20.953255)
 }, {
 "block": 48,
 "facing": 3.141592653589793,
@@ -6170,7 +6105,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_48_0_6",
 "kind": &"building",
-"rect": Rect2(1717.3883, 2294, 21.425085, 22.069662)
+"rect": Rect2(1722.8883, 2294, 21.425085, 22.069662)
 }, {
 "block": 48,
 "facing": 3.141592653589793,
@@ -6178,7 +6113,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_48_0_7",
 "kind": &"building",
-"rect": Rect2(1739.4135, 2294, 15.88653, 20.522537)
+"rect": Rect2(1744.9135, 2294, 15.88653, 20.522537)
 }, {
 "block": 48,
 "facing": 3.141592653589793,
@@ -6186,7 +6121,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_48_0_8",
 "kind": &"building",
-"rect": Rect2(1755.8999, 2294, 26.726421, 24.70815)
+"rect": Rect2(1761.3999, 2294, 26.726421, 24.70815)
 }, {
 "block": 48,
 "facing": 3.141592653589793,
@@ -6194,7 +6129,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_48_0_9",
 "kind": &"building",
-"rect": Rect2(1783.2263, 2294, 25.473635, 22.053045)
+"rect": Rect2(1788.7263, 2294, 19.973635, 22.053045)
 }, {
 "block": 48,
 "facing": 0.0,
@@ -6202,7 +6137,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_48_1_0",
 "kind": &"building",
-"rect": Rect2(1571.3, 2328.1462, 19.604328, 25.853657)
+"rect": Rect2(1576.8, 2328.1462, 19.604328, 25.853657)
 }, {
 "block": 48,
 "facing": 0.0,
@@ -6210,7 +6145,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_48_1_1",
 "kind": &"building",
-"rect": Rect2(1591.5043, 2329.2146, 18.374804, 24.785357)
+"rect": Rect2(1597.0043, 2329.2146, 18.374804, 24.785357)
 }, {
 "block": 48,
 "facing": 0.0,
@@ -6218,7 +6153,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_48_1_2",
 "kind": &"building",
-"rect": Rect2(1610.4791, 2331.0232, 23.985939, 22.976742)
+"rect": Rect2(1615.9791, 2331.0232, 23.985939, 22.976742)
 }, {
 "block": 48,
 "facing": 0.0,
@@ -6226,7 +6161,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_48_1_3",
 "kind": &"building",
-"rect": Rect2(1635.0651, 2331.094, 16.918003, 22.905893)
+"rect": Rect2(1640.5651, 2331.094, 16.918003, 22.905893)
 }, {
 "block": 48,
 "facing": 0.0,
@@ -6234,7 +6169,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_48_1_4",
 "kind": &"building",
-"rect": Rect2(1652.5831, 2332.8938, 17.766424, 21.106228)
+"rect": Rect2(1658.0831, 2332.8938, 17.766424, 21.106228)
 }, {
 "block": 48,
 "facing": 0.0,
@@ -6242,7 +6177,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_48_1_5",
 "kind": &"building",
-"rect": Rect2(1670.9495, 2329.345, 20.841139, 24.654907)
+"rect": Rect2(1676.4495, 2329.345, 20.841139, 24.654907)
 }, {
 "block": 48,
 "facing": 0.0,
@@ -6250,7 +6185,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_48_1_6",
 "kind": &"building",
-"rect": Rect2(1692.3906, 2331.2905, 24.621517, 22.709585)
+"rect": Rect2(1697.8906, 2331.2905, 24.621517, 22.709585)
 }, {
 "block": 48,
 "facing": 0.0,
@@ -6258,7 +6193,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_48_1_7",
 "kind": &"building",
-"rect": Rect2(1717.6122, 2330.537, 22.317099, 23.462904)
+"rect": Rect2(1723.1122, 2330.537, 22.317099, 23.462904)
 }, {
 "block": 48,
 "facing": 0.0,
@@ -6266,7 +6201,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_48_1_8",
 "kind": &"building",
-"rect": Rect2(1740.5293, 2331.4492, 27.373846, 22.550755)
+"rect": Rect2(1746.0293, 2331.4492, 27.373846, 22.550755)
 }, {
 "block": 48,
 "facing": 0.0,
@@ -6274,15 +6209,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_48_1_9",
 "kind": &"building",
-"rect": Rect2(1768.503, 2328.418, 19.379414, 25.581957)
-}, {
-"block": 48,
-"facing": 0.0,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_48_1_10",
-"kind": &"building",
-"rect": Rect2(1788.4825, 2331.3499, 20.217484, 22.650248)
+"rect": Rect2(1774.003, 2328.418, 34.6969, 25.581957)
 }, {
 "block": 49,
 "facing": 3.141592653589793,
@@ -6674,7 +6601,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_52_0_10",
 "kind": &"building",
-"rect": Rect2(1521.5198, 2376, 27.180195, 25.296207)
+"rect": Rect2(1521.5198, 2376, 21.680195, 25.296207)
 }, {
 "block": 52,
 "facing": 0.0,
@@ -6754,7 +6681,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_52_1_9",
 "kind": &"building",
-"rect": Rect2(1514.7289, 2412.979, 33.971066, 23.0211)
+"rect": Rect2(1514.7289, 2412.979, 28.471064, 23.0211)
 }, {
 "block": 53,
 "facing": 3.141592653589793,
@@ -6762,7 +6689,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_53_0_0",
 "kind": &"building",
-"rect": Rect2(1571.3, 2376, 22.447126, 21.463257)
+"rect": Rect2(1576.8, 2376, 22.447126, 21.463257)
 }, {
 "block": 53,
 "facing": 3.141592653589793,
@@ -6770,7 +6697,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_53_0_1",
 "kind": &"building",
-"rect": Rect2(1594.3472, 2376, 26.350145, 22.122795)
+"rect": Rect2(1599.8472, 2376, 26.350145, 22.122795)
 }, {
 "block": 53,
 "facing": 3.141592653589793,
@@ -6778,7 +6705,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_53_0_2",
 "kind": &"building",
-"rect": Rect2(1621.2972, 2376, 23.766468, 24.010551)
+"rect": Rect2(1626.7972, 2376, 23.766468, 24.010551)
 }, {
 "block": 53,
 "facing": 3.141592653589793,
@@ -6786,7 +6713,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_53_0_3",
 "kind": &"building",
-"rect": Rect2(1645.6637, 2376, 17.117659, 25.0085)
+"rect": Rect2(1651.1637, 2376, 17.117659, 25.0085)
 }, {
 "block": 53,
 "facing": 3.141592653589793,
@@ -6794,7 +6721,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_53_0_4",
 "kind": &"building",
-"rect": Rect2(1663.3813, 2376, 27.069, 22.469917)
+"rect": Rect2(1668.8813, 2376, 27.069, 22.469917)
 }, {
 "block": 53,
 "facing": 3.141592653589793,
@@ -6802,7 +6729,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_53_0_5",
 "kind": &"building",
-"rect": Rect2(1691.0504, 2376, 24.666502, 22.620651)
+"rect": Rect2(1696.5504, 2376, 24.666502, 22.620651)
 }, {
 "block": 53,
 "facing": 3.141592653589793,
@@ -6810,7 +6737,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_53_0_6",
 "kind": &"building",
-"rect": Rect2(1716.3169, 2376, 25.179356, 24.812721)
+"rect": Rect2(1721.8169, 2376, 25.179356, 24.812721)
 }, {
 "block": 53,
 "facing": 3.141592653589793,
@@ -6818,7 +6745,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_53_0_7",
 "kind": &"building",
-"rect": Rect2(1742.0963, 2376, 24.81421, 22.525951)
+"rect": Rect2(1747.5963, 2376, 24.81421, 22.525951)
 }, {
 "block": 53,
 "facing": 3.141592653589793,
@@ -6826,15 +6753,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_53_0_8",
 "kind": &"building",
-"rect": Rect2(1767.5105, 2376, 25.060331, 21.71073)
-}, {
-"block": 53,
-"facing": 3.141592653589793,
-"floors_max": 6,
-"floors_min": 3,
-"id": &"b_53_0_9",
-"kind": &"building",
-"rect": Rect2(1793.1708, 2376, 15.529198, 22.288174)
+"rect": Rect2(1773.0105, 2376, 35.68953, 21.71073)
 }, {
 "block": 53,
 "facing": 0.0,
@@ -6842,7 +6761,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_53_1_0",
 "kind": &"building",
-"rect": Rect2(1571.3, 2413.6133, 24.918268, 22.386625)
+"rect": Rect2(1576.8, 2413.712, 16.445402, 22.288174)
 }, {
 "block": 53,
 "facing": 0.0,
@@ -6850,7 +6769,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_53_1_1",
 "kind": &"building",
-"rect": Rect2(1596.8182, 2415.1252, 23.466541, 20.874676)
+"rect": Rect2(1593.8455, 2413.6133, 24.918268, 22.386625)
 }, {
 "block": 53,
 "facing": 0.0,
@@ -6858,7 +6777,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_53_1_2",
 "kind": &"building",
-"rect": Rect2(1620.8848, 2410.7087, 19.111858, 25.291153)
+"rect": Rect2(1619.3636, 2415.1252, 23.466541, 20.874676)
 }, {
 "block": 53,
 "facing": 0.0,
@@ -6866,7 +6785,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_53_1_3",
 "kind": &"building",
-"rect": Rect2(1640.5967, 2415.654, 19.438768, 20.346033)
+"rect": Rect2(1643.4302, 2410.7087, 19.111858, 25.291153)
 }, {
 "block": 53,
 "facing": 0.0,
@@ -6874,7 +6793,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_53_1_4",
 "kind": &"building",
-"rect": Rect2(1660.6355, 2411.324, 17.051785, 24.676111)
+"rect": Rect2(1663.1421, 2415.654, 19.438768, 20.346033)
 }, {
 "block": 53,
 "facing": 0.0,
@@ -6882,7 +6801,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_53_1_5",
 "kind": &"building",
-"rect": Rect2(1678.2872, 2413.5576, 25.687796, 22.442453)
+"rect": Rect2(1683.1808, 2411.324, 17.051785, 24.676111)
 }, {
 "block": 53,
 "facing": 0.0,
@@ -6890,7 +6809,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_53_1_6",
 "kind": &"building",
-"rect": Rect2(1704.5751, 2412.442, 24.525387, 23.558186)
+"rect": Rect2(1700.8326, 2413.5576, 25.687796, 22.442453)
 }, {
 "block": 53,
 "facing": 0.0,
@@ -6898,7 +6817,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_53_1_7",
 "kind": &"building",
-"rect": Rect2(1729.7004, 2414.9573, 19.261889, 21.042828)
+"rect": Rect2(1727.1204, 2412.442, 24.525387, 23.558186)
 }, {
 "block": 53,
 "facing": 0.0,
@@ -6906,7 +6825,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_53_1_8",
 "kind": &"building",
-"rect": Rect2(1749.5623, 2412.086, 21.36286, 23.914078)
+"rect": Rect2(1752.2458, 2414.9573, 19.261889, 21.042828)
 }, {
 "block": 53,
 "facing": 0.0,
@@ -6914,7 +6833,7 @@ lots = Array[Dictionary]([{
 "floors_min": 3,
 "id": &"b_53_1_9",
 "kind": &"building",
-"rect": Rect2(1771.5251, 2413.1082, 37.174847, 22.891956)
+"rect": Rect2(1772.1077, 2412.086, 36.592304, 23.914078)
 }, {
 "block": 54,
 "facing": 3.141592653589793,
@@ -7035,6 +6954,390 @@ lots = Array[Dictionary]([{
 "id": &"b_54_1_6",
 "kind": &"building",
 "rect": Rect2(1955.6846, 2411.5908, 42.015373, 24.409204)
+}, {
+"density": 0.7,
+"facing": 0.0,
+"id": &"river_green_0",
+"kind": &"park",
+"rect": Rect2(1004, 1511.5, 58, 21)
+}, {
+"density": 0.7,
+"facing": 0.0,
+"id": &"river_green_1",
+"kind": &"park",
+"rect": Rect2(1064, 1511.5, 58, 21)
+}, {
+"density": 0.7,
+"facing": 0.0,
+"id": &"river_green_2",
+"kind": &"park",
+"rect": Rect2(1124, 1511.5, 58, 21)
+}, {
+"density": 0.7,
+"facing": 0.0,
+"id": &"river_green_3",
+"kind": &"park",
+"rect": Rect2(1184, 1511.5, 58, 21)
+}, {
+"density": 0.7,
+"facing": 0.0,
+"id": &"river_green_4",
+"kind": &"park",
+"rect": Rect2(1244, 1511.5, 58, 21)
+}, {
+"density": 0.7,
+"facing": 0.0,
+"id": &"river_green_5",
+"kind": &"park",
+"rect": Rect2(1304, 1511.5, 58, 21)
+}, {
+"density": 0.7,
+"facing": 0.0,
+"id": &"river_green_6",
+"kind": &"park",
+"rect": Rect2(1364, 1511.5, 58, 21)
+}, {
+"density": 0.7,
+"facing": 0.0,
+"id": &"river_green_7",
+"kind": &"park",
+"rect": Rect2(1424, 1511.5, 58, 21)
+}, {
+"density": 0.7,
+"facing": 0.0,
+"id": &"river_green_8",
+"kind": &"park",
+"rect": Rect2(1484, 1511.5, 58, 21)
+}, {
+"density": 0.7,
+"facing": 0.0,
+"id": &"river_green_10",
+"kind": &"park",
+"rect": Rect2(1604, 1511.5, 58, 21)
+}, {
+"density": 0.7,
+"facing": 0.0,
+"id": &"river_green_11",
+"kind": &"park",
+"rect": Rect2(1664, 1511.5, 58, 21)
+}, {
+"density": 0.7,
+"facing": 0.0,
+"id": &"river_green_13",
+"kind": &"park",
+"rect": Rect2(1784, 1511.5, 58, 21)
+}, {
+"density": 0.7,
+"facing": 0.0,
+"id": &"river_green_14",
+"kind": &"park",
+"rect": Rect2(1844, 1511.5, 58, 21)
+}, {
+"density": 0.7,
+"facing": 0.0,
+"id": &"river_green_15",
+"kind": &"park",
+"rect": Rect2(1904, 1511.5, 58, 21)
+}, {
+"density": 0.7,
+"facing": 0.0,
+"id": &"river_green_16",
+"kind": &"park",
+"rect": Rect2(1964, 1511.5, 34, 21)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_0",
+"kind": &"building",
+"rect": Rect2(1002.3, 2458, 17.071964, 23.015635)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_1",
+"kind": &"building",
+"rect": Rect2(1019.972, 2458, 25.328348, 21.305655)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_2",
+"kind": &"building",
+"rect": Rect2(1045.9003, 2458, 18.235256, 21.773394)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_3",
+"kind": &"building",
+"rect": Rect2(1064.7356, 2458, 25.653315, 20.895397)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_4",
+"kind": &"building",
+"rect": Rect2(1090.9889, 2458, 24.084427, 25.458181)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_5",
+"kind": &"building",
+"rect": Rect2(1115.6733, 2458, 24.980883, 23.172676)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_6",
+"kind": &"building",
+"rect": Rect2(1141.2542, 2458, 17.518919, 24.097485)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_7",
+"kind": &"building",
+"rect": Rect2(1159.3732, 2458, 20.400671, 22.27875)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_8",
+"kind": &"building",
+"rect": Rect2(1180.3738, 2458, 24.648687, 21.783178)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_9",
+"kind": &"building",
+"rect": Rect2(1205.6224, 2458, 22.308346, 22.215914)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_10",
+"kind": &"building",
+"rect": Rect2(1228.5308, 2458, 18.92045, 22.444506)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_11",
+"kind": &"building",
+"rect": Rect2(1248.0513, 2458, 18.874771, 22.73549)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_12",
+"kind": &"building",
+"rect": Rect2(1267.526, 2458, 18.556345, 22.2317)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_13",
+"kind": &"building",
+"rect": Rect2(1286.6824, 2458, 19.663473, 24.355526)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_14",
+"kind": &"building",
+"rect": Rect2(1306.9458, 2458, 16.125856, 23.068401)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_15",
+"kind": &"building",
+"rect": Rect2(1323.6718, 2458, 20.21123, 23.734362)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_16",
+"kind": &"building",
+"rect": Rect2(1344.4829, 2458, 21.239042, 21.96115)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_17",
+"kind": &"building",
+"rect": Rect2(1366.322, 2458, 23.179037, 24.47858)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_18",
+"kind": &"building",
+"rect": Rect2(1390.1011, 2458, 16.688059, 24.729576)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_19",
+"kind": &"building",
+"rect": Rect2(1407.389, 2458, 20.10494, 21.50557)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_20",
+"kind": &"building",
+"rect": Rect2(1428.094, 2458, 26.030827, 23.14499)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_21",
+"kind": &"building",
+"rect": Rect2(1454.7249, 2458, 25.112099, 22.448605)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_22",
+"kind": &"building",
+"rect": Rect2(1480.437, 2458, 26.831884, 25.11435)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_23",
+"kind": &"building",
+"rect": Rect2(1507.8689, 2458, 16.491285, 22.637344)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_27",
+"kind": &"building",
+"rect": Rect2(1587.5354, 2458, 20.628664, 24.735943)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_28",
+"kind": &"building",
+"rect": Rect2(1608.764, 2458, 19.817965, 20.987047)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_29",
+"kind": &"building",
+"rect": Rect2(1629.182, 2458, 19.928288, 25.97681)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_30",
+"kind": &"building",
+"rect": Rect2(1649.7103, 2458, 21.61986, 21.417845)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_31",
+"kind": &"building",
+"rect": Rect2(1671.9302, 2458, 25.194113, 22.894466)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_32",
+"kind": &"building",
+"rect": Rect2(1697.7242, 2458, 23.313543, 23.371471)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_33",
+"kind": &"building",
+"rect": Rect2(1721.6378, 2458, 25.470129, 25.135666)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_34",
+"kind": &"building",
+"rect": Rect2(1747.7079, 2458, 23.680996, 23.287203)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_35",
+"kind": &"building",
+"rect": Rect2(1771.9889, 2458, 18.672884, 22.458883)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_36",
+"kind": &"building",
+"rect": Rect2(1791.2618, 2458, 19.933277, 23.721016)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_37",
+"kind": &"building",
+"rect": Rect2(1811.795, 2458, 23.87742, 22.849688)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_38",
+"kind": &"building",
+"rect": Rect2(1836.2725, 2458, 16.50587, 23.378471)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_39",
+"kind": &"building",
+"rect": Rect2(1853.3784, 2458, 24.643614, 21.65458)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_40",
+"kind": &"building",
+"rect": Rect2(1878.622, 2458, 17.902006, 25.63701)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_41",
+"kind": &"building",
+"rect": Rect2(1897.124, 2458, 25.054186, 22.478989)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_42",
+"kind": &"building",
+"rect": Rect2(1922.7782, 2458, 15.869841, 21.62861)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_43",
+"kind": &"building",
+"rect": Rect2(1939.248, 2458, 25.787071, 25.826609)
+}, {
+"facing": 3.141592653589793,
+"floors_max": 5,
+"floors_min": 3,
+"id": &"b_south_44",
+"kind": &"building",
+"rect": Rect2(1965.6351, 2458, 32.064903, 23.474792)
 }])
 cameras = Array[Dictionary]([{
 "fov_deg": 62.0,
@@ -7136,6 +7439,25 @@ locations = Array[Dictionary]([{
 "position": Vector3(1760, 0, 1614),
 "provided_by": "district"
 }])
+hot_spots = Array[Dictionary]([{
+"id": &"hot_south_gang_corner",
+"name_key": "CITY_HOT_SOUTH_GANG_CORNER",
+"position": Vector3(1832, 0.15, 2128)
+}, {
+"id": &"hot_south_rail_bridge",
+"name_key": "CITY_HOT_SOUTH_RAIL_BRIDGE",
+"position": Vector3(1309, 0.15, 2023)
+}])
+kid_zones = Array[Dictionary]([{
+"id": &"kids_court",
+"kind": &"court",
+"rect": Rect2(1400, 1886, 40, 28)
+}, {
+"id": &"kids_club",
+"kind": &"club",
+"rect": Rect2(1619, 1748, 38, 38)
+}])
+lookout_posts = Array[Vector3]([Vector3(1487, 0.15, 2210.5), Vector3(1336, 0.15, 1964)])
 elevated = Array[Dictionary]([{
 "from": Vector3(1300, 0, 1500),
 "to": Vector3(1300, 0, 2000)
