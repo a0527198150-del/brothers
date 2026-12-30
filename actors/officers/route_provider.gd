@@ -2,7 +2,7 @@ class_name RouteProvider
 extends RefCounted
 ## Finds driving routes for units over a TrafficLaneGraph (today the district's, later the whole city's): right-hand
 ## lanes, legal turns, U-turns only where the road leaves no other way. If the project has a class CityRoads with
-## find_route(from, to), that is used instead. Result: UnitRoute (points, stop lines with their light, turns).
+## find_route(from, to[, heading]), that is used instead (stop lines from find_lane_route() and get_graph()). Result: UnitRoute (points, stop lines with their light, turns).
 ## [codeblock]
 ## var routes: RouteProvider = RouteProvider.new()
 ## routes.setup(life.traffic_graph.graph, life.lights)
@@ -18,6 +18,7 @@ const OPPOSITE_RANGE_M: float = 14.0
 const PULL_OVER_M: float = 1.5
 const PULL_OVER_FROM_M: float = 12.0
 const JOIN_M: float = 5.0
+const STOP_LINE_NEAR_M: float = 2.5
 
 var graph: TrafficLaneGraph = null
 var lights: Array[TrafficLight] = []
@@ -25,6 +26,8 @@ var lights: Array[TrafficLight] = []
 var _astar: AStar3D = AStar3D.new()
 var _lengths: PackedFloat32Array = PackedFloat32Array()
 var _city: Object = null
+## Static functions of CityRoads and their number of arguments.
+var _city_calls: Dictionary = {}
 
 
 ## Uses [param lane_graph] with its [param light_nodes] (indexes of lane_light).
@@ -52,19 +55,22 @@ func _find_city_roads() -> void:
 		var script: Script = load(str(row["path"])) as Script
 		if script == null:
 			return
+		_city_calls.clear()
 		for method: Dictionary in script.get_script_method_list():
-			if method["name"] == "find_route" and int(method["flags"]) & METHOD_FLAG_STATIC != 0:
-				_city = script
-				return
+			if int(method["flags"]) & METHOD_FLAG_STATIC != 0:
+				_city_calls[str(method["name"])] = (method["args"] as Array).size()
+		if _city_calls.has("find_route"):
+			_city = script
+		return
 
 
 ## A route by road from [param from] to [param to]; [param heading] (optional) avoids a U-turn when a way straight on is
 ## not much longer. Never null; an unknown road gives the straight line.
 func find_route(from: Vector3, to: Vector3, heading: Vector3 = Vector3.ZERO) -> UnitRoute:
 	if _city != null:
-		var points: Variant = _city.call(&"find_route", from, to)
-		if points is PackedVector3Array and (points as PackedVector3Array).size() >= 2:
-			return UnitRoute.from_points(points)
+		var by_city: UnitRoute = _city_route(from, to, heading)
+		if by_city != null:
+			return by_city
 	if graph == null or graph.get_lane_count() == 0:
 		return UnitRoute.from_points(PackedVector3Array([from, to]))
 	var starts: Array[Dictionary] = _lane_options(from, heading, U_TURN_COST_M)
@@ -97,6 +103,39 @@ func find_route(from: Vector3, to: Vector3, heading: Vector3 = Vector3.ZERO) -> 
 	if best.is_empty():
 		return UnitRoute.from_points(PackedVector3Array([from, to]))
 	return _build_route(best, best_start, best_end, from, to)
+
+
+## The way of the whole-city roads (CityRoads), with the stop lines of its traffic lights and the kerb at the end.
+func _city_route(from: Vector3, to: Vector3, heading: Vector3) -> UnitRoute:
+	var with_heading: bool = int(_city_calls["find_route"]) >= 3
+	var found: Variant = _city.call(&"find_route", from, to, heading) if with_heading else _city.call(&"find_route", from, to)
+	if not (found is PackedVector3Array) or (found as PackedVector3Array).size() < 2:
+		return null
+	var points: PackedVector3Array = found as PackedVector3Array
+	var route: UnitRoute = UnitRoute.new()
+	if _flat(from, points[0]) > 1.0:
+		route.add_point(from)
+	for p: Vector3 in points:
+		route.add_point(p)
+	if _city_calls.has("find_lane_route") and _city_calls.has("get_graph"):
+		_add_city_stops(route, _city.call(&"get_graph") as TrafficLaneGraph, from, to, heading)
+	_pull_over(route, to)
+	route.find_turns()
+	return route
+
+
+func _add_city_stops(route: UnitRoute, roads: TrafficLaneGraph, from: Vector3, to: Vector3, heading: Vector3) -> void:
+	if roads == null:
+		return
+	var searched: float = 0.0
+	for lane: int in _city.call(&"find_lane_route", from, to, heading) as PackedInt32Array:
+		if roads.lane_light[lane] < 0 or roads.lane_stop_offset[lane] < 0.0:
+			continue
+		var line: Vector3 = UnitRoute.from_points(roads.lane_points[lane]).sample(roads.lane_stop_offset[lane])
+		var offset: float = route.nearest_offset(line, searched)
+		if route.sample(offset).distance_to(line) < STOP_LINE_NEAR_M and offset > searched:
+			route.stops.append({"offset": offset, "light": roads.lane_light[lane], "axis": roads.lane_axis[lane]})
+			searched = offset
 
 
 ## Lanes from [param a] to [param b]; when a == b (the target lies behind) the way round the block.

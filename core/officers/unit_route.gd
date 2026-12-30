@@ -75,6 +75,21 @@ func sample(offset: float) -> Vector3:
 	return points[i - 1].lerp(points[i], (offset - distances[i - 1]) / step)
 
 
+## Offset of the point of the route nearest to [param p], not before [param from_offset].
+func nearest_offset(p: Vector3, from_offset: float = 0.0) -> float:
+	var best: float = from_offset
+	var best_d: float = INF
+	for i: int in range(1, points.size()):
+		if distances[i] < from_offset:
+			continue
+		var on: Vector3 = Geometry3D.get_closest_point_to_segment(p, points[i - 1], points[i])
+		var d: float = on.distance_squared_to(p)
+		if d < best_d:
+			best_d = d
+			best = maxf(distances[i - 1] + points[i - 1].distance_to(on), from_offset)
+	return best
+
+
 ## Direction of travel at [param offset] (flat, normalised), smoothed over [param ahead_m].
 func direction(offset: float, ahead_m: float = 2.0) -> Vector3:
 	var a: Vector3 = sample(clampf(offset - ahead_m * 0.4, 0.0, length))
