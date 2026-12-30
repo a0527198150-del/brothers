@@ -13,6 +13,8 @@ signal finished(ok: bool)
 const TRAFFIC_HAZARDS: StringName = &"traffic_hazards"
 
 const LEAVE_M: float = 120.0
+## The step of the scene (the hint names it) wins the E key over an arrested man kneeling beside it, by this many metres.
+const POINT_PRIORITY_M: float = 1.0
 
 ## BOT actions: {"do": &"interact", "target": Interactable} (press or hold), {"do": &"go", "at": Vector3},
 ## {"do": &"arrest", "target": Suspect}, {"do": &"shout"}, {"do": &"wait"}, {"do": &"drive_after", "target": Node3D}.
@@ -226,6 +228,7 @@ func add_point(where: Vector3, prompt_key: String, hold_s: float, then: Callable
 	point.prompt_key = prompt_key
 	point.hold_seconds = hold_s
 	point.range_m = range_m
+	point.priority = POINT_PRIORITY_M
 	add_child(point)
 	point.global_position = where + Vector3.UP * 0.9
 	point.target = point
@@ -242,6 +245,7 @@ func add_point(where: Vector3, prompt_key: String, hold_s: float, then: Callable
 ## E = a word with [param actor]; [param then] runs once.
 func add_talk(actor: SceneActor, prompt_key: String, then: Callable, hold_s: float = 0.0) -> Interactable:
 	var point: Interactable = actor.add_talk(prompt_key, hold_s)
+	point.priority = POINT_PRIORITY_M
 	point.enabled = not for_unit
 	_points.append(point)
 	actor.talked.connect(func(_actor: SceneActor, _by: Node) -> void:

@@ -12,6 +12,9 @@ signal building_searched(unit: PoliceUnit, world_position: Vector3, found: Strin
 const SEARCH_ROOMS: int = 3
 const ROOM_S: float = 7.0
 const CLOSE_ON_FOOT_M: float = 16.0
+## A prisoner this near to the car is walked to it.
+const LOAD_WALK_M: float = 38.0
+const LOAD_LIMIT_S: float = 60.0
 ## The crew gets out when the car is slower than this.
 const GET_OUT_MPS: float = 1.5
 const FOLLOW_CAR_GAP_M: float = 9.0
@@ -367,6 +370,8 @@ func is_close_enough(unit: PoliceUnit, task: UnitTask, car: UnitVehicle) -> bool
 			return distance < CLOSE_ON_FOOT_M
 		UnitTask.ARREST:
 			return distance < CLOSE_ON_FOOT_M
+		UnitTask.TRANSPORT:
+			return task.get_target() != null and distance < CLOSE_ON_FOOT_M
 		UnitTask.CALL, UnitTask.GUARD, UnitTask.MOVE_TO, UnitTask.SEARCH:
 			return distance < 9.0
 	return false
@@ -374,7 +379,8 @@ func is_close_enough(unit: PoliceUnit, task: UnitTask, car: UnitVehicle) -> bool
 
 ## Tasks whose goal is a man beside the road: the car slows down towards him instead of the end of its route.
 func get_approach_limit(unit: PoliceUnit, task: UnitTask, car: UnitVehicle) -> float:
-	if task.kind not in [UnitTask.FOLLOW, UnitTask.BACKUP, UnitTask.COVER, UnitTask.FLANK, UnitTask.ARREST]:
+	if task.kind not in [UnitTask.FOLLOW, UnitTask.BACKUP, UnitTask.COVER, UnitTask.FLANK, UnitTask.ARREST, UnitTask.TRANSPORT] \
+			or (task.kind == UnitTask.TRANSPORT and task.get_target() == null):
 		return INF
 	return UnitVehicle.approach_speed(car.global_position.distance_to(sim.get_destination(unit, task)), CLOSE_ON_FOOT_M * 0.6)
 
@@ -678,14 +684,25 @@ func _begin_transport(unit: PoliceUnit, agent: UnitAgent, task: UnitTask) -> voi
 		agent.crew_out()
 
 
+## The car already stands near the prisoner (after an arrest): they walk him to it instead of driving round the block.
+func can_load_from_here(_unit: PoliceUnit, agent: UnitAgent, task: UnitTask) -> bool:
+	if agent == null or task.kind != UnitTask.TRANSPORT or bool(task.data.get("loaded", false)):
+		return false
+	var target: Node3D = task.get_target()
+	return target != null and target.global_position.distance_to(agent.vehicle.global_position) < LOAD_WALK_M
+
+
 func _step_transport(unit: PoliceUnit, agent: UnitAgent, task: UnitTask, delta: float) -> void:
 	if not bool(task.data.get("loaded", false)):
 		var load_s: float = float(task.data.get("load_s", 0.0)) + delta
 		task.data["load_s"] = load_s
 		var suspects: Array[Node3D] = _transport_suspects(task)
 		if agent != null:
-			if not agent.load_prisoners(suspects) and load_s < 60.0:
-				return
+			if not agent.load_prisoners(suspects):
+				if load_s < LOAD_LIMIT_S:
+					return
+				# The way to the car is closed: nobody stays behind in cuffs.
+				agent.seat_prisoners(suspects)
 		else:
 			if load_s < 12.0:
 				return

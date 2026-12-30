@@ -211,6 +211,15 @@ func load_prisoners(suspects: Array[Node3D]) -> bool:
 	return false
 
 
+## Puts arrested [param suspects] in the car from where they are (the walk to it did not work out).
+func seat_prisoners(suspects: Array[Node3D]) -> void:
+	var door: RearDoorPoint = RearDoorPoint.ensure(vehicle)
+	for node: Node3D in suspects:
+		var suspect: Suspect = node as Suspect
+		if suspect != null and suspect.mode != Suspect.Mode.IN_VEHICLE and door.get_free_seats() > 0:
+			suspect.load_into(vehicle)
+
+
 ## An officer with his man right beside the car who can't get round its corner: after a few seconds they are at the door.
 func _help_to_door(man: UnitOfficer, prisoner: Suspect, door: RearDoorPoint) -> void:
 	var at: Vector3 = vehicle.global_transform * RearDoorPoint.DOOR_OFFSET

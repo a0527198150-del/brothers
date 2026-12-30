@@ -280,6 +280,11 @@ func _start_drive(unit: PoliceUnit, task: UnitTask) -> void:
 		return
 	if unit.state == PoliceUnit.STATE_STATION:
 		unit.position = _leave_station_point()
+	if work.can_load_from_here(unit, get_agent(unit), task):
+		unit.set_state(state_for(task))
+		get_agent(unit).vehicle.stop()
+		_arrive(unit, task)
+		return
 	var to: Vector3 = get_destination(unit, task)
 	task.phase = UnitTask.PHASE_DRIVE
 	unit.siren = task.siren

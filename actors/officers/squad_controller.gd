@@ -56,6 +56,10 @@ const HELP_RATIO: float = 0.95
 const HOLD_WEAR: float = 0.16
 const ASK_AGAIN_ROUNDS: int = 6
 const HELP_AFTER_ROUNDS: int = 2
+## A team that fell back and still has mates with free hands somewhere asks for them again after this time.
+const ASK_AGAIN_S: float = 12.0
+## Nobody of a team this small goes down any more: they keep their heads low and hold the door.
+const LAST_MEN: int = 2
 const WIN_PROGRESS: float = 1.0
 const PLAYER_HELP_M: float = 26.0
 const PLAYER_POWER: float = 2.2
@@ -513,6 +517,9 @@ func _tick_team(team: Team, delta: float) -> void:
 					_say(team, "OFF_SQ_LOCKED", {"site": get_site_name(site)})
 				return
 			if team.state == STATE_BACK and site.extra_power <= 0.0 and _teams_at(site).size() < 2 and not _player_helps(site):
+				if team.timer_s > ASK_AGAIN_S and not RadioSystem.has_active_request() and _nearest_free_team(site, team) != null:
+					team.timer_s = 0.0
+					_ask_help(team, site)
 				return
 			team.state = STATE_FIGHTING if site.room > 0 and site.guards_left > 0.0 else STATE_SEARCHING
 			team.timer_s = 0.0
@@ -680,7 +687,7 @@ func _nearest_free_team(site: Site, not_this: Team) -> Team:
 
 ## An outnumbered team may lose a man for some days (never worse than the hospital). Not in the training missions.
 func _maybe_wound(team: Team, site: Site, danger: float) -> void:
-	if not can_be_wounded:
+	if not can_be_wounded or get_men(team).size() <= LAST_MEN:
 		return
 	for officer: Officer in get_men(team):
 		var chance: float = UnitOutcomes.wound_chance(clampf(danger * (0.35 if site.armed else 0.2), 0.0, 1.0), officer.get_skill(OfficerConfig.FITNESS),

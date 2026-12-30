@@ -130,6 +130,8 @@ func drive(new_route: UnitRoute, top_speed: float, from_offset: float = 0.0) -> 
 	offset = from_offset
 	max_speed = top_speed
 	chase_target = null
+	# The last chase may have ended in sight of the runner: from here on the car follows the road again.
+	_direct = false
 	driving = true
 	parked = false
 	blocked_s = 0.0
@@ -150,6 +152,7 @@ func chase(target: Node3D, top_speed: float, gap_m: float = 4.0) -> void:
 func stop() -> void:
 	driving = false
 	chase_target = null
+	_direct = false
 	route = null
 
 

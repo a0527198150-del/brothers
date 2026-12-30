@@ -791,6 +791,13 @@ func _finish_unit_job(job: UnitJob, unit: PoliceUnit, agent: UnitAgent, ok: bool
 			next.position = OfficerForce.get_station_position()
 		else:
 			next.data["suspects"] = job.suspects.duplicate()
+			# To the man himself: after a chase he sits far from where the call began.
+			for node: Node3D in job.suspects:
+				var man: Suspect = node as Suspect if is_instance_valid(node) else null
+				if man != null and man.arrestable.is_arrested() and man.mode != Suspect.Mode.IN_VEHICLE:
+					next.set_target(man)
+					next.position = man.global_position
+					break
 		office.sim.say(unit, "OFF_CUFFED_TRANSPORT")
 	else:
 		office.sim.say(unit, "OFF_CALL_DONE" if ok else "OFF_CALL_NOT_DONE", {"type": tr(dispatch_call.get_name_key())})

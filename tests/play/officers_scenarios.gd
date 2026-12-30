@@ -376,7 +376,36 @@ func _run_unit_call(type_id: StringName) -> void:
 	ok(EconomySystem.station_funds - funds == roundi(float(dispatch_call.money) * 0.5), "half the money: $%d of $%d" % [EconomySystem.station_funds - funds, dispatch_call.money])
 	ok(RankSystem.xp == xp, "the XP is the officers', not the player's")
 	print("   %s by a unit: %.0f s, arrested %d" % [type_id, waited, dispatch_call.arrested_count])
-	ok(await wait_for(func() -> bool: return unit.state == PoliceUnit.STATE_PATROL, 260.0), "back on patrol (state %s)" % unit.state)
+	var back: bool = false
+	for i: int in 52:
+		back = await wait_for(func() -> bool: return unit.state == PoliceUnit.STATE_PATROL, 5.0)
+		if back:
+			break
+		if OS.get_cmdline_user_args().has("--verbose-bot"):
+			print("      %s" % _describe_unit(unit))
+	ok(back, "back on patrol (state %s)" % unit.state)
+
+
+## One line for --verbose-bot: the task, the men and the prisoner.
+func _describe_unit(unit: PoliceUnit) -> String:
+	var agent: UnitAgent = sim.get_agent(unit)
+	var task: UnitTask = unit.task
+	var text: String = "%s at %.0f,%.0f prisoners %d" % [unit.state, unit.position.x, unit.position.z, unit.prisoners]
+	if task != null:
+		text += " | task %s phase %s %.0f s loaded %s" % [task.kind, task.phase, task.elapsed_s, task.data.get("loaded", "-")]
+	if agent == null:
+		return text + " | out of sight"
+	text += " | car %.1f,%.1f yaw %.2f" % [agent.vehicle.global_position.x, agent.vehicle.global_position.z, agent.vehicle.global_rotation.y]
+	var car: UnitVehicle = agent.vehicle
+	text += " driving %s speed %.1f of %.1f offset %.1f of %.1f blocked %.0f s crew in %s rolling %s" % [car.driving, car.speed, car.max_speed, car.offset,
+			car.route.length if car.route != null else -1.0, car.blocked_s, agent.crew_in(0.0), task.data.get("rolling", "-") if task != null else "-"]
+	for man: UnitOfficer in agent.officers:
+		text += " | %s@%.1f,%.1f %s" % [man.order, man.global_position.x, man.global_position.z, "in" if man.vehicle != null else "out"]
+	for node: Node in get_tree().get_nodes_in_group(Suspect.GROUP):
+		var man: Suspect = node as Suspect
+		if man != null and man.arrestable.is_arrested():
+			text += " | cuffed@%.1f,%.1f mode %d escort %s" % [man.global_position.x, man.global_position.z, man.mode, man.escort_officer != null]
+	return text
 
 
 ## A call without a scene of its own: arrest who is there, or talk to the boy.

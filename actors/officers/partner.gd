@@ -69,6 +69,8 @@ const OFFICER_DOWN_SPEED_BONUS: float = 1.2
 const SHOUT_RANGE_M: float = 12.0
 const TACKLE_REACH_M: float = 1.8
 const CUFF_REACH_M: float = 1.3
+const REACH_OVER_M: float = 1.1
+const REACH_AFTER_S: float = 2.5
 const RUNNER_NOTICE_M: float = 25.0
 const COMBAT_NOTICE_M: float = 25.0
 const COVER_SEARCH_M: float = 8.0
@@ -144,6 +146,7 @@ var _cover_replan_s: float = 0.0
 var _crouch: bool = false
 var _flank_shouted: bool = false
 var _cuff_target: ArrestableComponent = null
+var _reach_s: float = 0.0
 var _well_done_hour: int = -999
 
 
@@ -293,6 +296,7 @@ func give_order(order_id: StringName, at: Vector3 = Vector3.ZERO, target: Node3D
 	_search_points.clear()
 	_flank_shouted = false
 	_cuff_target = null
+	_reach_s = 0.0
 	_crouch = order_id == ORDER_WAIT_SIGNAL or order_id == ORDER_NEUTRALIZE
 	steering.clear()
 	runner.reset()
@@ -447,7 +451,9 @@ func _act_arrest(_bb: BTBlackboard, delta: float) -> int:
 				comp.receive_shout(global_position, true)
 				return BTNode.Status.RUNNING
 		ArrestableComponent.State.KNEELING, ArrestableComponent.State.DOWN:
-			if distance <= CUFF_REACH_M:
+			# Something low between them (a bumper, a kerb stone): after a moment he reaches over it.
+			_reach_s = _reach_s + delta if distance <= CUFF_REACH_M + REACH_OVER_M else 0.0
+			if distance <= CUFF_REACH_M or _reach_s > REACH_AFTER_S:
 				_stop()
 				_cuff(comp, delta, suspect)
 				return BTNode.Status.RUNNING
