@@ -78,7 +78,7 @@ func setup(vehicle: DrivableVehicle) -> void:
 	var center_x: float = -head.x
 	kit.use(VehicleKit.Part.FIXED, Color(0.13, 0.13, 0.14), VehicleKit.Finish.CLOTH)
 	kit.slab(Vector3(center_x, -0.4, 0.78), Vector3(width * 0.94, 0.26, 0.5), 0.06)
-	kit.slab(Vector3(center_x, -0.37, 1.16), Vector3(width * 0.94, 0.14, 0.5), 0.04)
+	kit.slab(Vector3(center_x, -0.345, 1.18), Vector3(width * 0.94, 0.17, 0.5), 0.03)
 	kit.slab(Vector3(0.0, -0.265, 0.66), Vector3(0.42, 0.09, 0.26), 0.035)
 	kit.use(VehicleKit.Part.FIXED, Color(0.1, 0.1, 0.105), VehicleKit.Finish.CLOTH)
 	# Doors, floor and the lap: nothing of the street shows through the body.
