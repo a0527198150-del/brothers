@@ -19,6 +19,7 @@ const HELPER_WORK_S: float = 2.0
 ## A partner this close puts his ammunition box down when the officer's spare rounds run out in a fight.
 const AMMO_PARTNER_M: float = 14.0
 const AMMO_CHECK_S: float = 1.0
+const ROAD_GROUPS: Array[StringName] = [&"suspects", &"partners", &"ambulances", &"medics", &"spike_strips"]
 ## Points of partE §8.1 for missions (calls and patrol are paid by DispatchRewards / RankSystem).
 const POINTS_ARREST_UNHURT: int = 60
 const POINTS_NON_LETHAL: int = 40
@@ -52,6 +53,7 @@ var _ammo_s: float = AMMO_CHECK_S
 var _ammo_box_given: bool = false
 var _quiet: bool = false
 var _in_mission: bool = false
+var _people_on_road: Callable = Callable()
 
 
 ## Called by GameWorld once the world stands.
@@ -83,6 +85,7 @@ func bind_world(game_world: Node) -> void:
 	_link_locker()
 	_make_zones()
 	_add_boots()
+	_link_traffic()
 	if MissionManager.is_completed(FIRST_MISSION):
 		player.loadout.refresh()
 
@@ -146,6 +149,7 @@ func _process(delta: float) -> void:
 		_boot_s = 0.5
 		_refresh_boots()
 		_watch_abandoned_mission()
+		_link_traffic()
 	_ammo_s -= delta
 	if _ammo_s <= 0.0:
 		_ammo_s = AMMO_CHECK_S
@@ -216,6 +220,29 @@ func _make_zones() -> void:
 		if world.has_method(&"has_location") and bool(world.call(&"has_location", entry[0])):
 			var at: Vector3 = (world.call(&"get_location", entry[0]) as Transform3D).origin
 			NoShootZone.make(root, at + Vector3.UP * 2.0, entry[1] as Vector3)
+
+
+# Cars stop for the ambulance, its medics, a spike strip and whoever stands or sits in the road after a fight. The
+# life of the district sets its own provider whenever its crowd moves to another crossing, so this is looked at again.
+func _link_traffic() -> void:
+	var life: DistrictLife = world.get("life") as DistrictLife
+	if life == null or life.traffic == null or life.traffic.obstacle_provider == get_road_obstacles:
+		return
+	_people_on_road = life.traffic.obstacle_provider
+	life.traffic.obstacle_provider = get_road_obstacles
+
+
+## People crossing (as before) and the things of a fight, for TrafficManager.obstacle_provider.
+func get_road_obstacles() -> PackedVector3Array:
+	var out: PackedVector3Array = PackedVector3Array()
+	if _people_on_road.is_valid():
+		out = _people_on_road.call() as PackedVector3Array
+	for group: StringName in ROAD_GROUPS:
+		for node: Node in get_tree().get_nodes_in_group(group):
+			var thing: Node3D = node as Node3D
+			if thing != null and thing.visible and thing.process_mode != Node.PROCESS_MODE_DISABLED:
+				out.append(thing.global_position)
+	return out
 
 
 func _link_locker() -> void:

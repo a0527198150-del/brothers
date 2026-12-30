@@ -379,3 +379,20 @@ func test_mission_loans_end_when_it_is_given_up() -> void:
 	director._watch_abandoned_mission()
 	assert_eq(_player.loadout.get_binoculars(), &"")
 	assert_true(_player.loadout.weapons_allowed)
+
+
+func test_traffic_stops_for_people_after_a_fight() -> void:
+	_world = (load(GAME_WORLD_SCENE) as PackedScene).instantiate() as GameWorld
+	_world.show_briefing = false
+	_world.enable_autosave = false
+	_world.capture_mouse = false
+	_world.restore_saved_state = false
+	_world.record_world_state = false
+	add_child(_world)
+	_player = _world.player
+	var man: Suspect = _world.spawn_suspect({"archetype": &"thief", "position": _player.global_position + Vector3(5.0, 0.0, 0.0), "report_to_mission": false}) as Suspect
+	await get_tree().create_timer(0.7).timeout
+	var before: int = _world.life.crowd.get_road_positions().size() if _world.life.crowd != null else 0
+	var obstacles: PackedVector3Array = _world.life.traffic.obstacle_provider.call()
+	assert_true(obstacles.size() > before, "the crossing people and the man")
+	assert_true(Array(obstacles).any(func(at: Vector3) -> bool: return at.distance_to(man.global_position) < 0.1))

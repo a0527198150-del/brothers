@@ -36,6 +36,7 @@ func _ready() -> void:
 	collision_layer = Constants.PHYSICS_LAYER_CHARACTERS
 	collision_mask = Constants.PHYSICS_LAYER_WORLD
 	add_to_group(LineOfFire.CIVILIANS_GROUP)
+	add_to_group(&"medics")
 	var shape: CollisionShape3D = CollisionShape3D.new()
 	var capsule: CapsuleShape3D = CapsuleShape3D.new()
 	capsule.radius = 0.3
