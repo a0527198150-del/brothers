@@ -31,6 +31,8 @@ var commander: UnitCommander = null
 var reports: UnitReports = null
 var marks: MarkTool = null
 var squads: SquadController = null
+## Raam, talks on the road, words after what happened (PartnerLife).
+var life: PartnerLife = null
 ## Rafi and Meir walk with the player (off while a mission brings its own cast).
 var partners_on_duty: bool = true
 
@@ -83,6 +85,10 @@ func bind_world(game_world: Node) -> void:
 	marks.name = "MarkTool"
 	add_child(marks)
 	marks.setup(world, sim.traffic)
+	life = PartnerLife.new()
+	life.name = "PartnerLife"
+	add_child(life)
+	life.setup(self)
 	_link_calls()
 	force.units_changed.connect(refresh_units)
 	bond.companions_changed.connect(_apply_companions)
@@ -354,6 +360,7 @@ func _on_call_closed(dispatch_call: Variant) -> void:
 		return
 	if row.arrested_count > 0 and row.is_clean():
 		bond.add_event(&"partners", &"clean_arrest")
+		life.on_good_arrest()
 	if row.get_incident_count(&"shot_prevented") > 0 or row.get_incident_count(&"life_saved") > 0:
 		bond.add_event(&"partners", &"harm_prevented")
 	if row.get_incident_count(&"civilian_hurt") > 0:

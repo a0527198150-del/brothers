@@ -68,6 +68,11 @@ func unit_jobs() -> Array[Dictionary]:
 	return []
 
 
+## Cars that may take the call far away from its place (the call stays open while the player is near one of them).
+func get_moving_things() -> Array[Node3D]:
+	return []
+
+
 ## The next thing a player would do (play tests).
 func get_bot_action() -> Dictionary:
 	return BOT_WAIT

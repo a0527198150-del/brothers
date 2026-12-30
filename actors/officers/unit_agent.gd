@@ -16,6 +16,8 @@ var sim: UnitSim = null
 var vehicle: UnitVehicle = null
 var officers: Array[UnitOfficer] = []
 ## Road furniture and other things this unit put down (removed when it leaves).
+## A K9 unit's dog (null for the others).
+var dog: StageDog = null
 var props: Array[Node3D] = []
 
 var _get_in_s: float = 0.0
@@ -45,6 +47,13 @@ func build(of_unit: PoliceUnit, of_sim: UnitSim, xform: Transform3D) -> void:
 		node.sit_in(vehicle)
 		node.went_down.connect(func(who: UnitOfficer) -> void: officer_down.emit(self, who))
 		officers.append(node)
+	if unit.kind == OfficerConfig.KIND_K9 and not officers.is_empty():
+		# The dog goes where his handler goes, runs ahead of him after somebody on foot, and rides along unseen.
+		dog = StageDog.new()
+		dog.name = "K9"
+		add_child(dog)
+		dog.leader = officers[0]
+		dog.place_at(Transform3D(xform.basis, xform.origin))
 	vehicle.turn_share = UnitOutcomes.turn_share(sim.cfg, sim.force.get_unit_skill(unit, OfficerConfig.DRIVING))
 	var door: RearDoorPoint = RearDoorPoint.ensure(vehicle)
 	door.capacity = unit.get_free_seats()

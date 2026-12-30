@@ -735,3 +735,111 @@ DISPATCH_PARTNER_ANIMAL_ON_ROAD_1,רעם יאהב את זה.
 DISPATCH_PARTNER_ANIMAL_ON_ROAD_2,לאט. חיה מרגישה אם אתה לחוץ.
 OFF_CARD_RESULT_FAILED,הקריאה נסגרה בלי תוצאה
 RADIO_CMD_TAKE_CALL,קחו את הקריאה
+OFF_ROAD_SOUTH_1_1,פה אכלתי את הפלאפל הכי טוב בחיים שלי.
+OFF_ROAD_SOUTH_1_2,פה גם קיבלת את קלקול הקיבה הכי גרוע בחיים שלך.
+OFF_ROAD_SOUTH_1_3,היה שווה.
+OFF_ROAD_SOUTH_2_1,גדלתי שני רחובות מפה. כל פנס כזה עבד פעם.
+OFF_ROAD_SOUTH_2_2,אז נדליק אותם שוב. אחד אחד.
+OFF_ROAD_SOUTH_2_3,"אתה לא יודע להחליף נורה, מאיר."
+OFF_ROAD_SOUTH_3_1,יש אנשים ברובע שהפסיקו להחליק מבט כשאנחנו עוברים. שמתם לב?
+OFF_ROAD_SOUTH_3_2,אחד אפילו נופף. החזרתי לו צפירה. קצרה!
+OFF_ROAD_MARKET_1_1,אתם מריחים? זה ניסים. לחמניות חמות.
+OFF_ROAD_MARKET_1_2,אנחנו בסיור.
+OFF_ROAD_MARKET_1_3,סיור עובר ליד מאפייה. זה הכול.
+OFF_ROAD_MARKET_2_1,בשוק הזה כל דוכן רואה את כל הדוכנים. מישהו תמיד יודע.
+OFF_ROAD_MARKET_2_2,הבעיה היא לגרום לו לדבר. בשביל זה יש לנו אותך.
+OFF_ROAD_INDUSTRY_1_1,ארבעים ושבעה מחסנים. בשלושים ואחד מהם אף אחד לא עובד. אז למה יש להם חשמל?
+OFF_ROAD_INDUSTRY_1_2,ספרת אותם?
+OFF_ROAD_INDUSTRY_1_3,פעמיים.
+OFF_ROAD_INDUSTRY_2_1,רעם לא אוהב את הריח פה. גם אני לא.
+OFF_ROAD_INDUSTRY_2_2,זה דיו. דיו של דפוס. תזכרו את זה.
+OFF_ROAD_HARBOR_1_1,אתה יודע לשחות?
+OFF_ROAD_HARBOR_1_2,אני יודע לצוף. זה מספיק.
+OFF_ROAD_HARBOR_2_1,פעם ניסיתי לדוג פה. תפסתי נעל.
+OFF_ROAD_HARBOR_2_2,ראיה.
+OFF_ROAD_HARBOR_2_3,"זו הייתה הנעל שלי, רפי."
+OFF_ROAD_DOWNTOWN_1_1,שלושה רמזורים ברצף אדום. העיר הזאת צוחקת עליי.
+OFF_ROAD_DOWNTOWN_1_2,היא מלמדת אותך סבלנות. לאט מאוד.
+OFF_ROAD_DOWNTOWN_2_1,פה כולם בחליפות. קשה יותר לזהות מי הגנב.
+OFF_ROAD_DOWNTOWN_2_2,תסתכל על הנעליים. גנב תמיד עם נעליים שאפשר לרוץ בהן.
+OFF_ROAD_DOWNTOWN_2_3,זה באמת לא טיפשי.
+OFF_ROAD_HILL_1_1,פה אפילו פחי האשפה נראים יקרים.
+OFF_ROAD_HILL_1_2,"וגם פה מתקשרים אלינו בלילה. אותו פחד, גדר גבוהה יותר."
+OFF_ROAD_HILL_2_1,הירידה הזאת מתפתלת. בגשם אני לא רוצה לרדת אותה איתך.
+OFF_ROAD_HILL_2_2,בגשם אני בכלל אמן.
+OFF_ROAD_OUTSKIRTS_1_1,אתה שקט. רוצה לדבר על זה?
+OFF_ROAD_OUTSKIRTS_1_2,לא. אולי אחר כך.
+OFF_ROAD_OUTSKIRTS_2_1,בכביש הזה נסעתי פעם מהר. הכי מהר. וחבר שלי יצא מפה עם רגל שבורה.
+OFF_ROAD_OUTSKIRTS_2_2,באותו לילה הלכתי לאקדמיה.
+OFF_ROAD_OUTSKIRTS_2_3,טוב שהלכת.
+OFF_ROAD_NIGHT_1,אתם יודעים מה טוב במשמרת לילה? אין פקקים.
+OFF_ROAD_NIGHT_2,ומה לא טוב? כל השאר.
+OFF_ROAD_RAIN_1,כביש רטוב. תשמור מרחק כפול.
+OFF_ROAD_RAIN_2,"רעם מנער את עצמו בדיוק עליך, ואתה דואג לכביש?"
+OFF_ROAD_RAIN_3,גם על זה אני דואג.
+OFF_ROAD_COLD_1,אפשר לומר משהו? אנחנו לא תמיד מבינים מה אתה רוצה מאיתנו.
+OFF_ROAD_COLD_2,תגיד לנו קודם. לא אחר כך.
+OFF_ROAD_CLOSE_1,"אתם יודעים, לא היה לי צוות כזה אף פעם."
+OFF_ROAD_CLOSE_2,"מאיר, תסתכל על הכביש."
+OFF_ROAD_BROTHERS_1,יש לי בדיחה.
+OFF_ROAD_BROTHERS_2,לרפי יש בדיחה. תעצרו את הניידת.
+OFF_ROAD_BROTHERS_3,שכחתי אותה.
+OFF_WORD_ARREST_RAFI_0,נעצר. אני רושם.
+OFF_WORD_ARREST_RAFI_1,נקי. בלי ירייה אחת. כך צריך.
+OFF_WORD_ARREST_RAFI_2,יפה. ראיתי מאיפה באת. לא היה לו לאן ללכת.
+OFF_WORD_ARREST_RAFI_3,"אני כותב ""מעצר נקי"" ומחייך. אל תספר למאיר."
+OFF_WORD_ARREST_MEIR_0,טוב. הלאה.
+OFF_WORD_ARREST_MEIR_1,ככה עוצרים! מהר ובלי שטויות.
+OFF_WORD_ARREST_MEIR_2,ראית את הפרצוף שלו? לא הבין מה קרה לו!
+OFF_WORD_ARREST_MEIR_3,"אחי, אתה עושה לי חשק לעבוד. רעם, תן לו כיף."
+OFF_WORD_ALONE_RAFI,נשארתי שם לבד. בפעם הבאה תגיד לי קודם.
+OFF_WORD_ALONE_MEIR,נסעת? באמת נסעת? אני עוד הייתי באמצע!
+OFF_WORD_SURRENDERED_RAFI,הוא כבר הרים ידיים. זה לא אנחנו.
+OFF_TIER_RAFI_0,אני עושה את העבודה שלי. לא יותר מזה כרגע.
+OFF_TIER_RAFI_1,בסדר. מתחילים להבין אחד את השני.
+OFF_TIER_RAFI_2,אני כבר יודע לאן אתה הולך לפני שאתה זז. אני מכסה.
+OFF_TIER_RAFI_3,"אם אתה נתקע, תסתכל עליי. בדרך כלל יש לי רעיון."
+OFF_TIER_MEIR_0,"אני פה. אבל משהו מציק לי, ואתה יודע מה."
+OFF_TIER_MEIR_1,"יאללה, מתקדמים. ביחד."
+OFF_TIER_MEIR_2,מהיום אני בצד שלך גם בלי שתבקש.
+OFF_TIER_MEIR_3,"אתה אח. נגמר. מה שתצטרך, אני שם."
+OFF_HINT_RAFI,רגע. הייתי מתחיל שם. סימנתי לך.
+OFF_HINT_MEIR,אתה רוצה רעיון? לשם. סימנתי. אל תגיד לרפי שחשבתי.
+OFF_RAFI_CAMERA,יש פה מצלמה של חנות. הוא נראה בה: הלך {dir}. סימנתי אותו.
+OFF_RAFI_SCAN_NOTHING,סרקתי. אין כאן כלום. גם זה ממצא.
+OFF_RAFI_SCAN_ONE,מצאתי משהו שלא ראינו קודם. סימנתי.
+OFF_RAFI_SCAN_FOUND,מצאתי {n} דברים. סימנתי את הקרובים.
+OFF_RAFI_NO_WITNESS,אין כאן עם מי לדבר.
+OFF_RAFI_WITNESS_TIP,הוא דיבר. מישהו מסתובב פה ליד רכבים. סימנתי לך איפה.
+OFF_RAFI_WITNESS_NOTHING,הוא אומר שלא ראה כלום. ככה אומרים כשמפחדים.
+OFF_MEIR_NO_DOG,רעם לא איתי כרגע.
+OFF_MEIR_NOBODY,אין לו אחרי מי לרוץ.
+OFF_MEIR_NOT_ARMED,יש לו נשק ביד. את רעם אני לא שולח.
+OFF_MEIR_NO_SCENT,"רעם מריח, מסתובב, ויושב. אין פה אף אחד."
+OFF_MEIR_SCENT,יש לו ריח! {dir}. תישאר אחריו.
+OFF_MEIR_FOUND,מצא! כלב טוב. תסתכלו לשם.
+OFF_P_PET,ללטף את רעם
+OFF_MEIR_PET_1,"הוא אוהב אותך. הוא אוהב את כולם, אבל אותך קצת יותר."
+OFF_MEIR_PET_2,מאחורי האוזן השמאלית. כן. עכשיו יש לך חבר לכל החיים.
+OFF_MEIR_PET_3,"די, די. הוא עוד ישכח שהוא עובד פה."
+STAGE_MEIR_NOT_SENDING_RAAM,מאיר: את רעם לא שולחים אחרי ילדים.
+RADIO_ACK_COMING_RAFI,אחריך.
+RADIO_ACK_COMING_MEIR,צמוד אליך!
+RADIO_ACK_COMING_RAFI_WARM,תמיד אחריך.
+RADIO_ACK_COMING_MEIR_WARM,"לאן שתלך, אחי!"
+RADIO_ACK_GUARDING_RAFI,מחזיק. רואה את הכניסה.
+RADIO_ACK_GUARDING_MEIR,אף אחד לא עובר פה.
+RADIO_ACK_HOLDING_RAFI,מחזיק כאן. אל תשכח אותי.
+RADIO_ACK_HOLDING_MEIR,עומד. כמו קיר.
+RADIO_ACK_COVERING_RAFI,מכסה. לך.
+RADIO_ACK_COVERING_MEIR,"רוץ, אני פה!"
+RADIO_ACK_ARREST_RAFI,אני ניגש אליו. בשקט.
+RADIO_ACK_ARREST_MEIR,הוא שלי!
+RADIO_ACK_ONWAY_RAFI,זז.
+RADIO_ACK_ONWAY_MEIR,כבר שם!
+RADIO_ACK_RETURN_STATION_RAFI,בדרך.
+RADIO_ACK_RETURN_STATION_MEIR,"רק שנייה, רעם מחפש משהו."
+RADIO_ACK_THANKS_RAFI,תודה. רשמתי לעצמי.
+RADIO_ACK_THANKS_MEIR,"שמעת, רעם? אמרו לנו כל הכבוד!"
+RADIO_ACK_COLD_RAFI,קיבלתי.
+RADIO_ACK_COLD_MEIR,שמעתי.

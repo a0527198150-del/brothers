@@ -53,6 +53,12 @@ func _box_in() -> void:
 		pilot.force_stop()
 
 
+func get_moving_things() -> Array[Node3D]:
+	var out: Array[Node3D] = []
+	out.append_array(cars)
+	return out
+
+
 func get_bot_action() -> Dictionary:
 	if is_instance_valid(drivers[1]) and drivers[1].mode == Suspect.Mode.DRIVING:
 		return {"do": &"drive_after", "target": cars[1]}

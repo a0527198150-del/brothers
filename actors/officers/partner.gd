@@ -96,6 +96,8 @@ var model: HumanModel
 var health: HealthComponent
 var radio_identity: RadioIdentity
 var perception: PerceptionComponent
+## Trust effects and the special abilities of Rafi and Meir (null for other officers).
+var skills: PartnerSkills = null
 var runner: BTRunner
 var lod: AILod
 var steering: AISteering = AISteering.new()
@@ -202,6 +204,11 @@ func _build_body() -> void:
 	perception.name = "Perception"
 	perception.body = self
 	add_child(perception)
+	if is_partner and (partner_id == PartnerProfile.RAFI or partner_id == PartnerProfile.MEIR):
+		skills = PartnerSkills.new()
+		skills.name = "Skills"
+		add_child(skills)
+		skills.setup(self)
 
 
 # --- brain ----------------------------------------------------------------------------------------------
@@ -213,6 +220,7 @@ func _build_brain() -> void:
 	root.add(_branch("revive", func(_bb: BTBlackboard) -> bool: return _player_is_down(), _act_revive))
 	root.add(_branch("board", func(_bb: BTBlackboard) -> bool: return order == ORDER_BOARD, _act_board))
 	root.add(_branch("cover", func(_bb: BTBlackboard) -> bool: return _should_take_cover(), _act_cover))
+	root.add(_branch("skill", func(_bb: BTBlackboard) -> bool: return skills != null and skills.job != &"", _act_skill))
 	var orders: BTSelector = BTSelector.new("orders")
 	orders.add(_branch("arrest", func(_bb: BTBlackboard) -> bool: return order == ORDER_ARREST or order == ORDER_PURSUE, _act_arrest))
 	orders.add(_branch("transport", func(_bb: BTBlackboard) -> bool: return order == ORDER_TRANSPORT, _act_transport))
@@ -275,6 +283,8 @@ func give_order(order_id: StringName, at: Vector3 = Vector3.ZERO, target: Node3D
 	order_position = at
 	order_target = target
 	order_done = false
+	if skills != null:
+		skills.stop()
 	_reported_arrival = false
 	_work_left_s = 0.0
 	_search_points.clear()
@@ -308,7 +318,10 @@ func _on_command_issued(recipient_id: StringName, command_id: StringName, mark_i
 		return
 	if not is_addressed(recipient_id):
 		return
-	handle_command(command_id, mark_index)
+	if skills != null:
+		skills.receive(command_id, mark_index)
+	else:
+		handle_command(command_id, mark_index)
 
 
 ## Carries out a wheel command (the ack line was already said by RadioSystem).
@@ -332,6 +345,11 @@ func handle_command(command_id: StringName, mark_index: int) -> void:
 		ORDER_FOLLOW, ORDER_MOVE_TO, ORDER_HOLD, ORDER_GUARD, ORDER_WAIT_SIGNAL, ORDER_ROADBLOCK, ORDER_SEARCH_BUILDING, \
 				ORDER_FLANK, ORDER_BREACH, ORDER_PICK_LOCK, ORDER_RETURN_PATROL, ORDER_RETURN_STATION:
 			give_order(command_id, at, target)
+		_:
+			if skills != null and skills.knows(command_id):
+				if command_id == PartnerSkills.SCAN or command_id == PartnerSkills.WITNESS:
+					give_order(ORDER_FOLLOW)
+				skills.start(command_id, at, target)
 
 
 ## The node of a marked target id: a suspect (suspect_id), a kid, or any node in group "markable".
@@ -366,6 +384,11 @@ func _act_follow(_bb: BTBlackboard, delta: float) -> int:
 	var speed: float = profile.run_speed if _flat_distance(player.global_position, global_position) > FOLLOW_RUN_M else profile.walk_speed * 1.4
 	_walk_to(slot, speed, delta, true)
 	return BTNode.Status.RUNNING
+
+
+## Scanning, talking to a witness (PartnerSkills).
+func _act_skill(_bb: BTBlackboard, delta: float) -> int:
+	return BTNode.Status.RUNNING if skills.work(delta) else BTNode.Status.FAILURE
 
 
 func _act_go_to(_bb: BTBlackboard, delta: float) -> int:
@@ -592,7 +615,7 @@ func _act_cover(_bb: BTBlackboard, delta: float) -> int:
 	_stop()
 	model.crouching = true
 	_face(fighter.global_position - global_position)
-	if order == ORDER_COVER_ME and not hold_fire:
+	if (order == ORDER_COVER_ME or (skills != null and skills.covers_by_himself())) and not hold_fire:
 		try_suppress(fighter)
 	return BTNode.Status.RUNNING
 

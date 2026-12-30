@@ -74,6 +74,10 @@ func unit_jobs() -> Array[Dictionary]:
 	return [{"at": origin(), "s": 9.0, "pose": HumanModel.Pose.SHOUT, "face": road(10.0, 0.0)}]
 
 
+func get_moving_things() -> Array[Node3D]:
+	return [car]
+
+
 func get_bot_action() -> Dictionary:
 	if talk != null:
 		return {"do": &"interact", "target": talk}

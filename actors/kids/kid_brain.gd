@@ -65,6 +65,7 @@ var manual_step: bool = false
 var _desired_velocity: Vector3 = Vector3.ZERO
 var _facing_yaw: float = 0.0
 var _post: Vector3 = Vector3.ZERO
+var _talked: bool = false
 var _timer_s: float = 0.0
 var _run_target: Vector3 = Vector3.ZERO
 var _player_cache: Node3D = null
@@ -189,6 +190,13 @@ func think(delta: float) -> void:
 				_go_home()
 		Mode.GOING_HOME:
 			talk_point.enabled = false
+			# He ran, gave up and walks home: an officer who catches up can still have the talk.
+			if not _talked and officer_distance <= STOP_NEAR_OFFICER_M and kids_allowed():
+				mode = Mode.STOPPED
+				_timer_s = 0.0
+				_stop()
+				stopped_near_officer.emit(self)
+				return
 			if _flat_distance(home_position, global_position) <= HOME_ARRIVE_M or _timer_s > HOME_GIVE_UP_S:
 				_arrive_home()
 				return
@@ -201,6 +209,7 @@ func talk(actor: Node = null) -> bool:
 	if mode == Mode.TALKING or mode == Mode.GOING_HOME or mode == Mode.HOME:
 		return false
 	mode = Mode.TALKING
+	_talked = true
 	_timer_s = 0.0
 	_stop()
 	talk_point.enabled = false

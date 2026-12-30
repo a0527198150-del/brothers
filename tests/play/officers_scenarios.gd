@@ -22,6 +22,8 @@ var sim: UnitSim = null
 var calls: DispatchDirector = null
 var _fails: Array[String] = []
 var _checks: int = 0
+## "--seed=N" after the filter: other places and people.
+var play_seed: int = 11
 var _name: String = ""
 
 
@@ -34,6 +36,8 @@ func _run() -> void:
 	for arg: String in OS.get_cmdline_user_args():
 		if not arg.begins_with("--"):
 			filter = arg
+		elif arg.begins_with("--seed="):
+			play_seed = int(arg.trim_prefix("--seed="))
 	var names: Array[String] = []
 	for method: Dictionary in get_method_list():
 		var method_name: String = str(method["name"])
@@ -42,6 +46,8 @@ func _run() -> void:
 	for type_id: String in CALL_TYPES:
 		if filter.is_empty() or ("call_" + type_id).contains(filter):
 			names.append("call_" + type_id)
+		if filter.is_empty() or ("unit_" + type_id).contains(filter):
+			names.append("unit_" + type_id)
 	for method_name: String in names:
 		_name = method_name
 		var before: int = _fails.size()
@@ -49,6 +55,8 @@ func _run() -> void:
 		await start_world()
 		if method_name.begins_with("call_"):
 			await _run_call(StringName(method_name.trim_prefix("call_")))
+		elif method_name.begins_with("unit_"):
+			await _run_unit_call(StringName(method_name.trim_prefix("unit_")))
 		else:
 			await call(method_name)
 		await end_world()
@@ -102,6 +110,7 @@ func start_world(rank: int = 9) -> void:
 	calls = get_tree().get_first_node_in_group(&"dispatch_director") as DispatchDirector
 	if calls != null:
 		calls.next_call_s = 1.0e9
+		calls.generator.rng.seed = play_seed
 		calls.next_street_crime_s = 1.0e9
 
 
@@ -306,6 +315,44 @@ func _run_call(type_id: StringName) -> void:
 		ok(false, "the scene is cleared")
 
 
+## A patrol unit gets the call from the wheel ("take the call") and solves it before the player's eyes.
+func _run_unit_call(type_id: StringName) -> void:
+	TimeWeather.set_hour(22.0 if NIGHT_CALLS.has(String(type_id)) else 13.0)
+	if type_id == &"suspicious_boat":
+		_add_test_quay()
+	var dispatch_call: DispatchCall = calls.generate_call(type_id)
+	if not ok(dispatch_call != null, "a call of the type is made"):
+		return
+	await player_at(dispatch_call.position + Vector3(sin(dispatch_call.yaw), 0.0, cos(dispatch_call.yaw)) * 1.5 + Vector3(cos(dispatch_call.yaw), 0.0, -sin(dispatch_call.yaw)) * 38.0)
+	ok(calls.queue_for_units(dispatch_call), "Shalom asks all units")
+	var funds: int = EconomySystem.station_funds
+	var xp: int = RankSystem.xp
+	var unit: PoliceUnit = add_unit(dispatch_call.position + Vector3(170.0, 0.0, 0.0), OfficerConfig.KIND_SEA if type_id == &"suspicious_boat" else OfficerConfig.KIND_PATROL, 9)
+	if type_id == &"unit_needs_help":
+		add_unit(dispatch_call.position + Vector3(-190.0, 0.0, 0.0))
+	await wait_frames(20)
+	ok(RadioSystem.send_command(unit.id, &"take_call"), "\"take the call\" on the wheel")
+	ok(dispatch_call.unit_id != &"" and calls.unit_jobs.has(dispatch_call.id), "the unit has it")
+	var waited: float = 0.0
+	while dispatch_call.outcome == &"" and waited < 400.0:
+		await wait_frames(30)
+		waited += 0.5
+		if OS.get_cmdline_user_args().has("--verbose-bot") and int(waited * 2.0) % 10 == 0:
+			var job: DispatchDirector.UnitJob = calls.unit_jobs.get(dispatch_call.id) as DispatchDirector.UnitJob
+			var agent: UnitAgent = sim.get_agent(unit)
+			var men: String = ""
+			if agent != null:
+				for man: UnitOfficer in agent.officers:
+					men += " %s@%.0f,%.0f" % [man.order, man.global_position.x - dispatch_call.position.x, man.global_position.z - dispatch_call.position.z]
+			print("      %5.1f unit %s at %.0f m visible %s men%s | scene %s time %.0f" % [waited, unit.state, unit.position.distance_to(dispatch_call.position), agent != null, men,
+					job != null and job.scene != null, job.work_s if job != null else -1.0])
+	ok(dispatch_call.outcome == DispatchCall.OUTCOME_RESOLVED, "solved by the unit ('%s' after %.0f s, unit %s)" % [dispatch_call.outcome, waited, unit.state])
+	ok(EconomySystem.station_funds - funds == roundi(float(dispatch_call.money) * 0.5), "half the money: $%d of $%d" % [EconomySystem.station_funds - funds, dispatch_call.money])
+	ok(RankSystem.xp == xp, "the XP is the officers', not the player's")
+	print("   %s by a unit: %.0f s, arrested %d" % [type_id, waited, dispatch_call.arrested_count])
+	ok(await wait_for(func() -> bool: return unit.state == PoliceUnit.STATE_PATROL, 260.0), "back on patrol (state %s)" % unit.state)
+
+
 ## A call without a scene of its own: arrest who is there, or talk to the boy.
 func _plain_action(_call: DispatchCall) -> Dictionary:
 	for node: Node3D in calls.get_active_suspects():
@@ -313,7 +360,9 @@ func _plain_action(_call: DispatchCall) -> Dictionary:
 			var talk: Interactable = _find_interactable(node)
 			if talk != null and talk.global_position.distance_to(world.player.global_position) < 6.0:
 				return {"do": &"interact", "target": talk}
-			return {"do": &"walk", "at": node.global_position}
+			if node.global_position.distance_to(world.player.global_position) < 14.0 and (node as KidBrain).mode == KidBrain.Mode.RUN:
+				return {"do": &"shout"}
+			return {"do": &"go", "at": node.global_position}
 		elif node is Suspect and (node as Suspect).is_at_large():
 			return {"do": &"arrest", "target": node}
 	return CallScene.BOT_WAIT
@@ -360,7 +409,7 @@ func _do(action: Dictionary) -> void:
 			if not is_instance_valid(point):
 				await wait_frames(5)
 				return
-			if not await _walk(func() -> Vector3: return point.global_position if is_instance_valid(point) else player.global_position, point.range_m * 0.6, true, 4.0):
+			if not await _walk(func() -> Vector3: return point.global_position if is_instance_valid(point) else player.global_position, point.range_m * 0.6, not action.get("slow", false) or point.global_position.distance_to(player.global_position) > 9.0, 1.0 if action.get("slow", false) else 4.0):
 				return
 			_release_all()
 			await wait_frames(3)
@@ -378,6 +427,7 @@ func _do(action: Dictionary) -> void:
 		&"go", &"walk":
 			var goal: Vector3 = action["at"] as Vector3
 			await _walk(func() -> Vector3: return goal, 1.2, action["do"] == &"go", 2.0)
+			await wait_frames(4)
 		&"shout":
 			await _tap(&"shout")
 		&"arrest":

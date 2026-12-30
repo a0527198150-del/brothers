@@ -794,7 +794,22 @@ func _say_ack(recipient_id: StringName, command_data: Dictionary) -> void:
 	var responder: StringName = _responder_for(recipient_id, command_data)
 	var ack_key: String = str(command_data.get("ack_key", ""))
 	if not ack_key.is_empty() and responder != &"":
-		say(responder, ack_key, PRIORITY_URGENT, {"player": get_call_sign(PLAYER_UNIT), "unit": get_call_sign(responder)})
+		say(responder, _partner_ack(responder, ack_key), PRIORITY_URGENT, {"player": get_call_sign(PLAYER_UNIT), "unit": get_call_sign(responder)})
+
+
+## Rafi and Meir answer in their own words (partB's table), colder or warmer by their trust: <ACK>_<RAFI|MEIR>,
+## RADIO_ACK_COLD_<..> below 30, <ACK>_<..>_WARM from 85. Falls back to the plain answer.
+func _partner_ack(responder: StringName, ack_key: String) -> String:
+	if not PartnerBond.PARTNERS.has(responder):
+		return ack_key
+	var who: String = String(responder).to_upper()
+	var own: String = "%s_%s" % [ack_key, who]
+	var tier: int = PartnerBond.shared().get_tier(responder)
+	if tier == PartnerBond.TIER_COLD and tr("RADIO_ACK_COLD_" + who) != "RADIO_ACK_COLD_" + who:
+		return "RADIO_ACK_COLD_" + who
+	if tier == PartnerBond.TIER_BROTHERS and tr(own + "_WARM") != own + "_WARM":
+		return own + "_WARM"
+	return own if tr(own) != own else ack_key
 
 
 ## Repeats the last command (short press of Q). False if there is none.

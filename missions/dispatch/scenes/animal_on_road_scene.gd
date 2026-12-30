@@ -4,6 +4,7 @@ extends CallScene
 
 const SCARE_M: float = 6.0
 const CALM_SPEED: float = 2.6
+const ROAM_M: float = 13.0
 
 var beast: Node3D = null
 var legs: Array[Node3D] = []
@@ -85,8 +86,11 @@ func step(delta: float) -> void:
 	elif not for_unit and man != null and arrived and man.visible:
 		var player_speed: float = man.global_position.distance_to(_last) / maxf(delta, 0.001)
 		if player_speed > CALM_SPEED and player_speed < 20.0 and man.global_position.distance_to(beast.global_position) < SCARE_M:
-			_flee = (beast.global_position - man.global_position) * Vector3(1.0, 0.0, 1.0)
-			_flee = _flee.normalized() * 4.0
+			# A few steps along the road, never far: it gets tired and stands again.
+			var along: Vector3 = road(1.0, 0.0) - road(0.0, 0.0)
+			var way: float = signf((beast.global_position - man.global_position).dot(along))
+			var from_start: float = (beast.global_position - road(0.0, 0.0)).dot(along)
+			_flee = along * way * 4.0 if absf(from_start + way * 4.0) < ROAM_M else Vector3.ZERO
 		if _flee.length() > 0.2:
 			goal = beast.global_position + _flee
 			speed = 3.4
@@ -122,5 +126,5 @@ func get_bot_action() -> Dictionary:
 	if not stopped:
 		return {"do": &"interact", "target": stop_point}
 	if not led:
-		return {"do": &"interact", "target": rope}
+		return {"do": &"interact", "target": rope, "slow": true}
 	return {"do": &"walk", "at": farmer.global_position}

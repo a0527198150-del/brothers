@@ -54,6 +54,10 @@ func tick(_delta: float) -> void:
 		finish(true)
 
 
+func get_moving_things() -> Array[Node3D]:
+	return [car]
+
+
 func get_bot_action() -> Dictionary:
 	if is_instance_valid(thief) and thief.mode == Suspect.Mode.DRIVING:
 		return {"do": &"drive_after", "target": car}

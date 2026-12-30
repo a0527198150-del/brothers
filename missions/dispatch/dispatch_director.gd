@@ -1131,6 +1131,8 @@ func _update_active(delta: float) -> void:
 		close_call(DispatchCall.OUTCOME_CANCELLED)
 		return
 	var distance: float = distance_to_player(dispatch_call.position)
+	if dispatch_call.state != DispatchCall.STATE_EN_ROUTE:
+		distance = minf(distance, _action_distance())
 	match dispatch_call.state:
 		DispatchCall.STATE_EN_ROUTE:
 			dispatch_call.time_left_s -= delta
@@ -1149,8 +1151,9 @@ func _update_active(delta: float) -> void:
 				_update_suspects(dispatch_call, delta)
 				if not scene.is_done():
 					if distance > settings.leave_radius_m:
+						# He drove away: nobody helped here.
 						scene.finish(false)
-						_settle(dispatch_call)
+						close_call(DispatchCall.OUTCOME_FAILED if dispatch_call.suspects_count == 0 else DispatchCall.OUTCOME_ESCAPED)
 					return
 			_update_suspects(dispatch_call, delta)
 			if scene != null and not scene.ok and dispatch_call.arrested_count == 0:
@@ -1163,6 +1166,19 @@ func _update_active(delta: float) -> void:
 				_settle(dispatch_call)
 		DispatchCall.STATE_TRANSPORT:
 			_update_transport(dispatch_call, delta, distance)
+
+
+## How far the player is from where the call happens now: a chase may lead far away from its place.
+func _action_distance() -> float:
+	var best: float = INF
+	for suspect: Node3D in _suspects:
+		if is_instance_valid(suspect) and suspect.visible:
+			best = minf(best, distance_to_player(suspect.global_position))
+	if scene != null:
+		for thing: Node3D in scene.get_moving_things():
+			if is_instance_valid(thing):
+				best = minf(best, distance_to_player(thing.global_position))
+	return best
 
 
 ## Builds the call's scene near the place (people, cars, things).
