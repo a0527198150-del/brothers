@@ -4,11 +4,15 @@ extends Node3D
 ## it, and is pulled back by itself before the player's own police cars pass (partE §6.4).
 ##   strip.deploy()          at once (the player laid it with E)
 ##   strip.wait_for(target)  an officer holds the rope and throws it when the car is close
-## Local X = across the street.
+##   SpikeStrip.place(...)   the officer laid it from the gear wheel; E takes it back
+## Every vehicle that rolls over it is announced once: [signal strip_hit], CombatBus.spike_strip_hit. Local X = across the
+## street.
 
 signal deployed
 signal tire_hit(vehicle: DrivableVehicle, wheel: int)
 signal retracted
+signal strip_hit(vehicle: Node3D)
+signal taken(strip: SpikeStrip)
 
 const GROUP: StringName = &"spike_strips"
 const LENGTH_M: float = 5.0
@@ -18,6 +22,8 @@ const THROW_AT_M: float = 60.0
 const PULL_BACK_AT_M: float = 14.0
 const PREY_NEAR_M: float = 30.0
 const CHECK_RADIUS_M: float = 22.0
+## Groups of vehicles that move without a body of their own (they only count as hit).
+const VEHICLE_GROUPS: Array[StringName] = [&"suspect_vehicles", &"police_vehicle"]
 
 var is_out: bool = false
 ## Burst tyres of police cars too (false = they are pulled back in time).
@@ -25,10 +31,44 @@ var spares_police: bool = true
 var target: DrivableVehicle = null
 ## The car it stopped (for the report).
 var hits: int = 0
+## The officer who laid it (null = police or a mission).
+var placed_by: Node3D = null
+var _announced: Dictionary[int, bool] = {}
+var _last_side: Dictionary[int, float] = {}
 var _part: MeshInstance3D = null
 var _unfold: float = 0.0
 var _last: Dictionary[int, PackedVector3Array] = {}
 var _side: float = 1.0
+
+
+## Lays a strip across [param facing] (the direction the officer looks) with its middle at [param at]; E takes it back.
+static func place(parent: Node, at: Vector3, facing: Vector3, by: Node3D) -> SpikeStrip:
+	var strip: SpikeStrip = SpikeStrip.new()
+	strip.name = "SpikeStrip"
+	strip.placed_by = by
+	parent.add_child(strip)
+	strip.global_position = at + Vector3.UP * 0.02
+	strip.rotation.y = atan2(-facing.x, -facing.z)
+	strip.deploy()
+	var pickup: Interactable = Interactable.new()
+	pickup.name = "TakeBack"
+	pickup.kind = Interactable.KIND_USE
+	pickup.prompt_key = "COMBAT_PROMPT_TAKE_SPIKES"
+	pickup.range_m = 3.4
+	pickup.position = Vector3(0.0, 0.3, 0.0)
+	strip.add_child(pickup)
+	pickup.interaction_completed.connect(strip._on_taken)
+	CombatBus.get_bus().spike_strip_placed.emit(strip)
+	CombatAudio.play_at(strip, &"spikes", at)
+	return strip
+
+
+func _on_taken(actor: Node) -> void:
+	var loadout: PlayerLoadout = actor.get("loadout") as PlayerLoadout
+	if loadout != null:
+		loadout.add_uses(GearCatalog.SPIKES, 1)
+	taken.emit(self)
+	queue_free()
 
 
 func _ready() -> void:
@@ -78,6 +118,7 @@ func _physics_process(delta: float) -> void:
 			deploy()
 	if not is_out:
 		return
+	check_vehicles()
 	for node: Node in get_tree().get_nodes_in_group(DrivableVehicle.GROUP):
 		var vehicle: DrivableVehicle = node as DrivableVehicle
 		if vehicle == null or vehicle.global_position.distance_to(global_position) > CHECK_RADIUS_M:
@@ -112,7 +153,34 @@ func _check_wheels(vehicle: DrivableVehicle) -> void:
 				if vehicle.damage.burst_tire(i + 1):
 					hits += 1
 					tire_hit.emit(vehicle, i + 1)
+					_announce(vehicle)
 	_last[id] = now
+
+
+## Vehicles without wheels of their own that crossed the strip since the last check.
+func check_vehicles() -> void:
+	for group: StringName in VEHICLE_GROUPS:
+		for node: Node in get_tree().get_nodes_in_group(group):
+			var vehicle: Node3D = node as Node3D
+			if vehicle == null or vehicle is DrivableVehicle:
+				continue
+			var key: int = vehicle.get_instance_id()
+			var local: Vector3 = to_local(vehicle.global_position)
+			if absf(local.x) > LENGTH_M * 0.5 + 0.8 or absf(local.y) > 2.0 or absf(local.z) > 8.0:
+				_last_side.erase(key)
+				continue
+			if _last_side.has(key) and local.z != 0.0 and signf(local.z) != _last_side[key]:
+				_announce(vehicle)
+			_last_side[key] = signf(local.z)
+
+
+func _announce(vehicle: Node3D) -> void:
+	if _announced.has(vehicle.get_instance_id()):
+		return
+	_announced[vehicle.get_instance_id()] = true
+	strip_hit.emit(vehicle)
+	CombatBus.get_bus().spike_strip_hit.emit(self, vehicle)
+	CombatAudio.play_at(self, &"impact_metal", global_position)
 
 
 func _show() -> void:

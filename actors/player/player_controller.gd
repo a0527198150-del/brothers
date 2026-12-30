@@ -36,7 +36,7 @@ signal shoulder_changed(right_shoulder: bool)
 signal wounded
 signal revived
 
-enum Mode { NORMAL, LUNGE, TACKLE_RECOVER, FALLEN, CUFFING, INTERACTING, CLIMBING, WOUNDED }
+enum Mode { NORMAL, LUNGE, TACKLE_RECOVER, FALLEN, CUFFING, INTERACTING, CLIMBING, WOUNDED, SILENT, COVER_RUN }
 
 const SHOUT_LINE_KEY: String = "PLAYER_SHOUT_POLICE"
 const KNEEL_LINE_KEY: String = "PLAYER_SHOUT_KNEEL"
@@ -45,11 +45,16 @@ const PROMPT_TACKLE_KEY: String = "PLAYER_ACTION_TACKLE"
 const PROMPT_SHOUT_KEY: String = "PLAYER_ACTION_SHOUT"
 const PROMPT_KNEEL_KEY: String = "PLAYER_ACTION_KNEEL"
 const PROMPT_USE_KEY: String = "PLAYER_ACTION_USE"
+const PROMPT_SILENT_KEY: String = "COMBAT_PROMPT_SILENT"
+const PROMPT_NEXT_COVER_KEY: String = "COMBAT_PROMPT_NEXT_COVER"
+const PROMPT_HEAL_KEY: String = "COMBAT_PROMPT_HEAL"
+const ACTION_COVER: StringName = &"cover"
 const ACTION_SHOUT: StringName = &"shout"
 const ACTION_TAKEDOWN: StringName = &"takedown_cuff"
 const ACTION_INTERACT: StringName = &"interact"
 const NO_ACTION: StringName = &""
 const HIDE_RING: float = -1.0
+const COVER_MASK: int = Constants.PHYSICS_LAYER_WORLD | Constants.PHYSICS_LAYER_VEHICLES
 const SPRINT_FORWARD_DOT: float = 0.2
 
 ## Numbers; the shared defaults when empty.
@@ -77,6 +82,15 @@ var health: HealthComponent
 var radio_identity: RadioIdentity
 var camera: Camera3D
 var collision: CollisionShape3D
+## Weapons, tools and their keys (actors/player/gear/), what he carries, and his injuries.
+var gear: PlayerGear
+var loadout: PlayerLoadout
+## Out of the cover to aim (partE §1.4); goes back when the aim ends.
+var peeking: bool = false
+## The next cover in the direction he looks (C runs to it), empty = none.
+var next_cover: Array[Vector3] = []
+## Walks a prisoner by the arm: no running (partE §3.3).
+var escorting: bool = false
 
 var _rig: Node3D
 var _pitch_node: Node3D
@@ -105,6 +119,14 @@ var _scan_s: float = 0.0
 var _prompt_action: StringName = NO_ACTION
 var _prompt_key: String = ""
 var _facing_yaw: float = 0.0
+var _peek_point: Vector3 = Vector3.ZERO
+var _peek_base: Vector3 = Vector3.ZERO
+var _peek_back: bool = false
+var _silent_target: Node3D = null
+var _silent_s: float = 0.0
+var _cover_path: Array[Vector3] = []
+var _cover_run_s: float = 0.0
+var _arm_length: float = 0.0
 
 
 func _ready() -> void:
@@ -119,6 +141,7 @@ func _ready() -> void:
 	collision_mask = Constants.PHYSICS_LAYER_WORLD | Constants.PHYSICS_LAYER_VEHICLES
 	_build_body()
 	_build_camera()
+	_build_gear()
 	_shoulder_x = tuning.shoulder_offset
 	_facing_yaw = rotation.y
 	_yaw = rotation.y
@@ -156,6 +179,15 @@ func _build_body() -> void:
 	add_child(radio_identity)
 
 
+func _build_gear() -> void:
+	gear = PlayerGear.new()
+	gear.name = "Gear"
+	gear.setup(self)
+	loadout = gear.loadout
+	add_child(gear)
+	gear.attach_children()
+
+
 func _build_camera() -> void:
 	_rig = Node3D.new()
 	_rig.name = "CameraRig"
@@ -167,6 +199,7 @@ func _build_camera() -> void:
 	_arm = SpringArm3D.new()
 	_arm.name = "SpringArm"
 	_arm.spring_length = tuning.camera_distance
+	_arm_length = tuning.camera_distance
 	_arm.collision_mask = Constants.PHYSICS_LAYER_WORLD
 	var probe: SphereShape3D = SphereShape3D.new()
 	probe.radius = 0.15
@@ -185,10 +218,15 @@ func _build_camera() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not input_enabled:
 		return
+	if gear.handle_event(event):
+		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var motion: InputEventMouseMotion = event as InputEventMouseMotion
-		_yaw -= motion.relative.x * tuning.mouse_sensitivity
-		_pitch = clampf(_pitch - motion.relative.y * tuning.mouse_sensitivity, deg_to_rad(tuning.pitch_min_deg),
+		var sensitivity: float = tuning.mouse_sensitivity * gear.get_look_factor()
+		if gear.wheel_open:
+			return
+		_yaw -= motion.relative.x * sensitivity
+		_pitch = clampf(_pitch - motion.relative.y * sensitivity, deg_to_rad(tuning.pitch_min_deg),
 				deg_to_rad(tuning.pitch_max_deg))
 	elif event is InputEventMouseButton and capture_mouse and (event as InputEventMouseButton).pressed:
 		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
@@ -202,7 +240,11 @@ func _physics_process(delta: float) -> void:
 	_shout_pose_s = maxf(0.0, _shout_pose_s - delta)
 	if input_enabled:
 		_read_input(delta)
+		gear.read_input(delta)
+	elif gear.aiming:
+		gear.set_aiming(false)
 	_update_mode(delta)
+	gear.tick(delta)
 	_scan_s -= delta
 	if _scan_s <= 0.0:
 		_scan_s = tuning.target_scan_interval_s
@@ -236,6 +278,8 @@ func press_takedown() -> bool:
 	if mode != Mode.NORMAL and mode != Mode.TACKLE_RECOVER:
 		return false
 	var cuff_target: ArrestableComponent = find_cuff_target()
+	if cuff_target != null:
+		_prepare_restraint(cuff_target)
 	if cuff_target != null and cuff_target.begin_cuff():
 		_leave_cover()
 		_target = cuff_target
@@ -246,6 +290,10 @@ func press_takedown() -> bool:
 		return true
 	if mode != Mode.NORMAL:
 		return false
+	var guard: Node3D = find_silent_target()
+	if guard != null:
+		_start_silent(guard)
+		return true
 	var tackle_target: ArrestableComponent = find_tackle_target()
 	if tackle_target == null:
 		return false
@@ -263,6 +311,8 @@ func press_takedown() -> bool:
 
 ## F held for [param delta] seconds while cuffing. Returns true when the cuffs close.
 func hold_takedown(delta: float) -> bool:
+	if mode == Mode.SILENT:
+		return _hold_silent(delta)
 	if mode != Mode.CUFFING or _target == null:
 		return false
 	var reach: float = arrest_tuning.cuff_range_m * 1.35
@@ -277,6 +327,8 @@ func hold_takedown(delta: float) -> bool:
 		_target = null
 		_set_mode(Mode.NORMAL)
 		hold_progressed.emit(HIDE_RING)
+		loadout.use_restraint()
+		CombatAudio.play_ui(self, &"cuffs" if loadout.has_item(GearCatalog.HANDCUFFS) else &"zip_tie")
 		suspect_cuffed.emit(target_body)
 		_scan_s = 0.0
 	return done
@@ -284,6 +336,9 @@ func hold_takedown(delta: float) -> bool:
 
 ## F released (or the player moved): cuffing starts over next time.
 func release_takedown() -> void:
+	if mode == Mode.SILENT:
+		_break_silent()
+		return
 	if mode != Mode.CUFFING:
 		return
 	var target_body: Node3D = null
@@ -302,7 +357,7 @@ func press_interact() -> bool:
 		return false
 	var item: Interactable = find_interactable()
 	if item == null:
-		return false
+		return loadout.current == GearCatalog.FIRST_AID and gear.start_healing()
 	_leave_cover()
 	_face_point(item.global_position, true)
 	interaction_started.emit(item)
@@ -336,6 +391,8 @@ func hold_interact(delta: float) -> bool:
 
 ## E released early.
 func release_interact() -> void:
+	if gear != null and gear.state == PlayerGear.State.HEALING:
+		gear.cancel_action()
 	if mode != Mode.INTERACTING:
 		return
 	var item: Interactable = _interactable
@@ -349,7 +406,7 @@ func release_interact() -> void:
 
 ## Partner (or mission) helps the wounded player up.
 func revive(new_health: float = -1.0) -> void:
-	health.revive(tuning.revive_health if new_health < 0.0 else new_health)
+	health.revive(DifficultyRules.rescue_health() if new_health < 0.0 else new_health)
 
 
 ## Toggles crouching (Ctrl).
@@ -374,9 +431,14 @@ func swap_shoulder() -> void:
 	shoulder_changed.emit(right_shoulder)
 
 
-## C: snaps to a wall / box in front, or leaves cover. Returns true if now in cover.
+## C: snaps to a wall, car or box in front; in cover it runs crouched to the next cover he looks at (up to 8 m),
+## else he leaves the cover. Returns true if now in cover (or on his way to the next one).
 func toggle_cover() -> bool:
 	if in_cover:
+		next_cover = find_next_cover()
+		if not next_cover.is_empty():
+			_start_cover_run()
+			return true
 		_leave_cover()
 		return false
 	if mode != Mode.NORMAL or not is_inside_tree():
@@ -386,7 +448,7 @@ func toggle_cover() -> bool:
 	for direction: Vector3 in directions:
 		var from: Vector3 = global_position + Vector3.UP * 0.8
 		var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from,
-				from + direction * tuning.cover_probe_distance, Constants.PHYSICS_LAYER_WORLD)
+				from + direction * tuning.cover_probe_distance, COVER_MASK)
 		query.exclude = [get_rid()]
 		var hit: Dictionary = space.intersect_ray(query)
 		if hit.is_empty():
@@ -401,7 +463,7 @@ func toggle_cover() -> bool:
 				+ _cover_normal * (tuning.capsule_radius + 0.05)
 		var high_from: Vector3 = global_position + Vector3.UP * tuning.cover_low_height
 		var high_query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(high_from,
-				high_from + direction * tuning.cover_probe_distance, Constants.PHYSICS_LAYER_WORLD)
+				high_from + direction * tuning.cover_probe_distance, COVER_MASK)
 		high_query.exclude = [get_rid()]
 		_cover_low = space.intersect_ray(high_query).is_empty()
 		in_cover = true
@@ -485,7 +547,7 @@ func find_interactable() -> Interactable:
 		var dot: float = facing.dot(to_item / distance) if distance > 0.05 else 1.0
 		if dot < tuning.interact_cone_dot and distance > tuning.capsule_radius * 3.0:
 			continue
-		var score: float = distance - dot
+		var score: float = distance - dot - item.priority
 		if score < best_score:
 			best_score = score
 			best = item
@@ -500,11 +562,13 @@ func get_prompt() -> Array:
 # --- per frame -----------------------------------------------------------------------------------
 
 func _read_input(_delta: float) -> void:
-	if _just_pressed(&"shoulder_swap"):
+	# On the pad the right stick click is one button: shoulder while aiming, crouch otherwise (partF §5).
+	var pad: bool = GameState.last_input_device == Constants.INPUT_DEVICE_PAD
+	if _just_pressed(&"shoulder_swap") and (not pad or gear.aiming):
 		swap_shoulder()
 	if mode == Mode.WOUNDED:
 		return
-	if _just_pressed(&"crouch") and mode == Mode.NORMAL:
+	if _just_pressed(&"crouch") and mode == Mode.NORMAL and not (pad and gear.aiming):
 		toggle_crouch()
 	if _just_pressed(&"cover"):
 		toggle_cover()
@@ -512,11 +576,12 @@ func _read_input(_delta: float) -> void:
 		try_shout()
 	if _just_pressed(ACTION_TAKEDOWN):
 		press_takedown()
-	elif mode == Mode.CUFFING and not _pressed(ACTION_TAKEDOWN):
+	elif (mode == Mode.CUFFING or mode == Mode.SILENT) and not _pressed(ACTION_TAKEDOWN):
 		release_takedown()
 	if _just_pressed(ACTION_INTERACT):
 		press_interact()
-	elif mode == Mode.INTERACTING and not _pressed(ACTION_INTERACT):
+	elif (mode == Mode.INTERACTING or gear.state == PlayerGear.State.HEALING) and not _pressed(ACTION_INTERACT) \
+			and not _pressed(PlayerGear.ACTION_FIRE):
 		release_interact()
 	if _just_pressed(&"jump") and mode == Mode.NORMAL and is_on_floor():
 		if not _try_climb():
@@ -536,6 +601,12 @@ func _update_mode(delta: float) -> void:
 			_stop_horizontal(delta)
 			if _mode_left_s <= 0.0:
 				_set_mode(Mode.NORMAL)
+		Mode.SILENT:
+			_stop_horizontal(delta)
+			if input_enabled and _pressed(ACTION_TAKEDOWN):
+				hold_takedown(delta)
+		Mode.COVER_RUN:
+			_update_cover_run(delta)
 		Mode.CUFFING:
 			_stop_horizontal(delta)
 			if input_enabled and _pressed(ACTION_TAKEDOWN):
@@ -564,6 +635,7 @@ func _move_normal(delta: float) -> void:
 	if wish.length() > 1.0:
 		wish = wish.normalized()
 	sprinting = input_enabled and _pressed(&"sprint") and wish.length() > 0.1 and not in_cover \
+			and not gear.aiming and gear.view_mode == PlayerGear.View.NONE and not escorting and not gear.shield_up \
 			and wish.normalized().dot(_camera_forward_flat()) > SPRINT_FORWARD_DOT
 	if sprinting and crouching:
 		set_crouching(false)
@@ -574,7 +646,13 @@ func _move_normal(delta: float) -> void:
 		speed = tuning.cover_speed
 	elif crouching:
 		speed = tuning.crouch_speed
-	if in_cover:
+	speed *= gear.get_speed_factor()
+	if gear.view_mode != PlayerGear.View.NONE:
+		speed *= 0.5
+	if in_cover and (peeking or _peek_back):
+		wish = _peek_wish()
+		speed = tuning.cover_speed * 1.6
+	elif in_cover:
 		if wish.length() > 0.1 and wish.normalized().dot(_cover_normal) > 0.7:
 			_leave_cover()
 		else:
@@ -590,7 +668,7 @@ func _move_normal(delta: float) -> void:
 	if not is_on_floor():
 		rate *= tuning.air_control
 	horizontal = horizontal.move_toward(target_velocity, rate * delta)
-	if in_cover:
+	if in_cover and not peeking:
 		var to_wall: Vector3 = _cover_point - global_position
 		to_wall.y = 0.0
 		var along: Vector3 = _cover_normal * to_wall.dot(_cover_normal)
@@ -603,9 +681,16 @@ func _move_normal(delta: float) -> void:
 	if in_cover:
 		_cover_point = global_position + (_cover_point - global_position).project(_cover_normal)
 	var flat_speed: float = Vector2(velocity.x, velocity.z).length()
-	if not in_cover and flat_speed > 0.3:
+	var turned_to_view: bool = gear.aiming or gear.view_mode != PlayerGear.View.NONE or gear.state == PlayerGear.State.THROW_AIM
+	if turned_to_view:
+		_facing_yaw = _yaw
+	elif not in_cover and flat_speed > 0.3:
 		_facing_yaw = atan2(-velocity.x, -velocity.z)
+	elif in_cover and not turned_to_view:
+		_facing_yaw = atan2(_cover_normal.x, _cover_normal.z)
 	model.move_speed = flat_speed * (0.6 if in_cover else 1.0)
+	if turned_to_view and flat_speed > 0.2 and Vector3(velocity.x, 0.0, velocity.z).dot(get_facing()) < -0.3:
+		model.move_speed = -model.move_speed
 
 
 func _move_wounded(delta: float) -> void:
@@ -741,6 +826,10 @@ func _update_pose() -> void:
 			model.set_pose(HumanModel.Pose.PRONE)
 		Mode.CUFFING:
 			model.set_pose(HumanModel.Pose.KNEEL_WORK)
+		Mode.SILENT:
+			model.set_pose(HumanModel.Pose.STAND_WORK)
+		Mode.COVER_RUN:
+			model.set_pose(HumanModel.Pose.LOCOMOTION)
 		Mode.INTERACTING:
 			var kind: StringName = _interactable.kind if _interactable != null else Interactable.KIND_USE
 			if kind == Interactable.KIND_SEARCH or kind == Interactable.KIND_FIRST_AID:
@@ -759,17 +848,38 @@ func _update_camera(delta: float) -> void:
 		if InputMap.has_action(&"look_left"):
 			look_input = Input.get_vector(&"look_left", &"look_right", &"look_up", &"look_down")
 		if look_input.length() > 0.0:
-			var speed: float = deg_to_rad(tuning.pad_look_speed_deg) * delta
+			var speed: float = deg_to_rad(tuning.pad_look_speed_deg) * delta * gear.get_look_factor()
 			_yaw -= look_input.x * speed
 			_pitch = clampf(_pitch - look_input.y * speed, deg_to_rad(tuning.pitch_min_deg),
 					deg_to_rad(tuning.pitch_max_deg))
-	var height: float = tuning.crouch_camera_height if crouching or mode == Mode.WOUNDED else tuning.camera_height
+		var assist: Vector2 = gear.get_assist_turn(delta)
+		_yaw += assist.x
+		_pitch = clampf(_pitch + assist.y, deg_to_rad(tuning.pitch_min_deg), deg_to_rad(tuning.pitch_max_deg))
+	var down: bool = mode == Mode.WOUNDED
+	var height: float = tuning.camera_height
+	if down:
+		height = tuning.wounded_camera_height
+	elif crouching:
+		height = tuning.crouch_camera_height
 	var wanted: Vector3 = global_position + Vector3.UP * height
 	var follow: float = 1.0 - exp(-tuning.camera_follow_rate * delta)
 	_rig.global_position = _rig.global_position.lerp(wanted, follow)
-	_rig.rotation = Vector3(0.0, _yaw, 0.0)
-	_pitch_node.rotation = Vector3(_pitch, 0.0, 0.0)
-	var shoulder_target: float = tuning.shoulder_offset * (1.0 if right_shoulder else -1.0)
+	_rig.rotation = Vector3(0.0, _yaw + gear.view_offset.x, 0.0)
+	var tilt: float = deg_to_rad(tuning.wounded_camera_tilt_deg) if down else 0.0
+	_pitch_node.rotation = Vector3(_pitch + gear.view_offset.y + tilt, 0.0, 0.0)
+	var in_view: bool = gear.view_mode != PlayerGear.View.NONE
+	var wanted_arm: float = 0.0 if in_view else (tuning.aim_camera_distance if gear.aiming else tuning.camera_distance)
+	if down:
+		wanted_arm = tuning.wounded_camera_distance
+	_arm_length = lerpf(_arm_length, wanted_arm, 1.0 - exp(-tuning.aim_zoom_rate * delta))
+	_arm.spring_length = _arm_length
+	camera.fov = lerpf(camera.fov, gear.get_wanted_fov(tuning.fov_deg), 1.0 - exp(-tuning.aim_zoom_rate * delta))
+	if gear.shake > 0.001:
+		var shake: float = gear.shake * _shake_factor() * 0.02
+		camera.rotation = Vector3(rng.randf_range(-shake, shake), rng.randf_range(-shake, shake), rng.randf_range(-shake, shake) * 0.5)
+	elif camera.rotation != Vector3.ZERO:
+		camera.rotation = Vector3.ZERO
+	var shoulder_target: float = 0.0 if in_view or down else tuning.shoulder_offset * (1.0 if right_shoulder else -1.0)
 	_shoulder_x = lerpf(_shoulder_x, shoulder_target, 1.0 - exp(-tuning.shoulder_swap_rate * delta))
 	_arm.position = Vector3(_shoulder_x, 0.0, 0.0)
 
@@ -791,6 +901,10 @@ func set_view(yaw: float, pitch: float) -> void:
 
 
 func _scan_targets() -> void:
+	next_cover.clear()
+	if in_cover and not peeking:
+		next_cover = find_next_cover()
+	_scan_escort_and_doors()
 	# Surrendered suspects who were not told to kneel may run when the officer comes close (partE §3.3).
 	for comp: ArrestableComponent in get_arrestables_in_radius(arrest_tuning.flee_on_approach_m):
 		if comp.state == ArrestableComponent.State.SURRENDERED:
@@ -808,6 +922,9 @@ func _scan_targets() -> void:
 			if find_cuff_target() != null:
 				action = ACTION_TAKEDOWN
 				key = PROMPT_CUFF_KEY
+			elif mode == Mode.NORMAL and find_silent_target() != null:
+				action = ACTION_TAKEDOWN
+				key = PROMPT_SILENT_KEY
 			elif mode == Mode.NORMAL and find_tackle_target() != null:
 				action = ACTION_TAKEDOWN
 				key = PROMPT_TACKLE_KEY
@@ -816,6 +933,12 @@ func _scan_targets() -> void:
 				if item != null:
 					action = ACTION_INTERACT
 					key = _interaction_prompt_key(item)
+				elif mode == Mode.NORMAL and in_cover and not next_cover.is_empty():
+					action = ACTION_COVER
+					key = PROMPT_NEXT_COVER_KEY
+				elif loadout.current == GearCatalog.FIRST_AID and health.get_ratio() < 0.999:
+					action = ACTION_INTERACT
+					key = PROMPT_HEAL_KEY
 				else:
 					var shout_key: String = _shout_prompt_key()
 					if not shout_key.is_empty():
@@ -869,6 +992,9 @@ func _leave_cover() -> void:
 	if not in_cover:
 		return
 	in_cover = false
+	peeking = false
+	_peek_back = false
+	next_cover = []
 	if _cover_low:
 		set_crouching(false)
 	cover_changed.emit(false)
@@ -910,7 +1036,293 @@ func _on_model_footstep(_left_foot: bool) -> void:
 	footstep.emit(global_position, sprinting)
 
 
+# --- cover: peeking and running to the next one (partE §1.4) -------------------------------------------------
+
+## True while he leans out of (or stands up behind) his cover to aim.
+func is_peeking() -> bool:
+	return peeking
+
+
+## Aim pressed (PlayerGear): out of the cover, over it when it is low, round the nearer edge when it is high.
+func on_aim_started() -> void:
+	if not in_cover or _camera_forward_flat().dot(_cover_normal) > 0.35:
+		return
+	_peek_base = global_position
+	_peek_back = false
+	if _cover_low:
+		peeking = true
+		_peek_point = global_position
+		set_crouching(false)
+		return
+	var tangent: Vector3 = _cover_normal.cross(Vector3.UP).normalized()
+	var look_side: float = signf(_camera_forward_flat().dot(tangent))
+	if look_side == 0.0:
+		look_side = 1.0 if right_shoulder else -1.0
+	for side: float in [look_side, -look_side]:
+		var edge: float = _find_cover_edge(tangent * side)
+		if edge < 0.0:
+			continue
+		peeking = true
+		_peek_point = global_position + tangent * side * (edge + tuning.capsule_radius * 0.6)
+		var to_right: bool = tangent.dot(_camera_forward_flat().cross(Vector3.UP)) * side > 0.0
+		if to_right != right_shoulder:
+			swap_shoulder()
+		return
+
+
+## Aim released: back behind the cover.
+func on_aim_ended() -> void:
+	if not peeking:
+		return
+	peeking = false
+	if not in_cover:
+		return
+	if _cover_low:
+		set_crouching(true)
+	else:
+		_peek_back = true
+
+
+func on_view_changed(in_view: bool) -> void:
+	model.visible = not in_view
+	if in_view and in_cover and _cover_low:
+		set_crouching(false)
+	elif not in_view and in_cover and _cover_low:
+		set_crouching(true)
+
+
+func _peek_wish() -> Vector3:
+	var goal: Vector3 = _peek_point if peeking else _peek_base
+	var to_goal: Vector3 = goal - global_position
+	to_goal.y = 0.0
+	if to_goal.length() < 0.06:
+		_peek_back = false
+		return Vector3.ZERO
+	return to_goal.normalized() * clampf(to_goal.length() * 6.0, 0.2, 1.0)
+
+
+# Distance along [param along] to the end of the wall he stands at, or -1 when it is farther than 1.4 m.
+func _find_cover_edge(along: Vector3) -> float:
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	var step: float = 0.15
+	while step <= tuning.cover_edge_reach:
+		var from: Vector3 = global_position + along * step + Vector3.UP * 1.25
+		var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, from - _cover_normal * 0.9, COVER_MASK)
+		query.exclude = [get_rid()]
+		if space.intersect_ray(query).is_empty():
+			return step
+		step += 0.15
+	return -1.0
+
+
+## Way to another cover in the direction he looks, up to 8 m away (waypoints; empty = none).
+func find_next_cover() -> Array[Vector3]:
+	var none: Array[Vector3] = []
+	if not is_inside_tree():
+		return none
+	var direction: Vector3 = _camera_forward_flat()
+	var tangent: Vector3 = _cover_normal.cross(Vector3.UP).normalized()
+	var starts: Array[Vector3] = [global_position]
+	for side: float in [1.0, -1.0]:
+		var edge: float = _find_cover_edge(tangent * side)
+		if edge >= 0.0:
+			starts.append(global_position + tangent * side * (edge + tuning.capsule_radius + 0.15))
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	for start: Vector3 in starts:
+		var from: Vector3 = start + Vector3.UP * 0.7
+		var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, from + direction * tuning.next_cover_max_m, COVER_MASK)
+		query.exclude = [get_rid()]
+		var hit: Dictionary = space.intersect_ray(query)
+		if hit.is_empty():
+			continue
+		var normal: Vector3 = hit["normal"] as Vector3
+		var point: Vector3 = hit["position"] as Vector3
+		if absf(normal.y) > 0.4 or Vector2(point.x - global_position.x, point.z - global_position.z).length() < 1.6:
+			continue
+		normal.y = 0.0
+		var goal: Vector3 = Vector3(point.x, global_position.y, point.z) + normal.normalized() * (tuning.capsule_radius + 0.08)
+		var path: Array[Vector3] = []
+		if start != global_position:
+			path.append(start)
+		path.append(goal)
+		return path
+	return none
+
+
+func _start_cover_run() -> void:
+	_cover_path = next_cover.duplicate()
+	_leave_cover()
+	set_crouching(true)
+	_cover_run_s = 0.0
+	_set_mode(Mode.COVER_RUN)
+
+
+func _update_cover_run(delta: float) -> void:
+	_cover_run_s += delta
+	if _cover_path.is_empty() or _cover_run_s > 4.0:
+		set_crouching(false)
+		_set_mode(Mode.NORMAL)
+		return
+	var to_goal: Vector3 = _cover_path[0] - global_position
+	to_goal.y = 0.0
+	if to_goal.length() < 0.2:
+		_cover_path.remove_at(0)
+		if _cover_path.is_empty():
+			set_crouching(false)
+			_set_mode(Mode.NORMAL)
+			toggle_cover()
+		return
+	var speed: float = tuning.cover_run_speed
+	velocity.x = to_goal.normalized().x * speed
+	velocity.z = to_goal.normalized().z * speed
+	velocity.y = 0.0 if is_on_floor() else velocity.y - tuning.gravity * delta
+	_facing_yaw = atan2(-to_goal.x, -to_goal.z)
+	move_and_slide()
+	model.move_speed = speed
+
+
+# --- silent takedown (partE §1.9) ------------------------------------------------------------------------------
+
+## A guard who has not noticed him, within 1.5 m and seen from behind, or null.
+func find_silent_target() -> Node3D:
+	if not is_inside_tree():
+		return null
+	var numbers: CombatTuning = CombatTuning.get_default()
+	for node: Node in get_tree().get_nodes_in_group(&"suspects"):
+		var guard: Node3D = node as Node3D
+		if guard == null or not guard.has_method("is_unaware") or not bool(guard.call("is_unaware")):
+			continue
+		var to_me: Vector3 = global_position - guard.global_position
+		to_me.y = 0.0
+		if to_me.length() > numbers.silent_range_m or to_me.length() < 0.05:
+			continue
+		var facing: Vector3 = guard.call("get_facing") as Vector3
+		if facing.dot(to_me.normalized()) < -numbers.silent_behind_dot and get_facing().dot(-to_me.normalized()) > 0.2:
+			return guard
+	return null
+
+
+func _start_silent(guard: Node3D) -> void:
+	_leave_cover()
+	_silent_target = guard
+	_silent_s = 0.0
+	_face_point(guard.global_position, true)
+	guard.call("hold_silently", true)
+	_set_mode(Mode.SILENT)
+	cuff_started.emit(guard)
+	hold_progressed.emit(0.0)
+
+
+func _hold_silent(delta: float) -> bool:
+	if _silent_target == null or not is_instance_valid(_silent_target):
+		_set_mode(Mode.NORMAL)
+		return false
+	_silent_s += delta
+	var ratio: float = clampf(_silent_s / CombatTuning.get_default().silent_hold_s, 0.0, 1.0)
+	hold_progressed.emit(ratio)
+	cuff_progressed.emit(_silent_target, ratio)
+	if ratio < 1.0:
+		return false
+	var guard: Node3D = _silent_target
+	_silent_target = null
+	_set_mode(Mode.NORMAL)
+	hold_progressed.emit(HIDE_RING)
+	loadout.use_restraint()
+	CombatAudio.play_ui(self, &"zip_tie", -6.0)
+	guard.call("finish_silent_takedown", self)
+	CombatBus.get_bus().silent_takedown.emit(guard, self)
+	suspect_cuffed.emit(guard)
+	_scan_s = 0.0
+	return true
+
+
+func _break_silent() -> void:
+	var guard: Node3D = _silent_target
+	_silent_target = null
+	_set_mode(Mode.NORMAL)
+	hold_progressed.emit(HIDE_RING)
+	if guard != null and is_instance_valid(guard):
+		guard.call("hold_silently", false)
+	cuff_cancelled.emit(guard)
+
+
+# --- cuffs, damage, view ---------------------------------------------------------------------------------------
+
+## Steel cuffs, a plastic tie, or one from the partner; with none of them it takes twice as long (his belt).
+func _prepare_restraint(comp: ArrestableComponent) -> void:
+	if loadout.has_restraint():
+		comp.cuff_time_factor = 1.0
+	else:
+		comp.cuff_time_factor = 2.0
+		loadout.notify("COMBAT_NOTE_NO_TIES")
+
+
+## A blow (fists, a club): the vest does not help.
+func take_hit(amount: float, source: Node = null) -> void:
+	gear.injury.take(amount, _source_position(source), false)
+
+
+## A round that hit him: vest, shield and difficulty count.
+func take_shot(amount: float, source: Node = null) -> void:
+	gear.injury.take(amount, _source_position(source), true)
+	gear.add_shake(0.5)
+
+
+## A round that passed close (enemy fire).
+func on_near_miss(from: Vector3) -> void:
+	gear.injury.add_near_miss(from)
+
+
+## Stun grenade close by.
+func on_flash(strength: float) -> void:
+	gear.injury.on_flash(strength)
+
+
+func _source_position(source: Node) -> Vector3:
+	var node: Node3D = source as Node3D
+	return node.global_position if node != null and node.is_inside_tree() else global_position + get_facing()
+
+
+## Direction of the crosshair (sway and recoil included).
+func get_aim_direction() -> Vector3:
+	var turn: Basis = Basis(Vector3.UP, _yaw + gear.view_offset.x) * Basis(Vector3.RIGHT, _pitch + gear.view_offset.y)
+	return turn * Vector3.FORWARD
+
+
+func get_aim_direction_flat() -> Vector3:
+	var yaw: float = _yaw + gear.view_offset.x
+	return Vector3(-sin(yaw), 0.0, -cos(yaw))
+
+
+## Where the torch points while he does not aim: ahead of him, along the view.
+func get_torch_direction() -> Vector3:
+	return (get_aim_direction() + get_facing() * 0.15).normalized()
+
+
+## Yaw and pitch of the view (radians, without sway).
+func get_view_angles() -> Vector2:
+	return Vector2(_yaw, _pitch)
+
+
+func _shake_factor() -> float:
+	var choice: int = GameSettings.get_current().get_int(GameSettings.SECTION_SUBTITLES, "camera_shake")
+	return GameSettings.CAMERA_SHAKE_FACTORS[clampi(choice, 0, GameSettings.CAMERA_SHAKE_FACTORS.size() - 1)]
+
+
+# A prisoner on his arm keeps him at walking pace; locks near him learn whether he has the pick set.
+func _scan_escort_and_doors() -> void:
+	escorting = false
+	for node: Node in get_tree().get_nodes_in_group(&"suspects"):
+		if node.get("escort_officer") == self:
+			escorting = true
+	for node: Node in get_tree().get_nodes_in_group(LockableDoor.GROUP):
+		var door: LockableDoor = node as LockableDoor
+		if door != null and door.locked and door.global_position.distance_to(global_position) < 4.0:
+			door.refresh_for(loadout)
+
+
 func _on_wounded() -> void:
+	gear.cancel_action()
 	release_takedown()
 	release_interact()
 	_leave_cover()

@@ -112,7 +112,8 @@ func get_boy_count() -> int:
 ## Advances the court by [param delta] seconds: opening hours, boys and the ball.
 func update_court(delta: float) -> void:
 	var hour: float = hour_override if hour_override >= 0.0 else TimeWeather.hour
-	var open: bool = is_open_hour(hour)
+	# A fight near by: the boys go home and come back when it is over (partE §1.7).
+	var open: bool = is_open_hour(hour) and not CombatState.is_combat_near(global_position if is_inside_tree() else position)
 	if open and boys.is_empty() and not _leaving:
 		_spawn_boys()
 	elif not open and not boys.is_empty() and not _leaving:

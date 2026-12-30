@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GearItemData" format=3]
+
+[ext_resource type="Script" path="res://data/weapons/gear_item_data.gd" id="1_gear"]
+
+[resource]
+script = ExtResource("1_gear")
+item_id = &"flashlight"
+name_key = "SHOP_FLASHLIGHT"
+kind = &"tool"
+model_id = &"flashlight"
+range_m = 25.0
+stun_s = 1.0
+sound_fire = &"click"

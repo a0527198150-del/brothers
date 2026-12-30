@@ -475,6 +475,14 @@ func is_recognised_as_police() -> bool:
 # ---------------------------------------------------------------------------------------------- seats
 ## Puts [param person] (any Node; null = just a figure) on a seat and shows him there, dressed as [param who]
 ## (VehicleModel.Who). [param prisoner] picks a prisoner seat. Returns the seat, -1 when there is none.
+## Ordinary people sit in it: nobody shoots at it.
+func carries_civilians() -> bool:
+	for i: int in spec.seat_count():
+		if model != null and model.is_seat_shown(i) and model.get_seat_who(i) == VehicleModel.Who.CIVILIAN:
+			return true
+	return false
+
+
 func seat_person(person: Node, who: int = VehicleModel.Who.CIVILIAN, prisoner: bool = false, wanted: int = -1) -> int:
 	var seat: int = wanted
 	if seat < 0 or seat >= spec.seat_count() or is_seat_taken(seat):

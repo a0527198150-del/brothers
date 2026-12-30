@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="GearItemData" format=3]
+
+[ext_resource type="Script" path="res://data/weapons/gear_item_data.gd" id="1_gear"]
+
+[resource]
+script = ExtResource("1_gear")
+item_id = &"baton"
+name_key = "SHOP_BATON"
+kind = &"melee"
+wheel_order = 1
+quick_slot = 2
+model_id = &"baton"
+visible_weapon = true
+range_m = 1.7
+max_range_m = 1.7
+fire_interval_s = 0.55
+stun_s = 6.0
+aim_fov_deg = 66.0
+noise_m = 6.0
+suppression = 0.0
+sound_fire = &"baton_swing"

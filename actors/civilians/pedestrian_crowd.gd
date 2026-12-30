@@ -28,6 +28,8 @@ const WALK_BAND_M: Vector2 = Vector2(1.4, 3.2)
 const REFERENCE_SIDEWALK_M: float = 4.0
 const HIDE_TRIES: int = 8
 const UMBRELLA_COLORS: Array[Color] = [Color(0.12, 0.12, 0.13), Color(0.14, 0.18, 0.3), Color(0.12, 0.12, 0.13), Color(0.32, 0.08, 0.08), Color(0.16, 0.24, 0.18)]
+const SCARED_FACTOR: float = 2.6
+const SCARED_RADIUS_M: float = 60.0
 
 
 ## One person.
@@ -54,6 +56,9 @@ class Ped:
 	var far_accum_s: float = 0.0
 	var arrest: ArrestableComponent = null
 	var umbrella: bool = false
+	## Shots near by (CombatState): he ducks for a moment, then runs away from it.
+	var scared: bool = false
+	var duck_left_s: float = 0.0
 
 
 @export var tuning: LifeTuning
@@ -226,6 +231,9 @@ func _make_ped(boy: bool) -> Ped:
 	if model_view_m > 0.0 and model.mesh_instance != null:
 		model.mesh_instance.visibility_range_end = model_view_m
 	p.model = model
+	if not boy:
+		# LineOfFire: nobody shoots with a passer-by in the line (partE §1.7).
+		model.add_to_group(LineOfFire.CIVILIANS_GROUP)
 	if boy:
 		model.add_to_group(&"kids")
 		var comp: ArrestableComponent = ArrestableComponent.new()
@@ -290,6 +298,24 @@ func _to_world(local_pos: Vector3) -> Vector3:
 	return to_global(_map(local_pos)) if is_inside_tree() else _map(local_pos)
 
 
+## World position -> the crowd's street space (x along the street, z across it).
+func _to_crowd(world_pos: Vector3) -> Vector3:
+	var at: Vector3 = to_local(world_pos) if is_inside_tree() else world_pos
+	if _path.size() < 2:
+		return at
+	var best: float = INF
+	var out: Vector3 = Vector3.ZERO
+	for i: int in _path.size() - 1:
+		var q: Vector3 = Geometry3D.get_closest_point_to_segment(at, _path[i], _path[i + 1])
+		var d: float = q.distance_to(at)
+		if d < best:
+			best = d
+			var f: Vector3 = _path[i + 1] - _path[i]
+			var side: Vector3 = Vector3(-f.z, 0.0, f.x).normalized()
+			out = Vector3(_path_cum[i] + Vector2(q.x - _path[i].x, q.z - _path[i].z).length() - _path_zero, at.y - q.y, (at - q).dot(side))
+	return out
+
+
 func get_boy_count() -> int:
 	var n: int = 0
 	for p: Ped in peds:
@@ -323,10 +349,12 @@ func _refresh_kids(initial: bool) -> void:
 	var cap: int = Constants.QUALITY_PEDESTRIAN_CAP[clampi(GameState.quality_level, Constants.QUALITY_LOW, Constants.QUALITY_HIGH)]
 	for p: Ped in peds.duplicate():
 		if p.is_boy:
-			if not allowed and p.state != PedState.GO_HOME:
+			var fight_near: bool = CombatState.is_combat_near(_to_world(p.pos))
+			if (not allowed or fight_near) and p.state != PedState.GO_HOME:
 				_send_home(p)
+				p.hurry = SCARED_FACTOR if fight_near else 1.0
 			continue
-		if allowed and p.wants_kid and p.companion == null and peds.size() < cap and (initial or p.lod != Lod.NEAR):
+		if allowed and not CombatState.is_combat_near(_to_world(p.pos)) and p.wants_kid and p.companion == null and peds.size() < cap and (initial or p.lod != Lod.NEAR):
 			var boy: Ped = _make_ped(true)
 			boy.leader = p
 			p.companion = boy
@@ -375,6 +403,10 @@ func _step_ped(p: Ped, delta: float, siren_pos: Vector3) -> void:
 	if p.think_s <= 0.0:
 		p.think_s = t.ai_near_interval_s if p.lod == Lod.NEAR else t.ai_mid_interval_s
 		_think(p, siren_pos)
+	if p.duck_left_s > 0.0:
+		p.duck_left_s -= delta
+		_apply(p)
+		return
 	if p.leader != null and p.state != PedState.GO_HOME and p.state != PedState.STEP_ASIDE:
 		_follow_leader(p, delta)
 		_apply(p)
@@ -434,7 +466,7 @@ func _step_ped(p: Ped, delta: float, siren_pos: Vector3) -> void:
 				p.state = PedState.WALK
 		PedState.GO_HOME:
 			var home_z: float = signf(p.pos.z + 0.001) * (half_road + _deep(BUILDING_LINE_M))
-			p.pos.z = move_toward(p.pos.z, home_z, t.boy_walk_speed_mps * delta)
+			p.pos.z = move_toward(p.pos.z, home_z, t.boy_walk_speed_mps * p.hurry * delta)
 			p.home_left_s -= delta
 			if p.home_left_s <= 0.0 or (absf(p.pos.z - home_z) < 0.05 and p.lod == Lod.FAR):
 				_remove(p)
@@ -442,8 +474,26 @@ func _step_ped(p: Ped, delta: float, siren_pos: Vector3) -> void:
 	_apply(p)
 
 
+# Shots near by: grown men duck, then run away along the street until it is over (partE §1.7).
+func _think_scared(p: Ped) -> void:
+	var near: bool = not p.is_boy and CombatState.is_combat_near(_to_world(p.pos), SCARED_RADIUS_M)
+	if near and not p.scared:
+		p.scared = true
+		p.duck_left_s = _rng.randf_range(0.6, 3.0)
+		p.hurry = SCARED_FACTOR
+		if p.state == PedState.STEP_ASIDE or p.state == PedState.WAIT:
+			p.state = PedState.WALK
+		var from_fight: float = p.pos.x - _to_crowd(CombatState.combat_center).x
+		if p.state == PedState.WALK:
+			p.dir_x = 1.0 if from_fight >= 0.0 else -1.0
+	elif not near and p.scared:
+		p.scared = false
+		p.hurry = 1.0
+
+
 func _think(p: Ped, siren_pos: Vector3) -> void:
 	var t: LifeTuning = _t()
+	_think_scared(p)
 	if p.state == PedState.WAIT and _may_cross(p.crossing_axis):
 		p.state = PedState.CROSS
 	if siren_pos != Vector3.INF and _to_world(p.pos).distance_to(siren_pos) < t.step_aside_siren_range_m:
@@ -522,7 +572,8 @@ func _apply(p: Ped) -> void:
 	if not turned:
 		dir = _map_dir(p.pos, dir)
 		p.model.rotation.y = atan2(-dir.x, -dir.z)
-	p.model.move_speed = p.speed * p.hurry if moving else 0.0
+	p.model.crouching = p.duck_left_s > 0.0
+	p.model.move_speed = p.speed * p.hurry if moving and p.duck_left_s <= 0.0 else 0.0
 
 
 # --- umbrellas -------------------------------------------------------------------------------------------

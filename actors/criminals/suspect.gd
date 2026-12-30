@@ -54,6 +54,9 @@ const SUPPRESS_COURAGE_LOSS: float = 0.15
 ## A fighter gives up when suppressing fire has worn his courage below this.
 const SUPPRESS_GIVE_UP_COURAGE: float = 0.3
 const SUPPRESS_SURRENDER_M: float = 20.0
+const SUPPRESS_PRESSURE: float = 45.0
+const SEE_M: float = 55.0
+const CLOSE_WALK_M: float = 2.6
 
 enum Mode { IDLE, SURRENDERED, KNEELING, DOWN, CUFFED, ESCORTED, IN_VEHICLE, WOUNDED, FLEE_FOOT, TO_CAR,
 		DRIVING, FIGHT, HIDE, ESCAPED }
@@ -73,6 +76,9 @@ var perception: PerceptionComponent
 var radio_identity: RadioIdentity
 var handle: SuspectHandle
 var bandage: Sprite3D
+## Weapon, cover, morale, hits (actors/criminals/combat/), and - for guards - what he sees and hears.
+var combat: SuspectCombat
+var awareness: SuspectAwareness = null
 var stamina: float = 120.0
 var was_searched: bool = false
 var escort_officer: Node3D = null
@@ -92,6 +98,8 @@ var suppressed_count: int = 0
 ## Tests: when true, _physics_process does nothing and the test calls step(delta) itself
 ## (the components' own physics processing is switched off too).
 var manual_step: bool = false
+## Held from behind by an officer (silent takedown): does nothing meanwhile.
+var held_silently: bool = false
 
 var _desired_velocity: Vector3 = Vector3.ZERO
 var _facing_yaw: float = 0.0
@@ -140,6 +148,19 @@ func _ready() -> void:
 	_build_body()
 	_build_components()
 	_build_brain()
+	_build_combat()
+
+
+func _build_combat() -> void:
+	combat = SuspectCombat.new()
+	combat.name = "Combat"
+	combat.setup(self)
+	add_child(combat)
+	if bool(config["guard"]):
+		awareness = SuspectAwareness.new()
+		awareness.name = "Awareness"
+		awareness.setup(self)
+		add_child(awareness)
 
 
 func _build_body() -> void:
@@ -279,6 +300,7 @@ func step(delta: float) -> void:
 		health.tick(delta)
 	if mode == Mode.ESCAPED:
 		return
+	combat.update_pose()
 	_strike_pose_s = maxf(0.0, _strike_pose_s - delta)
 	var distance: float = global_position.distance_to(_focus_position())
 	if lod.update(delta, distance):
@@ -292,6 +314,11 @@ func step(delta: float) -> void:
 func think(think_delta: float) -> void:
 	_attack_cooldown_s = maxf(0.0, _attack_cooldown_s - think_delta)
 	runner.blackboard.set_value(&"think_delta", think_delta)
+	if held_silently:
+		_desired_velocity = Vector3.ZERO
+		return
+	if mode != Mode.FIGHT and mode != Mode.IDLE:
+		combat.think_other(think_delta)
 	runner.tick(think_delta)
 
 
@@ -308,7 +335,7 @@ func gather_facts(origin: Vector3) -> int:
 	vehicle = _find_getaway_car()
 	threat.vehicle_nearby = vehicle != null
 	threat.is_hurt = health.health < health.max_health
-	var aimed: bool = bool(config.get("aimed_at", false))
+	var aimed: bool = bool(config.get("aimed_at", false)) or _player_aims_at_me()
 	var score: int = threat.compute_surrender_score(aimed, extra, dog, cornered, dark) + 5 * mini(_shouts_heard, 3)
 	_has_hide_spot = find_hide_spot(origin)
 	bb.set_value(&"score", score)
@@ -337,6 +364,7 @@ func _decide_on_shout() -> bool:
 			mode = Mode.TO_CAR
 		CHOICE_FIGHT:
 			mode = Mode.FIGHT
+			combat.on_fight_started()
 		CHOICE_HIDE:
 			mode = Mode.HIDE
 			_hide_timer_s = 0.0
@@ -388,9 +416,12 @@ func _score_fight(bb: BTBlackboard) -> float:
 
 # --- behaviours (BT actions) -----------------------------------------------------------------------
 
-func _act_idle(_bb: BTBlackboard, _delta: float) -> int:
+func _act_idle(_bb: BTBlackboard, delta: float) -> int:
 	_desired_velocity = Vector3.ZERO
 	model.crouching = false
+	combat.think_idle(delta)
+	if mode == Mode.IDLE and awareness != null:
+		awareness.think(delta)
 	return BTNode.Status.RUNNING
 
 
@@ -458,7 +489,8 @@ func _act_flee_foot(bb: BTBlackboard, delta: float) -> int:
 	if _flee_replan_s <= 0.0 or steering.is_arrived(global_position, 1.5):
 		_flee_replan_s = FLEE_REPLAN_S
 		steering.set_goal(self, choose_flee_point())
-	var speed: float = float(config["flee_speed"])
+	var speed: float = float(config["flee_speed"]) * combat.speed_factor() * DifficultyRules.runner_speed()
+	combat.tried_escape = true
 	_drain_stamina(delta)
 	if stamina < float(config["tired_stamina"]):
 		speed *= float(config["tired_speed_factor"])
@@ -480,7 +512,8 @@ func _act_to_car(bb: BTBlackboard, delta: float) -> int:
 	if steering.waypoints.is_empty() or _flat_distance(steering.waypoints[steering.waypoints.size() - 1], door) > 1.0:
 		steering.set_goal(self, door)
 	_drain_stamina(delta)
-	_desired_velocity = steering.desired_velocity(self, float(config["flee_speed"]), delta, [get_rid()])
+	combat.tried_escape = true
+	_desired_velocity = steering.desired_velocity(self, float(config["flee_speed"]) * combat.speed_factor(), delta, [get_rid()])
 	if _desired_velocity.length() > 0.1:
 		_face(_desired_velocity)
 	return BTNode.Status.RUNNING
@@ -502,7 +535,7 @@ func _act_hide(bb: BTBlackboard, delta: float) -> int:
 	if _flat_distance(_hide_spot, global_position) > 0.8:
 		if steering.waypoints.is_empty():
 			steering.set_goal(self, _hide_spot)
-		_desired_velocity = steering.desired_velocity(self, float(config["flee_speed"]) * 0.85, delta, [get_rid()])
+		_desired_velocity = steering.desired_velocity(self, float(config["flee_speed"]) * 0.85 * combat.speed_factor(), delta, [get_rid()])
 		if _desired_velocity.length() > 0.1:
 			_face(_desired_velocity)
 		return BTNode.Status.RUNNING
@@ -518,6 +551,13 @@ func _act_hide(bb: BTBlackboard, delta: float) -> int:
 
 
 func _act_fight(bb: BTBlackboard, delta: float) -> int:
+	if combat.can_shoot():
+		combat.think_fight(delta)
+		return BTNode.Status.RUNNING
+	combat.think_other(delta)
+	if combat.speed_factor() <= 0.0:
+		_desired_velocity = Vector3.ZERO
+		return BTNode.Status.RUNNING
 	bb.set_value(&"tried_flee", true)
 	if health.get_ratio() < float(config["fight_give_up_health"]):
 		mode = Mode.FLEE_FOOT
@@ -530,13 +570,6 @@ func _act_fight(bb: BTBlackboard, delta: float) -> int:
 	to_target.y = 0.0
 	var distance: float = to_target.length()
 	_face(to_target)
-	var can_shoot: bool = bool(config["armed"]) and bool(config["may_shoot"])
-	if can_shoot and distance <= float(config["shoot_range_m"]) and distance > float(config["melee_range_m"]) * 2.0:
-		_desired_velocity = Vector3.ZERO
-		if _attack_cooldown_s <= 0.0:
-			_attack_cooldown_s = float(config["shoot_interval_s"])
-			try_shoot(target)
-		return BTNode.Status.RUNNING
 	if distance > float(config["melee_range_m"]):
 		steering.set_goal(self, target.global_position)
 		_desired_velocity = steering.desired_velocity(self, float(config["flee_speed"]) * 0.8, delta, [get_rid()])
@@ -550,23 +583,20 @@ func _act_fight(bb: BTBlackboard, delta: float) -> int:
 
 # --- actions on others --------------------------------------------------------------------------
 
-## Fires one shot at [param target] if allowed: armed, may_shoot, line of sight, and NO kid in the
-## line of fire (KidSafety). Returns true when a shot was fired.
+## Fires one shot at [param target] if allowed: armed, may_shoot, on his feet, and nobody who is not part of it in
+## the line of fire: no kid ever (KidSafety), no passer-by, no no-shooting zone (LineOfFire). Returns true when a
+## shot was fired.
 func try_shoot(target: Node3D) -> bool:
-	if not bool(config["armed"]) or not bool(config["may_shoot"]) or target == null:
+	if not combat.can_shoot() or target == null or health.is_wounded or PlayerGear.has_given_up(self):
 		return false
-	var muzzle: Vector3 = global_position + Vector3.UP * 1.4 + get_facing() * 0.4
-	var aim: Vector3 = target.global_position + Vector3.UP * 1.2
-	if KidSafety.is_kid_in_line(muzzle, aim):
-		shots_blocked_by_kid += 1
-		shot_blocked.emit(self, &"kid_in_line")
+	var result: Dictionary = combat.fire_round(target)
+	if not bool(result["fired"]):
+		var reason: StringName = result["reason"] as StringName
+		if reason == &"kid_in_line":
+			shots_blocked_by_kid += 1
+		shot_blocked.emit(self, reason)
 		return false
-	if not _has_line_of_sight(muzzle, aim):
-		return false
-	var hit: bool = rng.randf() < float(config["shoot_hit_chance"])
-	if hit:
-		_damage(target, float(config["shoot_damage"]))
-	shot_fired.emit(self, muzzle, aim, hit)
+	shot_fired.emit(self, result["from"] as Vector3, result["to"] as Vector3, bool(result["hit"]))
 	return true
 
 
@@ -590,8 +620,9 @@ func _damage(target: Node3D, amount: float) -> void:
 ## fighter gives up – surrenders when officers are close, otherwise runs.
 func suppress() -> void:
 	suppressed_count += 1
+	combat.add_suppression(SUPPRESS_PRESSURE)
 	config["courage"] = maxf(0.0, float(config["courage"]) - SUPPRESS_COURAGE_LOSS)
-	if mode != Mode.FIGHT or float(config["courage"]) >= SUPPRESS_GIVE_UP_COURAGE:
+	if mode != Mode.FIGHT or float(config["courage"]) >= SUPPRESS_GIVE_UP_COURAGE or config["archetype"] == &"boss":
 		return
 	var officer: Node3D = _nearest_officer()
 	if officer != null and _flat_distance(officer.global_position, global_position) <= SUPPRESS_SURRENDER_M:
@@ -601,9 +632,154 @@ func suppress() -> void:
 		mode = Mode.FLEE_FOOT
 
 
-## Damage from a weapon or a fight (at 0 he is "wounded and out of action", nothing graphic).
+## Damage from a fight (at 0 he is "wounded and out of action", nothing graphic).
 func take_hit(amount: float, _source: Node = null) -> void:
 	health.take_damage(amount)
+
+
+# --- fighting: what the combat component and the officers' gear call -------------------------------------------
+
+## A round reached him (HitInfo: zone, damage, rubber or not).
+func take_weapon_hit(info: HitInfo) -> void:
+	combat.take_weapon_hit(info)
+
+
+## Taser, spray, rubber round, stun, dog: down for [param seconds] without a wound.
+func incapacitate(seconds: float, cause: StringName, by: Node3D = null) -> void:
+	combat.incapacitate(seconds, cause, by)
+
+
+func take_baton_hit(by: Node3D, hits_to_stop: int, stun_s: float) -> void:
+	combat.take_baton_hit(by, hits_to_stop, stun_s)
+
+
+## Rounds that pass close keep his head down (0..100).
+func add_suppression(amount: float) -> void:
+	combat.add_suppression(amount)
+
+
+func on_grenade(kind: StringName, stun_s: float, morale: int) -> void:
+	combat.on_grenade(kind, stun_s, morale)
+
+
+func on_breach() -> void:
+	combat.on_breach()
+
+
+func blind(seconds: float) -> void:
+	combat.blind(seconds)
+
+
+## True while he stands against the police with a gun in his hand.
+func is_armed_threat() -> bool:
+	return combat.is_armed_threat()
+
+
+## True for a guard (or an armed man) who has not noticed the police: the silent takedown works on him.
+func is_unaware() -> bool:
+	if mode != Mode.IDLE or arrestable.state != ArrestableComponent.State.FREE or health.is_wounded:
+		return false
+	if awareness != null:
+		return not awareness.is_alarmed()
+	return bool(config["armed"])
+
+
+## The officer holds him from behind (F held); false = let go before he was cuffed: he noticed.
+func hold_silently(on: bool) -> void:
+	held_silently = on
+	_desired_velocity = Vector3.ZERO
+	if not on and arrestable.state == ArrestableComponent.State.FREE:
+		if awareness != null:
+			awareness.raise_alarm(_nearest_officer())
+		else:
+			combat.begin(_nearest_officer())
+
+
+## The silent takedown is done: on the ground, tied, out of it until the end (partE §1.9). No blow, no wound.
+func finish_silent_takedown(by: Node3D) -> void:
+	held_silently = false
+	combat.last_cause = &"silent"
+	arrestable.force_state(ArrestableComponent.State.CUFFED)
+	arrestable.arrested.emit()
+	CombatBus.get_bus().suspect_neutralized.emit(self, &"silent", true)
+	_report(&"neutralized")
+	if by != null:
+		_face(by.global_position - global_position)
+
+
+## Fights again / runs / ... from the combat component: sets the mode with the arrest state that goes with it.
+func enter_mode(new_mode: Mode) -> void:
+	if health.is_wounded or arrestable.is_arrested():
+		return
+	mode = new_mode
+	arrestable.force_state(ArrestableComponent.State.FLEEING)
+	mode = new_mode
+	model.set_pose(_pose_for_state())
+	if new_mode == Mode.FIGHT:
+		combat.on_fight_started()
+
+
+## Hands up now (morale, suppression, the player's "don't shoot").
+func enter_surrender() -> void:
+	mode = Mode.SURRENDERED
+	arrestable.force_state(ArrestableComponent.State.SURRENDERED)
+
+
+## Leaves the fight: to his car when it is near, else on foot.
+func start_escape() -> void:
+	vehicle = _find_getaway_car() if not combat.limps else null
+	enter_mode(Mode.TO_CAR if vehicle != null else Mode.FLEE_FOOT)
+
+
+func has_tried_to_flee() -> bool:
+	return runner.blackboard.get_bool(&"tried_flee") if runner != null else false
+
+
+func set_threat_origin(origin: Vector3) -> void:
+	_threat_origin = origin
+
+
+func get_threat_origin() -> Vector3:
+	return _threat_origin
+
+
+func face_point(point: Vector3) -> void:
+	_face(point - global_position)
+
+
+func stop_walking() -> void:
+	_desired_velocity = Vector3.ZERO
+
+
+## Walks toward [param point] for this think (the last steps straight, close to the things he hides behind).
+func walk_to(point: Vector3, speed: float, delta: float) -> void:
+	var to_point: Vector3 = point - global_position
+	to_point.y = 0.0
+	if to_point.length() < CLOSE_WALK_M and CoverFinder.is_straight_way(get_world_3d().direct_space_state, global_position, point, [get_rid()]):
+		_desired_velocity = to_point.normalized() * minf(speed, to_point.length() / maxf(delta, 0.03))
+		_face(to_point)
+		return
+	if steering.waypoints.is_empty() or _flat_distance(steering.waypoints[steering.waypoints.size() - 1], point) > 0.5:
+		steering.set_goal(self, point)
+	_desired_velocity = steering.desired_velocity(self, speed, delta, [get_rid()])
+	if _desired_velocity.length() > 0.1:
+		_face(_desired_velocity)
+
+
+## Clear view (walls, cars, smoke) from his eyes to [param point].
+func can_see_point(point: Vector3) -> bool:
+	if not is_inside_tree() or global_position.distance_to(point) > SEE_M:
+		return false
+	return Ballistics.has_line(get_world_3d().direct_space_state, global_position + Vector3.UP * 1.5, point, [get_rid()], true)
+
+
+func is_dog_near() -> bool:
+	return _any_in_group_near(DOGS_GROUP, DOG_RADIUS_M * 1.5)
+
+
+func _player_aims_at_me() -> bool:
+	var officer: PlayerController = _get_player() as PlayerController
+	return officer != null and officer.gear != null and officer.gear.aiming and officer.gear.aim_target == self
 
 
 # --- escort, search, car ----------------------------------------------------------------------------
@@ -1076,14 +1252,14 @@ static func _flat_distance(a: Vector3, b: Vector3) -> float:
 
 func _pose_for_state() -> HumanModel.Pose:
 	if health.is_wounded and arrestable.state != ArrestableComponent.State.CUFFED:
-		return HumanModel.Pose.SIT_WOUNDED
+		return HumanModel.Pose.PRONE if combat != null and combat.severe != null else HumanModel.Pose.SIT_WOUNDED
 	match arrestable.state:
 		ArrestableComponent.State.SURRENDERED:
 			return HumanModel.Pose.HANDS_UP
 		ArrestableComponent.State.KNEELING:
 			return HumanModel.Pose.KNEEL_HANDS_ON_HEAD
 		ArrestableComponent.State.DOWN:
-			return HumanModel.Pose.PRONE
+			return HumanModel.Pose.KNEEL_WORK if combat != null and combat.covers_eyes else HumanModel.Pose.PRONE
 		ArrestableComponent.State.CUFFED:
 			return HumanModel.Pose.STAND_CUFFED if mode == Mode.ESCORTED else HumanModel.Pose.KNEEL_CUFFED
 	return HumanModel.Pose.LOCOMOTION
@@ -1099,6 +1275,8 @@ func _report(event_id: StringName, subject: StringName = &"") -> void:
 func _on_shouted_at(origin: Vector3, _kneel: bool) -> void:
 	_shouts_heard += 1
 	_threat_origin = origin
+	if mode == Mode.FIGHT and combat.can_shoot():
+		combat.on_shout(_is_from_partner(origin))
 	if arrestable.state == ArrestableComponent.State.FLEEING:
 		if mode == Mode.HIDE and _flat_distance(origin, global_position) <= float(config["hide_found_m"]) * 2.0:
 			model.crouching = false
@@ -1110,7 +1288,12 @@ func _on_shouted_at(origin: Vector3, _kneel: bool) -> void:
 		_face(origin - global_position)
 
 
-func _on_state_changed(new_state: int, _old_state: int) -> void:
+func _is_from_partner(origin: Vector3) -> bool:
+	var officer: Node3D = _get_player()
+	return officer == null or _flat_distance(officer.global_position, origin) > 1.5
+
+
+func _on_state_changed(new_state: int, old_state: int) -> void:
 	runner.reset()
 	steering.clear()
 	match new_state:
@@ -1133,6 +1316,8 @@ func _on_state_changed(new_state: int, _old_state: int) -> void:
 			mode = Mode.IDLE
 	if new_state != ArrestableComponent.State.FLEEING:
 		model.crouching = false
+	if combat != null:
+		combat.on_state_changed(new_state, old_state)
 	model.set_pose(_pose_for_state())
 
 
@@ -1143,6 +1328,7 @@ func _on_arrested() -> void:
 	if bool(config.get("report_to_mission", true)) and is_instance_valid(MissionManager) and MissionManager.has_method("notify_arrest"):
 		MissionManager.notify_arrest(suspect_id)
 	arrested.emit(self)
+	CombatBus.get_bus().suspect_arrested.emit(self)
 
 
 func _on_wounded() -> void:
@@ -1150,12 +1336,45 @@ func _on_wounded() -> void:
 	_desired_velocity = Vector3.ZERO
 	model.crouching = false
 	bandage.visible = true
+	combat.on_wounded()
+	if combat.roll_severe():
+		make_severe()
 	if _driver != null and is_instance_valid(_driver):
 		_driver.active = false
 	if arrestable.state != ArrestableComponent.State.CUFFED:
 		arrestable.force_state(ArrestableComponent.State.KNEELING)
 	model.set_pose(_pose_for_state())
 	became_wounded.emit(self)
+
+
+## "Badly hurt" (partE §2.3): he needs first aid and an ambulance. Called by the rare roll, or by a mission.
+func make_severe() -> SevereInjury:
+	if combat.severe == null:
+		combat.severe = SevereInjury.new()
+		combat.severe.name = "SevereInjury"
+		combat.severe.setup(self)
+		add_child(combat.severe)
+		model.set_pose(_pose_for_state())
+	return combat.severe
+
+
+## The medics take him along: arrested in Dr. Levi's hospital (partE §2.2). Counts as an arrest when he was still
+## free of cuffs.
+func go_to_hospital() -> void:
+	if not arrestable.is_arrested():
+		arrestable.needs_aid = false
+		arrestable.force_state(ArrestableComponent.State.CUFFED)
+		arrestable.arrested.emit()
+	stop_escort()
+	remove_from_group(PartnerCombat.WAITING_GROUP)
+	mode = Mode.IN_VEHICLE
+	vehicle = null
+	handle.enabled = false
+	bandage.visible = false
+	visible = false
+	collision_layer = 0
+	collision_mask = 0
+	_report(&"loaded")
 
 
 func _on_handle_tapped(actor: Node) -> void:

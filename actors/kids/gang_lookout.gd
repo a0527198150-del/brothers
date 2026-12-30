@@ -99,6 +99,9 @@ func update_lookout(delta: float) -> void:
 			_check_timer -= delta
 			if _check_timer <= 0.0:
 				_check_timer = t.lookout_check_s
+				if CombatState.is_combat_near(global_position):
+					_run_from(CombatState.combat_center)
+					return
 				var police: Node3D = _nearest_police()
 				if police != null:
 					_alert(police)
@@ -120,7 +123,7 @@ func update_lookout(delta: float) -> void:
 				fled.emit()
 		State.AWAY:
 			_timer -= delta
-			if _timer <= 0.0 and kids_allowed() and _nearest_police() == null:
+			if _timer <= 0.0 and kids_allowed() and _nearest_police() == null and not CombatState.is_combat_near(global_position):
 				state = State.WATCH
 				model.position = Vector3.ZERO
 				model.visible = true
@@ -135,9 +138,13 @@ func _update_presence() -> void:
 
 
 func _alert(police: Node3D) -> void:
+	_run_from(police.global_position)
+
+
+func _run_from(danger: Vector3) -> void:
 	state = State.ALERT
 	_timer = ALERT_S
-	var away: Vector3 = global_position - police.global_position
+	var away: Vector3 = global_position - danger
 	away.y = 0.0
 	if flee_direction != Vector3.ZERO:
 		away = global_transform.basis * flee_direction

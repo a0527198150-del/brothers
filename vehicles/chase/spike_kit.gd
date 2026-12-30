@@ -2,14 +2,15 @@ class_name SpikeKit
 extends Node
 ## The player's own spike strips (rank 6, partE §6.4): two lie in the boot of every police car. On foot behind the
 ## car: E takes one, E on the road lays it out across the lane (5 m), E on it picks it up again. It bursts the tyres of
-## whoever drives over it and is pulled in when a police car comes. The boot is filled again in the station's yard.
+## whoever drives over it and is pulled in when a police car comes. The boot is filled again in the station's yard. Once the
+## officer has his gear (after 0.1) the boot opens as a whole (ArmoryScreen, same TrunkStock) and the strips are laid from the
+## gear wheel; adopt() looks after those the same way.
 
 signal strip_taken(vehicle: DrivableVehicle)
 signal strip_laid(strip: SpikeStrip)
 signal strip_picked_up
 
 const ITEM: StringName = &"spike_strip"
-const STOCK_META: StringName = &"spike_strips"
 const PER_CAR: int = 2
 const BOOT_REACH_M: float = 1.7
 const LAY_AHEAD_M: float = 1.7
@@ -39,7 +40,7 @@ func is_available() -> bool:
 
 ## Strips left in the boot.
 static func get_stock(vehicle: DrivableVehicle) -> int:
-	return int(vehicle.get_meta(STOCK_META, PER_CAR))
+	return TrunkStock.of(vehicle).get_count(TrunkStock.SPIKES)
 
 
 ## Gives a police car a boot to take strips from (called when the player gets out of it).
@@ -63,7 +64,7 @@ func add_boot(vehicle: DrivableVehicle) -> void:
 func take(vehicle: DrivableVehicle) -> bool:
 	if carrying or not is_available() or get_stock(vehicle) <= 0:
 		return false
-	vehicle.set_meta(STOCK_META, get_stock(vehicle) - 1)
+	TrunkStock.of(vehicle).set_count(TrunkStock.SPIKES, get_stock(vehicle) - 1)
 	_carry(true)
 	strip_taken.emit(vehicle)
 	return true
@@ -90,6 +91,13 @@ func lay(at: Vector3) -> SpikeStrip:
 	handle.interaction_completed.connect(func(_actor: Node) -> void: pick_up(strip))
 	strip_laid.emit(strip)
 	return strip
+
+
+## Looks after a strip somebody else laid for the officer (gear wheel): out again after a police car has passed, gone when
+## he is far away.
+func adopt(strip: SpikeStrip) -> void:
+	if not laid.has(strip):
+		laid.append(strip)
 
 
 ## Rolls a strip up; he carries it again.
@@ -173,9 +181,10 @@ func _refresh() -> void:
 	_boots = _boots.filter(func(b: Variant) -> bool: return is_instance_valid(b))
 	for boot: Interactable in _boots:
 		var vehicle: DrivableVehicle = boot.target as DrivableVehicle
-		if station != null and vehicle.global_position.distance_to(station.global_position) < REFILL_RADIUS_M:
-			vehicle.set_meta(STOCK_META, PER_CAR)
-		boot.enabled = not carrying and man != null and not vehicle.is_controlled() and is_available() and get_stock(vehicle) > 0
+		if station != null and get_stock(vehicle) < PER_CAR and vehicle.global_position.distance_to(station.global_position) < REFILL_RADIUS_M:
+			TrunkStock.of(vehicle).set_count(TrunkStock.SPIKES, PER_CAR)
+		var gear_boot: Interactable = vehicle.get_node_or_null(^"GearBoot") as Interactable
+		boot.enabled = (gear_boot == null or not gear_boot.enabled) and not carrying and man != null and not vehicle.is_controlled() and is_available() and get_stock(vehicle) > 0
 	for i: int in range(laid.size() - 1, -1, -1):
 		if not is_instance_valid(laid[i]):
 			laid.remove_at(i)

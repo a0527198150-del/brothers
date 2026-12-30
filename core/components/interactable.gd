@@ -39,6 +39,8 @@ const KIND_DOOR: StringName = &"door"
 @export var height_reach_m: float = 2.4
 ## Off = ignored by the player (e.g. search before the suspect is cuffed).
 @export var enabled: bool = true
+## Wins over nearer things when higher (first aid +, evidence on the ground -), in metres.
+@export var priority: float = 0.0
 ## What this belongs to (e.g. the vehicle for KIND_ENTER_VEHICLE); passed on by the player.
 @export var target: Node
 

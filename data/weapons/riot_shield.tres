@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GearItemData" format=3]
+
+[ext_resource type="Script" path="res://data/weapons/gear_item_data.gd" id="1_gear"]
+
+[resource]
+script = ExtResource("1_gear")
+item_id = &"riot_shield"
+name_key = "SHOP_RIOT_SHIELD"
+kind = &"shield"
+slot = &"hand"
+wheel_order = 7
+model_id = &"shield"
+speed_mult = 0.7
