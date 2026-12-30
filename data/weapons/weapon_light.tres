@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="GearItemData" format=3]
+
+[ext_resource type="Script" path="res://data/weapons/gear_item_data.gd" id="1_gear"]
+
+[resource]
+script = ExtResource("1_gear")
+item_id = &"weapon_light"
+model_id = &"weapon_light"
+name_key = "SHOP_WEAPON_LIGHT"
+kind = &"upgrade"
+fits_item = &"service_pistol"
+range_m = 25.0

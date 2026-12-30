@@ -1,0 +1,12 @@
+line_id,text_key,speak_text,speaker
+combat_line_flank_right,COMBAT_LINE_FLANK_RIGHT,,suspect
+combat_line_flank_left,COMBAT_LINE_FLANK_LEFT,,suspect
+combat_line_police_here,COMBAT_LINE_POLICE_HERE,,suspect
+combat_line_who_is_there,COMBAT_LINE_WHO_IS_THERE,,suspect
+combat_line_needs_help_rafi,COMBAT_LINE_NEEDS_HELP,,rafi
+combat_partner_aid_done,COMBAT_PARTNER_AID_DONE,,rafi
+combat_radio_coming_to_you,COMBAT_RADIO_COMING_TO_YOU,,rafi
+combat_radio_ambulance,COMBAT_RADIO_AMBULANCE,,dispatch
+combat_radio_saved,COMBAT_RADIO_SAVED,,dispatch
+combat_radio_lab,COMBAT_RADIO_LAB,,dispatch
+combat_partner_ammo,COMBAT_PARTNER_AMMO,,rafi

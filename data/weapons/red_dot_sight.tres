@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GearItemData" format=3]
+
+[ext_resource type="Script" path="res://data/weapons/gear_item_data.gd" id="1_gear"]
+
+[resource]
+script = ExtResource("1_gear")
+item_id = &"red_dot_sight"
+model_id = &"dot"
+name_key = "SHOP_RED_DOT_SIGHT"
+kind = &"upgrade"
+fits_item = &"service_pistol"
+spread_deg = 0.15
+sway_mult = 0.75

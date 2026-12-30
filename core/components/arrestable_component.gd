@@ -44,9 +44,16 @@ var state: State = State.FREE
 ## Optional (AI suspects): decides the first shout instead of [member surrender_chance] / [member threat].
 ## func() -> bool, true = surrender. Empty = the old behaviour.
 var surrender_decider: Callable = Callable()
+<<<<<<< HEAD
 ## Optional (guards, MissionStage): func(officer_position: Vector3) -> bool, true = an officer standing there can take
 ## him down silently now (from behind, unaware). Then F held cuffs him although he is free (partE 1.9).
 var silent_takedown_check: Callable = Callable()
+=======
+## Badly hurt: first aid comes before the cuffs (SevereInjury).
+var needs_aid: bool = false
+## Longer cuffing when the officer has no cuffs or ties left (2 = twice).
+var cuff_time_factor: float = 1.0
+>>>>>>> origin/w/combat
 ## Random source (tests may replace it with a seeded one).
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
@@ -130,7 +137,7 @@ func can_be_tackled() -> bool:
 
 ## True if an officer may start cuffing now: on the knees or on the ground (never a kid).
 func can_be_cuffed() -> bool:
-	if is_child:
+	if is_child or needs_aid:
 		return false
 	return state == State.KNEELING or state == State.DOWN
 
@@ -151,6 +158,25 @@ func apply_tackle(success: bool) -> void:
 	tackled.emit(success)
 
 
+## Puts the person on the ground for [param seconds] without a tackle (taser, spray, baton, rubber round). Never a
+## kid, never someone in cuffs. [param quick_cuff] = cuffing takes one second while he lies there.
+func force_down(seconds: float, quick_cuff: bool = true) -> bool:
+	if is_child or state == State.CUFFED:
+		return false
+	_down_left_s = maxf(seconds, 0.1)
+	if state == State.DOWN:
+		_quick_cuff = quick_cuff
+		return true
+	_set_state(State.DOWN)
+	_quick_cuff = quick_cuff
+	return true
+
+
+## Seconds he still stays down (0 = not down).
+func get_down_left_s() -> float:
+	return _down_left_s if state == State.DOWN else 0.0
+
+
 ## Hold time needed to cuff now (shorter right after a tackle).
 func get_cuff_duration() -> float:
 	if _quick_cuff and state == State.DOWN:
@@ -163,7 +189,7 @@ func get_cuff_duration() -> float:
 func begin_cuff(silent: bool = false) -> bool:
 	if not can_be_cuffed() and not (silent and not is_child and state == State.FREE):
 		return false
-	_cuff_timer.start(get_cuff_duration())
+	_cuff_timer.start(get_cuff_duration() * cuff_time_factor)
 	cuff_started.emit(_cuff_timer.duration_s)
 	return true
 

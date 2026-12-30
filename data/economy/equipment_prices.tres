@@ -257,7 +257,37 @@ rank_required = 3
 required_item = &"armory"
 repeatable = true
 
+[sub_resource type="Resource" id="Resource_cmb01"]
+script = ExtResource("1_iruiy")
+item_id = &"shotgun_shells"
+name_key = "SHOP_SHOTGUN_SHELLS"
+category = &"ammo"
+price = 30
+rank_required = 9
+required_item = &"armory"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_cmb02"]
+script = ExtResource("1_iruiy")
+item_id = &"rubber_rounds"
+name_key = "SHOP_RUBBER_ROUNDS"
+category = &"ammo"
+price = 25
+rank_required = 5
+required_item = &"armory"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_cmb03"]
+script = ExtResource("1_iruiy")
+item_id = &"rifle_magazine"
+name_key = "SHOP_RIFLE_MAGAZINE"
+category = &"ammo"
+price = 40
+rank_required = 16
+required_item = &"armory"
+repeatable = true
+
 [resource]
 script = ExtResource("2_d671x")
 table_id = &"equipment"
-items = Array[ExtResource("1_iruiy")]([SubResource("Resource_iruiy"), SubResource("Resource_d671x"), SubResource("Resource_xvg4i"), SubResource("Resource_bo1ij"), SubResource("Resource_4no4m"), SubResource("Resource_6fnj1"), SubResource("Resource_net8k"), SubResource("Resource_egxlr"), SubResource("Resource_tbr2a"), SubResource("Resource_bctso"), SubResource("Resource_wx8xg"), SubResource("Resource_j5wop"), SubResource("Resource_q18an"), SubResource("Resource_k7d5t"), SubResource("Resource_cveep"), SubResource("Resource_dny4v"), SubResource("Resource_a5444"), SubResource("Resource_f6ckt"), SubResource("Resource_0cey8"), SubResource("Resource_ytciy"), SubResource("Resource_0hvsy"), SubResource("Resource_jii7a"), SubResource("Resource_34eex"), SubResource("Resource_mggpk"), SubResource("Resource_sot12"), SubResource("Resource_swhnn"), SubResource("Resource_ppku5"), SubResource("Resource_c3cd0"), SubResource("Resource_0urf0")])
+items = Array[ExtResource("1_iruiy")]([SubResource("Resource_iruiy"), SubResource("Resource_d671x"), SubResource("Resource_xvg4i"), SubResource("Resource_bo1ij"), SubResource("Resource_4no4m"), SubResource("Resource_6fnj1"), SubResource("Resource_net8k"), SubResource("Resource_egxlr"), SubResource("Resource_tbr2a"), SubResource("Resource_bctso"), SubResource("Resource_wx8xg"), SubResource("Resource_j5wop"), SubResource("Resource_q18an"), SubResource("Resource_k7d5t"), SubResource("Resource_cveep"), SubResource("Resource_dny4v"), SubResource("Resource_a5444"), SubResource("Resource_f6ckt"), SubResource("Resource_0cey8"), SubResource("Resource_ytciy"), SubResource("Resource_0hvsy"), SubResource("Resource_jii7a"), SubResource("Resource_34eex"), SubResource("Resource_mggpk"), SubResource("Resource_sot12"), SubResource("Resource_swhnn"), SubResource("Resource_ppku5"), SubResource("Resource_c3cd0"), SubResource("Resource_0urf0"), SubResource("Resource_cmb01"), SubResource("Resource_cmb02"), SubResource("Resource_cmb03")])

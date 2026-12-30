@@ -4,4 +4,8 @@
 
 [resource]
 script = ExtResource("1_gwext")
+<<<<<<< HEAD
 scenes = Array[String](["res://world/landmarks/landmark_manager.tscn", "res://actors/officers/ai_world_link.tscn", "res://missions/stage/mission_stage.tscn", "res://audio/world/audio_world_link.tscn", "res://missions/dispatch/dispatch_director.tscn", "res://ui/tablet/tablet.tscn", "res://ui/map/city_map.tscn"])
+=======
+scenes = Array[String](["res://actors/officers/ai_world_link.tscn", "res://audio/world/audio_world_link.tscn", "res://missions/dispatch/dispatch_director.tscn", "res://ui/tablet/tablet.tscn", "res://ui/map/city_map.tscn", "res://world/combat/combat_director.tscn"])
+>>>>>>> origin/w/combat

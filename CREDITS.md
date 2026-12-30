@@ -31,4 +31,13 @@ plus the font licenses above.
 ## Sounds (original)
 All sounds in `audio/sfx/`, `audio/ambience/` and `actors/kids/whistle.wav` (sirens יבבה/יאפ/היי-לו/רועם, horn, air horn, engine loops,
 tire skid, radio clicks and static, doors, rain, city night, whistle) are synthesized for this project by
+<<<<<<< HEAD
 `tools/audio_synth/synth_vehicle_audio.py`, `tools/audio_synth/synth_landmark_audio.py` and the LIFE agent's generator. No external audio.
+=======
+`tools/audio_synth/synth_vehicle_audio.py` and the LIFE agent's generator. No external audio.
+
+The 52 sounds in `audio/combat/` (shots, reloads, taser, spray, baton, grenades, impacts, cases, doors, bandage, camera
+shutter) are synthesized by `tools/audio_synth/synth_combat_audio.py`. No external audio. The gear models, their icons,
+muzzle flashes, smoke and evidence textures are built in code (`actors/player/gear/gear_model_builder.gd`,
+`ui/combat/gear_icons.gd`, `world/combat/`).
+>>>>>>> origin/w/combat

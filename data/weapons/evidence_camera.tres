@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GearItemData" format=3]
+
+[ext_resource type="Script" path="res://data/weapons/gear_item_data.gd" id="1_gear"]
+
+[resource]
+script = ExtResource("1_gear")
+item_id = &"evidence_camera"
+name_key = "SHOP_EVIDENCE_CAMERA"
+kind = &"evidence"
+model_id = &"camera"
+zoom_min = 1.0
+zoom_max = 3.0
+fire_interval_s = 0.8
+noise_m = 3.0
+sound_fire = &"shutter"
