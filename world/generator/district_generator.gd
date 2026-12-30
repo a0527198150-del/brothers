@@ -288,6 +288,7 @@ static func _ground(ctx: ChunkContext, lay: DistrictLayout, net: CityRoadNet) ->
 	var key: StringName = lay.ground
 	var far: Color = FAR_COLORS.get(key, FAR_GROUND)
 	if not CityFrame.is_flat(ctx.rect):
+		ctx.terrain = true
 		LandKit.terrain(ctx, net, holes, key, float(lay.get_meta(&"terrain_cell", TERRAIN_CELL_M)))
 		return
 	for r: Rect2 in cut_rects(ctx.rect, holes):
@@ -299,7 +300,8 @@ static func _ground(ctx: ChunkContext, lay: DistrictLayout, net: CityRoadNet) ->
 				if t.has_area():
 					ctx.flat.add_quad_auto(key, Vector3(t.position.x, y, t.position.y), Vector3(t.end.x, y, t.position.y),
 							Vector3(t.end.x, y, t.end.y), Vector3(t.position.x, y, t.end.y), Vector3.UP)
-		ctx.col.add_box(Vector3(r.get_center().x, -0.5, r.get_center().y), Vector3(r.size.x, 1.0, r.size.y))
+		# A finger's breadth wider than the piece: no seam between two chunks for a wheel's ray to slip through.
+		ctx.col.add_box(Vector3(r.get_center().x, -0.5, r.get_center().y), Vector3(r.size.x + 0.04, 1.0, r.size.y + 0.04))
 		ctx.far_rect(r, -0.06, far)
 
 

@@ -450,6 +450,7 @@ func _build_court(r: Rect2) -> void:
 	court.name = "CourtBoys"
 	court.build_geometry = false
 	court.tuning = traffic.tuning
+	court.look_pool = StreetLooks.boys()
 	# The hoop of the east half stands 0.95 m inside its post at (r.size.x / 2 - 1) from the centre; the court's rim is at
 	# local -Z, so the court turns -90 degrees (its -Z = world +X).
 	var rim_x: float = r.get_center().x + r.size.x * 0.5 - 1.0 - 0.95
@@ -464,6 +465,7 @@ func _add_lookout(post: Vector3) -> void:
 	lookout.name = "Lookout_%d_%d" % [roundi(post.x), roundi(post.z)]
 	lookout.look_seed = 900 + lookouts.size()
 	lookout.tuning = traffic.tuning
+	lookout.look_pool = StreetLooks.boys()
 	lookout.position = post
 	add_child(lookout)
 	lookouts.append(lookout)

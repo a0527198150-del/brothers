@@ -129,9 +129,11 @@ static func prepare(district: int) -> bool:
 			if not HumanMeshBuilder._mesh_cache.has(l.get_signature()):
 				_queue.append(l)
 	if _building != null:
-		if not WorkerThreadPool.is_task_completed(_task):
-			return false
-		WorkerThreadPool.wait_for_task_completion(_task)
+		if _task >= 0:
+			if not WorkerThreadPool.is_task_completed(_task):
+				return false
+			WorkerThreadPool.wait_for_task_completion(_task)
+			_task = -1
 		var key: String = _building.get_signature()
 		if not HumanMeshBuilder._mesh_cache.has(key):
 			HumanMeshBuilder._mesh_cache[key] = _built
@@ -142,7 +144,11 @@ static func prepare(district: int) -> bool:
 	HumanMeshBuilder.get_matte_material()
 	HumanMeshBuilder.get_metal_material()
 	_building = _queue.pop_back()
-	_task = WorkerThreadPool.add_task(_build_one, false, "people look")
+	if DisplayServer.get_name() == "headless":
+		# Without a screen Godot's stand-in renderer cannot take meshes from other threads.
+		_build_one()
+	else:
+		_task = WorkerThreadPool.add_task(_build_one, false, "people look")
 	return false
 
 
@@ -154,8 +160,9 @@ static func _build_one() -> void:
 
 ## Waits for the worker (before the game closes; tests).
 static func finish() -> void:
-	if _building != null:
+	if _building != null and _task >= 0:
 		WorkerThreadPool.wait_for_task_completion(_task)
+	_task = -1
 	_building = null
 	_built = null
 	_queue.clear()

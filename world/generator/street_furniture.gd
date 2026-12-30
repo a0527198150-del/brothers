@@ -7,6 +7,7 @@ extends RefCounted
 
 const CURB_SIDE_M: float = 0.75
 const WALL_SIDE_M: float = 0.7
+const TURN_PLACE_FREE_M: float = 4.0
 const END_FREE_M: float = 2.5
 const PARK_SLOT_M: float = 6.3
 const PARK_JUNCTION_M: float = 9.0
@@ -38,7 +39,7 @@ static func build(ctx: ChunkContext, net: CityRoadNet, layouts: Array[DistrictLa
 		var style: Dictionary = DistrictStyle.get_style(lay.style if lay != null else &"south_brick")
 		var st: Dictionary = (style["street"] as Dictionary).duplicate()
 		st.merge(l.road.furniture, true)
-		_link(ctx, l, st, _clear_spans(l, lay))
+		_link(ctx, net, l, st, _clear_spans(l, lay))
 	for n: CityRoadNet.RoadNode in net.nodes:
 		if not ctx.owns(n.pos) or n.control != CityRoadNet.Rule.LIGHT:
 			continue
@@ -82,15 +83,18 @@ static func _clear_spans(l: CityRoadNet.Link, lay: DistrictLayout) -> Array[Vect
 	return out
 
 
-static func _link(ctx: ChunkContext, l: CityRoadNet.Link, st: Dictionary, clear: Array[Vector3]) -> void:
+static func _link(ctx: ChunkContext, net: CityRoadNet, l: CityRoadNet.Link, st: Dictionary, clear: Array[Vector3]) -> void:
 	var road: CityRoadNet.Road = l.road
 	var rng: RandomNumberGenerator = _rng("%s/%d/%d" % [road.id, int(l.pts[0].x), int(l.pts[0].z)])
 	var s0: float = maxf(l.stop_a, l.cut_a) + END_FREE_M
 	var s1: float = l.length - maxf(l.stop_b, l.cut_b) - END_FREE_M
+	# Nothing beside a turning place.
+	s0 += TURN_PLACE_FREE_M if net.nodes[l.a].turn_radius > 0.0 else 0.0
+	s1 -= TURN_PLACE_FREE_M if net.nodes[l.b].turn_radius > 0.0 else 0.0
 	if s1 - s0 < 6.0:
 		return
 	var walk: bool = road.sidewalk > 1.4
-	var bus: PackedFloat32Array = _bus_stops(l)
+	var bus: PackedFloat32Array = net.bus_stations(l.index)
 	for side: float in [-1.0, 1.0]:
 		var free: CurbSide = CurbSide.new()
 		var near: float = side * (road.half + CURB_SIDE_M)
@@ -133,21 +137,6 @@ static func _link(ctx: ChunkContext, l: CityRoadNet.Link, st: Dictionary, clear:
 			_prop(ctx, l, &"tree_street", s2, 0.0, RoadMesher.CURB_H - 0.05, 1.0, rng.randf() * TAU, rng.randf_range(0.85, 1.15))
 			_prop(ctx, l, &"bush", s2 + MEDIAN_TREE_M * 0.5, 0.0, RoadMesher.CURB_H - 0.05, 1.0, rng.randf() * TAU, 0.75)
 			s2 += MEDIAN_TREE_M
-
-
-static func _bus_stops(l: CityRoadNet.Link) -> PackedFloat32Array:
-	var out: PackedFloat32Array = PackedFloat32Array()
-	for b: Dictionary in BusLines.all_stops():
-		var p: Vector3 = b["position"]
-		var a: Vector3 = l.pts[0]
-		var d: Vector3 = l.pts[l.pts.size() - 1] - a
-		var t: float = Vector2(p.x - a.x, p.z - a.z).dot(Vector2(d.x, d.z)) / maxf(Vector2(d.x, d.z).length_squared(), 0.01)
-		if t < 0.0 or t > 1.0:
-			continue
-		var q: Vector3 = l.point_at(t * l.length)
-		if Vector2(q.x - p.x, q.z - p.z).length() < 1.5:
-			out.append(t * l.length)
-	return out
 
 
 static func _every(_l: CityRoadNet.Link, step: float, s0: float, s1: float, rng: RandomNumberGenerator, free: CurbSide, r: float,
@@ -226,7 +215,7 @@ static func _park(ctx: ChunkContext, l: CityRoadNet.Link, st: Dictionary, s0: fl
 
 static func _poles(ctx: ChunkContext, l: CityRoadNet.Link, s0: float, s1: float) -> void:
 	var road: CityRoadNet.Road = l.road
-	var off: float = road.half + road.sidewalk - 0.35
+	var off: float = road.half + (road.sidewalk - 0.35 if road.sidewalk > 1.0 else maxf(road.shoulder, 0.6) + 0.7)
 	var n: int = maxi(1, roundi((s1 - s0) / POWER_STEP_M))
 	var pts: PackedVector3Array = PackedVector3Array()
 	for k: int in n + 1:

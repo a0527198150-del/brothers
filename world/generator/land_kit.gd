@@ -11,7 +11,10 @@ const WIRE_SAG: float = 0.9
 const POLE_TOP: float = 8.95
 const CONTAINER: Vector3 = Vector3(12.2, 2.6, 2.44)
 const CONTAINER_KEYS: Array[StringName] = [&"container_red", &"container_blue", &"container_green", &"container_orange", &"container_grey"]
-const STEEP_GROUND: float = 0.55
+## Ground steeper than this (normal's y) shows bare rock; inside the quarry already at gentler slopes.
+const STEEP_GROUND: float = 0.82
+const QUARRY_STEEP: float = 0.9
+const NO_LINK: int = -1
 const LOT_LIFT: Dictionary[StringName, float] = {&"grass": 0.03, &"wheat": 0.55, &"corn": 0.05, &"dry_grass": 0.03, &"gravel": 0.03,
 		&"dirt": 0.03, &"concrete": 0.05, &"sidewalk": 0.1, &"plaza": 0.1, &"asphalt_old": 0.03, &"sand": 0.04, &"planks": 0.12}
 
@@ -26,6 +29,7 @@ class Dip:
 	var box: Rect2
 	## true = also raise the terrain to the road (tracks and lanes).
 	var fill: bool = false
+	var link: int = 0
 
 
 static func _dips(ctx: ChunkContext, net: CityRoadNet) -> Array[Dip]:
@@ -39,17 +43,34 @@ static func _dips(ctx: ChunkContext, net: CityRoadNet) -> Array[Dip]:
 			d.a = l.pts[i]
 			d.b = l.pts[i + 1]
 			d.fill = RoadMesher.is_earth(l.road)
+			d.link = l.index
 			d.r = l.road.half + maxf(l.road.sidewalk, l.road.shoulder) + 1.5
 			d.box = Rect2(d.a.x, d.a.z, 0.0, 0.0).expand(Vector2(d.b.x, d.b.z)).grow(d.r + ROAD_BLEND_M)
 			if d.box.intersects(area):
 				out.append(d)
+	for n: CityRoadNet.RoadNode in net.nodes:
+		if n.turn_radius <= 0.0:
+			continue
+		var t: Dip = Dip.new()
+		t.a = n.turn_center
+		t.b = n.turn_center
+		t.fill = true
+		t.link = -2 - n.index
+		t.r = n.turn_radius + 1.5
+		t.box = Rect2(t.a.x, t.a.z, 0.0, 0.0).grow(t.r + ROAD_BLEND_M)
+		if t.box.intersects(area):
+			out.append(t)
 	return out
 
 
-## Terrain height at (x, z) with the roads cut in.
+## Terrain height at (x, z) with the roads cut in: the nearest road (its nearest piece) shapes the ground, and nowhere may
+## the ground come up through another one.
 static func _dipped(x: float, z: float, dips: Array[Dip]) -> float:
 	var h: float = CityPlan.ground_height(x, z)
 	var p: Vector2 = Vector2(x, z)
+	# Nearest piece per link: link -> Vector3(distance, road height, reach).
+	var near: Dictionary[int, Vector3] = {}
+	var best: int = NO_LINK
 	for d: Dip in dips:
 		if not d.box.has_point(p):
 			continue
@@ -58,9 +79,19 @@ static func _dipped(x: float, z: float, dips: Array[Dip]) -> float:
 		var t: float = clampf((p - a).dot(ab) / maxf(ab.length_squared(), 0.001), 0.0, 1.0)
 		var dist: float = p.distance_to(a + ab * t)
 		var road_y: float = lerpf(d.a.y, d.b.y, t) - ROAD_DIP_M
-		if road_y > h and not d.fill:
+		if (road_y > h and not d.fill) or dist > d.r + ROAD_BLEND_M:
 			continue
-		h = lerpf(road_y, h, smoothstep(d.r, d.r + ROAD_BLEND_M, dist))
+		if not near.has(d.link) or dist < near[d.link].x:
+			near[d.link] = Vector3(dist, road_y, d.r)
+			if best == NO_LINK or dist < near[best].x:
+				best = d.link
+	if best == NO_LINK:
+		return h
+	var n: Vector3 = near[best]
+	h = lerpf(n.y, h, smoothstep(n.z, n.z + ROAD_BLEND_M, n.x))
+	for link: int in near.keys():
+		if near[link].x < near[link].z:
+			h = minf(h, near[link].y)
 	return h
 
 
@@ -83,8 +114,10 @@ static func _normal_at(x: float, z: float) -> Vector3:
 			CityPlan.ground_height(x, z - e) - CityPlan.ground_height(x, z + e)).normalized()
 
 
-static func _terrain_key(key: StringName, n: Vector3) -> StringName:
-	return &"rock" if n.y < STEEP_GROUND + 0.27 and n.y < 0.86 else key
+static func _terrain_key(key: StringName, n: Vector3, x: float, z: float) -> StringName:
+	if Vector2(x, z).distance_to(CityPlan.QUARRY_CENTER) < CityPlan.QUARRY_RADIUS:
+		return &"rock" if n.y < QUARRY_STEEP else &"gravel"
+	return &"rock" if n.y < STEEP_GROUND else key
 
 
 static func _ground_quad(mb: WorldMeshBuilder, key: StringName, p: Array[Vector3], n: Array[Vector3], shade: float) -> void:
@@ -139,7 +172,7 @@ static func terrain(ctx: ChunkContext, net: CityRoadNet, holes: Array[Rect2], ke
 					continue
 				var c: Vector2 = q2.get_center()
 				var nn: Vector3 = _normal_at(c.x, c.y)
-				var col: Color = DistrictGenerator.FAR_COLORS.get(_terrain_key(key, nn), DistrictGenerator.FAR_GROUND)
+				var col: Color = DistrictGenerator.FAR_COLORS.get(_terrain_key(key, nn, c.x, c.y), DistrictGenerator.FAR_GROUND)
 				ctx.far_quad(_far_point(q2.position.x, q2.position.y), _far_point(q2.end.x, q2.position.y),
 						_far_point(q2.end.x, q2.end.y), _far_point(q2.position.x, q2.end.y), col)
 
@@ -181,7 +214,8 @@ static func _patch(ctx: ChunkContext, r: Rect2, div: int, key: StringName, dips:
 				nn.append(_normal_at(q.x, q.z))
 			var mid: Vector3 = (p[0] + p[2]) * 0.5
 			var shade: float = 0.9 + 0.2 * fposmod(sin(floorf(mid.x / 30.0) * 12.99 + floorf(mid.z / 30.0) * 78.2) * 43758.5, 1.0)
-			_ground_quad(ctx.flat, _terrain_key(key, nn[0]), p, nn, shade)
+			var face: Vector3 = _normal_at(mid.x, mid.z)
+			_ground_quad(ctx.flat, _terrain_key(key, face, mid.x, mid.z), p, nn, shade)
 			ctx.col.add_quad(p[0], p[1], p[2], p[3])
 
 

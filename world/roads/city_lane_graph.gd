@@ -11,6 +11,9 @@ enum Turn { NONE, STRAIGHT, RIGHT, LEFT, U_TURN }
 
 const STRAIGHT_DEG: float = 35.0
 const TURN_STEPS: int = 9
+## Round of a turning place: points on the half circle, and the car\'s line from its edge.
+const ROUND_STEPS: int = 10
+const TURN_EDGE_M: float = 2.9
 const SIDE_ACCEL_MPS2: float = 2.6
 const MIN_TURN_SPEED_MPS: float = 3.2
 ## Where a road loses or gains a lane, the lane slides over within this length (m).
@@ -343,6 +346,35 @@ func _u_turn(n: CityRoadNet.RoadNode, a: CityRoadNet.Arm) -> void:
 	var outs: PackedInt32Array = _outgoing(n, a)
 	for k: int in ins.size():
 		_connector(n, ins[k], outs[k], Turn.U_TURN, 0, 0, made)
+		if n.turn_radius > 0.0:
+			_round_turn(n, int(made[made.size() - 1]["lane"]))
+
+
+## Reshapes the U-turn [param lane] into a round of the turning place: out to the right, a half circle, back in.
+func _round_turn(n: CityRoadNet.RoadNode, lane: int) -> void:
+	var old: PackedVector3Array = lane_points[lane]
+	var p0: Vector3 = old[0]
+	var p3: Vector3 = old[old.size() - 1]
+	var d0: Vector3 = (n.turn_center - (p0 + p3) * 0.5) * Vector3(1.0, 0.0, 1.0)
+	d0 = d0.normalized()
+	var right: Vector3 = Vector3(-d0.z, 0.0, d0.x)
+	var r: float = n.turn_radius - TURN_EDGE_M
+	var pts: PackedVector3Array = PackedVector3Array()
+	_bezier(pts, p0, d0, n.turn_center + right * r, d0)
+	for k: int in range(1, ROUND_STEPS):
+		var ang: float = PI * float(k) / float(ROUND_STEPS)
+		pts.append(n.turn_center + right * cos(ang) * r + d0 * sin(ang) * r)
+	_bezier(pts, n.turn_center - right * r, -d0, p3, -d0)
+	lane_points[lane] = pts
+	lane_length[lane] = get_lane_length(lane)
+	lane_speed_mps[lane] = clampf(sqrt(SIDE_ACCEL_MPS2 * r), MIN_TURN_SPEED_MPS, lane_speed_mps[lane])
+
+
+static func _bezier(pts: PackedVector3Array, p0: Vector3, d0: Vector3, p3: Vector3, d3: Vector3) -> void:
+	var h: float = p0.distance_to(p3) * 0.42
+	for k: int in 6:
+		var t: float = float(k) / 5.0
+		pts.append(p0.bezier_interpolate(p0 + d0 * h, p3 - d3 * h, p3, t))
 
 
 ## Who waits for whom inside a junction.

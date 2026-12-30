@@ -53,6 +53,14 @@ static func _reach(next: Array[PackedInt32Array], start: int) -> int:
 	return count
 
 
+func test_no_road_piece_twice() -> void:
+	var seen: Dictionary = {}
+	for l: CityRoadNet.Link in CityRoads.get_network().links:
+		var key: String = "%d/%d/%d" % [mini(l.a, l.b), maxi(l.a, l.b), roundi(l.length)]
+		assert_false(seen.has(key), "%s and %s lie on each other at %s" % [l.road.id, seen.get(key, ""), l.pts[0]])
+		seen[key] = l.road.id
+
+
 func test_lanes_join_without_gaps_and_keep_right() -> void:
 	var g: CityLaneGraph = CityRoads.get_graph()
 	var gaps: int = 0

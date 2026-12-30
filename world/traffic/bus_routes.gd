@@ -31,7 +31,11 @@ static func build(line: Dictionary) -> Route:
 	var r: Route = Route.new()
 	r.line = int(line["id"])
 	var points: Array[Vector3] = []
-	points.assign(line["stops"] as Array)
+	var net: CityRoadNet = CityRoads.get_network()
+	for p: Vector3 in line["stops"] as Array:
+		# The shelters stand where the generator put them: a little away from the junctions.
+		var spot: Dictionary = net.bus_stop_at(p)
+		points.append(net.links[int(spot["link"])].point_at(float(spot["station"])) if not spot.is_empty() else p)
 	# There (stop order), then back (reverse order): the curb lane for each direction.
 	var visits: Array[Dictionary] = []
 	for dir: int in [1, -1]:

@@ -47,6 +47,9 @@ class Road:
 	var district: int = 0
 	var kind: StringName = KIND_STREET
 	var rank: int = 3
+	## The first / last point is also the end of another road.
+	var start_joined: bool = false
+	var end_joined: bool = false
 	var pts: PackedVector3Array = PackedVector3Array()
 	var half: float = 7.0
 	var sidewalk: float = 4.0
@@ -66,6 +69,8 @@ class Road:
 	## Geometry flags: bridge decks and the tunnel are built by their own builders.
 	var no_mesh: bool = false
 	var tunnel: bool = false
+	## What stands at a dead end of this road: &"barrier" (a closed road) or &"open" (a gate, a yard, a look-out).
+	var dead_end: StringName = &"barrier"
 	## Overrides of the district style's street furniture densities (DistrictStyle "street" keys).
 	var furniture: Dictionary = {}
 	## AXIS_X / AXIS_Z for a straight flat street, -1 for a path.
@@ -154,6 +159,9 @@ class RoadNode:
 	var district: int = 0
 	## Highest road rank here.
 	var rank: int = 0
+	## Turning place of a dead end (radius 0 = none: a town street's end, cars turn within the road).
+	var turn_center: Vector3 = Vector3.ZERO
+	var turn_radius: float = 0.0
 
 	func car_arms() -> Array[Arm]:
 		var out: Array[Arm] = []
@@ -163,9 +171,18 @@ class RoadNode:
 		return out
 
 
+## Radius of the turning place where a country road ends.
+const TURN_PLACE_R: float = 10.0
+
 var roads: Array[Road] = []
 var links: Array[Link] = []
 var nodes: Array[RoadNode] = []
+
+
+const BUS_STOP_NEAR_M: float = 2.0
+const BUS_STOP_ROOM_M: float = 12.0
+var _bus: Dictionary[int, PackedFloat32Array] = {}
+var _bus_done: bool = false
 
 
 ## Network of [param layouts] (any null entries are skipped) and the extra [param frame_roads].
@@ -239,6 +256,7 @@ static func _common(r: Road, d: Dictionary, sidewalk: float, district: int) -> v
 	r.shoulder = float(d.get("shoulder", 0.0 if r.sidewalk > 0.0 else 1.2))
 	r.gate = StringName(str(d.get("gate", "")))
 	r.no_mesh = bool(d.get("no_mesh", false))
+	r.dead_end = StringName(str(d.get("dead_end", "barrier")))
 	r.tunnel = bool(d.get("tunnel", false))
 	r.furniture = d.get("furniture", {})
 
@@ -249,6 +267,7 @@ func _connect() -> void:
 	# Per road: Array of [station, node index].
 	var stations: Array[Array] = []
 	var boxes: Array[Rect2] = []
+	_mark_joined_ends()
 	for r: Road in roads:
 		stations.append([])
 		boxes.append(_bounds(r).grow(r.half + r.sidewalk + SNAP_EXTRA_M))
@@ -273,6 +292,19 @@ func _connect() -> void:
 		_finish_node(n)
 	for l: Link in links:
 		_level_ends(l)
+
+
+## Ends that lie on another road's end (streets of two districts at their border) are not stretched any further.
+func _mark_joined_ends() -> void:
+	for i: int in roads.size():
+		for j: int in roads.size():
+			if i == j:
+				continue
+			for q: Vector3 in [roads[j].pts[0], roads[j].pts[roads[j].pts.size() - 1]]:
+				if roads[i].pts[0].distance_to(q) < SAME_SPOT_M:
+					roads[i].start_joined = true
+				if roads[i].pts[roads[i].pts.size() - 1].distance_to(q) < SAME_SPOT_M:
+					roads[i].end_joined = true
 
 
 static func _bounds(r: Road) -> Rect2:
@@ -308,10 +340,10 @@ func _meet(i: int, j: int, stations: Array[Array]) -> void:
 			var b1: Vector3 = b.pts[m + 1]
 			var lb: float = b0.distance_to(b1)
 			# Extend free ends so a street that stops at the other's curb still meets its centre line.
-			var ext_a0: float = (b.half + b.sidewalk + SNAP_EXTRA_M) if k == 0 else 0.05
-			var ext_a1: float = (b.half + b.sidewalk + SNAP_EXTRA_M) if k == a.pts.size() - 2 else 0.05
-			var ext_b0: float = (a.half + a.sidewalk + SNAP_EXTRA_M) if m == 0 else 0.05
-			var ext_b1: float = (a.half + a.sidewalk + SNAP_EXTRA_M) if m == b.pts.size() - 2 else 0.05
+			var ext_a0: float = (b.half + b.sidewalk + SNAP_EXTRA_M) if k == 0 and not a.start_joined else 0.05
+			var ext_a1: float = (b.half + b.sidewalk + SNAP_EXTRA_M) if k == a.pts.size() - 2 and not a.end_joined else 0.05
+			var ext_b0: float = (a.half + a.sidewalk + SNAP_EXTRA_M) if m == 0 and not b.start_joined else 0.05
+			var ext_b1: float = (a.half + a.sidewalk + SNAP_EXTRA_M) if m == b.pts.size() - 2 and not b.end_joined else 0.05
 			var hit: Vector2 = _cross(a0, a1, b0, b1)
 			if hit.x != INF:
 				var ta: float = hit.x * la
@@ -400,6 +432,8 @@ func _finish_node(n: RoadNode) -> void:
 	n.district = low_district
 	if count <= 1:
 		n.control = Rule.END
+		if count == 1:
+			_turning_place(n, n.arms[0])
 		return
 	for i: int in count:
 		_corner(n, n.arms[i], n.arms[(i + 1) % count])
@@ -429,6 +463,28 @@ func _finish_node(n: RoadNode) -> void:
 			arm3.link.cut_b = arm3.cut
 			arm3.link.stop_b = arm3.stop
 			arm3.link.walk_b = arm3.corner + CROSSWALK_FROM_M if has_walk else -1.0
+
+
+## A country road that ends gets a round turning place inside its last metres; cars stop using their lanes before it.
+static func _turning_place(n: RoadNode, a: Arm) -> void:
+	var road: Road = a.link.road
+	if not road.cars or road.no_mesh or road.sidewalk > 0.5:
+		return
+	var e: float = road.half + road.shoulder
+	var r: float = maxf(TURN_PLACE_R, e)
+	if a.link.length < r * 4.0:
+		return
+	n.turn_radius = r
+	n.turn_center = a.link.point_at(r if a.at_start else a.link.length - r)
+	n.turn_center.y = n.pos.y
+	a.cut = r + sqrt(maxf(r * r - e * e, 0.0)) - 0.4
+	a.stop = r * 2.0 - 1.0
+	if a.at_start:
+		a.link.cut_a = a.cut
+		a.link.stop_a = a.stop
+	else:
+		a.link.cut_b = a.cut
+		a.link.stop_b = a.stop
 
 
 ## Curb corner between arm [param a] and the next arm [param b] (counted by growing angle).
@@ -536,3 +592,44 @@ func get_road(id: StringName) -> Road:
 		if r.id == id:
 			return r
 	return null
+
+
+## Where the bus stops for the stop point [param p] of a line (BusLines): {link, station}. The place is moved along the
+## road until shelter and bus have room before and after the junctions. Empty when no road with a pavement is there.
+func bus_stop_at(p: Vector3) -> Dictionary:
+	var best: Dictionary = {}
+	var best_move: float = INF
+	for l: Link in links:
+		if not l.road.cars or l.road.sidewalk < 1.5:
+			continue
+		for i: int in l.pts.size() - 1:
+			var a: Vector3 = Vector3(l.pts[i].x, 0.0, l.pts[i].z)
+			var b: Vector3 = Vector3(l.pts[i + 1].x, 0.0, l.pts[i + 1].z)
+			var q: Vector3 = Geometry3D.get_closest_point_to_segment(Vector3(p.x, 0.0, p.z), a, b)
+			if Vector2(q.x - p.x, q.z - p.z).length() > BUS_STOP_NEAR_M:
+				continue
+			var s: float = l.cum[i] + a.distance_to(q)
+			var lo: float = maxf(l.stop_a, l.cut_a) + BUS_STOP_ROOM_M
+			var hi: float = l.length - maxf(l.stop_b, l.cut_b) - BUS_STOP_ROOM_M
+			if hi < lo:
+				continue
+			var at: float = clampf(s, lo, hi)
+			if absf(at - s) < best_move:
+				best_move = absf(at - s)
+				best = {"link": l.index, "station": at}
+	return best
+
+
+## Stations of the bus stops on link [param link].
+func bus_stations(link: int) -> PackedFloat32Array:
+	if not _bus_done:
+		_bus_done = true
+		for b: Dictionary in BusLines.all_stops():
+			var spot: Dictionary = bus_stop_at(b["position"])
+			if spot.is_empty():
+				continue
+			var list: PackedFloat32Array = _bus.get(int(spot["link"]), PackedFloat32Array())
+			if not list.has(float(spot["station"])):
+				list.append(float(spot["station"]))
+			_bus[int(spot["link"])] = list
+	return _bus.get(link, PackedFloat32Array())

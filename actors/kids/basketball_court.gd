@@ -56,6 +56,8 @@ class Boy:
 ## false = only the boys and the ball (the court surface, hoop and fence come from the district chunk).
 @export var build_geometry: bool = true
 
+## Ready-made boys to pick from (StreetLooks.boys(): their meshes are built already); empty = new random ones.
+var look_pool: Array[HumanLook] = []
 var boys: Array[Boy] = []
 var ball: MeshInstance3D = null
 
@@ -131,7 +133,7 @@ func _spawn_boys() -> void:
 		var b: Boy = Boy.new()
 		var model: HumanModel = HumanModel.new()
 		model.name = "CourtBoy%d" % i
-		model.look = HumanLook.random_boy(_rng)
+		model.look = look_pool[i % look_pool.size()] if not look_pool.is_empty() else HumanLook.random_boy(_rng)
 		model.add_to_group(&"kids")
 		add_child(model)
 		var comp: ArrestableComponent = ArrestableComponent.new()

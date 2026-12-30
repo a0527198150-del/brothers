@@ -20,6 +20,8 @@ signal chunk_unloaded(coord: Vector2i)
 @export var ahead_min_speed: float = 2.0
 ## Chunks farther than this (Chebyshev, in chunks) are unloaded.
 @export var keep_radius: int = 2
+## Nothing is unloaded (load_all_now()).
+var keep_all: bool = false
 ## Main-thread time for building chunks, per frame (microseconds).
 @export var build_budget_us: int = 2500
 ## Real lamp lights near the camera (LampLightPool; the rest are halos / fake pools). 0 = no pool,
@@ -30,15 +32,21 @@ signal chunk_unloaded(coord: Vector2i)
 ## Far meshes end here (low, medium, high), in metres.
 @export var far_view_m: Array[float] = [1600.0, 2400.0, 3600.0]
 
-## One chunk on its way: loaded and cooked by a worker.
+const GROUND_AHEAD_M: float = 45.0
+const GROUND_PROBES: Array[Vector2] = [Vector2.ZERO, Vector2(1.0, 0.0), Vector2(-1.0, 0.0), Vector2(0.0, 1.0), Vector2(0.0, -1.0), Vector2(1.0, 1.0),
+		Vector2(-1.0, 1.0), Vector2(1.0, -1.0), Vector2(-1.0, -1.0)]
+
+## One chunk on its way: read by the resource loader's threads, then cooked by a worker.
 class Job:
 	var coord: Vector2i = Vector2i.ZERO
 	var path: String = ""
+	## True while the file is being read.
+	var reading: bool = false
 	var task: int = -1
+	var data: ChunkData = null
 	var cooked: ChunkCooker.Cooked = null
 
-	func run() -> void:
-		var data: ChunkData = ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) as ChunkData
+	func cook() -> void:
 		if data != null and data.version == ChunkData.VERSION:
 			cooked = ChunkCooker.cook(data)
 
@@ -51,6 +59,8 @@ var view_distance: float = 300.0
 var loaded: Dictionary = {}
 var pending: Dictionary = {}
 var hlods: Dictionary = {}
+## Chunks whose file could not be used (not tried again).
+var _broken: Dictionary = {}
 var lamp_pool: LampLightPool
 var look: DistrictLook
 var _quality: int = 0
@@ -87,7 +97,7 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	for job: Variant in pending.values():
-		WorkerThreadPool.wait_for_task_completion((job as Job).task)
+		_wait_for(job)
 	pending.clear()
 
 
@@ -156,21 +166,24 @@ func update_now() -> void:
 	for c2: Variant in loaded.keys():
 		var cc: Vector2i = c2
 		var dist: int = maxi(absi(cc.x - center.x), absi(cc.y - center.y))
-		if dist > keep_radius and not wanted.has(cc):
+		if dist > keep_radius and not wanted.has(cc) and not keep_all:
 			_unload(cc)
-	_ensure_ground(center)
+	_ensure_ground(pos)
 
 
 static func _chunk_distance(c: Vector2i, p: Vector3) -> float:
 	return Vector2((float(c.x) + 0.5) * CityPlan.CHUNK_SIZE - p.x, (float(c.y) + 0.5) * CityPlan.CHUNK_SIZE - p.z).length_squared()
 
 
-## The target must never stand in a chunk without collision (after a jump across the city): wait for it.
-func _ensure_ground(c: Vector2i) -> void:
-	if pending.has(c):
-		_finish(pending[c])
-	if loaded.has(c):
-		(loaded[c] as DistrictChunk).build_collision_now()
+## The target must never stand on or roll into a chunk without collision (after a jump across the city, or when the
+## disk is slow): wait for the ground within GROUND_AHEAD_M of it.
+func _ensure_ground(pos: Vector3) -> void:
+	for off: Vector2 in GROUND_PROBES:
+		var c: Vector2i = CityPlan.chunk_of(pos + Vector3(off.x, 0.0, off.y) * GROUND_AHEAD_M)
+		if pending.has(c):
+			_finish(pending[c])
+		if loaded.has(c):
+			(loaded[c] as DistrictChunk).build_collision_now()
 
 
 ## Loads everything round [param at] now, on this thread (start of the game, teleports, pictures).
@@ -188,8 +201,9 @@ func load_around_now(at: Vector3) -> void:
 	update_lod()
 
 
-## Loads every chunk of the city now, on this thread (overviews).
+## Loads every chunk of the city now, on this thread, and keeps them all (overviews, checks).
 func load_all_now() -> void:
+	keep_all = true
 	var was: bool = use_threads
 	use_threads = false
 	for c: Vector2i in city.all_chunks():
@@ -230,31 +244,59 @@ func set_velocity(v: Vector3) -> void:
 
 func _request(c: Vector2i) -> void:
 	var path: String = ChunkData.path_of(c)
-	if not ResourceLoader.exists(path):
+	if _broken.has(c) or not ResourceLoader.exists(path):
 		return
 	var job: Job = Job.new()
 	job.coord = c
 	job.path = path
+	if use_threads and _can_read_in_threads():
+		if ResourceLoader.load_threaded_request(path, "", false, ResourceLoader.CACHE_MODE_IGNORE) == OK:
+			job.reading = true
+			pending[c] = job
+			return
+	job.data = ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) as ChunkData
 	if use_threads:
-		job.task = WorkerThreadPool.add_task(job.run, false, "chunk %d,%d" % [c.x, c.y])
+		job.task = WorkerThreadPool.add_task(job.cook, false, "chunk %d,%d" % [c.x, c.y])
 		pending[c] = job
 	else:
-		job.run()
+		job.cook()
 		_attach(job)
 		if loaded.has(c):
 			_complete(loaded[c])
 
 
+## Without a screen (tests, servers) Godot's stand-in renderer cannot take meshes from other threads.
+static func _can_read_in_threads() -> bool:
+	return DisplayServer.get_name() != "headless"
+
+
 func _poll_pending() -> void:
 	for c: Variant in pending.keys():
 		var job: Job = pending[c]
-		if WorkerThreadPool.is_task_completed(job.task):
+		if job.reading:
+			if ResourceLoader.load_threaded_get_status(job.path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+				continue
+			job.reading = false
+			job.data = ResourceLoader.load_threaded_get(job.path) as ChunkData
+			job.task = WorkerThreadPool.add_task(job.cook, false, "chunk %d,%d" % [job.coord.x, job.coord.y])
+		elif WorkerThreadPool.is_task_completed(job.task):
 			_finish(job)
 			return
 
 
+## Blocks until [param job] is read and cooked.
+func _wait_for(job: Job) -> void:
+	if job.reading:
+		job.reading = false
+		job.data = ResourceLoader.load_threaded_get(job.path) as ChunkData
+		job.cook()
+	elif job.task >= 0:
+		WorkerThreadPool.wait_for_task_completion(job.task)
+		job.task = -1
+
+
 func _finish(job: Job) -> void:
-	WorkerThreadPool.wait_for_task_completion(job.task)
+	_wait_for(job)
 	pending.erase(job.coord)
 	if not loaded.has(job.coord):
 		_attach(job)
@@ -262,6 +304,7 @@ func _finish(job: Job) -> void:
 
 func _attach(job: Job) -> void:
 	if job.cooked == null:
+		_broken[job.coord] = true
 		push_warning("ChunkStreamer: %s cannot be used (rebuild it with tools/build_city.sh)" % job.path)
 		return
 	var chunk: DistrictChunk = DistrictChunk.new()

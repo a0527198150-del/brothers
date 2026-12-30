@@ -20,6 +20,8 @@ const LOOK_AROUND_S: float = 3.0
 
 @export var tuning: LifeTuning
 @export var look_seed: int = 11
+## Ready-made boys to pick from (StreetLooks.boys()); empty = a new random one.
+var look_pool: Array[HumanLook] = []
 ## Where he runs (local direction); zero = straight away from the police car.
 @export var flee_direction: Vector3 = Vector3.ZERO
 ## Game hour for the kids rule; < 0 = TimeWeather.hour.
@@ -50,7 +52,7 @@ func _ready() -> void:
 	_rng.seed = look_seed
 	model = HumanModel.new()
 	model.name = "Boy"
-	model.look = HumanLook.random_boy(_rng)
+	model.look = look_pool[_rng.randi() % look_pool.size()] if not look_pool.is_empty() else HumanLook.random_boy(_rng)
 	model.add_to_group(&"kids")
 	add_child(model)
 	arrest = ArrestableComponent.new()

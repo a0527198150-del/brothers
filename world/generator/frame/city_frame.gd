@@ -198,9 +198,10 @@ static func ring_north_y(x: float, z: float) -> float:
 	return CityPlan.ground_height(x, z) + VIADUCT_Y * _bump(x, 1612.0, 1732.0, 1868.0, 1988.0)
 
 
-## Height of the ring road's east side: a viaduct beside the industrial district.
+## Height of the ring road's east side: a plain concrete bridge over the river and a viaduct beside the industrial district.
 static func ring_east_y(x: float, z: float) -> float:
-	return CityPlan.ground_height(x, z) + VIADUCT_Y * _bump(z, 1836.0, 1956.0, 2118.0, 2238.0)
+	return CityPlan.ground_height(x, z) + CityPlan.BRIDGE_DECK_Y * _bump(z, 1180.0, 1350.0, 1530.0, 1700.0) \
+			+ VIADUCT_Y * _bump(z, 1836.0, 1956.0, 2118.0, 2238.0)
 
 
 static func _flat(_x: float, _z: float) -> float:

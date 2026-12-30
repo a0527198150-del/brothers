@@ -22,6 +22,7 @@ const PARAPET_H: float = 0.95
 const DECK_THICK: float = 0.9
 const SKIRT_W: float = 4.0
 const CORNER_STEPS: int = 5
+const DISC_STEPS: int = 20
 ## Surfaces with painted lines.
 const PAINTED: Array[StringName] = [&"asphalt", &"asphalt_new", &"asphalt_old", &"concrete"]
 
@@ -157,6 +158,17 @@ static func _link(ctx: ChunkContext, l: CityRoadNet.Link) -> void:
 		_pillars(ctx, l)
 
 
+## The piece reaches into the neighbour chunk, whose ground may be a terrain mesh that dips under roads.
+static func _leaves(ctx: ChunkContext, a: Frame, b: Frame, e: float) -> bool:
+	var r: Rect2 = ctx.rect.grow(-0.01)
+	for f: Frame in [a, b]:
+		for side: float in [-1.0, 1.0]:
+			var p: Vector3 = f.p + f.r * side * e
+			if not r.has_point(Vector2(p.x, p.z)):
+				return true
+	return false
+
+
 static func _surface_piece(ctx: ChunkContext, road: CityRoadNet.Road, a: Frame, b: Frame) -> void:
 	var h: float = road.half
 	if road.median > 0.45:
@@ -165,7 +177,7 @@ static func _surface_piece(ctx: ChunkContext, road: CityRoadNet.Road, a: Frame, 
 		_median(ctx, road, a, b)
 	else:
 		_strip(ctx.flat, road.surface, a, b, -h, h)
-	if road.axis < 0 and (absf(a.p.y) > 0.01 or absf(b.p.y) > 0.01):
+	if ctx.terrain or _leaves(ctx, a, b, h) or (road.axis < 0 and (absf(a.p.y) > 0.01 or absf(b.p.y) > 0.01)):
 		ctx.col.add_quad(a.p - a.r * h, b.p - b.r * h, b.p + b.r * h, a.p + a.r * h)
 
 
@@ -247,13 +259,20 @@ static func _shoulder(ctx: ChunkContext, road: CityRoadNet.Road, a: Frame, b: Fr
 	var high: float = _raised(road, a, b)
 	var key: StringName = &"gravel" if high < EMBANK_M and road.kind != CityRoadNet.KIND_HIGHWAY else &"concrete"
 	if road.surface == &"dirt" or road.surface == &"gravel":
-		key = &"dry_grass"
+		key = _bank_key(a.p)
 	if road.axis >= 0 or (absf(a.p.y) < 0.02 and absf(b.p.y) < 0.02):
 		_strip(ctx.flat, key, a, b, side * h, side * e, -0.004, -0.004)
+		if ctx.terrain or _leaves(ctx, a, b, e):
+			ctx.col.add_quad(a.p + a.r * side * h, b.p + b.r * side * h, b.p + b.r * side * e, a.p + a.r * side * e)
 		return
 	_strip(ctx.flat, key, a, b, side * h, side * e, 0.0, 0.0)
 	ctx.col.add_quad(a.p + a.r * side * h, b.p + b.r * side * h, b.p + b.r * side * e, a.p + a.r * side * e)
-	_skirt(ctx, road, a, b, side, e, 0.0, &"dry_grass")
+	_skirt(ctx, road, a, b, side, e, 0.0, _bank_key(a.p))
+
+
+## Ground beside a country road: dry grass, bare gravel in the quarry.
+static func _bank_key(p: Vector3) -> StringName:
+	return &"gravel" if Vector2(p.x, p.z).distance_to(CityPlan.QUARRY_CENTER) < CityPlan.QUARRY_RADIUS else &"dry_grass"
 
 
 static func _skirt(ctx: ChunkContext, road: CityRoadNet.Road, a: Frame, b: Frame, side: float, e: float, top_y: float,
@@ -319,8 +338,11 @@ static func _pillars(ctx: ChunkContext, l: CityRoadNet.Link) -> void:
 	while s < l.length:
 		var f: Frame = frame_at(l, s)
 		s += PILLAR_STEP_M
-		var high: float = f.p.y - f.ground
-		if high < PILLAR_FROM_M or not ctx.owns(f.p):
+		var foot: float = f.ground
+		if CityFrame.is_water(f.p.x, f.p.z):
+			foot = BridgeBuilder.PIER_FOOT_Y
+		var high: float = f.p.y - foot
+		if f.p.y - f.ground < PILLAR_FROM_M or not ctx.owns(f.p):
 			continue
 		var top: float = f.p.y - DECK_THICK
 		var yaw: float = atan2(f.r.x, f.r.z) - PI * 0.5
@@ -328,8 +350,8 @@ static func _pillars(ctx: ChunkContext, l: CityRoadNet.Link) -> void:
 		var w: float = (l.road.half + l.road.shoulder) * 2.0
 		ctx.solid.add_box(&"concrete_light", Transform3D(b, Vector3(f.p.x, top - 0.55, f.p.z)), Vector3(w - 0.6, 1.1, 1.5))
 		for sg: float in [-1.0, 1.0]:
-			var at: Vector3 = Vector3(f.p.x, f.ground, f.p.z) + f.r * sg * w * 0.27
-			var h: float = top - 1.0 - f.ground
+			var at: Vector3 = Vector3(f.p.x, foot, f.p.z) + f.r * sg * w * 0.27
+			var h: float = top - 1.0 - foot
 			ctx.solid.add_cylinder(&"concrete_light", at, 0.75, 0.75, h, 10)
 			ctx.solid.add_box(&"concrete_dark", Transform3D(b, at + Vector3(0.0, 0.25, 0.0)), Vector3(2.0, 0.5, 2.0))
 			ctx.col.add_pole(at, 0.8, h)
@@ -397,7 +419,7 @@ static func _node(ctx: ChunkContext, net: CityRoadNet, n: CityRoadNet.RoadNode) 
 		if absf((q0 - o).cross(q1 - o)) < 0.02:
 			continue
 		ctx.flat.add_quad_auto(surface, _v3(o, y), _v3(q0, y), _v3(q1, y), _v3(o, y), Vector3.UP)
-		if absf(y) > 0.01:
+		if ctx.terrain or absf(y) > 0.01 or not ctx.rect.has_point(q0) or not ctx.rect.has_point(q1):
 			ctx.col.add_quad(_v3(o, y), _v3(q0, y), _v3(q1, y), _v3(o, y))
 	_crossings(ctx, n)
 	_control_props(ctx, n)
@@ -577,11 +599,15 @@ static func _dead_end(ctx: ChunkContext, n: CityRoadNet.RoadNode) -> void:
 	var road: CityRoadNet.Road = a.link.road
 	if road.no_mesh or not road.cars:
 		return
-	# A closed end: concrete barriers and a "road works" board, or a sidewalk across the end of a city street.
 	var d: Vector3 = _v3(a.dir, 0.0)
 	var side: Vector3 = Vector3(-d.z, 0.0, d.x)
 	var yaw: float = atan2(d.x, d.z)
 	var e: float = road.half + road.shoulder
+	if n.turn_radius > 0.0:
+		_turning_disc(ctx, n, road)
+	if road.dead_end == &"open":
+		return
+	# A closed end: concrete barriers and a "road works" board.
 	var count: int = maxi(1, floori(e * 2.0 / 3.2))
 	for k: int in count:
 		var o: float = (float(k) - float(count - 1) * 0.5) * 3.2
@@ -591,3 +617,21 @@ static func _dead_end(ctx: ChunkContext, n: CityRoadNet.RoadNode) -> void:
 	ctx.add_board("CITY_SIGN_ROAD_WORKS", n.pos + d * 3.7 + Vector3(0.0, 2.5, 0.0), yaw, Vector2(3.2, 0.8), &"works")
 	for sg2: float in [-1.0, 1.0]:
 		ctx.solid.add_box(&"steel_grey", Transform3D(Basis.IDENTITY, n.pos + d * 3.62 + side * sg2 * 1.4 + Vector3(0.0, 1.4, 0.0)), Vector3(0.08, 2.8, 0.08))
+
+
+## The round turning place at the end of a country road, with a grass bank down to the ground around it.
+static func _turning_disc(ctx: ChunkContext, n: CityRoadNet.RoadNode, road: CityRoadNet.Road) -> void:
+	var c: Vector3 = n.turn_center + Vector3(0.0, -0.006, 0.0)
+	for i: int in DISC_STEPS:
+		var a0: float = TAU * float(i) / float(DISC_STEPS)
+		var a1: float = TAU * float(i + 1) / float(DISC_STEPS)
+		var u0: Vector3 = Vector3(cos(a0), 0.0, sin(a0))
+		var u1: Vector3 = Vector3(cos(a1), 0.0, sin(a1))
+		var p0: Vector3 = c + u0 * n.turn_radius
+		var p1: Vector3 = c + u1 * n.turn_radius
+		var q0: Vector3 = c + u0 * (n.turn_radius + SKIRT_W) + Vector3(0.0, -0.5, 0.0)
+		var q1: Vector3 = c + u1 * (n.turn_radius + SKIRT_W) + Vector3(0.0, -0.5, 0.0)
+		ctx.flat.add_quad_auto(road.surface, c, p0, p1, c, Vector3.UP)
+		ctx.flat.add_quad_auto(_bank_key(c), p0, p1, q1, q0, ((u0 + u1) * 0.3 + Vector3.UP).normalized())
+		ctx.col.add_quad(c, p0, p1, c)
+		ctx.far_quad(c, p0, p1, c, Color(0.17, 0.17, 0.17, 0.0) if road.surface != &"dirt" else Color(0.38, 0.3, 0.2, 0.0))
