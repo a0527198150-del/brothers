@@ -25,8 +25,9 @@ const SCAN_S: float = 0.35
 ## Rises by itself this long after the launch.
 const LIFT_S: float = 0.8
 const SEEN_GROUPS: Array[StringName] = [&"suspects", &"traffic_vehicles", &"special_vehicles", &"evidence", &"drone_targets"]
-const WARM_GROUPS: Array[StringName] = [&"suspects", &"civilians", &"pedestrians", &"police_officers", &"kids", &"player", &"drone_targets"]
-const NIGHT_GLOW: Color = Color(1.0, 0.45, 0.02)
+const WARM_GROUPS: Array[StringName] = [&"human_models", &"drone_targets"]
+## The shader turns this colour, which nothing in the city has, into glowing warmth.
+const WARM_KEY: Color = Color(1.0, 0.0, 1.0)
 
 var mode: Mode = Mode.MANUAL
 var battery_s: float = AircraftNumbers.DRONE_BATTERY_S
@@ -459,7 +460,8 @@ static func _glow_material() -> Material:
 		return cached
 	var m: StandardMaterial3D = StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.albedo_color = NIGHT_GLOW
+	m.albedo_color = WARM_KEY
+	m.disable_fog = true
 	VehicleCache.set_value(&"drone_warm", m)
 	return m
 

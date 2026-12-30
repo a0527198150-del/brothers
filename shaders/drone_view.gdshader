@@ -18,9 +18,9 @@ void fragment() {
 	uv.x += tear * (hash(vec2(floor(uv.y * 40.0), floor(time_s * 20.0))) - 0.5) * 0.2;
 	vec3 col = texture(screen_tex, uv).rgb;
 	float g = dot(col, vec3(0.3, 0.59, 0.11));
-	float warm = smoothstep(0.32, 0.6, col.r - col.b);
+	float warm = smoothstep(0.12, 0.35, min(col.r, col.b) - col.g);
 	vec3 cold = vec3(0.05, 0.07, 0.1) + vec3(0.5, 0.56, 0.62) * pow(g, 0.8);
-	col = mix(col, mix(cold, vec3(1.0, 0.78 * g + 0.25, 0.18), warm), thermal);
+	col = mix(col, mix(cold, mix(vec3(1.0, 0.42, 0.06), vec3(1.0, 0.93, 0.6), smoothstep(0.25, 0.75, uv.y * 0.3 + g)), warm), thermal);
 	float n = hash(floor(uv * vec2(420.0, 240.0)) + fract(time_s) * 61.0);
 	col = mix(col, vec3(n), noise_amount * 0.75);
 	col *= 1.0 - 0.04 * step(0.5, fract(uv.y * 240.0));

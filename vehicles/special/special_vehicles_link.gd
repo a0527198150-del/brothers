@@ -21,6 +21,7 @@ const FLAG: StringName = &"special_vehicles"
 const PLAYER_GROUP: StringName = &"player"
 const COOLDOWN_S: float = 0.6
 const PROMPT_S: float = 0.15
+const STORE_S: float = 2.0
 const JUMP_S: float = 0.75
 const WET_S: float = 1.4
 ## The marina's police berth at the south end of the harbour quay, and the pads (partD: no pad = the airfield).
@@ -42,6 +43,7 @@ var root: Node3D = null
 var freight: FreightLine = null
 var metro: MetroLine = null
 var ships: ShipTraffic = null
+var city: SpecialCityHooks = null
 var hud: SpecialHud = null
 ## What the officer drives now (Boat / Helicopter / Drone), or null.
 var vehicle: Node3D = null
@@ -56,6 +58,8 @@ var _riders: Dictionary[Node3D, int] = {}
 var _busy: bool = false
 var _dry_at: Vector3 = Vector3.INF
 var _dry_boat: Boat = null
+var _dry_ground: Vector3 = Vector3.INF
+var _store_s: float = 0.0
 var _wet: bool = false
 var _heli_wait_s: float = -1.0
 var _heli_goal: Vector3 = Vector3.ZERO
@@ -79,11 +83,18 @@ func bind_world(game_world: Node) -> void:
 	if player != null and not player.is_in_group(PLAYER_GROUP):
 		player.add_to_group(PLAYER_GROUP)
 	WaterProbe.use_city_surface()
+	city = SpecialCityHooks.new()
+	add_child(city)
+	city.bind_world(world)
 	root = Node3D.new()
 	root.name = "SpecialVehicles"
 	(world.get(&"world_root") as Node3D).add_child(root)
 	freight = FreightLine.new()
+	var laid: RailTrack = city.get_freight_track()
+	if laid != null:
+		freight.setup(laid, CityPlan.WATER_JUNCTION)
 	root.add_child(freight)
+	city.connect_freight(freight)
 	freight.train_shown.connect(_on_freight_shown)
 	metro = MetroLine.new()
 	root.add_child(metro)
@@ -92,6 +103,7 @@ func bind_world(game_world: Node) -> void:
 	metro.player_left.connect(func(_t: MetroTrain, station: StringName) -> void: MissionManager.report_event(&"ride_done", station))
 	ships = ShipTraffic.new()
 	root.add_child(ships)
+	city.connect_ships(ships)
 	hud = SpecialHud.new()
 	hud.link = self
 	(world.get(&"hud_root") as Node).add_child(hud)
@@ -740,12 +752,16 @@ func _physics_process(delta: float) -> void:
 	if world == null:
 		return
 	_cooldown_s = maxf(0.0, _cooldown_s - delta)
+	_store_s -= delta
+	if _store_s <= 0.0:
+		_store_s = STORE_S
+		if world.get(&"record_world_state") == true:
+			store_state()
 	_carry_seated()
 	_update_called_heli(delta)
 	if drone == null and drone_battery < 1.0:
 		drone_battery = minf(1.0, drone_battery + delta / AircraftNumbers.DRONE_CHARGE_S)
-	if vehicle == null and drone == null:
-		_watch_water()
+	_watch_water()
 
 
 ## Whoever drives or rides is where his seat is.
@@ -772,6 +788,9 @@ func _carry_seated() -> void:
 
 ## Beyond 800 m from the shore the current carries the boat back, and the dispatcher says so once.
 func _sea_limit(b: Boat) -> void:
+	if city.has_sea_limit():
+		b.apply_central_force(city.get_sea_push(b.global_position) * b.mass)
+		return
 	var over: float = CityPlan.SEA_LIMIT_X - b.global_position.x
 	if over > 0.0:
 		b.apply_central_force(Vector3.RIGHT * b.mass * minf(over * 0.12, SEA_LIMIT_PUSH))
@@ -850,13 +869,18 @@ func _mark_ahead() -> void:
 
 ## He fell into the water on foot: a moment later he is back on the deck or on the quay, wet and unhurt.
 func _watch_water() -> void:
-	if _wet or player == null or player.process_mode == Node.PROCESS_MODE_DISABLED:
+	if player == null:
 		return
 	var at: Vector3 = player.global_position
 	var frame: RideFrame = RideFrame.frame_of(player)
+	city.guard_player(_wet or vehicle != null or frame != null or is_instance_valid(_dry_boat) or MetroPlan.in_tube(at))
+	if _wet or player.process_mode == Node.PROCESS_MODE_DISABLED or MetroPlan.in_tube(at):
+		return
 	if player.is_on_floor():
 		_dry_boat = frame.body as Boat if frame != null else null
 		_dry_at = _dry_boat.to_local(at) if _dry_boat != null else at
+		if frame == null:
+			_dry_ground = at
 		return
 	if not WaterProbe.is_water(at.x, at.z) or at.y > WaterProbe.get_height(at.x, at.z) - 0.7 or not _dry_at.is_finite():
 		return
@@ -882,9 +906,35 @@ func capture_state() -> Dictionary:
 		if node != null:
 			var p: Vector3 = node.global_position
 			out[String(id)] = [p.x, p.y, p.z, node.global_rotation.y]
+	# Where the officer continues when he was not on his own feet on the ground.
+	if vehicle != null and (get_id(vehicle) == OWN_BOAT or get_id(vehicle) == OWN_HELI):
+		out["aboard"] = String(get_id(vehicle))
+		out["airborne"] = vehicle is Helicopter and not (vehicle as Helicopter).on_ground
+	elif vehicle != null:
+		out["place"] = _place_row(MARINA.origin + Vector3(1.6, 0.2, 0.0) if vehicle is Boat else get_heli_pad().origin)
+	elif metro.get_player_train() != null or (player != null and MetroPlan.in_tube(player.global_position)):
+		out["place"] = _place_row(MetroPlan.get_platform(_nearest_station(player.global_position), 1) * Vector3(-2.0, 0.1, 0.0))
+	elif player != null and RideFrame.frame_of(player) != null:
+		out["place"] = _place_row(_dry_ground)
 	return out
 
 
+static func _place_row(p: Vector3) -> Array:
+	return [p.x, p.y, p.z] if p.is_finite() else []
+
+
+static func _nearest_station(at: Vector3) -> StringName:
+	var best: StringName = &""
+	var best_m: float = INF
+	for id: StringName in MetroPlan.STATIONS:
+		var d: float = MetroPlan.get_platform(id, 1).origin.distance_to(at)
+		if d < best_m:
+			best_m = d
+			best = id
+	return best
+
+
+## Called every few seconds (GameWorld does the same with the officer's place); a save takes the last one.
 func store_state() -> void:
 	GameState.flags[FLAG] = capture_state()
 
@@ -894,6 +944,25 @@ func _restore() -> void:
 	if not (state is Dictionary):
 		return
 	apply_state(state as Dictionary)
+	if world.has_signal(&"world_ready"):
+		world.connect(&"world_ready", _put_aboard.bind(state as Dictionary), CONNECT_ONE_SHOT)
+
+
+## Back at the helm, in the air, or on the platform, where the game was saved.
+func _put_aboard(state: Dictionary) -> void:
+	if world.get(&"restored_from_save") != true:
+		return
+	var row: Variant = state.get("place")
+	if row is Array and (row as Array).size() == 3:
+		player.global_position = Vector3(float(row[0]), float(row[1]), float(row[2]))
+		player.velocity = Vector3.ZERO
+		return
+	var node: Node3D = get_vehicle_by_id(StringName(str(state.get("aboard", ""))))
+	if node == null or not enter(node):
+		return
+	var h: Helicopter = node as Helicopter
+	if h != null and state.get("airborne") == true:
+		h.set_flying(h.global_position, h.global_rotation.y)
 
 
 func apply_state(state: Dictionary) -> void:

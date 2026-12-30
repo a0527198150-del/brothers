@@ -8,6 +8,7 @@ const RADIUS: float = 0.27
 const STEP_ASIDE_S: float = 0.65
 const STAY_ASIDE_S: float = 9.0
 const WALK_MPS: float = 1.25
+const VIEW_M: float = 60.0
 
 var model: HumanModel = null
 var seated: bool = false
@@ -53,6 +54,9 @@ func _ready() -> void:
 		shape.shape = capsule
 		shape.position.y = 0.86
 		add_child(shape)
+	# Many people in a small space: no shadows of their own, gone at a distance.
+	model.mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	model.mesh_instance.visibility_range_end = VIEW_M
 	_rest()
 
 

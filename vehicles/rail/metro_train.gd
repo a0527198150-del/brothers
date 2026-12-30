@@ -131,7 +131,7 @@ func _process(delta: float) -> void:
 	var player: Node3D = get_tree().get_first_node_in_group(&"player") as Node3D
 	for car: MetroCar in cars:
 		var near: bool = camera != null and camera.global_position.distance_to(car.global_position) < MetroCar.PASSENGER_RANGE_M
-		if near:
+		if near and car.passengers.is_empty():
 			car.set_passengers(_crowd_now(), _day_hours())
 		elif car.passengers.size() > 0 and camera != null and camera.global_position.distance_to(car.global_position) > MetroCar.PASSENGER_RANGE_M * 1.3:
 			car.set_passengers(0)
@@ -145,6 +145,11 @@ static func _day_hours() -> bool:
 func _crowd_now() -> int:
 	if crowd >= 0:
 		return crowd
+	var share: float = RailNumbers.METRO_LOW_SHARE if GameState.quality_level == Constants.QUALITY_LOW else 1.0
+	return int(roundf(float(_crowd_by_hour()) * share))
+
+
+func _crowd_by_hour() -> int:
 	for r: Vector2 in RailNumbers.RUSH_HOURS:
 		if TimeWeather.hour >= r.x and TimeWeather.hour < r.y:
 			return RailNumbers.METRO_PASSENGERS_RUSH

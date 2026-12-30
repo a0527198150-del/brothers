@@ -8,7 +8,11 @@ extends Node3D
 signal street_door_used(station: StringName, person: Node3D, to_street: bool)
 
 const PIECE_M: float = 50.0
+## Length of one straight piece of tube or deck.
+const TUBE_M: float = 5.0
 const NEAR_M: float = 150.0
+## Next piece after this long while some are missing.
+const BUSY_S: float = 0.12
 const FREE_M: float = 215.0
 const NEAR_BELOW_M: float = 130.0
 const FAR_PIECES: int = 4
@@ -35,6 +39,7 @@ var _pieces: Dictionary[int, Node3D] = {}
 var _far: Array[MeshInstance3D] = []
 var _timer_s: float = 0.0
 var _room_kit: SpecialMeshKit = null
+var _baked: Dictionary[int, bool] = {}
 
 
 func _ready() -> void:
@@ -56,17 +61,6 @@ func _process(delta: float) -> void:
 ## Builds one missing piece near [param viewer] (or all of them) and frees far ones.
 func update_view(viewer: Vector3, all: bool = false) -> void:
 	var built: bool = false
-	for i: int in int(ceilf(track.length / PIECE_M)):
-		var mid: Vector3 = track.sample((float(i) + 0.5) * PIECE_M)
-		var d: float = viewer.distance_to(mid)
-		var near: bool = d < (NEAR_M if mid.y > -3.0 else NEAR_BELOW_M) and _sees(viewer, mid, d)
-		if near and not _pieces.has(i) and (all or not built):
-			_pieces[i] = _build(i)
-			add_child(_pieces[i])
-			built = true
-		elif d > FREE_M and _pieces.has(i):
-			_pieces[i].queue_free()
-			_pieces.erase(i)
 	for id: StringName in MetroPlan.STATIONS.keys():
 		var at: Vector3 = MetroPlan.get_platform(id, 1).origin
 		var dist: float = viewer.distance_to(at)
@@ -81,13 +75,38 @@ func update_view(viewer: Vector3, all: bool = false) -> void:
 		elif dist > FREE_M + 25.0 and stations.has(id):
 			stations[id].queue_free()
 			stations.erase(id)
+	for i: int in int(ceilf(track.length / PIECE_M)):
+		if _is_baked(i):
+			continue
+		var mid: Vector3 = track.sample((float(i) + 0.5) * PIECE_M)
+		var d: float = viewer.distance_to(mid)
+		var near: bool = d < (NEAR_M if mid.y > -3.0 else NEAR_BELOW_M) and _sees(viewer, mid, d)
+		if near and not _pieces.has(i) and (all or not built):
+			_pieces[i] = _build(i)
+			add_child(_pieces[i])
+			built = true
+		elif d > FREE_M and _pieces.has(i):
+			_pieces[i].queue_free()
+			_pieces.erase(i)
+	if built:
+		_timer_s = BUSY_S
 	_update_caps()
 	for f: int in _far.size():
 		if _far[f] != null:
 			var full: bool = true
 			for k: int in FAR_PIECES:
-				full = full and (_pieces.has(f * FAR_PIECES + k) or (f * FAR_PIECES + k) * PIECE_M >= track.length)
+				full = full and (_pieces.has(f * FAR_PIECES + k) or _is_baked(f * FAR_PIECES + k) or (f * FAR_PIECES + k) * PIECE_M >= track.length)
 			_far[f].visible = not full
+
+
+## Pieces that lie on the district's own deck only: nothing to build.
+func _is_baked(index: int) -> bool:
+	if not _baked.has(index):
+		var baked: bool = true
+		for k: int in 6:
+			baked = baked and part_at(minf((float(index) + float(k) / 5.0) * PIECE_M, track.length)) == Part.BAKED
+		_baked[index] = baked
+	return _baked[index]
 
 
 ## From the street one doesn't see the tunnel, from the tunnel not the street.
@@ -136,7 +155,7 @@ func _build(index: int) -> Node3D:
 	var s: float = float(index) * PIECE_M
 	var end: float = minf(s + PIECE_M, track.length)
 	while s < end - 0.01:
-		var step: float = 2.5 if absf(track.curvature(s + 1.0)) > 0.004 else 5.0
+		var step: float = 2.5 if absf(track.curvature(s + 1.0)) > 0.004 else TUBE_M
 		var e: float = minf(s + step, end)
 		match part_at((s + e) * 0.5):
 			Part.VIADUCT:
@@ -442,7 +461,9 @@ func _service_room(tube: SpecialMeshKit, kit: SpecialMeshKit, body: StaticBody3D
 ## Where the service room is (world): door on the walkway, middle of the room.
 static func get_service_room() -> Dictionary:
 	var c: RailTrack = MetroPlan.center_line()
-	var x: Transform3D = c.get_transform(c.closest(Vector3(CityPlan.METRO_X, MetroPlan.RAIL_Y_LOW, MetroPlan.SERVICE_ROOM_Z)))
+	# The room is built in the middle of one straight piece of tube.
+	var s: float = c.closest(Vector3(CityPlan.METRO_X, MetroPlan.RAIL_Y_LOW, MetroPlan.SERVICE_ROOM_Z))
+	var x: Transform3D = c.get_transform((floorf(s / TUBE_M) + 0.5) * TUBE_M)
 	return {"door": x * Vector3(-(WALL_X + WALK_X) * 0.5, WALK_Y + 0.05, 0.0), "inside": x * Vector3(-WALL_X - 3.0, WALK_Y + 0.05, 0.0)}
 
 

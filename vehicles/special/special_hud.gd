@@ -17,6 +17,8 @@ const BLUE: Color = Color(0.3, 0.55, 1.0)
 const MAP_WIDTH: float = 176.0
 const EDGE: float = 22.0
 const REFRESH_S: float = 0.05
+## The compass strip stands a little right of the middle: the rank panel fills the top left.
+const COMPASS_SHIFT: float = 50.0
 
 var link: SpecialVehiclesLink = null
 var panel: Panel2 = null
@@ -71,8 +73,8 @@ class Panel2:
 
 	## Compass strip in the top middle: letters and degrees.
 	func _compass(heading_deg: float) -> void:
-		var w: float = 340.0
-		var c: Vector2 = Vector2(size.x * 0.5, 34.0)
+		var w: float = 300.0
+		var c: Vector2 = Vector2(size.x * 0.5 + COMPASS_SHIFT, 34.0)
 		_box(Rect2(c.x - w * 0.5, c.y - 18.0, w, 36.0))
 		var names: Dictionary[int, String] = {0: "AIR_HUD_N", 90: "AIR_HUD_E", 180: "AIR_HUD_S", 270: "AIR_HUD_W"}
 		for d: int in range(0, 360, 15):
@@ -115,7 +117,7 @@ class Panel2:
 			_lamp(Vector2(c.x - 104.0, c.y - 58.0), true, GREEN, "BOAT_HUD_TOW")
 		var heading: float = fposmod(boat.get_heading_deg(), 360.0)
 		_compass(heading)
-		_wind(Vector2(size.x * 0.5 + 214.0, 34.0), boat.global_position, heading)
+		_wind(Vector2(size.x * 0.5 + COMPASS_SHIFT + 194.0, 34.0), boat.global_position, heading)
 
 	func _heli() -> void:
 		var c: Vector2 = Vector2(size.x - MAP_WIDTH - EDGE * 2.0 - 78.0, size.y - EDGE - 78.0)
@@ -126,15 +128,17 @@ class Panel2:
 		draw_circle(h, 62.0, Color(0.16, 0.3, 0.5, 0.85))
 		var tilt: Vector2 = Vector2.from_angle(a.y)
 		var mid: Vector2 = h + Vector2(0.0, a.x * 90.0)
-		var ground: PackedVector2Array = PackedVector2Array()
-		for i: int in 33:
-			var p: Vector2 = Vector2.from_angle(TAU * float(i) / 32.0) * 61.0
-			var side: float = (h + p - mid).dot(tilt.orthogonal())
-			if side < 0.0:
-				p -= tilt.orthogonal() * side
-				p = p.limit_length(61.0)
-			ground.append(h + p)
-		draw_colored_polygon(ground, Color(0.34, 0.25, 0.16, 0.9))
+		# The earth below the horizon line: a piece of the round glass.
+		var down: Vector2 = tilt.orthogonal() * -1.0
+		if down.y < 0.0:
+			down = -down
+		var offset: float = clampf((mid - h).dot(down) / 61.0, -1.0, 1.0)
+		if offset < 0.98:
+			var half: float = acos(offset)
+			var ground: PackedVector2Array = PackedVector2Array()
+			for i: int in 25:
+				ground.append(h + Vector2.from_angle(down.angle() + lerpf(-half, half, float(i) / 24.0)) * 61.0)
+			draw_colored_polygon(ground, Color(0.34, 0.25, 0.16, 0.9))
 		draw_line(mid - tilt * 54.0, mid + tilt * 54.0, Color.WHITE, 2.0, true)
 		draw_line(h + Vector2(-26.0, 0.0), h + Vector2(-9.0, 0.0), GOLD, 3.0)
 		draw_line(h + Vector2(9.0, 0.0), h + Vector2(26.0, 0.0), GOLD, 3.0)
@@ -153,7 +157,7 @@ class Panel2:
 		elif heli.auto_landing:
 			_text(bold, tr("AIR_HUD_LANDING"), c + Vector2(0.0, 48.0), 13, GREEN)
 		_compass(fposmod(180.0 - rad_to_deg(heli.get_heading()), 360.0))
-		_wind(Vector2(size.x * 0.5 + 214.0, 34.0), heli.global_position, fposmod(180.0 - rad_to_deg(heli.get_heading()), 360.0))
+		_wind(Vector2(size.x * 0.5 + COMPASS_SHIFT + 194.0, 34.0), heli.global_position, fposmod(180.0 - rad_to_deg(heli.get_heading()), 360.0))
 		if heli.view == Helicopter.View.BELLY:
 			_cross(GREEN)
 			_text(small, "x%.1f" % (AircraftNumbers.HELI_ZOOM.x / heli.belly_camera.fov), size * 0.5 + Vector2(0.0, 74.0), 14, GREEN)
@@ -219,7 +223,7 @@ class Panel2:
 		elif drone.mode == Drone.Mode.LAND:
 			_text(bold, tr("AIR_HUD_LANDING"), Vector2(size.x * 0.5, 108.0), 18, RED if battery <= 0.0 else GREEN)
 		_compass(fposmod(180.0 - rad_to_deg(drone.get_heading()), 360.0))
-		_wind(Vector2(size.x * 0.5 + 214.0, 34.0), drone.global_position, fposmod(180.0 - rad_to_deg(drone.get_heading()), 360.0))
+		_wind(Vector2(size.x * 0.5 + COMPASS_SHIFT + 194.0, 34.0), drone.global_position, fposmod(180.0 - rad_to_deg(drone.get_heading()), 360.0))
 		if drone.mode == Drone.Mode.FOLLOW:
 			_track(drone.target, drone.global_position)
 

@@ -206,3 +206,51 @@ func test_structure_builds_and_frees() -> void:
 	world.add_child(hall)
 	s.register_hall(MetroPlan.CITY_HALL, hall)
 	assert_false(s.stations.has(MetroPlan.CITY_HALL), "a landmark's own hall replaces the default one")
+
+
+## Down the stairs of a high station to the sidewalk, on foot.
+func test_stairs_lead_to_the_street() -> void:
+	var line: MetroLine = _line(true)
+	line.set_physics_process(false)
+	line.structure.set_process(false)
+	line.structure.update_view(MetroPlan.get_platform(MetroPlan.STREET_4, 1).origin, true)
+	var ground: StaticBody3D = StaticBody3D.new()
+	ground.collision_layer = Constants.PHYSICS_LAYER_WORLD
+	BoatHull.add_box(ground, Vector3(1300.0, -0.5, 1750.0), Vector3(80.0, 1.0, 120.0))
+	world.add_child(ground)
+	var p: Transform3D = MetroPlan.get_platform(MetroPlan.STREET_4, 1)
+	var player: PlayerController = _player()
+	player.global_position = p * Vector3(-MetroStationNode.WIDTH - 0.95, 0.1, 18.4)
+	var down: Vector3 = p.basis * Vector3(0.0, 0.0, -1.0)
+	player.set_view(atan2(-down.x, -down.z), -0.2)
+	Input.action_press(&"move_forward")
+	for i: int in 60 * 16:
+		await get_tree().physics_frame
+		if player.global_position.y < 0.12:
+			break
+	Input.action_release(&"move_forward")
+	assert_true(player.global_position.y < 0.12, "reached the sidewalk: %s" % (p.affine_inverse() * player.global_position))
+
+
+## Mission 4.7: along the tunnel wall and into the service room.
+func test_walkway_and_service_room() -> void:
+	var line: MetroLine = _line(true)
+	line.set_physics_process(false)
+	line.structure.set_process(false)
+	var room: Dictionary = MetroStructure.get_service_room()
+	line.structure.update_view(room["door"], true)
+	var player: PlayerController = _player()
+	player.global_position = MetroStructure.get_walkway(MetroPlan.SERVICE_ROOM_Z - 14.0) + Vector3.UP * 0.1
+	player.set_view(PI, -0.1)
+	Input.action_press(&"move_forward")
+	for i: int in 60 * 14:
+		await get_tree().physics_frame
+		if player.global_position.z >= (room["door"] as Vector3).z:
+			break
+	assert_true(absf(player.global_position.z - (room["door"] as Vector3).z) < 0.5, "along the wall to the door: %s" % player.global_position)
+	assert_near(player.global_position.y, (room["door"] as Vector3).y, 0.2)
+	var into: Vector3 = (room["inside"] as Vector3) - (room["door"] as Vector3)
+	player.set_view(atan2(-into.x, -into.z), -0.1)
+	await _wait(2.2)
+	Input.action_release(&"move_forward")
+	assert_true(player.global_position.distance_to(room["inside"]) < 2.2, "inside the room: %s of %s" % [player.global_position, room["inside"]])

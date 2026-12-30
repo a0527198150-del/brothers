@@ -21,8 +21,40 @@ class StubPrompts:
 		said.append(new_key)
 
 
+class StubSettings:
+	extends Resource
+	var water_depth_m: float = 0.55
+
+
+class StubBridge:
+	extends Node
+	signal state_changed(state: int)
+	var schedule_enabled: bool = true
+	var hold_open: bool = false
+	var is_open: bool = false
+	var asked: int = 0
+
+	func request_open() -> bool:
+		asked += 1
+		return true
+
+	func set_open(open: bool) -> void:
+		is_open = open
+		state_changed.emit(3 if open else 0)
+
+
+class StubFrame:
+	extends Node
+	var bridge: Node = null
+
+
 class StubWorld:
 	extends Node3D
+	signal world_ready
+	var settings: StubSettings = StubSettings.new()
+	var frame: Node = null
+	var restored_from_save: bool = true
+	var record_world_state: bool = true
 	var player: PlayerController = null
 	var world_root: Node3D = null
 	var hud_root: Node = null
@@ -231,6 +263,70 @@ func test_own_boat_and_helicopter_and_state() -> void:
 	assert_true(b.global_position.distance_to(BASIN + Vector3(40.0, b.global_position.y, 0.0)) < 1.0, "the boat is where it was left: %s" % b.global_position)
 	assert_true(h.global_position.distance_to(Vector3(1500.0, 3.0, 1700.0)) < 0.5)
 	assert_near(link.drone_battery, 0.5, 0.001)
+
+
+## Saved in the air: the game goes on in the air; saved in the metro: on the platform.
+func test_goes_on_where_it_was_saved() -> void:
+	var h: Helicopter = link.spawn_helicopter(Helicopter.KIND_POLICE, Vector3(1500.0, 40.0, 1900.0), 0.4, SpecialVehiclesLink.OWN_HELI)
+	assert_true(link.enter(h))
+	h.set_flying(Vector3(1500.0, 40.0, 1900.0), 0.4)
+	await _wait(0.2)
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(link.capture_state()))
+	assert_eq(saved.get("aboard"), String(SpecialVehiclesLink.OWN_HELI))
+	link.leave(BASIN + Vector3(0.0, 1.0, 0.0))
+	await _wait(0.8)
+	h.apply_state({"x": 0.0, "y": 0.0, "z": 0.0})
+	link.apply_state(saved)
+	link._put_aboard(saved)
+	assert_true(link.vehicle == h and not h.on_ground, "flies on")
+	assert_near(h.global_position.y, 40.0, 1.0)
+	link.leave(BASIN + Vector3(0.0, 1.0, 0.0))
+	world.player.global_position = Vector3(CityPlan.METRO_X, -10.9, 1000.0)
+	saved = link.capture_state()
+	assert_true(saved.has("place") and not saved.has("aboard"))
+	link._put_aboard(saved)
+	assert_true(world.player.global_position.distance_to(MetroPlan.get_platform(MetroPlan.CENTRAL_SQUARE, 1).origin) < 4.0, "on the platform")
+
+
+## The world doesn't fish the officer out of a boat, a helicopter or the metro under the river.
+func test_world_leaves_him_alone_on_deck_and_below() -> void:
+	await _wait(0.1)
+	assert_near(world.settings.water_depth_m, 0.55, 0.001, "on the quay the world watches")
+	var b: Boat = link.spawn_boat(BoatCatalog.POLICE, BASIN, 0.0, &"b1")
+	link.enter(b)
+	await _wait(0.1)
+	assert_true(world.settings.water_depth_m > 100.0, "at the helm")
+	link.leave(Vector3(300.0, 1.0, 1900.0))
+	world.player.global_position = Vector3(300.0, 1.0, 1900.0)
+	link._dry_boat = null
+	await _wait(0.1)
+	assert_near(world.settings.water_depth_m, 0.55, 0.001)
+	world.player.global_position = Vector3(CityPlan.METRO_X, -10.9, 1440.0)
+	await _wait(0.1)
+	assert_true(world.settings.water_depth_m > 100.0, "in the tube under the river")
+	assert_false(MetroPlan.in_tube(Vector3(CityPlan.METRO_X, -3.0, 1440.0)), "in the river above it")
+
+
+## The ship waits for the city's bridge, and the bridge for the ship.
+func test_ship_and_bridge() -> void:
+	var frame: StubFrame = StubFrame.new()
+	var bridge: StubBridge = StubBridge.new()
+	frame.add_child(bridge)
+	frame.bridge = bridge
+	world.frame = frame
+	world.add_child(frame)
+	link.ships.call_ship(true)
+	assert_eq(bridge.asked, 1)
+	assert_true(bridge.hold_open and not bridge.schedule_enabled)
+	link.ships._wait_s = 0.0
+	await _wait(0.2)
+	assert_true(link.ships.is_waiting(), "waits as long as it takes")
+	bridge.set_open(true)
+	await _wait(0.2)
+	assert_eq(link.ships.phase, ShipTraffic.Phase.PASSING)
+	link.ships.ship.berth(ShipTraffic.QUAY, PI * 0.5)
+	await _wait(0.1)
+	assert_false(bridge.hold_open, "behind the ship it may come down")
 
 
 func test_falls_into_the_water_and_is_back() -> void:

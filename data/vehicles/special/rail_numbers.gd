@@ -48,6 +48,8 @@ const METRO_HIDE_DISTANCE_M: float = 320.0
 const METRO_PASSENGERS_DAY: int = 8
 const METRO_PASSENGERS_RUSH: int = 12
 const METRO_PASSENGERS_NIGHT: int = 3
+## Share of the passengers on the low graphics level (each one costs draw calls).
+const METRO_LOW_SHARE: float = 0.6
 const RUSH_HOURS: Array[Vector2] = [Vector2(7.5, 9.0), Vector2(16.5, 18.5)]
 
 # --- Runaway wagon (side mission of the industrial area) ----------------------------------------------------------

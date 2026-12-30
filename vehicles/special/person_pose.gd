@@ -43,7 +43,7 @@ static func sit(person: Node3D, seat_height: float = 0.46, variant: int = 0) -> 
 	_hips_to(m, seat_height + 0.09)
 
 
-## Stands and holds an overhead bar or pole with one hand (metro).
+## Stands in a moving car: a hand on the bar overhead or on a pole, or a phone in his hand.
 static func hold_pole(person: Node3D, variant: int = 0) -> void:
 	var m: HumanModel = _take(person)
 	if m == null:
@@ -53,8 +53,16 @@ static func hold_pole(person: Node3D, variant: int = 0) -> void:
 	var arm: int = HumanModel.ARM_R if right else HumanModel.ARM_L
 	var fore: int = HumanModel.FOREARM_R if right else HumanModel.FOREARM_L
 	var side: float = 1.0 if right else -1.0
-	_bone(m, arm, 128.0, 0.0, 14.0 * side)
-	_bone(m, fore, 22.0, 0.0, 0.0)
+	match variant % 4:
+		0, 1: # the bar over his head
+			_bone(m, arm, 150.0, 0.0, 7.0 * side)
+			_bone(m, fore, 12.0, 0.0, 0.0)
+		2: # a pole in front of him
+			_bone(m, arm, 52.0, 0.0, 5.0 * side)
+			_bone(m, fore, 52.0, 0.0, 0.0)
+		_: # just stands, one hand in front of him (a phone, a paper)
+			_bone(m, arm, 18.0, 0.0, 7.0 * side)
+			_bone(m, fore, 78.0, 0.0, -16.0 * side)
 	_bone(m, HumanModel.ARM_L if right else HumanModel.ARM_R, 6.0, 0.0, -9.0 * side)
 	_bone(m, HumanModel.THIGH_L, 3.0, 0.0, -5.0)
 	_bone(m, HumanModel.THIGH_R, -3.0, 0.0, 5.0)

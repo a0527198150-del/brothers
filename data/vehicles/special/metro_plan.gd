@@ -10,6 +10,10 @@ extends RefCounted
 
 const RAIL_Y_HIGH: float = 8.84
 const RAIL_Y_LOW: float = CityPlan.METRO_TRACK_Y
+## Where [method in_tube] is true.
+const TUBE_TOP_Y: float = -5.0
+const TUBE_HALF_M: float = 13.0
+const TUBE_Z: Vector2 = Vector2(280.0, 1524.0)
 const CORNERS: Array[Vector3] = [
 	Vector3(338.0, RAIL_Y_HIGH, 1791.0), Vector3(480.0, RAIL_Y_HIGH, 1791.0), Vector3(480.0, RAIL_Y_HIGH, 2447.0),
 	Vector3(1300.0, RAIL_Y_HIGH, 2447.0), Vector3(1300.0, RAIL_Y_HIGH, 1515.0), Vector3(1342.0, RAIL_Y_HIGH, 1515.0),
@@ -118,3 +122,8 @@ static func get_reserved_rects() -> Array[Rect2]:
 			var b: Vector3 = p * Vector3(-6.2, 0.0, PLATFORM_LENGTH_M * 0.5)
 			out.append(Rect2(Vector2(a.x, a.z), Vector2.ZERO).expand(Vector2(b.x, b.z)))
 	return out
+
+
+## True inside the tube below the streets (and below the river): dry, whatever the map says about water there.
+static func in_tube(p: Vector3) -> bool:
+	return p.y < TUBE_TOP_Y and absf(p.x - CityPlan.METRO_X) < TUBE_HALF_M and p.z > TUBE_Z.x and p.z < TUBE_Z.y

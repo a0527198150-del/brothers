@@ -182,7 +182,7 @@ static func _create(id: StringName) -> Material:
 			m.cull_mode = BaseMaterial3D.CULL_DISABLED
 			return m
 		&"rotor_blur":
-			m.albedo_color = Color(0.06, 0.065, 0.07, 0.16)
+			m.albedo_color = Color(0.06, 0.065, 0.07, 0.1)
 			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 			m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 			m.cull_mode = BaseMaterial3D.CULL_DISABLED

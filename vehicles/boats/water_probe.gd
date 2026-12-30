@@ -28,6 +28,7 @@ const PROBE_M: float = 0.6
 const WATER_SURFACE_SCRIPT: String = "res://world/water/water_surface.gd"
 
 static var _surface: Callable = Callable()
+static var _surface_clock: Callable = Callable()
 static var _flow: Callable = Callable()
 static var _basin: Rect2 = Rect2()
 static var _basin_depth: float = 6.0
@@ -38,8 +39,10 @@ static var _shallows: Array[Dictionary] = []
 static var _checked_surface: bool = false
 
 
-## Seconds of the physics clock (also right with --fixed-fps).
+## The wave clock: the one the water is drawn with, or seconds of the physics clock (also right with --fixed-fps).
 static func now() -> float:
+	if _surface_clock.is_valid():
+		return float(_surface_clock.call())
 	return float(Engine.get_physics_frames()) / float(Engine.physics_ticks_per_second)
 
 
@@ -47,12 +50,13 @@ static func now() -> float:
 ## [param flow]: func(x: float, z: float) -> Vector3 (m/s). Empty callables = back to the default.
 static func use_surface(height: Callable, flow: Callable = Callable()) -> void:
 	_surface = height
+	_surface_clock = Callable()
 	_flow = flow
 	_checked_surface = true
 
 
 ## Uses the city's WaterSurface (world/water/water_surface.gd, static get_height(x, z, t)) when it exists.
-## Returns true when it drives the boats now. Its waves must rise and fall with the same clock as [method now].
+## Its static now() gives the time then. Returns true when it drives the boats.
 static func use_city_surface() -> bool:
 	_checked_surface = true
 	if not ResourceLoader.exists(WATER_SURFACE_SCRIPT):
@@ -61,10 +65,13 @@ static func use_city_surface() -> bool:
 	if script == null:
 		return false
 	for m: Dictionary in script.get_script_method_list():
-		if m["name"] == "get_height" and (m["args"] as Array).size() == 3 and (int(m["flags"]) & METHOD_FLAG_STATIC) != 0:
+		if (int(m["flags"]) & METHOD_FLAG_STATIC) == 0:
+			continue
+		if m["name"] == "get_height" and (m["args"] as Array).size() == 3:
 			_surface = Callable(script, &"get_height")
-			return true
-	return false
+		elif m["name"] == "now" and (m["args"] as Array).is_empty():
+			_surface_clock = Callable(script, &"now")
+	return _surface.is_valid()
 
 
 static func has_surface() -> bool:

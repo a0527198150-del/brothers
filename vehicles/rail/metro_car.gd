@@ -4,7 +4,7 @@ extends Node3D
 ## the tunnel's mouth, passengers when somebody is near. While the doors are shut the people inside collide with the
 ## car only (RideFrame, interior), so the tunnel's walls and the platforms fly past harmlessly.
 
-const PASSENGER_RANGE_M: float = 34.0
+const PASSENGER_RANGE_M: float = 24.0
 const INSIDE_VIEW_M: float = 70.0
 const DOOR_SLIDE_M: float = 0.62
 

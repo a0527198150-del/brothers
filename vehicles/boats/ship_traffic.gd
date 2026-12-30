@@ -26,6 +26,8 @@ var phase: Phase = Phase.NONE
 var ship: CargoShip = null
 var bridge_open: bool = false
 var enabled: bool = true
+## A real bridge answers: the ship waits for it as long as it takes.
+var has_bridge: bool = false
 var _wait_s: float = 0.0
 var _last_slot: int = -1
 var _count: int = 0
@@ -50,7 +52,7 @@ func _physics_process(delta: float) -> void:
 	match phase:
 		Phase.WAITING, Phase.WAITING_OUT:
 			_wait_s -= delta
-			if bridge_open or _wait_s <= 0.0:
+			if bridge_open or (not has_bridge and _wait_s <= 0.0):
 				_pass()
 		Phase.AT_QUAY:
 			_wait_s -= delta
@@ -85,6 +87,10 @@ func call_ship(at_the_bridge: bool = false) -> CargoShip:
 ## The bridge says that it is up (true) or down again.
 func set_bridge_open(open: bool) -> void:
 	bridge_open = open
+
+
+func is_waiting() -> bool:
+	return phase == Phase.WAITING or phase == Phase.WAITING_OUT
 
 
 func _ask_bridge(new_phase: Phase) -> void:
