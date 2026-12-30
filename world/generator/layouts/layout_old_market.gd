@@ -5,7 +5,7 @@ extends RefCounted
 
 const SEED: int = 5101
 const X_WEST: float = 230.0
-const X_BORDER: float = 988.0
+const X_BORDER: float = 990.0
 const NAMES: Array[String] = ["CITY_ST_COPPER", "CITY_ST_CLOTH", "CITY_ST_SPICE", "CITY_ST_BAKERS", "CITY_ST_STALLS", "CITY_ST_POTTERS"]
 
 

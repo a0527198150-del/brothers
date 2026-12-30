@@ -20,7 +20,7 @@ static func build(seed_value: int = SEED) -> DistrictLayout:
 			Vector3(1850.0, 0.0, 3020.0), Vector3(1960.0, 0.0, 3052.0), Vector3(1990.0, 0.0, 3085.0), Vector3(1990.0, 0.0, 3130.0)]), 5.0, gravel)
 	LayoutKit.path(lay, "out_haul_road", "", _haul_road(), 5.0, {"surface": "gravel", "kind": "track", "lamps": false, "speed_kmh": 20.0, "shoulder": 1.0, "keep_y": true})
 	# Airport road, then the dirt track up the radio hill.
-	LayoutKit.path(lay, "out_airport_road", "CITY_ROAD_AIRPORT", PackedVector3Array([Vector3(3310.0, 0.0, hw), Vector3(3390.0, 0.0, 2630.0), Vector3(3410.0, 0.0, 2540.0),
+	LayoutKit.path(lay, "out_airport_road", "CITY_ROAD_AIRPORT", PackedVector3Array([Vector3(CityPlan.HIGHWAY_9_X1, 0.0, hw), Vector3(3388.0, 0.0, 2640.0), Vector3(3410.0, 0.0, 2540.0),
 			Vector3(3410.0, 0.0, 2200.0), Vector3(3410.0, 0.0, 1800.0), Vector3(3400.0, 0.0, 1640.0), Vector3(3330.0, 0.0, 1570.0), Vector3(3200.0, 0.0, 1560.0), Vector3(3090.0, 0.0, 1560.0)]), 5.5, {"surface": "asphalt_old", "kind": "street", "lamps": false, "speed_kmh": 60.0, "shoulder": 1.4, "parking": false, "signals": false})
 	LayoutKit.path(lay, "out_tower_road", "CITY_ROAD_TOWER", PackedVector3Array([Vector3(2970.0, 0.0, 1180.0), Vector3(3060.0, 0.0, 1178.0), Vector3(3180.0, 0.0, 1150.0), Vector3(3330.0, 0.0, 1120.0),
 			Vector3(3440.0, 0.0, 1010.0), Vector3(3440.0, 0.0, 860.0), Vector3(3340.0, 0.0, 745.0), Vector3(3200.0, 0.0, 740.0), Vector3(3110.0, 0.0, 830.0), Vector3(3120.0, 0.0, 950.0),
