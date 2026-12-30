@@ -143,7 +143,7 @@ func _ready() -> void:
 
 
 func _build_body() -> void:
-	var look: HumanLook = HumanLook.random_suspect(rng)
+	var look: HumanLook = config["look"] as HumanLook if config.get("look") is HumanLook else HumanLook.random_suspect(rng)
 	var shape: CapsuleShape3D = CapsuleShape3D.new()
 	shape.radius = CAPSULE_RADIUS
 	shape.height = look.height_m
@@ -686,6 +686,14 @@ func complete_search() -> Array:
 ## Where a getaway car is entered (driver door, left side of a +Z-forward car).
 static func get_car_door_point(car: Node3D) -> Vector3:
 	return car.global_transform * Vector3(1.4, 0.0, 0.4)
+
+
+## Gets into [param car] at once and drives off (a scene that starts with the car already running).
+func enter_getaway_car(car: Node3D) -> void:
+	if car == null or mode == Mode.DRIVING or arrestable.is_arrested():
+		return
+	vehicle = car
+	_enter_getaway_car()
 
 
 func _enter_getaway_car() -> void:

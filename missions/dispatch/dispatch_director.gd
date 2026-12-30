@@ -23,6 +23,10 @@ signal call_on_scene(dispatch_call: DispatchCall)
 signal call_settled(dispatch_call: DispatchCall)
 ## The call is over; dispatch_call.outcome and dispatch_call.result say how.
 signal call_closed(dispatch_call: DispatchCall)
+## Nobody took the call yet (a unit goes after settings.auto_send_s, or its time runs out).
+signal call_waiting(dispatch_call: DispatchCall)
+## A patrol unit handles the call.
+signal call_given_to_unit(dispatch_call: DispatchCall, unit_id: StringName)
 ## The offered / active call or the history changed (HUD refresh).
 signal calls_changed
 ## The place to drive to changed ([param active] false = no waypoint).
@@ -34,9 +38,15 @@ signal street_crime_started(info: Dictionary)
 
 const GROUP: StringName = &"dispatch_director"
 const SETTINGS_PATH: String = "res://data/dispatch/dispatch_settings.tres"
+const GIVE_FLAG: StringName = &"dispatch_call_to_give"
 const HUD_SCENE_PATH: String = "res://ui/dispatch/dispatch_hud.tscn"
 ## Closed calls kept for the calls list.
 const HISTORY_SIZE: int = 12
+const OPEN_CALLS_FLAG: StringName = &"dispatch_open_calls"
+const SAVE_TICK_S: float = 2.0
+const OLD_SCENE_S: float = 90.0
+## A unit gives up on a call after this many seconds at the place.
+const UNIT_CALL_LIMIT_S: float = 260.0
 ## Group of every suspect node this director spawned.
 const SUSPECT_GROUP: StringName = &"dispatch_suspects"
 const STREET_CRIME_WHAT_KEY: String = "CAM_WHAT_CAR_BREAK_IN"
@@ -66,6 +76,13 @@ var offered_call: DispatchCall = null
 var active_call: DispatchCall = null
 ## Closed calls, newest first.
 var history: Array[DispatchCall] = []
+## Calls nobody took yet, and the calls of units (call id -> UnitJob).
+var waiting_calls: Array[DispatchCall] = []
+var unit_jobs: Dictionary = {}
+## Scene of the player's call (null = suspects alone).
+var scene: CallScene = null
+## The officers' extension (null: nobody but the player answers calls).
+var office: OfficerWorld = null
 var hud: CanvasLayer = null
 var marker: DispatchMarker = null
 ## Master switch (debug / cut-scenes). The feature flag still decides whether calls come.
@@ -76,6 +93,11 @@ var next_call_s: float = 0.0
 var next_street_crime_s: float = 0.0
 
 var _suspects: Array[Node3D] = []
+## Scenes that are over but may still be in view: [{scene, age_s}].
+var _old_scenes: Array[Dictionary] = []
+## Calls that follow an ignored one: [{type, position, left_s}].
+var _follow_ups: Array[Dictionary] = []
+var _save_s: float = 0.0
 ## Per suspect node (instance id): {call_id, armed, settled (&"", &"arrested", &"escaped", &"talked"),
 ## flee_s, counted_surrender, tackled}.
 var _suspect_info: Dictionary = {}
@@ -102,6 +124,17 @@ var _map_waypoint: Vector3 = Vector3.ZERO
 var _map_waypoint_set: bool = false
 
 
+## A call in the hands of a patrol unit.
+class UnitJob:
+	var dispatch_call: DispatchCall = null
+	var unit_id: StringName = &""
+	var scene: CallScene = null
+	var suspects: Array[Node3D] = []
+	var staged: bool = false
+	var arrived: bool = false
+	var work_s: float = 0.0
+
+
 func _ready() -> void:
 	if settings == null:
 		settings = load(SETTINGS_PATH) as DispatchSettings
@@ -111,6 +144,7 @@ func _ready() -> void:
 	generator = DispatchGenerator.new(settings, layout, seed_value)
 	next_call_s = settings.first_call_delay_s
 	next_street_crime_s = settings.street_crime_first_delay_s
+	calls_changed.connect(_update_give_flag)
 	RadioSystem.request_closed.connect(_on_request_closed)
 	CameraSystem.camera_call_created.connect(_on_camera_call_created)
 	MissionManager.step_started.connect(_on_step_started)
@@ -159,8 +193,10 @@ func tick(delta: float) -> void:
 	_update_camera_waits(delta)
 	if active_call != null:
 		_update_active(delta)
-	elif offered_call == null:
-		_update_generation(delta)
+	_update_generation(delta)
+	_update_waiting(delta)
+	_update_follow_ups(delta)
+	_update_old_scenes(delta)
 	_update_open_world()
 	_update_street_crime(delta)
 	_update_leftovers()
@@ -209,7 +245,7 @@ func can_generate() -> bool:
 		return false
 	if MissionManager.has_active_mission() or active_call != null or offered_call != null:
 		return false
-	if RadioSystem.has_active_request():
+	if RadioSystem.has_active_request() or count_open_calls() >= settings.max_open_calls:
 		return false
 	return get_player_district() >= 0
 
@@ -297,6 +333,7 @@ func _open_request(dispatch_call: DispatchCall) -> void:
 func _announce(dispatch_call: DispatchCall) -> void:
 	if dispatch_call.type == null:
 		return
+	RadioSystem.play_priority_beeps(dispatch_call.type.priority)
 	RadioSystem.say(SPEAKER_DISPATCH, dispatch_call.type.announce_key, RadioSystem.PRIORITY_URGENT)
 	var place_key: String = generator.get_place_key(dispatch_call.street_id, dispatch_call.cross_street_id)
 	if not place_key.is_empty() and tr(place_key) != place_key:
@@ -307,12 +344,583 @@ func _update_generation(delta: float) -> void:
 	next_call_s -= delta
 	if next_call_s > 0.0:
 		return
-	if not can_generate():
-		next_call_s = settings.retry_s
+	next_call_s = settings.retry_s
+	if can_generate():
+		var dispatch_call: DispatchCall = generate_call()
+		if dispatch_call != null and offer_call(dispatch_call):
+			_schedule_next_call()
+	elif can_generate_for_units():
+		var other: DispatchCall = generate_call()
+		if other != null and queue_for_units(other):
+			_schedule_next_call()
+
+
+## True when the player is busy (a call, a mission) but units on patrol can take a new call.
+func can_generate_for_units() -> bool:
+	if not enabled or world == null or office == null or not bool(GameState.get_flag(settings.feature_flag, false)):
+		return false
+	if active_call == null and not MissionManager.has_active_mission():
+		return false
+	return get_player_district() >= 0 and not _free_units(get_player_position()).is_empty()
+
+
+## Every open call: offered, the player's, waiting and the units'.
+func get_open_calls() -> Array[DispatchCall]:
+	var out: Array[DispatchCall] = []
+	if offered_call != null:
+		out.append(offered_call)
+	if active_call != null:
+		out.append(active_call)
+	out.append_array(waiting_calls)
+	for id: Variant in unit_jobs.keys():
+		out.append((unit_jobs[id] as UnitJob).dispatch_call)
+	return out
+
+
+func count_open_calls() -> int:
+	return get_open_calls().size()
+
+
+func find_call(call_id: int) -> DispatchCall:
+	for dispatch_call: DispatchCall in get_open_calls():
+		if dispatch_call.id == call_id:
+			return dispatch_call
+	return null
+
+
+## Puts a call straight to the units ("all units, who is free?"). An urgent call pushes the least urgent waiting one out
+## when three are open. False when there is no room.
+func queue_for_units(dispatch_call: DispatchCall) -> bool:
+	if count_open_calls() >= settings.max_open_calls:
+		var least: DispatchCall = null
+		for waiting: DispatchCall in waiting_calls:
+			if least == null or waiting.get_priority() > least.get_priority():
+				least = waiting
+		if least == null or dispatch_call.get_priority() >= least.get_priority():
+			return false
+		_drop_waiting(least, DispatchCall.OUTCOME_CANCELLED)
+	dispatch_call.day = TimeWeather.day
+	dispatch_call.minute = TimeWeather.get_minute_of_day()
+	_wait_for_unit(dispatch_call, settings.auto_send_s * 0.3)
+	RadioSystem.say(SPEAKER_DISPATCH, "OFF_CALL_ALL_UNITS", RadioSystem.PRIORITY_CHATTER,
+			{"type": tr(dispatch_call.get_name_key()), "place": get_place_text(dispatch_call)})
+	return true
+
+
+func _wait_for_unit(dispatch_call: DispatchCall, send_after_s: float) -> void:
+	dispatch_call.state = DispatchCall.STATE_WAITING
+	dispatch_call.auto_send_s = send_after_s
+	dispatch_call.wait_left_s = dispatch_call.time_limit_s
+	waiting_calls.append(dispatch_call)
+	_map_add_call(dispatch_call)
+	call_waiting.emit(dispatch_call)
+	calls_changed.emit()
+
+
+## Free units that can take [param dispatch_call] (or any call), nearest first.
+func _free_units(at: Vector3, dispatch_call: DispatchCall = null) -> Array[PoliceUnit]:
+	var out: Array[PoliceUnit] = []
+	if office == null:
+		return out
+	var by_boat: bool = dispatch_call != null and dispatch_call.type != null and dispatch_call.type.place_mode == DispatchGenerator.PLACE_WATER
+	for unit: PoliceUnit in office.force.get_free_units(at):
+		if unit.kind in [OfficerConfig.KIND_AIR, OfficerConfig.KIND_DRONE, OfficerConfig.KIND_SPECIAL]:
+			continue
+		if by_boat != (unit.kind == OfficerConfig.KIND_SEA):
+			continue
+		out.append(unit)
+	return out
+
+
+func _update_waiting(delta: float) -> void:
+	for dispatch_call: DispatchCall in waiting_calls.duplicate():
+		dispatch_call.wait_left_s -= delta
+		dispatch_call.auto_send_s -= delta
+		if dispatch_call.auto_send_s <= 0.0:
+			dispatch_call.auto_send_s = 5.0
+			var free: Array[PoliceUnit] = _free_units(dispatch_call.position, dispatch_call)
+			if not free.is_empty():
+				assign_unit(dispatch_call, free[0])
+				continue
+		if dispatch_call.wait_left_s <= 0.0:
+			_drop_waiting(dispatch_call, DispatchCall.OUTCOME_EXPIRED)
+	_save_s -= delta
+	if _save_s <= 0.0:
+		_save_s = SAVE_TICK_S
+		store_open_calls()
+
+
+## A waiting call ends without anybody.
+func _drop_waiting(dispatch_call: DispatchCall, outcome: StringName) -> void:
+	waiting_calls.erase(dispatch_call)
+	dispatch_call.state = DispatchCall.STATE_CLOSED
+	dispatch_call.outcome = outcome
+	dispatch_call.result = {"xp": 0, "money": 0, "crime": 0.0, "clean": false}
+	if outcome == DispatchCall.OUTCOME_EXPIRED:
+		dispatch_call.result["crime"] = apply_ignored(dispatch_call)
+		RadioSystem.say(SPEAKER_DISPATCH, "OFF_CALL_NOBODY_CAME", RadioSystem.PRIORITY_NORMAL, {"type": tr(dispatch_call.get_name_key())})
+	_map_remove_call(dispatch_call)
+	_push_history(dispatch_call)
+	call_closed.emit(dispatch_call)
+	calls_changed.emit()
+
+
+## What an ignored call costs (the table's last column): crime, trust, an accident that follows, a hurt officer. Nothing on
+## the easy level. Returns the crime change.
+func apply_ignored(dispatch_call: DispatchCall) -> float:
+	if dispatch_call.type == null or GameState.difficulty <= 0:
+		return 0.0
+	var ignored: Dictionary = dispatch_call.type.ignored
+	var crime_change: float = 0.0
+	if ignored.has(&"crime"):
+		crime_change = CrimeSystem.change_crime(dispatch_call.district, float(ignored[&"crime"]))
+	if ignored.has(&"trust"):
+		CrimeSystem.change_trust(dispatch_call.district, float(ignored[&"trust"]))
+	if ignored.has(&"spawn") and generator.rng.randf() < settings.follow_up_chance:
+		_follow_ups.append({"type": StringName(str(ignored[&"spawn"])), "position": dispatch_call.position, "left_s": settings.follow_up_delay_s})
+	if ignored.has(&"wound") and office != null:
+		for unit: PoliceUnit in office.force.get_free_units(dispatch_call.position):
+			var crew: Array[Officer] = office.force.get_crew(unit)
+			if not crew.is_empty():
+				office.force.wound_officer(crew[0], &"light")
+				break
+	return crime_change
+
+
+## The accident after the reckless driver nobody stopped.
+func _update_follow_ups(delta: float) -> void:
+	for row: Dictionary in _follow_ups.duplicate():
+		row["left_s"] = float(row["left_s"]) - delta
+		if float(row["left_s"]) > 0.0 or active_call != null or offered_call != null or RadioSystem.has_active_request() \
+				or MissionManager.has_active_mission():
+			continue
+		_follow_ups.erase(row)
+		var call_type: DispatchCallType = generator.get_type(row["type"] as StringName)
+		if call_type == null:
+			continue
+		var place: Dictionary = generator.pick_place(call_type, row["position"] as Vector3)
+		offer_call(generator.make_call(call_type, place, RankSystem.rank, maxi(get_player_district(), 0)))
+
+
+# --- Units take calls ----------------------------------------------------------------------------------------------
+
+## Called by OfficerWorld: units can answer calls from now on.
+func link_officers(officer_world: OfficerWorld) -> void:
+	office = officer_world
+	office.sim.calls = self
+	_block_types()
+	restore_open_calls()
+
+
+## A unit's chase needs units.
+func _block_types() -> void:
+	generator.blocked_types.clear()
+	if office == null:
+		generator.blocked_types.append(&"unit_needs_help")
+
+
+func get_traffic() -> TrafficManager:
+	var life: Object = world.get(&"life") as Object if world != null else null
+	return life.get(&"traffic") as TrafficManager if life != null else null
+
+
+## Gives [param dispatch_call] (offered, waiting, or the player's before he is there) to [param unit]: it drives there and
+## solves it, near the player with real people. The station gets half of the money, the officers the XP.
+func assign_unit(dispatch_call: DispatchCall, unit: PoliceUnit) -> bool:
+	if office == null or dispatch_call == null or unit == null or unit_jobs.has(dispatch_call.id):
+		return false
+	if dispatch_call == active_call:
+		if dispatch_call.state != DispatchCall.STATE_EN_ROUTE:
+			return false
+		_leave_active()
+	elif dispatch_call == offered_call:
+		offered_call = null
+		if dispatch_call.request_id >= 0:
+			_stale_requests.append(dispatch_call.request_id)
+			RadioSystem.withdraw_request(dispatch_call.request_id)
+	waiting_calls.erase(dispatch_call)
+	var job: UnitJob = UnitJob.new()
+	job.dispatch_call = dispatch_call
+	job.unit_id = unit.id
+	unit_jobs[dispatch_call.id] = job
+	dispatch_call.state = DispatchCall.STATE_UNIT
+	dispatch_call.unit_id = unit.id
+	dispatch_call.elapsed_s = 0.0
+	var task: UnitTask = UnitTask.make(UnitTask.CALL, dispatch_call.position, dispatch_call.get_priority() <= 2)
+	task.call_id = dispatch_call.id
+	office.sim.order(unit, task)
+	office.sim.say(unit, "OFF_CALL_TAKEN", {"time": OfficerWords.minutes(office.sim.get_eta(unit, dispatch_call.position, task.siren))})
+	_map_add_call(dispatch_call)
+	call_given_to_unit.emit(dispatch_call, unit.id)
+	calls_changed.emit()
+	return true
+
+
+## The call the radio's "take the call" means: the offered one, the player's own (before he is there), or the most
+## urgent waiting one. Null when no call is open.
+func get_call_to_give() -> DispatchCall:
+	if offered_call != null:
+		return offered_call
+	if active_call != null and active_call.state == DispatchCall.STATE_EN_ROUTE:
+		return active_call
+	var best: DispatchCall = null
+	for dispatch_call: DispatchCall in waiting_calls:
+		if best == null or dispatch_call.get_priority() < best.get_priority():
+			best = dispatch_call
+	return best
+
+
+## The nearest free unit takes [param dispatch_call] ("who takes it?"). False when nobody is free.
+func give_to_nearest(dispatch_call: DispatchCall) -> bool:
+	if dispatch_call == null:
+		return false
+	var free: Array[PoliceUnit] = _free_units(dispatch_call.position, dispatch_call)
+	return not free.is_empty() and assign_unit(dispatch_call, free[0])
+
+
+## The wheel offers "take the call" only while there is one to give (GameState flag, commands.json "requires_flag").
+func _update_give_flag() -> void:
+	var open: bool = office != null and get_call_to_give() != null
+	if bool(GameState.get_flag(GIVE_FLAG, false)) != open:
+		GameState.set_flag(GIVE_FLAG, open)
+
+
+## The player takes a waiting call after all (tablet, calls tab).
+func take_waiting(dispatch_call: DispatchCall) -> bool:
+	if active_call != null or not waiting_calls.has(dispatch_call) or MissionManager.has_active_mission():
+		return false
+	waiting_calls.erase(dispatch_call)
+	offered_call = dispatch_call
+	return accept_offered()
+
+
+## The player's call goes to somebody else: his markers and what was made for it disappear.
+func _leave_active() -> void:
+	var dispatch_call: DispatchCall = active_call
+	active_call = null
+	_clear_stage()
+	if marker != null:
+		marker.hide_marker()
+	_set_waypoint(dispatch_call.position, false)
+
+
+func _clear_stage() -> void:
+	for suspect: Node3D in _suspects:
+		if is_instance_valid(suspect) and not (scene != null and scene.is_ancestor_of(suspect)):
+			_leftovers.append(suspect)
+	_suspects.clear()
+	_suspect_info.clear()
+	if scene != null:
+		_old_scenes.append({"scene": scene, "age_s": 0.0})
+		scene = null
+
+
+## UnitSim: the unit reached the place of its call.
+func unit_on_scene(call_id: int, unit: PoliceUnit, agent: UnitAgent) -> void:
+	var job: UnitJob = unit_jobs.get(call_id) as UnitJob
+	if job == null:
+		office.sim.finish(unit, false)
 		return
-	var dispatch_call: DispatchCall = generate_call()
-	if dispatch_call == null or not offer_call(dispatch_call):
-		next_call_s = settings.retry_s
+	if not job.arrived:
+		job.arrived = true
+		job.dispatch_call.response_s = job.dispatch_call.elapsed_s
+	if agent != null and not job.staged:
+		_stage_unit_job(job)
+
+
+## UnitSim: the unit works on its call ([param agent] is null while it is only data).
+func step_unit_call(call_id: int, unit: PoliceUnit, agent: UnitAgent, delta: float) -> void:
+	var job: UnitJob = unit_jobs.get(call_id) as UnitJob
+	if job == null:
+		office.sim.finish(unit, false)
+		return
+	job.work_s += delta
+	var call_type: DispatchCallType = job.dispatch_call.type
+	if agent == null:
+		if job.staged:
+			_unstage_unit_job(job)
+		var skill: int = office.force.get_unit_skill(unit, call_type.unit_skill)
+		if job.work_s < call_type.unit_work_s * (1.35 - 0.07 * float(skill)):
+			return
+		var ok: bool = office.sim.rng.randf() < office.sim.work.get_chance(unit, call_type.unit_skill, call_type.unit_difficulty)
+		_maybe_wound(job, unit)
+		_finish_unit_job(job, unit, null, ok, (maxi(job.dispatch_call.suspects_count, 1) if call_type.is_crime and not call_type.kid_call else 0) if ok else 0)
+		return
+	if not job.staged:
+		_stage_unit_job(job)
+	var how: StringName = &"busy"
+	if job.scene != null:
+		how = job.scene.unit_step(agent, delta)
+	elif call_type.kid_call:
+		how = _unit_talks_to_boy(job, agent)
+	elif job.suspects.is_empty():
+		how = &"done" if job.work_s > 12.0 else &"busy"
+	else:
+		how = agent.arrest(job.suspects)
+	if how == &"busy" and job.work_s < UNIT_CALL_LIMIT_S:
+		return
+	var arrested: int = 0
+	for node: Node3D in job.suspects:
+		if is_instance_valid(node) and node is Suspect and (node as Suspect).arrestable.is_arrested():
+			arrested += 1
+	_finish_unit_job(job, unit, agent, how == &"done", arrested)
+
+
+## An officer walks to the boy, talks, and brings him back to the club: never a hand on him.
+func _unit_talks_to_boy(job: UnitJob, agent: UnitAgent) -> StringName:
+	var fit: Array[UnitOfficer] = agent.get_fit()
+	if fit.is_empty() or job.suspects.is_empty() or not is_instance_valid(job.suspects[0]):
+		return &"done"
+	var boy: Node3D = job.suspects[0]
+	if fit[0].global_position.distance_to(boy.global_position) > 3.4:
+		if job.work_s < 40.0:
+			fit[0].stand_at(boy.global_position)
+			return &"busy"
+	if boy is KidBrain:
+		(boy as KidBrain).talk()
+	return &"done"
+
+
+func _stage_unit_job(job: UnitJob) -> void:
+	job.staged = true
+	var dispatch_call: DispatchCall = job.dispatch_call
+	job.scene = CallScenes.make(dispatch_call.type.scene)
+	if job.scene != null:
+		job.scene.setup(self, dispatch_call, true)
+		_scene_parent().add_child(job.scene)
+		job.scene.build()
+		job.scene.begin()
+		job.suspects = job.scene.suspects
+		return
+	for i: int in dispatch_call.suspects_count:
+		var at: Vector3 = dispatch_call.position + Vector3(cos(dispatch_call.yaw), 0.0, -sin(dispatch_call.yaw)) * settings.suspect_spread_m * float(i)
+		var suspect: Node3D = _spawn_kid(dispatch_call, at, dispatch_call.id * 97 + i + 1) if dispatch_call.type.kid_call else _make_suspect(dispatch_call, i, at, dispatch_call.armed and i == 0, {})
+		if suspect != null:
+			job.suspects.append(suspect)
+
+
+## The unit is data again (the player went away): its people of the scene go too.
+func _unstage_unit_job(job: UnitJob) -> void:
+	job.staged = false
+	for node: Node3D in job.suspects:
+		if is_instance_valid(node):
+			node.queue_free()
+	job.suspects = []
+	if job.scene != null:
+		job.scene.queue_free()
+		job.scene = null
+
+
+## An armed or violent call may cost an officer some days, more often a weak or careless one.
+func _maybe_wound(job: UnitJob, unit: PoliceUnit) -> void:
+	var danger: float = 0.5 if job.dispatch_call.armed else (0.15 if job.dispatch_call.type.is_crime else 0.0)
+	for officer: Officer in office.force.get_crew(unit):
+		var chance: float = UnitOutcomes.wound_chance(danger, officer.get_skill(OfficerConfig.FITNESS), officer.get_skill(OfficerConfig.DISCIPLINE))
+		if office.sim.rng.randf() < chance:
+			office.sim.say(unit, "OFF_SAY_WOUND_AMBULANCE", {"officer": officer.get_last_name(), "place": get_place_text(job.dispatch_call)}, RadioSystem.PRIORITY_URGENT)
+			office.force.wound_officer(officer, UnitOutcomes.wound_level(office.sim.cfg, office.sim.rng.randf()))
+			return
+
+
+## Pays and closes a unit's call, and sends the unit on (to the station with the arrested).
+func _finish_unit_job(job: UnitJob, unit: PoliceUnit, agent: UnitAgent, ok: bool, arrested: int) -> void:
+	var dispatch_call: DispatchCall = job.dispatch_call
+	unit_jobs.erase(dispatch_call.id)
+	dispatch_call.state = DispatchCall.STATE_CLOSED
+	dispatch_call.outcome = DispatchCall.OUTCOME_RESOLVED if ok else DispatchCall.OUTCOME_ESCAPED
+	dispatch_call.arrested_count = arrested
+	var money: int = 0
+	var crime_change: float = 0.0
+	if ok:
+		money = EconomySystem.award_fixed_station_income(roundi(float(dispatch_call.money) * settings.unit_money_share), DispatchRewards.MONEY_SOURCE)
+		if dispatch_call.type.is_crime:
+			crime_change = CrimeSystem.apply_call_progress(dispatch_call.district, dispatch_call.get_type_id(), true)
+	CrimeSystem.record_activity(dispatch_call.district)
+	dispatch_call.result = {"xp": 0, "money": money, "crime": crime_change, "clean": ok and arrested > 0, "unit": String(unit.id)}
+	office.force.record_call(unit, dispatch_call.xp if ok else 0, ok, dispatch_call.get_name_key(), get_place_text(dispatch_call))
+	if arrested > 0:
+		office.force.record_arrest(unit, arrested, true, get_place_text(dispatch_call))
+	_map_remove_call(dispatch_call)
+	_push_history(dispatch_call)
+	var next: UnitTask = null
+	if arrested > 0 and unit.get_free_seats() > 0:
+		next = UnitTask.make(UnitTask.TRANSPORT, dispatch_call.position)
+		next.data["at_once"] = true
+		if agent == null:
+			unit.prisoners += mini(arrested, unit.get_free_seats())
+			next.data["loaded"] = true
+			next.position = OfficerForce.get_station_position()
+		else:
+			next.data["suspects"] = job.suspects.duplicate()
+		office.sim.say(unit, "OFF_CUFFED_TRANSPORT")
+	else:
+		office.sim.say(unit, "OFF_CALL_DONE" if ok else "OFF_CALL_NOT_DONE", {"type": tr(dispatch_call.get_name_key())})
+	if job.scene != null:
+		_old_scenes.append({"scene": job.scene, "age_s": 0.0})
+	for node: Node3D in job.suspects:
+		if is_instance_valid(node) and next == null:
+			_leftovers.append(node)
+	call_closed.emit(dispatch_call)
+	calls_changed.emit()
+	office.sim.finish(unit, ok, next)
+
+
+## UnitSim: the unit was ordered away from its call: the call waits for somebody else.
+func unit_left_call(call_id: int, _unit: PoliceUnit) -> void:
+	var job: UnitJob = unit_jobs.get(call_id) as UnitJob
+	if job == null:
+		return
+	unit_jobs.erase(call_id)
+	if job.staged:
+		_unstage_unit_job(job)
+	job.dispatch_call.unit_id = &""
+	_wait_for_unit(job.dispatch_call, settings.auto_send_s)
+
+
+# --- Scenes --------------------------------------------------------------------------------------------------------------
+
+func _scene_parent() -> Node:
+	var parent: Node = world.get("world_root") as Node if world != null else null
+	return parent if parent != null else self
+
+
+## Scenes that are over go when the player does not see them any more (or after a minute and a half).
+func _update_old_scenes(delta: float) -> void:
+	for row: Dictionary in _old_scenes.duplicate():
+		var old: CallScene = row["scene"] as CallScene
+		if old == null or not is_instance_valid(old):
+			_old_scenes.erase(row)
+			continue
+		row["age_s"] = float(row["age_s"]) + delta
+		var far: bool = distance_to_player(old.origin()) > settings.despawn_radius_m
+		if (far and float(row["age_s"]) > 4.0) or float(row["age_s"]) > OLD_SCENE_S:
+			_old_scenes.erase(row)
+			old.queue_free()
+
+
+## A suspect of a scene (CallScene.add_suspect): counted for the player's call, or left to the unit.
+func spawn_scene_suspect(dispatch_call: DispatchCall, index: int, at: Vector3, armed: bool, more: Dictionary, for_unit: bool) -> Node3D:
+	var suspect: Node3D = _make_suspect(dispatch_call, index, at, armed, more)
+	if suspect == null:
+		return null
+	if not for_unit:
+		_track_suspect(dispatch_call, suspect, armed)
+		dispatch_call.suspects_count = _suspects.size()
+		calls_changed.emit()
+	return suspect
+
+
+## A car a suspect can drive off with (group "suspect_vehicles"), under [param parent], facing [param yaw].
+func make_suspect_car(parent: Node, car_name: String, at: Vector3, yaw: float, paint: Color, kind: StringName = UnitVehicleModel.UNMARKED) -> UnitVehicle:
+	var car: UnitVehicle = UnitVehicle.create(kind, false)
+	car.name = car_name
+	car.model.plain_paint = paint
+	car.add_to_group(Suspect.SUSPECT_VEHICLES_GROUP)
+	parent.add_child(car)
+	car.place(Transform3D(Basis(Vector3.UP, yaw), at))
+	var traffic: TrafficManager = get_traffic()
+	if traffic != null:
+		traffic.emergency_vehicles.append(car)
+	return car
+
+
+## The traffic light of the crossing nearest to [param at] (null when there is none within 25 m).
+func find_light(at: Vector3) -> TrafficLight:
+	var life: Object = world.get(&"life") as Object if world != null else null
+	var best: TrafficLight = null
+	var best_distance: float = 25.0
+	for light: TrafficLight in (life.get(&"lights") as Array[TrafficLight] if life != null else [] as Array[TrafficLight]):
+		var distance: float = Vector2(light.global_position.x - at.x, light.global_position.z - at.z).length()
+		if distance < best_distance:
+			best_distance = distance
+			best = light
+	return best
+
+
+## A place on a pavement [param min_m]..[param max_m] from [param from] (in front of a building), for people to walk to.
+func find_walk_point(from: Vector3, min_m: float, max_m: float, rng: RandomNumberGenerator) -> Vector3:
+	var none: Array[StringName] = []
+	var lots: Array[Dictionary] = generator.find_lots(none, from, min_m, max_m)
+	if lots.is_empty():
+		return from + Vector3(cos(rng.randf() * TAU), 0.0, sin(rng.randf() * TAU)) * min_m * 0.6
+	return generator.lot_front(lots[rng.randi_range(0, lots.size() - 1)])["position"] as Vector3
+
+
+## Road points for a getaway from [param from] in driving direction [param yaw], about [param length_m] long.
+func make_escape_route(from: Vector3, yaw: float, length_m: float = 420.0) -> Array[Vector3]:
+	var points: Array[Vector3] = []
+	var forward: Vector3 = Vector3(sin(yaw), 0.0, cos(yaw))
+	if office == null or office.sim.routes.graph == null:
+		points.append(from + forward * length_m * 0.5)
+		return points
+	var at: Vector3 = from + forward * 6.0
+	var total: float = 0.0
+	for leg: int in 6:
+		var goal: Vector3 = office.sim.routes.random_point(generator.rng, at, 90.0, 260.0)
+		var route: UnitRoute = office.sim.routes.find_route(at, goal, forward)
+		var offset: float = 14.0
+		while offset < route.length:
+			points.append(route.sample(offset))
+			offset += 14.0
+		total += route.length
+		if route.points.size() >= 2:
+			forward = route.direction(route.length)
+		at = route.get_end()
+		if total > length_m:
+			break
+	return points
+
+
+func _make_suspect(dispatch_call: DispatchCall, index: int, at: Vector3, armed: bool, more: Dictionary) -> Node3D:
+	if world == null or not world.has_method(&"spawn_suspect"):
+		return null
+	var config: Dictionary = _suspect_config(dispatch_call, index, at, armed)
+	config.merge(more, true)
+	return world.call(&"spawn_suspect", config) as Node3D
+
+
+# --- Saving the open calls -------------------------------------------------------------------------------------------------
+
+## Keeps the open calls in a GameState flag, so a save has them (JSON-safe).
+func store_open_calls() -> void:
+	var rows: Array = []
+	for dispatch_call: DispatchCall in get_open_calls():
+		if dispatch_call.source != DispatchCall.SOURCE_TUTORIAL and dispatch_call.state != DispatchCall.STATE_CLOSED:
+			rows.append(dispatch_call.get_save_state())
+	if rows.is_empty() and not GameState.flags.has(OPEN_CALLS_FLAG):
+		return
+	GameState.set_flag(OPEN_CALLS_FLAG, rows)
+
+
+## After loading: the player's call goes on, units go back to theirs, the rest waits.
+func restore_open_calls() -> int:
+	var rows: Variant = GameState.get_flag(OPEN_CALLS_FLAG, [])
+	if not (rows is Array) or (rows as Array).is_empty() or not get_open_calls().is_empty():
+		return 0
+	var count: int = 0
+	for row: Variant in rows as Array:
+		var dispatch_call: DispatchCall = DispatchCall.from_save_state(row as Dictionary, generator)
+		if dispatch_call == null:
+			continue
+		generator.keep_id_above(dispatch_call.id)
+		count += 1
+		var state: StringName = dispatch_call.state
+		if state in [DispatchCall.STATE_EN_ROUTE, DispatchCall.STATE_ON_SCENE] and active_call == null and dispatch_call.unit_id == &"":
+			var left: float = maxf(dispatch_call.time_left_s, 60.0)
+			offered_call = dispatch_call
+			_map_add_call(dispatch_call)
+			accept_offered()
+			dispatch_call.time_left_s = left
+			continue
+		var unit: PoliceUnit = office.force.get_unit(dispatch_call.unit_id) if office != null and dispatch_call.unit_id != &"" else null
+		if unit != null and office.force.has_crew(unit) and assign_unit(dispatch_call, unit):
+			continue
+		dispatch_call.unit_id = &""
+		var wait: float = dispatch_call.wait_left_s
+		_wait_for_unit(dispatch_call, 4.0)
+		if wait > 0.0:
+			dispatch_call.wait_left_s = wait
+	return count
 
 
 func _schedule_next_call() -> void:
@@ -342,6 +950,7 @@ func accept_offered() -> bool:
 		return false
 	offered_call = null
 	active_call = dispatch_call
+	dispatch_call.by_player = true
 	dispatch_call.state = DispatchCall.STATE_EN_ROUTE
 	dispatch_call.elapsed_s = 0.0
 	dispatch_call.time_left_s = dispatch_call.time_limit_s
@@ -359,24 +968,25 @@ func accept_offered() -> bool:
 	return true
 
 
-## The player said no (or did not answer): no penalty in free patrol (partF). Returns false when no
-## call is offered.
+## The player said no (or did not answer): no penalty in free patrol (partF); the call waits for a unit. Returns false
+## when no call is offered.
 func decline_offered(result: StringName = RadioSystem.RESULT_DECLINED) -> bool:
 	var dispatch_call: DispatchCall = offered_call
 	if dispatch_call == null:
 		return false
 	offered_call = null
-	dispatch_call.state = DispatchCall.STATE_CLOSED
-	dispatch_call.outcome = DispatchCall.OUTCOME_DECLINED
-	dispatch_call.result = {"declined_by": result}
-	_map_remove_call(dispatch_call)
 	if dispatch_call.source != DispatchCall.SOURCE_CAMERA:
 		RadioSystem.say(SPEAKER_DISPATCH, "DISPATCH_DECLINE_ACK", RadioSystem.PRIORITY_NORMAL)
-	_push_history(dispatch_call)
 	if dispatch_call.source == DispatchCall.SOURCE_TUTORIAL:
+		dispatch_call.state = DispatchCall.STATE_CLOSED
+		dispatch_call.outcome = DispatchCall.OUTCOME_DECLINED
+		dispatch_call.result = {"declined_by": result}
+		_map_remove_call(dispatch_call)
+		_push_history(dispatch_call)
 		_tutorial_retry_s = settings.tutorial_retry_s
 	else:
-		_schedule_next_call()
+		# No penalty for the "no" itself: the call waits, a free unit goes in 20 seconds (partC).
+		_wait_for_unit(dispatch_call, settings.auto_send_s)
 	call_declined.emit(dispatch_call)
 	calls_changed.emit()
 	return true
@@ -524,15 +1134,28 @@ func _update_active(delta: float) -> void:
 	match dispatch_call.state:
 		DispatchCall.STATE_EN_ROUTE:
 			dispatch_call.time_left_s -= delta
-			if _suspects.is_empty() and dispatch_call.suspects_count > 0 and distance <= settings.spawn_radius_m:
-				_spawn_suspects(dispatch_call)
+			if distance <= settings.spawn_radius_m:
+				if scene == null and dispatch_call.type != null and dispatch_call.type.scene != &"":
+					_build_scene(dispatch_call)
+				if scene == null and _suspects.is_empty() and dispatch_call.suspects_count > 0:
+					_spawn_suspects(dispatch_call)
 			if distance <= settings.arrive_radius_m:
 				_arrive(dispatch_call)
 			elif dispatch_call.time_left_s <= 0.0:
 				close_call(DispatchCall.OUTCOME_EXPIRED)
 		DispatchCall.STATE_ON_SCENE:
+			if scene != null and not scene.is_done():
+				scene.step(delta)
+				_update_suspects(dispatch_call, delta)
+				if not scene.is_done():
+					if distance > settings.leave_radius_m:
+						scene.finish(false)
+						_settle(dispatch_call)
+					return
 			_update_suspects(dispatch_call, delta)
-			if dispatch_call.is_settled():
+			if scene != null and not scene.ok and dispatch_call.arrested_count == 0:
+				close_call(DispatchCall.OUTCOME_FAILED if dispatch_call.suspects_count == 0 else DispatchCall.OUTCOME_ESCAPED)
+			elif dispatch_call.is_settled():
 				_settle(dispatch_call)
 			elif distance > settings.leave_radius_m:
 				for instance_id: Variant in _suspect_info.keys():
@@ -542,10 +1165,24 @@ func _update_active(delta: float) -> void:
 			_update_transport(dispatch_call, delta, distance)
 
 
+## Builds the call's scene near the place (people, cars, things).
+func _build_scene(dispatch_call: DispatchCall) -> void:
+	scene = CallScenes.make(dispatch_call.type.scene)
+	if scene == null:
+		return
+	scene.setup(self, dispatch_call, false)
+	_scene_parent().add_child(scene)
+	scene.build()
+
+
 func _arrive(dispatch_call: DispatchCall) -> void:
 	dispatch_call.state = DispatchCall.STATE_ON_SCENE
 	dispatch_call.response_s = dispatch_call.elapsed_s
-	if dispatch_call.suspects_count > 0 and _suspects.is_empty():
+	if scene == null and dispatch_call.type != null and dispatch_call.type.scene != &"":
+		_build_scene(dispatch_call)
+	if scene != null:
+		scene.begin()
+	elif dispatch_call.suspects_count > 0 and _suspects.is_empty():
 		_spawn_suspects(dispatch_call)
 	if dispatch_call.type != null and dispatch_call.type.flee_on_arrival:
 		_run_on_arrival()
@@ -556,7 +1193,7 @@ func _arrive(dispatch_call: DispatchCall) -> void:
 	_set_waypoint(dispatch_call.position, false)
 	call_on_scene.emit(dispatch_call)
 	calls_changed.emit()
-	if dispatch_call.is_settled():
+	if dispatch_call.is_settled() and scene == null:
 		_settle(dispatch_call)
 
 
@@ -588,8 +1225,8 @@ func _spawn_suspects(dispatch_call: DispatchCall) -> void:
 			# the AI area's gang kid (KidBrain), never from spawn_suspect (which makes grown-ups).
 			suspect = _spawn_kid(dispatch_call, at, dispatch_call.id * 97 + i + 1)
 			armed = false
-		elif world != null and world.has_method(&"spawn_suspect"):
-			suspect = world.call(&"spawn_suspect", _suspect_config(dispatch_call, i, at, armed)) as Node3D
+		else:
+			suspect = _make_suspect(dispatch_call, i, at, armed, {})
 		if suspect == null:
 			continue
 		_track_suspect(dispatch_call, suspect, armed)
@@ -915,25 +1552,18 @@ func close_call(outcome: StringName) -> Dictionary:
 			dispatch_call.result = apply_rewards(dispatch_call)
 			if outcome == DispatchCall.OUTCOME_ESCAPED:
 				dispatch_call.result["crime"] = float(dispatch_call.result.get("crime", 0.0)) + CrimeSystem.apply_event(dispatch_call.district, &"crime_succeeded")
-		DispatchCall.OUTCOME_EXPIRED:
-			var crime_change: float = CrimeSystem.apply_event(dispatch_call.district, &"call_unanswered")
-			CrimeSystem.apply_trust_event(dispatch_call.district, &"call_unanswered")
-			dispatch_call.result = {"xp": 0, "money": 0, "crime": crime_change, "clean": false}
+		DispatchCall.OUTCOME_EXPIRED, DispatchCall.OUTCOME_FAILED:
+			dispatch_call.result = {"xp": 0, "money": 0, "crime": apply_ignored(dispatch_call), "clean": false}
 		_:
 			dispatch_call.result = {"xp": 0, "money": 0, "crime": 0.0, "clean": false}
 	_say_result(dispatch_call)
 	active_call = null
-	for suspect: Node3D in _suspects:
-		if is_instance_valid(suspect):
-			_leftovers.append(suspect)
-	_suspects.clear()
-	_suspect_info.clear()
+	_clear_stage()
 	if marker != null:
 		marker.hide_marker()
 	_set_waypoint(dispatch_call.position, false)
 	_map_remove_call(dispatch_call)
 	_push_history(dispatch_call)
-	_schedule_next_call()
 	call_closed.emit(dispatch_call)
 	calls_changed.emit()
 	return dispatch_call.result
@@ -973,11 +1603,13 @@ func _say_result(dispatch_call: DispatchCall) -> void:
 			key = "DISPATCH_RESULT_EXPIRED"
 		DispatchCall.OUTCOME_ESCAPED:
 			key = "DISPATCH_RESULT_ESCAPED"
+		DispatchCall.OUTCOME_FAILED:
+			key = "OFF_CALL_FAILED"
 		DispatchCall.OUTCOME_RESOLVED:
 			if dispatch_call.talked_count > 0 and dispatch_call.arrested_count == 0:
 				key = "DISPATCH_RESULT_KID"
 			elif dispatch_call.suspects_count == 0:
-				key = "DISPATCH_RESULT_NO_SUSPECTS"
+				key = "DISPATCH_RESULT_NO_SUSPECTS" if dispatch_call.type == null or dispatch_call.type.scene == &"" else "OFF_CALL_HELPED"
 			elif bool(dispatch_call.result.get("clean", false)):
 				key = "DISPATCH_RESULT_CLEAN"
 			elif dispatch_call.escaped_count > 0:
@@ -1007,6 +1639,7 @@ func cancel_all() -> void:
 		offered_call = null
 	if active_call != null:
 		close_call(DispatchCall.OUTCOME_CANCELLED)
+	_follow_ups.clear()
 	_camera_waits.clear()
 	calls_changed.emit()
 

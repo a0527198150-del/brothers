@@ -52,6 +52,7 @@ var candidates: Array[Officer] = []
 var units: Array[PoliceUnit] = []
 ## Officers lent by the district HQ for one operation (SquadController): never on the roster, the payroll or in a save.
 var loaned: Array[Officer] = []
+var _next_loaned_id: int = -100
 ## Free officers already taken (picked or sent).
 var free_taken: int = 0
 var free_waiting_since: int = -1
@@ -645,7 +646,8 @@ func add_loaned_unit(kind: StringName, size: int, level: int = 6) -> PoliceUnit:
 	unit.position = get_station_position()
 	for i: int in size:
 		var officer: Officer = _make_candidate(rng, TimeWeather.day, 0)
-		officer.id = -100 - loaned.size()
+		_next_loaned_id -= 1
+		officer.id = _next_loaned_id
 		officer.status = Officer.STATUS_READY
 		officer.unit_id = unit.id
 		officer.mood = 75
@@ -656,6 +658,15 @@ func add_loaned_unit(kind: StringName, size: int, level: int = 6) -> PoliceUnit:
 	units.append(unit)
 	units_changed.emit()
 	return unit
+
+
+## One lent unit drove home: it is gone from the roster.
+func remove_loaned(unit: PoliceUnit) -> void:
+	if unit == null or not unit.loaned:
+		return
+	units.erase(unit)
+	loaned = loaned.filter(func(o: Officer) -> bool: return not unit.officer_ids.has(o.id))
+	units_changed.emit()
 
 
 ## Sends every lent unit back to the HQ.

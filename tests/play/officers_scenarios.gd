@@ -5,7 +5,15 @@ extends Node
 ## same path as the Q key) and waits for the result in simulated time. Exit code 0 = all passed.
 
 const WORLD_SCENE: String = "res://world/game/game_world.tscn"
-const FPS: float = 30.0
+## Physics frames per simulated second (project setting; --fixed-fps 30 = two of them in every drawn frame).
+const FPS: float = 60.0
+## The 24 call types of partC (and the boy with the spray can): scenarios "call_<id>", played by the bot below.
+const CALL_TYPES: Array[String] = ["shoplifting", "pickpocket", "burglary", "villa_burglary", "car_theft", "bag_snatch", "street_fight",
+	"shots_heard", "alarm", "accident", "reckless_driver", "illegal_race", "unit_needs_help", "fire", "lost_child", "elderly_help",
+	"elder_scam", "graffiti", "graffiti_kid", "night_noise", "suspicious_object", "broken_light", "suspicious_truck", "suspicious_boat",
+	"animal_on_road"]
+const NIGHT_CALLS: Array[String] = ["burglary", "villa_burglary", "shots_heard", "alarm", "illegal_race", "night_noise", "suspicious_truck",
+	"suspicious_boat"]
 
 var world: GameWorld = null
 var office: OfficerWorld = null
@@ -31,12 +39,18 @@ func _run() -> void:
 		var method_name: String = str(method["name"])
 		if method_name.begins_with("play_") and (filter.is_empty() or method_name.contains(filter)):
 			names.append(method_name)
+	for type_id: String in CALL_TYPES:
+		if filter.is_empty() or ("call_" + type_id).contains(filter):
+			names.append("call_" + type_id)
 	for method_name: String in names:
 		_name = method_name
 		var before: int = _fails.size()
 		var started: int = Time.get_ticks_msec()
 		await start_world()
-		await call(method_name)
+		if method_name.begins_with("call_"):
+			await _run_call(StringName(method_name.trim_prefix("call_")))
+		else:
+			await call(method_name)
 		await end_world()
 		print("%s %s (%.1f s)" % ["PASS" if _fails.size() == before else "FAIL", method_name, float(Time.get_ticks_msec() - started) / 1000.0])
 	print("== play_officers: %d scenarios, %d checks, %d failed ==" % [names.size(), _checks, _fails.size()])
@@ -221,3 +235,271 @@ func play_pursue_runner() -> void:
 	ok(RadioSystem.send_command(unit.id, &"pursue"), "pursue ordered")
 	ok(await wait_for(func() -> bool: return not is_instance_valid(man) or man.arrestable.is_arrested(), 150.0), "caught (mode %s, unit %s)" % [man.mode if is_instance_valid(man) else -1, unit.state])
 	ok(await wait_for(func() -> bool: return unit.arrests >= 1, 5.0), "counted for the unit")
+
+
+# --- the bot that plays a call with the real keys --------------------------------------------------------------------------
+
+var _jumps: int = 0
+var _side_tries: int = 0
+var _behind_s: float = 0.0
+## False = only follow (the reckless driver has to stop by himself).
+var blocks_road: bool = true
+
+
+## Offers a call of [param type_id], says Y, drives there and does what the scene asks until it is closed.
+func _run_call(type_id: StringName) -> void:
+	TimeWeather.set_hour(22.0 if NIGHT_CALLS.has(String(type_id)) else 13.0)
+	if type_id == &"suspicious_boat":
+		_add_test_quay()
+	var trust: float = CrimeSystem.get_trust(0)
+	var xp: int = RankSystem.xp
+	var funds: int = EconomySystem.station_funds
+	var dispatch_call: DispatchCall = calls.force_call(type_id)
+	if not ok(dispatch_call != null, "a call of the type is made"):
+		return
+	if type_id == &"unit_needs_help":
+		add_unit(dispatch_call.position + Vector3(260.0, 0.0, 0.0))
+	press(&"radio_yes")
+	ok(await wait_for(func() -> bool: return calls.active_call == dispatch_call, 2.0), "Y takes it")
+	# Drives there: the police car stands at the kerb 45 m away, he walks the rest.
+	var road_dir: Vector3 = Vector3(sin(dispatch_call.road_yaw), 0.0, cos(dispatch_call.road_yaw)) if dispatch_call.road_yaw != 0.0 or dispatch_call.type.place_mode != &"lot" else Vector3(cos(dispatch_call.yaw), 0.0, -sin(dispatch_call.yaw))
+	var side: Vector3 = dispatch_call.position - road_dir * 44.0
+	world.car.global_transform = Transform3D(Basis(Vector3.UP, atan2(road_dir.x, road_dir.z)), sim.routes.snap_to_road(side - road_dir * 8.0).origin + Vector3.UP * 0.4)
+	await player_at(side)
+	_jumps = 0
+	_behind_s = 0.0
+	blocks_road = type_id != &"reckless_driver"
+	for i: int in 15:
+		if dispatch_call.state == DispatchCall.STATE_EN_ROUTE and dispatch_call.outcome == &"":
+			await _walk(func() -> Vector3: return dispatch_call.position if dispatch_call.state == DispatchCall.STATE_EN_ROUTE else world.player.global_position, 4.0, true, 2.0)
+
+	var time_s: float = 0.0
+	while dispatch_call.outcome == &"" and time_s < 420.0:
+		var before: int = Engine.get_physics_frames()
+		if dispatch_call.state == DispatchCall.STATE_TRANSPORT:
+			# "Another unit takes him": he walks away.
+			_release_all()
+			await player_at(side - road_dir * 420.0)
+			await wait_frames(30)
+		else:
+			var scene: CallScene = calls.scene
+			var action: Dictionary = scene.get_bot_action() if scene != null and not scene.is_done() else _plain_action(dispatch_call)
+			if dispatch_call.state == DispatchCall.STATE_EN_ROUTE:
+				action = {"do": &"go", "at": dispatch_call.position}
+			if OS.get_cmdline_user_args().has("--verbose-bot"):
+				var goal: Variant = action.get("target", action.get("at"))
+				print("      %5.1f %s %s at %s d %.1f | player %s mode %d | %s" % [time_s, action["do"], (goal as Node).name if goal is Node and is_instance_valid(goal) else str(goal),
+						(goal as Node3D).global_position if goal is Node3D and is_instance_valid(goal) else Vector3.ZERO,
+						world.player.global_position.distance_to((goal as Node3D).global_position) if goal is Node3D and is_instance_valid(goal) else -1.0,
+						world.player.global_position, world.player.mode, dispatch_call.hint_key])
+			await _do(action)
+		time_s += float(Engine.get_physics_frames() - before) / FPS
+	_release_all()
+	ok(dispatch_call.outcome == DispatchCall.OUTCOME_RESOLVED, "solved (outcome '%s', state %s, hint '%s', arrested %d of %d, %.0f s)" % [dispatch_call.outcome,
+			dispatch_call.state, dispatch_call.hint_key, dispatch_call.arrested_count, dispatch_call.suspects_count, time_s])
+	ok(RankSystem.xp > xp and EconomySystem.station_funds > funds, "paid: %d XP, $%d" % [RankSystem.xp - xp, EconomySystem.station_funds - funds])
+	ok(_jumps <= 2, "walked by himself (%d rescues)" % _jumps)
+	print("      trust events ", dispatch_call.result.get("trust_events", []))
+	print("   %s: %.0f s, %d XP, $%d, trust %+.0f, crime %+.1f, arrested %d, rescues %d" % [type_id, time_s, RankSystem.xp - xp, EconomySystem.station_funds - funds,
+			CrimeSystem.get_trust(0) - trust, float(dispatch_call.result.get("crime", 0.0)), dispatch_call.arrested_count, _jumps])
+	if calls.scene != null:
+		ok(false, "the scene is cleared")
+
+
+## A call without a scene of its own: arrest who is there, or talk to the boy.
+func _plain_action(_call: DispatchCall) -> Dictionary:
+	for node: Node3D in calls.get_active_suspects():
+		if node is KidBrain:
+			var talk: Interactable = _find_interactable(node)
+			if talk != null and talk.global_position.distance_to(world.player.global_position) < 6.0:
+				return {"do": &"interact", "target": talk}
+			return {"do": &"walk", "at": node.global_position}
+		elif node is Suspect and (node as Suspect).is_at_large():
+			return {"do": &"arrest", "target": node}
+	return CallScene.BOT_WAIT
+
+
+func _find_interactable(node: Node) -> Interactable:
+	for child: Node in node.find_children("*", "Interactable", true, false):
+		if (child as Interactable).enabled:
+			return child as Interactable
+	return null
+
+
+func _add_test_quay() -> void:
+	var spot: Vector3 = calls.generator.lot_front(calls.layout.lots[3])["position"] as Vector3
+	calls.layout.locations.append({"id": &"loc_quay_test", "position": spot, "yaw": calls.generator.lot_front(calls.layout.lots[3])["yaw"]})
+
+
+func press(action: StringName) -> void:
+	var event: InputEventAction = InputEventAction.new()
+	event.action = action
+	event.pressed = true
+	Input.parse_input_event(event)
+	var up: InputEventAction = InputEventAction.new()
+	up.action = action
+	up.pressed = false
+	Input.parse_input_event.call_deferred(up)
+
+
+func _release_all() -> void:
+	for action: StringName in [&"move_forward", &"move_left", &"move_right", &"sprint", &"interact", &"takedown_cuff", &"shout"]:
+		Input.action_release(action)
+
+
+func _do(action: Dictionary) -> void:
+	var player: PlayerController = world.player as PlayerController
+	if action["do"] != &"drive_after" and world.driving:
+		world.car.freeze = false
+		if not world.exit_car():
+			await wait_frames(5)
+			return
+	match action["do"] as StringName:
+		&"interact":
+			var point: Interactable = action["target"] as Interactable
+			if not is_instance_valid(point):
+				await wait_frames(5)
+				return
+			if not await _walk(func() -> Vector3: return point.global_position if is_instance_valid(point) else player.global_position, point.range_m * 0.6, true, 4.0):
+				return
+			_release_all()
+			await wait_frames(3)
+			if not is_instance_valid(point) or not point.enabled:
+				return
+			player.set_facing_yaw(_yaw_to(point.global_position))
+			Input.action_press(&"interact")
+			await wait_frames(4)
+			if OS.get_cmdline_user_args().has("--verbose-bot"):
+				var held: Interactable = player.get("_interactable") as Interactable
+				print("        holds ", held.get_path() if held != null else NodePath(), " prompt ", held.prompt_key if held != null else "", " ", held.get_hold_seconds() if held != null else 0.0, " wanted ", point.get_hold_seconds() if is_instance_valid(point) else -1.0)
+			await wait_for(func() -> bool: return not is_instance_valid(point) or not point.enabled or player.mode == PlayerController.Mode.NORMAL, point.get_hold_seconds() + 1.5)
+			Input.action_release(&"interact")
+			await wait_frames(4)
+		&"go", &"walk":
+			var goal: Vector3 = action["at"] as Vector3
+			await _walk(func() -> Vector3: return goal, 1.2, action["do"] == &"go", 2.0)
+		&"shout":
+			await _tap(&"shout")
+		&"arrest":
+			await _arrest(action["target"] as Suspect)
+		&"drive_after":
+			await _drive_after(action["target"] as Node3D)
+		_:
+			_release_all()
+			await wait_frames(10)
+
+
+func _tap(action: StringName) -> void:
+	Input.action_press(action)
+	await wait_frames(2)
+	Input.action_release(action)
+	await wait_frames(8)
+
+
+func _yaw_to(at: Vector3) -> float:
+	var to: Vector3 = at - world.player.global_position
+	return atan2(-to.x, -to.z)
+
+
+## Runs with the W key towards a moving goal, round corners when stuck. True = there.
+func _walk(goal: Callable, stop_m: float, run: bool, limit_s: float) -> bool:
+	var player: PlayerController = world.player as PlayerController
+	var last: Vector3 = player.global_position
+	var stuck: int = 0
+	var round_yaw: float = 0.0
+	var round_frames: int = 0
+	for i: int in roundi(limit_s * FPS):
+		var at: Vector3 = goal.call() as Vector3
+		var left: float = Vector2(at.x - player.global_position.x, at.z - player.global_position.z).length()
+		if left <= stop_m:
+			_release_all()
+			return true
+		round_frames -= 1
+		player.set_view(_yaw_to(at) + (round_yaw if round_frames > 0 else 0.0), 0.0)
+		Input.action_press(&"move_forward")
+		if run and left > 2.5:
+			Input.action_press(&"sprint")
+		else:
+			Input.action_release(&"sprint")
+		if i % 24 == 23:
+			if player.global_position.distance_to(last) < 0.4:
+				stuck += 1
+				# Goes round it: first to one side, then to the other, wider every time.
+				_side_tries += 1
+				round_yaw = (1.35 if _side_tries % 2 == 1 else -1.35) + 0.25 * float(_side_tries % 3 - 1)
+				round_frames = 40 + 24 * mini(_side_tries, 5)
+				if _side_tries >= 9:
+					_side_tries = 0
+					# A rescue: round the obstacle in one step (counted).
+					_jumps += 1
+					stuck = 0
+					await player_at(player.global_position.move_toward(at, 5.0))
+			last = player.global_position
+		await get_tree().physics_frame
+	return false
+
+
+func _arrest(man: Suspect) -> void:
+	var player: PlayerController = world.player as PlayerController
+	if not is_instance_valid(man):
+		await wait_frames(5)
+		return
+	var where: Callable = func() -> Vector3: return man.global_position if is_instance_valid(man) else player.global_position
+	var state: int = man.arrestable.state
+	var distance: float = man.global_position.distance_to(player.global_position)
+	if state in [ArrestableComponent.State.KNEELING, ArrestableComponent.State.DOWN]:
+		if await _walk(where, 1.0, true, 4.0) and is_instance_valid(man):
+			_release_all()
+			await wait_frames(4)
+			player.set_facing_yaw(_yaw_to(man.global_position))
+			Input.action_press(&"takedown_cuff")
+			await wait_for(func() -> bool: return not is_instance_valid(man) or man.arrestable.is_arrested(), 2.6)
+			Input.action_release(&"takedown_cuff")
+			await wait_frames(4)
+		return
+	if distance > 15.0:
+		await _walk(where, 12.0, true, 3.0)
+		return
+	if state == ArrestableComponent.State.FLEEING and distance < 2.6:
+		player.set_facing_yaw(_yaw_to(man.global_position))
+		Input.action_press(&"takedown_cuff")
+		await wait_frames(2)
+		Input.action_release(&"takedown_cuff")
+		await wait_frames(20)
+		return
+	if state == ArrestableComponent.State.FLEEING:
+		await _walk(where, 2.2, true, 2.0)
+		return
+	await _tap(&"shout")
+	await wait_frames(25)
+
+
+## A good driver: the police car (siren on) stays right behind the car and beside it when it is slow.
+func _drive_after(car: Node3D) -> void:
+	if not is_instance_valid(car):
+		await wait_frames(5)
+		return
+	_release_all()
+	if not world.driving:
+		world.car.global_transform = Transform3D(car.global_basis.orthonormalized(), car.global_position - car.global_basis.z.normalized() * 14.0 + Vector3.UP * 0.4)
+		await player_at(world.car.global_position + world.car.global_basis.x * 1.8)
+		if not world.enter_car():
+			await wait_frames(10)
+			return
+		world.car.set_siren(true)
+		world.car.freeze = true
+	# Behind him for a while, then past him and across in front of him.
+	_behind_s += 2.0
+	var block: bool = blocks_road and _behind_s > 8.0
+	for i: int in 120:
+		if not is_instance_valid(car) or not world.driving:
+			return
+		var forward: Vector3 = car.global_basis.z.normalized()
+		var spot: Vector3 = car.global_position + (forward * 7.5 if block else forward * -7.0) + Vector3.UP * 0.3
+		if block and i > 50:
+			spot = world.car.global_position
+		elif block and world.car.global_position.distance_to(spot) > 7.0:
+			spot += car.global_basis.x.normalized() * -3.2
+		world.car.global_position = world.car.global_position.move_toward(spot, 34.0 / FPS)
+		world.car.global_basis = car.global_basis.orthonormalized().rotated(Vector3.UP, PI * 0.5 if block and i > 30 else 0.0)
+		await get_tree().physics_frame

@@ -40,6 +40,8 @@ const LIGHT_ENERGY: float = 1.1
 const NIGHT_HEAD: float = 3.5
 
 var kind: StringName = CRUISER
+## Civilian paint of an UNMARKED body (alpha 0 = the police's own dark one, with hidden lamps).
+var plain_paint: Color = Color(0, 0, 0, 0)
 ## Half length and half width (for doors, gaps and parking), metres.
 var half_length: float = 2.65
 var half_width: float = 0.98
@@ -78,8 +80,9 @@ static func kind_of(vehicle: StringName) -> StringName:
 func _ready() -> void:
 	match kind:
 		UNMARKED:
-			_build_from_traffic(TrafficCar.Variant.SEDAN, Color(0.09, 0.1, 0.12))
-			_add_bar(0.95, 0.2, 0.5, false, true)
+			_build_from_traffic(TrafficCar.Variant.SEDAN, Color(0.09, 0.1, 0.12) if plain_paint.a == 0.0 else plain_paint)
+			if plain_paint.a == 0.0:
+				_add_bar(0.95, 0.2, 0.5, false, true)
 		VAN:
 			_build_from_traffic(TrafficCar.Variant.VAN, WHITE)
 			_add_stripe(NAVY, 0.62, 0.3, 2.2, -2.3, 0.965)

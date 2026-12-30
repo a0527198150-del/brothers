@@ -147,6 +147,16 @@ func link_calls(director: Node) -> void:
 		director.connect(&"call_closed", _on_call_closed)
 
 
+## The officer's own body rides along in his car (GameWorld leaves it where he got in): suspects, partners and scenes
+## that look for the player find him where the car is, so a driver who is followed doesn't "escape".
+func _physics_process(_delta: float) -> void:
+	if world == null or not world.driving:
+		return
+	var ride: Node3D = world.get_player_vehicle()
+	if ride != null and world.player != null:
+		world.player.global_position = ride.global_position
+
+
 func _process(delta: float) -> void:
 	_tick_s -= delta
 	if _tick_s > 0.0:

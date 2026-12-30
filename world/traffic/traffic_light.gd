@@ -30,6 +30,10 @@ func _ready() -> void:
 
 ## When true the light keeps its phase (tests, cut-scenes).
 var hold_phase: bool = false
+## True while the light is broken (see set_out_of_order()).
+var out_of_order: bool = false
+var _out_lit: bool = false
+var _out_directed: bool = false
 
 
 func _process(delta: float) -> void:
@@ -56,6 +60,24 @@ func get_state(axis: int) -> int:
 		4:
 			z_state = LightState.YELLOW
 	return x_state if axis == StreetKit.AXIS_X else z_state
+
+
+## Out of order (dispatch call "broken light"): the yellow lamps blink ([param lit]) and every approach has to stop,
+## unless an officer directs the traffic by hand ([param directed]): then the two streets take turns.
+func set_out_of_order(lit: bool, directed: bool) -> void:
+	out_of_order = true
+	_out_lit = lit
+	_out_directed = directed
+	hold_phase = not directed
+	if not directed:
+		_phase = 2
+	_apply()
+
+
+## Works again (green for the X street first).
+func repair() -> void:
+	out_of_order = false
+	force_phase(0)
 
 
 ## Jumps to [param phase] (0 X green, 1 X yellow, 2 all red, 3 Z green, 4 Z yellow, 5 all red).
@@ -94,6 +116,8 @@ func _apply() -> void:
 		for k: int in 3:
 			var m: ShaderMaterial = _lamp_mats[axis][k]
 			var on: float = LAMP_ON_ENERGY if k == st else 0.0
+			if out_of_order:
+				on = LAMP_ON_ENERGY if k == LightState.YELLOW and _out_lit else 0.0
 			m.set_shader_parameter(&"day_energy", on)
 			m.set_shader_parameter(&"night_energy", on)
 	phase_changed.emit(get_state(StreetKit.AXIS_X), get_state(StreetKit.AXIS_Z))

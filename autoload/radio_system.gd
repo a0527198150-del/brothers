@@ -69,6 +69,8 @@ const STATUS_BUSY: StringName = &"busy"
 const RESULT_ACCEPTED: StringName = &"accepted"
 const RESULT_DECLINED: StringName = &"declined"
 const RESULT_TIMEOUT: StringName = &"timeout"
+## Taken back by whoever asked (withdraw_request).
+const RESULT_WITHDRAWN: StringName = &"withdrawn"
 
 ## Unit kinds that are patrol units (outer ring after the groups, "call backup" counts them).
 const FIELD_UNIT_KINDS: Array[StringName] = [&"patrol", &"motorcycle", &"k9", &"detective", &"special", &"sea", &"air", &"drone"]
@@ -525,6 +527,23 @@ func answer_request(accepted: bool) -> bool:
 		say(request["unit_id"] as StringName, "RADIO_ACK_EXECUTING" if accepted else "RADIO_ACK_CONTINUE_PATROL", PRIORITY_URGENT)
 	_close_request(request, RESULT_ACCEPTED if accepted else RESULT_DECLINED)
 	return true
+
+
+## Takes a Y / N request back without an answer (somebody else took the call). Its request_closed carries
+## RESULT_WITHDRAWN. False when it is not open.
+func withdraw_request(request_id: int) -> bool:
+	if not active_request.is_empty() and int(active_request["id"]) == request_id:
+		var request: Dictionary = active_request
+		active_request = {}
+		request_closed.emit(request_id, RESULT_WITHDRAWN)
+		request.clear()
+		_open_next_request()
+		return true
+	for i: int in pending_requests.size():
+		if int(pending_requests[i]["id"]) == request_id:
+			pending_requests.remove_at(i)
+			return true
+	return false
 
 
 ## True while a request waits for Y / N.

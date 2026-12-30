@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="DispatchCallType" format=3]
+
+[ext_resource type="Script" path="res://data/dispatch/dispatch_call_type.gd" id="1_dctyp"]
+
+[resource]
+script = ExtResource("1_dctyp")
+id = &"suspicious_boat"
+name_key = "DISPATCH_TYPE_SUSPICIOUS_BOAT"
+announce_key = "DISPATCH_ANNOUNCE_SUSPICIOUS_BOAT"
+camera_what_key = "DISPATCH_WHAT_SUSPICIOUS_BOAT"
+detail_key = "DISPATCH_DETAIL_SUSPICIOUS_BOAT"
+xp_min = 180
+xp_max = 180
+money_min = 300
+money_max = 300
+suspects_min = 0
+suspects_max = 0
+suspect_type = &"gang_member"
+surrender_chance = 0.40
+armed_chance = 0.0
+armed_min_rank = 3
+min_rank = 1
+kid_call = false
+flee_on_arrival = false
+base_weight = 1.0
+time_weights = Array[float]([0.05, 0.60, 1.20, 0.60])
+tier_weights = Array[float]([1.00, 1.00, 1.00, 0.80, 0.00])
+district_weights = Array[float]([0.00, 0.00, 0.00, 1.00, 0.00, 0.00, 0.00])
+rain_factor = 1.0
+fog_factor = 3.0
+is_crime = true
+time_limit_s = 270.0
+place_kinds = Array[StringName]([&"building"])
+place_mode = &"water"
+scene = &"suspicious_boat"
+partner_line_keys = Array[String](["DISPATCH_PARTNER_SUSPICIOUS_BOAT_1", "DISPATCH_PARTNER_SUSPICIOUS_BOAT_2"])
+partner_speakers = Array[StringName]([&"rafi", &"meir"])
+number = 23
+priority = 2
+unit_skill = &"driving"
+unit_difficulty = 5.0
+unit_work_s = 60.0
+ignored = {&"crime": 2}

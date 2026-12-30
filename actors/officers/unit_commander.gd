@@ -92,6 +92,10 @@ func give(unit: PoliceUnit, command_id: StringName, mark: Dictionary, polite: bo
 			if result == RadioSystem.RESULT_ACCEPTED:
 				give(unit, command_id, kept, false), false)
 		return true
+	if command_id == &"take_call":
+		if sim.calls == null or not sim.calls.assign_unit(sim.calls.get_call_to_give(), unit):
+			sim.say(unit, "OFF_CANT")
+		return true
 	var task: UnitTask = make_task(unit, command_id, mark)
 	if task == null:
 		sim.say(unit, "OFF_CANT")
@@ -235,6 +239,11 @@ func _handle_all(command_id: StringName, mark: Dictionary) -> bool:
 			return false
 		&"surround":
 			_surround(mark.get("position", player) as Vector3)
+			return true
+		&"take_call":
+			# "Who takes it?": the nearest free unit answers.
+			if sim.calls == null or not sim.calls.give_to_nearest(sim.calls.get_call_to_give()):
+				RadioSystem.say(RadioSystem.DISPATCH_UNIT, "RADIO_NO_UNITS", RadioSystem.PRIORITY_NORMAL, {"player": _player_sign()})
 			return true
 		&"well_done":
 			for unit: PoliceUnit in sim.force.units:

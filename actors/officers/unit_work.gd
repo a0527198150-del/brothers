@@ -63,7 +63,10 @@ func begin(unit: PoliceUnit, agent: UnitAgent, task: UnitTask) -> void:
 				for man: UnitOfficer in agent.get_fit():
 					man.stand_at(_station_door(agent.vehicle.global_position))
 			sim.finish(unit, true)
-			sim.force.rest_unit(unit)
+			if unit.loaned and unit.squad == &"":
+				sim.force.remove_loaned(unit)
+			else:
+				sim.force.rest_unit(unit)
 		UnitTask.TRANSPORT:
 			_begin_transport(unit, agent, task)
 		UnitTask.ROADBLOCK, UnitTask.SPIKES:

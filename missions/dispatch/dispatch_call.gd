@@ -12,6 +12,10 @@ const STATE_EN_ROUTE: StringName = &"en_route"
 const STATE_ON_SCENE: StringName = &"on_scene"
 ## Every suspect is arrested, gone or talked to; the arrested ones still have to be driven away.
 const STATE_TRANSPORT: StringName = &"transport"
+## Nobody took it yet: a free unit goes after a while, or its time runs out.
+const STATE_WAITING: StringName = &"waiting"
+## A unit handles it.
+const STATE_UNIT: StringName = &"unit"
 ## Over (see [member outcome]).
 const STATE_CLOSED: StringName = &"closed"
 
@@ -24,6 +28,8 @@ const OUTCOME_EXPIRED: StringName = &"expired"
 const OUTCOME_RESOLVED: StringName = &"resolved"
 ## Every suspect got away.
 const OUTCOME_ESCAPED: StringName = &"escaped"
+## The player came but the job was not done (he left, a car got away, the messenger took the money).
+const OUTCOME_FAILED: StringName = &"failed"
 ## Stopped without a result (a story mission started, new game...).
 const OUTCOME_CANCELLED: StringName = &"cancelled"
 
@@ -49,6 +55,18 @@ var cross_street_id: StringName = &""
 var position: Vector3 = Vector3.ZERO
 ## Yaw the suspects face (towards the street).
 var yaw: float = 0.0
+## Driving direction of the road at the place (street calls), radians.
+var road_yaw: float = 0.0
+## Unit that handles it (&"" = the player).
+var unit_id: StringName = &""
+## The player took it himself (its end shows as a card; a unit's ends on the radio).
+var by_player: bool = false
+## Real seconds until a waiting call is lost, and until the dispatcher sends a free unit by himself.
+var wait_left_s: float = 0.0
+var auto_send_s: float = 0.0
+## What to do now, shown on the call card (CallScene).
+var hint_key: String = ""
+var hint_args: Dictionary = {}
 var suspects_count: int = 1
 var armed: bool = false
 ## Base XP of the whole call (before the clean / transport bonuses; partE §8.2: 50-250).
@@ -75,6 +93,8 @@ var what_key: String = ""
 var arrested_count: int = 0
 var escaped_count: int = 0
 var talked_count: int = 0
+## Extra trust events a solved scene earns (&"property_returned" +3, &"harm_prevented" +2; CrimeSystem).
+var solved_trust: Array[StringName] = []
 ## Talks whose trust (+2 youth club) the boy's own AI already gave (KidBrain.talk); not given twice.
 var talk_trust_given: int = 0
 ## Armed suspects who gave up without a shot (partE §8.2 "shot prevented").
@@ -152,3 +172,54 @@ func to_summary() -> Dictionary:
 		"xp": xp, "money": money, "suspects": suspects_count, "armed": armed, "camera_id": camera_id,
 		"day": day, "minute": minute, "result": result.duplicate(),
 	}
+
+
+## 1 (urgent) .. 3 of the type.
+func get_priority() -> int:
+	return type.priority if type != null else 3
+
+
+## JSON-safe copy of an open call for the save.
+func get_save_state() -> Dictionary:
+	return {
+		"id": id, "type": String(get_type_id()), "source": String(source), "district": district, "place": String(place_id),
+		"street": String(street_id), "cross": String(cross_street_id), "at": [position.x, position.y, position.z], "yaw": yaw,
+		"road_yaw": road_yaw, "suspects": suspects_count, "armed": armed, "xp": xp, "money": money, "left": time_left_s,
+		"wait": wait_left_s, "auto": auto_send_s, "state": String(state), "unit": String(unit_id), "day": day, "minute": minute,
+		"what": what_key, "camera": String(camera_id),
+	}
+
+
+## An open call from get_save_state(); null when its type is unknown.
+static func from_save_state(data: Dictionary, generator: DispatchGenerator) -> DispatchCall:
+	var call_type: DispatchCallType = generator.get_type(StringName(str(data.get("type", ""))))
+	if call_type == null:
+		return null
+	var out: DispatchCall = DispatchCall.new()
+	out.type = call_type
+	out.id = int(data.get("id", 0))
+	out.source = StringName(str(data.get("source", "dispatch")))
+	out.district = int(data.get("district", 0))
+	out.place_id = StringName(str(data.get("place", "")))
+	out.street_id = StringName(str(data.get("street", "")))
+	out.cross_street_id = StringName(str(data.get("cross", "")))
+	var at: Array = data.get("at", [0.0, 0.0, 0.0]) as Array
+	if at.size() == 3:
+		out.position = Vector3(float(at[0]), float(at[1]), float(at[2]))
+	out.yaw = float(data.get("yaw", 0.0))
+	out.road_yaw = float(data.get("road_yaw", 0.0))
+	out.suspects_count = int(data.get("suspects", 0))
+	out.armed = bool(data.get("armed", false))
+	out.xp = int(data.get("xp", 0))
+	out.money = int(data.get("money", 0))
+	out.time_limit_s = call_type.time_limit_s
+	out.time_left_s = float(data.get("left", call_type.time_limit_s))
+	out.wait_left_s = float(data.get("wait", 0.0))
+	out.auto_send_s = float(data.get("auto", 0.0))
+	out.state = StringName(str(data.get("state", "waiting")))
+	out.unit_id = StringName(str(data.get("unit", "")))
+	out.day = int(data.get("day", 0))
+	out.minute = int(data.get("minute", 0))
+	out.what_key = str(data.get("what", ""))
+	out.camera_id = StringName(str(data.get("camera", "")))
+	return out

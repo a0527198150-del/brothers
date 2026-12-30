@@ -18,7 +18,7 @@ const TECHNICIAN: StringName = UnitVehicleModel.TECHNICIAN
 const EXPERT: StringName = UnitVehicleModel.EXPERT_VAN
 ## Real seconds until the service is at the place [min, max] (partD: ambulance 1-2 minutes, tow about 2).
 const ARRIVAL_S: Dictionary = {AMBULANCE: Vector2(55.0, 95.0), TOW_TRUCK: Vector2(80.0, 120.0), FIRE_ENGINE: Vector2(45.0, 80.0),
-		TECHNICIAN: Vector2(60.0, 90.0), EXPERT: Vector2(50.0, 80.0)}
+		TECHNICIAN: Vector2(60.0, 90.0), EXPERT: Vector2(35.0, 55.0)}
 const SPEED: Dictionary = {AMBULANCE: 17.0, TOW_TRUCK: 11.0, FIRE_ENGINE: 14.0, TECHNICIAN: 11.5, EXPERT: 14.0}
 const CREW: Dictionary = {AMBULANCE: 2, TOW_TRUCK: 1, FIRE_ENGINE: 3, TECHNICIAN: 1, EXPERT: 2}
 const TOW_PRICE: int = 150

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="DispatchCallType" format=3]
+
+[ext_resource type="Script" path="res://data/dispatch/dispatch_call_type.gd" id="1_dctyp"]
+
+[resource]
+script = ExtResource("1_dctyp")
+id = &"elder_scam"
+name_key = "DISPATCH_TYPE_ELDER_SCAM"
+announce_key = "DISPATCH_ANNOUNCE_ELDER_SCAM"
+camera_what_key = "DISPATCH_WHAT_ELDER_SCAM"
+detail_key = "DISPATCH_DETAIL_ELDER_SCAM"
+xp_min = 150
+xp_max = 150
+money_min = 300
+money_max = 300
+suspects_min = 0
+suspects_max = 0
+suspect_type = &"petty"
+surrender_chance = 0.50
+armed_chance = 0.0
+armed_min_rank = 3
+min_rank = 1
+kid_call = false
+flee_on_arrival = false
+base_weight = 1.0
+time_weights = Array[float]([1.00, 0.40, 0.00, 0.20])
+tier_weights = Array[float]([1.00, 1.00, 1.00, 0.80, 0.00])
+district_weights = Array[float]([1.00, 0.25, 0.25, 0.25, 0.25, 1.00, 0.25])
+rain_factor = 1.0
+fog_factor = 1.0
+is_crime = true
+time_limit_s = 150.0
+place_kinds = Array[StringName]([&"building"])
+place_mode = &"lot"
+scene = &"elder_scam"
+partner_line_keys = Array[String](["DISPATCH_PARTNER_ELDER_SCAM_1", "DISPATCH_PARTNER_ELDER_SCAM_2"])
+partner_speakers = Array[StringName]([&"rafi", &"meir"])
+number = 17
+priority = 2
+unit_skill = &"investigation"
+unit_difficulty = 4.0
+unit_work_s = 35.0
+ignored = {&"trust": -3}

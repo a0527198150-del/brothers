@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="DispatchCallType" format=3]
+
+[ext_resource type="Script" path="res://data/dispatch/dispatch_call_type.gd" id="1_dctyp"]
+
+[resource]
+script = ExtResource("1_dctyp")
+id = &"alarm"
+name_key = "DISPATCH_TYPE_ALARM"
+announce_key = "DISPATCH_ANNOUNCE_ALARM"
+camera_what_key = "DISPATCH_WHAT_ALARM"
+detail_key = "DISPATCH_DETAIL_ALARM"
+xp_min = 100
+xp_max = 100
+money_min = 200
+money_max = 200
+suspects_min = 0
+suspects_max = 0
+suspect_type = &"petty"
+surrender_chance = 0.40
+armed_chance = 0.0
+armed_min_rank = 3
+min_rank = 1
+kid_call = false
+flee_on_arrival = false
+base_weight = 1.0
+time_weights = Array[float]([0.05, 0.60, 1.20, 0.60])
+tier_weights = Array[float]([1.00, 1.00, 1.00, 0.80, 0.00])
+district_weights = Array[float]([0.25, 1.00, 0.25, 0.25, 1.00, 0.25, 0.25])
+rain_factor = 1.0
+fog_factor = 1.0
+is_crime = true
+time_limit_s = 240.0
+place_kinds = Array[StringName]([&"grocery", &"building"])
+place_mode = &"lot"
+scene = &"alarm"
+partner_line_keys = Array[String](["DISPATCH_PARTNER_ALARM_1", "DISPATCH_PARTNER_ALARM_2"])
+partner_speakers = Array[StringName]([&"rafi", &"meir"])
+number = 9
+priority = 1
+unit_skill = &"investigation"
+unit_difficulty = 4.0
+unit_work_s = 35.0
+ignored = {&"crime": 1}
