@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="GearItemData" format=3]
+
+[ext_resource type="Script" path="res://data/weapons/gear_item_data.gd" id="1_gear"]
+
+[resource]
+script = ExtResource("1_gear")
+item_id = &"lockpick_kit"
+name_key = "SHOP_LOCKPICK_KIT"
+kind = &"tool"
+wheel_order = -1
+model_id = &"lockpick"

@@ -1797,3 +1797,143 @@ DLG_M13_LATER_1,"כאן גבריאל. ראו אתכם יחד בשדרה. לא ק
 STAGE_SHORTCUT,קיצור דרך
 STAGE_PROMPT_SHORTCUT,לעבור בקיצור הדרך
 TABLET_MISSION_REPLAY,לשחק שוב
+COMBAT_AMBULANCE_LABEL,אמבולנס
+COMBAT_BLOCKED_KID,יש ילד בקו. לא יורים
+COMBAT_BLOCKED_CIVILIAN,יש עובר אורח בקו
+COMBAT_BLOCKED_OFFICER,יש שוטר בקו
+COMBAT_BLOCKED_SURRENDERED,הוא נכנע
+COMBAT_BLOCKED_ZONE,כאן אסור לירות
+COMBAT_BLOCKED_NOT_ALLOWED,עכשיו בלי נשק
+COMBAT_BLOCKED_STUN,יש אנשים ליד. לא זורקים
+COMBAT_HUD_BLOCKED,קו אש חסום
+COMBAT_HUD_GAVE_UP,נכנע
+COMBAT_HUD_NO_DANGER,אין סכנה. ירייה עכשיו מורידה נקודות
+COMBAT_HUD_RELOADING,טוען...
+COMBAT_HUD_EMPTY,ריק. לטעון
+COMBAT_HUD_UNDERCOVER,לבוש אזרחי
+COMBAT_HUD_DISTANCE,{meters} מטר
+COMBAT_HUD_PLATE,לוחית {plate}
+COMBAT_HUD_FORENSIC,מצב זיהוי פלילי
+COMBAT_HUD_PHOTO_NOTHING,אין ראיה בתמונה
+COMBAT_HUD_PHOTO_BLUR,התמונה תצא מטושטשת. לעמוד יציב
+COMBAT_HUD_PHOTO_CLOSER,רחוק מדי או בצד. להתקרב או לקרב בגלגלת
+COMBAT_HUD_PHOTO_GOOD,תמונה טובה. לצלם
+COMBAT_HUD_SEVERE,פצוע קשה: {seconds} שניות
+COMBAT_HUD_SEVERE_HINT,לתת עזרה ראשונה
+COMBAT_HUD_SEVERE_STABLE,הפצוע יציב. האמבולנס בדרך
+COMBAT_HUD_WOUNDED,נפצעת
+COMBAT_HUD_WAITING,השותף בדרך אליך. בקשר: שוטר נפגע!
+COMBAT_HUD_NO_HELP,אין שותף קרוב. האמבולנס בדרך
+COMBAT_WHEEL_HINT,לכוון לציוד ולשחרר
+COMBAT_WHEEL_MODE_HINT,בחירה חוזרת מחליפה מצב
+COMBAT_WHEEL_LETHAL,נשק חם
+COMBAT_WHEEL_NON_LETHAL,לא קטלני
+COMBAT_PROMPT_SILENT,לתפוס בשקט
+COMBAT_PROMPT_NEXT_COVER,לרוץ למחסה הבא
+COMBAT_PROMPT_HEAL,לחבוש את עצמך
+COMBAT_PROMPT_FIRST_AID,לתת עזרה ראשונה
+COMBAT_PROMPT_LOCKED,דלת נעולה
+COMBAT_PROMPT_PICK_LOCK,לפרוץ את המנעול
+COMBAT_PROMPT_LOCKER,לפתוח את ארון הנשק
+COMBAT_PROMPT_BOOT,לפתוח את תא המטען
+COMBAT_PROMPT_TAKE_WEAPON,לאסוף את הנשק כראיה
+COMBAT_PROMPT_TAKE_SPIKES,לקפל את הדוקרנים
+COMBAT_PROMPT_TAKE_MAGAZINE,להרים את המחסנית
+COMBAT_PROMPT_TAKE_PRINT,להרים את הטביעה
+COMBAT_PROMPT_TAKE_AMMO,לקחת תחמושת
+COMBAT_PROMPT_BAG,לאסוף לשקית ראיות
+COMBAT_NOTE_AMMO_FULL,כל המחסניות מלאות
+COMBAT_NOTE_AMMO_BOX,לקחת תחמושת מהתיבה
+COMBAT_NOTE_BINOCULARS_RANK,עוד אין לך משקפת
+COMBAT_NOTE_DONT_HAVE,אין לך את זה עכשיו
+COMBAT_NOTE_DOOR_LOCKED,הדלת נעולה. אפשר לפרוץ או לשבור
+COMBAT_NOTE_EMPTY,נגמר
+COMBAT_NOTE_HEALTHY,אתה בסדר. לא צריך תחבושת
+COMBAT_NOTE_KIT_EMPTY,ערכת הזיהוי נגמרה. ממלאים בתחנה
+COMBAT_NOTE_NOT_ALLOWED,כאן בלי נשק
+COMBAT_NOTE_NO_AMMO,אין יותר כדורים. ממלאים בתא המטען או בתחנה
+COMBAT_NOTE_NO_DOOR,אין כאן דלת לשבור
+COMBAT_NOTE_NO_KIT,עוד אין לך ערכת זיהוי
+COMBAT_NOTE_NO_MONEY,אין מספיק כסף בקופת התחנה
+COMBAT_NOTE_NO_ROOM,אין מקום. צריך להחזיר משהו קודם
+COMBAT_NOTE_NO_TIES,"אין לך אזיקון פנוי. קושרים בחגורה, לאט יותר"
+COMBAT_NOTE_PHOTO_EMPTY,אין שום ראיה בתמונה
+COMBAT_NOTE_PHOTO_GOOD,תמונה טובה. נכנסה לתיק הראיות
+COMBAT_NOTE_PHOTO_WEAK,התמונה חלשה. כדאי לצלם שוב מקרוב
+COMBAT_NOTE_SHOT_PREVENTED,ירי נמנע. כל הכבוד
+COMBAT_NOTE_UNDERCOVER,אתה בלבוש אזרחי. נשק חושף אותך
+COMBAT_NOTE_UNJUSTIFIED,לא הייתה סכנה. הירייה הורידה נקודות
+COMBAT_LOCKER_TITLE,ארון הנשק
+COMBAT_LOCKER_HELP,לחיצה על ציוד: לקחת או להחזיר. ציוד חדש קונים מקופת התחנה
+COMBAT_LOCKER_FUNDS,קופת התחנה {money}
+COMBAT_LOCKER_FILL,למלא הכל: {money}
+COMBAT_LOCKER_FILLED,הכל מלא.
+COMBAT_LOCKER_CLOSE,לסגור
+COMBAT_LOCKER_READY,אצלך
+COMBAT_LOCKER_ON_YOU,עליך
+COMBAT_LOCKER_IN_LOCKER,בארון
+COMBAT_LOCKER_NEEDS_ROOM,אחרי שבונים את הנשקייה
+COMBAT_LOCKER_LATER,עוד לא קיבלת
+COMBAT_LOCKER_RANK,מדרגת {rank}
+COMBAT_LOCKER_CONFIRM,עוד לחיצה כדי לקנות
+COMBAT_LOCKER_CONFIRM_LONG,הכסף ייצא מקופת התחנה. לחיצה נוספת קונה
+COMBAT_LOCKER_BOUGHT,נקנה ונכנס לארון
+COMBAT_LOCKER_TOOK,לקחת
+COMBAT_LOCKER_LEFT,החזרת לארון
+COMBAT_BOOT_TITLE,תא המטען
+COMBAT_BOOT_HELP,"מלאי קטן לדרך. ממלאים אותו בתחנה, כשהניידת חונה ליד"
+COMBAT_BOOT_IN_BOOT,בתא המטען
+COMBAT_BOOT_EMPTY,נגמר בתא המטען
+COMBAT_BOOT_NOT_NEEDED,אין לך צורך בזה עכשיו
+COMBAT_HOSPITAL_TITLE,בית החולים של ד״ר לוי
+COMBAT_HOSPITAL_FEE,הטיפול עלה {money} מהכסף האישי
+COMBAT_HOSPITAL_FREE,הטיפול בלי תשלום
+COMBAT_HOSPITAL_LOST,ראיות שעוד לא הגיעו לתחנה ואבדו: {count}
+COMBAT_HOSPITAL_CHECKPOINT,לחזור לנקודת הביקורת
+COMBAT_HOSPITAL_PATROL,לחזור לסיור
+COMBAT_HOSPITAL_LEAVE,לצאת מבית החולים
+COMBAT_LEVI_1,"קיבלת מכה רצינית. תנוח כמה שעות, ואתה בחוץ."
+COMBAT_LEVI_2,האפוד עשה את העבודה. בפעם הבאה תישאר מאחורי מחסה.
+COMBAT_LEVI_3,שוב אתה? אני מתחיל לשמור לך מיטה.
+COMBAT_LINE_FLANK_RIGHT,תעקוף מימין!
+COMBAT_LINE_FLANK_LEFT,תעקוף משמאל!
+COMBAT_LINE_POLICE_HERE,משטרה! לתפוס מחסה!
+COMBAT_LINE_WHO_IS_THERE,מי שם?
+COMBAT_LINE_NEEDS_HELP,"הוא צריך עזרה, עכשיו!"
+COMBAT_PARTNER_AMMO,נגמר לך? שמתי תיבת תחמושת לידי.
+COMBAT_PARTNER_AID_DONE,עצרתי את זה. הוא יחזיק עד האמבולנס.
+COMBAT_RADIO_COMING_TO_YOU,אני בדרך אליך! תחזיק מעמד!
+COMBAT_RADIO_AMBULANCE,אמבולנס בדרך אליכם. תשמרו לו על הדרך.
+COMBAT_RADIO_SAVED,"האמבולנס לקח אותו. החשוד ניצל, ונעצר בבית החולים."
+COMBAT_RADIO_NOT_SURVIVED,החשוד מ{place} לא שרד את הפציעה.
+COMBAT_RADIO_LAB,המעבדה התקשרה. יש התאמה.
+COMBAT_PLACE_DISTRICT,השכונה
+COMBAT_REASON_CIVILIAN,אזרח נפגע
+COMBAT_REASON_NOT_SURVIVED,חיים שלא ניצלו
+COMBAT_REASON_UNJUSTIFIED,ירייה בלי סכנה
+COMBAT_SCORE_UNJUSTIFIED_SHOT,ירייה בלי סכנה
+COMBAT_SCORE_SHOT_PREVENTED,ירי נמנע
+COMBAT_SCORE_CIVILIAN_HIT,אזרח נפגע
+COMBAT_SCORE_NON_LETHAL,נטרול לא קטלני
+COMBAT_SCORE_ARREST_UNHURT,נעצר בלי פגיעה
+COMBAT_SCORE_BY_SHOUT,נכנע מהקריאה
+COMBAT_SCORE_LIFE_SAVED,חיים ניצלו
+EVIDENCE_WEAPON,נשק של חשוד
+EVIDENCE_FINGERPRINT,טביעת אצבע
+EVIDENCE_FOOTPRINT,טביעת נעל
+EVIDENCE_TIRE_TRACK,סימני צמיגים
+EVIDENCE_SHELL_CASE,תרמיל
+EVIDENCE_COUNTERFEIT,שטר מזויף
+EVIDENCE_DOCUMENT,מסמך
+EVIDENCE_SAMPLE,דגימה
+EVIDENCE_PHOTO,תמונת ראיה
+GEAR_HANDS,ידיים
+GEAR_FIRST_AID_KIT,ערכת עזרה ראשונה
+GEAR_OLD_BINOCULARS,משקפת ישנה
+GEAR_MODE_SINGLE,ירייה בודדת
+GEAR_MODE_BURST,צרור
+GEAR_MODE_SHELL,כדורי ציד
+GEAR_MODE_RUBBER,כדורי גומי
+SHOP_SHOTGUN_SHELLS,קופסת כדורי ציד
+SHOP_RUBBER_ROUNDS,שקית כדורי גומי
+SHOP_RIFLE_MAGAZINE,מחסנית רובה

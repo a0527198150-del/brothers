@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="GearItemData" format=3]
+
+[ext_resource type="Script" path="res://data/weapons/gear_item_data.gd" id="1_gear"]
+
+[resource]
+script = ExtResource("1_gear")
+item_id = &"service_pistol"
+name_key = "SHOP_SERVICE_PISTOL"
+kind = &"firearm"
+slot = &"belt"
+wheel_order = 8
+quick_slot = 4
+non_lethal = false
+model_id = &"pistol"
+visible_weapon = true
+magazine_size = 15
+magazines_max = 3
+ammo_item = &"pistol_magazine"
+range_m = 25.0
+max_range_m = 70.0
+far_mult = 0.45
+fire_interval_s = 0.18
+suppression = 18.0
+aim_fov_deg = 50.0
+recoil_deg = 1.5
+recoil_recover_s = 0.3
+spread_deg = 0.25
+reload_tactical_s = 2.2
+reload_fast_s = 1.4
+reload_empty_s = 2.6
+noise_m = 120.0
+sound_fire = &"pistol"
+sound_reload = &"reload_pistol"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GearItemData" format=3]
+
+[ext_resource type="Script" path="res://data/weapons/gear_item_data.gd" id="1_gear"]
+
+[resource]
+script = ExtResource("1_gear")
+item_id = &"battering_ram"
+name_key = "SHOP_BATTERING_RAM"
+kind = &"tool"
+slot = &"hand"
+wheel_order = 11
+model_id = &"ram"
+range_m = 1.8
+fire_interval_s = 1.1
+morale = -10
+stun_s = 1.0
+speed_mult = 0.9
+aim_fov_deg = 66.0
+noise_m = 60.0
+sound_fire = &"ram"

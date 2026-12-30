@@ -62,8 +62,6 @@ const ARRIVE_M: float = 1.2
 const HIT_KNEEL_S: float = 20.0
 const REVIVE_REACH_M: float = 1.5
 const REVIVE_WORK_S: float = 2.0
-const REVIVE_TIME_LIMIT_S: Array[float] = [60.0, 30.0, 15.0]
-const REVIVE_HEALTH: Array[float] = [60.0, 40.0, 25.0]
 const OFFICER_DOWN_SPEED_BONUS: float = 1.2
 const SHOUT_RANGE_M: float = 12.0
 const TACKLE_REACH_M: float = 1.8
@@ -94,6 +92,8 @@ var model: HumanModel
 var health: HealthComponent
 var radio_identity: RadioIdentity
 var perception: PerceptionComponent
+## Cover, shooting at arms and legs, first aid, injuries (actors/officers/combat/).
+var combat: PartnerCombat
 var runner: BTRunner
 var lod: AILod
 var steering: AISteering = AISteering.new()
@@ -198,6 +198,10 @@ func _build_body() -> void:
 	perception.name = "Perception"
 	perception.body = self
 	add_child(perception)
+	combat = PartnerCombat.new()
+	combat.name = "Combat"
+	combat.setup(self)
+	add_child(combat)
 
 
 # --- brain ----------------------------------------------------------------------------------------------
@@ -208,6 +212,7 @@ func _build_brain() -> void:
 	root.add(_branch("riding", func(_bb: BTBlackboard) -> bool: return vehicle != null and order != ORDER_BOARD, _act_ride))
 	root.add(_branch("revive", func(_bb: BTBlackboard) -> bool: return _player_is_down(), _act_revive))
 	root.add(_branch("board", func(_bb: BTBlackboard) -> bool: return order == ORDER_BOARD, _act_board))
+	root.add(_branch("aid", func(_bb: BTBlackboard) -> bool: return _should_give_aid(), _act_aid))
 	root.add(_branch("cover", func(_bb: BTBlackboard) -> bool: return _should_take_cover(), _act_cover))
 	var orders: BTSelector = BTSelector.new("orders")
 	orders.add(_branch("arrest", func(_bb: BTBlackboard) -> bool: return order == ORDER_ARREST or order == ORDER_PURSUE, _act_arrest))
@@ -252,6 +257,7 @@ func step(delta: float) -> void:
 	var distance: float = global_position.distance_to(_focus_position())
 	if lod.update(delta, AILod.with_scene(distance, global_position)):
 		think(lod.take_think_delta())
+	combat.update_pose()
 	_move(delta)
 
 
@@ -260,6 +266,7 @@ func think(think_delta: float) -> void:
 	_suppress_cooldown_s = maxf(0.0, _suppress_cooldown_s - think_delta)
 	_no_line_cooldown_s = maxf(0.0, _no_line_cooldown_s - think_delta)
 	_watch_runners()
+	_help_after_fight(think_delta)
 	runner.tick(think_delta)
 
 
@@ -576,7 +583,13 @@ func _act_cover(_bb: BTBlackboard, delta: float) -> int:
 	if fighter == null:
 		_has_cover_spot = false
 		model.crouching = false
+		combat.stand_down()
 		return BTNode.Status.FAILURE
+	if combat.is_armed():
+		combat.think(fighter, delta)
+		if order == ORDER_COVER_ME and combat.phase != PartnerCombat.Phase.RELOAD:
+			try_suppress(fighter)
+		return BTNode.Status.RUNNING
 	_cover_replan_s -= delta
 	if not _has_cover_spot or _cover_replan_s <= 0.0:
 		_cover_replan_s = 3.0
@@ -661,6 +674,66 @@ func find_cover_spot(threat_position: Vector3) -> bool:
 	return found
 
 
+## The line is not clear: he says so (at most every few seconds), and a step to the side is taken by his cover.
+func on_line_blocked(reason: StringName) -> void:
+	shots_blocked += 1
+	fire_blocked.emit(self, &"kid_in_line" if reason == LineOfFire.KID else &"bystander_in_line")
+	if _no_line_cooldown_s <= 0.0:
+		_no_line_cooldown_s = NO_LINE_REPORT_S
+		report("AI_PARTNER_NO_LINE_KIDS" if reason == LineOfFire.KID else "AI_PARTNER_NO_LINE_PEOPLE")
+
+
+func _should_give_aid() -> bool:
+	if vehicle != null or order == ORDER_HOLD or order == ORDER_WAIT_SIGNAL:
+		return false
+	return _nearest_armed_fighter() == null and combat.find_aid_target() != null
+
+
+func _act_aid(_bb: BTBlackboard, delta: float) -> int:
+	return BTNode.Status.RUNNING if combat.give_aid(delta) else BTNode.Status.FAILURE
+
+
+# A man with bare hands who fights the player: go and take him down. After a fight: cuff who is left on the ground.
+func _help_after_fight(delta: float) -> void:
+	if order != ORDER_FOLLOW or vehicle != null or hit_left_s > 0.0 or _nearest_armed_fighter() != null:
+		return
+	var brawler: Suspect = _nearest_suspect_in_modes([Suspect.Mode.FIGHT], SHOUT_RANGE_M)
+	if brawler != null and not brawler.combat.holds_weapon:
+		give_order(ORDER_ARREST, brawler.global_position, brawler)
+		return
+	var left: Suspect = combat.find_tidy_target(delta)
+	if left != null:
+		give_order(ORDER_ARREST, left.global_position, left)
+
+
+func _nearest_armed_fighter() -> Suspect:
+	if not is_inside_tree():
+		return null
+	for node: Node in get_tree().get_nodes_in_group(Suspect.GROUP):
+		var suspect: Suspect = node as Suspect
+		if suspect != null and suspect.is_armed_threat() and suspect.global_position.distance_to(global_position) <= COMBAT_NOTICE_M * 1.6:
+			return suspect
+	return null
+
+
+func walk_to(point: Vector3, speed: float, delta: float) -> void:
+	var to_point: Vector3 = point - global_position
+	to_point.y = 0.0
+	if to_point.length() < 2.6 and CoverFinder.is_straight_way(get_world_3d().direct_space_state, global_position, point, [get_rid()]):
+		_desired_velocity = to_point.normalized() * minf(speed, to_point.length() / maxf(delta, 0.03))
+		_face(to_point)
+		return
+	_walk_to(point, speed, delta, false)
+
+
+func stop_walking() -> void:
+	_stop()
+
+
+func face_point(point: Vector3) -> void:
+	_face(point - global_position)
+
+
 func _act_revive(_bb: BTBlackboard, delta: float) -> int:
 	var player: Node3D = _get_player()
 	_player_down_s += delta
@@ -691,23 +764,20 @@ func _act_revive(_bb: BTBlackboard, delta: float) -> int:
 
 ## Seconds a partner has to reach the wounded player (partE §2.4: 60 / 30 / 15 by difficulty).
 static func revive_time_limit() -> float:
-	return REVIVE_TIME_LIMIT_S[_difficulty()]
+	return DifficultyRules.rescue_time_s()
 
 
 ## Health the player gets back (partE §2.4: 60 / 40 / 25 by difficulty).
 static func revive_health() -> float:
-	return REVIVE_HEALTH[_difficulty()]
-
-
-static func _difficulty() -> int:
-	var value: int = int(GameState.get("difficulty")) if is_instance_valid(GameState) else 1
-	return clampi(value, 0, REVIVE_TIME_LIMIT_S.size() - 1)
+	return DifficultyRules.rescue_health()
 
 
 func _act_hit_kneel(_bb: BTBlackboard, delta: float) -> int:
 	_stop()
-	hit_left_s = maxf(0.0, hit_left_s - delta)
 	model.set_pose(HumanModel.Pose.KNEEL_WORK)
+	if combat.out_of_action:
+		return BTNode.Status.RUNNING
+	hit_left_s = maxf(0.0, hit_left_s - delta)
 	if hit_left_s <= 0.0:
 		health.revive(health.max_health)
 		model.set_pose(HumanModel.Pose.LOCOMOTION)
@@ -799,6 +869,7 @@ func _on_hit_down() -> void:
 	model.crouching = false
 	runner.reset()
 	report("AI_PARTNER_HIT")
+	combat.on_hit_down()
 	hit_kneeling.emit(self)
 
 
@@ -885,7 +956,8 @@ func place_at(where: Transform3D) -> void:
 func _should_take_cover() -> bool:
 	if vehicle != null or order == ORDER_ARREST or order == ORDER_PURSUE or order == ORDER_TRANSPORT:
 		return false
-	return _nearest_suspect_in_modes([Suspect.Mode.FIGHT], COMBAT_NOTICE_M) != null
+	var fighter: Suspect = _nearest_suspect_in_modes([Suspect.Mode.FIGHT], COMBAT_NOTICE_M)
+	return fighter != null and fighter.combat.holds_weapon
 
 
 func _nearest_suspect_in_modes(modes: Array, radius: float) -> Suspect:

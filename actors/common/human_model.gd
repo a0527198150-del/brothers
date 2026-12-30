@@ -52,6 +52,11 @@ var move_speed: float = 0.0
 var crouching: bool = false
 ## Current pose.
 var pose: Pose = Pose.LOCOMOTION
+## Upper-body pose laid over the pose (HumanOverlay.Kind: weapons, binoculars, shield ...); 0 = none.
+var overlay: int = 0
+## Where the overlay aims (degrees, up is positive) and the progress 0..1 of its movement.
+var aim_pitch_deg: float = 0.0
+var overlay_t: float = 0.0
 var skeleton: Skeleton3D
 var mesh_instance: MeshInstance3D
 
@@ -204,6 +209,8 @@ func animate(delta: float, snap: bool = false) -> void:
 			_pose_crawl(delta)
 		Pose.SIT_CHAIR:
 			_pose_sit_chair()
+	if overlay != 0:
+		_target = HumanOverlay.apply(_target, overlay, aim_pitch_deg, overlay_t)
 	_apply(delta, snap)
 
 

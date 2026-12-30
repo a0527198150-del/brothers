@@ -41,6 +41,8 @@ var _name_check_left_s: float = 0.0
 
 
 func _ready() -> void:
+	# Nobody shoots with him in the line; he helps the officer up (CombatDirector).
+	add_to_group(LineOfFire.STATION_GROUP)
 	if settings == null:
 		settings = SliceSettings.new()
 	collision_layer = Constants.PHYSICS_LAYER_CHARACTERS

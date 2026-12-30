@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GearItemData" format=3]
+
+[ext_resource type="Script" path="res://data/weapons/gear_item_data.gd" id="1_gear"]
+
+[resource]
+script = ExtResource("1_gear")
+item_id = &"first_aid_kit"
+name_key = "GEAR_FIRST_AID_KIT"
+kind = &"medical"
+wheel_order = 13
+model_id = &"medkit"
+uses_max = 3
+hold_s = 2.0
+sound_fire = &"bandage"

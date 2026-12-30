@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="GearItemData" format=3]
+
+[ext_resource type="Script" path="res://data/weapons/gear_item_data.gd" id="1_gear"]
+
+[resource]
+script = ExtResource("1_gear")
+item_id = &"special_rifle"
+name_key = "SHOP_SPECIAL_RIFLE"
+kind = &"firearm"
+slot = &"hand"
+wheel_order = 10
+non_lethal = false
+model_id = &"rifle"
+visible_weapon = true
+modes = Array[StringName]([&"single", &"burst"])
+magazine_size = 30
+magazines_max = 4
+ammo_item = &"rifle_magazine"
+range_m = 60.0
+max_range_m = 160.0
+far_mult = 0.6
+burst_rounds = 3
+fire_interval_s = 0.09
+suppression = 22.0
+aim_fov_deg = 40.0
+recoil_deg = 0.8
+recoil_recover_s = 0.3
+sway_mult = 0.9
+spread_deg = 0.12
+reload_tactical_s = 2.2
+reload_fast_s = 1.4
+reload_empty_s = 2.6
+noise_m = 150.0
+sound_fire = &"rifle"
+sound_reload = &"reload_rifle"
+zoom_max = 2.0

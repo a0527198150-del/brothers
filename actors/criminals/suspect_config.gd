@@ -27,21 +27,37 @@ extends RefCounted
 ##   choice_after_car: StringName  surrender or flee_foot when his car was stopped ("" = by courage)
 ##   look: HumanLook           his look (else HumanLook.random_suspect)
 ##   route: Array[Vector3]     getaway route for the car (else straight away from the police)
+##   weapon: StringName        pistol, shotgun, rifle (EnemyWeapon); only with armed; default by archetype
+##   morale: int               courage points 0-100 (40 street, 60 soldier, 80 professional, 90 boss, partE §1.6);
+##                             each man gets up to morale_spread more, so they do not all break at once
+##   vest: bool, smoke_grenades: int, magazines: int   (-1 = the usual number)
+##   group: StringName         men with the same group fight together (else those who stand close)
+##   hostile: bool, hostile_range_m: float   opens fire when he sees the police (an ambush)
+##   guard: bool               stealth: view cone, noises, suspicion (SuspectAwareness); patrol: Array[Vector3]
+##   stands_ground: bool       never runs: fights on or gives up
+##   reacts_to_shots: bool     default true: gunfire nearby makes him join in (armed) or run
+##   shoot_damage: float       0 = by weapon; shoot_hit_chance = his skill up close 0..1
 ##   report_to_mission: bool   default true: arrest / escape / search finds go to MissionManager
 
 const ARCHETYPES: Dictionary = {
 	&"thief": {"courage": 0.25, "armed": false, "professional": false, "severe_crime": false,
-			"preferred_flight": &"foot", "flee_speed": 5.0, "stamina": 120.0},
+			"preferred_flight": &"foot", "flee_speed": 5.0, "stamina": 120.0, "morale": 40, "shoot_hit_chance": 0.26,
+			"weapon": &"pistol", "vest": false, "smoke_grenades": 0},
 	&"gang_member": {"courage": 0.5, "armed": false, "professional": false, "severe_crime": false,
-			"preferred_flight": &"any", "flee_speed": 4.8, "stamina": 120.0},
+			"preferred_flight": &"any", "flee_speed": 4.8, "stamina": 120.0, "morale": 40, "shoot_hit_chance": 0.34,
+			"weapon": &"pistol", "vest": false, "smoke_grenades": 0},
 	&"smuggler": {"courage": 0.45, "armed": false, "professional": false, "severe_crime": true,
-			"preferred_flight": &"car", "flee_speed": 4.6, "stamina": 100.0},
+			"preferred_flight": &"car", "flee_speed": 4.6, "stamina": 100.0, "morale": 50, "shoot_hit_chance": 0.36,
+			"weapon": &"pistol", "vest": false, "smoke_grenades": 0},
 	&"boss_guard": {"courage": 0.8, "armed": true, "professional": true, "severe_crime": true,
-			"preferred_flight": &"any", "flee_speed": 4.7, "stamina": 110.0},
+			"preferred_flight": &"any", "flee_speed": 4.7, "stamina": 110.0, "morale": 60, "shoot_hit_chance": 0.46,
+			"weapon": &"pistol", "vest": false, "smoke_grenades": 0},
 	&"professional": {"courage": 0.75, "armed": true, "professional": true, "severe_crime": true,
-			"preferred_flight": &"car", "flee_speed": 4.7, "stamina": 110.0},
+			"preferred_flight": &"car", "flee_speed": 4.7, "stamina": 110.0, "morale": 80, "shoot_hit_chance": 0.6,
+			"weapon": &"rifle", "vest": true, "smoke_grenades": 1},
 	&"boss": {"courage": 0.9, "armed": false, "professional": true, "severe_crime": true,
-			"preferred_flight": &"car", "flee_speed": 4.2, "stamina": 80.0},
+			"preferred_flight": &"car", "flee_speed": 4.2, "stamina": 80.0, "morale": 90, "shoot_hit_chance": 0.52,
+			"weapon": &"pistol", "vest": true, "smoke_grenades": 1},
 }
 
 const DEFAULTS: Dictionary = {
@@ -77,10 +93,21 @@ const DEFAULTS: Dictionary = {
 	"melee_range_m": 1.4,
 	"melee_damage": 8.0,
 	"melee_interval_s": 1.5,
-	"shoot_range_m": 20.0,
-	"shoot_interval_s": 1.6,
-	"shoot_damage": 10.0,
-	"shoot_hit_chance": 0.35,
+	"weapon": &"pistol",
+	"morale": 40,
+	"morale_spread": 8,
+	"vest": false,
+	"smoke_grenades": 0,
+	"magazines": -1,
+	"group": &"",
+	"hostile": false,
+	"hostile_range_m": 24.0,
+	"guard": false,
+	"patrol": [],
+	"stands_ground": false,
+	"reacts_to_shots": true,
+	"shoot_damage": 0.0,
+	"shoot_hit_chance": 0.3,
 	"fight_give_up_health": 0.5,
 	"hide_wait_s": 30.0,
 	"hide_found_m": 3.5,
