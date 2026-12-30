@@ -126,7 +126,7 @@ func _play(full_name: StringName) -> void:
 		bot.set("scene_shot_s", SHOT_S * 1.6)
 		(stage.get("scenes") as Node).connect(&"shot_started", func(index: int) -> void:
 			await create_timer(SHOT_S).timeout
-			_picture(StringName("scene_%s_%d" % [str((root.get_node(^"MissionManager").call(&"get_current_step_id"))), index]), world, id))
+			_picture(StringName("scene_%s_%d" % [str((root.get_node(^"MissionManager").call(&"get_current_step_id"))), index]), world, id, 1))
 	var manager: Node = root.get_node(^"MissionManager")
 	if _from != &"":
 		manager.call(&"start_mission", id, true)
@@ -235,8 +235,8 @@ func _describe(world: Node3D, stage: Node) -> String:
 	return "\n".join(lines)
 
 
-func _picture(step_id: StringName, _world: Node3D, id: StringName) -> void:
-	for i: int in 12:
+func _picture(step_id: StringName, _world: Node3D, id: StringName, after_frames: int = 12) -> void:
+	for i: int in after_frames:
 		await process_frame
 	var image: Image = root.get_texture().get_image()
 	if image != null:
