@@ -214,7 +214,7 @@ func _recipient_text(entry: Dictionary) -> String:
 	var distance: float = float(entry.get("distance", -1.0))
 	if distance < 0.0:
 		return str(entry["label"])
-	return tr("RADIO_WHEEL_UNIT").format({"unit": entry["label"], "m": roundi(distance / 10.0) * 10})
+	return "%s\n%s" % [entry["label"], tr("RADIO_WHEEL_DISTANCE").format({"m": roundi(distance / 10.0) * 10})]
 
 
 func _make_label(font: Font, font_size: int) -> Label:

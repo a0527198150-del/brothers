@@ -239,7 +239,7 @@ RADIO_ACK_TALK_WITNESS,אני מדבר איתו. בשקט.
 RADIO_NO_CONTACT,"{player}, חזור, לא שמעתי. יש הפרעות."
 RADIO_NO_CONTACT_NOTICE,אין קליטה כאן
 RADIO_LOG_FILTER_UNITS,כל היחידות
-RADIO_WHEEL_UNIT,{unit} – {m} מ׳
+RADIO_WHEEL_DISTANCE,{m} מ׳
 RADIO_LOG_SHOW_PLACE,להראות במפה איפה היחידה הייתה
 OFF_CAR_POLICE,משטרה
 OFF_CAR_K9,יחידת כלבנים

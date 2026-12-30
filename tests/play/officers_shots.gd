@@ -48,13 +48,21 @@ func look(from: Vector3, at: Vector3, interface: bool = false) -> void:
 		(layer as CanvasLayer).visible = interface
 
 
+## Draws nothing while the scene gets ready (software rendering is slow).
+func start_world(rank: int = 9) -> void:
+	RenderingServer.render_loop_enabled = false
+	await super(rank)
+
+
 func snap(file_name: String) -> void:
+	RenderingServer.render_loop_enabled = true
 	for i: int in 4:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	var image: Image = get_viewport().get_texture().get_image()
 	image.save_png(out_dir.path_join(file_name + ".png"))
 	print("saved ", out_dir.path_join(file_name + ".png"), " draws ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
+	RenderingServer.render_loop_enabled = false
 
 
 func _force_with_men() -> void:
@@ -145,11 +153,14 @@ func shot_street() -> void:
 		await snap("unit_driving")
 	await wait_for(func() -> bool: return unit.task != null and unit.task.kind == &"roadblock" and agent != null and is_instance_valid(agent) and agent.vehicle != null and agent.vehicle.parked, 40.0)
 	await wait_frames(60 * 9)
-	look(j + Vector3(9.0, 3.2, 11.0), j + Vector3(0.0, 0.8, 0.0))
+	look(j + Vector3(5.5, 2.6, 8.5), j + Vector3(-0.5, 0.9, 0.0))
 	await snap("unit_roadblock")
 	TimeWeather.set_hour(22.0)
 	await wait_frames(90)
 	await snap("unit_roadblock_night")
+	await wait_frames(9)
+	await snap("unit_roadblock_night_2")
+	print("LIGHTS ", agent.vehicle.siren_on, " ", agent.vehicle.model.siren_on, " ", agent.vehicle.model.tone, " ", agent.vehicle.model._red.map(func(m: StandardMaterial3D) -> float: return m.emission_energy_multiplier), agent.vehicle.model._light)
 
 
 func shot_partners() -> void:
