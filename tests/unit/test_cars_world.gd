@@ -256,6 +256,7 @@ func test_the_players_own_spikes() -> void:
 	# A gang car drives over it.
 	var gang: DrivableVehicle = _world.spawn_vehicle(&"muscle_car", Transform3D(Basis(Vector3.UP, PI * 0.5), strip.global_position + Vector3(-7.0, 0.0, 0.0)), &"gang", false)
 	gang.linear_velocity = Vector3(16.0, 0.0, 0.0)
+	_world.player.global_position = STREET + Vector3(30.0, 0.2, 9.0)
 	await _steps(90)
 	assert_true(gang.damage.flat_count() >= 2, "%d tyres" % gang.damage.flat_count())
 	vw.spikes.pick_up(strip)
