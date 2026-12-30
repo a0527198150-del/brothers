@@ -845,18 +845,18 @@ RADIO_ACK_COLD_RAFI,קיבלתי.
 RADIO_ACK_COLD_MEIR,שמעתי.
 OFF_SITE_TEST,מחסן {n}
 OFF_SQ_NEED_YOU,"{player}, כאן {unit}. לא מצליחים להיכנס ל{site}. צריך אותך כאן."
-OFF_KIT,ציוד בניידת {n}/{max}:
+OFF_KIT,ציוד בניידת ({count}):
 OFF_KIT_FULL,אין עוד מקום בניידת. צריך להוציא משהו קודם.
 OFF_PAGE_CALLS,קריאות
 OFF_MAP_UNITS,היחידות שלי
 OFF_MAP_NO_UNITS,אין יחידות בשטח
 OFF_MAP_CHOOSE,לבחור מה לעשות
-OFF_MAP_TAP,{what}: ללחוץ על המקום במפה
+OFF_MAP_TAP,{what}: ללחוץ במפה
 OFF_MAP_WITH_YOU,איתך
 OFF_MAP_SENT,{unit}: {what} – נשלח בקשר
 OFF_MAP_NOT_SENT,{unit}: הפקודה לא עברה
 OFF_CALLS_CLOSED,המוקד עוד לא פועל
-OFF_CALLS_OPEN,קריאות פתוחות {n}/{max}
+OFF_CALLS_OPEN,קריאות פתוחות: {count}
 OFF_CALLS_NONE,אין קריאות פתוחות. שלום יקרא לך.
 OFF_CALLS_LAST,קריאות אחרונות
 OFF_CALLS_NO_HISTORY,עוד לא היו קריאות

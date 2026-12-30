@@ -480,7 +480,7 @@ func _build_tab_column(parent: Control) -> void:
 		var button: Button = TabletKit.add_button(_tab_column, tr(str(TAB_KEYS[tab_id])), TabletKit.TAB_BUTTON_SIZE)
 		button.toggle_mode = true
 		button.button_group = group
-		button.alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.custom_minimum_size = Vector2(TAB_COLUMN_WIDTH, 46.0)
 		var selected: StyleBoxFlat = TabletKit.box(TabletKit.NAVY.lightened(0.15), 8, 8)
 		selected.border_color = TabletKit.GOLD

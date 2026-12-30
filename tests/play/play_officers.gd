@@ -10,7 +10,11 @@ func _initialize() -> void:
 func _start() -> void:
 	for i: int in 3:
 		await process_frame
-	var script: GDScript = load("res://tests/play/officers_scenarios.gd") as GDScript
+	var path: String = "res://tests/play/officers_scenarios.gd"
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("--shots="):
+			path = "res://tests/play/officers_shots.gd"
+	var script: GDScript = load(path) as GDScript
 	if script == null or not script.can_instantiate():
 		quit(1)
 		return

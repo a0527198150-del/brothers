@@ -8,7 +8,8 @@ extends PanelContainer
 signal order_sent(unit_id: StringName, command_id: StringName, at: Vector3)
 
 const WIDTH: float = 236.0
-const LIST_HEIGHT: float = 210.0
+const LIST_HEIGHT: float = 104.0
+const ROW_PAD: float = 4.0
 const PARTNER_IDS: Array[StringName] = [&"rafi", &"meir"]
 ## Orders that make sense on a map (no person to aim at).
 const MAP_ORDERS: Array[StringName] = [&"move_to", &"guard", &"roadblock", &"spikes", &"search_building", &"install_camera", &"repair_camera",
@@ -22,7 +23,7 @@ var selected: StringName = &""
 var pending: StringName = &""
 
 var _list: VBoxContainer = null
-var _orders: HFlowContainer = null
+var _orders: GridContainer = null
 var _hint: Label = null
 var _stamp: String = ""
 
@@ -58,7 +59,8 @@ func _ready() -> void:
 	column.add_child(holder)
 	_list = TabletKit.add_scroll_column(holder, 5)
 	_hint = TabletKit.add_paragraph(column, "", TabletKit.TINY_SIZE, TabletKit.GOLD)
-	_orders = HFlowContainer.new()
+	_orders = GridContainer.new()
+	_orders.columns = 2
 	_orders.add_theme_constant_override(&"h_separation", 5)
 	_orders.add_theme_constant_override(&"v_separation", 5)
 	column.add_child(_orders)
@@ -156,6 +158,21 @@ func _make_stamp() -> String:
 	return "|".join(parts)
 
 
+## Less air above and below: everything has to stand beside the map.
+func _make_low(button: Button) -> void:
+	for style: StringName in [&"normal", &"hover", &"pressed", &"disabled", &"focus"]:
+		var box: StyleBox = button.get_theme_stylebox(style)
+		box.content_margin_top = ROW_PAD
+		box.content_margin_bottom = ROW_PAD
+
+
+## Call sign; the partners with their name before it.
+func _name_of(id: StringName) -> String:
+	if PARTNER_IDS.has(id):
+		return "%s · %s" % [tr("RADIO_NAME_" + String(id).to_upper()), RadioSystem.get_call_sign(id)]
+	return RadioSystem.get_call_sign(id)
+
+
 func _state_text(id: StringName) -> String:
 	var unit: PoliceUnit = OfficerForce.shared().get_unit(id)
 	if unit != null:
@@ -183,10 +200,12 @@ func rebuild() -> void:
 	if ids.is_empty():
 		TabletKit.add_paragraph(_list, tr("OFF_MAP_NO_UNITS"), TabletKit.SMALL_SIZE, TabletKit.DIM)
 	for id: StringName in ids:
-		var button: Button = TabletKit.add_button(_list, "%s\n%s" % [RadioSystem.get_call_sign(id), _state_text(id)], TabletKit.TINY_SIZE)
+		var button: Button = TabletKit.add_button(_list, "%s – %s" % [_name_of(id), _state_text(id)], TabletKit.TINY_SIZE)
 		button.name = "Unit_" + String(id)
-		button.alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		button.custom_minimum_size = Vector2(WIDTH - 34.0, 44.0)
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.clip_text = true
+		button.custom_minimum_size = Vector2(WIDTH - 34.0, 0.0)
+		_make_low(button)
 		button.toggle_mode = true
 		button.button_pressed = id == selected
 		button.pressed.connect(select.bind(id, true))
@@ -195,6 +214,9 @@ func rebuild() -> void:
 			var command_id: StringName = StringName(str(command["id"]))
 			var order: Button = TabletKit.add_button(_orders, tr(str(command["label_key"])), TabletKit.TINY_SIZE)
 			order.name = "Order_" + String(command_id)
+			order.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			order.clip_text = true
+			_make_low(order)
 			order.toggle_mode = true
 			order.button_pressed = command_id == pending
 			order.pressed.connect(choose.bind(command_id))

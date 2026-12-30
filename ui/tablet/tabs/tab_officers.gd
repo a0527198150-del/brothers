@@ -132,7 +132,7 @@ func _add_officer_row(parent: Control, officer: Officer) -> void:
 	var line: String = "%s\n%s · %s" % [officer.get_full_name(), unit.get_call_sign() if unit != null else tr("OFF_NO_UNIT"), status[0]]
 	var button: Button = TabletKit.add_button(parent, line, TabletKit.SMALL_SIZE)
 	_named(button, "Officer_%d" % officer.id)
-	button.alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.toggle_mode = true
 	button.button_pressed = officer.id == selected_id
 	button.custom_minimum_size = Vector2(LIST_WIDTH - 16.0, 58.0)
@@ -374,7 +374,7 @@ func _add_kit(parent: Control, unit: PoliceUnit) -> void:
 	var row: HFlowContainer = HFlowContainer.new()
 	row.add_theme_constant_override(&"h_separation", 6)
 	parent.add_child(row)
-	TabletKit.add_text(row, tr("OFF_KIT").format({"n": TabletText.number_ltr(unit.kit.size()), "max": TabletText.number_ltr(_force.cfg.kit_slots)}), TabletKit.TINY_SIZE, TabletKit.SILVER)
+	TabletKit.add_text(row, tr("OFF_KIT").format({"count": TabletText.ltr("%d/%d" % [unit.kit.size(), _force.cfg.kit_slots])}), TabletKit.TINY_SIZE, TabletKit.SILVER)
 	for item: StringName in items:
 		var data: ShopItemData = EconomySystem.get_item(item)
 		var chip: Button = TabletKit.add_button(row, tr(data.name_key) if data != null else String(item), TabletKit.TINY_SIZE)

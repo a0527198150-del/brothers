@@ -43,7 +43,7 @@ func rebuild() -> void:
 		return
 	var open: Array[DispatchCall] = director.get_open_calls()
 	open.sort_custom(func(a: DispatchCall, b: DispatchCall) -> bool: return a.get_priority() < b.get_priority())
-	TabletKit.add_text(self, tr("OFF_CALLS_OPEN").format({"n": TabletText.number_ltr(open.size()), "max": TabletText.number_ltr(director.settings.max_open_calls)}),
+	TabletKit.add_text(self, tr("OFF_CALLS_OPEN").format({"count": TabletText.ltr("%d/%d" % [open.size(), director.settings.max_open_calls])}),
 			TabletKit.TEXT_SIZE, TabletKit.SILVER, &"ui_bold")
 	if open.is_empty():
 		TabletKit.add_paragraph(self, tr("OFF_CALLS_NONE"), TabletKit.SMALL_SIZE)
