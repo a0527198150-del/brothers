@@ -36,6 +36,7 @@ const LATERAL_MPS: float = 2.6
 const BLOCKED_OVERTAKE_S: float = 0.8
 const BLOCKED_STEP_S: float = 9.0
 const CHASE_TURN_RATE: float = 1.7
+const REROUTE_MOVED_M: float = 7.0
 const CHASE_REROUTE_S: float = 1.4
 const DIRECT_CHASE_M: float = 38.0
 const SIREN_PATH: String = "res://audio/sfx/siren_wail.wav"
@@ -72,6 +73,7 @@ var _gap: float = INF
 var _person_ahead: bool = false
 var _sense_s: float = 0.0
 var _reroute_s: float = 0.0
+var _routed_to: Vector3 = Vector3.INF
 var _direct: bool = false
 var _siren_player: AudioStreamPlayer3D = null
 var _braking: bool = false
@@ -319,7 +321,13 @@ func _step_chase(delta: float) -> void:
 	_direct = false
 	if (_reroute_s <= 0.0 or route == null) and routes != null:
 		_reroute_s = CHASE_REROUTE_S
-		route = routes.find_route(global_position, _guess_target(), _heading)
+		var goal: Vector3 = _guess_target()
+		# A way that still leads to him is kept: planned anew every second the car turned to and fro where both ways round
+		# are about as long.
+		if route != null and offset < route.length - 2.0 and _routed_to.distance_to(goal) < maxf(REROUTE_MOVED_M, distance * 0.12):
+			return
+		_routed_to = goal
+		route = routes.find_route(global_position, goal, _heading)
 		offset = 0.0
 		_lateral = 0.0
 

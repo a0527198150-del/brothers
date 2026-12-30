@@ -248,6 +248,19 @@ func play_transport_to_the_cells() -> void:
 
 
 ## Pursue a runner on foot, far away as data and near as real people.
+## Where a unit is and what holds it (after a failure).
+func _print_unit(unit: PoliceUnit, goal: Vector3) -> void:
+	var agent: UnitAgent = sim.get_agent(unit)
+	var text: String = "      unit at %s, %.0f m from its goal %s" % [unit.position.snappedf(0.1), unit.position.distance_to(goal), goal.snappedf(0.1)]
+	if agent != null:
+		var car: UnitVehicle = agent.vehicle
+		text += ", car driving %s speed %.1f gap %.1f blocked %.1f direct %s target %s route %s offset %.0f" % [car.driving, car.speed, car._gap, car.blocked_s, car._direct,
+				car.chase_target, car.route.length if car.route != null else -1.0, car.offset]
+	if unit.task != null:
+		text += ", task %s phase %s elapsed %.0f" % [unit.task.kind, unit.task.phase, unit.task.elapsed_s]
+	print(text)
+
+
 func play_pursue_runner() -> void:
 	var j: Vector3 = junction(world.player.global_position)
 	await player_at(j + Vector3(10.5, 0.0, 10.5))
@@ -258,6 +271,8 @@ func play_pursue_runner() -> void:
 	RadioSystem.place_mark(man.global_position, &"runner2", &"person")
 	ok(RadioSystem.send_command(unit.id, &"pursue"), "pursue ordered")
 	ok(await wait_for(func() -> bool: return not is_instance_valid(man) or man.arrestable.is_arrested(), 150.0), "caught (mode %s, unit %s)" % [man.mode if is_instance_valid(man) else -1, unit.state])
+	if is_instance_valid(man) and not man.arrestable.is_arrested():
+		_print_unit(unit, man.global_position)
 	ok(await wait_for(func() -> bool: return unit.arrests >= 1, 5.0), "counted for the unit")
 
 
