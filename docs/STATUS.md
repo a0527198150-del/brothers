@@ -7,12 +7,12 @@
 ## 1. איפה כל דבר נמצא
 | ענף ב-GitHub | commit | מה יש בו | בדיקות (הורצו 30.12) | מצב |
 |---|---|---|---|---|
-| `claude/trumdor-full-build-3w6iuc` | ראו git log | הבסיס + העיר + הים, הרכבות והאוויר, ממוזגים | 604 עברו, 0 נכשלו | תקין |
+| `claude/trumdor-full-build-3w6iuc` | ראו git log | הבסיס + העיר + הים + המבנים + הרכבים + הקרב, ממוזגים | 771 עברו, 0 נכשלו | תקין |
 | `wip/city` | 871415f | כל העיר, כבישים, גשרים, מפה, מזג אוויר | 523 / 0 | גמור, **כבר ממוזג** |
 | `wip/marine` | a94bc2d | סירות, רכבת משא, הקו האדום, מסוק, רחפן, מטוסים | 81 משלו, עוברות אחרי המיזוג | גמור, **כבר ממוזג** |
-| `wip/landmarks` | 0114088 | פנים מבנים, 12 מקומות ברובע הדרומי, כל התחנה, המטה הראשי | 526 / 0 | גמור, לא ממוזג |
-| `wip/cars` | 17ad73e | 40 סוגי רכב, נזק, מרדפים, עצירת רכב, מרוצים | 494 / 0 | גמור, לא ממוזג |
-| `wip/combat` | 74b4b07 | נשק, ציוד, פציעות, קרב, אויבים | 584 / 0 | גמור, לא ממוזג |
+| `wip/landmarks` | 0114088 | פנים מבנים, 12 מקומות ברובע הדרומי, כל התחנה, המטה הראשי | 526 / 0 | גמור, **כבר ממוזג** (de15126) |
+| `wip/cars` | 17ad73e | 40 סוגי רכב, נזק, מרדפים, עצירת רכב, מרוצים | 494 / 0 | גמור, **כבר ממוזג** (5820c4d) |
+| `wip/combat` | 74b4b07 | נשק, ציוד, פציעות, קרב, אויבים | 584 / 0 | גמור, **כבר ממוזג** (ba04af2) |
 | `wip/station` | 8f0e352 | ניהול התחנה, חקירות, ראיות, מצלמות, טאבלט | 556 / 1 | גמור, תיקון קטן אחד (סעיף 4) |
 | `wip/officers` | b2c11b6 | שוטרים ויחידות, 24 סוגי קריאות, פקודות | 509 / 0; במשחק מדומה 4 תרחישים נכשלים | נעצר לקראת הסוף, **אין לו מסמך מסירה** |
 | `wip/stage` | bb115b9 | מסגרת המשימות + 0.1–0.4 ו-1.1–1.3 | 498 / 2; כל 7 המשימות עוברות בבוט | נעצר באמצע חיבור הקרב |
@@ -33,16 +33,18 @@
   (`tests/unit/test_marine_missions.gd`), אבל המשימות עצמן לא כתובות.
 
 ## 3. מיזוג – הצעד הראשון כשממשיכים
-סדר: landmarks → cars → combat → station → officers → stage. אחרי כל אחד: `python3 tools/merge_strings.py --update` (או בלי),
+landmarks, cars ו-combat כבר ממוזגים. נשאר, לפי הסדר: station → officers → stage. אחרי כל אחד: `python3 tools/merge_strings.py --update` (או בלי),
 `--import`, `tools/build_city.sh` אם הגנרטור או הפריסות השתנו, `tools/ci/test_parallel.sh 6`, `python3 tools/content_check.py`, push.
 - **בכל המיזוגים** `data/world/game_world_extensions.tres` הוא איחוד של כל השורות. `localization/strings.csv` נוצר מחדש
   (`.gitattributes`, merge driver בשם `regen`: `git config merge.regen.driver true`).
-- **landmarks:** לקחת את `district_generator.gd`, `layouts/`, `roads/` של העיר, לשמור `data/districts/landmarks_south_quarter.gd`,
-  ואז `tools/build_city.sh south_quarter`. סעיף "For the merge" במסמך שלו (כולל לוח החשמל של 0.4).
-- **cars:** `world/traffic/traffic_manager.gd`, `life_tuning.gd`, `district_life.gd`: לקחת של העיר ולהעביר פנימה `spawn_car(type)`,
-  `set_criminal`, `take_over / let_go / keep`. הכבישים: `RoadNetwork.from_graph(CityRoads.get_graph(), CityRoads.get_street_table(),
-  [], CityRoads.get_lane_streets())`, `VehicleSurface.set_provider(CityRoads.get_surface)`.
-- **combat:** `pedestrian_crowd.gd`; מול stage: `suspect.gd`, `player_controller.gd`, `human_model.gd`, `arrestable_component.gd`.
+- **מה השתנה בשלושת המיזוגים ונוגע לבאים:**
+  - `TrafficManager`: `Car.half_len` נקרא עכשיו `half_length`; `Car.type` = סוג רכב מ-`VehicleCatalog`, `Car.model` = הצורה הפשוטה מרחוק;
+    `spawn_car(lane, offset, criminal, type)`, `set_criminal(car, value, kind)`, `take_over / let_go / keep`. אין יותר `TrafficCar.body_type`.
+  - `DistrictLife.graph` (`CityLaneGraph`) במקום `traffic_graph.graph`; `DistrictTrafficGraph` לא קיים.
+  - `RoadNetwork.from_city()`: כל הכבישים, החלפת נתיב, שערים (`gated`, `shut_gates`), `next_toward()`, `straight_on()`. `Lane.closed` = סגור תמיד.
+  - יש `SpikeStrip` אחד (`vehicles/chase/spike_strip.gd`); מלאי תא המטען ב-`TrunkStock`.
+  - 0.4: לוח החשמל נמצא במרתף האמיתי (`loc_station_room_power_panel`), ראו "For the merge" ב-`docs/handoff/landmarks.md`.
+  - כדור שפוגע ברכב אמיתי מזיק לו; אי אפשר לירות על רכב שיושבים בו אזרחים (`DrivableVehicle.carries_civilians()`).
 - **station:** איחודים קטנים (`city_map_view.gd`, `district_life.gd`, `human_model.gd`, `new_game.gd`).
 - **officers:** `traffic_manager.gd`, `traffic_light.gd`, `suspect.gd`, `data/radio/commands.json`. המוקד קורא עדיין רק את הפריסה
   של הרובע הדרומי; צריך לעבור ל-`CityLayout`.
@@ -54,11 +56,12 @@
    `test_tablet_ui::test_map_markers_follow_the_game_state` (סימון היעד על המפה אחרי המעבר למסגרת החדשה).
 3. `wip/officers` (`tests/play/play_officers.gd`): `call_bag_snatch` נתקע כשהשחקן אמור להחזיר את התיק; `unit_car_theft` ו-
    `unit_unit_needs_help` – היחידה לא חוזרת לסיור אחרי ההסעה; `play_squads_take_the_warehouses` – התגבורת לא כובשת את המחסן.
-4. ביצועים: מבט רחוב ברובע הדרומי 545–885 draw calls במקום 500 לפני מיזוג העיר. אחרי המיזוג למדוד שוב.
+4. ביצועים, נמדד אחרי שלושת המיזוגים (חמישה מבטי רחוב ברובע הדרומי, רמה נמוכה, בלי ממשק): 228–378 draw calls, 199–279 אלף משולשים
+   (`world/landmarks/test/world_shot.gd -- --quality=0`). עם הממשק עוד 16 עד 55. שני מבטים מעל 250 אלף משולשים.
 5. שום דבר לא נבדק על Windows, על כרטיס גרפי אמיתי, עם שלט או באוזן. fps במחשב המשפחה לא ידוע.
 
 ## 5. מה נשאר, לפי שלב
-- **שלב 1:** שישה המיזוגים, תיקון סעיף 4, בנייה של המשחק השלם ובדיקת רשימת הקבלה, מדריך למתחילים.
+- **שלב 1:** שלושת המיזוגים שנשארו, תיקון סעיף 4, בנייה של המשחק השלם ובדיקת רשימת הקבלה, מדריך למתחילים.
 - **שלב 2:** 1.4–1.10, השוק הישן בפירוט (ציוני דרך ופנים), משימות צד של שתי השכונות, גיוס המרגלים.
 - **שלב 3:** פרק 2 (10), אזור התעשייה בפירוט, משימות צד.
 - **שלב 4:** פרק 3 (10), הנמל בפירוט, משימות צד.
@@ -73,7 +76,7 @@
 3. גל שלישי: משימות, סוכן לכל פרק, לפי `docs/build/MISSIONS.md`; משימה גמורה כשהבוט מסיים אותה עם `helped 0 times`.
 4. ליטוש, ואז משחק שלם.
 
-בדיקות: `tools/ci/test_parallel.sh 6` (604 בדיקות; בדיקות הרכבות רצות בזמן אמיתי, לכן כמה דקות),
+בדיקות: `tools/ci/test_parallel.sh 6` (771 בדיקות; בדיקות הרכבות רצות בזמן אמיתי, לכן כמה דקות),
 משימות: `godot --headless --fixed-fps 30 --path . -s res://tests/play/run_play.gd -- all`.
 
 ## 7. שאלות פתוחות לאח ולאלחנן
