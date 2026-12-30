@@ -834,8 +834,13 @@ func play_squads_take_the_warehouses() -> void:
 	if not results.has(&"w3"):
 		ok(await wait_for(func() -> bool: return not help.is_empty() or results.has(&"w3"), 240.0), "the third asks for help")
 		if not results.has(&"w3"):
-			press(&"radio_yes")
-			ok(await wait_for(func() -> bool: return results.has(&"w3"), 260.0), "with help it falls")
+			# The question waits its turn on the radio, and they ask again: Y whenever it is on the air.
+			for i: int in 130:
+				if RadioSystem.active_request.get("text_key", "") == "OFF_SQ_HELP":
+					press(&"radio_yes")
+				if await wait_for(func() -> bool: return results.has(&"w3"), 2.0):
+					break
+			ok(results.has(&"w3"), "with help it falls")
 	ok(not results.has(&"w4"), "the locked one waits for the player")
 	print("      ", results)
 	squads.end()
