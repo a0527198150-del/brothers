@@ -110,6 +110,12 @@ static func spot(landmark: String, spot_name: String, offset: Vector3 = Vector3.
 	return at(StringName("loc_%s_%s" % [landmark, spot_name]), offset, yaw_degrees)
 
 
+## True when the world has this location (a landmark that is built into this version): for a cast() or a table that
+## differs with and without the building. False without a world (lint).
+func has_place(location_id: StringName) -> bool:
+	return world != null and bool(world.call(&"has_location", location_id))
+
+
 ## Like at(), but offset and yaw are in world axes (x east, z south; yaw 0 looks north).
 static func near(location: Variant, offset: Vector3 = Vector3.ZERO, yaw_degrees: float = 0.0) -> MissionPlace:
 	var place: MissionPlace = at(location, offset, yaw_degrees)

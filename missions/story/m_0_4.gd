@@ -3,6 +3,7 @@ extends MissionScript
 ## armory, Shalom on the air, the wall of monitors, and Buddy starts the old patrol car. The town is open.
 
 const PANEL_M: float = 11.3
+const PANEL_ROOM: StringName = &"loc_station_room_power_panel"
 const FLOOR_S: float = 1.0
 const WINDOW_Z: float = 1780.07
 const WARM: Color = Color(1.0, 0.86, 0.6)
@@ -32,9 +33,10 @@ func define(b: MissionBuilder) -> MissionData:
 
 func places() -> Dictionary:
 	return {
-		&"panel": at(&"loc_station_basement", Vector3(PANEL_M, 0.0, -0.1), 90.0),
-		&"panel_front": at(&"loc_station_basement", Vector3(PANEL_M - 1.3, 0.0, 0.0), -90.0),
-		&"buddy_panel": at(&"loc_station_basement", Vector3(PANEL_M - 1.9, 0.0, -0.55), -110.0),
+		# The fuse box: the real room in the basement, else a panel on the wall of the old corridor.
+		&"panel": at(PANEL_ROOM, Vector3(-0.8, 0.0, 0.0), -90.0).or_at(at(&"loc_station_basement", Vector3(PANEL_M, 0.0, -0.1), 90.0)),
+		&"panel_front": at(PANEL_ROOM, Vector3.ZERO, 90.0).or_at(at(&"loc_station_basement", Vector3(PANEL_M - 1.3, 0.0, 0.0), -90.0)),
+		&"buddy_panel": at(PANEL_ROOM, Vector3(0.9, 0.0, 0.7), 100.0).or_at(at(&"loc_station_basement", Vector3(PANEL_M - 1.9, 0.0, -0.55), -110.0)),
 		&"locker": at(&"loc_station_room_locker_room", Vector3(1.6, 0.0, 0.6), 180.0),
 		&"buddy_car": at(&"loc_station_garage", Vector3(-0.2, 0.0, -6.0), 180.0),
 		# The front of the station and who looks at it.
@@ -51,13 +53,15 @@ func places() -> Dictionary:
 func cast() -> Array[CastEntry]:
 	var list: Array[CastEntry] = [
 		person(&"buddy", &"buddy_panel"),
-		use_point(&"power_panel", &"panel", "MISSION_0_4_PROMPT_PANEL").with({"model": &"power_panel"}),
+		use_point(&"power_panel", &"panel", "MISSION_0_4_PROMPT_PANEL").with({"model": &"" if has_place(PANEL_ROOM) else &"power_panel"}),
 		use_point(&"gear_locker", &"locker", "MISSION_0_4_PROMPT_LOCKER", 1.5).with({"model": &"cabinet"}),
 		person(&"shaul", &"shaul_street").during([&"lights"]).looks_at(&"front"),
 		kid(&"boy_1", &"boy_1", &"yoni").during([&"lights"]),
 		kid(&"boy_2", &"boy_2", &"shmulik").during([&"lights"]),
 		item(&"ball", &"ball", &"basketball").during([&"lights"]),
 	]
+	if _has_floors():
+		return list
 	# One lamp entry per floor: its windows and a light that falls on the wall.
 	for floor_index: int in 3:
 		var windows: Array[Vector3] = []
@@ -88,9 +92,19 @@ func shots(scene_id: StringName) -> Array[SceneShot]:
 
 
 func _lights_on() -> void:
+	if _has_floors():
+		for storey: int in range(-1, 3):
+			stage.after(0.8 + FLOOR_S * float(storey + 1), world.station.call.bind(&"set_floor_power", storey, true))
+		stage.after(1.0 + FLOOR_S * 4.0, world.station.set_run_down.bind(false))
+		return
 	world.station.set_run_down(false)
 	for floor_index: int in 3:
 		stage.after(0.8 + FLOOR_S * float(floor_index), stage.set_light.bind(StringName("floor_%d" % floor_index), true))
+
+
+## The station with real upper floors lights them itself.
+func _has_floors() -> bool:
+	return world != null and world.station.has_method(&"set_floor_power")
 
 
 func on_start() -> void:
@@ -110,6 +124,7 @@ func on_step(step_id: StringName) -> void:
 		&"ending":
 			TimeWeather.set_hour(maxf(TimeWeather.hour, 20.7))
 	if stage.data.find_step(step_id) > stage.data.find_step(&"lights"):
+		world.station.set_run_down(false)
 		for floor_index: int in 3:
 			stage.set_light(StringName("floor_%d" % floor_index), true)
 
