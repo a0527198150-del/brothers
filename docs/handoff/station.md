@@ -1,5 +1,7 @@
 # Hand-off: station (the enterable police station of the South Quarter)
 
+The rest of the building (basement, upper storeys, roof, yard, shop rooms) came later: see `landmarks.md`.
+
 Author: station agent, 2026-12-13. Godot 4.7.2, Compatibility. Built and tested in `/tmp/station/proj` (a copy);
 only the files below were copied back. Nothing committed.
 

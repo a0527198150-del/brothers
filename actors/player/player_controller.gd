@@ -94,6 +94,8 @@ var _tackle_distance: float = 0.0
 var _climb_from: Vector3 = Vector3.ZERO
 var _climb_top: Vector3 = Vector3.ZERO
 var _climb_to: Vector3 = Vector3.ZERO
+var _climb_total_s: float = 0.0
+var _climb_first_leg: float = 0.55
 var _cover_normal: Vector3 = Vector3.ZERO
 var _cover_point: Vector3 = Vector3.ZERO
 var _cover_low: bool = false
@@ -478,7 +480,7 @@ func find_interactable() -> Interactable:
 		var to_item: Vector3 = item.global_position - global_position
 		to_item.y = 0.0
 		var distance: float = to_item.length()
-		if distance > item.range_m:
+		if distance > item.range_m or not item.is_height_reachable(global_position.y):
 			continue
 		var dot: float = facing.dot(to_item / distance) if distance > 0.05 else 1.0
 		if dot < tuning.interact_cone_dot and distance > tuning.capsule_radius * 3.0:
@@ -687,6 +689,8 @@ func _try_climb() -> bool:
 	var height: float = top.y - global_position.y
 	if height < tuning.climb_min_height or height > tuning.climb_max_height:
 		return false
+	_climb_total_s = tuning.climb_time_s
+	_climb_first_leg = 0.55
 	_climb_from = global_position
 	_climb_top = Vector3(global_position.x, top.y + 0.05, global_position.z)
 	_climb_to = Vector3(hit_point.x, top.y + 0.05, hit_point.z) + facing * (tuning.capsule_radius + 0.35)
@@ -696,13 +700,28 @@ func _try_climb() -> bool:
 	return true
 
 
+## Climbs a ladder (landmarks): from here straight to [param via] (the first [param first_leg] of the time), then to
+## [param to]. Refused while he is busy. The camera follows; input waits until he is there.
+func start_ladder_climb(via: Vector3, to: Vector3, duration_s: float, first_leg: float) -> bool:
+	if mode != Mode.NORMAL:
+		return false
+	_leave_cover()
+	_climb_from = global_position
+	_climb_top = via
+	_climb_to = to
+	_climb_total_s = duration_s
+	_climb_first_leg = clampf(first_leg, 0.01, 0.99)
+	_set_mode(Mode.CLIMBING, duration_s)
+	return true
+
+
 func _update_climb(delta: float) -> void:
 	_mode_left_s -= delta
-	var t: float = 1.0 - clampf(_mode_left_s / maxf(tuning.climb_time_s, 0.01), 0.0, 1.0)
-	if t < 0.55:
-		global_position = _climb_from.lerp(_climb_top, t / 0.55)
+	var t: float = 1.0 - clampf(_mode_left_s / maxf(_climb_total_s, 0.01), 0.0, 1.0)
+	if t < _climb_first_leg:
+		global_position = _climb_from.lerp(_climb_top, t / _climb_first_leg)
 	else:
-		global_position = _climb_top.lerp(_climb_to, (t - 0.55) / 0.45)
+		global_position = _climb_top.lerp(_climb_to, (t - _climb_first_leg) / (1.0 - _climb_first_leg))
 	velocity = Vector3.ZERO
 	model.move_speed = 0.0
 	if _mode_left_s <= 0.0:

@@ -38,7 +38,8 @@ static var _puddles: NoiseTexture2D = null
 static func get_material(key: StringName) -> Material:
 	if _cache.has(key):
 		return _cache[key]
-	var mat: Material = _create(key)
+	# Interior keys ("in_*": plaster, tiles, linoleum, carpet, wood panels, corrugated metal...) live in the kit.
+	var mat: Material = InteriorMaterials.create(key) if InteriorMaterials.is_interior_key(key) else _create(key)
 	_cache[key] = mat
 	return mat
 

@@ -8,6 +8,8 @@ var world: Node3D = null
 
 func before_each() -> void:
 	SpecialWeather.force_state(SpecialWeather.CLEAR)
+	# A game world of an earlier test may have plugged in the city's sea, which follows TimeWeather only.
+	WaterProbe.use_surface(Callable())
 	WaterProbe.use_basin(BASIN)
 	WaterProbe.snap()
 	world = Node3D.new()
