@@ -75,7 +75,14 @@ xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3
 ```
 
 ## Verified
-VERIFIED_BLOCK
+- 105 unit tests in `tests/unit/test_combat_{rules,loadout,gear,enemies,world}.gd` (real keys where a key exists); whole suite: 584
+  passed, 0 failed, no script errors; `content_check.py`: 0 findings.
+- 10 simulated stories (real physics, AI and keys), each twice, 0 problems: three street men; six with a boss (5 of 6 arrested in about
+  100 s, 42 shots fired at the police, 6 hits); boys crossing the yard (no shot ever with a boy in the line); first aid by Rafi and the
+  ambulance; the officer lifted by Meir; two silent takedowns; stun grenade from the wheel + taser; and in the real game world a street
+  fight with traffic, alone to the hospital ($300, four hours, station door), first aid by hand with E and the ambulance on the streets.
+- Pictures of all twelve situations looked at and fixed. The HUD costs about 16 draw calls, the open wheel about 38 more. The city view it
+  was measured in has about 700 without it, above the 500 of the low preset; that is not from this area and was not looked into.
 
 ## Known limits
 - Rafi and Meir of mission 0.1 (`SlicePartner`) have no AI: they help the officer up, they do not fight. Use `world.spawn_partner(&"rafi")`.
