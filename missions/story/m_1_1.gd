@@ -40,7 +40,7 @@ func places() -> Dictionary:
 		&"rafi_board": at(&"loc_station_room_staff_room", Vector3(-1.9, 0.0, -3.6), -40.0),
 		&"meir_board": at(&"loc_station_room_staff_room", Vector3(1.5, 0.0, -3.4), 30.0),
 		# The garage on Street 11, its yard and the lane behind it.
-		&"front": pos(Vector3(1330.0, 0.0, 2371.0), 180.0),
+		&"front": near(&"loc_garage_st11_door", Vector3(-5.0, 0.0, -7.2), 180.0).or_at(pos(Vector3(1330.0, 0.0, 2371.0), 180.0)),
 		&"boys": spot("garage_st11", "kids_wall").or_at(pos(Vector3(1318.0, 0.0, 2377.2), 180.0)),
 		&"home_1": pos(Vector3(1395.0, 0.0, 2374.6)),
 		&"home_2": pos(Vector3(1440.0, 0.0, 2361.0)),

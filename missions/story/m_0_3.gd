@@ -55,7 +55,7 @@ func places() -> Dictionary:
 		&"shelf_1": pos(Vector3(1451.0, 0.0, 2262.0), 90.0),
 		&"shelf_2": pos(Vector3(1451.0, 0.0, 2266.0), 90.0),
 		&"desk": pos(Vector3(1469.0, 0.0, 2256.2), 90.0),
-		&"list": spot("warehouse_st9", "list", Vector3(0.0, 0.8, 0.6)).or_at(pos(Vector3(1469.0, 0.78, 2256.0), 80.0)),
+		&"list": spot("warehouse_st9", "list", Vector3(-0.1, 0.8, -1.5)).or_at(pos(Vector3(1469.0, 0.78, 2256.0), 80.0)),
 		&"lamp_desk": pos(Vector3(1469.0, 3.1, 2256.2)),
 		&"lamp_gear": pos(Vector3(1481.0, 3.4, 2266.0)),
 		&"breaker": spot("warehouse_st9", "inside", Vector3(-2.2, 0.0, -2.6), 180.0).or_at(pos(Vector3(1441.0, 0.0, 2246.5), 180.0)),
@@ -157,3 +157,9 @@ func on_event(event_id: StringName, subject_id: StringName) -> void:
 		stage.set_light(&"lamp_desk", false)
 		stage.set_light(&"lamp_gear", false)
 		stage.set_landmark(&"warehouse_st9", &"lights", "off")
+
+
+func autoplay(bot: MissionBot, step_id: StringName) -> bool:
+	if step_id == &"gear" and not MissionManager.was_event_seen(&"collected", &"shipping_list"):
+		await bot.use(&"shipping_list")
+	return false

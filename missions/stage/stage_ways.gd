@@ -48,11 +48,12 @@ func tick(delta: float) -> void:
 	_search()
 
 
-## Leaves of the doors that open for people (LandmarkDoor: not locked, opens_for_people).
-static func get_open_doors(tree: SceneTree) -> Array[RID]:
+## Leaves of the doors that open for people (LandmarkDoor: not locked, opens_for_people). [param for_player]: also those
+## that only the officer opens, with E.
+static func get_open_doors(tree: SceneTree, for_player: bool = false) -> Array[RID]:
 	var leaves: Array[RID] = []
 	for door: Node in tree.get_nodes_in_group(DOORS_GROUP):
-		if bool(door.get(&"locked")) or not bool(door.get(&"opens_for_people")):
+		if bool(door.get(&"locked")) or not bool(door.get(&"usable")) or not (for_player or bool(door.get(&"opens_for_people"))):
 			continue
 		for leaf: Node in door.get_children():
 			if leaf is AnimatableBody3D:

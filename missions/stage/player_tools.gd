@@ -401,7 +401,9 @@ func _update_spotting(delta: float) -> void:
 			var to_spot: Vector3 = spot.global_position - eye.global_position
 			if to_spot.length() > (SPOT_FAR_RANGE_M if view != View.NONE else SPOT_RANGE_M):
 				continue
-			var allowed: float = SPOT_CONE_DEG if view == View.NONE else fov * 0.3
+			# Near by the thing itself fills more of the picture.
+			var own: float = rad_to_deg(atan2(float(spot.get_meta(&"size", 1.0)) * 0.4, to_spot.length()))
+			var allowed: float = maxf(SPOT_CONE_DEG if view == View.NONE else fov * 0.3, own)
 			if rad_to_deg((-eye.global_basis.z).angle_to(to_spot)) <= allowed and _is_visible(eye.global_position, spot.global_position, spot):
 				found = spot.get_meta(&"cast_id") as StringName
 				break
