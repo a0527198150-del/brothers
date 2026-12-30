@@ -68,7 +68,7 @@ func test_lanes_join_without_gaps_and_keep_right() -> void:
 	var wrong: int = 0
 	for i2: int in g.segment_lanes:
 		var near: Dictionary = CityRoads.nearest_link(g.sample(i2, g.lane_length[i2] * 0.5))
-		var l: RoadNetwork.Link = g.net.links[g.lane_link[i2]]
+		var l: CityRoadNet.Link = g.net.links[g.lane_link[i2]]
 		if int(near["link"]) != g.lane_link[i2]:
 			continue
 		var forward: bool = g.lanes_of_link(g.lane_link[i2], true).has(i2)
@@ -131,7 +131,7 @@ func test_bridge_and_tunnel_carry_routes() -> void:
 
 
 func test_roads_meet_at_the_plan_coordinates() -> void:
-	var net: RoadNetwork = CityRoads.get_network()
+	var net: CityRoadNet = CityRoads.get_network()
 	var spots: Array[Vector3] = []
 	for z: float in CityPlan.CONNECT_X1000_SOUTH:
 		spots.append(Vector3(1000.0, 0.0, z))
@@ -154,8 +154,8 @@ func test_roads_meet_at_the_plan_coordinates() -> void:
 		assert_true(_junction_near(net, Vector3(CityPlan.RING_EAST_X, 0.0, z5)), "east ring road junction at z %d" % z5)
 
 
-static func _junction_near(net: RoadNetwork, p: Vector3) -> bool:
-	for n: RoadNetwork.RoadNode in net.nodes:
+static func _junction_near(net: CityRoadNet, p: Vector3) -> bool:
+	for n: CityRoadNet.RoadNode in net.nodes:
 		if n.arms.size() >= 3 and Vector2(n.pos.x - p.x, n.pos.z - p.z).length() < 30.0:
 			return true
 	return false
@@ -165,7 +165,7 @@ func test_lights_only_where_streets_meet() -> void:
 	var g: CityLaneGraph = CityRoads.get_graph()
 	assert_true(g.light_nodes.size() > 60, "signal junctions (%d)" % g.light_nodes.size())
 	for ni: int in g.light_nodes:
-		var node: RoadNetwork.RoadNode = g.net.nodes[ni]
+		var node: CityRoadNet.RoadNode = g.net.nodes[ni]
 		assert_true(node.car_arms().size() >= 3, "a light only at a junction: %s" % node.pos)
 	var rules: Dictionary = {}
 	for i: int in g.segment_lanes:
@@ -184,7 +184,7 @@ func test_street_and_junction_names() -> void:
 	assert_eq(next[0], "DISTRICT_STREET_4", "own street first")
 	assert_eq(next[1], "DISTRICT_AVE_LIBERTY", "then the avenue ahead")
 	# Every road that can be asked for has a Hebrew name.
-	for r: RoadNetwork.Road in CityRoads.get_network().roads:
+	for r: CityRoadNet.Road in CityRoads.get_network().roads:
 		if r.name_key != "":
 			assert_true(TranslationServer.translate(r.name_key) != r.name_key, "%s has a name" % r.name_key)
 
@@ -194,7 +194,7 @@ func test_surfaces_and_speed() -> void:
 	assert_eq(CityRoads.get_surface(Vector3(1800.0, 0.0, 1350.0)), &"rail", "on the freight track")
 	assert_true(CityRoads.get_surface(Vector3(1574.6, 0.0, 1850.0)) in [&"sidewalk", &"concrete"], "pavement")
 	var kinds: Dictionary = {}
-	for l: RoadNetwork.Link in CityRoads.get_network().links:
+	for l: CityRoadNet.Link in CityRoads.get_network().links:
 		if l.road.cars:
 			kinds[CityRoads.get_surface(_mid(l))] = true
 	for want: StringName in [&"asphalt", &"cobble", &"gravel"]:
@@ -203,7 +203,7 @@ func test_surfaces_and_speed() -> void:
 	assert_true(CityRoads.get_speed_limit(STATION) < 16.0, "city speed on Street 4")
 
 
-static func _mid(l: RoadNetwork.Link) -> Vector3:
+static func _mid(l: CityRoadNet.Link) -> Vector3:
 	return (l.pts[0] + l.pts[1]) * 0.5
 
 
@@ -238,6 +238,20 @@ func test_gates_stop_lanes() -> void:
 	assert_true(round_trip > short + 800.0, "round the closed bridge: %.0f m instead of %.0f" % [round_trip, short])
 	CityRoads.set_gate_closed(CityFrame.GATE_HARBOR_BRIDGE, false)
 	assert_false(CityRoads.set_gate_closed(&"no_such_gate", true), "unknown gate")
+
+
+func test_street_table_for_other_drivers() -> void:
+	var ids: Dictionary = {}
+	for row: Dictionary in CityRoads.get_street_table():
+		assert_false(ids.has(row["id"]), "%s only once" % row["id"])
+		ids[row["id"]] = row
+	assert_eq(String(ids[&"street_4"]["name_key"]), "DISTRICT_STREET_4")
+	var lanes: Array[StringName] = CityRoads.get_lane_streets()
+	assert_eq(lanes.size(), CityRoads.get_graph().get_lane_count(), "one id per lane")
+	for id: StringName in lanes:
+		if not ids.has(id):
+			fail("lane on unknown road '%s'" % id)
+			return
 
 
 func test_district_lookup() -> void:

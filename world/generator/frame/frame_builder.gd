@@ -18,7 +18,7 @@ const DOCK_Z1: float = 1180.0
 const LAMP_STEP_M: float = 32.0
 
 
-static func build_chunk(ctx: ChunkContext, net: RoadNetwork) -> void:
+static func build_chunk(ctx: ChunkContext, net: CityRoadNet) -> void:
 	_river_bank(ctx, CityPlan.RIVER_Z1, 1.0)
 	_river_bank(ctx, CityPlan.RIVER_Z0, -1.0)
 	_sea_front(ctx)

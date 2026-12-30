@@ -51,7 +51,7 @@ func _initialize() -> void:
 	if not bake:
 		quit(0)
 		return
-	var net: RoadNetwork = RoadNetwork.build(layouts, CityFrame.roads())
+	var net: CityRoadNet = CityRoadNet.build(layouts, CityFrame.roads())
 	print("roads: %d, links %d, nodes %d (%d ms)" % [net.roads.size(), net.links.size(), net.nodes.size(), Time.get_ticks_msec() - t0])
 	var failed: int = 0
 	for id4: StringName in ids:

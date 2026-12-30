@@ -7043,7 +7043,7 @@ lots = Array[Dictionary]([{
 "facing": 0.0,
 "id": &"river_green_16",
 "kind": &"park",
-"rect": Rect2(1964, 1511.5, 58, 21)
+"rect": Rect2(1964, 1511.5, 34, 21)
 }, {
 "facing": 3.141592653589793,
 "floors_max": 5,

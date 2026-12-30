@@ -1,4 +1,4 @@
-class_name RoadNetwork
+class_name CityRoadNet
 extends RefCounted
 ## The roads of the whole city as one network: every street and path of every district layout plus the city
 ## frame (bridges, tunnel, ring road, coast road, highway) becomes a Road; where roads meet, a Node; the piece
@@ -169,8 +169,8 @@ var nodes: Array[RoadNode] = []
 
 
 ## Network of [param layouts] (any null entries are skipped) and the extra [param frame_roads].
-static func build(layouts: Array[DistrictLayout], frame_roads: Array[Road]) -> RoadNetwork:
-	var net: RoadNetwork = RoadNetwork.new()
+static func build(layouts: Array[DistrictLayout], frame_roads: Array[Road]) -> CityRoadNet:
+	var net: CityRoadNet = CityRoadNet.new()
 	for lay: DistrictLayout in layouts:
 		if lay == null:
 			continue

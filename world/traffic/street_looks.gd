@@ -1,4 +1,4 @@
-class_name PeopleLooks
+class_name StreetLooks
 extends RefCounted
 ## The people one meets in each district (men and boys only): a fixed set of looks per district - workers in overalls,
 ## businessmen in suits, sailors, fishermen, traders, old men, farmers - whose meshes are shared by everybody in the

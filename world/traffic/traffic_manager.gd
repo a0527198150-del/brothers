@@ -13,7 +13,8 @@ extends Node3D
 ## number of cars follows the hour, the district and the weather.
 ##
 ## For other systems:
-## - group "traffic_obstacle" (Node3D): cars brake for these nodes (officers' cars, a chased car, a broken-down van);
+## - groups "traffic_obstacle", "vehicles" and "traffic_hazards" (Node3D): cars brake for these nodes (officers' cars, a
+##   chased car, a broken-down van, a roadblock);
 ## - group "siren_vehicle" (Node3D with is_siren_on()): cars pull over for them as for the player's car.
 ##
 ## Two ways to use it:
@@ -36,10 +37,16 @@ const MAX_SPEED_MPS: float = 11.0
 const PLATE_LETTERS: String = "ABCDEFGHJKLMNPRSTUVWXYZ"
 const CRIME_RED_LIGHT: StringName = &"red_light"
 const CRIME_SPEEDING: StringName = &"speeding"
+## Every manager is in this group.
+const GROUP: StringName = &"traffic_managers"
 const GROUP_OBSTACLE: StringName = &"traffic_obstacle"
+## All groups whose nodes stand or drive on the road as real things.
+const OBSTACLE_GROUPS: Array[StringName] = [GROUP_OBSTACLE, &"vehicles", &"traffic_hazards"]
 const GROUP_SIREN: StringName = &"siren_vehicle"
 ## Length of road behind a closed gate where no car may appear.
 const SHUT_OFF_M: float = 100.0
+## The air horn reaches this share of the siren's range.
+const AIR_HORN_SHARE: float = 0.6
 const FLAG_BRAKE: int = 1
 const FLAG_HAZARD: int = 2
 const FLAG_BEACON: int = 4
@@ -66,7 +73,7 @@ class Lane:
 	var rule: int = 0
 	var left: Lane = null
 	var right: Lane = null
-	## RoadNetwork node of a connector (-1), district, gates on the lane ([id, offset to wait at]).
+	## CityRoadNet node of a connector (-1), district, gates on the lane ([id, offset to wait at]).
 	var node: int = -1
 	var district: int = -1
 	var gates: Array[Array] = []
@@ -226,6 +233,7 @@ var _eye: Vector3 = Vector3.INF
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	if tuning == null:
 		tuning = LifeTuning.get_default()
 	if not _seeded:
@@ -500,6 +508,33 @@ func get_car(car_id: StringName) -> Car:
 	return null
 
 
+## The same by the name the chase code uses.
+func find_car(car_id: StringName) -> Car:
+	return get_car(car_id)
+
+
+## The street car whose node (or collision body) is [param node], or null.
+func find_car_of(node: Node) -> Car:
+	for car: Car in cars:
+		if car.node == node or (car.body != null and car.body == node):
+			return car
+	return null
+
+
+## Unit direction [param car] drives in.
+func get_car_forward(car: Car) -> Vector3:
+	return _forward(car)
+
+
+## The air horn: every car near [param at] moves over at once (also one that has frozen in the middle of the road).
+func notify_air_horn(at: Vector3) -> void:
+	for car: Car in cars:
+		if car.node.position.distance_to(at) < _t().siren_react_range_m * AIR_HORN_SHARE:
+			car.panics = false
+			if not car.lane.is_junction and _player_siren_on():
+				car.pulling_over = true
+
+
 ## Makes [param car] a criminal car (dark paint, faster, closer, maybe a wanted plate) or a normal one.
 func set_criminal(car: Car, value: bool) -> void:
 	if car.criminal == value:
@@ -621,9 +656,10 @@ func step(delta: float) -> void:
 	if _player_siren_on():
 		_sirens.append(_player_pos())
 	if is_inside_tree():
-		for n: Node in get_tree().get_nodes_in_group(GROUP_OBSTACLE):
-			if n != player and n is Node3D:
-				_obstacles.append((n as Node3D).global_position)
+		for group: StringName in OBSTACLE_GROUPS:
+			for n: Node in get_tree().get_nodes_in_group(group):
+				if n != player and n is Node3D and not _obstacles.has((n as Node3D).global_position):
+					_obstacles.append((n as Node3D).global_position)
 		for n2: Node in get_tree().get_nodes_in_group(GROUP_SIREN):
 			if n2 != player and n2 is Node3D and n2.has_method(&"is_siren_on") and n2.call(&"is_siren_on") == true:
 				_sirens.append((n2 as Node3D).global_position)

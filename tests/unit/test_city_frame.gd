@@ -195,7 +195,7 @@ func test_map_edges() -> void:
 	for p2: Vector2 in [Vector2(1500.0, -40.0), Vector2(3560.0, 700.0), Vector2(3000.0, 3200.0), Vector2(1200.0, 3100.0)]:
 		assert_false(MapEdge.is_inside(p2.x, p2.y), "%s is behind the hills" % p2)
 	# Every road of the city ends inside.
-	for l: RoadNetwork.Link in CityRoads.get_network().links:
+	for l: CityRoadNet.Link in CityRoads.get_network().links:
 		for q: Vector3 in l.pts:
 			if not MapEdge.is_inside(q.x, q.z):
 				fail("road %s leaves the map at %s" % [l.road.id, q])

@@ -18,8 +18,8 @@ const TRUSS_PANELS: int = 10
 const TRUSS_TOP_Y: float = 12.2
 
 
-static func build(ctx: ChunkContext, net: RoadNetwork) -> void:
-	for l: RoadNetwork.Link in net.links:
+static func build(ctx: ChunkContext, net: CityRoadNet) -> void:
+	for l: CityRoadNet.Link in net.links:
 		if not l.road.no_mesh or l.road.tunnel or not ctx.touches(RoadMesher._link_rect(l).grow(10.0)):
 			continue
 		match l.road.id:
@@ -35,7 +35,7 @@ static func build(ctx: ChunkContext, net: RoadNetwork) -> void:
 
 
 ## Stations of a bridge link between its junctions, cut at the z values of [param marks].
-static func _stations(l: RoadNetwork.Link, marks: Array[float]) -> PackedFloat32Array:
+static func _stations(l: CityRoadNet.Link, marks: Array[float]) -> PackedFloat32Array:
 	var out: PackedFloat32Array = PackedFloat32Array()
 	var a: float = l.cut_a
 	var b: float = l.length - l.cut_b
@@ -52,8 +52,8 @@ static func _stations(l: RoadNetwork.Link, marks: Array[float]) -> PackedFloat32
 	return out
 
 
-static func _deck(ctx: ChunkContext, l: RoadNetwork.Link, wall_key: StringName, rail: StringName, gap: Vector2) -> void:
-	var road: RoadNetwork.Road = l.road
+static func _deck(ctx: ChunkContext, l: CityRoadNet.Link, wall_key: StringName, rail: StringName, gap: Vector2) -> void:
+	var road: CityRoadNet.Road = l.road
 	var st: PackedFloat32Array = _stations(l, [gap.x, gap.y, ABUTMENT_SOUTH_Z, ABUTMENT_NORTH_Z, CityPlan.RIVER_Z0, CityPlan.RIVER_Z1])
 	var e: float = road.half + road.sidewalk
 	for k: int in st.size() - 1:
@@ -88,8 +88,8 @@ static func _deck(ctx: ChunkContext, l: RoadNetwork.Link, wall_key: StringName, 
 
 
 ## Asphalt, median, markings, sidewalks and their collision between two frames.
-static func _road_piece(ctx: ChunkContext, l: RoadNetwork.Link, a: RoadMesher.Frame, b: RoadMesher.Frame) -> void:
-	var road: RoadNetwork.Road = l.road
+static func _road_piece(ctx: ChunkContext, l: CityRoadNet.Link, a: RoadMesher.Frame, b: RoadMesher.Frame) -> void:
+	var road: CityRoadNet.Road = l.road
 	RoadMesher._surface_piece(ctx, road, a, b)
 	if absf(a.p.y) <= 0.01 and absf(b.p.y) <= 0.01:
 		ctx.col.add_quad(a.p - a.r * road.half, b.p - b.r * road.half, b.p + b.r * road.half, a.p + a.r * road.half)

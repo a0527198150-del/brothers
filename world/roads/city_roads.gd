@@ -35,7 +35,7 @@ const ROUTE_STEP_M: float = 14.0
 const OTHER_SIDE_M: float = 16.0
 
 static var _graph: CityLaneGraph = null
-static var _net: RoadNetwork = null
+static var _net: CityRoadNet = null
 static var _cells: Dictionary = {}       # Vector2i -> PackedInt32Array of link * 4096 + segment
 static var _lane_cells: Dictionary = {}  # Vector2i -> PackedInt32Array of segment lanes that touch the cell
 static var _astar: AStar3D = null
@@ -52,7 +52,7 @@ static func warm_up() -> void:
 
 
 ## Uses another network (tests).
-static func use_network(net: RoadNetwork) -> void:
+static func use_network(net: CityRoadNet) -> void:
 	_build(net)
 
 
@@ -73,16 +73,16 @@ static func get_graph() -> CityLaneGraph:
 	return _graph
 
 
-static func get_network() -> RoadNetwork:
+static func get_network() -> CityRoadNet:
 	warm_up()
 	return _net
 
 
-static func _build(net: RoadNetwork) -> void:
+static func _build(net: CityRoadNet) -> void:
 	reset()
 	_net = net
 	_graph = CityLaneGraph.from_network(net)
-	for l: RoadNetwork.Link in net.links:
+	for l: CityRoadNet.Link in net.links:
 		for i: int in l.pts.size() - 1:
 			var r: Rect2 = Rect2(l.pts[i].x, l.pts[i].z, 0.0, 0.0).expand(Vector2(l.pts[i + 1].x, l.pts[i + 1].z)).grow(l.road.half + l.road.sidewalk + CORRIDOR_M)
 			_mark(_cells, r, l.pts[i], l.pts[i + 1], l.index * 4096 + i)
@@ -117,6 +117,28 @@ static func _mark(cells: Dictionary, r: Rect2, a: Vector3, b: Vector3, value: in
 
 # --- Places ------------------------------------------------------------------------------------------------------------
 
+## Every road that carries traffic: {id, name_key, half_road, lanes, speed (m/s), surface, district}. With
+## get_lane_streets() enough for a driver AI that wants its own copy of the graph.
+static func get_street_table() -> Array[Dictionary]:
+	warm_up()
+	var out: Array[Dictionary] = []
+	for r: CityRoadNet.Road in _net.roads:
+		if r.cars:
+			out.append({"id": r.id, "name_key": r.name_key, "half_road": r.half, "lanes": r.lanes, "speed": r.speed_mps,
+					"surface": surface_of_material(r.surface), "district": r.district})
+	return out
+
+
+## Road id per lane of the graph (junction connectors: the road they lead into).
+static func get_lane_streets() -> Array[StringName]:
+	warm_up()
+	var out: Array[StringName] = []
+	for i: int in _graph.get_lane_count():
+		var lane: int = i if _graph.lane_link[i] >= 0 else _graph.lane_next[i][0]
+		out.append(_net.links[_graph.lane_link[lane]].road.id if _graph.lane_link[lane] >= 0 else &"")
+	return out
+
+
 ## The road piece nearest to [param pos]: {link, distance (from the centre line, on the ground plane), station,
 ## point, side (+1 right of a->b)}; empty when nothing is within about [param cells] cells.
 static func nearest_link(pos: Vector3, cells: int = 3) -> Dictionary:
@@ -130,7 +152,7 @@ static func nearest_link(pos: Vector3, cells: int = 3) -> Dictionary:
 				if maxi(absi(cx), absi(cz)) != ring:
 					continue
 				for v: int in (_cells.get(center + Vector2i(cx, cz), PackedInt32Array()) as PackedInt32Array):
-					var l: RoadNetwork.Link = _net.links[v / 4096]
+					var l: CityRoadNet.Link = _net.links[v / 4096]
 					var i: int = v % 4096
 					var a: Vector3 = l.pts[i]
 					var b: Vector3 = l.pts[i + 1]
@@ -219,24 +241,24 @@ static func get_street_name_key_at(pos: Vector3) -> String:
 	var n: Dictionary = nearest_link(pos, 1)
 	if n.is_empty():
 		return ""
-	var l: RoadNetwork.Link = _net.links[int(n["link"])]
+	var l: CityRoadNet.Link = _net.links[int(n["link"])]
 	if float(n["distance"]) > l.road.half + l.road.sidewalk + 12.0 or float(n["score"]) > 24.0:
 		return ""
 	return _name_of(l)
 
 
-static func _name_of(l: RoadNetwork.Link) -> String:
+static func _name_of(l: CityRoadNet.Link) -> String:
 	if not l.road.name_key.is_empty():
 		return l.road.name_key
 	for end: int in [l.a, l.b]:
-		for a: RoadNetwork.Arm in _net.nodes[end].arms:
-			var other: RoadNetwork.Arm = a
+		for a: CityRoadNet.Arm in _net.nodes[end].arms:
+			var other: CityRoadNet.Arm = a
 			if other.link != l and not other.link.road.name_key.is_empty() and absf(other.dir.dot(_dir2(l))) > 0.8:
 				return other.link.road.name_key
 	return ""
 
 
-static func _dir2(l: RoadNetwork.Link) -> Vector2:
+static func _dir2(l: CityRoadNet.Link) -> Vector2:
 	var d: Vector3 = l.pts[l.pts.size() - 1] - l.pts[0]
 	return Vector2(d.x, d.z).normalized()
 
@@ -251,7 +273,7 @@ static func get_next_junction_name_keys(pos: Vector3, dir: Vector3) -> PackedStr
 	var own: String = get_street_name_key_at(pos)
 	if not own.is_empty():
 		out.append(own)
-	for a: RoadNetwork.Arm in _net.nodes[node].arms:
+	for a: CityRoadNet.Arm in _net.nodes[node].arms:
 		var key: String = _name_of(a.link)
 		if not key.is_empty() and not out.has(key):
 			out.append(key)
@@ -263,15 +285,15 @@ static func next_junction(pos: Vector3, dir: Vector3) -> int:
 	var n: Dictionary = nearest_link(pos, 2)
 	if n.is_empty():
 		return -1
-	var l: RoadNetwork.Link = _net.links[int(n["link"])]
+	var l: CityRoadNet.Link = _net.links[int(n["link"])]
 	var d: Vector3 = l.dir_at(float(n["station"]))
 	var fwd: bool = d.dot(dir) >= 0.0
 	for hop: int in 12:
-		var node: RoadNetwork.RoadNode = _net.nodes[l.b if fwd else l.a]
+		var node: CityRoadNet.RoadNode = _net.nodes[l.b if fwd else l.a]
 		if node.car_arms().size() >= 3:
 			return node.index
-		var next: RoadNetwork.Arm = null
-		for a: RoadNetwork.Arm in node.car_arms():
+		var next: CityRoadNet.Arm = null
+		for a: CityRoadNet.Arm in node.car_arms():
 			if a.link != l:
 				next = a
 		if next == null:
@@ -305,7 +327,7 @@ static func get_surface(pos: Vector3) -> StringName:
 			return SURFACE_RAIL
 	var n: Dictionary = nearest_link(pos, 1)
 	if not n.is_empty():
-		var road: RoadNetwork.Road = _net.links[int(n["link"])].road
+		var road: CityRoadNet.Road = _net.links[int(n["link"])].road
 		var d: float = float(n["distance"])
 		if absf(pos.y - (n["point"] as Vector3).y) < 3.0:
 			if d <= road.half + 0.4:

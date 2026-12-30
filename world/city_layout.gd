@@ -1,7 +1,7 @@
 class_name CityLayout
 extends RefCounted
 ## The whole city as data: all seven DistrictLayouts joined. Answers "which district is this", "where is this
-## location", "which layout owns this chunk", and holds the shared RoadNetwork. Cheap to keep; built once by
+## location", "which layout owns this chunk", and holds the shared CityRoadNet. Cheap to keep; built once by
 ## CityLayout.get_city() (the saved layouts in data/districts/layout/, or the layout builders when a file is missing).
 
 const DIR: String = "res://data/districts/layout/"
@@ -10,7 +10,7 @@ const LANDMARK_LOCATION: String = "loc_%s_%s"
 
 ## Layouts by district index (CityPlan order; never null).
 var layouts: Array[DistrictLayout] = []
-var _net: RoadNetwork = null
+var _net: CityRoadNet = null
 var _by_chunk: Dictionary[Vector2i, DistrictLayout] = {}
 var _locations: Dictionary[StringName, Dictionary] = {}
 
@@ -112,9 +112,9 @@ func district_at(p: Vector3) -> int:
 
 
 ## The roads of the city (built at the first call, some tens of milliseconds).
-func get_network() -> RoadNetwork:
+func get_network() -> CityRoadNet:
 	if _net == null:
-		_net = RoadNetwork.build(layouts, CityFrame.roads())
+		_net = CityRoadNet.build(layouts, CityFrame.roads())
 	return _net
 
 

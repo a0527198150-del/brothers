@@ -42,8 +42,8 @@ const GATE_CROSSING_LIBERTY: StringName = &"crossing_liberty"
 
 
 ## Every road of the frame.
-static func roads() -> Array[RoadNetwork.Road]:
-	var out: Array[RoadNetwork.Road] = []
+static func roads() -> Array[CityRoadNet.Road]:
+	var out: Array[CityRoadNet.Road] = []
 	var cx: float = CityPlan.COAST_ROAD_X
 	var coast: Dictionary = {"name_key": "CITY_ROAD_COAST", "kind": "avenue", "half_road": COAST_HALF, "lanes": 2,
 			"sidewalk": COAST_SIDEWALK, "median": 0.8, "speed_kmh": 60.0, "trees": false}
@@ -94,7 +94,7 @@ static func roads() -> Array[RoadNetwork.Road]:
 	return out
 
 
-static func _connector(id: String, axis: int, coord: float, from: float, to: float) -> RoadNetwork.Road:
+static func _connector(id: String, axis: int, coord: float, from: float, to: float) -> CityRoadNet.Road:
 	var liberty: bool = axis == 1 and is_equal_approx(coord, CityPlan.LIBERTY_X)
 	var d: Dictionary = {"name_key": "DISTRICT_AVE_LIBERTY" if liberty else "", "kind": "avenue" if liberty else "street",
 			"half_road": LIBERTY_HALF if liberty else CONNECTOR_HALF, "lanes": 3 if liberty else 1,
@@ -104,20 +104,20 @@ static func _connector(id: String, axis: int, coord: float, from: float, to: flo
 
 
 static func _street(base: Dictionary, id: String, district: int, axis: int, coord: float, from: float, to: float) \
-		-> RoadNetwork.Road:
+		-> CityRoadNet.Road:
 	var lay: DistrictLayout = DistrictLayout.new()
 	lay.district_index = district
 	var d: Dictionary = base.duplicate()
 	d.merge({"id": id, "axis": axis, "coord": coord, "from": from, "to": to}, true)
-	return RoadNetwork.road_from_street(lay, d)
+	return CityRoadNet.road_from_street(lay, d)
 
 
-static func _road(d: Dictionary, district: int, points: PackedVector3Array) -> RoadNetwork.Road:
+static func _road(d: Dictionary, district: int, points: PackedVector3Array) -> CityRoadNet.Road:
 	var lay: DistrictLayout = DistrictLayout.new()
 	lay.district_index = district
 	var e: Dictionary = d.duplicate()
 	e["points"] = points
-	return RoadNetwork.road_from_path(lay, e)
+	return CityRoadNet.road_from_path(lay, e)
 
 
 # --- Profiles ---------------------------------------------------------------------------------------------------
@@ -280,7 +280,7 @@ static func is_water(x: float, z: float) -> bool:
 ## freight track, the river promenades.
 static func reserved_rects() -> Array[Rect2]:
 	var out: Array[Rect2] = []
-	for r: RoadNetwork.Road in roads():
+	for r: CityRoadNet.Road in roads():
 		var g: float = r.half + r.sidewalk + 1.0
 		for i: int in r.pts.size() - 1:
 			var a: Vector3 = r.pts[i]
@@ -308,7 +308,7 @@ static func _same_strip(a: Rect2, b: Rect2) -> bool:
 
 ## The freight line as it is really built: CityPlan.FREIGHT_LINE with rounded corners, a point every few metres, and
 ## lowered to the road at every level crossing. Trains must follow this polyline (y = top of the rails).
-static func freight_track(net: RoadNetwork) -> PackedVector3Array:
+static func freight_track(net: CityRoadNet) -> PackedVector3Array:
 	var line: Array[Vector3] = CityPlan.FREIGHT_LINE
 	var out: PackedVector3Array = PackedVector3Array([line[0]])
 	for i: int in range(1, line.size() - 1):
@@ -341,13 +341,13 @@ static func _add_straight(out: PackedVector3Array, to: Vector3) -> void:
 
 ## Level crossings of the freight line: {id (gate), position, yaw of the track, road_id}. Roads that cross the
 ## track at about its height; the rail agent puts the barriers there and closes the gate for a train.
-static func rail_crossings(net: RoadNetwork) -> Array[Dictionary]:
+static func rail_crossings(net: CityRoadNet) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var line: Array[Vector3] = CityPlan.FREIGHT_LINE
 	for i: int in line.size() - 1:
-		for l: RoadNetwork.Link in net.links:
+		for l: CityRoadNet.Link in net.links:
 			for k: int in l.pts.size() - 1:
-				var hit: Vector2 = RoadNetwork._cross(line[i], line[i + 1], l.pts[k], l.pts[k + 1])
+				var hit: Vector2 = CityRoadNet._cross(line[i], line[i + 1], l.pts[k], l.pts[k + 1])
 				if hit.x < 0.0 or hit.x > 1.0 or hit.y < 0.0 or hit.y > 1.0:
 					continue
 				var rail: Vector3 = line[i].lerp(line[i + 1], hit.x)

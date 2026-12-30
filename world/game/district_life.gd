@@ -76,7 +76,7 @@ func setup(start_layout: DistrictLayout, world_settings: GameWorldSettings, seed
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE:
-		PeopleLooks.finish()
+		StreetLooks.finish()
 
 
 ## The player (police car or officer): traffic brakes / pulls over for him, people step aside, life follows him from
@@ -108,7 +108,7 @@ func _physics_process(delta: float) -> void:
 	_looks_timer -= delta
 	if _looks_timer <= 0.0 and not _looks_ready.get(district, false):
 		_looks_timer = LOOKS_EVERY_S
-		_looks_ready[district] = PeopleLooks.prepare(district)
+		_looks_ready[district] = StreetLooks.prepare(district)
 	if not _filled:
 		_filled = true
 		_set_district(city.district_at(at))
@@ -135,7 +135,7 @@ func _set_district(index: int) -> void:
 
 ## Builds the people's meshes for a district now, on this thread's time (loading screen).
 func prepare_people(index: int) -> void:
-	while not PeopleLooks.prepare(index):
+	while not StreetLooks.prepare(index):
 		OS.delay_msec(1)
 	_looks_ready[index] = true
 
@@ -216,7 +216,7 @@ func _build_lights() -> void:
 	signals.view_m = _for_quality(settings.traffic_light_view_by_quality)
 	add_child(signals)
 	for j: int in graph.light_nodes.size():
-		var node: RoadNetwork.RoadNode = graph.net.nodes[graph.light_nodes[j]]
+		var node: CityRoadNet.RoadNode = graph.net.nodes[graph.light_nodes[j]]
 		var light: CitySignal = CitySignal.new()
 		light.name = "Light_%d" % j
 		light.index = j
@@ -226,7 +226,7 @@ func _build_lights() -> void:
 		light.rotation.y = graph.light_yaw[j]
 		var along: float = node.pos.x if light.main_axis == StreetKit.AXIS_X else node.pos.z
 		light.offset_s = fposmod(-along / GREEN_WAVE_MPS + float(node.index % 3) * 4.0, CitySignal.CYCLE_S)
-		light.blinks_at_night = node.rank <= RoadNetwork.RANKS[RoadNetwork.KIND_STREET] and node.index % 5 != 0
+		light.blinks_at_night = node.rank <= CityRoadNet.RANKS[CityRoadNet.KIND_STREET] and node.index % 5 != 0
 		holder.add_child(light)
 		lights.append(light)
 		signals.lights.append(light)
@@ -300,16 +300,16 @@ func _crowd_spots(at: Vector3) -> Array[Vector3i]:
 	var near: Dictionary = CityRoads.nearest_link(at, 2)
 	if near.is_empty():
 		return out
-	var net: RoadNetwork = graph.net
-	var link: RoadNetwork.Link = net.links[int(near["link"])]
+	var net: CityRoadNet = graph.net
+	var link: CityRoadNet.Link = net.links[int(near["link"])]
 	if float(near["distance"]) > CROWD_SPOT_RANGE_M:
 		return out
 	var station: float = float(near["station"])
 	var first: int = link.a if station < link.length * 0.5 else link.b
-	var node: RoadNetwork.RoadNode = net.nodes[first]
-	var own: RoadNetwork.Road = link.road
-	var cross: RoadNetwork.Road = null
-	for a: RoadNetwork.Arm in node.arms:
+	var node: CityRoadNet.RoadNode = net.nodes[first]
+	var own: CityRoadNet.Road = link.road
+	var cross: CityRoadNet.Road = null
+	for a: CityRoadNet.Arm in node.arms:
 		if a.link.road != own and _walkable(a.link.road):
 			cross = a.link.road
 	if _walkable(own):
@@ -319,7 +319,7 @@ func _crowd_spots(at: Vector3) -> Array[Vector3i]:
 	return out
 
 
-static func _walkable(r: RoadNetwork.Road) -> bool:
+static func _walkable(r: CityRoadNet.Road) -> bool:
 	return r.sidewalk >= CROWD_MIN_SIDEWALK_M and not r.tunnel
 
 
@@ -334,8 +334,8 @@ func _drop_crowd(c: PedestrianCrowd) -> void:
 
 
 func _place_crowd(spot: Vector2i, count: int, first: bool) -> PedestrianCrowd:
-	var road: RoadNetwork.Road = graph.net.roads[spot.x]
-	var node: RoadNetwork.RoadNode = graph.net.nodes[spot.y]
+	var road: CityRoadNet.Road = graph.net.roads[spot.x]
+	var node: CityRoadNet.RoadNode = graph.net.nodes[spot.y]
 	var c: PedestrianCrowd = PedestrianCrowd.new()
 	c.name = "People_%d_%d" % [spot.x, spot.y]
 	c.tuning = traffic.tuning
@@ -356,7 +356,7 @@ func _place_crowd(spot: Vector2i, count: int, first: bool) -> PedestrianCrowd:
 		total += a.distance_to(b)
 	var room: float = minf(zero, total - zero) - road.sidewalk
 	var cross: float = 0.0
-	for arm: RoadNetwork.Arm in node.car_arms():
+	for arm: CityRoadNet.Arm in node.car_arms():
 		if arm.link.road != road:
 			cross = maxf(cross, arm.link.road.half)
 	c.has_cross_street = cross > 0.0
@@ -383,8 +383,8 @@ func _place_crowd(spot: Vector2i, count: int, first: bool) -> PedestrianCrowd:
 		c.light = lights[li]
 		var d2: Vector3 = road.pts[1] - road.pts[0]
 		c.light_swapped = graph._light_axis(li, Vector2(d2.x, d2.z).normalized()) == StreetKit.AXIS_Z
-	c.look_pool = _ready_looks(PeopleLooks.men(district))
-	c.boy_pool = _ready_looks(PeopleLooks.boys())
+	c.look_pool = _ready_looks(StreetLooks.men(district))
+	c.boy_pool = _ready_looks(StreetLooks.boys())
 	c.hide_spawns = not first
 	c.player = player
 	c.model_view_m = pedestrian_view()

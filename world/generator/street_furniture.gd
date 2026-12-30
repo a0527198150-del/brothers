@@ -30,8 +30,8 @@ class CurbSide:
 		return true
 
 
-static func build(ctx: ChunkContext, net: RoadNetwork, layouts: Array[DistrictLayout]) -> void:
-	for l: RoadNetwork.Link in net.links:
+static func build(ctx: ChunkContext, net: CityRoadNet, layouts: Array[DistrictLayout]) -> void:
+	for l: CityRoadNet.Link in net.links:
 		if l.road.no_mesh or not l.road.cars or not ctx.touches(RoadMesher._link_rect(l).grow(4.0)):
 			continue
 		var lay: DistrictLayout = layouts[l.road.district] if l.road.district < layouts.size() else null
@@ -39,8 +39,8 @@ static func build(ctx: ChunkContext, net: RoadNetwork, layouts: Array[DistrictLa
 		var st: Dictionary = (style["street"] as Dictionary).duplicate()
 		st.merge(l.road.furniture, true)
 		_link(ctx, l, st, _clear_spans(l, lay))
-	for n: RoadNetwork.RoadNode in net.nodes:
-		if not ctx.owns(n.pos) or n.control != RoadNetwork.Rule.LIGHT:
+	for n: CityRoadNet.RoadNode in net.nodes:
+		if not ctx.owns(n.pos) or n.control != CityRoadNet.Rule.LIGHT:
 			continue
 		var lay2: DistrictLayout = layouts[n.district] if n.district < layouts.size() else null
 		var share: float = float((DistrictStyle.get_style(lay2.style)["street"] as Dictionary)["steam"]) if lay2 != null else 0.0
@@ -56,7 +56,7 @@ static func _rng(text: String) -> RandomNumberGenerator:
 
 
 ## Spans (from, to, side) of a link where the curb must stay free of cars, from the lots of the district.
-static func _clear_spans(l: RoadNetwork.Link, lay: DistrictLayout) -> Array[Vector3]:
+static func _clear_spans(l: CityRoadNet.Link, lay: DistrictLayout) -> Array[Vector3]:
 	var out: Array[Vector3] = []
 	if lay == null or not l.road.parking:
 		return out
@@ -82,8 +82,8 @@ static func _clear_spans(l: RoadNetwork.Link, lay: DistrictLayout) -> Array[Vect
 	return out
 
 
-static func _link(ctx: ChunkContext, l: RoadNetwork.Link, st: Dictionary, clear: Array[Vector3]) -> void:
-	var road: RoadNetwork.Road = l.road
+static func _link(ctx: ChunkContext, l: CityRoadNet.Link, st: Dictionary, clear: Array[Vector3]) -> void:
+	var road: CityRoadNet.Road = l.road
 	var rng: RandomNumberGenerator = _rng("%s/%d/%d" % [road.id, int(l.pts[0].x), int(l.pts[0].z)])
 	var s0: float = maxf(l.stop_a, l.cut_a) + END_FREE_M
 	var s1: float = l.length - maxf(l.stop_b, l.cut_b) - END_FREE_M
@@ -125,7 +125,7 @@ static func _link(ctx: ChunkContext, l: RoadNetwork.Link, st: Dictionary, clear:
 			_every(l, float(st["benches"]), s0, s1, rng, CurbSide.new(), 1.2, func(s: float) -> void: _prop(ctx, l, &"bench", s, near + side * 0.55, lift, side, 0.0))
 		if road.parking:
 			_park(ctx, l, st, s0, s1, side, rng, clear, bus, free, near, lift)
-	if bool(st["power"]) and road.kind != RoadNetwork.KIND_AVENUE and road.kind != RoadNetwork.KIND_HIGHWAY:
+	if bool(st["power"]) and road.kind != CityRoadNet.KIND_AVENUE and road.kind != CityRoadNet.KIND_HIGHWAY:
 		_poles(ctx, l, s0, s1)
 	if road.median > 0.9 and road.trees:
 		var s2: float = maxf(l.cut_a, l.stop_a) + 5.0
@@ -135,7 +135,7 @@ static func _link(ctx: ChunkContext, l: RoadNetwork.Link, st: Dictionary, clear:
 			s2 += MEDIAN_TREE_M
 
 
-static func _bus_stops(l: RoadNetwork.Link) -> PackedFloat32Array:
+static func _bus_stops(l: CityRoadNet.Link) -> PackedFloat32Array:
 	var out: PackedFloat32Array = PackedFloat32Array()
 	for b: Dictionary in BusLines.all_stops():
 		var p: Vector3 = b["position"]
@@ -150,7 +150,7 @@ static func _bus_stops(l: RoadNetwork.Link) -> PackedFloat32Array:
 	return out
 
 
-static func _every(_l: RoadNetwork.Link, step: float, s0: float, s1: float, rng: RandomNumberGenerator, free: CurbSide, r: float,
+static func _every(_l: CityRoadNet.Link, step: float, s0: float, s1: float, rng: RandomNumberGenerator, free: CurbSide, r: float,
 		put: Callable) -> void:
 	if step <= 0.0:
 		return
@@ -161,26 +161,26 @@ static func _every(_l: RoadNetwork.Link, step: float, s0: float, s1: float, rng:
 		s += step * rng.randf_range(0.85, 1.15)
 
 
-static func _place(l: RoadNetwork.Link, s: float, off: float, lift: float) -> Vector3:
+static func _place(l: CityRoadNet.Link, s: float, off: float, lift: float) -> Vector3:
 	var f: RoadMesher.Frame = RoadMesher.frame_at(l, s)
 	return f.p + f.r * off + Vector3(0.0, lift, 0.0)
 
 
 ## Yaw that makes a prop's front (+Z) look at the road from [param side].
-static func _yaw_to_road(l: RoadNetwork.Link, s: float, side: float) -> float:
+static func _yaw_to_road(l: CityRoadNet.Link, s: float, side: float) -> float:
 	var f: RoadMesher.Frame = RoadMesher.frame_at(l, s)
 	var d: Vector3 = -f.r * side
 	return atan2(d.x, d.z)
 
 
-static func _prop(ctx: ChunkContext, l: RoadNetwork.Link, kind: StringName, s: float, off: float, lift: float, side: float,
+static func _prop(ctx: ChunkContext, l: CityRoadNet.Link, kind: StringName, s: float, off: float, lift: float, side: float,
 		turn: float, scale: float = 1.0) -> void:
 	var at: Vector3 = _place(l, s, off, lift)
 	if ctx.owns(at):
 		ctx.add_prop(kind, at, _yaw_to_road(l, s, side) + turn, scale)
 
 
-static func _lamp(ctx: ChunkContext, l: RoadNetwork.Link, s: float, off: float, lift: float, side: float, kind: int) -> void:
+static func _lamp(ctx: ChunkContext, l: CityRoadNet.Link, s: float, off: float, lift: float, side: float, kind: int) -> void:
 	var at: Vector3 = _place(l, s, off, lift)
 	if not ctx.owns(at):
 		return
@@ -190,9 +190,9 @@ static func _lamp(ctx: ChunkContext, l: RoadNetwork.Link, s: float, off: float, 
 	ctx.add_lamp(at, atan2(-d.z, d.x), kind)
 
 
-static func _park(ctx: ChunkContext, l: RoadNetwork.Link, st: Dictionary, s0: float, s1: float, side: float,
+static func _park(ctx: ChunkContext, l: CityRoadNet.Link, st: Dictionary, s0: float, s1: float, side: float,
 		rng: RandomNumberGenerator, clear: Array[Vector3], bus: PackedFloat32Array, free: CurbSide, near: float, lift: float) -> void:
-	var road: RoadNetwork.Road = l.road
+	var road: CityRoadNet.Road = l.road
 	var share: float = float(st["parked"])
 	var meters: float = float(st["meters"])
 	var s: float = maxf(s0 - END_FREE_M, 0.0) + PARK_JUNCTION_M
@@ -224,8 +224,8 @@ static func _park(ctx: ChunkContext, l: RoadNetwork.Link, st: Dictionary, s0: fl
 			ctx.add_parked_car(at, atan2(dir.x, dir.z) + wob * 0.12, body, paint)
 
 
-static func _poles(ctx: ChunkContext, l: RoadNetwork.Link, s0: float, s1: float) -> void:
-	var road: RoadNetwork.Road = l.road
+static func _poles(ctx: ChunkContext, l: CityRoadNet.Link, s0: float, s1: float) -> void:
+	var road: CityRoadNet.Road = l.road
 	var off: float = road.half + road.sidewalk - 0.35
 	var n: int = maxi(1, roundi((s1 - s0) / POWER_STEP_M))
 	var pts: PackedVector3Array = PackedVector3Array()

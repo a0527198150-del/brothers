@@ -1,7 +1,7 @@
 class_name DistrictGenerator
 extends RefCounted
 ## Turns the district layouts and the city frame into baked chunks (ChunkData) and far meshes. One chunk =
-## ground or terrain + roads (RoadMesher, from the city's RoadNetwork) + street furniture + lots
+## ground or terrain + roads (RoadMesher, from the city's CityRoadNet) + street furniture + lots
 ## (CityBuildings, open land) + landmark slabs + fences, power lines, signs, camera poles + the pieces of the
 ## connecting world (FrameBuilder) + the district's custom builders. Deterministic: same layouts, same chunks.
 ## Run it with world/generator/district_build.gd.
@@ -182,7 +182,7 @@ static func roof_height(p: Dictionary) -> float:
 
 ## Everything of chunk [param coord]. [param lay] = the layout that owns the chunk; [param net] = the city's roads;
 ## [param layouts] = all layouts by district index (for the street styles of roads that cross into this chunk).
-static func build_context(lay: DistrictLayout, coord: Vector2i, net: RoadNetwork, layouts: Array[DistrictLayout]) -> ChunkContext:
+static func build_context(lay: DistrictLayout, coord: Vector2i, net: CityRoadNet, layouts: Array[DistrictLayout]) -> ChunkContext:
 	var ctx: ChunkContext = ChunkContext.new(coord, lay.chunk_size, lay.seed)
 	ctx.data.district = lay.district_index
 	WorldMeshBuilder.capture = true
@@ -241,7 +241,7 @@ static func cut_rects(area: Rect2, holes: Array[Rect2]) -> Array[Rect2]:
 	return list
 
 
-static func _ground(ctx: ChunkContext, lay: DistrictLayout, net: RoadNetwork) -> void:
+static func _ground(ctx: ChunkContext, lay: DistrictLayout, net: CityRoadNet) -> void:
 	var holes: Array[Rect2] = CityFrame.ground_holes()
 	for l: Dictionary in lay.landmarks:
 		if l.has("hole"):

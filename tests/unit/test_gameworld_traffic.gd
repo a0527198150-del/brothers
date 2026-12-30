@@ -95,7 +95,7 @@ func test_crowd_on_the_streets_of_the_nearest_junction() -> void:
 		people += c.peds.size()
 		for p: PedestrianCrowd.Ped in c.peds:
 			var near: Dictionary = CityRoads.nearest_link(c.to_global(c._map(p.pos)))
-			var road: RoadNetwork.Road = CityRoads.get_network().links[int(near["link"])].road
+			var road: CityRoadNet.Road = CityRoads.get_network().links[int(near["link"])].road
 			assert_true(float(near["distance"]) < road.half + road.sidewalk + 0.6, "a person on the pavement")
 	assert_true(people > 10, "people")
 	# A person on the roadway is reported in world positions (traffic brakes for him there).

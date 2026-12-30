@@ -191,7 +191,7 @@ func _hatch(ci: CanvasItem, rect: Rect2, spacing: float, width: float, color: Co
 func _draw_street_names(ci: CanvasItem, proj: MapProjection, view_world: Rect2) -> void:
 	var view: Rect2 = view_world.grow(-20.0 / maxf(proj.pixels_per_meter, 0.001))
 	var done: Dictionary[String, bool] = {}
-	for road: RoadNetwork.Road in CityRoads.get_network().roads:
+	for road: CityRoadNet.Road in CityRoads.get_network().roads:
 		if road.name_key == "":
 			continue
 		# The piece with the most room in view.

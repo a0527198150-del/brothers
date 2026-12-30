@@ -424,9 +424,9 @@ func get_dry_place(at: Vector3, for_car: bool) -> Transform3D:
 	var spot: Vector3 = lane["point"]
 	if for_car:
 		return Transform3D(Basis.looking_at(-dir, Vector3.UP), spot + Vector3.UP * CAR_SPAWN_LIFT_M)
-	var net: RoadNetwork = CityRoads.get_network()
+	var net: CityRoadNet = CityRoads.get_network()
 	var near: Dictionary = CityRoads.nearest_link(spot)
-	var road: RoadNetwork.Road = net.links[int(near["link"])].road
+	var road: CityRoadNet.Road = net.links[int(near["link"])].road
 	var right: Vector3 = dir.cross(Vector3.UP).normalized()
 	var center: Vector3 = near["point"]
 	var side: Vector3 = center + right * (road.half + maxf(road.sidewalk * 0.5, 1.0))

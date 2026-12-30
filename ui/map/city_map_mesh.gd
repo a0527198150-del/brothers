@@ -83,7 +83,7 @@ class Sink:
 
 static func _build() -> void:
 	var city: CityLayout = CityLayout.get_city()
-	var net: RoadNetwork = city.get_network()
+	var net: CityRoadNet = city.get_network()
 	var sinks: Dictionary[Vector2i, Sink] = {}
 	for ty: int in range(0, 4):
 		for tx: int in range(-1, 4):
@@ -104,8 +104,8 @@ static func _build() -> void:
 			_for_tiles(sinks, r2, func(s: Sink, tile: Rect2) -> void: s.rect(r2.intersection(tile), LANDMARK))
 	# Roads: the small ones first, so avenues and highways lie on top; the tunnel lies under everything.
 	for pass_no: int in 4:
-		for l: RoadNetwork.Link in net.links:
-			if not l.road.cars and l.road.kind != RoadNetwork.KIND_ALLEY:
+		for l: CityRoadNet.Link in net.links:
+			if not l.road.cars and l.road.kind != CityRoadNet.KIND_ALLEY:
 				continue
 			if _pass_of(l.road) == pass_no:
 				_link(sinks, l)
@@ -128,24 +128,24 @@ static func _build() -> void:
 		_tiles.append({"rect": Rect2(Vector2(t) * TILE_M, Vector2.ONE * TILE_M), "mesh": mesh})
 
 
-static func _pass_of(r: RoadNetwork.Road) -> int:
+static func _pass_of(r: CityRoadNet.Road) -> int:
 	if r.tunnel:
 		return 0
-	if r.rank <= RoadNetwork.RANKS[RoadNetwork.KIND_LANE]:
+	if r.rank <= CityRoadNet.RANKS[CityRoadNet.KIND_LANE]:
 		return 1
-	return 2 if r.rank < RoadNetwork.RANKS[RoadNetwork.KIND_AVENUE] else 3
+	return 2 if r.rank < CityRoadNet.RANKS[CityRoadNet.KIND_AVENUE] else 3
 
 
 ## Colour of a road on the map.
-static func road_color(r: RoadNetwork.Road) -> Color:
+static func road_color(r: CityRoadNet.Road) -> Color:
 	if r.tunnel:
 		return TUNNEL
-	if r.kind == RoadNetwork.KIND_HIGHWAY or r.name_key == "CITY_ROAD_COAST":
+	if r.kind == CityRoadNet.KIND_HIGHWAY or r.name_key == "CITY_ROAD_COAST":
 		return MAIN_ROAD
 	match r.surface:
 		&"gravel", &"dirt":
 			return TRACK_ROAD
-	return AVENUE if r.kind == RoadNetwork.KIND_AVENUE else ROAD
+	return AVENUE if r.kind == CityRoadNet.KIND_AVENUE else ROAD
 
 
 static func _tile_of(p: Vector2) -> Vector2i:
@@ -162,7 +162,7 @@ static func _for_tiles(sinks: Dictionary[Vector2i, Sink], r: Rect2, f: Callable)
 				f.call(sinks[key], Rect2(Vector2(key) * TILE_M, Vector2.ONE * TILE_M))
 
 
-static func _link(sinks: Dictionary[Vector2i, Sink], l: RoadNetwork.Link) -> void:
+static func _link(sinks: Dictionary[Vector2i, Sink], l: CityRoadNet.Link) -> void:
 	var color: Color = road_color(l.road)
 	var width: float = l.road.half * 2.0
 	for i: int in l.pts.size() - 1:

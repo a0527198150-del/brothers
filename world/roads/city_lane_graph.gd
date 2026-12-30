@@ -1,6 +1,6 @@
 class_name CityLaneGraph
 extends TrafficLaneGraph
-## Traffic lanes of the whole city, built from the RoadNetwork (all districts + bridges, tunnel, ring road, highway).
+## Traffic lanes of the whole city, built from the CityRoadNet (all districts + bridges, tunnel, ring road, highway).
 ## Every road piece between two junctions has `lanes` lanes per direction on its right-hand side; a lane ends at the
 ## stop line of the next junction. Inside a junction short connector lanes lead on: straight, right (from the outer
 ## lane) and left (from the inner lane). At a district border lanes join directly; at a dead end a U-turn leads back,
@@ -21,7 +21,7 @@ const MERGE_M: float = 26.0
 ## Neighbour lanes in the same direction (-1 = none).
 @export var lane_left: PackedInt32Array = PackedInt32Array()
 @export var lane_right: PackedInt32Array = PackedInt32Array()
-## RoadNetwork link of the lane (-1 = connector), district, turn of a connector, node of a connector.
+## CityRoadNet link of the lane (-1 = connector), district, turn of a connector, node of a connector.
 @export var lane_link: PackedInt32Array = PackedInt32Array()
 @export var lane_district: PackedInt32Array = PackedInt32Array()
 @export var lane_turn: PackedInt32Array = PackedInt32Array()
@@ -39,14 +39,14 @@ var light_of_node: Dictionary[int, int] = {}
 var light_yaw: PackedFloat32Array = PackedFloat32Array()
 var light_half: PackedVector2Array = PackedVector2Array()
 var light_main_axis: PackedInt32Array = PackedInt32Array()
-var net: RoadNetwork = null
+var net: CityRoadNet = null
 
 ## Lane ids per link: "in travel direction a -> b" and "b -> a", from the innermost lane out.
 var _forward: Array[PackedInt32Array] = []
 var _back: Array[PackedInt32Array] = []
 
 
-static func from_network(network: RoadNetwork) -> CityLaneGraph:
+static func from_network(network: CityRoadNet) -> CityLaneGraph:
 	var g: CityLaneGraph = CityLaneGraph.new()
 	g.net = network
 	g._build()
@@ -59,24 +59,24 @@ func lanes_of_link(link: int, forward: bool) -> PackedInt32Array:
 
 
 func _build() -> void:
-	for n: RoadNetwork.RoadNode in net.nodes:
-		if n.control == RoadNetwork.Rule.LIGHT:
+	for n: CityRoadNet.RoadNode in net.nodes:
+		if n.control == CityRoadNet.Rule.LIGHT:
 			light_of_node[n.index] = light_nodes.size()
 			light_nodes.append(n.index)
 			_measure_light(n)
-	for l: RoadNetwork.Link in net.links:
+	for l: CityRoadNet.Link in net.links:
 		_forward.append(PackedInt32Array())
 		_back.append(PackedInt32Array())
 		if l.road.cars:
 			_link_lanes(l)
-	for n2: RoadNetwork.RoadNode in net.nodes:
+	for n2: CityRoadNet.RoadNode in net.nodes:
 		_node_lanes(n2)
 
 
 ## Turn, widths and main road of a junction with a light.
-func _measure_light(n: RoadNetwork.RoadNode) -> void:
-	var main: RoadNetwork.Arm = null
-	for a: RoadNetwork.Arm in n.car_arms():
+func _measure_light(n: CityRoadNet.RoadNode) -> void:
+	var main: CityRoadNet.Arm = null
+	for a: CityRoadNet.Arm in n.car_arms():
 		if main == null or a.link.road.rank > main.link.road.rank or (a.link.road.rank == main.link.road.rank and a.link.road.half > main.link.road.half + 0.1):
 			main = a
 	var along_x: bool = absf(main.dir.x) >= absf(main.dir.y)
@@ -85,7 +85,7 @@ func _measure_light(n: RoadNetwork.RoadNode) -> void:
 	light_yaw.append(atan2(-x_dir.y, x_dir.x))
 	light_main_axis.append(StreetKit.AXIS_X if along_x else StreetKit.AXIS_Z)
 	var half: Vector2 = Vector2(3.0, 3.0)
-	for a2: RoadNetwork.Arm in n.car_arms():
+	for a2: CityRoadNet.Arm in n.car_arms():
 		if _light_axis(light_yaw.size() - 1, a2.dir) == StreetKit.AXIS_X:
 			half.y = maxf(half.y, a2.link.road.half)
 		else:
@@ -112,8 +112,8 @@ func _add(points: PackedVector3Array, axis: int, speed: float, junction: bool) -
 	return id
 
 
-func _link_lanes(l: RoadNetwork.Link) -> void:
-	var road: RoadNetwork.Road = l.road
+func _link_lanes(l: CityRoadNet.Link) -> void:
+	var road: CityRoadNet.Road = l.road
 	var d: Vector3 = l.pts[l.pts.size() - 1] - l.pts[0]
 	var axis: int = StreetKit.AXIS_X if absf(d.x) >= absf(d.z) else StreetKit.AXIS_Z
 	for dir: int in [0, 1]:
@@ -128,15 +128,15 @@ func _link_lanes(l: RoadNetwork.Link) -> void:
 			lane_district[id] = road.district
 			segment_lanes.append(id)
 			ids.append(id)
-			var end_node: RoadNetwork.RoadNode = net.nodes[l.b if fwd else l.a]
-			var arm: RoadNetwork.Arm = _arm_of(end_node, l, not fwd)
-			if end_node.control == RoadNetwork.Rule.LIGHT:
+			var end_node: CityRoadNet.RoadNode = net.nodes[l.b if fwd else l.a]
+			var arm: CityRoadNet.Arm = _arm_of(end_node, l, not fwd)
+			if end_node.control == CityRoadNet.Rule.LIGHT:
 				lane_rule[id] = Rule.LIGHT
 				lane_light[id] = light_of_node[end_node.index]
 				lane_axis[id] = _light_axis(lane_light[id], arm.dir)
 				lane_stop_offset[id] = lane_length[id]
 			elif arm != null and RoadMesher._must_stop(end_node, arm):
-				lane_rule[id] = Rule.STOP if end_node.control == RoadNetwork.Rule.STOP else Rule.YIELD
+				lane_rule[id] = Rule.STOP if end_node.control == CityRoadNet.Rule.STOP else Rule.YIELD
 				lane_stop_offset[id] = lane_length[id]
 		for k2: int in ids.size():
 			if k2 > 0:
@@ -149,15 +149,15 @@ func _link_lanes(l: RoadNetwork.Link) -> void:
 			_back[l.index] = ids
 
 
-static func _arm_of(n: RoadNetwork.RoadNode, l: RoadNetwork.Link, at_start: bool) -> RoadNetwork.Arm:
-	for a: RoadNetwork.Arm in n.arms:
+static func _arm_of(n: CityRoadNet.RoadNode, l: CityRoadNet.Link, at_start: bool) -> CityRoadNet.Arm:
+	for a: CityRoadNet.Arm in n.arms:
 		if a.link == l and a.at_start == at_start:
 			return a
 	return null
 
 
 ## Lane centre points between two stations (distances from node a), [param off] right of the travel direction.
-static func _offset_points(l: RoadNetwork.Link, from_a: float, to_a: float, off: float, fwd: bool) -> PackedVector3Array:
+static func _offset_points(l: CityRoadNet.Link, from_a: float, to_a: float, off: float, fwd: bool) -> PackedVector3Array:
 	# In travel order: stations measured from node a.
 	var a: float = from_a if fwd else l.length - from_a
 	var b: float = to_a if fwd else l.length - to_a
@@ -179,22 +179,22 @@ static func _offset_points(l: RoadNetwork.Link, from_a: float, to_a: float, off:
 
 # --- Junctions -----------------------------------------------------------------------------------------------------------
 
-func _incoming(n: RoadNetwork.RoadNode, a: RoadNetwork.Arm) -> PackedInt32Array:
+func _incoming(n: CityRoadNet.RoadNode, a: CityRoadNet.Arm) -> PackedInt32Array:
 	return _back[a.link.index] if a.at_start else _forward[a.link.index]
 
 
-func _outgoing(n: RoadNetwork.RoadNode, a: RoadNetwork.Arm) -> PackedInt32Array:
+func _outgoing(n: CityRoadNet.RoadNode, a: CityRoadNet.Arm) -> PackedInt32Array:
 	return _forward[a.link.index] if a.at_start else _back[a.link.index]
 
 
-func _node_lanes(n: RoadNetwork.RoadNode) -> void:
-	var arms: Array[RoadNetwork.Arm] = n.car_arms()
+func _node_lanes(n: CityRoadNet.RoadNode) -> void:
+	var arms: Array[CityRoadNet.Arm] = n.car_arms()
 	if arms.is_empty():
 		return
 	if arms.size() == 1:
 		_u_turn(n, arms[0])
 		return
-	if n.control == RoadNetwork.Rule.JOINT:
+	if n.control == CityRoadNet.Rule.JOINT:
 		var joined: Array[Dictionary] = []
 		for i: int in 2:
 			var ins: PackedInt32Array = _incoming(n, arms[i])
@@ -241,7 +241,7 @@ func _trim(lane: int, at_start: bool) -> void:
 
 ## Lanes that lead away and that no connector reached (the middle lane after a T junction, a road that gains lanes)
 ## get one from the lane that already leads into their neighbour.
-func _feed_lanes(n: RoadNetwork.RoadNode, arms: Array[RoadNetwork.Arm], j: int, made: Array[Dictionary]) -> void:
+func _feed_lanes(n: CityRoadNet.RoadNode, arms: Array[CityRoadNet.Arm], j: int, made: Array[Dictionary]) -> void:
 	var outs: PackedInt32Array = _outgoing(n, arms[j])
 	for k: int in outs.size():
 		var fed: bool = false
@@ -255,8 +255,8 @@ func _feed_lanes(n: RoadNetwork.RoadNode, arms: Array[RoadNetwork.Arm], j: int, 
 			_connector(n, int(near["from"]), outs[k], int(near["turn"]), int(near["i"]), j, made)
 
 
-func _arm_connectors(n: RoadNetwork.RoadNode, arms: Array[RoadNetwork.Arm], i: int, made: Array[Dictionary]) -> void:
-	var a: RoadNetwork.Arm = arms[i]
+func _arm_connectors(n: CityRoadNet.RoadNode, arms: Array[CityRoadNet.Arm], i: int, made: Array[Dictionary]) -> void:
+	var a: CityRoadNet.Arm = arms[i]
 	var ins: PackedInt32Array = _incoming(n, a)
 	if ins.is_empty():
 		return
@@ -300,7 +300,7 @@ func _arm_connectors(n: RoadNetwork.RoadNode, arms: Array[RoadNetwork.Arm], i: i
 		_connector(n, ins[k3], outs2[mini(k3, outs2.size() - 1)], int(best[0]), i, int(best[1]), made)
 
 
-func _connector(n: RoadNetwork.RoadNode, from: int, to: int, turn: int, i: int, j: int, made: Array[Dictionary]) -> void:
+func _connector(n: CityRoadNet.RoadNode, from: int, to: int, turn: int, i: int, j: int, made: Array[Dictionary]) -> void:
 	var fp: PackedVector3Array = lane_points[from]
 	var tp: PackedVector3Array = lane_points[to]
 	var p0: Vector3 = fp[fp.size() - 1]
@@ -337,7 +337,7 @@ func _connector(n: RoadNetwork.RoadNode, from: int, to: int, turn: int, i: int, 
 	made.append({"turn": turn, "lane": id, "from": from, "to": to, "i": i, "j": j})
 
 
-func _u_turn(n: RoadNetwork.RoadNode, a: RoadNetwork.Arm) -> void:
+func _u_turn(n: CityRoadNet.RoadNode, a: CityRoadNet.Arm) -> void:
 	var made: Array[Dictionary] = []
 	var ins: PackedInt32Array = _incoming(n, a)
 	var outs: PackedInt32Array = _outgoing(n, a)
@@ -346,10 +346,10 @@ func _u_turn(n: RoadNetwork.RoadNode, a: RoadNetwork.Arm) -> void:
 
 
 ## Who waits for whom inside a junction.
-func _yields(n: RoadNetwork.RoadNode, arms: Array[RoadNetwork.Arm], made: Array[Dictionary]) -> void:
+func _yields(n: CityRoadNet.RoadNode, arms: Array[CityRoadNet.Arm], made: Array[Dictionary]) -> void:
 	var minor: Array[bool] = []
-	for a: RoadNetwork.Arm in arms:
-		minor.append(n.control != RoadNetwork.Rule.LIGHT and RoadMesher._must_stop(n, a))
+	for a: CityRoadNet.Arm in arms:
+		minor.append(n.control != CityRoadNet.Rule.LIGHT and RoadMesher._must_stop(n, a))
 	var all_minor: bool = not minor.has(false)
 	for c: Dictionary in made:
 		var i: int = int(c["i"])
@@ -364,7 +364,7 @@ func _yields(n: RoadNetwork.RoadNode, arms: Array[RoadNetwork.Arm], made: Array[
 			if not crosses:
 				continue
 			var give: bool = false
-			if n.control == RoadNetwork.Rule.LIGHT:
+			if n.control == CityRoadNet.Rule.LIGHT:
 				give = turn == Turn.LEFT and oncoming and int(o["turn"]) != Turn.LEFT
 			elif minor[i] and not minor[oi]:
 				give = true
@@ -388,7 +388,7 @@ func _paths_cross(a: int, b: int) -> bool:
 	var pb: PackedVector3Array = lane_points[b]
 	for i: int in pa.size() - 1:
 		for j: int in pb.size() - 1:
-			var h: Vector2 = RoadNetwork._cross(pa[i], pa[i + 1], pb[j], pb[j + 1])
+			var h: Vector2 = CityRoadNet._cross(pa[i], pa[i + 1], pb[j], pb[j + 1])
 			if h.x >= 0.0 and h.x <= 1.0 and h.y >= 0.0 and h.y <= 1.0:
 				return true
 	return false

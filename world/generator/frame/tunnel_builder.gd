@@ -11,8 +11,8 @@ const PARAPET_H: float = 1.05
 const LIGHT_STEP_M: float = 9.0
 
 
-static func build(ctx: ChunkContext, net: RoadNetwork) -> void:
-	for l: RoadNetwork.Link in net.links:
+static func build(ctx: ChunkContext, net: CityRoadNet) -> void:
+	for l: CityRoadNet.Link in net.links:
 		if l.road.tunnel and ctx.touches(RoadMesher._link_rect(l).grow(3.0)):
 			_link(ctx, l)
 
@@ -26,8 +26,8 @@ static func ceiling_y(z: float) -> float:
 	return minf(CityFrame.tunnel_y(z) + CLEAR_M, ROOF_MAX_Y)
 
 
-static func _link(ctx: ChunkContext, l: RoadNetwork.Link) -> void:
-	var road: RoadNetwork.Road = l.road
+static func _link(ctx: ChunkContext, l: CityRoadNet.Link) -> void:
+	var road: CityRoadNet.Road = l.road
 	var st: PackedFloat32Array = BridgeBuilder._stations(l, [PORTAL_SOUTH_Z, PORTAL_NORTH_Z, CityFrame.TUNNEL_RAMP_SOUTH_Z, CityFrame.TUNNEL_RAMP_NORTH_Z])
 	var h: float = road.half
 	for k: int in st.size() - 1:

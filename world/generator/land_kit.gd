@@ -28,10 +28,10 @@ class Dip:
 	var fill: bool = false
 
 
-static func _dips(ctx: ChunkContext, net: RoadNetwork) -> Array[Dip]:
+static func _dips(ctx: ChunkContext, net: CityRoadNet) -> Array[Dip]:
 	var out: Array[Dip] = []
 	var area: Rect2 = ctx.rect.grow(20.0)
-	for l: RoadNetwork.Link in net.links:
+	for l: CityRoadNet.Link in net.links:
 		if not area.intersects(RoadMesher._link_rect(l)):
 			continue
 		for i: int in l.pts.size() - 1:
@@ -104,7 +104,7 @@ static func _ground_quad(mb: WorldMeshBuilder, key: StringName, p: Array[Vector3
 
 
 ## Ground of a sloped chunk: a grid of [param cell] metres, finer beside roads, with holes cut out; trimesh collision.
-static func terrain(ctx: ChunkContext, net: RoadNetwork, holes: Array[Rect2], key: StringName, cell: float) -> void:
+static func terrain(ctx: ChunkContext, net: CityRoadNet, holes: Array[Rect2], key: StringName, cell: float) -> void:
 	var dips: Array[Dip] = _dips(ctx, net)
 	var n: int = roundi(ctx.rect.size.x / cell)
 	var fine: Array[bool] = []

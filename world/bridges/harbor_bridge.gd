@@ -59,7 +59,7 @@ var _walk: float = 2.4
 func _ready() -> void:
 	name = "HarborBridge"
 	position = Vector3(CityPlan.HARBOR_BRIDGE_X, 0.0, CityFrame.BASCULE_SEAM_Z)
-	var road: RoadNetwork.Road = CityRoads.get_network().get_road(CityFrame.GATE_HARBOR_BRIDGE)
+	var road: CityRoadNet.Road = CityRoads.get_network().get_road(CityFrame.GATE_HARBOR_BRIDGE)
 	var deck_y: float = CityPlan.BRIDGE_DECK_Y
 	if road != null:
 		_half = road.half
@@ -194,9 +194,11 @@ func is_clear() -> bool:
 		for car: TrafficManager.Car in traffic.cars:
 			if _on_leaves(car.node.position, car.half_len):
 				return false
-	for n: Node in get_tree().get_nodes_in_group(TrafficManager.GROUP_OBSTACLE) if is_inside_tree() else []:
-		if n is Node3D and _on_leaves((n as Node3D).global_position, 2.5):
-			return false
+	if is_inside_tree():
+		for group: StringName in TrafficManager.OBSTACLE_GROUPS:
+			for n: Node in get_tree().get_nodes_in_group(group):
+				if n is Node3D and _on_leaves((n as Node3D).global_position, 2.5):
+					return false
 	return true
 
 
@@ -229,7 +231,7 @@ func _apply() -> void:
 
 
 ## One leaf: hinge at the origin, reaching along -Z, road surface at y = 0.
-func _build_leaf(road: RoadNetwork.Road) -> AnimatableBody3D:
+func _build_leaf(road: CityRoadNet.Road) -> AnimatableBody3D:
 	var body: AnimatableBody3D = AnimatableBody3D.new()
 	body.collision_layer = Constants.PHYSICS_LAYER_WORLD
 	body.collision_mask = 0

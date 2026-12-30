@@ -1,6 +1,6 @@
 class_name RoadMesher
 extends RefCounted
-## Builds the roads of one chunk from the RoadNetwork: road strips with lane markings, medians, curbs, sidewalks,
+## Builds the roads of one chunk from the CityRoadNet: road strips with lane markings, medians, curbs, sidewalks,
 ## shoulders, guard rails and viaducts, and the junctions (asphalt pad, rounded curb corners, corner sidewalks,
 ## crosswalks, stop lines). A piece belongs to the chunk of its middle.
 
@@ -34,27 +34,27 @@ class Frame:
 	var ground: float = 0.0
 
 
-static func build(ctx: ChunkContext, net: RoadNetwork) -> void:
-	for l: RoadNetwork.Link in net.links:
+static func build(ctx: ChunkContext, net: CityRoadNet) -> void:
+	for l: CityRoadNet.Link in net.links:
 		if l.road.no_mesh:
 			continue
 		if ctx.touches(_link_rect(l)):
 			_link(ctx, l)
-	for n: RoadNetwork.RoadNode in net.nodes:
+	for n: CityRoadNet.RoadNode in net.nodes:
 		if ctx.owns(n.pos) and n.arms.size() > 0:
 			_node(ctx, net, n)
 
 
 ## Tracks and lanes lie on earthworks: the terrain is raised or cut to meet them instead of walls and pillars.
-static func is_earth(road: RoadNetwork.Road) -> bool:
-	return road.kind == RoadNetwork.KIND_TRACK or road.kind == RoadNetwork.KIND_LANE
+static func is_earth(road: CityRoadNet.Road) -> bool:
+	return road.kind == CityRoadNet.KIND_TRACK or road.kind == CityRoadNet.KIND_LANE
 
 
-static func _raised(road: RoadNetwork.Road, a: Frame, b: Frame) -> float:
+static func _raised(road: CityRoadNet.Road, a: Frame, b: Frame) -> float:
 	return 0.0 if is_earth(road) else maxf(a.p.y - a.ground, b.p.y - b.ground)
 
 
-static func _link_rect(l: RoadNetwork.Link) -> Rect2:
+static func _link_rect(l: CityRoadNet.Link) -> Rect2:
 	var b: Rect2 = Rect2(l.pts[0].x, l.pts[0].z, 0.0, 0.0)
 	for p: Vector3 in l.pts:
 		b = b.expand(Vector2(p.x, p.z))
@@ -64,7 +64,7 @@ static func _link_rect(l: RoadNetwork.Link) -> Rect2:
 # --- Links -----------------------------------------------------------------------------------------------------------
 
 ## Stations where a link is cut: tile borders for straight streets, every few metres on curves and slopes.
-static func stations(l: RoadNetwork.Link) -> PackedFloat32Array:
+static func stations(l: CityRoadNet.Link) -> PackedFloat32Array:
 	var a: float = l.cut_a
 	var b: float = l.length - l.cut_b
 	var out: PackedFloat32Array = PackedFloat32Array([a])
@@ -98,7 +98,7 @@ static func stations(l: RoadNetwork.Link) -> PackedFloat32Array:
 	return out
 
 
-static func frame_at(l: RoadNetwork.Link, s: float) -> Frame:
+static func frame_at(l: CityRoadNet.Link, s: float) -> Frame:
 	var f: Frame = Frame.new()
 	f.s = s
 	f.p = l.point_at(s)
@@ -135,8 +135,8 @@ static func _wall(mb: WorldMeshBuilder, key: StringName, a: Frame, b: Frame, o: 
 			a.p + a.r * o + up * y1, ((a.r + b.r) * 0.5 * face).normalized())
 
 
-static func _link(ctx: ChunkContext, l: RoadNetwork.Link) -> void:
-	var road: RoadNetwork.Road = l.road
+static func _link(ctx: ChunkContext, l: CityRoadNet.Link) -> void:
+	var road: CityRoadNet.Road = l.road
 	var st: PackedFloat32Array = stations(l)
 	var straight: bool = l.pts.size() == 2 and road.axis >= 0
 	for k: int in st.size() - 1:
@@ -157,7 +157,7 @@ static func _link(ctx: ChunkContext, l: RoadNetwork.Link) -> void:
 		_pillars(ctx, l)
 
 
-static func _surface_piece(ctx: ChunkContext, road: RoadNetwork.Road, a: Frame, b: Frame) -> void:
+static func _surface_piece(ctx: ChunkContext, road: CityRoadNet.Road, a: Frame, b: Frame) -> void:
 	var h: float = road.half
 	if road.median > 0.45:
 		_strip(ctx.flat, road.surface, a, b, -h, -road.median)
@@ -169,7 +169,7 @@ static func _surface_piece(ctx: ChunkContext, road: RoadNetwork.Road, a: Frame, 
 		ctx.col.add_quad(a.p - a.r * h, b.p - b.r * h, b.p + b.r * h, a.p + a.r * h)
 
 
-static func _median(ctx: ChunkContext, road: RoadNetwork.Road, a: Frame, b: Frame) -> void:
+static func _median(ctx: ChunkContext, road: CityRoadNet.Road, a: Frame, b: Frame) -> void:
 	var m: float = road.median
 	var top: StringName = &"grass" if road.trees else &"curb"
 	_strip(ctx.flat, &"curb", a, b, -m, -m + CURB_W, CURB_H, CURB_H)
@@ -185,7 +185,7 @@ static func _median(ctx: ChunkContext, road: RoadNetwork.Road, a: Frame, b: Fram
 		ctx.col.add_quad(a.p - a.r * m + up, b.p - b.r * m + up, b.p + b.r * m + up, a.p + a.r * m + up)
 
 
-static func _dashes(ctx: ChunkContext, l: RoadNetwork.Link, s0: float, s1: float, o: float, key: StringName) -> void:
+static func _dashes(ctx: ChunkContext, l: CityRoadNet.Link, s0: float, s1: float, o: float, key: StringName) -> void:
 	var period: float = DASH_M + DASH_GAP_M
 	var t: float = floorf(s0 / period) * period
 	while t < s1:
@@ -196,9 +196,9 @@ static func _dashes(ctx: ChunkContext, l: RoadNetwork.Link, s0: float, s1: float
 		t += period
 
 
-static func _markings(ctx: ChunkContext, l: RoadNetwork.Link, a: Frame, b: Frame) -> void:
-	var road: RoadNetwork.Road = l.road
-	if not PAINTED.has(road.surface) or not road.cars or road.kind == RoadNetwork.KIND_LANE:
+static func _markings(ctx: ChunkContext, l: CityRoadNet.Link, a: Frame, b: Frame) -> void:
+	var road: CityRoadNet.Road = l.road
+	if not PAINTED.has(road.surface) or not road.cars or road.kind == CityRoadNet.KIND_LANE:
 		return
 	var m: float = road.median
 	if m > 0.45:
@@ -219,7 +219,7 @@ static func _markings(ctx: ChunkContext, l: RoadNetwork.Link, a: Frame, b: Frame
 			_strip(ctx.flat, &"paint_white", a, b, e - LINE_W * 0.6, e + LINE_W * 0.6, LIFT, LIFT)
 
 
-static func _sidewalk(ctx: ChunkContext, road: RoadNetwork.Road, a: Frame, b: Frame, side: float, straight: bool) -> void:
+static func _sidewalk(ctx: ChunkContext, road: CityRoadNet.Road, a: Frame, b: Frame, side: float, straight: bool) -> void:
 	var h: float = road.half
 	var e: float = h + road.sidewalk
 	var alley: bool = not road.cars
@@ -241,11 +241,11 @@ static func _sidewalk(ctx: ChunkContext, road: RoadNetwork.Road, a: Frame, b: Fr
 
 
 ## Gravel shoulder; on uneven ground a skirt runs from its edge into the terrain, on viaducts a deck edge.
-static func _shoulder(ctx: ChunkContext, road: RoadNetwork.Road, a: Frame, b: Frame, side: float) -> void:
+static func _shoulder(ctx: ChunkContext, road: CityRoadNet.Road, a: Frame, b: Frame, side: float) -> void:
 	var h: float = road.half
 	var e: float = h + road.shoulder
 	var high: float = _raised(road, a, b)
-	var key: StringName = &"gravel" if high < EMBANK_M and road.kind != RoadNetwork.KIND_HIGHWAY else &"concrete"
+	var key: StringName = &"gravel" if high < EMBANK_M and road.kind != CityRoadNet.KIND_HIGHWAY else &"concrete"
 	if road.surface == &"dirt" or road.surface == &"gravel":
 		key = &"dry_grass"
 	if road.axis >= 0 or (absf(a.p.y) < 0.02 and absf(b.p.y) < 0.02):
@@ -256,7 +256,7 @@ static func _shoulder(ctx: ChunkContext, road: RoadNetwork.Road, a: Frame, b: Fr
 	_skirt(ctx, road, a, b, side, e, 0.0, &"dry_grass")
 
 
-static func _skirt(ctx: ChunkContext, road: RoadNetwork.Road, a: Frame, b: Frame, side: float, e: float, top_y: float,
+static func _skirt(ctx: ChunkContext, road: CityRoadNet.Road, a: Frame, b: Frame, side: float, e: float, top_y: float,
 		key: StringName) -> void:
 	var ga: float = a.p.y - CityPlan.ground_height((a.p + a.r * side * e).x, (a.p + a.r * side * e).z)
 	var gb: float = b.p.y - CityPlan.ground_height((b.p + b.r * side * e).x, (b.p + b.r * side * e).z)
@@ -284,7 +284,7 @@ static func _skirt(ctx: ChunkContext, road: RoadNetwork.Road, a: Frame, b: Frame
 				a.p + a.r * e + under0, Vector3.DOWN)
 
 
-static func _guard(ctx: ChunkContext, road: RoadNetwork.Road, a: Frame, b: Frame, side: float) -> void:
+static func _guard(ctx: ChunkContext, road: CityRoadNet.Road, a: Frame, b: Frame, side: float) -> void:
 	var high: float = _raised(road, a, b)
 	var e: float = road.half + maxf(road.shoulder - 0.35, 0.3) if road.sidewalk < 0.1 else road.half + road.sidewalk - 0.2
 	var want: bool = road.guard_rail == &"both" or (road.guard_rail == &"right" and side > 0.0) \
@@ -314,7 +314,7 @@ static func _guard(ctx: ChunkContext, road: RoadNetwork.Road, a: Frame, b: Frame
 	ctx.col.add_box(mid + Vector3(0.0, 0.45, 0.0), Vector3(0.22, 0.95, run), atan2(dir.x, dir.z))
 
 
-static func _pillars(ctx: ChunkContext, l: RoadNetwork.Link) -> void:
+static func _pillars(ctx: ChunkContext, l: CityRoadNet.Link) -> void:
 	var s: float = PILLAR_STEP_M * 0.5
 	while s < l.length:
 		var f: Frame = frame_at(l, s)
@@ -335,7 +335,7 @@ static func _pillars(ctx: ChunkContext, l: RoadNetwork.Link) -> void:
 			ctx.col.add_pole(at, 0.8, h)
 
 
-static func _far(ctx: ChunkContext, road: RoadNetwork.Road, a: Frame, b: Frame) -> void:
+static func _far(ctx: ChunkContext, road: CityRoadNet.Road, a: Frame, b: Frame) -> void:
 	var e: float = road.half + road.sidewalk
 	var c: Color = Color(0.17, 0.17, 0.17, 0.0) if road.surface != &"dirt" else Color(0.38, 0.3, 0.2, 0.0)
 	var up: Vector3 = Vector3(0.0, 0.05 if road.axis < 0 else 0.0, 0.0)
@@ -348,13 +348,13 @@ static func _v3(p: Vector2, y: float) -> Vector3:
 	return Vector3(p.x, y, p.y)
 
 
-static func _node(ctx: ChunkContext, net: RoadNetwork, n: RoadNetwork.RoadNode) -> void:
+static func _node(ctx: ChunkContext, net: CityRoadNet, n: CityRoadNet.RoadNode) -> void:
 	if n.arms.size() == 1:
 		_dead_end(ctx, n)
 		return
-	if n.control == RoadNetwork.Rule.JOINT:
+	if n.control == CityRoadNet.Rule.JOINT:
 		return
-	for arm: RoadNetwork.Arm in n.arms:
+	for arm: CityRoadNet.Arm in n.arms:
 		if arm.link.road.no_mesh and n.arms.size() == 2:
 			return
 	var surface: StringName = _pad_surface(n)
@@ -363,8 +363,8 @@ static func _node(ctx: ChunkContext, net: RoadNetwork, n: RoadNetwork.RoadNode) 
 	# The outline of the asphalt, arm by arm (growing angle), and the corner sidewalks.
 	var outline: PackedVector2Array = PackedVector2Array()
 	for i: int in count:
-		var a: RoadNetwork.Arm = n.arms[i]
-		var b: RoadNetwork.Arm = n.arms[(i + 1) % count]
+		var a: CityRoadNet.Arm = n.arms[i]
+		var b: CityRoadNet.Arm = n.arms[(i + 1) % count]
 		var pa: Vector2 = Vector2(-a.dir.y, a.dir.x)
 		var pb: Vector2 = Vector2(-b.dir.y, b.dir.x)
 		var start: Vector2 = o + a.dir * a.cut - pa * a.link.road.half
@@ -403,7 +403,7 @@ static func _node(ctx: ChunkContext, net: RoadNetwork, n: RoadNetwork.RoadNode) 
 	_control_props(ctx, n)
 	_name_sign(ctx, net, n)
 	var g: float = 0.0
-	for arm2: RoadNetwork.Arm in n.arms:
+	for arm2: CityRoadNet.Arm in n.arms:
 		g = maxf(g, arm2.link.road.half + 3.0)
 	ctx.far_rect(Rect2(o - Vector2.ONE * g, Vector2.ONE * g * 2.0), y + 0.01, Color(0.17, 0.17, 0.17, 0.0))
 
@@ -413,16 +413,16 @@ static func _push(list: PackedVector2Array, p: Vector2) -> void:
 		list.append(p)
 
 
-static func _pad_surface(n: RoadNetwork.RoadNode) -> StringName:
-	var best: RoadNetwork.Road = n.arms[0].link.road
-	for a: RoadNetwork.Arm in n.arms:
+static func _pad_surface(n: CityRoadNet.RoadNode) -> StringName:
+	var best: CityRoadNet.Road = n.arms[0].link.road
+	for a: CityRoadNet.Arm in n.arms:
 		if a.link.road.rank > best.rank:
 			best = a.link.road
 	return best.surface
 
 
 ## The sidewalk (or shoulder) that runs round the corner between two neighbouring arms along [param edge].
-static func _corner_walk(ctx: ChunkContext, n: RoadNetwork.RoadNode, a: RoadNetwork.Arm, b: RoadNetwork.Arm,
+static func _corner_walk(ctx: ChunkContext, n: CityRoadNet.RoadNode, a: CityRoadNet.Arm, b: CityRoadNet.Arm,
 		edge: PackedVector2Array) -> void:
 	var sa: float = a.link.road.sidewalk if a.link.road.cars else 0.0
 	var sb: float = b.link.road.sidewalk if b.link.road.cars else 0.0
@@ -483,11 +483,11 @@ static func _walk_box(ctx: ChunkContext, from: Vector2, to: Vector2, out: Vector
 	ctx.col.add_box(_v3(mid, CURB_H * 0.5), Vector3(width, CURB_H, d.length()), atan2(d.x, d.y))
 
 
-static func _crossings(ctx: ChunkContext, n: RoadNetwork.RoadNode) -> void:
-	if n.control != RoadNetwork.Rule.LIGHT and n.control != RoadNetwork.Rule.STOP:
+static func _crossings(ctx: ChunkContext, n: CityRoadNet.RoadNode) -> void:
+	if n.control != CityRoadNet.Rule.LIGHT and n.control != CityRoadNet.Rule.STOP:
 		return
-	for a: RoadNetwork.Arm in n.arms:
-		var road: RoadNetwork.Road = a.link.road
+	for a: CityRoadNet.Arm in n.arms:
+		var road: CityRoadNet.Road = a.link.road
 		if not road.cars or a.corner < 0.5 or not PAINTED.has(road.surface) and road.surface != &"cobble":
 			continue
 		var walk: float = a.link.walk_a if a.at_start else a.link.walk_b
@@ -497,14 +497,14 @@ static func _crossings(ctx: ChunkContext, n: RoadNetwork.RoadNode) -> void:
 		var side: Vector3 = Vector3(d.z, 0.0, -d.x)
 		if walk > 0.0:
 			var w0: float = walk
-			var w1: float = walk + RoadNetwork.CROSSWALK_LENGTH_M
+			var w1: float = walk + CityRoadNet.CROSSWALK_LENGTH_M
 			var s: float = -road.half + 0.4
 			while s + STRIPE_W < road.half - 0.3:
 				if absf(s + STRIPE_W * 0.5) > road.median + 0.2 or road.median < 0.5:
 					ctx.flat.add_quad_auto(&"paint_white", o + d * w0 + side * s, o + d * w1 + side * s,
 							o + d * w1 + side * (s + STRIPE_W), o + d * w0 + side * (s + STRIPE_W), Vector3.UP)
 				s += STRIPE_W + STRIPE_GAP
-		if n.control == RoadNetwork.Rule.LIGHT or _must_stop(n, a):
+		if n.control == CityRoadNet.Rule.LIGHT or _must_stop(n, a):
 			var at: float = a.stop
 			var e: float = road.half - 0.3 if not road.parking else road.half - 0.3
 			ctx.flat.add_quad_auto(&"paint_white", o + d * at + side * (road.median + 0.25), o + d * (at + 0.45) + side * (road.median + 0.25),
@@ -512,18 +512,18 @@ static func _crossings(ctx: ChunkContext, n: RoadNetwork.RoadNode) -> void:
 
 
 ## True when cars on [param a] must stop at the node's stop sign.
-static func _must_stop(n: RoadNetwork.RoadNode, a: RoadNetwork.Arm) -> bool:
-	if n.control != RoadNetwork.Rule.STOP and n.control != RoadNetwork.Rule.YIELD:
+static func _must_stop(n: CityRoadNet.RoadNode, a: CityRoadNet.Arm) -> bool:
+	if n.control != CityRoadNet.Rule.STOP and n.control != CityRoadNet.Rule.YIELD:
 		return false
 	var top: int = 0
-	for b: RoadNetwork.Arm in n.car_arms():
+	for b: CityRoadNet.Arm in n.car_arms():
 		top = maxi(top, b.link.road.rank)
 	if a.link.road.rank < top:
 		return true
 	# All roads equal: the arm that ends here (T junction) stops; at a crossroads everybody does.
 	var same: int = 0
 	var straight: bool = false
-	for b2: RoadNetwork.Arm in n.car_arms():
+	for b2: CityRoadNet.Arm in n.car_arms():
 		if b2.link.road.rank == top:
 			same += 1
 			if b2 != a and b2.dir.dot(a.dir) < -0.9:
@@ -533,10 +533,10 @@ static func _must_stop(n: RoadNetwork.RoadNode, a: RoadNetwork.Arm) -> bool:
 	return not straight
 
 
-static func _control_props(ctx: ChunkContext, n: RoadNetwork.RoadNode) -> void:
-	if n.control != RoadNetwork.Rule.STOP and n.control != RoadNetwork.Rule.YIELD:
+static func _control_props(ctx: ChunkContext, n: CityRoadNet.RoadNode) -> void:
+	if n.control != CityRoadNet.Rule.STOP and n.control != CityRoadNet.Rule.YIELD:
 		return
-	for a: RoadNetwork.Arm in n.arms:
+	for a: CityRoadNet.Arm in n.arms:
 		if not a.link.road.cars or not _must_stop(n, a):
 			continue
 		var d: Vector3 = _v3(a.dir, 0.0)
@@ -546,19 +546,19 @@ static func _control_props(ctx: ChunkContext, n: RoadNetwork.RoadNode) -> void:
 		ctx.add_prop(&"stop_sign", at, atan2(d.x, d.z))
 
 
-static func _name_sign(ctx: ChunkContext, _net: RoadNetwork, n: RoadNetwork.RoadNode) -> void:
+static func _name_sign(ctx: ChunkContext, _net: CityRoadNet, n: CityRoadNet.RoadNode) -> void:
 	var keys: PackedStringArray = PackedStringArray()
 	var yaws: Array[float] = []
 	var tall: float = 0.0
-	var best: RoadNetwork.Arm = null
-	for a: RoadNetwork.Arm in n.arms:
+	var best: CityRoadNet.Arm = null
+	for a: CityRoadNet.Arm in n.arms:
 		var key: String = a.link.road.name_key
 		if key.is_empty() or keys.has(key) or not a.link.road.cars or a.link.road.no_mesh:
 			continue
 		if keys.size() < 2:
 			keys.append(key)
 			yaws.append(atan2(-a.dir.y, a.dir.x))
-	for a2: RoadNetwork.Arm in n.arms:
+	for a2: CityRoadNet.Arm in n.arms:
 		if a2.next_kind == 1 and (best == null or (a2.next_corner.x > best.next_corner.x - 0.1 and a2.next_corner.y > best.next_corner.y - 0.1)):
 			best = a2
 		if a2.link.road.sidewalk > 0.1:
@@ -572,9 +572,9 @@ static func _name_sign(ctx: ChunkContext, _net: RoadNetwork, n: RoadNetwork.Road
 	ctx.data.sign_yaws.append(Vector2(yaws[0], yaws[1]))
 
 
-static func _dead_end(ctx: ChunkContext, n: RoadNetwork.RoadNode) -> void:
-	var a: RoadNetwork.Arm = n.arms[0]
-	var road: RoadNetwork.Road = a.link.road
+static func _dead_end(ctx: ChunkContext, n: CityRoadNet.RoadNode) -> void:
+	var a: CityRoadNet.Arm = n.arms[0]
+	var road: CityRoadNet.Road = a.link.road
 	if road.no_mesh or not road.cars:
 		return
 	# A closed end: concrete barriers and a "road works" board, or a sidewalk across the end of a city street.
