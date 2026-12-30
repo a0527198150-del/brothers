@@ -92,7 +92,8 @@ func _init() -> void:
 
 
 ## Makes the leaves (called by InteriorKit before the door enters the tree; may run on a worker thread).
-func build(zone: int, floor_y: float) -> void:
+## [param outside]: +1 / -1 = the local side (+Z / -Z) that is out of doors, in daylight.
+func build(zone: int, floor_y: float, outside: float = 0.0) -> void:
 	if _mesh_done:
 		return
 	_mesh_done = true
@@ -112,6 +113,8 @@ func build(zone: int, floor_y: float) -> void:
 		im.zone = zone
 		im.floor_y = 0.0
 		_build_leaf(im, leaf_w)
+		if outside != 0.0:
+			im.set_zone_of_faces(Vector3(0.0, 0.0, outside * (-1.0 if flip else 1.0)), 0)
 		var mi: MeshInstance3D = MeshInstance3D.new()
 		mi.name = "Mesh"
 		mi.mesh = im.build_bare()
@@ -140,6 +143,18 @@ func build(zone: int, floor_y: float) -> void:
 
 func _ready() -> void:
 	add_to_group(GROUP)
+	refresh_prompt()
+
+
+## A door that belongs to a part which is not there yet (InteriorKit sets): hidden, no collision, nothing to press.
+func set_present(present: bool) -> void:
+	visible = present
+	usable = present
+	for leaf: AnimatableBody3D in _leaves:
+		if present:
+			leaf.collision_layer = Constants.PHYSICS_LAYER_VEHICLES if style in [&"bars", &"mesh", &"glass"] else Constants.PHYSICS_LAYER_WORLD
+		else:
+			leaf.collision_layer = 0
 	refresh_prompt()
 
 

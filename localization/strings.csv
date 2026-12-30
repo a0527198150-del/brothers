@@ -1599,3 +1599,32 @@ LM_SIGN_BARBER,מספרה לגברים
 LM_SIGN_RADIO_REPAIR,תיקון רדיו
 LM_DOOR_SECRET,מדף ספרים כבד
 LM_USE_BILL,לבדוק את השטר
+LM_ST_CLOSED,סגור
+LM_ST_POWER,חדר חשמל
+LM_ST_EVIDENCE,מחסן ראיות
+LM_ST_ARMORY_2,נשקייה כבדה
+LM_ST_RANGE,מטווח
+LM_ST_CELLS,תאי מעצר
+LM_ST_BRIEFING,חדר תדריכים
+LM_ST_OFFICE,מפקד התחנה
+LM_ST_DETECTIVES,חדר בלשים
+LM_ST_DISPATCH,חדר מוקד וקשר
+LM_ST_INTERROGATION,חדר חקירות
+LM_ST_OBSERVE,חדר צפייה
+LM_ST_LAB,מעבדה לזיהוי פלילי
+LM_ST_CAMERAS,חדר המצלמות
+LM_ST_ARCHIVE,ארכיון
+LM_ST_CLINIC,מרפאה
+LM_ST_REST,חדר מנוחה
+LM_ST_CHANGING,מלתחות ומטבחון
+LM_ST_GYM,חדר כושר
+LM_ST_DRONES,חדר רחפנים
+LM_ST_KENNEL,הכלבייה
+LM_ST_STAIRS,מדרגות
+LM_USE_POWER,לתקן את לוח החשמל
+LM_ST_USE_OFFICE,לשבת ליד שולחן המפקד
+LM_ST_USE_TROPHIES,להסתכל בארון ההוקרה
+LM_ST_USE_BOARD,לעבור על לוח הראיות
+LM_ST_USE_REST,לנוח
+LM_ST_USE_LAB,לעבוד במעבדה
+LM_ST_USE_BRIEFING,לפתוח תדריך

@@ -98,7 +98,7 @@ func _process(delta: float) -> void:
 
 
 func _on_interaction_completed(interactable: Interactable) -> void:
-	if station != null and interactable == station.monitor_seat:
+	if station != null and (interactable == station.monitor_seat or station.is_camera_seat(interactable)):
 		station.monitor_seat_used.emit(is_unlocked())
 		try_open()
 

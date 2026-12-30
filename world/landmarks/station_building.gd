@@ -6,13 +6,19 @@ extends Node3D
 ##   front:  staff room (west) | lobby with the front counter, Shalom's dispatch desk with the radio set and
 ##           the monitor corner (3 × 3 screens + chair) | locker room with the barred armory (weapons locker)
 ##   middle: corridor across the building
-##   back:   holding cells (two cells) | briefing room (closed until bought) | garage with the roller door
-##           to the back lot (stuck shut in chapter 0)
+##   back:   holding cells (two cells) | stair hall and briefing room | garage with the roller door to the yard
+##           (stuck shut until Buddy's garage is bought)
+## The stair hall leads to everything else, which is [member wings] (StationWings: basement, two upper storeys, roof,
+## yard); it is made on a worker thread right after the station, its door stays shut until then.
 ## Chapter 0 is run-down ([member run_down]): dim lights, dead tubes, peeling paint, boxes. [method set_run_down]
 ## brightens it later. Everything is built in code from the world kit; collision is simple boxes on the world
 ## layer. The monitor corner opens the UI wall through StationMonitorSeat (the scene decides how).
 
 signal monitor_seat_used(unlocked: bool)
+## Basement, upper storeys, roof and yard are there (stair hall door opens).
+signal wings_ready()
+## A room of the shop was opened or closed (also before the wings are ready).
+signal room_changed(room_id: StringName, built: bool)
 
 const WIDTH: float = PoliceStationBuilder.WIDTH
 const DEPTH: float = PoliceStationBuilder.DEPTH
@@ -49,7 +55,15 @@ const LIGHT_COLOR: Color = Color(0.92, 0.96, 0.86)
 const LIGHT_ENERGY_RUN_DOWN: float = 0.55
 const LIGHT_ENERGY_RESTORED: float = 1.25
 const LIGHT_RANGE_M: float = 7.5
+## Share of the rooms' normal light while the station is run-down.
+const RUN_DOWN_LEVEL: float = 0.5
 const LABEL_FONT_SIZE: int = 44
+## Mission after which the station is clean and lit.
+const RESTORED_AFTER: StringName = &"m_0_4"
+const SIGN_NIGHT_ENERGY: float = 1.3
+const SIGN_DAY_ENERGY: float = 0.1
+## Time per frame for the wings' meshes.
+const DRESS_BUDGET_US: int = 2500
 const LABEL_PIXEL_SIZE: float = 0.006
 
 ## Room and spot ids (local positions below). The mission director maps its location ids onto these.
@@ -61,6 +75,8 @@ const ROOM_CORRIDOR: StringName = &"corridor"
 const ROOM_CELLS: StringName = &"cells"
 const ROOM_BRIEFING: StringName = &"briefing_room"
 const ROOM_GARAGE: StringName = &"garage"
+## The fuse box room of mission 0.4, in the basement (a spot of StationWings; more of them in StationWings.SPOTS).
+const ROOM_POWER: StringName = &"power_room"
 const ROOM_POINTS: Dictionary[StringName, Vector3] = {
 	&"lobby": Vector3(1.2, FLOOR_Y, -2.6),
 	&"staff_room": Vector3(-8.6, FLOOR_Y, -2.6),
@@ -88,23 +104,60 @@ const SPOTS: Dictionary[StringName, Vector3] = {
 @export var run_down: bool = true
 ## The monitor corner is connected (mission 0.4 hands it out). Use set_monitors_unlocked() after _ready.
 @export var monitors_unlocked: bool = false
+## Make the wings on a worker thread (off: with the station, in one go).
+@export var threaded_wings: bool = true
 
 var collision: StaticBody3D
 var exterior: Node3D
 var monitor_seat: Interactable
 var weapons_locker: Interactable
+var wings: StationWings
+## Rooms of the shop that are built (EconomySystem item ids of the kind "room").
+var rooms_built: Dictionary[StringName, bool] = {}
 var lights: Array[OmniLight3D] = []
+## Light zones and materials of the ground floor (ids: StationMesh.ZONES).
+var room_lights: LandmarkLights
 var _clutter: MeshInstance3D
 var _tubes_dead: MeshInstance3D
 var _tubes_extra_lit: MeshInstance3D
 var _screens_off: MeshInstance3D
 var _screens_on: MeshInstance3D
 var _offline_label: Label3D
+## Planks on the windows while the station is run-down.
+var _window_boards: MeshInstance3D
+## Stair hall door and roller door of the old building, there until the wings bring the working ones.
+var _shut: Node3D
+var _terminal_handler: Callable = Callable()
+var _wings_task: int = -1
+var _wings_up: bool = false
 var _built: bool = false
 
 
 func _ready() -> void:
 	build()
+	_connect_progress()
+
+
+func _process(_delta: float) -> void:
+	if wings == null or _wings_up:
+		set_process(false)
+		return
+	if _wings_task >= 0:
+		if not WorkerThreadPool.is_task_completed(_wings_task):
+			return
+		WorkerThreadPool.wait_for_task_completion(_wings_task)
+		_wings_task = -1
+		add_child(wings)
+	if wings.dress_step(DRESS_BUDGET_US):
+		_on_wings_built()
+
+
+func _exit_tree() -> void:
+	if _wings_task >= 0:
+		WorkerThreadPool.wait_for_task_completion(_wings_task)
+		_wings_task = -1
+		wings.free()
+		wings = null
 
 
 ## Builds the station once (exterior, interior, collision, lights, interaction points).
@@ -117,11 +170,13 @@ func build() -> void:
 	collision.collision_layer = Constants.PHYSICS_LAYER_WORLD
 	collision.collision_mask = 0
 	add_child(collision)
-	exterior = PoliceStationBuilder.build("Exterior", true)
+	room_lights = StationMesh.make_lights()
+	exterior = PoliceStationBuilder.build("Exterior", true, StationWings.WELL,
+			Rect2(GARAGE_DOOR_X0, 0.0, GARAGE_DOOR_X1 - GARAGE_DOOR_X0, FLOOR_Y + GARAGE_DOOR_H))
 	add_child(exterior)
-	var shell: WorldMeshBuilder = WorldMeshBuilder.new()
-	var props: WorldMeshBuilder = WorldMeshBuilder.new()
-	var clutter: WorldMeshBuilder = WorldMeshBuilder.new()
+	var shell: StationMesh = StationMesh.new()
+	var props: StationMesh = StationMesh.new()
+	var clutter: StationMesh = StationMesh.new()
 	_build_shell(shell)
 	_build_walls(shell)
 	_build_lobby(props)
@@ -130,16 +185,25 @@ func build() -> void:
 	_build_cells(props)
 	_build_garage(props)
 	_build_clutter(clutter)
-	add_child(StationMaterials.commit(shell, "Interior"))
-	add_child(StationMaterials.commit(props, "Furniture"))
-	_clutter = StationMaterials.commit(clutter, "Clutter", false)
+	add_child(shell.to_instance("Interior", room_lights))
+	add_child(props.to_instance("Furniture", room_lights))
+	_clutter = clutter.to_instance("Clutter", room_lights, false)
 	add_child(_clutter)
 	_build_lights()
 	_build_screens()
 	_build_interaction_points()
 	_build_labels()
+	_build_window_boards()
+	_build_shut_doors()
+	wings = StationWings.new()
+	wings.name = "Wings"
+	wings.dress_later = true
 	set_run_down(run_down)
 	set_monitors_unlocked(monitors_unlocked)
+	if threaded_wings:
+		_wings_task = WorkerThreadPool.add_task(wings.build, false, "station wings")
+	else:
+		finish_wings()
 
 
 ## Run-down chapter-0 look (true) or restored (false): light energy, dead tubes, clutter, paint wear.
@@ -147,12 +211,112 @@ func set_run_down(enabled: bool) -> void:
 	run_down = enabled
 	if not _built:
 		return
-	StationMaterials.set_wear(StationMaterials.WEAR_RUN_DOWN if enabled else StationMaterials.WEAR_RESTORED)
-	for light: OmniLight3D in lights:
-		light.light_energy = LIGHT_ENERGY_RUN_DOWN if enabled else LIGHT_ENERGY_RESTORED
+	var wear: float = StationMaterials.WEAR_RUN_DOWN if enabled else 0.2
+	for key: StringName in [&"in_wall_dado_green", &"in_ceiling_old", &"in_floor_checker"]:
+		room_lights.materials.set_parameter(key, &"wear", wear)
+	_light_ground_floor(not enabled)
 	_clutter.visible = enabled
-	_tubes_dead.visible = enabled
-	_tubes_extra_lit.visible = not enabled
+	_window_boards.visible = enabled
+	set_sign_lit(not enabled)
+	if wings != null:
+		wings.set_restored(not enabled)
+
+
+## The name over the entrance is lit at night (it comes back in mission 0.4).
+func set_sign_lit(lit: bool) -> void:
+	var quad: MeshInstance3D = get_node_or_null(^"Exterior/StationSign") as MeshInstance3D
+	if quad == null:
+		return
+	var mat: ShaderMaterial = quad.material_override as ShaderMaterial
+	mat.set_shader_parameter(&"night_energy", SIGN_NIGHT_ENERGY if lit else 0.0)
+	mat.set_shader_parameter(&"day_energy", SIGN_DAY_ENERGY if lit else 0.0)
+
+
+## Light on one storey for the steps of mission 0.4: -1 basement, 0 ground floor (and the stairs), 1, 2.
+func set_floor_power(storey: int, on: bool) -> void:
+	if storey == 0:
+		_light_ground_floor(on)
+	if wings != null:
+		wings.set_floor_power(storey, on)
+
+
+func _light_ground_floor(full: bool) -> void:
+	for light: OmniLight3D in lights:
+		light.light_energy = LIGHT_ENERGY_RESTORED if full else LIGHT_ENERGY_RUN_DOWN
+	for id: StringName in StationMesh.ZONES.keys():
+		room_lights.set_levels(id, float(StationMesh.ZONES[id][1]) * (1.0 if full else RUN_DOWN_LEVEL))
+	_tubes_dead.visible = not full
+	_tubes_extra_lit.visible = full
+
+
+## A room of the shop (EconomySystem ids: armory, shooting_range, clinic, helipad...) is finished: furniture, light,
+## open door; false = boarded up and dusty again. Ids of other places (sub-stations) are only remembered; "youth_club"
+## renovates the club when that landmark is there.
+func set_room_built(room_id: StringName, built: bool) -> void:
+	var known: bool = rooms_built.has(room_id)
+	if known and rooms_built[room_id] == built:
+		return
+	if not known and not built:
+		rooms_built[room_id] = false
+		return
+	rooms_built[room_id] = built
+	if wings != null:
+		wings.set_room(room_id, built)
+	if room_id == &"youth_club" and is_inside_tree():
+		var manager: LandmarkManager = LandmarkManager.find(get_tree())
+		if manager != null and manager.has_landmark(&"youth_club"):
+			manager.set_state(&"youth_club", &"set:renovated", built)
+			manager.set_state(&"youth_club", &"set:old", not built)
+	room_changed.emit(room_id, built)
+
+
+func is_room_built(room_id: StringName) -> bool:
+	return bool(rooms_built.get(room_id, false))
+
+
+## Places for police cars in the yard, world, nose toward the way out: 4, with the bigger car park 10 and 20.
+func get_parking_places() -> Array[Transform3D]:
+	var out: Array[Transform3D] = []
+	if wings == null:
+		return out
+	for xf: Transform3D in wings.get_parking_places():
+		out.append(global_transform * xf)
+	return out
+
+
+## The fuse box in the basement (switched off until a mission enables it); null while the wings are not ready.
+func get_power_panel() -> Interactable:
+	return wings.power_panel if wings != null and _wings_up else null
+
+
+## The big chair in the camera room (rank 12): sits down at the same wall of screens.
+func is_camera_seat(item: Interactable) -> bool:
+	return _wings_up and item != null and item == wings.get_interactable(&"camera_seat")
+
+
+func are_wings_ready() -> bool:
+	return _wings_up
+
+
+## Finishes the wings now (missions that start in the basement, tests).
+func finish_wings() -> void:
+	if wings == null or _wings_up:
+		return
+	if _wings_task >= 0:
+		WorkerThreadPool.wait_for_task_completion(_wings_task)
+		_wings_task = -1
+	if wings.get_parent() == null:
+		add_child(wings)
+	wings.dress_step(0)
+	_on_wings_built()
+
+
+## Chairs and desks upstairs that open the same screens as the counters downstairs (office, lab, briefing, rest,
+## board, trophies, cameras): [param handler] gets the id when he presses E there. Without a handler they are off.
+func connect_terminals(handler: Callable) -> void:
+	_terminal_handler = handler
+	if _wings_up:
+		wings.connect_terminals(handler)
 
 
 ## The monitor corner is connected (screens glow, chair prompt "sit") or not (dark screens, "not connected").
@@ -171,11 +335,21 @@ static func get_ground_holes() -> Array[Rect2]:
 	return LandmarksSouthQuarter.STATION_HOLES
 
 
-## World position of a room point (see ROOM_POINTS); Vector3.ZERO for an unknown id.
+## World position of a room point (see ROOM_POINTS and StationWings.SPOTS); Vector3.ZERO for an unknown id.
 func get_room_point(room_id: StringName) -> Vector3:
-	if not ROOM_POINTS.has(room_id):
-		return Vector3.ZERO
-	return to_global(ROOM_POINTS[room_id])
+	if ROOM_POINTS.has(room_id):
+		return to_global(ROOM_POINTS[room_id])
+	return to_global(StationWings.SPOTS[room_id]) if StationWings.SPOTS.has(room_id) else Vector3.ZERO
+
+
+## Every room id of get_room_point(), all storeys.
+static func get_room_ids() -> Array[StringName]:
+	var out: Array[StringName] = []
+	out.append_array(ROOM_POINTS.keys())
+	for id: StringName in StationWings.SPOTS.keys():
+		if not out.has(id):
+			out.append(id)
+	return out
 
 
 ## World position of a person spot (see SPOTS); Vector3.ZERO for an unknown id.
@@ -218,7 +392,7 @@ func get_exterior_view() -> Dictionary:
 
 # --- Building ------------------------------------------------------------------------------------------
 
-func _box(mb: WorldMeshBuilder, key: StringName, center: Vector3, size: Vector3, solid: bool = false,
+func _box(mb: StationMesh, key: StringName, center: Vector3, size: Vector3, solid: bool = false,
 		color: Color = Color.WHITE) -> void:
 	mb.add_box(key, Transform3D(Basis.IDENTITY, center), size, color, false)
 	if solid:
@@ -235,7 +409,7 @@ func _collide(center: Vector3, size: Vector3, basis: Basis = Basis.IDENTITY) -> 
 
 
 ## A wall along X at [param z] from x0 to x1 with door gaps (Vector2(x_from, x_to)); lintels over the gaps.
-func _wall_x(mb: WorldMeshBuilder, z: float, x0: float, x1: float, gaps: Array[Vector2], thick: float,
+func _wall_x(mb: StationMesh, z: float, x0: float, x1: float, gaps: Array[Vector2], thick: float,
 		key: StringName = &"st_wall", top: float = CEIL_Y) -> void:
 	var cursor: float = x0
 	var h: float = top - FLOOR_Y
@@ -252,7 +426,7 @@ func _wall_x(mb: WorldMeshBuilder, z: float, x0: float, x1: float, gaps: Array[V
 
 
 ## A wall along Z at [param x] from z0 (front, larger) to z1 (back) with door gaps (Vector2(z_from, z_to)).
-func _wall_z(mb: WorldMeshBuilder, x: float, z0: float, z1: float, gaps: Array[Vector2], thick: float,
+func _wall_z(mb: StationMesh, x: float, z0: float, z1: float, gaps: Array[Vector2], thick: float,
 		key: StringName = &"st_wall") -> void:
 	var cursor: float = z0
 	var h: float = CEIL_Y - FLOOR_Y
@@ -267,23 +441,33 @@ func _wall_z(mb: WorldMeshBuilder, x: float, z0: float, z1: float, gaps: Array[V
 		_box(mb, key, Vector3(x, cy, (cursor + z1) * 0.5), Vector3(thick, h, cursor - z1), true)
 
 
-func _build_shell(mb: WorldMeshBuilder) -> void:
+func _build_shell(mb: StationMesh) -> void:
 	var hw: float = WIDTH * 0.5
-	# Floors: tiles in the offices, wood-brown in the briefing room, concrete in the garage and the cells.
-	_floor(mb, &"st_floor", -hw, FRONT_IN, hw, BACK_ROOMS_FRONT_Z)
-	_floor(mb, &"st_floor_office", CELLS_EAST_X, BACK_ROOMS_FRONT_Z, GARAGE_WEST_X, -DEPTH)
+	# Floors: tiles in the front rooms and the corridor, concrete in the garage and the cells (the stair hall has its own).
+	_floor(mb, &"st_floor", -hw, FRONT_IN, -LOBBY_HALF_W, FRONT_ROOMS_BACK_Z)
+	_floor(mb, &"st_floor", -LOBBY_HALF_W, FRONT_IN, LOBBY_HALF_W, FRONT_ROOMS_BACK_Z)
+	_floor(mb, &"st_floor", LOBBY_HALF_W, FRONT_IN, hw, FRONT_ROOMS_BACK_Z)
+	_floor(mb, &"st_floor", -hw, FRONT_ROOMS_BACK_Z, hw, BACK_ROOMS_FRONT_Z)
 	_floor(mb, &"st_concrete", -hw, BACK_ROOMS_FRONT_Z, CELLS_EAST_X, -DEPTH)
 	_floor(mb, &"st_concrete", GARAGE_WEST_X, BACK_ROOMS_FRONT_Z, hw, -DEPTH)
-	# One solid floor body (entrance recess included) and the ramp over the front steps.
-	_collide(Vector3(0.0, FLOOR_Y * 0.5, -DEPTH * 0.5), Vector3(WIDTH, FLOOR_Y, DEPTH))
+	# Solid floor (entrance recess included) round the stairwell, and the ramp over the front steps.
+	for r: Rect2 in InteriorKit.cut_rect(Rect2(-hw, -DEPTH, WIDTH, DEPTH), [StationWings.WELL] as Array[Rect2]):
+		_collide(Vector3(r.get_center().x, FLOOR_Y * 0.5, r.get_center().y), Vector3(r.size.x, FLOOR_Y, r.size.y))
 	var rise: float = FLOOR_Y - StreetKit.CURB_HEIGHT
 	var run: float = 1.35
 	var slope: float = atan2(rise, run)
 	var ramp_basis: Basis = Basis(Vector3.RIGHT, slope)
 	var top_center: Vector3 = Vector3(0.0, StreetKit.CURB_HEIGHT + rise * 0.5, run * 0.5)
 	_collide(top_center - ramp_basis.y * 0.1, Vector3(PoliceStationBuilder.ENTRANCE_W + 2.2, 0.2, sqrt(rise * rise + run * run) + 0.1), ramp_basis)
-	# Ceiling slab (casts the sun's shadow over the rooms).
-	_box(mb, &"st_ceiling", Vector3(0.0, CEIL_Y + 0.12, (FRONT_IN - DEPTH) * 0.5), Vector3(WIDTH, 0.24, DEPTH + FRONT_IN))
+	# Ceiling slab, one piece per room (casts the sun's shadow over the rooms; the stair hall has a hole).
+	for id: StringName in StationMesh.ZONES.keys():
+		var holes: Array[Rect2] = []
+		if id == &"stairs":
+			holes.append(StationWings.STAIRS)
+			holes.append(StationWings.BRIEFING)
+		var inside: Rect2 = Rect2(-hw + 0.1, -DEPTH + 0.1, WIDTH - 0.2, DEPTH - 0.2)
+		for c: Rect2 in InteriorKit.cut_rect((StationMesh.ZONES[id][0] as Rect2).intersection(inside), holes):
+			_box(mb, &"st_ceiling", Vector3(c.get_center().x, CEIL_Y + 0.12, c.get_center().y), Vector3(c.size.x, 0.24, c.size.y))
 	# Outer walls from inside. The front is solid between the facade and the inner face (collision too).
 	var front_gaps: Array[Vector2] = [Vector2(-ENTRANCE_HALF_W, ENTRANCE_HALF_W)]
 	_wall_x(mb, FRONT_IN + OUTER_T * 0.5, -hw, hw, front_gaps, OUTER_T)
@@ -293,33 +477,25 @@ func _build_shell(mb: WorldMeshBuilder) -> void:
 	for sx: float in [-1.0, 1.0]:
 		var x_mid: float = sx * (ENTRANCE_HALF_W + (hw - ENTRANCE_HALF_W) * 0.5)
 		_collide(Vector3(x_mid, CEIL_Y * 0.5, -front_block_d * 0.5), Vector3(hw - ENTRANCE_HALF_W, CEIL_Y, front_block_d))
-	_wall_z(mb, -hw + OUTER_T * 0.5, FRONT_IN, -DEPTH, [], OUTER_T)
-	_wall_z(mb, hw - OUTER_T * 0.5, FRONT_IN, -DEPTH, [], OUTER_T)
-	var back_gaps: Array[Vector2] = [Vector2(GARAGE_DOOR_X0, GARAGE_DOOR_X1)]
-	_wall_x(mb, -DEPTH + OUTER_T * 0.5, -hw, hw, back_gaps, OUTER_T)
-	# Garage roller door (stuck shut in chapter 0): slats on both faces, solid.
+	# The other sides end 2 cm inside the facade of the exterior.
+	_wall_z(mb, -hw + OUTER_T * 0.5 + 0.01, FRONT_IN, -DEPTH + 0.02, [], OUTER_T - 0.02)
+	_wall_z(mb, hw - OUTER_T * 0.5 - 0.01, FRONT_IN, -DEPTH + 0.02, [], OUTER_T - 0.02)
+	var no_gaps: Array[Vector2] = []
+	_wall_x(mb, -DEPTH + OUTER_T * 0.5 + 0.01, -hw + 0.02, GARAGE_DOOR_X0, no_gaps, OUTER_T - 0.02)
+	_wall_x(mb, -DEPTH + OUTER_T * 0.5 + 0.01, GARAGE_DOOR_X1, hw - 0.02, no_gaps, OUTER_T - 0.02)
+	# Wall over the roller door and its casing (the door itself: _build_shut_doors(), then StationWings).
 	var door_w: float = GARAGE_DOOR_X1 - GARAGE_DOOR_X0
 	var door_cx: float = (GARAGE_DOOR_X0 + GARAGE_DOOR_X1) * 0.5
-	var slats: int = 16
-	for k: int in slats:
-		var y: float = FLOOR_Y + (float(k) + 0.5) * GARAGE_DOOR_H / float(slats)
-		var shade: float = 0.85 + 0.15 * float(k % 2)
-		_box(mb, &"st_steel", Vector3(door_cx, y, -DEPTH + OUTER_T * 0.5), Vector3(door_w, GARAGE_DOOR_H / float(slats) * 0.92, OUTER_T * 0.6),
-				false, Color(shade, shade * 0.93, shade * 0.85))
-	_collide(Vector3(door_cx, FLOOR_Y + GARAGE_DOOR_H * 0.5, -DEPTH + OUTER_T * 0.5), Vector3(door_w, GARAGE_DOOR_H, OUTER_T))
-	_box(mb, &"st_wall", Vector3(door_cx, (FLOOR_Y + GARAGE_DOOR_H + CEIL_Y) * 0.5, -DEPTH + OUTER_T * 0.5),
-			Vector3(door_w, CEIL_Y - FLOOR_Y - GARAGE_DOOR_H, OUTER_T))
+	_box(mb, &"st_wall", Vector3(door_cx, (FLOOR_Y + GARAGE_DOOR_H + CEIL_Y) * 0.5, -DEPTH + OUTER_T * 0.5 + 0.02),
+			Vector3(door_w, CEIL_Y - FLOOR_Y - GARAGE_DOOR_H, OUTER_T - 0.04), true)
 	_box(mb, &"st_bars", Vector3(door_cx, FLOOR_Y + GARAGE_DOOR_H + 0.12, -DEPTH + OUTER_T + 0.1), Vector3(door_w + 0.3, 0.3, 0.3))
-	# The outside face of the roller door (the back wall quad of the exterior is plain brick there).
-	_box(mb, &"st_steel", Vector3(door_cx, FLOOR_Y + GARAGE_DOOR_H * 0.5 - 0.24, -DEPTH - 0.03), Vector3(door_w, GARAGE_DOOR_H + 0.48, 0.05),
-			false, Color(0.7, 0.62, 0.55))
 
 
-func _floor(mb: WorldMeshBuilder, key: StringName, x0: float, z0: float, x1: float, z1: float) -> void:
+func _floor(mb: StationMesh, key: StringName, x0: float, z0: float, x1: float, z1: float) -> void:
 	mb.add_quad_auto(key, Vector3(x0, FLOOR_Y, z0), Vector3(x1, FLOOR_Y, z0), Vector3(x1, FLOOR_Y, z1), Vector3(x0, FLOOR_Y, z1), Vector3.UP)
 
 
-func _build_walls(mb: WorldMeshBuilder) -> void:
+func _build_walls(mb: StationMesh) -> void:
 	var hw: float = WIDTH * 0.5
 	var inner: float = hw - OUTER_T
 	# Lobby side walls.
@@ -328,14 +504,11 @@ func _build_walls(mb: WorldMeshBuilder) -> void:
 	# Front rooms' back wall: staff room door, lobby door (behind the counter), locker room door.
 	var front_gaps: Array[Vector2] = [Vector2(-7.9, -6.4), Vector2(2.6, 4.4), Vector2(6.0, 7.5)]
 	_wall_x(mb, FRONT_ROOMS_BACK_Z, -inner, inner, front_gaps, WALL_T)
-	# Back rooms' front wall: cells door, briefing room door (closed), garage opening.
+	# Back rooms' front wall: cells door, stair hall, garage opening.
 	var back_gaps: Array[Vector2] = [Vector2(-8.6, -7.0), Vector2(-3.8, -2.4), Vector2(1.0, 3.8)]
 	_wall_x(mb, BACK_ROOMS_FRONT_Z, -inner, inner, back_gaps, WALL_T)
 	_wall_z(mb, CELLS_EAST_X, BACK_ROOMS_FRONT_Z, -DEPTH + OUTER_T, [], WALL_T)
 	_wall_z(mb, GARAGE_WEST_X, BACK_ROOMS_FRONT_Z, -DEPTH + OUTER_T, [], WALL_T)
-	# Closed briefing-room door (bought later) with a push plate.
-	_box(mb, &"st_wood", Vector3(-3.1, FLOOR_Y + (DOOR_TOP - FLOOR_Y) * 0.5, BACK_ROOMS_FRONT_Z), Vector3(1.4, DOOR_TOP - FLOOR_Y, 0.08), true)
-	_box(mb, &"st_steel", Vector3(-2.65, FLOOR_Y + 1.05, BACK_ROOMS_FRONT_Z + 0.05), Vector3(0.12, 0.3, 0.02))
 	# Door frames (dark trim) around the open doorways.
 	for gap: Vector2 in front_gaps:
 		_door_frame_x(mb, FRONT_ROOMS_BACK_Z, gap)
@@ -346,14 +519,119 @@ func _build_walls(mb: WorldMeshBuilder) -> void:
 	_box(mb, &"st_wood", Vector3(0.0, FLOOR_Y + 0.06, BACK_ROOMS_FRONT_Z + WALL_T * 0.5 + 0.01), Vector3(inner * 2.0, 0.12, 0.02))
 
 
-func _door_frame_x(mb: WorldMeshBuilder, z: float, gap: Vector2) -> void:
+## Doors that stay shut until the wings are ready: planks before the stair hall, the slats of the roller door.
+func _build_shut_doors() -> void:
+	_shut = Node3D.new()
+	_shut.name = "Shut"
+	var mb: StationMesh = StationMesh.new()
+	var door_w: float = GARAGE_DOOR_X1 - GARAGE_DOOR_X0
+	var door_cx: float = (GARAGE_DOOR_X0 + GARAGE_DOOR_X1) * 0.5
+	_box(mb, &"st_wood", Vector3(-3.1, FLOOR_Y + (DOOR_TOP - FLOOR_Y) * 0.5, BACK_ROOMS_FRONT_Z), Vector3(1.4, DOOR_TOP - FLOOR_Y, 0.08))
+	_box(mb, &"st_steel", Vector3(-2.65, FLOOR_Y + 1.05, BACK_ROOMS_FRONT_Z + 0.05), Vector3(0.12, 0.3, 0.02))
+	for k: int in 16:
+		var y: float = FLOOR_Y + (float(k) + 0.5) * GARAGE_DOOR_H / 16.0
+		var shade: float = 0.85 + 0.15 * float(k % 2)
+		_box(mb, &"st_steel", Vector3(door_cx, y, -DEPTH + OUTER_T * 0.5), Vector3(door_w, GARAGE_DOOR_H / 16.0 * 0.92, OUTER_T * 0.6),
+				false, Color(shade, shade * 0.93, shade * 0.85))
+	_shut.add_child(mb.to_instance("Doors", room_lights, false))
+	var body: StaticBody3D = StaticBody3D.new()
+	body.collision_layer = Constants.PHYSICS_LAYER_WORLD
+	body.collision_mask = 0
+	for b: Array in [[Vector3(-3.1, FLOOR_Y + 1.1, BACK_ROOMS_FRONT_Z), Vector3(1.4, 2.25, 0.1)],
+			[Vector3(door_cx, FLOOR_Y + GARAGE_DOOR_H * 0.5, -DEPTH + OUTER_T * 0.5), Vector3(door_w, GARAGE_DOOR_H, OUTER_T)]]:
+		var shape: BoxShape3D = BoxShape3D.new()
+		shape.size = b[1]
+		var cs: CollisionShape3D = CollisionShape3D.new()
+		cs.shape = shape
+		cs.position = b[0]
+		body.add_child(cs)
+	_shut.add_child(body)
+	add_child(_shut)
+
+
+## Planks nailed over some windows of the front and the avenue side (chapter 0).
+func _build_window_boards() -> void:
+	var mb: StationMesh = StationMesh.new()
+	mb.by_room = false
+	var cell: float = WIDTH / float(PoliceStationBuilder.COLS)
+	var hw: float = WIDTH * 0.5
+	var seed_k: int = 0
+	for f: int in PoliceStationBuilder.UPPER_FLOORS:
+		var y: float = PoliceStationBuilder.GROUND_H + (float(f) + 0.5) * PoliceStationBuilder.FLOOR_H
+		for c: int in PoliceStationBuilder.COLS:
+			seed_k += 1
+			if c != PoliceStationBuilder.COLS / 2 and (c * 3 + f * 2) % 4 != 1:
+				_planks(mb, Transform3D(Basis.IDENTITY, Vector3(-hw + (float(c) + 0.5) * cell, y, 0.12)), cell * 0.5, seed_k)
+		for q: int in 6:
+			seed_k += 1
+			if (q + f) % 3 != 0:
+				_planks(mb, Transform3D(Basis(Vector3.UP, -PI * 0.5), Vector3(-hw - 0.12, y, -DEPTH + (float(q) + 0.5) * DEPTH / 6.0)), DEPTH / 6.0 * 0.5, seed_k)
+	_window_boards = mb.to_instance("WindowBoards", room_lights, false)
+	_window_boards.visibility_range_end = 150.0
+	add_child(_window_boards)
+
+
+func _planks(mb: StationMesh, at: Transform3D, width: float, seed_k: int) -> void:
+	for k: int in 4:
+		var tilt: float = (fposmod(float(seed_k * 7 + k * 5) * 0.37, 1.0) - 0.5) * 0.16
+		var tint: float = 0.72 + 0.28 * fposmod(float(seed_k + k * 3) * 0.61, 1.0)
+		mb.add_box(&"st_plank", at * Transform3D(Basis(Vector3.BACK, tilt), Vector3(0.0, -0.75 + 0.5 * float(k), 0.03 * float(k % 2))),
+				Vector3(width + 0.35, 0.22, 0.035), Color(tint, tint, tint), false)
+
+
+func _on_wings_built() -> void:
+	if _wings_up:
+		return
+	_wings_up = true
+	set_process(false)
+	_shut.queue_free()
+	for id: StringName in rooms_built.keys():
+		wings.set_room(id, rooms_built[id])
+	wings.set_restored(not run_down)
+	if _terminal_handler.is_valid():
+		wings.connect_terminals(_terminal_handler)
+	wings_ready.emit()
+
+
+## Follows the game: restored after 0.4, rooms when they are bought. With a StationOps autoload (rooms take time to
+## build) that one calls set_room_built() itself.
+func _connect_progress() -> void:
+	var missions: Node = KitServices.node(&"MissionManager")
+	if missions != null:
+		missions.connect(&"mission_completed", func(id: StringName) -> void:
+			if id == RESTORED_AFTER:
+				set_run_down(false))
+	var save: Node = KitServices.node(&"SaveSystem")
+	if save != null:
+		save.connect(&"loaded", func(_slot: int) -> void: sync_progress())
+	var economy: Node = KitServices.node(&"EconomySystem")
+	if economy != null and KitServices.node(&"StationOps") == null:
+		economy.connect(&"purchase_made", func(id: StringName, _cost: int) -> void:
+			if StationWings.ROOMS.has(id) or id == &"youth_club":
+				set_room_built(id, true))
+	sync_progress()
+
+
+## Takes over what is already done (a loaded game).
+func sync_progress() -> void:
+	var missions: Node = KitServices.node(&"MissionManager")
+	if missions != null and bool(missions.call(&"is_completed", RESTORED_AFTER)) and run_down:
+		set_run_down(false)
+	if KitServices.node(&"StationOps") != null:
+		return
+	for id: StringName in StationWings.ROOMS.keys() + [&"youth_club"]:
+		if KitServices.owns(id):
+			set_room_built(id, true)
+
+
+func _door_frame_x(mb: StationMesh, z: float, gap: Vector2) -> void:
 	var h: float = DOOR_TOP - FLOOR_Y
 	for x: float in [gap.x, gap.y]:
 		_box(mb, &"st_wood", Vector3(x, FLOOR_Y + h * 0.5, z), Vector3(0.08, h, WALL_T + 0.06))
 	_box(mb, &"st_wood", Vector3((gap.x + gap.y) * 0.5, DOOR_TOP, z), Vector3(gap.y - gap.x + 0.08, 0.08, WALL_T + 0.06))
 
 
-func _build_lobby(mb: WorldMeshBuilder) -> void:
+func _build_lobby(mb: StationMesh) -> void:
 	# Front counter across the lobby (gap on the east side to walk behind it).
 	var counter_z: float = -4.2
 	var cx0: float = -LOBBY_HALF_W + WALL_T * 0.5
@@ -396,7 +674,7 @@ func _build_lobby(mb: WorldMeshBuilder) -> void:
 	mb.add_cylinder(&"st_board", Vector3(0.0, FLOOR_Y + 2.75, FRONT_ROOMS_BACK_Z + 0.13), 0.2, 0.2, 0.04, 14)
 
 
-func _chair(mb: WorldMeshBuilder, base: Vector3, yaw: float) -> void:
+func _chair(mb: StationMesh, base: Vector3, yaw: float) -> void:
 	var b: Basis = Basis(Vector3.UP, yaw)
 	mb.add_box(&"st_chair", Transform3D(b, base + Vector3(0.0, 0.46, 0.0)), Vector3(0.48, 0.07, 0.46), Color.WHITE, false)
 	mb.add_box(&"st_chair", Transform3D(b, base + b * Vector3(0.0, 0.8, -0.22)), Vector3(0.46, 0.56, 0.05), Color.WHITE, false)
@@ -405,7 +683,7 @@ func _chair(mb: WorldMeshBuilder, base: Vector3, yaw: float) -> void:
 	mb.add_box(&"st_bars", Transform3D(b, base + Vector3(0.0, 0.03, 0.0)), Vector3(0.06, 0.04, 0.5), Color.WHITE, false)
 
 
-func _build_staff_room(mb: WorldMeshBuilder) -> void:
+func _build_staff_room(mb: StationMesh) -> void:
 	var inner: float = WIDTH * 0.5 - OUTER_T
 	# Table with chairs, the empty cork board on the corner-side wall, civilian-clothes lockers.
 	var table: Vector3 = Vector3(-8.8, FLOOR_Y, -4.0)
@@ -431,7 +709,7 @@ func _build_staff_room(mb: WorldMeshBuilder) -> void:
 		mb.add_cylinder(&"st_board", Vector3(-6.3 + 0.13 * float(k), FLOOR_Y + 0.9, FRONT_IN - 0.25), 0.04, 0.035, 0.09, 8)
 
 
-func _build_locker_room(mb: WorldMeshBuilder) -> void:
+func _build_locker_room(mb: StationMesh) -> void:
 	var inner: float = WIDTH * 0.5 - OUTER_T
 	# Lockers along the east wall and a bench.
 	for k: int in 7:
@@ -485,7 +763,7 @@ func _build_locker_room(mb: WorldMeshBuilder) -> void:
 	_box(mb, &"st_paper", lk + Vector3(0.25, 1.39, -0.05), Vector3(0.18, 0.01, 0.13))
 
 
-func _build_cells(mb: WorldMeshBuilder) -> void:
+func _build_cells(mb: StationMesh) -> void:
 	var inner: float = WIDTH * 0.5 - OUTER_T
 	var back: float = -DEPTH + OUTER_T
 	# Two cells: split wall, bars in front with closed barred doors, a concrete bench in each.
@@ -507,10 +785,10 @@ func _build_cells(mb: WorldMeshBuilder) -> void:
 	_chair(mb, Vector3(-10.6, FLOOR_Y, -12.4), PI * 0.5)
 	_box(mb, &"st_wood", Vector3(-inner + 0.03, FLOOR_Y + 1.7, -14.2), Vector3(0.04, 0.5, 0.7))
 	for k: int in 4:
-		_box(mb, &"st_steel", Vector3(-inner + 0.07, FLOOR_Y + 1.6, -14.45 + 0.16 * float(k)), Vector3(0.02, 0.08, 0.03))
+		_box(mb, &"st_steel", Vector3(-inner + 0.07, FLOOR_Y + 1.6, -12.15 + 0.16 * float(k)), Vector3(0.02, 0.08, 0.03))
 
 
-func _build_garage(mb: WorldMeshBuilder) -> void:
+func _build_garage(mb: StationMesh) -> void:
 	var inner: float = WIDTH * 0.5 - OUTER_T
 	# Workbench, tool board, a stack of tyres, oil drums, the yellow line in front of the roller door.
 	_box(mb, &"st_wood", Vector3(inner - 0.4, FLOOR_Y + 0.45, -13.2), Vector3(0.75, 0.9, 2.8), true)
@@ -531,7 +809,7 @@ func _build_garage(mb: WorldMeshBuilder) -> void:
 	_box(mb, &"st_rubber", Vector3(6.2, FLOOR_Y + 0.003, -16.0), Vector3(1.1, 0.006, 0.8), false, Color(0.6, 0.6, 0.6))
 
 
-func _build_clutter(mb: WorldMeshBuilder) -> void:
+func _build_clutter(mb: StationMesh) -> void:
 	# Chapter 0: boxes left behind, papers on the floor, a fallen chair.
 	var boxes: Array[Vector4] = [
 		Vector4(-4.3, -1.9, 0.55, 0.0), Vector4(-4.3, -1.9, 0.45, 1.0), Vector4(3.9, -6.9, 0.6, 0.0),
@@ -562,9 +840,9 @@ func _build_lights() -> void:
 		Vector3(-9.4, CEIL_Y - 0.25, -14.0),
 		Vector3(6.4, CEIL_Y - 0.25, -15.0),
 	]
-	var lit: WorldMeshBuilder = WorldMeshBuilder.new()
-	var dead: WorldMeshBuilder = WorldMeshBuilder.new()
-	var extra: WorldMeshBuilder = WorldMeshBuilder.new()
+	var lit: StationMesh = StationMesh.new()
+	var dead: StationMesh = StationMesh.new()
+	var extra: StationMesh = StationMesh.new()
 	for p: Vector3 in spots:
 		var light: OmniLight3D = OmniLight3D.new()
 		light.name = "Light%d" % lights.size()
@@ -576,7 +854,7 @@ func _build_lights() -> void:
 		light.position = p
 		add_child(light)
 		lights.append(light)
-		_tube(lit, p + Vector3(0.0, 0.15, 0.0))
+		_tube(lit, p + Vector3(0.0, 0.15, 0.0), true)
 	# Extra fixtures: dead in chapter 0, lit after the restoration.
 	var extras: Array[Vector3] = [
 		Vector3(-2.6, CEIL_Y - 0.1, -6.2), Vector3(0.0, CEIL_Y - 0.1, -8.8), Vector3(-8.0, CEIL_Y - 0.1, -8.8),
@@ -584,39 +862,31 @@ func _build_lights() -> void:
 		Vector3(2.6, CEIL_Y - 0.1, -1.9),
 	]
 	for p: Vector3 in extras:
-		_tube(dead, p)
-		_tube(extra, p)
-	var lit_mi: MeshInstance3D = _commit_tubes(lit, &"st_tube", "Tubes")
+		_tube(dead, p, false)
+		_tube(extra, p, true)
+	var lit_mi: MeshInstance3D = lit.to_instance("Tubes", room_lights, false)
 	add_child(lit_mi)
-	_tubes_dead = _commit_tubes(dead, &"st_tube_dead", "TubesDead")
+	_tubes_dead = dead.to_instance("TubesDead", room_lights, false)
 	add_child(_tubes_dead)
-	_tubes_extra_lit = _commit_tubes(extra, &"st_tube", "TubesExtra")
+	_tubes_extra_lit = extra.to_instance("TubesExtra", room_lights, false)
 	add_child(_tubes_extra_lit)
 
 
-func _tube(mb: WorldMeshBuilder, p: Vector3) -> void:
+func _tube(mb: StationMesh, p: Vector3, lit: bool) -> void:
 	mb.add_box(&"st_steel", Transform3D(Basis.IDENTITY, p + Vector3(0.0, 0.03, 0.0)), Vector3(1.3, 0.05, 0.24), Color.WHITE, false)
-	mb.add_box(&"st_tube_slot", Transform3D(Basis.IDENTITY, p - Vector3(0.0, 0.01, 0.0)), Vector3(1.2, 0.04, 0.14), Color.WHITE, false)
-
-
-func _commit_tubes(mb: WorldMeshBuilder, tube_key: StringName, node_name: String) -> MeshInstance3D:
-	var mi: MeshInstance3D = StationMaterials.commit(mb, node_name, false)
-	var mesh: ArrayMesh = mi.mesh as ArrayMesh
-	for i: int in mesh.get_surface_count():
-		if mesh.surface_get_name(i) == "st_tube_slot":
-			mesh.surface_set_material(i, StationMaterials.get_material(tube_key))
-	return mi
+	for sz: float in [-0.04, 0.04]:
+		mb.add_box(&"st_tube" if lit else &"st_tube_dead", Transform3D(Basis.IDENTITY, p + Vector3(0.0, -0.01, sz)), Vector3(1.2, 0.035, 0.035), Color.WHITE, false)
 
 
 func _build_screens() -> void:
-	var off: WorldMeshBuilder = WorldMeshBuilder.new()
-	var on: WorldMeshBuilder = WorldMeshBuilder.new()
+	var off: StationMesh = StationMesh.new()
+	var on: StationMesh = StationMesh.new()
 	for row: int in 3:
 		for col: int in 3:
 			var c: Vector3 = SCREENS_CENTER + Vector3(0.0, (1.0 - float(row)) * (SCREEN_SIZE.y + SCREEN_GAP),
 					(float(col) - 1.0) * (SCREEN_SIZE.x + SCREEN_GAP))
 			var shade: float = 0.75 + 0.25 * float((row * 3 + col) % 3) / 2.0
-			for mb: WorldMeshBuilder in [off, on]:
+			for mb: StationMesh in [off, on]:
 				mb.add_box(&"st_bars", Transform3D(Basis.IDENTITY, c), Vector3(0.1, SCREEN_SIZE.y, SCREEN_SIZE.x), Color.WHITE, false)
 			off.add_quad_auto(&"st_screen_off", c + Vector3(0.051, -SCREEN_SIZE.y * 0.44, SCREEN_SIZE.x * 0.45),
 					c + Vector3(0.051, -SCREEN_SIZE.y * 0.44, -SCREEN_SIZE.x * 0.45), c + Vector3(0.051, SCREEN_SIZE.y * 0.44, -SCREEN_SIZE.x * 0.45),
@@ -624,9 +894,9 @@ func _build_screens() -> void:
 			on.add_quad_auto(&"st_screen_on", c + Vector3(0.051, -SCREEN_SIZE.y * 0.44, SCREEN_SIZE.x * 0.45),
 					c + Vector3(0.051, -SCREEN_SIZE.y * 0.44, -SCREEN_SIZE.x * 0.45), c + Vector3(0.051, SCREEN_SIZE.y * 0.44, -SCREEN_SIZE.x * 0.45),
 					c + Vector3(0.051, SCREEN_SIZE.y * 0.44, SCREEN_SIZE.x * 0.45), Vector3.RIGHT, Color(shade, shade, shade))
-	_screens_off = StationMaterials.commit(off, "ScreensOff", false)
+	_screens_off = off.to_instance("ScreensOff", room_lights, false)
 	add_child(_screens_off)
-	_screens_on = StationMaterials.commit(on, "ScreensOn", false)
+	_screens_on = on.to_instance("ScreensOn", room_lights, false)
 	add_child(_screens_on)
 
 
@@ -657,8 +927,7 @@ func _build_labels() -> void:
 		["STATION_ROOM_STAFF", Vector3(-7.15, DOOR_TOP + 0.3, FRONT_ROOMS_BACK_Z - WALL_T * 0.5 - 0.02), PI],
 		["STATION_ROOM_LOCKERS", Vector3(6.75, DOOR_TOP + 0.3, FRONT_ROOMS_BACK_Z - WALL_T * 0.5 - 0.02), PI],
 		["STATION_ROOM_CELLS", Vector3(-7.8, DOOR_TOP + 0.3, BACK_ROOMS_FRONT_Z + WALL_T * 0.5 + 0.02), 0.0],
-		["STATION_ROOM_BRIEFING", Vector3(-3.1, DOOR_TOP + 0.3, BACK_ROOMS_FRONT_Z + WALL_T * 0.5 + 0.02), 0.0],
-		["STATION_BRIEFING_CLOSED", Vector3(-3.1, FLOOR_Y + 1.55, BACK_ROOMS_FRONT_Z + 0.07), 0.0],
+		["LM_ST_STAIRS", Vector3(-3.1, DOOR_TOP + 0.3, BACK_ROOMS_FRONT_Z + WALL_T * 0.5 + 0.02), 0.0],
 		["STATION_ROOM_GARAGE", Vector3(2.4, DOOR_TOP + 0.3, BACK_ROOMS_FRONT_Z + WALL_T * 0.5 + 0.02), 0.0],
 		["STATION_ROOM_ARMORY", Vector3(10.9, DOOR_TOP + 0.05, ARMORY_FRONT_Z + 0.06), 0.0],
 		["STATION_DISPATCH", Vector3(-1.5, CEIL_Y - 0.32, FRONT_ROOMS_BACK_Z + WALL_T * 0.5 + 0.02), 0.0],
@@ -670,9 +939,6 @@ func _build_labels() -> void:
 		var label: Label3D = _label(key, pos, Color(0.92, 0.9, 0.82))
 		label.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 		label.rotation.y = yaw
-		if key == "STATION_BRIEFING_CLOSED":
-			label.font_size = LABEL_FONT_SIZE - 12
-			label.modulate = Color(0.15, 0.12, 0.1)
 
 
 func _label(key: String, pos: Vector3, color: Color) -> Label3D:

@@ -51,7 +51,7 @@ const MEASURE_FRAMES: int = 60
 const STATION_LOCATIONS: Dictionary[StringName, StringName] = {
 	&"loc_station_staff_room": StationBuilding.ROOM_STAFF,
 	&"loc_station_cells": StationBuilding.ROOM_CELLS,
-	&"loc_station_basement": StationBuilding.ROOM_CORRIDOR,
+	&"loc_station_basement": StationBuilding.ROOM_POWER,
 	&"loc_station_garage": StationBuilding.ROOM_GARAGE,
 }
 const LOC_MONITOR_CORNER: StringName = &"loc_monitor_corner"
@@ -531,7 +531,7 @@ func _register_locations() -> void:
 	for id2: StringName in STATION_LOCATIONS.keys():
 		_locations[id2] = Transform3D(station.global_basis, station.get_room_point(STATION_LOCATIONS[id2]))
 	_locations[LOC_MONITOR_CORNER] = Transform3D(station.global_basis, station.to_global(StationBuilding.MONITOR_CHAIR_POS))
-	for room: StringName in StationBuilding.ROOM_POINTS.keys():
+	for room: StringName in StationBuilding.get_room_ids():
 		_locations[StringName(LOC_STATION_PREFIX + String(room))] = Transform3D(station.global_basis, station.get_room_point(room))
 	_locations.merge(_extra_locations)
 	for id3: StringName in _locations.keys():

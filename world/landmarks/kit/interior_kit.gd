@@ -139,7 +139,8 @@ func begin_storey(index: int, y: float, height: float, slab_t: float = DEFAULT_S
 ## an outside wall (its outer face on the edge). Options: floor, wall, ceiling (material keys; &"" = none), lamp
 ## (Color), level (light level 0..1.2), day (share of daylight), height (own clear height), zone (id of another
 ## room to share its light zone), partition (id of the hall: this room is a cabin inside it, its walls end above its
-## own ceiling and the hall's outer walls and ceiling go on over it), top (material on a cabin's roof).
+## own ceiling and the hall's outer walls and ceiling go on over it), top (material on a cabin's roof), wall_t
+## (thickness of its outside walls, default 0.3; thin when it stands inside an older building).
 func room(id: StringName, rect: Rect2, opts: Dictionary = {}) -> void:
 	var r: Dictionary = opts.duplicate()
 	r["id"] = id
@@ -149,6 +150,18 @@ func room(id: StringName, rect: Rect2, opts: Dictionary = {}) -> void:
 	var zone_id: StringName = StringName(str(opts.get("zone", id)))
 	r["zone"] = lights.add_zone(zone_id, opts.get("lamp", LAMP_NEUTRAL), float(opts.get("level", 0.7)), float(opts.get("day", 0.15)), storey, rect.abs())
 	_rooms.append(r)
+	_all_rooms[id] = r
+
+
+## A light zone for things put() into a room that something else built (an older building): the inner faces of its
+## walls are the edges of [param rect]. No walls, floor or ceiling. enter() it like a room.
+func zone_only(id: StringName, rect: Rect2, opts: Dictionary = {}) -> void:
+	var r: Dictionary = opts.duplicate()
+	r["id"] = id
+	r["rect"] = rect.abs()
+	r["storey"] = storey
+	r["floor_y"] = floor_y
+	r["zone"] = lights.add_zone(id, opts.get("lamp", LAMP_NEUTRAL), float(opts.get("level", 0.7)), float(opts.get("day", 0.15)), storey, rect.abs())
 	_all_rooms[id] = r
 
 
@@ -249,7 +262,7 @@ func begin_set(id: StringName, shown: bool = true) -> void:
 		var holder: Node3D = Node3D.new()
 		holder.name = "Set_%s" % id
 		_sets[id] = {"holder": holder, "body": _make_body("Collision", Constants.PHYSICS_LAYER_WORLD),
-				"glass": _make_body("SeeThrough", SEE_THROUGH_LAYER), "shown": shown, "index": _sets.size() + 1, "uses": []}
+				"glass": _make_body("SeeThrough", SEE_THROUGH_LAYER), "shown": shown, "index": _sets.size() + 1, "uses": [], "doors": []}
 	_set_id = id
 
 
@@ -268,6 +281,8 @@ func set_shown(id: StringName, shown: bool) -> bool:
 	(part["glass"] as StaticBody3D).collision_layer = SEE_THROUGH_LAYER if shown else 0
 	for item: Interactable in part["uses"]:
 		item.enabled = shown
+	for d: LandmarkDoor in part["doors"]:
+		d.set_present(shown)
 	return true
 
 
@@ -435,7 +450,8 @@ func _note_face(axis: int, r: Dictionary, room_low: bool, s0: float, s1: float, 
 
 # --- Interaction, markers, lamps, texts ----------------------------------------------------------------------
 
-## A working door with the middle of its opening at [param at] (floor); see LandmarkDoor for the options.
+## A working door with the middle of its opening at [param at] (floor); see LandmarkDoor for the options. outside:
+## +1 / -1 = its +Z / -Z side is out of doors.
 func door(id: StringName, at: Vector3, yaw: float, width: float, opts: Dictionary = {}) -> LandmarkDoor:
 	var d: LandmarkDoor = LandmarkDoor.new()
 	d.name = "Door_%s" % id
@@ -453,13 +469,15 @@ func door(id: StringName, at: Vector3, yaw: float, width: float, opts: Dictionar
 	d.opens_for_people = bool(opts.get("opens_for_people", true))
 	d.usable = bool(opts.get("usable", true))
 	d.transform = frame * Transform3D(Basis(Vector3.UP, yaw), at)
-	d.build(zone, floor_y)
+	d.build(zone, floor_y, float(opts.get("outside", 0.0)))
 	if bool(opts.get("start_open", false)):
 		d.open_ratio = 1.0
 		d._target = 1.0
 		d._side = float(opts.get("swing", 1.0))
 		d._apply()
 	root.add_child(d)
+	if _set_id != &"":
+		(_sets[_set_id]["doors"] as Array).append(d)
 	doors[id] = d
 	_door_meshes.append_array(d.meshes)
 	return d
@@ -637,7 +655,8 @@ func _slope_rail(x: float, rise: float, run: float, angle: float, length: float,
 ## A stair well with two flights and a landing, filling [param rect] (at least 2.5 x 4.2 m): the way in and the way
 ## out are both at the side [param front_yaw] looks to (0 = +Z). It goes from this storey's floor up to
 ## [param y_top] (absolute); cut the ceiling here and the floor above with the same rect. [param rail_top]: guard
-## the edge on the upper floor (false when the next flight starts there). [param mirror]: start on the left.
+## the edge on the upper floor (false when the next flight starts there). [param mirror]: start on the left;
+## [param landing]: its depth (default = the width of a flight).
 func stairs_u(rect: Rect2, front_yaw: float, y_top: float, rail_top: bool = true, opts: Dictionary = {}) -> void:
 	var r: Rect2 = rect.abs()
 	var turned: bool = absf(sin(front_yaw)) > 0.5
@@ -651,7 +670,8 @@ func stairs_u(rect: Rect2, front_yaw: float, y_top: float, rail_top: bool = true
 	var base: Transform3D = before * Transform3D(Basis(Vector3.UP, front_yaw), Vector3(c.x + fwd.x, floor_y, c.y + fwd.z))
 	var rise: float = y_top - floor_y
 	var lane: float = (w - 0.12) * 0.5
-	var run: float = d - lane
+	var landing: float = float(opts.get("landing", lane))
+	var run: float = d - landing
 	var m: float = -1.0 if bool(opts.get("mirror", false)) else 1.0
 	var flight_opts: Dictionary = opts.duplicate()
 	flight_opts["rails"] = &"left" if m > 0.0 else &"right"
@@ -664,7 +684,7 @@ func stairs_u(rect: Rect2, front_yaw: float, y_top: float, rail_top: bool = true
 	frame = base * Transform3D(Basis.IDENTITY, Vector3(m * (lane + 0.12) * 0.5, 0.0, 0.0))
 	_flight(lane, rise * 0.5, run, flight_opts)
 	frame = base
-	box(tread_key, Vector3(0.0, rise * 0.5 - 0.1, -d + lane * 0.5), Vector3(w, 0.2, lane), opts.get("tread_color", WHITE), true, false)
+	box(tread_key, Vector3(0.0, rise * 0.5 - 0.1, -d + landing * 0.5), Vector3(w, 0.2, landing), opts.get("tread_color", WHITE), true, false)
 	frame = base * Transform3D(Basis(Vector3.UP, PI), Vector3(-m * (lane + 0.12) * 0.5, rise * 0.5, -run))
 	flight_opts["closed"] = false
 	_flight(lane, rise * 0.5, run, flight_opts)
@@ -1065,7 +1085,8 @@ func _wall_run(axis: int, c: float, run: Dictionary, outer_y0: float) -> void:
 	if exterior:
 		var room_low: bool = high.is_empty()
 		var r: Dictionary = low if room_low else high
-		var inner: float = c - WALL_OUT if room_low else c + WALL_OUT
+		var wall_t: float = float(r.get("wall_t", WALL_OUT))
+		var inner: float = c - wall_t if room_low else c + wall_t
 		y1 = floor_y + float(r.get("height", clear_h))
 		zone = r["zone"]
 		_note_face(axis, r, room_low, s0, s1, inner)
@@ -1077,7 +1098,7 @@ func _wall_run(axis: int, c: float, run: Dictionary, outer_y0: float) -> void:
 			zone = hall["zone"]
 			_face(axis, inner, s0, s1, y1 + 0.2, floor_y + clear_h, -1.0 if room_low else 1.0, hall.get("wall", &"in_plaster_white"), mine, true, Group.SHELL)
 			zone = r["zone"]
-		_wall_solid(axis, (c + inner) * 0.5, WALL_OUT, s0, s1, minf(outer_y0, y0), floor_y + clear_h + slab, mine)
+		_wall_solid(axis, (c + inner) * 0.5, wall_t, s0, s1, minf(outer_y0, y0), floor_y + clear_h + slab, mine)
 		for o2: Dictionary in mine:
 			_fill_opening(axis, c, inner, o2, true, 1.0 if room_low else -1.0, r)
 	else:
@@ -1253,6 +1274,8 @@ func _fill_opening(axis: int, c_out: float, c_in: float, o: Dictionary, exterior
 			frame = before
 			var opts: Dictionary = o.duplicate()
 			var id: StringName = StringName(str(o.get("id", "door_%d_%d" % [storey, doors.size()])))
+			if exterior:
+				opts["outside"] = 1.0
 			door(id, _pt(axis, mid, oy.x, c_mid + (0.0 if not exterior else (c_out - c_mid) * 0.35)), yaw, w - 0.06, opts)
 			frame = f2
 		&"window", &"shopfront":
@@ -1636,6 +1659,17 @@ func elevator(at: Vector2, yaw: float, levels: Array[float], first_number: int =
 	elevators.append(e)
 	_door_meshes.append_array(e.meshes)
 	return e
+
+
+## The police emblem on a wall, [param size] m, facing +Z turned by [param yaw] (absolute y).
+func emblem(at: Vector3, yaw: float, size: float, night: float = 0.5) -> void:
+	var xf: Transform3D = frame * Transform3D(Basis(Vector3.UP, yaw), at)
+	deferred(func() -> void:
+		var q: MeshInstance3D = WorldSignFactory.make_sign_quad(WorldSignFactory.make_emblem_texture(root, 256), Vector2(size, size), night, 0.12)
+		q.name = "EmblemPlaque"
+		q.transform = xf
+		q.visibility_range_end = 45.0
+		root.add_child(q, true))
 
 
 ## Neon letters (one light per letter, so one may be dead) facing +Z turned by [param yaw]. Options: size (letter

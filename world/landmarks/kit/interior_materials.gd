@@ -86,6 +86,7 @@ const DEFS: Dictionary = {
 	# Furniture: white, tinted by the box colour.
 	&"in_solid": [P_PLAIN, Color.WHITE, Color.WHITE, Color.WHITE, 1.0, 0.75, 0.0, 0.12],
 	&"in_gloss": [P_PLAIN, Color.WHITE, Color.WHITE, Color.WHITE, 1.0, 0.25, 0.05, 0.05],
+	&"in_mirror": [P_PLAIN, Color(0.2, 0.225, 0.235), Color.WHITE, Color.WHITE, 1.0, 0.08, 0.25, 0.0, 0.18],
 	&"in_metal": [P_PLAIN, Color.WHITE, Color.WHITE, Color.WHITE, 1.0, 0.42, 0.35, 0.3],
 	&"in_rust": [P_PLAIN, Color.WHITE, Color.WHITE, Color.WHITE, 1.0, 0.85, 0.15, 1.0],
 	&"in_wood": [P_WOOD_PANEL, Color.WHITE, Color(0.72, 0.66, 0.6), Color(0.6, 0.55, 0.5), 3.0, 0.5, 0.0, 0.15],

@@ -142,6 +142,17 @@ func add_bevel_box(mat_key: StringName, xform: Transform3D, size: Vector3, bevel
 				add_quad_auto(mat_key, pa, pb, pc, pa, (xform.basis * Vector3(sx, sy, sz)).normalized(), color)
 
 
+## Moves the faces that look along [param dir] to another light zone (the outside of a front door is in daylight).
+func set_zone_of_faces(dir: Vector3, new_zone: int) -> void:
+	for key: StringName in _order:
+		if not InteriorMaterials.is_interior_key(key):
+			continue
+		var s: SurfaceData = _surfaces[key]
+		for k: int in s.n.size():
+			if s.n[k].dot(dir) > 0.5:
+				s.uv2[k].x = float(new_zone)
+
+
 ## The surfaces as [{key, arrays}], without touching the RenderingServer: a worker thread may do this part.
 func prepare() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []

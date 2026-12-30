@@ -608,10 +608,10 @@ static func portrait(k: InteriorKit, o: Dictionary) -> void:
 	k.box(&"in_wood", Vector3(0.0, y, 0.015), Vector3(w, h, 0.03), o.get("frame", WOOD_DARK), false, false)
 	k.box(&"in_solid", Vector3(0.0, y, 0.031), Vector3(w - 0.08, h - 0.08, 0.004), o.get("tone", Color(0.6, 0.55, 0.44)), false, false)
 	var dark: Color = Color(0.12, 0.13, 0.17)
-	k.ball(&"in_solid", Vector3(0.0, y + 0.02, 0.034), Vector3(w * 0.15, w * 0.19, 0.004), Color(0.62, 0.47, 0.36), 6, 12)
-	k.box(&"in_solid", Vector3(0.0, y - h * 0.27, 0.035), Vector3(w * 0.62, h * 0.24, 0.004), dark, false, false)
-	k.box(&"in_solid", Vector3(0.0, y + w * 0.2, 0.037), Vector3(w * 0.36, w * 0.1, 0.004), dark, false, false)
-	k.box(&"in_solid", Vector3(0.0, y + w * 0.14, 0.038), Vector3(w * 0.4, w * 0.03, 0.004), BLACK, false, false)
+	k.ball(&"in_solid", Vector3(0.0, y + 0.02, 0.04), Vector3(w * 0.15, w * 0.19, 0.012), Color(0.62, 0.47, 0.36), 6, 12)
+	k.box(&"in_solid", Vector3(0.0, y - h * 0.27, 0.042), Vector3(w * 0.62, h * 0.24, 0.004), dark, false, false)
+	k.box(&"in_solid", Vector3(0.0, y + w * 0.2, 0.052), Vector3(w * 0.36, w * 0.1, 0.008), dark, false, false)
+	k.box(&"in_solid", Vector3(0.0, y + w * 0.14, 0.057), Vector3(w * 0.4, w * 0.03, 0.01), BLACK, false, false)
 	k.box(&"in_metal", Vector3(0.0, y - h * 0.5 - 0.05, 0.02), Vector3(w * 0.6, 0.05, 0.01), Color(0.72, 0.6, 0.3), false, false)
 
 
