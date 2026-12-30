@@ -2,7 +2,12 @@ extends CallScene
 ## Call 14: a fire in a shop front. Close the street with cones, get the two men out, open the hydrant for the firemen,
 ## and keep people back until the engine has put it out. Nobody is hurt.
 
-var flames: Array[CPUParticles3D] = []
+## Tongues of fire along the shop front, [x, depth, width, height].
+const FLAMES: Array[Array] = [[-3.1, -1.0, 1.7, 1.3], [-2.5, -1.15, 2.2, 2.2], [-1.9, -0.8, 1.8, 1.5], [-1.2, -1.1, 2.4, 2.7], [-0.6, -0.75, 1.7, 1.3],
+		[0.1, -1.1, 2.6, 3.1], [0.7, -0.8, 1.9, 1.6], [1.3, -1.15, 2.3, 2.5], [2.0, -0.8, 1.8, 1.4], [2.6, -1.1, 2.0, 2.0], [3.2, -0.95, 1.5, 1.1]]
+
+var flames: Array[MeshInstance3D] = []
+var sparks: CPUParticles3D = null
 var smoke: CPUParticles3D = null
 var glow: OmniLight3D = null
 var people: Array[SceneActor] = []
@@ -19,8 +24,12 @@ var sound: AudioStreamPlayer3D = null
 
 func build() -> void:
 	trust_event = &"harm_prevented"
-	for i: int in 3:
-		flames.append(_particles(at(-2.2 + 2.2 * float(i), -0.9) + Vector3.UP * 0.5, false))
+	for row: Array in FLAMES:
+		var flame: MeshInstance3D = SceneProps.make_flame(Vector2(float(row[2]), float(row[3])))
+		flame.position = at(float(row[0]), float(row[1])) + Vector3.UP * 0.12
+		add_child(flame)
+		flames.append(flame)
+	sparks = _particles(at(0.0, -0.9) + Vector3.UP * 1.2, false)
 	smoke = _particles(at(0.0, -0.9) + Vector3.UP * 2.6, true)
 	glow = OmniLight3D.new()
 	glow.light_color = Color(1.0, 0.5, 0.15)
@@ -39,21 +48,23 @@ func build() -> void:
 
 func _particles(where: Vector3, is_smoke: bool) -> CPUParticles3D:
 	var p: CPUParticles3D = CPUParticles3D.new()
-	p.amount = 14 if is_smoke else 20
-	p.lifetime = 3.4 if is_smoke else 0.9
+	p.amount = 44 if is_smoke else 16
+	p.lifetime = 4.2 if is_smoke else 1.6
 	p.direction = Vector3.UP
 	p.spread = 14.0
+	p.preprocess = p.lifetime
 	p.gravity = Vector3(0.25, 1.2 if is_smoke else 2.4, 0.0)
 	p.initial_velocity_min = 0.7
 	p.initial_velocity_max = 1.6
 	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
-	p.emission_box_extents = Vector3(1.6, 0.1, 0.3) if is_smoke else Vector3(0.7, 0.15, 0.2)
-	p.scale_amount_min = 1.3 if is_smoke else 0.5
-	p.scale_amount_max = 2.6 if is_smoke else 1.0
+	p.emission_box_extents = Vector3(2.4, 0.1, 0.3) if is_smoke else Vector3(2.6, 0.3, 0.2)
+	p.scale_amount_min = 1.6 if is_smoke else 0.04
+	p.scale_amount_max = 3.4 if is_smoke else 0.09
 	var quad: QuadMesh = QuadMesh.new()
 	quad.size = Vector2(0.9, 0.9)
 	var mat: StandardMaterial3D = StandardMaterial3D.new()
 	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	mat.billboard_keep_scale = true
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.vertex_color_use_as_albedo = true
@@ -64,7 +75,7 @@ func _particles(where: Vector3, is_smoke: bool) -> CPUParticles3D:
 	p.mesh = quad
 	var ramp: Gradient = Gradient.new()
 	if is_smoke:
-		ramp.colors = PackedColorArray([Color(0.12, 0.11, 0.1, 0.0), Color(0.16, 0.15, 0.14, 0.55), Color(0.3, 0.3, 0.3, 0.0)])
+		ramp.colors = PackedColorArray([Color(0.12, 0.11, 0.1, 0.0), Color(0.11, 0.105, 0.1, 0.85), Color(0.3, 0.3, 0.3, 0.0)])
 	else:
 		ramp.colors = PackedColorArray([Color(1.0, 0.75, 0.25, 0.0), Color(1.0, 0.45, 0.08, 0.8), Color(0.6, 0.08, 0.02, 0.0)])
 	ramp.offsets = PackedFloat32Array([0.0, 0.3, 1.0])
@@ -140,9 +151,9 @@ func tick(delta: float) -> void:
 	if engine_here and ((water and closed) or for_unit):
 		strength = maxf(strength - delta / 9.0, 0.0)
 	var level: float = clampf(strength, 0.0, 1.0)
-	for flame: CPUParticles3D in flames:
-		flame.emitting = level > 0.05
-		flame.scale_amount_max = 0.35 + 0.65 * level
+	for i: int in flames.size():
+		SceneProps.set_flame(flames[i], clampf(level * 1.35 - 0.05 * float(i % 4), 0.0, 1.0))
+	sparks.emitting = level > 0.2
 	glow.light_energy = level * (2.0 + 0.6 * sin(time_s * 11.0) + 0.3 * sin(time_s * 23.0))
 	if level <= 0.0 and (out_count >= 2 or for_unit):
 		smoke.emitting = false

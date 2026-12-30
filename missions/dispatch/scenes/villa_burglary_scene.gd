@@ -12,11 +12,11 @@ func build() -> void:
 	neighbour = add_man(at(-10.0, 3.0), facing_yaw(at(-10.0, 3.0), at(0.0, 0.0)), old_man_look())
 	hedges = [at(-5.5, 1.4), at(5.5, 1.4), at(9.5, 2.6)]
 	hidden_at = rng.randi_range(0, 2)
-	for where: Vector3 in hedges:
-		add_prop(where, dispatch_call.yaw, {&"leaf": Color(0.07, 0.15, 0.06), &"dark": Color(0.04, 0.09, 0.04)}, func(kit: VehicleMeshKit) -> void:
-			for i: int in 5:
-				kit.append_mesh(&"leaf" if i % 2 == 0 else &"dark", CarShapeBuilder.rounded_box(Vector3(0.75, 1.15 + 0.1 * float(i % 3), 0.7), 0.25),
-						Transform3D(Basis(Vector3.UP, 0.4 * float(i)), Vector3(0.55 * float(i) - 1.1, 0.6, 0.06 * float(i % 2)))))
+	for i: int in hedges.size():
+		var hedge: MeshInstance3D = SceneProps.make_hedge(Vector3(2.9, 1.3, 0.85), i + 3)
+		hedge.position = hedges[i]
+		hedge.rotation.y = dispatch_call.yaw
+		add_child(hedge)
 
 
 func arrive() -> void:
