@@ -251,7 +251,7 @@ func _draw_guards(camera: Camera3D) -> void:
 		var at: Vector2 = camera.unproject_position(head)
 		if is_marked:
 			var tri: PackedVector2Array = PackedVector2Array([at + Vector2(-8, -16), at + Vector2(8, -16), at + Vector2(0, -4)])
-			canvas.draw_colored_polygon(tri, ALARM if guard.state == GuardBehaviour.State.ALARM else WARN)
+			canvas.draw_primitive(tri, PackedColorArray([ALARM if guard.state == GuardBehaviour.State.ALARM else WARN]), PackedVector2Array())
 		if guard.suspicion <= 0.02 or guard.state == GuardBehaviour.State.ALARM:
 			continue
 		var color: Color = CALM.lerp(WARN, clampf(guard.suspicion * 2.0, 0.0, 1.0)) if guard.suspicion < 0.5 else WARN.lerp(ALARM, guard.suspicion * 2.0 - 1.0)
