@@ -900,6 +900,11 @@ func _enter_getaway_car() -> void:
 	if vehicle is DrivableVehicle and _start_car_chase(vehicle as DrivableVehicle):
 		entered_getaway_car.emit(self, vehicle)
 		return
+	# He got out and in again: the driver of the first ride goes, everybody finds the new one by its name.
+	var before: Node = vehicle.get_node_or_null("GetawayDriver")
+	if before != null:
+		vehicle.remove_child(before)
+		before.queue_free()
 	_driver = GetawayDriver.new()
 	_driver.name = "GetawayDriver"
 	vehicle.add_child(_driver)
