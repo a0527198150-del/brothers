@@ -240,8 +240,8 @@ static func _canopy(mb: WorldMeshBuilder, top: Vector3, radius: float, colors: A
 		var pa: Vector3 = top + Vector3(cos(a), 0.0, sin(a)) * radius
 		var pb: Vector3 = top + Vector3(cos(b), 0.0, sin(b)) * radius
 		var out: Vector3 = (pa + pb - top * 2.0).normalized() * 0.4 + Vector3.UP
-		mb.add_quad_auto(SOLID, tip, tip, pb, pa, out.normalized(), colors[part % colors.size()])
-		mb.add_quad_auto(SOLID, tip - Vector3(0, 0.02, 0), tip - Vector3(0, 0.02, 0), pa - Vector3(0, 0.02, 0), pb - Vector3(0, 0.02, 0), -out.normalized(), colors[part % colors.size()].darkened(0.4))
+		mb.add_quad_auto(SOLID, pa, pb, tip, tip, out.normalized(), colors[part % colors.size()])
+		mb.add_quad_auto(SOLID, pb - Vector3(0, 0.02, 0), pa - Vector3(0, 0.02, 0), tip - Vector3(0, 0.02, 0), tip - Vector3(0, 0.02, 0), -out.normalized(), colors[part % colors.size()].darkened(0.4))
 
 
 ## A painted wall, 7 x 4.4 metres: morning over the river, the bridge, the houses, boys with a ball, the police shield.
@@ -261,7 +261,7 @@ static func _mural(mb: WorldMeshBuilder) -> void:
 		var a: float = PI * float(part) / 16.0
 		var b: float = PI * float(part + 1) / 16.0
 		var middle: Vector3 = Vector3(1.2, h * 0.38, 0.03)
-		mb.add_quad_auto(SOLID, middle, middle + Vector3(cos(a), sin(a), 0.0) * 0.75, middle + Vector3(cos(b), sin(b), 0.0) * 0.75, middle, Vector3.BACK, Color(1.0, 0.93, 0.66))
+		mb.add_quad_auto(SOLID, middle + Vector3(cos(a), sin(a), 0.0) * 0.75, middle + Vector3(cos(b), sin(b), 0.0) * 0.75, middle, middle, Vector3.BACK, Color(1.0, 0.93, 0.66))
 	_patch(mb, Rect2(-w * 0.5, h * 0.2, w, h * 0.18), Color(0.16, 0.4, 0.62), 0.034)
 	for wave: int in 14:
 		_patch(mb, Rect2(-3.3 + float(wave) * 0.48, h * (0.22 + 0.035 * float(wave % 4)), 0.34, 0.035), Color(0.65, 0.84, 0.94), 0.036)
@@ -291,7 +291,7 @@ static func _mural(mb: WorldMeshBuilder) -> void:
 	mb.add_sphere(SOLID, Vector3(0.75, 0.35, 0.05), Vector3(0.14, 0.14, 0.01), 6, 12, Color(0.9, 0.45, 0.15))
 	var shield: Vector3 = Vector3(2.55, 0.62, 0.05)
 	mb.add_quad_auto(SOLID, shield + Vector3(-0.36, 0.4, 0.0), shield + Vector3(-0.36, -0.1, 0.0), shield + Vector3(0.36, -0.1, 0.0), shield + Vector3(0.36, 0.4, 0.0), Vector3.BACK, Color(0.85, 0.87, 0.9))
-	mb.add_quad_auto(SOLID, shield + Vector3(-0.36, -0.1, 0.0), shield + Vector3(0.0, -0.5, 0.0), shield + Vector3(0.0, -0.5, 0.0), shield + Vector3(0.36, -0.1, 0.0), Vector3.BACK, Color(0.85, 0.87, 0.9))
+	mb.add_quad_auto(SOLID, shield + Vector3(-0.36, -0.1, 0.0), shield + Vector3(0.36, -0.1, 0.0), shield + Vector3(0.0, -0.5, 0.0), shield + Vector3(0.0, -0.5, 0.0), Vector3.BACK, Color(0.85, 0.87, 0.9))
 	_patch(mb, Rect2(shield.x - 0.24, shield.y - 0.02, 0.48, 0.3), FLAG_BLUE, 0.056)
 	for edge: Rect2 in [Rect2(-w * 0.5, 0.0, w, 0.07), Rect2(-w * 0.5, h * 0.93, w, 0.07), Rect2(-w * 0.5, 0.0, 0.07, h * 0.95), Rect2(w * 0.5 - 0.07, 0.0, 0.07, h * 0.95)]:
 		_patch(mb, edge, Color(0.96, 0.95, 0.9), 0.06)

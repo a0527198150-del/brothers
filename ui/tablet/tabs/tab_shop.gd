@@ -75,6 +75,7 @@ static func ask_to_buy(tab: TabletTab, item_id: StringName) -> void:
 static func _buy(tab: TabletTab, item_id: StringName, name: String) -> void:
 	var reason: StringName = StationOps.buy(item_id)
 	if reason == &"":
+		StationSounds.play(tab, StationSounds.CASH)
 		tab.notice_requested.emit(StationData.text("TABLET_SHOP_BOUGHT").format({"name": name}))
 	else:
 		tab.notice_requested.emit(StationData.text("TABLET_SHOP_FAILED").format({"reason": StationData.text(EconomySystem.get_purchase_fail_key(reason))}))

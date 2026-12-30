@@ -180,6 +180,7 @@ func _press_task() -> void:
 	if step != STEP_PHOTO or gauge == null or not gauge.running:
 		return
 	photo_quality = gauge.stop()
+	StationSounds.play(self, StationSounds.CLICK, Constants.BUS_UI, -4.0)
 	_flash_left = 0.35
 	show_notice(tr("BOOKING_PHOTO_SHARP" if photo_quality >= BookingOffice.GOOD_QUALITY else "BOOKING_PHOTO_BLURRY"), TabletKit.GOOD if photo_quality >= BookingOffice.GOOD_QUALITY else TabletKit.WARN)
 	step = STEP_PRINTS
@@ -256,6 +257,7 @@ func _build_charge(record: Dictionary) -> void:
 func _finish(option: String) -> void:
 	charge = option
 	_last_result = StationOps.booking.book(record_id, {"photo": photo_quality, "prints": prints_quality, "tagged": tagged, "charge": charge}, StationOps.rooms.get_cell_capacity())
+	StationSounds.play(self, StationSounds.STAMP, Constants.BUS_UI, -3.0)
 	step = STEP_DONE
 	refresh()
 

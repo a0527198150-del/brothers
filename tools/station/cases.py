@@ -76,6 +76,9 @@ GENERIC_EVIDENCE = {
     "mask": ("object", 2, "fingerprint", "כובע גרב", "אולי נשארה עליו טביעה."),
     "plate": ("object", 2, "", "לוחית מזויפת", "הצבע עוד טרי."),
     "keys": ("object", 2, "", "צרור מפתחות", "לא ברור מה הם פותחים. עדיין."),
+    "footprint": ("fingerprint", 2, "fingerprint", "עקבת נעל", "יציקה של סוליה. המעבדה תגיד איזו נעל ואיזו מידה."),
+    "tire_track": ("fingerprint", 2, "fingerprint", "סימן צמיג", "רוחב, דוגמה ושחיקה. כל צמיג נשחק אחרת."),
+    "sample": ("object", 2, "document", "דגימה מהזירה", "אבק, צבע או סיב בשקית קטנה."),
 }
 LAB = {
     # kind -> (city lab days, station lab game hours). A real minute is half a game hour, so 4 minutes = 2 hours.

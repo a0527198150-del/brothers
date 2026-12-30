@@ -39,6 +39,7 @@ static func get_speaker() -> StringName:
 func _build_body() -> void:
 	_elapsed = 0.0
 	_pinned = false
+	StationSounds.play(self, StationSounds.FANFARE, Constants.BUS_UI, -6.0)
 	_subtitle.text = tr("CEREMONY_SUB").format({"rank": TabletText.number_ltr(rank)})
 	_subtitle.visible = true
 	var row: HBoxContainer = TabletKit.add_row(body, 18)

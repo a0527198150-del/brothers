@@ -109,6 +109,8 @@ func _process(delta: float) -> void:
 	if _xp_sum != 0:
 		_xp_left_s -= real
 		if _xp_left_s <= 0.0:
+			if _xp_sum > 0:
+				StationSounds.play(self, StationSounds.CHIME, Constants.BUS_UI, -16.0)
 			push(tr("TOAST_XP_PLUS" if _xp_sum > 0 else "TOAST_XP_MINUS").format({"xp": TabletText.number_ltr(absi(_xp_sum))}), TabletKit.TRUST_BLUE if _xp_sum > 0 else TabletKit.WARN)
 			_xp_sum = 0
 	visible = UIManager.get_top_screen() == &"" and not get_tree().paused

@@ -218,6 +218,7 @@ func _buy_now(item_id: StringName, on_done: Callable) -> void:
 	if reason != &"":
 		show_refusal(reason)
 		return
+	StationSounds.play(self, StationSounds.CASH)
 	refresh()
 	show_receipt(StationOps.get_last_receipt())
 	if on_done.is_valid():

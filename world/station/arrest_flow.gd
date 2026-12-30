@@ -228,7 +228,9 @@ func get_dispatch() -> DispatchDirector:
 
 func _on_call_settled(dispatch_call: DispatchCall) -> void:
 	StationOps.stats.add(&"kids_returned", dispatch_call.talked_count)
-	StationOps.stats.add(&"shootings_prevented", dispatch_call.surrendered_armed_count)
+	# With the combat system in the game its bus tells every one of them (CombatBridge).
+	if not ResourceLoader.exists(CombatBridge.BUS_PATH):
+		StationOps.stats.add(&"shootings_prevented", dispatch_call.surrendered_armed_count)
 	if not dispatch_call.is_clean():
 		for record_id: int in _calls:
 			if _calls[record_id] == dispatch_call.id:
