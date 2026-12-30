@@ -352,7 +352,7 @@ func walk_to(point: Vector3, reach: float = REACH_M, run: bool = true, sneak: bo
 		await frames(2)
 	await _wait_until_free()
 	player.set_crouching(sneak)
-	_find_way(point)
+	_find_way(point, reach)
 	var best_m: float = INF
 	var waited_s: float = 0.0
 	while not step_over(index) and _step_s < STEP_LIMIT_S:
@@ -393,7 +393,7 @@ func walk_to(point: Vector3, reach: float = REACH_M, run: bool = true, sneak: bo
 			if verbose:
 				print("    helped past an obstacle at %s on the way to %s" % [player.global_position.snappedf(0.1), point.snappedf(0.1)])
 			put_near(point, clampf(reach * 0.6, 0.3, 2.0))
-			_find_way(point)
+			_find_way(point, reach)
 			waited_s = 0.0
 			best_m = INF
 			await frames(2)
@@ -414,10 +414,10 @@ func _closed_door_ahead(way: Vector3) -> Node3D:
 	return null
 
 
-func _find_way(point: Vector3) -> void:
+func _find_way(point: Vector3, reach: float = 1.2) -> void:
 	var grid: WalkGrid = WalkGrid.new(stage.get_world_3d().direct_space_state)
-	grid.passable = AISteering.passable
-	_way = grid.find_path(player.global_position, point)
+	grid.passable = StageWays.get_open_doors(get_tree(), true)
+	_way = grid.find_path(player.global_position, point, maxf(1.2, reach * 0.8))
 	if _way.is_empty() and verbose:
 		print("    no way found from %s to %s" % [player.global_position.snappedf(0.1), point.snappedf(0.1)])
 
@@ -461,7 +461,7 @@ func _take_ladder(point: Vector3) -> bool:
 		if not bool(node.get(&"enabled")) or absf(from.y - player.global_position.y) > FLOOR_M or _flat(from) > LADDER_M or from.distance_to(point) > LADDER_M:
 			continue
 		var grid: WalkGrid = WalkGrid.new(stage.get_world_3d().direct_space_state)
-		grid.passable = AISteering.passable
+		grid.passable = StageWays.get_open_doors(get_tree(), true)
 		if absf(to.y - point.y) > WalkGrid.SAME_FLOOR_M or Vector2(to.x - point.x, to.z - point.z).length() > REACH_M:
 			if grid.find_path(to, point).is_empty():
 				continue

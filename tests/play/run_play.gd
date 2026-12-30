@@ -147,6 +147,9 @@ func _play(full_name: StringName) -> void:
 		_passed += 1
 		var result: Dictionary = root.get_node(^"MissionManager").get("last_result") as Dictionary
 		print("  PASS  %-14s %5.0f s played, %3.0f s real, helped %d times, score %d" % [full_name, float(report["seconds"]), real_s, int(report["helped"]), int(result.get("score", 0))])
+		var missed: Array[String] = _missed_goals(manager.call(&"load_mission", id) as Resource, result)
+		if not missed.is_empty():
+			print("        without: %s" % ", ".join(missed))
 	else:
 		_failed.append("%s at step %s: %s" % [full_name, report["step"], report["reason"]])
 		print("  FAIL  %-14s at step %s: %s (%.0f s played, %.0f s real)" % [full_name, report["step"], report["reason"], float(report["seconds"]), real_s])
@@ -235,3 +238,16 @@ func _picture(step_id: StringName, _world: Node3D, id: StringName) -> void:
 	var image: Image = root.get_texture().get_image()
 	if image != null:
 		image.save_png("%s/%s_%s.png" % [_shots_dir, id, step_id])
+
+
+## Bonus and hidden goals the bot did not reach (an author wants to see them reached once).
+func _missed_goals(data: Resource, result: Dictionary) -> Array[String]:
+	var done: Array[String] = []
+	for row: Variant in result.get("objectives", []) as Array:
+		if bool((row as Dictionary).get("done", false)):
+			done.append(str((row as Dictionary).get("text_key", "")))
+	var missed: Array[String] = []
+	for objective: Resource in data.get("objectives") as Array:
+		if not done.has(str(objective.get("text_key"))):
+			missed.append(str(objective.get("id")))
+	return missed

@@ -81,7 +81,7 @@ func _go(center: Vector2) -> void:
 func _get_grid() -> WalkGrid:
 	if _grid == null:
 		_grid = WalkGrid.new(_world.get_world_3d().direct_space_state)
-		_grid.passable = StageWays.get_open_doors(self)
+		_grid.passable = StageWays.get_open_doors(self, true)
 	return _grid
 
 

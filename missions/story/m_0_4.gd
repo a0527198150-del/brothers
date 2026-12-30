@@ -53,7 +53,7 @@ func places() -> Dictionary:
 func cast() -> Array[CastEntry]:
 	var list: Array[CastEntry] = [
 		person(&"buddy", &"buddy_panel"),
-		use_point(&"power_panel", &"panel", "MISSION_0_4_PROMPT_PANEL").with({"model": &"" if has_place(PANEL_ROOM) else &"power_panel"}),
+		use_point(&"power_panel", &"panel", "MISSION_0_4_PROMPT_PANEL").with({"model": &"none" if has_place(PANEL_ROOM) else &"power_panel"}),
 		use_point(&"gear_locker", &"locker", "MISSION_0_4_PROMPT_LOCKER", 1.5).with({"model": &"cabinet"}),
 		person(&"shaul", &"shaul_street").during([&"lights"]).looks_at(&"front"),
 		kid(&"boy_1", &"boy_1", &"yoni").during([&"lights"]),
