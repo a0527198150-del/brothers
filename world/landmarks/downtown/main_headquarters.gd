@@ -1,6 +1,6 @@
 class_name MainHeadquarters
 extends Landmark
-## The main police headquarters in the city centre (partD "המעבר למטה הראשי"): a stone building with a columned
+## The main police headquarters in the city centre (partD, the move to the main headquarters): a stone building with a columned
 ## front, ceremony stairs, a lobby with the wall of commanders, offices, 40 places in the cells, a garage, the war room on the
 ## top floor (map table in relief, wall of screens) and a helipad on the roof.
 ##

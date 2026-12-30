@@ -1,6 +1,6 @@
 class_name PlatformSt4
 extends Landmark
-## The elevated train's stop "רחוב 4" over Cypress Avenue, just north of Street 4: a platform on each side of the
+## The elevated train's stop Street 4 over Cypress Avenue, just north of Street 4: a platform on each side of the
 ## tracks with benches, a wooden roof, lamps and signs, and a covered stair from each sidewalk. It stands on the
 ## line's own viaduct (ElevatedTrainBuilder), so it has no lot of its own ("lot": false in the layout entry).
 ## Local frame: origin on the avenue's axis, +Z = south (toward Street 4), the line runs along Z.

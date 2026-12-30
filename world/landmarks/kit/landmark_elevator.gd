@@ -113,8 +113,7 @@ func _shape(body: AnimatableBody3D, center: Vector3, size: Vector3) -> void:
 
 
 func _mesh(parent: Node3D, im: InteriorMesh) -> void:
-	var mi: MeshInstance3D = MeshInstance3D.new()
-	mi.mesh = im.build_bare()
+	var mi: MeshInstance3D = im.pending_instance()
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.visibility_range_end = 30.0
 	parent.add_child(mi)

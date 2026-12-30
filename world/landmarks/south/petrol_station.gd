@@ -1,6 +1,6 @@
 class_name PetrolStation
 extends Landmark
-## "החירות" petrol station, corner of Street 10 and Liberty Avenue: a lit canopy over two islands with four pumps, a
+## The Liberty ("ha-Herut") petrol station, corner of Street 10 and Liberty Avenue: a lit canopy over two islands with four pumps, a
 ## small shop with a store room and an office, a toilet round the corner and a workshop with a pit. Lot 38 x 26 m on
 ## the south side of Street 10, front to the street; Liberty Avenue is on its left side (local -X).
 

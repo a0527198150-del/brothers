@@ -115,9 +115,8 @@ func build(zone: int, floor_y: float, outside: float = 0.0) -> void:
 		_build_leaf(im, leaf_w)
 		if outside != 0.0:
 			im.set_zone_of_faces(Vector3(0.0, 0.0, outside * (-1.0 if flip else 1.0)), 0)
-		var mi: MeshInstance3D = MeshInstance3D.new()
+		var mi: MeshInstance3D = im.pending_instance()
 		mi.name = "Mesh"
-		mi.mesh = im.build_bare()
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.visibility_range_end = 60.0 if kind == Kind.ROLLER else 40.0
 		meshes.append(mi)

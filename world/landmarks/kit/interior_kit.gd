@@ -88,6 +88,7 @@ var _storey_info: Dictionary[int, Dictionary] = {}
 ## Lower and upper ends of every flight and ladder (the runtime draws the next storey near them).
 var _stair_ends: PackedVector3Array = PackedVector3Array()
 var _door_meshes: Array[MeshInstance3D] = []
+var _doors_done: int = 0
 var _bounds: AABB = AABB()
 var _has_bounds: bool = false
 var _finished: bool = false
@@ -1565,8 +1566,11 @@ func _dress_one() -> bool:
 		return true
 	match _dress_stage:
 		0:
-			for mi2: MeshInstance3D in _door_meshes:
-				materials.apply_to(mi2)
+			if _doors_done < _door_meshes.size():
+				InteriorMesh.fill(_door_meshes[_doors_done])
+				materials.apply_to(_door_meshes[_doors_done])
+				_doors_done += 1
+				return true
 			lights.make_pool(root)
 			lights.apply()
 		1:
@@ -1653,7 +1657,7 @@ func get_surface_count() -> int:
 	for mi: MeshInstance3D in mesh_nodes:
 		n += mi.mesh.get_surface_count() if mi.mesh != null else 0
 	for mi2: MeshInstance3D in _door_meshes:
-		n += mi2.mesh.get_surface_count()
+		n += mi2.mesh.get_surface_count() if mi2.mesh != null else 0
 	return n
 
 

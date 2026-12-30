@@ -2,13 +2,14 @@ class_name InteriorMesh
 extends WorldMeshBuilder
 ## WorldMeshBuilder for interiors: quads of "in_*" materials carry their light zone and height above the floor
 ## in UV2 (shaders/interior.gdshader), boxes are appended in one go (many hundreds per landmark), and
-## [method build_bare] makes the mesh without touching materials, so it can run on a worker thread. The surfaces
+## [method prepare] / [method pending_instance] make no server objects, so they can run on a worker thread. The surfaces
 ## are named by material key; InteriorMaterials.apply_to() dresses them on the main thread.
 
 ## Zone (room) of the quads added from now on, and the floor height their "height above the floor" counts from.
 var zone: int = 0
 var floor_y: float = 0.0
 
+const PARTS_META: StringName = &"mesh_parts"
 const _BOX_INDICES: Array[int] = [
 	0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, 8, 9, 10, 8, 10, 11,
 	12, 13, 14, 12, 14, 15, 16, 17, 18, 16, 18, 19, 20, 21, 22, 20, 22, 23,
@@ -178,7 +179,25 @@ static func upload(mesh: ArrayMesh, part: Dictionary) -> void:
 	mesh.surface_set_name(mesh.get_surface_count() - 1, String(part["key"]))
 
 
-## The whole mesh at once, surfaces named by material key.
+## A mesh instance whose surfaces are still arrays (no server call: safe on a worker thread); [method fill] makes them.
+func pending_instance() -> MeshInstance3D:
+	var mi: MeshInstance3D = MeshInstance3D.new()
+	mi.set_meta(PARTS_META, prepare())
+	return mi
+
+
+## Makes the mesh of a [method pending_instance] (main thread).
+static func fill(mi: MeshInstance3D) -> void:
+	if not mi.has_meta(PARTS_META):
+		return
+	var mesh: ArrayMesh = ArrayMesh.new()
+	for part: Dictionary in mi.get_meta(PARTS_META) as Array:
+		upload(mesh, part)
+	mi.remove_meta(PARTS_META)
+	mi.mesh = mesh
+
+
+## The whole mesh at once, surfaces named by material key (main thread).
 func build_bare() -> ArrayMesh:
 	var mesh: ArrayMesh = ArrayMesh.new()
 	for part: Dictionary in prepare():
