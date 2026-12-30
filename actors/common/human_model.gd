@@ -10,7 +10,7 @@ signal footstep(left_foot: bool)
 
 enum Pose { LOCOMOTION, HANDS_UP, KNEEL_HANDS_ON_HEAD, KNEEL_CUFFED, STAND_CUFFED, PRONE, PRONE_CUFFED,
 		SIT_WOUNDED, LUNGE, KNEEL_WORK, STAND_WORK, SHOUT, CRAWL,
-		SIT_BENCH, SIT_TALK }
+		SIT_CELL, SIT_TALK }
 
 const HIPS: int = HumanMeshBuilder.Bone.HIPS
 const SPINE: int = HumanMeshBuilder.Bone.SPINE
@@ -204,10 +204,10 @@ func animate(delta: float, snap: bool = false) -> void:
 			_rot(CHEST, -4.0, 0.0, 0.0)
 		Pose.CRAWL:
 			_pose_crawl(delta)
-		Pose.SIT_BENCH:
-			_pose_sit(false)
+		Pose.SIT_CELL:
+			_pose_sit_indoors(false)
 		Pose.SIT_TALK:
-			_pose_sit(true)
+			_pose_sit_indoors(true)
 	_apply(delta, snap)
 
 
@@ -233,7 +233,7 @@ func _pose_stand_idle() -> void:
 
 
 ## Sitting on something about 0.45 m high: leaning on the knees (cell bench), or the arms on a table.
-func _pose_sit(at_table: bool) -> void:
+func _pose_sit_indoors(at_table: bool) -> void:
 	var breath: float = sin(_time * TAU * BREATH_RATE_HZ)
 	var turn: float = sin(_time * 0.37 + _scale * 40.0)
 	_rot(THIGH_L, 84.0, 0.0, -5.0)

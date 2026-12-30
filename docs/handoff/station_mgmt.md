@@ -20,6 +20,8 @@ the world, `ui/station/` holds the screens. Prices stay in `EconomySystem`.
 - **Presentation**: ceremony when he walks in after a promotion, chapter cards, toasts, district-clean event.
 - **Neighbourhoods** (`world/neighbourhood/`): tags, shutters, lamps, things of the street and the number of people follow
   the crime level; only out of sight or at 06:00. 30 hot spots, trust tips (50+) and calls about cars (75+).
+- **The player's body** (`core/station/player_form.gd`, `world/station/player_condition.gd`): stamina 100 in a sprint (partE
+  3.5), energy from sleep (camp bed 70, flat 100), an hour in the gym, `RankPerks` stamina and toughness; thin bar.
 - **Tablet**: 17 tabs with badges, questions, receipts, settings. `officers` stays with the officers agent.
 
 ## For mission authors
@@ -64,13 +66,27 @@ link.open_screen(&"board"); link.queue_screen(&"interrogation", {"talk": talk, "
 New rows of any table go into `tools/station/*.py` and `tools/station/ui_text.txt`, then `bash tools/station/rebuild.sh`.
 
 ## For other areas
-- Landmarks: `station.set_room_built(room_id, true)`, `get_terminal_point(id) -> Vector3` (local, INF = none) and
-  `has_terminal_furniture(id)` are used when they exist; without them simple furniture is built here.
-- Combat: `world/station/combat_bridge.gd` listens to `CombatBus` / `EvidenceLog` when they exist.
-- Cars: `StationOps.fleet` keeps levels and paint by vehicle type; `vehicle_link.gd` applies them to the player's car.
-- City: `NeighbourhoodRules.get_share(&"lamps" | &"shops" | &"graffiti", crime)` is the table of the plan. Chunks with
-  `data` (cooked) keep their own walls, shops and lamps; the things of the street are added on top.
-- Officers: the watcher takes a man from `OfficerForce.shared()` when it exists; `CameraCrew.send(camera_id)` sends a crew.
+- **Landmarks**: `station.set_room_built(room_id, true)`, `get_terminal_point(id) -> Vector3` (station's frame, INF = none)
+  and `has_terminal_furniture(id)` are used when they exist; without them simple furniture is built here.
+- **Cars**: `world/station/fleet_bridge.gd` joins the yard's books with `VehicleFleet` (group "vehicle_fleet"): bought and
+  private cars stand in the yard, upgrades, paint, number, dents, repairs, workshop time. The garage screen here is the UI
+  and takes the money; `VehicleFleet.buy_upgrade / repair` are not called. Checked in a scratch merge with w/cars.
+- **Combat**: `world/station/combat_bridge.gd` listens to `CombatBus` / `EvidenceLog` when they exist.
+- **Officers**: `StationCells` should ask this area: used = `StationOps.booking.get_in_stage(BookingOffice.STAGE_CELL).size()`, places =
+  `StationOps.rooms.get_cell_capacity()`; `ArrestFlow` already opens the record of every arrested `Suspect`, so `add()` must
+  not open another. Useful numbers: `rooms.get_injury_factor()`, `get_training_kinds()`, `get_response_factor(district)`,
+  `get_radio_range_m()`, `StationOps.mood.mood_shifted(delta, reason)`. `StationOps.camera_crew` sends camera crews.
+- **City**: `NeighbourhoodRules.get_share(&"lamps" | &"shops" | &"graffiti", crime)` is the plan's table. Chunks with `data`
+  (cooked) keep their own walls, shops and lamps; the things of the street are added on top. `DistrictLife.people_factor`.
+- **Rank perks waiting for their owner**: `RankPerks.get_factor(id)` for `reload` (combat), `motorcycle_stability` (cars),
+  `boat_handling` (marine), `k9_search`, `special_response` (officers). Rank 17 (marks from the helicopter reach every unit)
+  and 18 (an event shows on the map half a minute early) belong to marine and dispatch; the ceremony promises them.
+
+## Merging
+`git merge-tree` against the other branches conflicts only in: `strings.csv` / `.translation` (take either, then
+`python3 tools/merge_strings.py` and `--import`), `game_world_extensions.tres` (union of the lists), `human_model.gd` (union: poses
+SIT_CELL, SIT_TALK, group "human_models"), `new_game.gd` (union of resets), `district_life.gd` and `city_map_view.gd` (two
+small hooks: `people_factor`, `MapLayers`), `test_economy_system.gd` (number of shop items).
 
 ## How to run
 ```
@@ -79,3 +95,22 @@ godot --headless --fixed-fps 30 --path . -s res://tests/play/run_station.gd     
 xvfb-run -a godot --path . --rendering-driver opengl3 res://tests/play/station_preview.tscn -- --screens=board,lab --out=/tmp/shots
 xvfb-run -a godot --path . --rendering-driver opengl3 res://tests/play/station_world_preview.tscn -- --shots=lobby,street-85,perf-85 --out=/tmp/shots
 ```
+
+## Checked
+CHECKED_LINES
+
+## Limits
+- Sounds were synthesised and not heard on a real sound card. Speeds, prices per day and case points were tuned in simulation.
+- The view of the old South Quarter costs 604-885 draw calls and 310k-411k triangles before this area adds anything (budget 500 / 250k);
+  the look of the street adds 5-15 draw calls and under 53k triangles. The city's cooked chunks are the cure.
+- Without `VehicleFleet` only the one police car exists in the world: other bought vehicles are in the books and on the screens.
+- The rooms are bought, work and are seen in the lists; their geometry comes from the landmarks area.
+- A recording away from the player shows street life rebuilt from a seed (the same picture every time), not what "really" was
+  there; near the player and in planted scenes it is exact.
+- Achievements and challenges (partF 10) were not in this task: `StationOps.stats` counts everything they need.
+
+## Edited outside my area
+`project.godot` (two autoloads), `save_system.gd`, `economy_system.gd`, `economy_tables.gd` (guards, new tables), `camera_system.gd`,
+`game_state.gd` + `input_bindings.gd` (pad A / B in every menu: no menu of the game had them), `new_game.gd`, `human_look.gd`, `human_mesh_builder.gd`,
+`human_model.gd` (clothes, medals, sitting), `suspect.gd` (`look_seed`), `city_map_view.gd`, `map_icons.gd`, `ui/tablet/*`, `ui/monitors/*`,
+`camera_bubble.gd`, `district_life.gd`, `game_world_extensions.tres`, tests: `test_economy_system`, `test_tablet_ui`, `test_input_map`.

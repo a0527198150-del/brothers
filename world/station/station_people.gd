@@ -76,7 +76,7 @@ func _sync(shown: Dictionary[int, StationPerson], records: Array, spots: Array[V
 		man.name = "Prisoner_%d" % id
 		man.info = {"spot": spot, "record": id}
 		link.get_station().add_child(man)
-		_place_local(man, spots[spot], 0.0 if not in_cell else PI + 0.35 * float(spot % 3 - 1), HumanModel.Pose.SIT_BENCH if not in_cell or spot < CELL_BENCH_SPOTS else HumanModel.Pose.LOCOMOTION)
+		_place_local(man, spots[spot], 0.0 if not in_cell else PI + 0.35 * float(spot % 3 - 1), HumanModel.Pose.SIT_CELL if not in_cell or spot < CELL_BENCH_SPOTS else HumanModel.Pose.LOCOMOTION)
 		shown[id] = man
 		return
 
