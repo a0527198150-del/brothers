@@ -87,8 +87,9 @@ func test_world_builds_station_player_car_and_mission_props() -> void:
 	assert_not_null(world.radio_hud, "radio HUD")
 	assert_not_null(world.tracker, "mission tracker")
 	assert_not_null(world.pause_menu, "pause menu")
-	assert_not_null(world.director.thief, "thief")
-	assert_not_null(world.director.rafi, "Rafi")
+	assert_not_null(world.people.rafi, "Rafi")
+	assert_not_null(world.people.meir, "Meir")
+	assert_not_null(world.people.raam, "Raam")
 	assert_true(MissionManager.has_location(&"loc_grocery"), "grocery registered")
 	assert_true(MissionManager.has_location(&"loc_station_staff_room"), "staff room registered")
 	# A new game starts inside the station lobby, facing Rafi.
@@ -97,9 +98,11 @@ func test_world_builds_station_player_car_and_mission_props() -> void:
 	assert_true(world.player.input_enabled, "player has input")
 	assert_false(world.car.is_controlled(), "car parked")
 	assert_true(world.car.is_in_group(GameWorld.POLICE_VEHICLE_GROUP), "car is a police vehicle (lookouts)")
-	assert_false(world.director.thief.visible, "no thief in the street before the dispatcher's call")
-	assert_true(world.director.rafi.talk_point.enabled, "Rafi can be talked to (opens the briefing)")
-	assert_false(world.director.meir.talk_point.enabled, "Meir waits for his step")
+	var stage: MissionStage = get_tree().get_first_node_in_group(MissionStage.GROUP) as MissionStage
+	assert_not_null(stage, "the mission stage is an extension of the world")
+	assert_eq(stage.get_actor_ids().size(), 0, "no thief in the street before the dispatcher's call")
+	stage.offers.refresh()
+	assert_true(MissionManager.offer_positions.has(&"m_0_1"), "Rafi offers 0.1")
 	assert_false(world.restored_from_save, "lobby start without a saved world state")
 
 
@@ -126,7 +129,7 @@ func test_talking_to_rafi_opens_the_briefing() -> void:
 	var world: GameWorld = _spawn_world()
 	await get_tree().physics_frame
 	assert_false(world.briefing.visible, "no briefing at start in this test")
-	world.player.interaction_completed.emit(world.director.rafi.talk_point)
+	world.player.interaction_completed.emit(world.people.get_talk_point(&"rafi"))
 	assert_true(world.briefing.visible, "briefing open")
 	await get_tree().process_frame  # the card focuses its start button deferred
 	assert_false(world.player.input_enabled, "officer waits while the card is open")
@@ -207,15 +210,20 @@ func test_enter_and_exit_car() -> void:
 func test_rafi_rides_along() -> void:
 	var world: GameWorld = _spawn_world()
 	await get_tree().physics_frame
-	var rafi: SlicePartner = world.director.rafi
+	var rafi: Partner = world.people.rafi
+	rafi.give_order(Partner.ORDER_FOLLOW)
 	world.player.global_position = world.car.global_transform * Vector3(2.2, 0.3, 0.0)
 	rafi.global_position = world.car.global_transform * Vector3(-2.2, 0.3, 0.0)
 	world.enter_car()
-	assert_false(rafi.visible, "Rafi got in with the officer")
+	for k: int in 240:
+		if rafi.vehicle != null:
+			break
+		await get_tree().physics_frame
+	assert_not_null(rafi.vehicle, "Rafi got in with the officer")
 	world.car.global_position += Vector3(0.0, 0.0, -30.0)
 	world.set(&"_cooldown_s", 0.0)
 	world.exit_car()
-	assert_true(rafi.visible, "Rafi steps out")
+	assert_true(rafi.vehicle == null, "Rafi steps out")
 	assert_true(rafi.global_position.distance_to(world.car.global_position) < 4.0, "next to the car, not left behind")
 
 

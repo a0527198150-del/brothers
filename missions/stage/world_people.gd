@@ -109,6 +109,11 @@ func id_of(node: Node3D) -> StringName:
 	return &""
 
 
+## The point E talks to (null for the dog).
+func get_talk_point(id: StringName) -> Interactable:
+	return _talk_points.get(id, null)
+
+
 func set_talk_enabled(id: StringName, on: bool) -> void:
 	if id == &"dispatch":
 		id = SHALOM

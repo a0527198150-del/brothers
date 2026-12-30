@@ -71,7 +71,7 @@ func _on_arrested(suspect: Suspect, id: StringName) -> void:
 		stage.score(SHOOTING_AVOIDED, "STAGE_SCORE_NO_SHOOTING")
 
 
-## Things the world and other systems report: "civilian_hurt", "needless_shot", "life_saved", "civilian_saved",
+## Things the world, a mission or another system reports (MissionManager.report_event): "civilian_hurt", "needless_shot", "life_saved", "civilian_saved",
 ## "evidence_lost".
 func note(what: StringName) -> void:
 	match what:

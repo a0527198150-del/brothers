@@ -133,7 +133,7 @@ func test_spawn_suspect() -> void:
 func test_spawn_partner() -> void:
 	var world: GameWorld = _spawn()
 	await get_tree().physics_frame
-	assert_eq(world.spawn_partner(&"rafi"), world.director.rafi, "Rafi is the station's Rafi")
+	assert_eq(world.spawn_partner(&"rafi"), world.people.rafi, "Rafi is the station's Rafi")
 	var officer: Node3D = world.spawn_partner(&"officer_dan")
 	assert_not_null(officer, "new partner")
 	assert_true(officer is Partner, "an AI partner (ActorFactory)")

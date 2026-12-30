@@ -5,9 +5,7 @@ extends TestCase
 
 const M01: StringName = &"m_0_1"
 const MISSION_IDS: Array[StringName] = [&"m_0_1", &"m_0_2", &"m_0_3", &"m_0_4", &"m_1_1", &"m_1_2", &"m_1_3"]
-const STEP_TYPES: Array[StringName] = [&"go_to", &"talk", &"choice", &"chase_foot", &"chase_vehicle", &"arrest",
-	&"observe", &"stealth", &"collect", &"escort", &"wait", &"interact", &"custom"]
-const MISSIONS_CSV: String = "res://localization/parts/missions.csv"
+const PARTS_DIR: String = "res://localization/parts"
 
 var _saved_xp: int = 0
 var _saved_station: int = 0
@@ -67,7 +65,7 @@ func _go(location_id: StringName) -> void:
 
 func _register_m01_locations() -> void:
 	var x: float = 0.0
-	for location_id: StringName in [&"loc_station_staff_room", &"loc_station_cells", &"loc_station_garage", &"loc_grocery"]:
+	for location_id: StringName in [&"lobby", &"loc_station_staff_room", &"loc_station_cells", &"loc_station_garage", &"loc_grocery"]:
 		MissionManager.register_location_position(location_id, Vector3(x, 0.0, 0.0))
 		x += 50.0
 	MissionManager.set_player_position(Vector3(0.0, 0.0, 500.0))
@@ -77,13 +75,16 @@ func _register_m01_locations() -> void:
 func _play_m01(cross_street_5: bool, escape_first: bool) -> void:
 	_register_m01_locations()
 	assert_true(MissionManager.start_mission(M01), "0.1 starts")
+	MissionManager.report_event(&"scene_done", &"opening")
+	_settle()
+	_go(&"lobby")
+	MissionManager.report_event(&"interacted", &"meir")
 	_settle()
 	_go(&"loc_station_staff_room")
 	_go(&"loc_station_cells")
-	_go(&"loc_station_garage")
-	MissionManager.report_event(&"interacted", &"rafi")
+	MissionManager.report_event(&"interacted", &"buddy")
 	_settle()
-	MissionManager.report_event(&"interacted", &"meir")
+	MissionManager.report_event(&"interacted", &"rafi")
 	_settle()
 	MissionManager.report_event(&"interacted", &"weapons_locker")
 	_settle()
@@ -103,7 +104,8 @@ func _play_m01(cross_street_5: bool, escape_first: bool) -> void:
 
 
 func test_every_mission_loads_and_is_valid() -> void:
-	assert_eq(MissionManager.get_mission_ids(), MISSION_IDS, "mission order")
+	var ids: Array[StringName] = MissionManager.get_mission_ids()
+	assert_eq(ids.slice(0, MISSION_IDS.size()), MISSION_IDS, "mission order")
 	for mission_id: StringName in MISSION_IDS:
 		var data: MissionData = MissionManager.load_mission(mission_id)
 		if not assert_not_null(data, "load %s" % mission_id):
@@ -113,14 +115,14 @@ func test_every_mission_loads_and_is_valid() -> void:
 		assert_true(data.xp_reward > 0 and data.station_reward > 0, "%s rewards" % mission_id)
 		assert_true(data.get_mandatory_objectives().size() >= 1, "%s mandatory objectives" % mission_id)
 		for step: MissionStep in data.steps:
-			assert_true(STEP_TYPES.has(step.step_type), "%s step type %s" % [mission_id, step.step_type])
+			assert_true(MissionManager.STEP_SCRIPTS.has(step.step_type), "%s step type %s" % [mission_id, step.step_type])
 			if step.objective_id != &"":
 				assert_not_null(data.get_objective(step.objective_id), "%s objective %s" % [mission_id, step.objective_id])
 			for dialogue_id: StringName in [step.dialogue_start, step.dialogue_end, step.dialogue_id, step.choice_yes_dialogue, step.choice_no_dialogue]:
 				if dialogue_id != &"":
 					assert_true(RadioSystem.dialogue_db.has_dialogue(dialogue_id), "%s dialogue %s" % [mission_id, dialogue_id])
 		for unlocked: StringName in data.unlock_missions:
-			assert_true(MISSION_IDS.has(unlocked) or unlocked == &"m_1_4", "%s unlocks %s" % [mission_id, unlocked])
+			assert_true(String(unlocked).begins_with("m_"), "%s unlocks %s" % [mission_id, unlocked])
 
 
 func test_partc_rewards() -> void:
@@ -139,15 +141,17 @@ func test_partc_rewards() -> void:
 
 func test_every_text_key_has_a_hebrew_string() -> void:
 	var keys: Dictionary = {}
-	var file: FileAccess = FileAccess.open(MISSIONS_CSV, FileAccess.READ)
-	if not assert_not_null(file, "missions.csv"):
-		return
-	file.get_csv_line()
-	while not file.eof_reached():
-		var row: PackedStringArray = file.get_csv_line()
-		if row.size() >= 2 and not row[0].is_empty():
-			assert_true(has_hebrew_letter(row[1]), "%s is Hebrew" % row[0])
-			keys[row[0]] = true
+	for part: String in DirAccess.get_files_at(PARTS_DIR):
+		if part.get_extension() != "csv":
+			continue
+		var file: FileAccess = FileAccess.open(PARTS_DIR.path_join(part), FileAccess.READ)
+		file.get_csv_line()
+		while not file.eof_reached():
+			var row: PackedStringArray = file.get_csv_line()
+			if row.size() >= 2 and not row[0].is_empty():
+				if part in ["missions.csv", "stage.csv"] and not row[0] in ["STAGE_METERS"]:
+					assert_true(has_hebrew_letter(row[1]), "%s is Hebrew" % row[0])
+				keys[row[0]] = true
 	for mission_id: StringName in MISSION_IDS:
 		var data: MissionData = MissionManager.load_mission(mission_id)
 		for key: String in [data.title_key, data.place_key, data.time_key, data.weather_key, data.source_key,

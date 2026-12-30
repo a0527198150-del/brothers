@@ -305,6 +305,7 @@ func _build_ui() -> void:
 	briefing.start_requested.connect(_on_briefing_start)
 	briefing.closed.connect(_on_briefing_closed)
 	briefing.wait_requested.connect(wait_for_mission)
+	MissionManager.briefing_requested.connect(_on_briefing_requested)
 
 
 func _build_pause_menu() -> void:
@@ -569,6 +570,11 @@ func _load_extensions() -> void:
 
 
 # --- Briefing / UI -----------------------------------------------------------------------------------------
+
+func _on_briefing_requested(mission_id: StringName) -> void:
+	if not MissionManager.has_active_mission():
+		open_briefing(mission_id)
+
 
 ## Shows the briefing card of a mission (the officer waits while it is open).
 func open_briefing(mission_id: StringName = FIRST_MISSION_ID) -> void:

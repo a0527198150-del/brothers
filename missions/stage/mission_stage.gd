@@ -1631,6 +1631,7 @@ func _on_target_marked(target_id: StringName, _kind: StringName, _index: int) ->
 func _on_event(event_id: StringName, subject_id: StringName) -> void:
 	if story == null:
 		return
+	scoring.note(event_id)
 	for id: StringName in _behaviours.keys():
 		if _behaviours.has(id):
 			_behaviours[id].on_event(event_id, subject_id)
