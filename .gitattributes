@@ -1,0 +1,4 @@
+localization/strings.csv merge=regen
+localization/strings.csv.import merge=regen
+*.translation merge=regen
+docs/STATUS.md merge=union
