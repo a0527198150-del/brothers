@@ -65,8 +65,8 @@ m11_notebook,1,rafi,DLG_M11_NOTEBOOK_1
 m11_notebook,2,rafi,DLG_M11_NOTEBOOK_2
 m11_outro,1,dispatch,DLG_M11_OUTRO_1
 m12_intro,1,dispatch,DLG_M12_INTRO_1
-m12_monitor,1,dispatch,DLG_M12_MONITOR_1
-m12_monitor,2,dispatch,DLG_M12_MONITOR_2
+m12_recording,1,dispatch,DLG_M12_MONITOR_1
+m12_monitor,1,dispatch,DLG_M12_MONITOR_2
 m12_shaul,1,shaul,DLG_M12_SHAUL_1
 m12_shaul,2,shaul,DLG_M12_SHAUL_2
 m12_shaul,3,rafi,DLG_M12_SHAUL_3
@@ -76,7 +76,7 @@ m12_plan,3,dispatch,DLG_M12_PLAN_3
 m12_plan,4,rafi,DLG_M12_PLAN_4
 m12_coming,1,dispatch,DLG_M12_COMING_1
 m12_alley,1,dispatch,DLG_M12_ALLEY_1
-m12_alley,2,dispatch,DLG_M12_ALLEY_2
+m12_lost,1,dispatch,DLG_M12_ALLEY_2
 m12_money,1,rafi,DLG_M12_MONEY_1
 m12_outro,1,dispatch,DLG_M12_OUTRO_1
 m13_intro,1,dispatch,DLG_M13_INTRO_1

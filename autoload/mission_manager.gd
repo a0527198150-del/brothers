@@ -68,6 +68,8 @@ const STEP_END: StringName = &"end"
 ## GameState flags of evidence and case strength: evidence_<id> = true, case_<boss> = points.
 const EVIDENCE_FLAG_PREFIX: String = "evidence_"
 const CASE_FLAG_PREFIX: String = "case_"
+## GameState flag with the flags that come true on a later day: { flag: day }.
+const LATER_FLAGS: StringName = &"later_flags"
 ## Side missions of a district open by trust (partC 7): the first three with the chapter, two more at 40 and at 60.
 const SIDE_FREE_COUNT: int = 3
 const SIDE_TRUST_40_COUNT: int = 5
@@ -193,6 +195,8 @@ func _ready() -> void:
 		RadioSystem.command_issued.connect(_on_radio_command)
 	if is_instance_valid(CrimeSystem) and CrimeSystem.has_signal("trust_changed"):
 		CrimeSystem.trust_changed.connect(_on_trust_changed)
+	if is_instance_valid(TimeWeather) and TimeWeather.has_signal("day_changed"):
+		TimeWeather.day_changed.connect(_on_day_changed_flags)
 
 
 func _load_settings() -> void:
@@ -872,6 +876,29 @@ func is_chapter_open(chapter: int) -> bool:
 func _on_trust_changed(_district: int, _value: float) -> void:
 	if not completed_missions.is_empty():
 		refresh_unlocks()
+
+
+# --- Flags that come true on a later morning ------------------------------------------------------------------------
+
+## Sets a GameState flag only after [param days] nights ("he starts to report in two days"). Saved with the flags.
+func set_flag_later(flag: StringName, days: int) -> void:
+	var waiting: Dictionary = (GameState.get_flag(LATER_FLAGS, {}) as Dictionary).duplicate()
+	waiting[String(flag)] = TimeWeather.day + maxi(days, 1)
+	GameState.set_flag(LATER_FLAGS, waiting)
+
+
+## The day a waiting flag comes true, or 0 when it does not wait.
+func get_later_day(flag: StringName) -> int:
+	return int((GameState.get_flag(LATER_FLAGS, {}) as Dictionary).get(String(flag), 0))
+
+
+func _on_day_changed_flags(day: int) -> void:
+	var waiting: Dictionary = (GameState.get_flag(LATER_FLAGS, {}) as Dictionary).duplicate()
+	for flag: String in waiting.keys():
+		if day >= int(waiting[flag]):
+			waiting.erase(flag)
+			GameState.set_flag(LATER_FLAGS, waiting)
+			GameState.set_flag(StringName(flag), true)
 
 
 # --- Replays leave the world as it was (partC 8) ------------------------------------------------------------------

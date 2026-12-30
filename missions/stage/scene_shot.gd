@@ -22,6 +22,9 @@ var title_key: String = ""
 var subtitle_key: String = ""
 ## func() -> void called when the shot starts.
 var action: Callable = Callable()
+## Seen through this street camera (picture of the monitor wall), with this line under its name.
+var camera_id: StringName = &""
+var camera_note_key: String = ""
 ## Fade from black at the start.
 var fade_in: bool = false
 
@@ -69,6 +72,15 @@ func lens(field_of_view: float) -> SceneShot:
 func title(key: String, small_key: String = "") -> SceneShot:
 	title_key = key
 	subtitle_key = small_key
+	return self
+
+
+## The picture of a street camera on the monitor wall: grey, grainy, with its name and a note ("last Thursday").
+## The camera stands where the real one hangs: shot(&"any", &"what_it_shows", 5.0).on_camera(&"south_grocery_corner").
+func on_camera(id: StringName, note_key: String = "STAGE_CAMERA_LIVE") -> SceneShot:
+	camera_id = id
+	camera_note_key = note_key
+	fov = 58.0
 	return self
 
 

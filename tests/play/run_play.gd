@@ -3,6 +3,7 @@ extends SceneTree
 ##   godot --headless --fixed-fps 30 --path . -s res://tests/play/run_play.gd -- m_0_1 m_1_2      these missions
 ##   ... -- all                  every mission script        ... -- story | side | spy | partner | chapter=1
 ##   ... -- all --shard=0/4      a part of the list (tools/ci/play_parallel.sh runs the shards)
+##   ... -- m_1_2@early          another way through a mission (MissionScript.variants(); all and the groups play them too)
 ##   --verbose                   every step the bot takes
 ##   --shots=/tmp/shots          a picture at every step (needs a screen: xvfb-run, no --headless)
 ##   --state                     the full world state when a mission hangs or fails
@@ -66,13 +67,19 @@ func _read_args() -> void:
 				if String(id).begins_with("m_%s_" % arg.trim_prefix("chapter=")):
 					ids.append(id)
 		else:
-			ids.append(StringName(arg))
+			_missions.append(StringName(arg))
+	for id: StringName in ids.duplicate():
+		var story: RefCounted = manager.call(&"create_script_for", id) as RefCounted
+		if story != null:
+			for variant: StringName in story.call(&"variants"):
+				ids.insert(ids.find(id) + 1, StringName("%s@%s" % [id, variant]))
 	for i: int in ids.size():
 		if i % shard.y == shard.x:
 			_missions.append(ids[i])
 
 
-func _play(id: StringName) -> void:
+func _play(full_name: StringName) -> void:
+	var id: StringName = StringName(String(full_name).get_slice("@", 0))
 	var before: int = Time.get_ticks_msec()
 	# A fresh game in which this mission is open: everything before it is done, the rank and the hour fit.
 	(load("res://missions/mission_setup.gd") as GDScript).call(&"prepare", id)
@@ -88,6 +95,7 @@ func _play(id: StringName) -> void:
 		await physics_frame
 	var bot: Node = (load("res://missions/stage/mission_bot.gd") as GDScript).new() as Node
 	bot.set("verbose", _verbose)
+	bot.set("variant", StringName(String(full_name).get_slice("@", 1)) if "@" in String(full_name) else &"")
 	world.add_child(bot)
 	var picture: Callable = _picture.bind(world, id)
 	var stage: Node = root.get_tree().get_first_node_in_group(&"mission_stage")
@@ -109,10 +117,10 @@ func _play(id: StringName) -> void:
 	if bool(report["ok"]):
 		_passed += 1
 		var result: Dictionary = root.get_node(^"MissionManager").get("last_result") as Dictionary
-		print("  PASS  %-12s %5.0f s played, %3.0f s real, helped %d times, score %d" % [id, float(report["seconds"]), real_s, int(report["helped"]), int(result.get("score", 0))])
+		print("  PASS  %-14s %5.0f s played, %3.0f s real, helped %d times, score %d" % [full_name, float(report["seconds"]), real_s, int(report["helped"]), int(result.get("score", 0))])
 	else:
-		_failed.append("%s at step %s: %s" % [id, report["step"], report["reason"]])
-		print("  FAIL  %-12s at step %s: %s (%.0f s played, %.0f s real)" % [id, report["step"], report["reason"], float(report["seconds"]), real_s])
+		_failed.append("%s at step %s: %s" % [full_name, report["step"], report["reason"]])
+		print("  FAIL  %-14s at step %s: %s (%.0f s played, %.0f s real)" % [full_name, report["step"], report["reason"], float(report["seconds"]), real_s])
 		print(_describe(world, stage))
 		if not _shots_dir.is_empty():
 			_picture(&"failed", world, id)
@@ -124,7 +132,7 @@ func _play(id: StringName) -> void:
 		var left: int = (stage.get_node(^"Cast") as Node).get_child_count()
 		if left > 0:
 			_passed -= 1
-			_failed.append("%s: %d nodes left on stage" % [id, left])
+			_failed.append("%s: %d nodes left on stage" % [full_name, left])
 	bot.queue_free()
 	world.queue_free()
 	await process_frame

@@ -31,6 +31,9 @@ const LEFTOVER_S: float = 90.0
 const OPEN_WORLD_FLAG: StringName = &"unlock_open_world"
 const LANDMARKS_GROUP: StringName = &"landmark_manager"
 const STATE_GONE: StringName = &"gone"
+const PLAIN_SHIRT: Color = Color(0.86, 0.85, 0.8)
+const PLAIN_PANTS: Color = Color(0.21, 0.27, 0.38)
+const PLAIN_JACKET: Color = Color(0.33, 0.27, 0.2)
 
 ## The game world (GameWorld).
 var world: GameWorld = null
@@ -57,6 +60,10 @@ var marked: Dictionary[StringName, bool] = {}
 var _order: Array[StringName] = []
 var _actors: Dictionary[StringName, Node3D] = {}
 var _behaviours: Dictionary[StringName, StageBehaviour] = {}
+## Calm walks of suspects (send), beside their own behaviour.
+var _walks: Dictionary[StringName, WalkBehaviour] = {}
+## The player wears plain clothes (plain_clothes).
+var _in_plain_clothes: bool = false
 var _borrowed: Dictionary[StringName, bool] = {}
 var _place_ids: Array[StringName] = []
 var _timers: Array[Dictionary] = []
@@ -314,7 +321,16 @@ func wake(id: StringName, how: StringName = &"react") -> void:
 				guard.raise_alarm()
 
 
-## Sends a person along places (StagePerson), or a partner to a place.
+## He runs now, along this way (instead of the one of his cast line): routes that depend on where he stands.
+func run(id: StringName, route: Array[StringName] = []) -> void:
+	var way: RunRouteBehaviour = behaviour(id) as RunRouteBehaviour
+	if way != null and not route.is_empty():
+		way.set_route(route)
+	wake(id, &"run")
+
+
+## Sends a person along places (StagePerson), a suspect who does not know yet that he is watched, or a partner to a
+## place. Events: walk_point "<id>:<index>" at every place, walk_done at the last one.
 func send(id: StringName, route: Array[StringName], run: bool = false) -> void:
 	var node: Node3D = actor(id)
 	if node is StagePerson:
@@ -322,6 +338,15 @@ func send(id: StringName, route: Array[StringName], run: bool = false) -> void:
 		_attach(get_entry(id) if get_entry(id) != null else CastEntry.create(id, CastEntry.PERSON, &"", &""), node, walk, true)
 		walk.entry.params["run"] = run
 		walk.set_route(route)
+	elif node is Suspect:
+		var own: CastEntry = CastEntry.create(id, CastEntry.SUSPECT, &"", &"")
+		own.params = {"walk_route": route, "run": run}
+		var calm_walk: WalkBehaviour = WalkBehaviour.new()
+		calm_walk.stage = self
+		calm_walk.entry = own
+		calm_walk.actor = node
+		_walks[id] = calm_walk
+		calm_walk.begin()
 	elif node is Partner and not route.is_empty():
 		(node as Partner).give_order(Partner.ORDER_MOVE_TO, place_position(route[-1]))
 
@@ -329,7 +354,7 @@ func send(id: StringName, route: Array[StringName], run: bool = false) -> void:
 ## Sends a person away along places; at the end he leaves the stage (boys who run home, a witness who goes).
 func leave(id: StringName, route: Array[StringName], run: bool = false) -> void:
 	send(id, route, run)
-	var walk: WalkBehaviour = behaviour(id) as WalkBehaviour
+	var walk: WalkBehaviour = (_walks[id] if _walks.has(id) else behaviour(id)) as WalkBehaviour
 	if walk != null:
 		walk.is_leaving = true
 
@@ -402,6 +427,27 @@ func move_player(at_place: StringName) -> void:
 	var where: Transform3D = place(at_place)
 	_place_player(where)
 	bring_partners(where.origin)
+
+
+## Plain clothes for an undercover beat, or the uniform again (on = false). The mission's end brings the uniform back;
+## a checkpoint keeps the clothes.
+func plain_clothes(on: bool = true) -> void:
+	_in_plain_clothes = on
+	var look: HumanLook = world.player.look
+	if on:
+		look = look.duplicate() as HumanLook
+		look.outfit = HumanLook.Outfit.CIVILIAN
+		look.shirt_color = PLAIN_SHIRT
+		look.pants_color = PLAIN_PANTS
+		look.has_jacket = true
+		look.jacket_color = PLAIN_JACKET
+		look.hat = HumanLook.Hat.NONE
+	if world.player.model.look.get_signature() != look.get_signature():
+		world.player.model.build(look)
+
+
+func is_in_plain_clothes() -> bool:
+	return _in_plain_clothes
 
 
 ## Following partners stand near a point at once (after a climb, a cut or a load).
@@ -755,6 +801,7 @@ func _load_script(mission_id: StringName) -> void:
 	story.stage = self
 	story.world = world
 	story.player = world.player
+	_bind_conditions(mission_id)
 	_hold_landmarks(true)
 	_register_places()
 	entries.clear()
@@ -772,6 +819,15 @@ func _load_script(mission_id: StringName) -> void:
 		MissionManager.checkpoint["stage"] = capture_state()
 	if MissionManager.pending_resume.is_empty() and MissionManager.state == &"running":
 		story.on_start()
+
+
+## only_when() functions look at the vars of the script that plays now, not of the one the data came from.
+func _bind_conditions(mission_id: StringName) -> void:
+	if not data.steps.any(func(step: MissionStep) -> bool: return step.has_condition):
+		return
+	var own: MissionData = story.define(MissionBuilder.new(mission_id, story))
+	for i: int in data.steps.size():
+		data.steps[i].condition = own.steps[i].condition
 
 
 func _register_places() -> void:
@@ -950,6 +1006,8 @@ func _cleanup() -> void:
 	_input_locks.clear()
 	_talking_to = &""
 	chase.reset()
+	if _in_plain_clothes:
+		plain_clothes(false)
 	people.release_all()
 	tools.close()
 	hud.clear()
@@ -986,6 +1044,7 @@ func capture_state() -> Dictionary:
 	state["marked"] = marks
 	state["health"] = world.player.health.health
 	state["orders"] = people.capture_orders()
+	state["plain_clothes"] = _in_plain_clothes
 	return state
 
 
@@ -1017,6 +1076,7 @@ func _on_checkpoint_restoring(mission_id: StringName, state: Dictionary) -> void
 	_restored = true
 	if world.player.health.is_wounded:
 		world.player.revive()
+	plain_clothes(bool(state.get("plain_clothes", false)))
 	if state.is_empty():
 		story.vars.clear()
 		story.on_start()
@@ -1059,6 +1119,8 @@ func is_wanted(entry: CastEntry, index: int) -> bool:
 		return false
 	if bool(entry.params.get("forced", false)):
 		return true
+	if bool(entry.params.get("on_call", false)):
+		return false
 	if not entry.only_steps.is_empty():
 		return entry.only_steps.has(data.steps[index].id)
 	var first: int = data.find_step(entry.from_step) if entry.from_step != &"" else 0
@@ -1251,6 +1313,8 @@ func _spawn_suspect(entry: CastEntry, at: Transform3D) -> Node3D:
 	# "Down": brought down with a tackle, or out of breath / talked down onto his knees.
 	suspect.arrestable.state_changed.connect(_on_suspect_state.bind(entry.id))
 	suspect.escaped.connect(_on_suspect_escaped)
+	suspect.searched.connect(_on_suspect_searched)
+	suspect.arrestable.slips_tackles = bool(p.get("escape_at_end", false))
 	if bool(p.get("calm", false)):
 		suspect.arrestable.remove_from_group(ArrestableComponent.GROUP)
 	return suspect
@@ -1290,6 +1354,9 @@ func _connect_thing(entry: CastEntry, node: Node3D) -> void:
 
 
 func _despawn(id: StringName) -> void:
+	if _walks.has(id):
+		_walks[id].end()
+		_walks.erase(id)
 	if _behaviours.has(id):
 		_behaviours[id].end()
 		_meters.erase(_behaviours[id])
@@ -1410,6 +1477,8 @@ func get_objective_point() -> Variant:
 			best = node.global_position
 	if best == null and _world_points.has(target):
 		return _world_points[target].global_position
+	if best == null and step.step_type == &"collect" and carrier_of(target) != &"":
+		return actor(carrier_of(target)).global_position
 	return best
 
 
@@ -1481,7 +1550,9 @@ func _on_dog_found(target: Node3D) -> void:
 		report(&"found", suspect.suspect_id)
 
 
-func _on_suspect_state(state: int, _old_state: int, id: StringName) -> void:
+func _on_suspect_state(state: int, old_state: int, id: StringName) -> void:
+	if state != ArrestableComponent.State.FREE and old_state == ArrestableComponent.State.FREE:
+		report(&"alerted", id)
 	if state == ArrestableComponent.State.DOWN or state == ArrestableComponent.State.KNEELING:
 		report(&"tackled", id)
 
@@ -1491,6 +1562,24 @@ func _on_suspect_arrested(suspect: Suspect) -> void:
 	if how_resolved(id) == &"":
 		resolve(id, &"arrested")
 	_refresh_after_event()
+
+
+## What he carried is in the officer's hands (the suspect itself reports one event collected per thing).
+func _on_suspect_searched(_suspect: Suspect, items: Array) -> void:
+	for item: Variant in items:
+		var item_id: StringName = StringName(str(item))
+		resolve(item_id, &"collected")
+	if not items.is_empty():
+		hud.play_pickup()
+
+
+## The suspect who carries a thing (CastEntry.carries) that nobody took from him yet; &"" when none.
+func carrier_of(item_prefix: StringName) -> StringName:
+	for id: StringName in entries.keys():
+		for item: Variant in entries[id].params.get("items", []) as Array:
+			if str(item).begins_with(String(item_prefix)) and not resolved.has(StringName(str(item))) and _actors.has(id):
+				return id
+	return &""
 
 
 func _on_suspect_escaped(suspect: Suspect) -> void:
@@ -1573,6 +1662,11 @@ func _physics_process(delta: float) -> void:
 		if act == null or act.is_done or not is_instance_valid(act.actor):
 			continue
 		act.tick(delta)
+		if story == null:
+			return
+	for walker: StringName in _walks.keys():
+		if is_instance_valid(_walks[walker].actor) and not _walks[walker].is_done:
+			_walks[walker].tick(delta)
 		if story == null:
 			return
 	vehicles.tick(delta)

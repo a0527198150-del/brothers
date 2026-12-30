@@ -1757,3 +1757,23 @@ MISSION_1_1_HINT_TRACKS,חפש סימנים על הקרקע
 DLG_M11_BOARD_1,טוני ריבס. הנחש. זה כל מה שיש לנו עליו.
 DLG_M11_BOARD_2,אף אחד לא ראה אותו פעמיים באותו מקום.
 DLG_M11_BOARD_3,אז מתחילים מלמטה. מי שעובד בשבילו יוביל אותנו אליו.
+CHAR_TALL_COLLECTOR,הגובה הגבוה
+MISSION_1_2_HINT_RECORDING,ההקלטה מיום חמישי שעבר
+MISSION_1_2_HINT_CLOTHES,החלף לבגדים אזרחיים – בארון בחדר הצוות
+MISSION_1_2_PROMPT_CLOTHES,ללבוש בגדים אזרחיים
+MISSION_1_2_HINT_EARLY,מוקדם מדי – הכסף עוד לא עבר ידיים
+MISSION_1_2_HINT_LOST,שלום מאבד אותו מהמצלמה
+MISSION_1_2_HINT_SEARCH,חפש אצל אדי את הכסף המסומן
+MISSION_1_2_HINT_RAFI_WEAK,דבר עם רפי
+MISSION_1_2_SCORE_EARLY,עצרת לפני שהכסף עבר ידיים
+MISSION_1_2_OPT_WAITED,לחכות שהכסף המסומן יעבור ידיים
+DLG_M12_EDDIE_1,"יום חמישי היום, שאול. אתה יודע למה אני כאן."
+DLG_M12_EDDIE_2,הנה. זה כל מה שיש לי השבוע.
+DLG_M12_EDDIE_3,חבר טוב. נתראה בשבוע הבא.
+DLG_M12_EARLY_1,מוקדם מדי! הכסף עוד לא עבר ידיים.
+DLG_M12_GUIDE_1,"הוא שמאלה בסמטה האחורית, לכיוון השדרה!"
+DLG_M12_WEAK_1,אדי נשאר במעצר בגלל הציוד שלנו שמצאנו אצלו במחסן. אבל על דמי החסות אין לנו ראיה. התיק חלש.
+DLG_M12_WEAK_2,בפעם הבאה מחכים שהכסף יעבור ידיים.
+STAGE_CAMERA_LIVE,שידור חי
+STAGE_CAMERA_RECORDED,הקלטה
+STAGE_CAMERA_LAST_THURSDAY,הקלטה מיום חמישי שעבר

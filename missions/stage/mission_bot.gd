@@ -45,6 +45,10 @@ var scene_shot_s: float = 0.4
 var helped: int = 0
 ## What he answers in ask() steps: step id -> answer id (default the first), and in yes_no() steps: step id -> bool.
 var answers: Dictionary = {}
+## The way through the mission that is tried (MissionScript.variants()), &"" = the normal one.
+var variant: StringName = &""
+## So many failures are fine: he goes back to the checkpoint and tries again.
+var may_fail: int = 0
 var report: Dictionary = {}
 ## Prints what he does.
 var verbose: bool = false
@@ -132,6 +136,15 @@ func _run() -> void:
 		if MissionManager.is_completed(_mission_id) and not MissionManager.has_active_mission():
 			_finish(true, "")
 			return
+		if MissionManager.state == &"failed" and may_fail > 0:
+			may_fail -= 1
+			if verbose:
+				print("  bot: failed (%s), back to the checkpoint" % tr(MissionManager.get_last_fail_reason()))
+			await wait(1.0)
+			MissionManager.retry_from_checkpoint()
+			_step_index = -1
+			await frames(10)
+			continue
 		if MissionManager.state == &"failed":
 			_finish(false, "failed: %s" % tr(MissionManager.get_last_fail_reason()))
 			return
@@ -206,7 +219,11 @@ func do_step(step: MissionStep) -> void:
 		&"interact":
 			await use(first_open(step.target_id))
 		&"collect", &"boat_rescue":
-			await use(first_open(step.target_id))
+			var carrier: StringName = stage.carrier_of(step.target_id)
+			if stage.actor(first_open(step.target_id)) == null and carrier != &"":
+				await search(carrier)
+			else:
+				await use(first_open(step.target_id))
 		&"minigame":
 			await solve_minigame(step.params.get("at", &"") as StringName)
 		&"scene":
@@ -255,6 +272,17 @@ func wait(seconds: float) -> void:
 	while left > 0.0 and not step_over(index):
 		await get_tree().physics_frame
 		left -= get_physics_process_delta_time()
+
+
+## Waits until a function says yes. True when it did before the seconds were over.
+func until(check: Callable, seconds: float = 30.0) -> bool:
+	var left: float = seconds
+	while left > 0.0 and not _is_stopped:
+		if bool(check.call()):
+			return true
+		await get_tree().physics_frame
+		left -= get_physics_process_delta_time()
+	return bool(check.call())
 
 
 ## Waits until a mission event came (or seconds passed). True when it came.
@@ -495,6 +523,17 @@ func use(id: StringName) -> void:
 	await press_at(item.global_position)
 
 
+## Searches a cuffed suspect: hold E for two seconds beside him.
+func search(id: StringName) -> void:
+	var suspect: Suspect = stage.actor(id) as Suspect
+	if suspect == null or not suspect.handle.enabled:
+		await wait(0.5)
+		return
+	await walk_to(suspect.global_position, 1.3)
+	if is_instance_valid(suspect):
+		await press_at(suspect.global_position)
+
+
 func _interactable_of(id: StringName, node: Node3D) -> Interactable:
 	if node != null:
 		for child: String in ["Use", "Talk"]:
@@ -529,13 +568,13 @@ func arrest(id: StringName, only_tackle: bool = false) -> void:
 	var far_s: float = 0.0
 	var started_at: Vector3 = Vector3.INF
 	while not step_over(index) and _step_s < STEP_LIMIT_S:
+		await get_tree().physics_frame
 		var suspect: Suspect = stage.actor(id) as Suspect
 		if suspect == null or not suspect.is_at_large():
 			release_all()
 			return
 		if started_at == Vector3.INF:
 			started_at = suspect.global_position
-		await get_tree().physics_frame
 		var delta: float = get_physics_process_delta_time()
 		if suspect.mode == Suspect.Mode.DRIVING or suspect.mode == Suspect.Mode.IN_VEHICLE:
 			await _follow_car(suspect)
@@ -597,7 +636,8 @@ func arrest(id: StringName, only_tackle: bool = false) -> void:
 					Input.action_release(&"takedown_cuff")
 				else:
 					_step_towards(at, delta, true)
-					if far_s > CHASE_HELP_S:
+					var slips_away: bool = stage.get_entry(id) != null and bool(stage.get_entry(id).params.get("escape_at_end", false))
+					if far_s > CHASE_HELP_S and not slips_away:
 						# A long run through the town: he is put behind him again.
 						far_s = 0.0
 						_put(_behind(suspect, 2.4 if hold_tackle_m <= 0.0 else CHASE_BEHIND_M))

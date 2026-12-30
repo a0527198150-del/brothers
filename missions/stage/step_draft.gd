@@ -451,6 +451,7 @@ func unless(flag: StringName) -> StepDraft:
 
 func only_when(check: Callable) -> StepDraft:
 	step.condition = check
+	step.has_condition = true
 	return self
 
 

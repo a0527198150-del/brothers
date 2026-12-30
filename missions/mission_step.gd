@@ -85,6 +85,8 @@ extends Resource
 
 ## func() -> bool; false = the step is skipped. Set by mission scripts (not saved in a file).
 var condition: Callable = Callable()
+## A condition was given (it may belong to a script that is gone).
+var has_condition: bool = false
 
 
 ## True when the step has to run now (its flags and its condition).

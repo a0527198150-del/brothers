@@ -19,6 +19,9 @@ const MIN_SHOT_S: float = 0.35
 const TITLE_SIZE: int = 64
 const SUBTITLE_SIZE: int = 30
 const EASE: float = 0.5
+const CAMERA_SHADER: String = "res://shaders/stage_camera_view.gdshader"
+const CAMERA_LABEL_SIZE: int = 26
+const CAMERA_LABEL_MARGIN: float = 34.0
 
 var stage: MissionStage = null
 var camera: Camera3D = null
@@ -38,6 +41,9 @@ var _black: ColorRect = null
 var _title: Label = null
 var _subtitle: Label = null
 var _hint: Label = null
+## The look of a street camera over the picture, and its name.
+var _camera_look: ColorRect = null
+var _camera_label: Label = null
 ## HUD layers hidden while the scene plays.
 var _hidden: Array[CanvasLayer] = []
 
@@ -53,6 +59,14 @@ func setup(owner_stage: MissionStage) -> void:
 	_layer.layer = LAYER
 	_layer.visible = false
 	add_child(_layer)
+	_camera_look = ColorRect.new()
+	_camera_look.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_camera_look.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var look: ShaderMaterial = ShaderMaterial.new()
+	look.shader = load(CAMERA_SHADER) as Shader
+	_camera_look.material = look
+	_camera_look.visible = false
+	_layer.add_child(_camera_look)
 	for is_top: bool in [true, false]:
 		var bar: ColorRect = ColorRect.new()
 		bar.color = Color.BLACK
@@ -69,6 +83,10 @@ func setup(owner_stage: MissionStage) -> void:
 	_layer.add_child(_black)
 	_title = _make_label(TITLE_SIZE, &"title_black", Color(1.0, 0.93, 0.76), 0.60)
 	_subtitle = _make_label(SUBTITLE_SIZE, &"ui_bold", Color(0.9, 0.93, 1.0), 0.73)
+	_camera_label = _make_label(CAMERA_LABEL_SIZE, &"ui_bold", Color(0.93, 1.0, 0.95), BAR_SHARE + 0.02)
+	_camera_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_camera_label.offset_right = -CAMERA_LABEL_MARGIN
+	_camera_label.visible = false
 	_hint = _make_label(18, &"ui", Color(1.0, 1.0, 1.0, 0.55), 0.935)
 
 
@@ -174,6 +192,13 @@ func _start_shot(index: int) -> void:
 	var base: Vector3 = stage.place_position(shot.from_place)
 	_from = base + shot.from_offset
 	_to = base + shot.to_offset if shot.to_offset.is_finite() else _from
+	if shot.camera_id != &"" and CameraSystem.has_world_pose(shot.camera_id):
+		_from = CameraSystem.get_point_position(shot.camera_id)
+		_to = _from
+	_camera_look.visible = shot.camera_id != &""
+	_camera_label.visible = _camera_look.visible
+	if _camera_look.visible:
+		_camera_label.text = "%s\n%s" % [CameraSystem.get_screen_name(shot.camera_id), tr(shot.camera_note_key)]
 	_look_id = shot.look_place
 	camera.fov = shot.fov
 	_title.text = tr(shot.title_key) if not shot.title_key.is_empty() else ""

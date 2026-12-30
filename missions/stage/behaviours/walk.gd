@@ -2,10 +2,14 @@ class_name WalkBehaviour
 extends StageBehaviour
 ## CastEntry.walks(route, loop, pause_s, run): walks the places in order, waits at each, reports "walk_done" at the end.
 ## A route place "^name" is a climb / jump: he moves there in an arc (over a fence, up a ladder).
+## Works for people and for suspects who do not know yet that they are watched (a suspect stops walking by himself as
+## soon as he reacts to the police).
 ## Example: person(&"courier", &"door", &"driver").walks([&"corner", &"kiosk"], true, 4.0).
 
 const CLIMB_S: float = 0.9
 const CLIMB_ARC_M: float = 0.6
+const SUSPECT_SPEED: float = 1.45
+const SUSPECT_RUN_SPEED: float = 4.2
 
 ## At the end of the way he leaves the stage (MissionStage.leave).
 var is_leaving: bool = false
@@ -19,7 +23,12 @@ var _climb_from: Vector3 = Vector3.ZERO
 
 
 func begin() -> void:
-	set_route(entry.params.get("route", []) as Array)
+	if entry.kind == CastEntry.SUSPECT and entry.params.has("walk_route"):
+		set_route(entry.params["walk_route"] as Array)
+	else:
+		set_route(entry.params.get("route", []) as Array)
+	if actor is Suspect:
+		(actor as Suspect).idle_behaviour = _walk_suspect
 
 
 ## Starts a (new) route from its first place.
@@ -42,6 +51,8 @@ func tick(delta: float) -> void:
 	if _climb_s >= 0.0:
 		_tick_climb(delta)
 		return
+	if actor is Suspect:
+		return
 	var person: StagePerson = actor as StagePerson
 	if person == null:
 		is_done = true
@@ -57,6 +68,32 @@ func tick(delta: float) -> void:
 		_arrive()
 		return
 	person.walk_to(_points[_index], bool(entry.params.get("run", false)), float(entry.params.get("speed", 0.0)))
+
+
+## The calm walk of a suspect (his brain calls it while he is idle).
+func _walk_suspect(delta: float) -> void:
+	var suspect: Suspect = actor as Suspect
+	if is_done or _index >= _points.size() or _pause_s > 0.0:
+		suspect.set_desired_velocity(Vector3.ZERO)
+		return
+	var point: Vector3 = _points[_index]
+	if distance_to(point) <= 0.6:
+		suspect.steering.clear()
+		_arrive()
+		return
+	var way: AISteering = suspect.steering
+	if way.waypoints.is_empty() or way.waypoints[-1].distance_to(point) > 0.3:
+		way.set_goal(suspect, point)
+	var speed: float = float(entry.params.get("speed", SUSPECT_RUN_SPEED if bool(entry.params.get("run", false)) else SUSPECT_SPEED))
+	var velocity: Vector3 = way.desired_velocity(suspect, speed, delta, [suspect.get_rid()])
+	suspect.set_desired_velocity(velocity)
+	if velocity.length() > 0.05:
+		suspect.face(velocity)
+
+
+func end() -> void:
+	if is_instance_valid(actor) and actor is Suspect:
+		(actor as Suspect).idle_behaviour = Callable()
 
 
 func _tick_climb(delta: float) -> void:

@@ -82,6 +82,12 @@ func autoplay(_bot: MissionBot, _step_id: StringName) -> bool:
 	return false
 
 
+## Other ways through the mission that the play tests also take ("early", "seen"): run_play plays each one as
+## "<id>@<name>", and autoplay() looks at bot.variant to do it that way.
+func variants() -> Array[StringName]:
+	return []
+
+
 # --- Places ----------------------------------------------------------------------------------------------------------------
 
 ## A place at a world location: one id, or a list (the first one that exists is used, so name a landmark spot first and

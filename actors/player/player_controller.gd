@@ -683,7 +683,7 @@ func _update_lunge(delta: float) -> void:
 	if target == null or not is_instance_valid(target) or not target.can_be_tackled():
 		_set_mode(Mode.NORMAL)
 		return
-	var success: bool = rng.randf() < arrest_tuning.get_tackle_chance(_tackle_distance)
+	var success: bool = not target.slips_tackles and rng.randf() < arrest_tuning.get_tackle_chance(_tackle_distance)
 	target.apply_tackle(success)
 	tackle_attempted.emit(target.body, success)
 	if success:

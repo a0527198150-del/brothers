@@ -52,6 +52,9 @@ var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 var _down_left_s: float = 0.0
 var _quick_cuff: bool = false
+## The story needs him to get away today: a tackle never brings him down (MissionStage, CastEntry.gets_away()).
+var slips_tackles: bool = false
+
 var _approach_checked: bool = false
 var _cuff_timer: HoldTimer = HoldTimer.new()
 

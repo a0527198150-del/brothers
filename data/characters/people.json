@@ -80,6 +80,7 @@
 		"suspect": {"name_key": "RADIO_NAME_SUSPECT", "kind": "suspect", "pitch": 1.0, "base": "suspect", "look": {}},
 		"thief": {"name_key": "RADIO_NAME_THIEF", "kind": "suspect", "pitch": 1.0, "base": "suspect", "look": {}},
 		"guard": {"name_key": "CHAR_GUARD", "kind": "suspect", "pitch": 1.0, "base": "suspect", "look": {"shirt": "#262a22", "jacket": "#424d2a"}},
+		"tall_collector": {"name_key": "CHAR_TALL_COLLECTOR", "kind": "suspect", "pitch": 0.95, "look": {"height": 1.96, "build": 0.35, "skin": 1, "hair": "buzz", "hair_color": "#291c12", "beard": "stubble", "shirt": "#23261f", "pants": "#22252a", "jacket": "#2f6a3a", "hat": "none"}},
 		"snake_man": {"name_key": "CHAR_SNAKE_MAN", "kind": "suspect", "pitch": 1.0, "base": "suspect", "look": {"shirt": "#1e211b", "jacket": "#4d5a2f", "pants": "#1f211d"}},
 		"baron_man": {"name_key": "CHAR_BARON_MAN", "kind": "suspect", "pitch": 1.0, "base": "suspect", "look": {"shirt": "#6f7378", "pants": "#6f7378", "hat": "ball_cap", "hat_color": "#a3322c", "jacket": ""}},
 		"captain_man": {"name_key": "CHAR_CAPTAIN_MAN", "kind": "suspect", "pitch": 1.0, "base": "suspect", "look": {"shirt": "#1c2f49", "pants": "#1a2431", "jacket": "#1c2f49", "hat": "knit_cap", "hat_color": "#26456b"}},

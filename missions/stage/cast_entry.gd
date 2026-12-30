@@ -82,6 +82,12 @@ func during(steps: Array[StringName]) -> CastEntry:
 	return self
 
 
+## Comes only when the script calls stage.spawn(id) (a van that turns up, something handed over).
+func on_call() -> CastEntry:
+	params["on_call"] = true
+	return self
+
+
 ## Only when a mission var or a GameState flag is true, or a world location exists ("loc_bank_vault"); "not:x" turns
 ## it round.
 func only_if(var_or_flag: String) -> CastEntry:

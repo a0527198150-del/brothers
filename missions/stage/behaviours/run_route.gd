@@ -18,7 +18,19 @@ var _climb_from: Vector3 = Vector3.ZERO
 
 
 func begin() -> void:
-	for item: Variant in entry.params.get("route", []) as Array:
+	set_route(entry.params.get("route", []) as Array)
+	if bool(entry.params.get("start_running", false)):
+		start_running()
+
+
+## Another way out, from its first place.
+func set_route(route: Array) -> void:
+	_places.clear()
+	_points.clear()
+	_is_climb.clear()
+	_index = 0
+	_climb_s = -1.0
+	for item: Variant in route:
 		var place: String = str(item)
 		_is_climb.append(place.begins_with("^"))
 		_places.append(StringName(place.trim_prefix("^")))
@@ -26,8 +38,6 @@ func begin() -> void:
 	var suspect: Suspect = actor as Suspect
 	if suspect != null and not _points.is_empty():
 		suspect.flee_point_provider = _next_point
-	if bool(entry.params.get("start_running", false)):
-		start_running()
 
 
 ## He runs now (also when nobody shouted).
