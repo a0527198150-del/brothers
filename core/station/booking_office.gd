@@ -71,7 +71,7 @@ func set_seed(value: int) -> void:
 ## "items" (ids of the items he carries), "district", "clean", "armed", "name_key" (a named man), "interrogation"
 ## (id of data/cases/interrogations.json), "important". Returns the record id.
 func add_arrest(info: Dictionary = {}) -> int:
-	var seed_value: int = StationData.i(info.get("look_seed", _rng.randi() % 100000))
+	var seed_value: int = StationData.i(info.get("look_seed", _rng.randi_range(1, 999999)))
 	var charges: Array[String] = StationData.texts(StationData.list(info.get("charges", [])))
 	if charges.is_empty():
 		charges = StationData.texts(StationData.list(StationData.dict(_data["call_charges"]).get(str(info.get("call", "street_crime")), ["theft"])))

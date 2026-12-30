@@ -254,20 +254,20 @@ SPY_TASKS = [
 ]
 # Morning report lines: (id, spies that can bring it, weather, kind, text)
 SPY_REPORTS = [
-    ("van", ["noam", "shmulik", "eli"], "any", "car", "{spy}: ראיתי טנדר לבן עם צבע טרי ליד {place}. הלוחית {plate}."),
-    ("corner", ["noam", "eli"], "any", "hotspot", "{spy}: הגדולים מתאספים שוב ב{hotspot}. בערך בשש בערב."),
-    ("rumour", ["eli"], "any", "rumour", "אלי: שמעתי במגרש שהלילה יקרה משהו ב{district}. הם אומרים את זה בקול, אז אולי הם סתם משוויצים."),
+    ("van", ["noam", "shmulik", "eli"], "any", "car", "{spy}: ראיתי טנדר לבן עם צבע טרי. איפה: {place}. הלוחית {plate}."),
+    ("corner", ["noam", "eli"], "any", "hotspot", "{spy}: הגדולים שוב מתאספים, בערך בשש בערב. המקום: {hotspot}."),
+    ("rumour", ["eli"], "any", "rumour", "אלי: שמעתי במגרש שהלילה יקרה משהו. איפה: {district}. הם אומרים את זה בקול, אז אולי הם סתם משוויצים."),
     ("photo", ["shmulik"], "clear", "photo", "שמוליק: צילמתי שלוש פעמים. אחת יצאה מטושטשת, אבל הלוחית {plate} ברורה."),
     ("photo_rain", ["shmulik"], "rain", "none", "שמוליק: בגשם העדשה מתמלאת טיפות. אני מנסה שוב מחר."),
     ("shortcut", ["noam"], "any", "none", "נועם: תיקנו את הגדר מאחורי בניין ב'. הקיצור ההוא סגור. סימנתי לך אחר."),
-    ("market", ["barak"], "any", "hotspot", "ברק: ניסים אומר שגובים כסף ב{hotspot}. והוא ביקש שתיקח לחמניה."),
+    ("market", ["barak"], "any", "hotspot", "ברק: ניסים אומר שגובים שם כסף: {hotspot}. והוא ביקש שתיקח לחמניה."),
     ("roof_rain", ["barak"], "rain", "none", "ברק: גבריאל לא נתן לי לעלות לשביל הגגות. רטוב שם. ישבתי במאפייה והקשבתי."),
     ("train", ["yoni"], "any", "train", "יוני: רכבת המשא היום ב-{time}. לא שש דקות אחרי. בדיוק ב-{time}."),
     ("wagon", ["yoni"], "any", "evidence", "יוני: קרון אחד לא היה ברשימה. רשמתי את המספר שלו."),
-    ("boats", ["dudi"], "clear", "boats", "דודי: בשקיעה יצאו שתי סירות בלי אורות, לכיוון {hotspot}. שני מנועים. זה לא דייגים."),
-    ("fog", ["dudi"], "fog", "boats", "דודי: לא רואים כלום בערפל, אבל שמעתי מנוע כבד מהכיוון של {hotspot}."),
+    ("boats", ["dudi"], "clear", "boats", "דודי: בשקיעה יצאו שתי סירות בלי אורות. לאן: {hotspot}. שני מנועים. זה לא דייגים."),
+    ("fog", ["dudi"], "fog", "boats", "דודי: לא רואים כלום בערפל, אבל שמעתי מנוע כבד. מאיפה: {hotspot}."),
     ("files", ["itamar"], "any", "evidence", "איתמר: פתחתי את הקובץ שנתתם לי. זה לא קוד קשה, זה קוד עצלן. יש שם שמות."),
-    ("villa", ["tzvika"], "any", "hotspot", "צביקה: בווילה עם הגדר הירוקה יש משאית שלא הייתה אתמול. זה ליד {hotspot}."),
+    ("villa", ["tzvika"], "any", "hotspot", "צביקה: בווילה עם הגדר הירוקה יש משאית שלא הייתה אתמול. המקום: {hotspot}."),
     ("quiet", ["noam", "eli", "shmulik", "barak", "yoni", "dudi", "itamar", "tzvika"], "any", "none", "{spy}: היום היה שקט. גם זה דיווח, נכון?"),
 ]
 HOTSPOTS = [
@@ -424,7 +424,7 @@ JIMMY_OFFER_MEDIUM_NOTE = לוחית של רכב מבוקש, ומקום שבו �
 JIMMY_OFFER_BIG = מידע לתיק
 JIMMY_OFFER_BIG_NOTE = ראיה לתיק של ראש המשפחה בשכונה
 JIMMY_TIP_SPOT = תסתכל על {spot}. אבל לא שמעת את זה ממני.
-JIMMY_TIP_CAR = {vehicle}, לוחית {plate}. עומד ליד {spot} כל ערב.
+JIMMY_TIP_CAR = {vehicle}, לוחית {plate}. עומד שם כל ערב: {spot}.
 JIMMY_TIP_CASE = כתבתי לך שמות על המפית. תשרוף אותה אחרי שתקרא. טוב, אל תשרוף. תביא לדייוויס.
 JIMMY_LIE_CAUGHT = ג'ימי שיקר. מישהו איים עליו. הכסף חזר, והוא חייב לך טובה.
 """)

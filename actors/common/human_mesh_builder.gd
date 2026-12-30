@@ -698,7 +698,9 @@ func _build_arms(top: Color, sleeves_long: bool, skin: Color, patches: bool) -> 
 		else:
 			var sleeve_end: Vector3 = shoulder.lerp(elbow, 0.5)
 			_limb(deltoid, elbow, wrist, r_sh, r_el, r_wr, skin, upper, upper + 1)
-			_band(deltoid + Vector3(0.0, r_sh * 0.55, 0.0), sleeve_end, r_sh * 1.1, r_sh * 1.06, top, upper, 1.0)
+			# The sleeve is closed over the shoulder, so no gap shows between it and the shirt.
+			_ellipsoid(deltoid, Vector3(r_sh * 1.1, r_sh * 1.12, r_sh * 1.1), top, upper, false, 12, 8)
+			_band(deltoid, sleeve_end, r_sh * 1.1, r_sh * 1.06, top, upper, 1.0)
 			_band(sleeve_end + Vector3(0.0, 0.012, 0.0) * _s, sleeve_end, r_sh * 1.08, r_sh * 1.08, top.darkened(0.1),
 					upper, 1.0)
 		_build_hand(wrist, sx, skin, upper + 2)
@@ -856,7 +858,7 @@ func _build_dress_details(police: bool, jacket: bool) -> void:
 		var lens: Color = Color(0.02, 0.02, 0.025) if _look.sunglasses else Color(0.75, 0.82, 0.88)
 		for sx: float in [-1.0, 1.0]:
 			_box(_hp(sx * 0.031, 1.668, -0.101), Vector3(0.044, 0.03, 0.004) * k, _look.glasses_color, Bone.HEAD)
-			_box(_hp(sx * 0.031, 1.668, -0.1035), Vector3(0.037, 0.023, 0.003) * k, lens, Bone.HEAD, _look.sunglasses)
+			_box(_hp(sx * 0.031, 1.668, -0.1035), Vector3(0.037, 0.023, 0.003) * k, lens, Bone.HEAD)
 			_box(_hp(sx * 0.073, 1.672, -0.05), Vector3(0.004, 0.006, 0.1) * k, _look.glasses_color, Bone.HEAD)
 		_box(_hp(0.0, 1.672, -0.103), Vector3(0.02, 0.005, 0.004) * k, _look.glasses_color, Bone.HEAD)
 	for side: int in 2:
