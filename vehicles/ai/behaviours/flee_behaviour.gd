@@ -90,8 +90,7 @@ func plan(driver: RoadDriver, delta: float) -> void:
 		return
 	var near: Node3D = nearest_pursuer(car.global_position)
 	var police_m: float = near.global_position.distance_to(car.global_position) if near != null else INF
-	_feel(driver, delta, police_m)
-	if done:
+	if _feel(driver, delta, police_m):
 		return
 	driver.stop_distance = INF
 	driver.hurry = not calm
@@ -125,7 +124,8 @@ func nearest_pursuer(from: Vector3) -> Node3D:
 	return best
 
 
-func _feel(driver: RoadDriver, delta: float, police_m: float) -> void:
+## His nerves and hopes for this moment. True = it is over for him: he only brakes now.
+func _feel(driver: RoadDriver, delta: float, police_m: float) -> bool:
 	var car: DrivableVehicle = driver.vehicle
 	if calm:
 		stress = maxf(stress - delta * 0.02, 0.0)
@@ -154,6 +154,8 @@ func _feel(driver: RoadDriver, delta: float, police_m: float) -> void:
 		driver.speed_cap = 0.0
 		if absf(car.get_speed_mps()) < 2.0:
 			finish(RESULT_GAVE_UP)
+		return true
+	return done
 
 
 func _on_rims(car: DrivableVehicle) -> bool:

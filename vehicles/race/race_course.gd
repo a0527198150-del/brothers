@@ -20,6 +20,10 @@ const LINE_STEP_M: float = 6.0
 const GATE_COLOR: Color = Color(1.0, 0.45, 0.05)
 const NEXT_COLOR: Color = Color(0.25, 0.95, 0.4)
 const POST_H: float = 3.4
+## Lower edge of the truss: a bus passes under it.
+const BEAM_H: float = 5.0
+## The first lane beside the middle line.
+const LANE_OFFSET_M: float = 1.75
 
 
 ## One racer's state.
@@ -55,6 +59,7 @@ var _line_length: float = 0.0
 var _gate_at: PackedFloat32Array = PackedFloat32Array()
 var _finished_count: int = 0
 var _gates: Array[MeshInstance3D] = []
+var _on_streets: bool = false
 var _lamp: StandardMaterial3D = null
 var _lamp_next: StandardMaterial3D = null
 var _over: bool = false
@@ -68,6 +73,9 @@ func setup(points: PackedVector3Array, lap_count: int = 1, is_closed: bool = fal
 	closed = is_closed
 	line = PackedVector3Array()
 	var network: RoadNetwork = RoadNetwork.get_active() if over_streets else null
+	_on_streets = network != null
+	if _on_streets:
+		gate_half_width = network.half_road + 0.35
 	var count: int = points.size() + (1 if closed else 0)
 	var heading: Vector3 = (points[1] - points[0]).normalized()
 	for i: int in count - 1:
@@ -348,11 +356,23 @@ func _build_gates() -> void:
 		gate.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		gate.visibility_range_end = 260.0
 		var dir: Vector3 = _line_direction(_gate_at[c])
-		gate.transform = Transform3D(Basis.looking_at(dir, Vector3.UP, true), checkpoints[c])
+		gate.transform = Transform3D(Basis.looking_at(dir, Vector3.UP, true), _road_middle(checkpoints[c], dir))
 		add_child(gate)
 		gate.set_surface_override_material(1, _lamp)
 		_gates.append(gate)
 	_color_gates()
+
+
+## Over a street the gate spans the whole road, whatever lane the checkpoint lies on.
+func _road_middle(point: Vector3, dir: Vector3) -> Vector3:
+	var network: RoadNetwork = RoadNetwork.get_active()
+	if network == null or not _on_streets:
+		return point
+	var spot: RoadNetwork.Spot = network.nearest_lane(point, dir, true)
+	if spot == null or spot.distance > network.half_road or absf(spot.direction.dot(dir)) < 0.9:
+		return point
+	var middle: Vector3 = spot.position - spot.direction.cross(Vector3.UP) * minf(network.half_road * 0.25, LANE_OFFSET_M)
+	return Vector3(middle.x, point.y, middle.z)
 
 
 func _line_direction(at: float) -> Vector3:
@@ -377,11 +397,23 @@ func _gate_mesh() -> ArrayMesh:
 		var x: float = gate_half_width * side
 		_box(steel, Vector3(x, 0.14, 0.0), Vector3(0.7, 0.28, 0.7))
 		for leg: float in [0.14, -0.14]:
-			_box(steel, Vector3(x + leg, POST_H * 0.5, 0.0), Vector3(0.05, POST_H, 0.05))
-		for k: int in 6:
+			_box(steel, Vector3(x + leg, BEAM_H * 0.5, 0.0), Vector3(0.05, BEAM_H, 0.05))
+		for k: int in 9:
 			_box(steel, Vector3(x, 0.45 + 0.52 * float(k), 0.0), Vector3(0.3, 0.035, 0.035))
 		_box(lamps, Vector3(x, POST_H * 0.55, 0.04), Vector3(0.07, POST_H * 0.75, 0.05))
-		_box(lamps, Vector3(x, POST_H + 0.12, 0.0), Vector3(0.24, 0.2, 0.24))
+	# The truss over the road: two rails with cross bars, a light strip and a row of lamps.
+	var top: float = BEAM_H
+	var full: float = gate_half_width * 2.0 + 0.3
+	for y: float in [0.0, 0.42]:
+		for z: float in [0.16, -0.16]:
+			_box(steel, Vector3(0.0, top + y, z), Vector3(full, 0.05, 0.05))
+	var bars: int = roundi(full / 0.9)
+	for i: int in bars + 1:
+		var bx: float = lerpf(-gate_half_width, gate_half_width, float(i) / float(bars))
+		_box(steel, Vector3(bx, top + 0.21, 0.0), Vector3(0.035, 0.42, 0.32))
+	_box(lamps, Vector3(0.0, top - 0.06, 0.0), Vector3(full - 0.6, 0.09, 0.14))
+	for i: int in 9:
+		_box(lamps, Vector3(lerpf(-gate_half_width * 0.8, gate_half_width * 0.8, float(i) / 8.0), top + 0.21, -0.2), Vector3(0.34, 0.26, 0.05))
 	var mesh: ArrayMesh = steel.commit()
 	lamps.commit(mesh)
 	var metal: StandardMaterial3D = StandardMaterial3D.new()
