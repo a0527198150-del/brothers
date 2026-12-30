@@ -58,6 +58,10 @@ const FAR_LOD_M: float = 170.0
 const NEAR_LOD_M: float = 140.0
 const WATER_DENSITY_AIR: float = 0.61
 const ENV_POLL_S: float = 0.3
+const TONE_NAME_KEYS: Array[String] = [
+	"CAR_SIREN_LIGHTS", "CAR_SIREN_WAIL", "CAR_SIREN_YELP", "CAR_SIREN_HILO", "CAR_SIREN_RUMBLER"]
+## Blue reads darker than red to the eye.
+const BAR_BLUE_BOOST: float = 1.6
 const BAR_EMISSION: float = 6.0
 const HELM_CAMERA_UP: float = 1.62
 const HOLD_BRAKE: float = 0.35
@@ -302,7 +306,7 @@ func get_siren_tone() -> int:
 
 
 func get_siren_tone_key() -> String:
-	return PoliceCar.TONE_NAME_KEYS[clampi(siren_tone, 0, PoliceCar.TONE_NAME_KEYS.size() - 1)]
+	return TONE_NAME_KEYS[clampi(siren_tone, 0, TONE_NAME_KEYS.size() - 1)]
 
 
 func set_siren_tone(tone: int) -> void:
@@ -859,8 +863,8 @@ func _update_lamps(delta: float) -> void:
 		levels = SirenLightPattern.levels(SirenLightPattern.pattern_for_tone(siren_tone), _light_time, reduced_flashing)
 	_lamps[&"bar_red_a"].emission_energy_multiplier = levels.x * BAR_EMISSION
 	_lamps[&"bar_red_b"].emission_energy_multiplier = levels.y * BAR_EMISSION
-	_lamps[&"bar_blue_a"].emission_energy_multiplier = levels.z * BAR_EMISSION * PoliceCar.BAR_BLUE_BOOST
-	_lamps[&"bar_blue_b"].emission_energy_multiplier = levels.w * BAR_EMISSION * PoliceCar.BAR_BLUE_BOOST
+	_lamps[&"bar_blue_a"].emission_energy_multiplier = levels.z * BAR_EMISSION * BAR_BLUE_BOOST
+	_lamps[&"bar_blue_b"].emission_energy_multiplier = levels.w * BAR_EMISSION * BAR_BLUE_BOOST
 	if deck_lamp != null:
 		deck_lamp.visible = siren_on
 		var red: float = maxf(levels.x, levels.y)

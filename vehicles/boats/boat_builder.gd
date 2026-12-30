@@ -637,7 +637,7 @@ static func _badge(parent: Node3D, spec: BoatSpec, side: float, z: float, y: flo
 	mi.name = "Badge"
 	mi.mesh = quad
 	var mat: StandardMaterial3D = StandardMaterial3D.new()
-	mat.albedo_texture = PoliceCarBuilder.get_badge_texture()
+	mat.albedo_texture = PoliceBadge.get_texture()
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 	mat.roughness = 0.4
 	mi.material_override = mat

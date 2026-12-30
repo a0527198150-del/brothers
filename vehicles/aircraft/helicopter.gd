@@ -182,7 +182,7 @@ func _police_parts() -> void:
 		quad.size = Vector2.ONE * 0.5
 		badge.mesh = quad
 		var mat: StandardMaterial3D = StandardMaterial3D.new()
-		mat.albedo_texture = PoliceCarBuilder.get_badge_texture()
+		mat.albedo_texture = PoliceBadge.get_texture()
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 		badge.material_override = mat
 		badge.position = Vector3(side * (s.y * 0.95 + 0.03), 1.06, 1.05)
@@ -317,7 +317,11 @@ func set_siren(on: bool) -> void:
 	strobes_on = on
 
 
-func play_door_sound() -> void:
+func siren_like_strobes() -> bool:
+	return strobes_on
+
+
+func play_door_sound(_opening: bool = true) -> void:
 	pass
 
 

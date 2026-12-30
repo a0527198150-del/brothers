@@ -1,0 +1,263 @@
+extends TestCase
+## SpecialVehiclesLink in a small stand-in world: getting in and out, E at the helm (ring, mooring, boarding, tow), the
+## drone out of the hand, the helicopter by radio, own vehicles, falling into the water, saved state.
+
+class StubStreamer:
+	extends Node
+	var target: Node3D = null
+
+
+class StubPrompts:
+	extends Node
+	var action: StringName = &""
+	var key: String = ""
+	var said: Array[String] = []
+
+	func show_prompt(new_action: StringName, new_key: String) -> void:
+		action = new_action
+		key = new_key
+
+	func show_subtitle(new_key: String, _seconds: float = 3.0) -> void:
+		said.append(new_key)
+
+
+class StubWorld:
+	extends Node3D
+	var player: PlayerController = null
+	var world_root: Node3D = null
+	var hud_root: Node = null
+	var streamer: StubStreamer = null
+	var prompts: StubPrompts = null
+	var life: Node = null
+	var car: Node3D = null
+	var station: Node3D = null
+	var driving: bool = false
+	var gameplay_input_enabled: bool = true
+
+
+var world: StubWorld = null
+var link: SpecialVehiclesLink = null
+const BASIN: Vector3 = Vector3(-300.0, 0.0, 700.0)
+
+
+func before_each() -> void:
+	SpecialWeather.force_state(SpecialWeather.CLEAR)
+	EconomySystem.reset_state()
+	RankSystem.reset_state()
+	GameState.flags.erase(SpecialVehiclesLink.FLAG)
+	world = StubWorld.new()
+	world.world_root = Node3D.new()
+	world.hud_root = Node.new()
+	world.streamer = StubStreamer.new()
+	world.prompts = StubPrompts.new()
+	for n: Node in [world.world_root, world.hud_root, world.streamer, world.prompts]:
+		world.add_child(n)
+	var p: PlayerController = (load("res://actors/player/player.tscn") as PackedScene).instantiate() as PlayerController
+	p.capture_mouse = false
+	p.make_camera_current = false
+	p.input_enabled = true
+	world.player = p
+	world.add_child(p)
+	add_child(world)
+	p.global_position = BASIN + Vector3(0.0, 1.0, 0.0)
+	p.set_physics_process(false)
+	link = SpecialVehiclesLink.new()
+	world.add_child(link)
+	link.bind_world(world)
+
+
+func after_each() -> void:
+	SpecialWeather.force_state(&"")
+	for a: StringName in [&"throttle", &"exit_vehicle", &"air_up", &"air_exit"]:
+		Input.action_release(a)
+	if is_instance_valid(world):
+		world.queue_free()
+	EconomySystem.reset_state()
+	RankSystem.reset_state()
+
+
+func _wait(seconds: float) -> void:
+	for i: int in int(seconds * float(Engine.physics_ticks_per_second)):
+		await get_tree().physics_frame
+
+
+func test_takes_the_helm_and_leaves_it() -> void:
+	var b: Boat = link.spawn_boat(BoatCatalog.POLICE, BASIN, 0.0, &"b1")
+	assert_true(b.get_node(^"Enter") is Interactable)
+	assert_true(link.enter(b), "gets in")
+	assert_eq(world.streamer.target, b)
+	Input.action_press(&"throttle")
+	await _wait(4.0)
+	Input.action_release(&"throttle")
+	assert_true(b.get_speed_kmh() > 20.0, "drives with W: %.0f" % b.get_speed_kmh())
+	assert_true(world.player.global_position.distance_to(b.to_global(b.spec.helm)) < 0.2, "he stands at the wheel")
+	assert_true(link.hud.visible, "speed and compass are shown")
+	b.linear_velocity = Vector3.ZERO
+	await _wait(0.8)
+	assert_eq(link.perform(BoatActions.find(b)), BoatActions.DECK, "E in the open: onto the deck")
+	assert_true(link.vehicle == null and world.streamer.target == world.player)
+	world.player.set_physics_process(true)
+	await _wait(1.0)
+	assert_true(b.ride.is_riding(world.player), "he walks on deck")
+	assert_eq((b.get_node(^"Enter") as Interactable).prompt_key, "BOAT_PROMPT_HELM")
+	await _wait(0.1)
+	assert_true(link.enter(b), "and takes the wheel again")
+
+
+func test_moors_and_steps_ashore() -> void:
+	var m: Mooring = link.get_mooring(&"mooring_harbor_1")
+	assert_not_null(m)
+	var b: Boat = link.spawn_boat(BoatCatalog.POLICE, m.global_position + Vector3(-2.9, 0.0, 0.0), 0.0, &"b2")
+	link.enter(b)
+	await _wait(0.7)
+	assert_eq(world.prompts.key, "BOAT_PROMPT_MOOR")
+	assert_eq(link.perform(BoatActions.find(b)), BoatActions.MOOR)
+	await _wait(0.2)
+	assert_eq(link.perform(BoatActions.find(b)), BoatActions.ASHORE)
+	assert_true(world.player.global_position.distance_to(m.get_shore_point()) < 0.6, "on the quay")
+
+
+func test_jumps_to_the_boat_alongside() -> void:
+	var a: Boat = link.spawn_boat(BoatCatalog.POLICE, BASIN, 0.0, &"b3")
+	var other: Boat = link.spawn_boat(BoatCatalog.SMUGGLER, BASIN + Vector3(3.6, 0.0, 0.0), 0.0, &"runner", false)
+	link.enter(a)
+	await _wait(0.7)
+	var action: Dictionary = BoatActions.find(a)
+	assert_eq(action["id"], BoatActions.BOARD, "%s" % str(action))
+	link.perform(action)
+	await _wait(1.2)
+	assert_true(link.vehicle == null)
+	assert_true(other.to_local(world.player.global_position).length() < other.spec.length_m * 0.5, "on the other deck: %s" % other.to_local(world.player.global_position))
+	assert_true(other.ride.is_riding(world.player))
+
+
+func test_rescues_a_man_from_the_water() -> void:
+	var b: Boat = link.spawn_boat(BoatCatalog.POLICE, BASIN, 0.0, &"b4")
+	var log: Array[StringName] = []
+	var s: Swimmer = link.spawn_swimmer(BASIN + Vector3(8.0, 0.0, 1.0), &"sailor_1")
+	s.rescued.connect(func(_s: Swimmer, _b: Boat) -> void: log.append(&"rescued"))
+	link.enter(b)
+	await _wait(0.7)
+	assert_eq(world.prompts.key, "BOAT_PROMPT_RING")
+	assert_eq(link.perform(BoatActions.find(b)), BoatActions.RING)
+	for i: int in 60 * 16:
+		await get_tree().physics_frame
+		if not log.is_empty():
+			break
+	assert_eq(log, [&"rescued"] as Array[StringName], "pulled on board")
+
+
+func test_drone_out_of_the_hand() -> void:
+	assert_false(link.launch_drone(), "he has none yet")
+	world.player.global_position = Vector3(1500.0, 0.0, 2000.0)
+	var ground: StaticBody3D = StaticBody3D.new()
+	ground.collision_layer = Constants.PHYSICS_LAYER_WORLD
+	BoatHull.add_box(ground, Vector3(1500.0, -0.5, 2000.0), Vector3(400.0, 1.0, 400.0))
+	world.add_child(ground)
+	assert_true(link.launch_drone(true), "a borrowed one (mission 5.4)")
+	assert_false(world.player.input_enabled, "he looks at the tablet")
+	Input.action_press(&"air_up")
+	await _wait(2.0)
+	Input.action_release(&"air_up")
+	var d: Drone = link.drone
+	assert_true(d.global_position.y > 6.0)
+	assert_true(link.hud.visible and link.hud.panel.drone == d)
+	Input.action_press(&"air_exit")
+	await _wait(0.1)
+	Input.action_release(&"air_exit")
+	assert_eq(d.mode, Drone.Mode.RETURN, "E calls it back")
+	for i: int in 60 * 15:
+		await get_tree().physics_frame
+		if link.drone == null:
+			break
+	assert_true(link.drone == null and world.player.input_enabled, "back in his hand")
+	assert_true(link.drone_battery < 0.99, "the battery is not full")
+	await _wait(6.0)
+	assert_true(link.drone_battery > 0.99, "it charges")
+
+
+func test_storm_keeps_everything_down() -> void:
+	SpecialWeather.force_state(SpecialWeather.STORM)
+	assert_false(link.launch_drone(true))
+	assert_false(link.call_helicopter(Vector3(1500.0, 0.0, 1800.0), null, true, 0.0))
+	assert_eq(world.prompts.said, ["AIR_SAY_STORM", "AIR_SAY_STORM"] as Array[String])
+
+
+func test_helicopter_by_radio_blocks_the_foxs() -> void:
+	var roof: Vector3 = Vector3(1500.0, 0.0, 600.0)
+	var ground: StaticBody3D = StaticBody3D.new()
+	ground.collision_layer = Constants.PHYSICS_LAYER_WORLD
+	BoatHull.add_box(ground, roof + Vector3(0.0, -0.5, 0.0), Vector3(900.0, 1.0, 900.0))
+	world.add_child(ground)
+	var fox: Helicopter = link.spawn_helicopter(Helicopter.KIND_PRIVATE, roof, 0.0, &"fox_helicopter")
+	assert_true(fox.get_node_or_null(^"Enter") == null, "nobody steals it")
+	var pilot: HelicopterPilot = HelicopterPilot.attach(fox)
+	var gave_up: Array[bool] = []
+	pilot.gave_up.connect(func() -> void: gave_up.append(true))
+	pilot.start_and_take_off(40.0)
+	assert_true(link.call_helicopter(roof, fox, true, 1.0))
+	for i: int in 60 * 60:
+		await get_tree().physics_frame
+		if not gave_up.is_empty():
+			break
+	assert_eq(gave_up.size(), 1, "the Fox's pilot gives up")
+	assert_true(link.called_heli != null and link.called_heli.siren_like_strobes(), "blue and red strobes")
+	link.send_helicopter_home()
+	assert_true(link.called_heli == null)
+
+
+func test_own_boat_and_helicopter_and_state() -> void:
+	assert_true(link.get_vehicle_by_id(SpecialVehiclesLink.OWN_BOAT) == null)
+	EconomySystem.owned_items[&"police_boat"] = 1
+	EconomySystem.owned_items[&"helicopter"] = 1
+	link.update_owned()
+	var b: Boat = link.get_vehicle_by_id(SpecialVehiclesLink.OWN_BOAT) as Boat
+	var h: Helicopter = link.get_vehicle_by_id(SpecialVehiclesLink.OWN_HELI) as Helicopter
+	assert_not_null(b)
+	assert_not_null(h)
+	assert_true(b.mooring != null, "tied up at the marina")
+	b.unmoor()
+	b.place(Transform3D(Basis(Vector3.UP, 1.0), BASIN + Vector3(40.0, 0.0, 0.0)))
+	h.global_position = Vector3(1500.0, 3.0, 1700.0)
+	link.drone_battery = 0.5
+	var state: Dictionary = link.capture_state()
+	assert_true(JSON.stringify(state).length() > 50, "fits into JSON")
+	var back: Dictionary = JSON.parse_string(JSON.stringify(state)) as Dictionary
+	b.place(Transform3D(Basis.IDENTITY, link.get_mooring(&"mooring_police").global_position + Vector3(-3.0, 0.0, 0.0)))
+	b.moor(link.get_mooring(&"mooring_police"))
+	h.global_position = Vector3.ZERO
+	link.drone_battery = 1.0
+	link.apply_state(back)
+	assert_true(b.global_position.distance_to(BASIN + Vector3(40.0, b.global_position.y, 0.0)) < 1.0, "the boat is where it was left: %s" % b.global_position)
+	assert_true(h.global_position.distance_to(Vector3(1500.0, 3.0, 1700.0)) < 0.5)
+	assert_near(link.drone_battery, 0.5, 0.001)
+
+
+func test_falls_into_the_water_and_is_back() -> void:
+	link._dry_at = Vector3(160.0, 0.1, 1000.0)
+	world.player.set_physics_process(false)
+	world.player.global_position = BASIN + Vector3(0.0, -3.4, 0.0)
+	await _wait(1.2)
+	assert_true(world.player.global_position.distance_to(Vector3(160.0, 0.2, 1000.0)) < 0.5, "back on the quay")
+	assert_eq(world.prompts.said, ["BOAT_SAY_WET"] as Array[String])
+
+
+func test_input_rows_are_known() -> void:
+	for row: Dictionary in SpecialInput.get_rows():
+		assert_true(InputMap.has_action(row["action"]), "%s is in the input map" % row["action"])
+	for key: String in BoatActions.PROMPTS.values():
+		assert_true(tr(key) != key, "%s has a text" % key)
+
+
+func test_sounds_exist_and_are_not_silent() -> void:
+	var dir: DirAccess = DirAccess.open("res://audio/special")
+	assert_not_null(dir)
+	var count: int = 0
+	for file: String in dir.get_files():
+		if not file.ends_with(".wav.import"):
+			continue
+		count += 1
+		var wav: AudioStreamWAV = load("res://audio/special/" + file.trim_suffix(".import")) as AudioStreamWAV
+		assert_not_null(wav, file)
+		assert_true(wav.get_length() > 0.1 and wav.data.size() > 1000, "%s has sound" % file)
+	assert_true(count >= 24)

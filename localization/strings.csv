@@ -1592,3 +1592,35 @@ SHIP_NORTH_STAR,כוכב הצפון
 SHIP_SOUTH_WIND,רוח דרומית
 SHIP_IRON_GULL,שחף הברזל
 SHIP_LONG_ROAD,הדרך הארוכה
+BOAT_SAY_CLOSER,רחוק מדי. צריך להתקרב.
+BOAT_SAY_SLOWER,מהר מדי. צריך ליישר קצב.
+BOAT_SAY_WET,"נרטבתי, אבל הכול בסדר."
+BOAT_SAY_LIMIT,"מוקד לסירה, אתם רחוקים מדי מהחוף. חזרו לאזור הנמל."
+BOAT_HUD_ENGINE_DEAD,המנוע כבה
+BOAT_HUD_SIREN,סירנה
+BOAT_HUD_TOW,בגרירה
+AIR_PROMPT_ENTER,לעלות למסוק
+AIR_PROMPT_EXIT,לצאת מהמסוק
+AIR_PROMPT_LAND,לנחות כאן
+AIR_PROMPT_RECALL,להחזיר את הרחפן
+AIR_PROMPT_TAKE_DRONE,להרים את הרחפן
+AIR_SAY_STORM,סערה. אי אפשר לטוס עכשיו.
+AIR_SAY_FOG,ערפל כבד מעל הנמל. לא ממריאים.
+AIR_SAY_BLOCKED,מישהו חוסם את ההמראה.
+AIR_SAY_CHARGING,הסוללה של הרחפן עוד נטענת.
+AIR_SAY_BATTERY,הסוללה כמעט נגמרה.
+AIR_HUD_KMH,קמ״ש
+AIR_HUD_HEIGHT,גובה
+AIR_HUD_DISTANCE,מרחק
+AIR_HUD_SIGNAL,קליטה
+AIR_HUD_WIND,רוח
+AIR_HUD_LIGHT,זרקור
+AIR_HUD_CAMERA,מצלמה
+AIR_HUD_LANDING,נוחת
+AIR_HUD_RETURN,חוזר אליך
+AIR_HUD_THERMAL,מצלמת חום
+AIR_HUD_METERS,%d מ׳
+AIR_HUD_N,צ
+AIR_HUD_E,מז
+AIR_HUD_S,ד
+AIR_HUD_W,מע
