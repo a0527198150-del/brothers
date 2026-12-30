@@ -68,6 +68,8 @@ var _scale: float = 1.0
 
 
 func _ready() -> void:
+	# The drone's thermal picture finds everybody by this group.
+	add_to_group(&"human_models")
 	if skeleton == null:
 		build()
 
