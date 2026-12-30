@@ -14,7 +14,7 @@ const FAKE_LAMPS: int = 12
 ## Size of the road shader's `fake_lamps` array: the real-light lamps (reflection streak only, w = 0)
 ## followed by the fake ones (pool + streak, w = 1).
 const STREAK_SLOTS: int = 18
-const FAKE_LAMP_KEYS: Array[StringName] = [&"asphalt", &"sidewalk", &"curb", &"ground", &"paint_white", &"paint_yellow"]
+const FAKE_LAMP_KEYS: Array[StringName] = [&"asphalt", &"sidewalk", &"curb", &"ground", &"paint_white", &"paint_yellow", &"ground_mix"]
 
 ## Size of the soft halo billboard around every lamp head (meters).
 const HALO_SIZE_M: float = 2.4

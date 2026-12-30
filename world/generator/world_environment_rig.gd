@@ -61,7 +61,7 @@ const RAIN_AMOUNT: int = 2200
 const RAIN_BOX_HEIGHT: float = 14.0
 const CLOUD_NOISE_SIZE: int = 256
 ## Road material keys that get the sky colour for their wet sheen.
-const ROAD_MATERIAL_KEYS: Array[StringName] = [&"asphalt", &"sidewalk", &"curb", &"ground", &"paint_white", &"paint_yellow"]
+const ROAD_MATERIAL_KEYS: Array[StringName] = [&"asphalt", &"sidewalk", &"curb", &"ground", &"paint_white", &"paint_yellow", &"ground_mix"]
 
 # HIGH (Forward+ only).
 const HIGH_SHADOW_DISTANCE_M: float = 140.0

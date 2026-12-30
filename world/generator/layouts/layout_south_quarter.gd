@@ -1,8 +1,11 @@
-class_name DistrictLayoutSouth
+class_name LayoutSouthQuarter
 extends RefCounted
 ## Builds the South Quarter layout (partA, section of the South Quarter): streets 1-12 east-west (Street 1 on the
 ## river bank, Street 12 near the ring road), the avenues Oaks / Cypress / Liberty / Cedars north-south,
-## landmark lots, the 6 camera points and the mission locations. Pure data, deterministic for a seed.
+## landmark lots, the 6 camera points and the mission locations. Pure data, deterministic for a seed. The even
+## streets go on into the neighbours at the CityPlan coordinates; the odd ones end at the border streets of the
+## Old Market (x 988) and the industrial district (x 2012). Liberty Avenue is the wide one (3 lanes each way and
+## a planted median); north of Street 1 the Liberty Bridge takes over.
 ## The quarter covers chunks (2..3, 3..4) = x 1000..2000, z 1500..2500.
 
 const SEED: int = 4242
@@ -25,7 +28,7 @@ const EDGE_MARGIN: float = 2.0
 const AVENUES: Array[Dictionary] = [
 	{"id": &"ave_oaks", "name_key": "DISTRICT_AVE_OAKS", "x": 1060.0, "half": 7.0},
 	{"id": &"ave_cypress", "name_key": "DISTRICT_AVE_CYPRESS", "x": 1300.0, "half": 7.0},
-	{"id": &"ave_liberty", "name_key": "DISTRICT_AVE_LIBERTY", "x": 1560.0, "half": 7.0},
+	{"id": &"ave_liberty", "name_key": "DISTRICT_AVE_LIBERTY", "x": CityPlan.LIBERTY_X, "half": CityFrame.LIBERTY_HALF},
 	{"id": &"ave_cedars", "name_key": "DISTRICT_AVE_CEDARS", "x": 1820.0, "half": 7.0},
 ]
 
@@ -37,22 +40,21 @@ static func street_z(n: int) -> float:
 
 ## The whole South Quarter layout for [param seed].
 static func build(seed: int = SEED) -> DistrictLayout:
-	var lay: DistrictLayout = DistrictLayout.new()
-	lay.district_id = &"south_quarter"
-	lay.seed = seed
-	lay.chunk_size = CHUNK_SIZE
-	lay.chunks = [Vector2i(2, 3), Vector2i(3, 3), Vector2i(2, 4), Vector2i(3, 4)]
-	lay.bounds = Rect2(X_MIN, Z_MIN, X_MAX - X_MIN, Z_MAX - Z_MIN)
+	var lay: DistrictLayout = LayoutKit.start(CityPlan.SOUTH_QUARTER, seed, &"south_brick")
 	lay.sidewalk_width = SIDEWALK
 	for n: int in range(1, STREET_COUNT + 1):
-		lay.streets.append({"id": StringName("street_%d" % n), "name_key": "DISTRICT_STREET_%d" % n,
-				"axis": DistrictLayout.AXIS_X, "coord": street_z(n), "from": X_MIN, "to": X_MAX,
-				"half_road": STREET_HALF_ROAD})
+		LayoutKit.street_x(lay, "street_%d" % n, "DISTRICT_STREET_%d" % n, street_z(n), X_MIN, X_MAX, STREET_HALF_ROAD,
+				{"surface": "asphalt_old"})
 	for a: Dictionary in AVENUES:
-		lay.streets.append({"id": a["id"], "name_key": a["name_key"], "axis": DistrictLayout.AXIS_Z,
-				"coord": a["x"], "from": Z_MIN, "to": Z_MAX, "half_road": a["half"]})
+		var liberty: bool = a["id"] == &"ave_liberty"
+		# Liberty Avenue runs on to the ring road; the others end at Street 12.
+		LayoutKit.street_z(lay, String(a["id"]), str(a["name_key"]), float(a["x"]), STREET_1_Z, Z_MAX if liberty else street_z(STREET_COUNT),
+				float(a["half"]), {"kind": "avenue", "lanes": 3, "median": CityFrame.LIBERTY_MEDIAN, "speed_kmh": 50.0, "surface": "asphalt",
+				"furniture": {"lamp_step": 28.0}} if liberty else {"surface": "asphalt_old"})
 	_add_landmarks(lay)
 	_add_generic_lots(lay, seed)
+	_add_edges(lay)
+	_add_life(lay)
 	_add_cameras(lay)
 	_add_locations(lay)
 	lay.elevated = [
@@ -103,7 +105,7 @@ static func _add_landmarks(lay: DistrictLayout) -> void:
 	lay.lots.append(_lot("lot_lookout_st9", &"lookout", 1440.0, s9 - edge - 26.0, 1462.0, s9 - edge, 0.0, 5, 5))
 	# Abandoned garage on Street 11 under the elevated line (mission 1.1).
 	lay.lots.append(_lot("lot_garage_st11", &"garage", 1313.0, s11 + edge + 2.0, 1337.0, s11 + edge + 22.0, PI, 1, 1))
-	# South entrance of the river tunnel, Street 2, 200 m east of Liberty.
+	# South entrance of the river tunnel, Street 2, 200 m east of Liberty (built by the city frame).
 	lay.lots.append(_lot("lot_tunnel", &"tunnel", 1745.0, s1 + edge + 2.0, 1775.0, s2 - edge, 0.0, 0, 0))
 
 
@@ -147,6 +149,35 @@ static func _fill_row(lay: DistrictLayout, rng: RandomNumberGenerator, block: in
 			lay.lots.append(d)
 		x += w
 		k += 1
+
+
+## The strips outside the grid: a riverside green north of Street 1, houses south of Street 12.
+static func _add_edges(lay: DistrictLayout) -> void:
+	var z1: float = street_z(1) - STREET_HALF_ROAD - SIDEWALK
+	var x: float = X_MIN + 4.0
+	var k: int = 0
+	while x < X_MAX - 20.0:
+		var r: Rect2 = Rect2(x, 1511.5, 58.0, z1 - 1513.0)
+		if not LayoutKit.is_taken(lay, r):
+			LayoutKit.lot(lay, "river_green_%d" % k, &"park", r, 0.0, {"density": 0.7})
+		x += 60.0
+		k += 1
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = lay.seed + 12
+	var front: float = street_z(STREET_COUNT) + STREET_HALF_ROAD + SIDEWALK
+	LayoutKit.row(lay, rng, "b_south", X_MIN + EDGE_MARGIN, X_MAX - EDGE_MARGIN, front, ROW_DEPTH, PI, LOT_MIN_W, LOT_MAX_W,
+			{"floors_min": 3, "floors_max": 5})
+
+
+## Hot spots of partA, the boys' zones and the posts of the gang's lookouts.
+static func _add_life(lay: DistrictLayout) -> void:
+	LayoutKit.hot_spot(lay, "hot_south_gang_corner", "CITY_HOT_SOUTH_GANG_CORNER", Vector3(1832.0, 0.15, street_z(8) + 9.0))
+	LayoutKit.hot_spot(lay, "hot_south_rail_bridge", "CITY_HOT_SOUTH_RAIL_BRIDGE", Vector3(1309.0, 0.15, street_z(7) - 14.0))
+	lay.kid_zones = [
+		{"id": &"kids_court", "kind": &"court", "rect": lay.get_lot(&"lot_court")["rect"]},
+		{"id": &"kids_club", "kind": &"club", "rect": (lay.get_lot(&"lot_club")["rect"] as Rect2).grow(6.0)},
+	]
+	lay.lookout_posts = [Vector3(1487.0, 0.15, 2210.5), Vector3(1336.0, 0.15, 1964.0)]
 
 
 static func _overlaps_any(lay: DistrictLayout, r: Rect2) -> bool:
