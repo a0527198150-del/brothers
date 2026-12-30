@@ -11,6 +11,7 @@ var wall: MonitorWall = null
 
 func before_each() -> void:
 	super()
+	StationOps.reset_state()
 	CameraSystem.reset_state()
 	CameraSystem.processing_enabled = false
 	CameraSystem.people.clear()

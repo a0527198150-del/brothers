@@ -46,25 +46,27 @@ func test_a_real_chunk_at_every_level() -> void:
 	assert_true(hood.states.size() >= 1, "the loaded chunks have their look")
 	var state: NeighbourhoodState = null
 	for candidate: NeighbourhoodState in hood.states.values():
-		if state == null or candidate.items.size() > state.items.size():
+		if candidate.district == 0 and (state == null or candidate.items.size() > state.items.size()):
 			state = candidate
-	assert_true(state.count_on(NeighbourhoodState.TAG) > 20, "paint on the walls: %d" % state.count_on(NeighbourhoodState.TAG))
-	assert_true(state.count_on(NeighbourhoodState.LAMP) > state.count_all(NeighbourhoodState.LAMP) / 3, "many dead lamps")
+	# The walls, lamps and shops of a cooked chunk are the city's own (DistrictLook, by the same crime level): no second
+	# coat of paint and no second shutter on them.
+	assert_true(state.has_own_look(), "a cooked chunk")
+	assert_true(((state.chunk.get(&"data") as Resource).get(&"graffiti") as PackedFloat32Array).size() > 0, "paint of the city's own")
+	for own: StringName in [NeighbourhoodState.TAG, NeighbourhoodState.SHUTTER, NeighbourhoodState.LAMP]:
+		assert_eq(state.count_all(own), 0, "%s only once" % own)
+	assert_true(DistrictLook.broken_lamp_share(0) > 0.3, "many dead lamps")
 	assert_eq(state.count_on(&"flower_box"), 0, "no flowers in a street of fear")
-	var lamps_lit: int = (state.chunk.get(&"lamp_transforms") as Array).size()
-	assert_eq(lamps_lit + state.count_on(NeighbourhoodState.LAMP), state.count_all(NeighbourhoodState.LAMP), "a dead lamp gives no light")
-	var tags: Array[int] = [state.count_on(NeighbourhoodState.TAG)]
-	var shutters: Array[int] = [state.count_on(NeighbourhoodState.SHUTTER)]
+	var trash: Array[int] = [state.count_on(&"trash_bags")]
+	assert_true(trash[0] > 5, "trash in a street of fear: %d" % trash[0])
+	var broken: Array[float] = [DistrictLook.broken_lamp_share(0)]
 	for crime: float in [60.0, 40.0, 12.0, 0.0]:
 		_set_crime(crime)
 		state.refresh(func(_at: Vector3) -> bool: return true, 100000)
-		tags.append(state.count_on(NeighbourhoodState.TAG))
-		shutters.append(state.count_on(NeighbourhoodState.SHUTTER))
-	for index: int in range(1, tags.size()):
-		assert_true(tags[index] < tags[index - 1], "tags go: %s" % str(tags))
-		assert_true(shutters[index] < shutters[index - 1], "shutters go up: %s" % str(shutters))
-	assert_eq(tags[-1], 0, "clean walls")
-	assert_eq(state.count_on(NeighbourhoodState.LAMP), 0, "every lamp burns")
+		trash.append(state.count_on(&"trash_bags"))
+		broken.append(DistrictLook.broken_lamp_share(0))
+	for index: int in range(1, trash.size()):
+		assert_true(trash[index] <= trash[index - 1], "trash goes: %s" % str(trash))
+		assert_true(broken[index] < broken[index - 1] or broken[index] == 0.0, "lamps come back: %s" % str(broken))
 	assert_true(state.count_on(&"flower_box") > 0 and state.count_on(&"bench") > 0, "flowers and benches")
 	assert_true(state.count_on(&"mural") > 0, "a mural in a clean district")
 	assert_eq(state.count_on(&"trash_bags"), 0, "no trash")
@@ -94,7 +96,7 @@ func test_nothing_changes_before_the_players_eyes() -> void:
 	for state: NeighbourhoodState in hood.states.values():
 		state.refresh(hood.can_change, 100000)
 		for item: NeighbourhoodState.Item in state.items:
-			if state.is_wanted(item, 0.0) != item.on:
+			if state.is_wanted(item, CrimeSystem.get_crime(state.district)) != item.on:
 				assert_false(hood.can_change(state.global_transform * item.at.origin), "what is left stands before his eyes")
 				return
 
@@ -120,6 +122,9 @@ func test_a_drive_round_the_quarter_and_back() -> void:
 	for _n: int in 20:
 		hood._sync_chunks()
 	var coord: Vector2i = hood.states.keys()[0]
+	var before: int = 0
+	for item: NeighbourhoodState.Item in hood.states[coord].items:
+		before += 1 if item.on else 0
 	var streamer: ChunkStreamer = world.streamer
 	streamer._unload(coord)
 	await frames(3)
@@ -130,7 +135,10 @@ func test_a_drive_round_the_quarter_and_back() -> void:
 	for _n: int in 20:
 		hood._sync_chunks()
 	assert_true(hood.states.has(coord) and hood.states[coord].items.size() > 0, "the street has its look again")
-	assert_true(hood.states[coord].count_on(NeighbourhoodState.TAG) > 0, "with the same paint")
+	var on: int = 0
+	for item: NeighbourhoodState.Item in hood.states[coord].items:
+		on += 1 if item.on else 0
+	assert_eq(on, before, "with the same things")
 
 
 func test_paint_on_a_shutter_never_hangs_in_the_air() -> void:
