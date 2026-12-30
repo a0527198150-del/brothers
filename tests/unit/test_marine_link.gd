@@ -329,6 +329,53 @@ func test_ship_and_bridge() -> void:
 	assert_false(bridge.hold_open, "behind the ship it may come down")
 
 
+## Three rounds into the engine stop the smugglers' boat; one into the hull doesn't.
+func test_shots_stop_a_boat() -> void:
+	var b: Boat = link.spawn_boat(BoatCatalog.SMUGGLER, BASIN, 0.0, &"fast")
+	b.set_engine(true)
+	await _wait(0.1)
+	var engine: Vector3 = b.get_engine_point()
+	var bow: Vector3 = b.to_global(Vector3(0.0, 0.4, b.spec.length_m * 0.4))
+	link.city.on_shot(null, true, bow + Vector3(20.0, 2.0, 0.0), bow, true)
+	assert_near(b.engine_health, b.spec.engine_health, 0.01, "a hole in the hull")
+	for i: int in 12:
+		if b.engine_dead:
+			break
+		link.city.on_shot(null, true, engine + Vector3(-20.0, 2.0, 0.0), engine, i != 0)
+		if i == 0:
+			assert_near(b.engine_health, b.spec.engine_health, 0.01, "rubber doesn't")
+	assert_true(b.engine_dead, "stopped")
+
+
+## The mission stage's calls: build, route, flee, stop.
+func test_stage_drives_a_cast_boat() -> void:
+	var events: Array[String] = []
+	var report: Callable = func(event: StringName, subject: StringName) -> void: events.append("%s:%s" % [event, subject])
+	assert_true(SpecialStage.has_model(BoatCatalog.SMUGGLER) and SpecialStage.has_model(&"dark_plane"))
+	assert_true(SpecialStage.build(&"sedan", &"x", Transform3D.IDENTITY) == null, "cars aren't ours")
+	var node: Node3D = SpecialStage.build(BoatCatalog.SMUGGLER, &"cast_boat", Transform3D(Basis(Vector3.UP, PI), BASIN), {"crew": 1})
+	world.world_root.add_child(node)
+	var b: Boat = node as Boat
+	await _wait(0.3)
+	assert_true(link.get_vehicle_by_id(&"cast_boat") == b)
+	assert_true(b.global_basis.z.dot(Vector3(0.0, 0.0, 1.0)) > 0.95, "bow where the place looks: %s" % b.global_basis.z)
+	var ahead: Array[Vector3] = [BASIN + Vector3(0.0, 0.0, 14.0), BASIN + Vector3(0.0, 0.0, 30.0)]
+	SpecialStage.drive_route(b, ahead, 30.0, false, report)
+	for i: int in 60 * 12:
+		await get_tree().physics_frame
+		if not events.is_empty():
+			break
+	assert_eq(events, ["drive_done:cast_boat"] as Array[String])
+	var far: Array[Vector3] = [BASIN + Vector3(0.0, 0.0, 260.0)]
+	SpecialStage.flee(b, world.player, far, report)
+	await _wait(2.0)
+	assert_true(b.get_speed_kmh() > 10.0, "runs")
+	b.damage_engine(1000.0)
+	await _wait(0.4)
+	assert_true(events.has("car_broke_down:cast_boat"), "stopped: %s" % [events])
+	assert_true(SpecialStage.get_give_up_point(b).distance_to(b.global_position) < b.spec.length_m * 0.5)
+
+
 func test_falls_into_the_water_and_is_back() -> void:
 	link._dry_at = Vector3(160.0, 0.1, 1000.0)
 	world.player.set_physics_process(false)

@@ -197,10 +197,15 @@ func spawn_boat(kind: StringName, at: Vector3, yaw: float = 0.0, id: StringName 
 	b.place(Transform3D(Basis(Vector3.UP, yaw), at))
 	if enterable:
 		make_enterable(b)
+	watch_boat(b)
+	return b
+
+
+## Its events go to the missions (also for boats that somebody else put into the world).
+func watch_boat(b: Boat) -> void:
 	b.passenger_overboard.connect(_on_overboard.bind(b))
 	b.engine_stopped.connect(_on_engine_stopped.bind(b))
 	b.docked.connect(_on_docked)
-	return b
 
 
 func _on_overboard(_passenger: Node3D, _culprit: Boat, b: Boat) -> void:
@@ -263,6 +268,10 @@ func get_vehicle_by_id(id: StringName) -> Node3D:
 	for child: Node in root.get_children():
 		if (child is Boat and (child as Boat).boat_id == id) or child.get_meta(&"vehicle_id", &"") == id:
 			return child as Node3D
+	for group: StringName in [Boat.GROUP, &"special_vehicles"]:
+		for node: Node in get_tree().get_nodes_in_group(group):
+			if world.is_ancestor_of(node) and node is Node3D and get_id(node as Node3D) == id:
+				return node as Node3D
 	return null
 
 

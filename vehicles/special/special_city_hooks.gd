@@ -5,13 +5,18 @@ extends Node
 ##  - WaterSurface: the waves that are drawn are the waves that carry the boats (same clock);
 ##  - CityFrame.freight_track(): the trains run on the track as it is really laid;
 ##  - CityRoads gates: a closed level crossing stops the traffic;
+##  - CombatBus: rounds that hit a boat's engine stop it;
 ##  - HarborBridge: rises for the cargo ship and stays up until it has passed;
 ##  - GameWorld's "man in the water": not for somebody on a deck, at a helm or in the metro under the river.
 
 const ROADS_PATH: String = "res://world/roads/city_roads.gd"
 const FRAME_PATH: String = "res://world/generator/frame/city_frame.gd"
 const RUNTIME_PATH: String = "res://world/city_frame_runtime.gd"
+const COMBAT_PATH: String = "res://core/combat/combat_bus.gd"
 const NEVER_M: float = 1000.0
+## What a round does to a boat's engine (100 = a small outboard): by the police, by the others.
+const SHOT_DAMAGE: float = 34.0
+const SHOT_DAMAGE_THEIRS: float = 6.0
 ## Below this height (camera) the streets are hidden, and what is hidden (properties of GameWorld).
 const HIDE_STREETS_Y: float = -8.4
 const STREET_PARTS: Array[StringName] = [&"streamer", &"life", &"frame"]
@@ -36,6 +41,9 @@ func bind_world(game_world: Node) -> void:
 	world = game_world
 	_roads = _script(ROADS_PATH, &"set_gate_closed")
 	_runtime = _script(RUNTIME_PATH, &"sea_push")
+	var combat: GDScript = _script(COMBAT_PATH, &"get_bus")
+	if combat != null:
+		(combat.call(&"get_bus") as Object).connect(&"shot_fired", on_shot)
 	_settings = world.get(&"settings") as Resource
 	if _settings != null and &"water_depth_m" in _settings:
 		_depth_m = float(_settings.get(&"water_depth_m"))
@@ -135,6 +143,27 @@ func guard_player(on: bool) -> void:
 		return
 	_guarded = on
 	_settings.set(&"water_depth_m", NEVER_M if on else _depth_m)
+
+
+# ------------------------------------------------------------------------------------------------- shots
+## Bullets that end in a boat, or pass through its engine, count there: a few into the engine stop the boat.
+func on_shot(shooter: Node3D, _in_danger: bool, from: Vector3, to: Vector3, lethal: bool) -> void:
+	if not lethal:
+		return
+	var under: RideFrame = RideFrame.frame_of(shooter) if shooter != null else null
+	for node: Node in get_tree().get_nodes_in_group(Boat.GROUP):
+		var b: Boat = node as Boat
+		if b == null or (under != null and under.body == b):
+			continue
+		var near: Vector3 = Geometry3D.get_closest_point_to_segment(b.global_position, from, to)
+		if near.distance_to(b.global_position) > b.spec.length_m * 0.5 + 2.0:
+			continue
+		var engine: AABB = AABB(b.spec.engine_position - b.spec.engine_size * 0.5, b.spec.engine_size).grow(0.2)
+		var amount: float = SHOT_DAMAGE if shooter == null or not shooter.is_in_group(&"suspects") else SHOT_DAMAGE_THEIRS
+		if engine.intersects_segment(b.to_local(from), b.to_local(to + (to - from).normalized() * 0.3)):
+			b.take_hit(amount, shooter, b.get_engine_point())
+		elif near.distance_to(to) < b.spec.length_m * 0.5:
+			b.take_hit(amount, shooter, to)
 
 
 # ------------------------------------------------------------------------------------------------- under the ground
