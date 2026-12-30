@@ -37,7 +37,7 @@ const LAMP_NEUTRAL: Color = Color(1.0, 0.94, 0.82)
 const LAMP_COLD: Color = Color(0.88, 0.95, 1.0)
 ## Which class makes which piece of put().
 const CATALOGS: Array[GDScript] = [preload("res://world/landmarks/kit/kit_furniture.gd"),
-		preload("res://world/landmarks/kit/kit_industrial.gd")]
+		preload("res://world/landmarks/kit/kit_industrial.gd"), preload("res://world/landmarks/kit/kit_outdoor.gd")]
 
 var root: Node3D
 var materials: InteriorMaterials = InteriorMaterials.new()
@@ -126,7 +126,8 @@ func begin_storey(index: int, y: float, height: float, slab_t: float = DEFAULT_S
 ## A room: [param rect] is x / z in the local frame; rooms that touch share a wall, an edge that touches nothing is
 ## an outside wall (its outer face on the edge). Options: floor, wall, ceiling (material keys; &"" = none), lamp
 ## (Color), level (light level 0..1.2), day (share of daylight), height (own clear height), zone (id of another
-## room to share its light zone).
+## room to share its light zone), partition (id of the hall: this room is a cabin inside it, its walls end above its
+## own ceiling and the hall's outer walls and ceiling go on over it), top (material on a cabin's roof).
 func room(id: StringName, rect: Rect2, opts: Dictionary = {}) -> void:
 	var r: Dictionary = opts.duplicate()
 	r["id"] = id
@@ -137,6 +138,23 @@ func room(id: StringName, rect: Rect2, opts: Dictionary = {}) -> void:
 	r["zone"] = lights.add_zone(zone_id, opts.get("lamp", LAMP_NEUTRAL), float(opts.get("level", 0.7)), float(opts.get("day", 0.15)), storey, rect.abs())
 	_rooms.append(r)
 	_all_rooms[id] = r
+
+
+## The room is not a rectangle: gives it these pieces instead of its rect (an L-shaped hall round a cabin). They keep
+## its id, light zone and look; there is no wall between them.
+func replace_room(id: StringName, pieces: Array) -> void:
+	var first: Dictionary = {}
+	for k: int in _rooms.size():
+		if _rooms[k]["id"] == id:
+			first = _rooms[k]
+			_rooms.remove_at(k)
+			break
+	if first.is_empty():
+		return
+	for piece: Variant in pieces:
+		var r: Dictionary = first.duplicate()
+		r["rect"] = (piece as Rect2).abs()
+		_rooms.append(r)
 
 
 ## A hole in a wall of this storey at [param at] (x, z on the wall line), [param width] wide. Kinds: door (with a
@@ -676,9 +694,10 @@ func ladder(foot: Vector3, yaw: float, height: float, opts: Dictionary = {}) -> 
 	return node
 
 
-## Fire escape on the front (z = [param z]) from x0 to x1: steel platforms at the [param levels] (absolute floor
-## heights) joined by flights one can walk, and at the bottom a ladder (E). Leave 1.5 m of free sidewalk. The last
-## level may be the roof edge: pass its height; there the parapet gets a gap (roof option "gaps").
+## Fire escape on the front (z = [param z]) from x0 to x1 (at least 6.5 m): steel platforms at the [param levels]
+## (absolute floor heights) joined by flights one can walk (up toward x0, back along the wall to x1), and at the
+## bottom a ladder (E) at the x1 end. Needs 2 m of free sidewalk. The last level may be the roof edge: give the
+## roof a parapet gap from x0 to x0 + 1.05 (roof option "gaps": [&"front", x0, x0 + 1.05]).
 func fire_escape(x0: float, x1: float, z: float, levels: Array[float], opts: Dictionary = {}) -> LandmarkLadder:
 	var g: Group = group
 	group = Group.DETAIL
@@ -689,43 +708,59 @@ func fire_escape(x0: float, x1: float, z: float, levels: Array[float], opts: Dic
 	var cx: float = (x0 + x1) * 0.5
 	var len_x: float = x1 - x0
 	var lane: float = depth * 0.5
+	var end_w: float = 1.05
 	for k: int in levels.size():
 		var y: float = levels[k]
-		# Inner strip along the wall (walk), outer strip: the flights (cut where the flight from below comes up).
+		var last: bool = k + 1 == levels.size()
 		box(&"in_grating", Vector3(cx, y - 0.03, z + lane * 0.5), Vector3(len_x, 0.05, lane), WHITE, true, false)
-		var goes_right: bool = k % 2 == 1
-		var end_w: float = 1.05
 		for side: float in [-1.0, 1.0]:
-			# End pieces of the outer strip.
+			# The outer strip exists only at the ends: x0 = where the flight from below arrives, x1 = where the next starts.
+			if (side < 0.0 and k == 0) or (side > 0.0 and last):
+				continue
 			var ex: float = x0 + end_w * 0.5 if side < 0.0 else x1 - end_w * 0.5
 			box(&"in_grating", Vector3(ex, y - 0.03, z + lane * 1.5), Vector3(end_w, 0.05, lane), WHITE, true, false)
 			_rail_line(Vector3(x0 if side < 0.0 else x1, y, z + 0.05), Vector3(x0 if side < 0.0 else x1, y, z + depth), color)
-			_rail_line(Vector3(ex - end_w * 0.5, y, z + depth), Vector3(ex + end_w * 0.5, y, z + depth), color)
+			if not (k == 0 and side > 0.0):
+				_rail_line(Vector3(ex - end_w * 0.5, y, z + depth), Vector3(ex + end_w * 0.5, y, z + depth), color)
 			for bz: float in [z + 0.1, z + depth - 0.05]:
 				box(&"in_metal", Vector3(ex, y - 0.09, bz), Vector3(end_w, 0.08, 0.06), color)
 			rod(&"in_metal", Vector3(ex, y - 0.06, z + depth - 0.1), Vector3(ex, y - 1.0, z + 0.02), 0.025, color, 5)
+		if k == 0:
+			_rail_line(Vector3(x0, y, z + 0.05), Vector3(x0, y, z + lane), color)
+		if last:
+			_rail_line(Vector3(x1, y, z + 0.05), Vector3(x1, y, z + lane), color)
 		box(&"in_metal", Vector3(cx, y - 0.09, z + lane), Vector3(len_x, 0.1, 0.06), color)
-		if k + 1 < levels.size():
-			var rise: float = levels[k + 1] - y
-			var run: float = len_x - end_w * 2.0
-			var sx: float = x0 + end_w if goes_right else x1 - end_w
-			var yaw: float = -PI * 0.5 if goes_right else PI * 0.5
+		_rail_line(Vector3(x0 + (end_w if k > 0 else 0.0), y, z + lane), Vector3(x1 - (end_w if not last else 0.0), y, z + lane), color)
+		if not last:
 			var f: Transform3D = frame
-			frame = f * Transform3D(Basis(Vector3.UP, yaw), Vector3(sx, y, z + lane * 1.5))
-			_flight(lane - 0.08, rise, run, {"style": &"open", "rails": &"both"})
+			frame = f * Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(x1 - end_w, y, z + lane * 1.5))
+			_flight(lane - 0.08, levels[k + 1] - y, len_x - end_w * 2.0, {"style": &"open", "rails": &"right"})
 			frame = f
-		if k > 0:
-			# Guard the inner strip along the well of the flight below, and the outer side of that well.
-			_rail_line(Vector3(x0 + end_w, y, z + lane), Vector3(x1 - end_w, y, z + lane), color)
-		else:
-			_rail_line(Vector3(x0 + end_w, y, z + lane), Vector3(x1 - end_w, y, z + lane), color)
-	var ladder_x: float = float(opts.get("ladder_x", x1 - 0.5))
-	var lad: LandmarkLadder = ladder(Vector3(ladder_x, float(opts.get("ground_y", 0.15)), z + depth + 0.06), PI if false else 0.0,
-			levels[0] - float(opts.get("ground_y", 0.15)), {"top_exit": Vector3(0.0, levels[0] - float(opts.get("ground_y", 0.15)), -0.55),
-			"prompt_up": "LM_FIRE_ESCAPE_UP", "grab": false, "color": color})
+	var ground_y: float = float(opts.get("ground_y", 0.15))
+	var lad: LandmarkLadder = ladder(Vector3(x1 - end_w * 0.5, ground_y, z + depth + 0.1), 0.0, levels[0] - ground_y,
+			{"top_exit": Vector3(0.0, levels[0] - ground_y, -0.6), "prompt_up": "LM_FIRE_ESCAPE_UP", "grab": false, "color": color})
 	zone = before_zone
 	group = g
 	return lad
+
+
+## A floor slab in the air (gallery, landing, office roof): top at [param y] (absolute), with collision. Options:
+## top, under (keys), edge (Color of the rim), t (thickness).
+func deck(rect: Rect2, y: float, opts: Dictionary = {}) -> void:
+	var r: Rect2 = rect.abs()
+	var t: float = float(opts.get("t", 0.18))
+	var g: Group = group
+	if group == Group.FURNITURE:
+		group = Group.SHELL if zone != 0 else Group.DETAIL
+	var c: Vector2 = r.get_center()
+	quad(opts.get("top", &"in_grating"), Vector3(r.position.x, y, r.position.y), Vector3(r.end.x, y, r.position.y), Vector3(r.end.x, y, r.end.y), Vector3(r.position.x, y, r.end.y), Vector3.UP)
+	quad(opts.get("under", &"in_corrugated"), Vector3(r.position.x, y - t, r.position.y), Vector3(r.end.x, y - t, r.position.y), Vector3(r.end.x, y - t, r.end.y), Vector3(r.position.x, y - t, r.end.y), Vector3.DOWN)
+	var edge: Color = opts.get("edge", Color(0.28, 0.3, 0.32))
+	for e: Array in [[Vector3(c.x, y - t * 0.5, r.position.y + 0.03), Vector3(r.size.x, t, 0.06)], [Vector3(c.x, y - t * 0.5, r.end.y - 0.03), Vector3(r.size.x, t, 0.06)],
+			[Vector3(r.position.x + 0.03, y - t * 0.5, c.y), Vector3(0.06, t, r.size.y)], [Vector3(r.end.x - 0.03, y - t * 0.5, c.y), Vector3(0.06, t, r.size.y)]]:
+		box(&"in_metal", e[0] as Vector3, (e[1] as Vector3) + Vector3(0.002, 0.002, 0.002), edge, false, false)
+	collide(Vector3(c.x, y - t * 0.5, c.y), Vector3(r.size.x, t, r.size.y))
+	group = g
 
 
 ## Flat roof over [param rect] with its surface at [param y]: slab, parapet, collision. Options: parapet (height,
@@ -950,7 +985,7 @@ static func _has_near(list: Array[float], v: float) -> bool:
 func _wall_run(axis: int, c: float, run: Dictionary, outer_y0: float) -> void:
 	var low: Dictionary = run["low"]
 	var high: Dictionary = run["high"]
-	if low.is_empty() and high.is_empty():
+	if (low.is_empty() and high.is_empty()) or (not low.is_empty() and not high.is_empty() and low["id"] == high["id"]):
 		return
 	var s0: float = run["from"]
 	var s1: float = run["to"]
@@ -978,20 +1013,28 @@ func _wall_run(axis: int, c: float, run: Dictionary, outer_y0: float) -> void:
 		# Outside face, inside face, solid.
 		_face(axis, c, s0, s1, outer_y0, floor_y + clear_h + slab, 1.0 if room_low else -1.0, r.get("facade", facade), mine, false, Group.OUTER)
 		_face(axis, inner, s0, s1, y0, y1, -1.0 if room_low else 1.0, r.get("wall", &"in_plaster_white"), mine, true, Group.SHELL)
+		if r.has("partition"):
+			var hall: Dictionary = _all_rooms[r["partition"]]
+			zone = hall["zone"]
+			_face(axis, inner, s0, s1, y1 + 0.2, floor_y + clear_h, -1.0 if room_low else 1.0, hall.get("wall", &"in_plaster_white"), mine, true, Group.SHELL)
+			zone = r["zone"]
 		_wall_solid(axis, (c + inner) * 0.5, WALL_OUT, s0, s1, minf(outer_y0, y0), floor_y + clear_h + slab, mine)
 		for o2: Dictionary in mine:
 			_fill_opening(axis, c, inner, o2, true, 1.0 if room_low else -1.0, r)
 	else:
 		var h: float = WALL_IN * 0.5
+		var h1: float = maxf(float(low.get("height", clear_h)), float(high.get("height", clear_h)))
+		for part: Dictionary in [low, high]:
+			if part.has("partition"):
+				h1 = float(part.get("height", clear_h)) + 0.2
 		_note_face(axis, low, true, s0, s1, c - h)
 		_note_face(axis, high, false, s0, s1, c + h)
 		var e0: float = s0 - h
 		var e1: float = s1 + h
 		zone = low["zone"]
-		_face(axis, c - h, e0, e1, y0, floor_y + float(low.get("height", clear_h)), -1.0, low.get("wall", &"in_plaster_white"), mine, true, Group.SHELL)
+		_face(axis, c - h, e0, e1, y0, floor_y + minf(float(low.get("height", clear_h)), h1), -1.0, low.get("wall", &"in_plaster_white"), mine, true, Group.SHELL)
 		zone = high["zone"]
-		_face(axis, c + h, e0, e1, y0, floor_y + float(high.get("height", clear_h)), 1.0, high.get("wall", &"in_plaster_white"), mine, true, Group.SHELL)
-		var h1: float = maxf(float(low.get("height", clear_h)), float(high.get("height", clear_h)))
+		_face(axis, c + h, e0, e1, y0, floor_y + minf(float(high.get("height", clear_h)), h1), 1.0, high.get("wall", &"in_plaster_white"), mine, true, Group.SHELL)
 		_wall_solid(axis, c, WALL_IN, e0, e1, y0, floor_y + h1, mine)
 		# Ends (visible where the wall stops in the open).
 		for s: float in [e0 + 0.003, e1 - 0.003]:
@@ -1264,6 +1307,13 @@ func _build_ceiling(r: Dictionary, solid: bool) -> void:
 	var rect: Rect2 = r["rect"]
 	var y: float = floor_y + float(r.get("height", clear_h))
 	_flat(rect, y, key, Vector3.DOWN, _ceiling_holes, Group.CEILING)
+	if r.has("partition"):
+		var hall: Dictionary = _all_rooms[r["partition"]]
+		zone = hall["zone"]
+		_flat(rect, floor_y + clear_h, hall.get("ceiling", &"in_ceiling"), Vector3.DOWN, _ceiling_holes, Group.CEILING)
+		_flat(rect.grow(WALL_IN * 0.5), y + 0.2, r.get("top", &"in_board"), Vector3.UP, [], Group.CEILING)
+		collide(Vector3(rect.get_center().x, y + 0.1, rect.get_center().y), Vector3(rect.size.x, 0.2, rect.size.y))
+		zone = r["zone"]
 	if solid:
 		for piece: Rect2 in cut_rect(rect, _ceiling_holes):
 			collide(Vector3(piece.get_center().x, y + 0.1, piece.get_center().y), Vector3(piece.size.x, 0.2, piece.size.y))

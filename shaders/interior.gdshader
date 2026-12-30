@@ -100,8 +100,8 @@ void fragment() {
 		float fine = texture(noise_tex, uv * 5.3).r;
 		col = mix(color_a, color_b, fine) * (0.92 + 0.16 * n);
 	} else if (pattern == 6) {
-		float s1 = texture(noise_tex, uv * 3.1).r;
-		float s2 = texture(noise_tex, uv.yx * 4.3 + 0.2).r;
+		float s1 = texture(noise_tex, uv * 9.0).r;
+		float s2 = texture(noise_tex, uv.yx * 11.3 + 0.2).r;
 		col = mix(color_a, color_b, smoothstep(0.56, 0.62, s1));
 		col = mix(col, color_c, smoothstep(0.63, 0.68, s2) * 0.8);
 	} else if (pattern == 7) {
@@ -115,7 +115,7 @@ void fragment() {
 		col = h < 0.9 && color_c.r >= 0.0 ? mix(col, color_c, step(0.86, h) * 0.8) : col;
 		col *= 0.95 + 0.1 * n2;
 	} else if (pattern == 9) {
-		col = mix(color_a, color_b, smoothstep(0.3, 0.75, n)) * (0.9 + 0.2 * n2);
+		col = mix(color_a, color_b, smoothstep(0.2, 0.85, n * 0.6 + n2 * 0.4)) * (0.94 + 0.12 * texture(noise_tex, uv * 2.7).r);
 		vec2 g = uv / vec2(2.4, 1.2) + 0.03;
 		col = mix(col, color_c, grid_line(fract(g), fwidth(g), 0.004) * 0.35 * pattern_size);
 		float cr = texture(noise_tex, uv * 0.11 + 0.5).r;
@@ -154,10 +154,11 @@ void fragment() {
 		col = mix(color_b, color_a, mix(l, 0.35, far));
 	}
 	// Wear: stains, and grime where walls and furniture meet the floor.
-	float stain = smoothstep(0.52, 0.86, n * 0.75 + n2 * 0.25) * wear;
+	float n3 = texture(noise_tex, uv * 0.061 + vec2(0.13, 0.41)).r;
+	float stain = smoothstep(0.5, 0.95, n * 0.45 + n2 * 0.25 + n3 * 0.3) * wear;
 	bool upright = abs(world_normal.y) < 0.5;
 	float low = upright ? (1.0 - smoothstep(0.0, 0.35, h)) : 0.0;
-	col *= 1.0 - stain * 0.45;
+	col *= mix(vec3(1.0), vec3(0.56, 0.5, 0.43), stain);
 	col *= 1.0 - low * (0.12 + 0.35 * wear) * (0.6 + 0.8 * n2);
 	rough = clamp(rough + stain * 0.2, 0.04, 1.0);
 	col *= COLOR.rgb;
