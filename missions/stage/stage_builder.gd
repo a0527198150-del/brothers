@@ -42,19 +42,19 @@ static func build(entry: CastEntry) -> Node3D:
 	match entry.kind:
 		CastEntry.ITEM:
 			root = Node3D.new()
-			root.add_child(StageProps.make(entry.model))
+			root.add_child(_model(entry.model))
 			_add_use(root, entry, "STAGE_PROMPT_TAKE", TAKE_RANGE_M, minf(StageProps.get_size(entry.model).y + 0.2, 1.2))
 		CastEntry.USE:
 			root = Node3D.new()
 			var shown: StringName = entry.params.get("model", &"none") as StringName
 			if shown != &"none":
-				root.add_child(StageProps.make(shown))
+				root.add_child(_model(shown))
 				if bool(entry.params.get("solid", true)):
 					root.add_child(_box_body(StageProps.get_size(shown)))
 			_add_use(root, entry, "STAGE_PROMPT_USE", USE_RANGE_M, 1.0)
 		CastEntry.PROP:
 			root = Node3D.new()
-			root.add_child(StageProps.make(entry.model))
+			root.add_child(_model(entry.model))
 			if bool(entry.params.get("solid", true)) and StageProps.get_size(entry.model).y > 0.3:
 				root.add_child(_box_body(StageProps.get_size(entry.model)))
 		CastEntry.BARRIER:
@@ -62,7 +62,7 @@ static func build(entry: CastEntry) -> Node3D:
 			root.add_child(_box_body(entry.params["size"] as Vector3))
 			var door: StringName = entry.params.get("model", &"none") as StringName
 			if door != &"none":
-				root.add_child(StageProps.make(door))
+				root.add_child(_model(door))
 		CastEntry.LAMP:
 			root = _lamp(entry)
 		CastEntry.FIRE:
@@ -79,15 +79,24 @@ static func build(entry: CastEntry) -> Node3D:
 			root.set_meta(&"cast_id", entry.id)
 			var seen: StringName = entry.params.get("model", &"none") as StringName
 			if seen != &"none":
-				root.add_child(StageProps.make(seen))
+				root.add_child(_model(seen))
 		_:
 			root = Node3D.new()
 	root.name = String(entry.id)
+	if entry.params.has("scale"):
+		_scale(root, entry.params["scale"] as Vector3)
 	if entry.params.has("label"):
 		root.add_child(_label(str(entry.params["label"]), entry))
 	if entry.params.has("color") and entry.kind in [CastEntry.PROP, CastEntry.ITEM]:
 		_tint(root, entry.params["color"] as Color)
 	return root
+
+
+## The mesh of a prop, its front to where the place looks (like a person and a car there).
+static func _model(id: StringName) -> Node3D:
+	var mesh: Node3D = StageProps.make(id)
+	mesh.rotation.y = PI
+	return mesh
 
 
 static func _add_use(root: Node3D, entry: CastEntry, default_prompt: String, range_m: float, height: float) -> void:
@@ -250,6 +259,17 @@ static func _label(key: String, entry: CastEntry) -> Label3D:
 	label.position.y = StageProps.get_size(entry.model).y + 0.4 if StageProps.has(entry.model) else 2.0
 	label.visibility_range_end = LABEL_VISIBLE_M
 	return label
+
+
+## Bigger, longer, lower: the mesh and the box to bump into.
+static func _scale(root: Node3D, factor: Vector3) -> void:
+	for child: Node in root.get_children():
+		if child is MeshInstance3D:
+			(child as MeshInstance3D).scale = factor
+		elif child is StaticBody3D:
+			var collision: CollisionShape3D = child.get_node(^"Shape") as CollisionShape3D
+			(collision.shape as BoxShape3D).size *= factor
+			collision.position *= factor
 
 
 static func _tint(root: Node3D, color: Color) -> void:

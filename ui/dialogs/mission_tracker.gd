@@ -1,26 +1,24 @@
 class_name MissionTracker
 extends CanvasLayer
 ## Mission text on the HUD (partF: right side, under the rank): mission title, the current objective line
-## with progress, short toasts (objective done, checkpoint), the result banner (score, grade, XP, money)
-## and the failure menu (retry from checkpoint / restart / leave, partC).
+## with progress, short toasts (objective done, checkpoint), the report at the end (MissionReport) and the
+## failure menu (retry from checkpoint with E / restart / leave, partC).
 
 const TRACKER_WIDTH: float = 460.0
 const MARGIN: float = 24.0
 const TOAST_SECONDS: float = 3.0
-const RESULT_SECONDS: float = 8.0
 const COLOR_TITLE: Color = Color(0.98, 0.86, 0.55)
 const COLOR_TOAST: Color = Color(0.55, 0.9, 0.6)
 
 var title_label: Label = null
 var hint_label: Label = null
 var toast_label: Label = null
-var result_panel: PanelContainer = null
-var result_label: RichTextLabel = null
+var report: MissionReport = null
 var fail_panel: PanelContainer = null
 var fail_reason: Label = null
 
 var _toast_left_s: float = 0.0
-var _result_left_s: float = 0.0
+var _retry_button: Button = null
 
 
 func _ready() -> void:
@@ -39,17 +37,9 @@ func _ready() -> void:
 	box.add_child(title_label)
 	box.add_child(hint_label)
 	box.add_child(toast_label)
-	result_panel = _center_panel()
-	result_label = RichTextLabel.new()
-	result_label.bbcode_enabled = true
-	result_label.fit_content = true
-	result_label.scroll_active = false
-	result_label.custom_minimum_size = Vector2(560.0, 0.0)
-	result_label.text_direction = Control.TEXT_DIRECTION_RTL
-	result_label.add_theme_font_size_override(&"normal_font_size", Constants.UI_FONT_SIZE_DEFAULT)
-	result_label.add_theme_font_size_override(&"bold_font_size", Constants.UI_FONT_SIZE_LARGE)
-	result_label.add_theme_font_override(&"bold_font", UIManager.get_font(&"title"))
-	result_panel.add_child(result_label)
+	report = MissionReport.new()
+	report.name = "Report"
+	add_child(report)
 	fail_panel = _center_panel()
 	var column: VBoxContainer = VBoxContainer.new()
 	column.add_theme_constant_override(&"separation", 10)
@@ -62,6 +52,8 @@ func _ready() -> void:
 		button.text = tr(str(pair[0]))
 		button.pressed.connect(pair[1] as Callable)
 		column.add_child(button)
+		if _retry_button == null:
+			_retry_button = button
 	MissionManager.mission_started.connect(_on_mission_started)
 	MissionManager.hint_changed.connect(_on_hint_changed)
 	MissionManager.objective_completed.connect(_on_objective_completed)
@@ -75,9 +67,6 @@ func _process(delta: float) -> void:
 	if _toast_left_s > 0.0:
 		_toast_left_s -= delta
 		toast_label.visible = _toast_left_s > 0.0
-	if _result_left_s > 0.0:
-		_result_left_s -= delta
-		result_panel.visible = _result_left_s > 0.0
 
 
 func _label(font_size: int, font_kind: StringName, color: Color, key: String = "") -> Label:
@@ -107,9 +96,9 @@ func _center_panel() -> PanelContainer:
 
 func _on_mission_started(mission_id: StringName) -> void:
 	var data: MissionData = MissionManager.load_mission(mission_id)
-	title_label.text = tr("MISSION_BRIEFING_FILE").format({"number": data.number_text, "title": tr(data.title_key)})
+	title_label.text = BriefingCard.make_file_line(data)
 	fail_panel.visible = false
-	result_panel.visible = false
+	report.close()
 
 
 func _on_hint_changed(hint_text: String) -> void:
@@ -146,26 +135,22 @@ func _on_checkpoint(_mission_id: StringName, _step_index: int) -> void:
 
 
 func _on_result(result: Dictionary) -> void:
-	var lines: Array[String] = [
-		"[b]%s[/b]" % tr("MISSION_COMPLETE_TITLE"),
-		tr("MISSION_RESULT_LINE").format({"score": result["score"], "grade": tr(str(result["grade_key"]))}),
-	]
-	if bool(result["replay"]):
-		lines.append(tr("MISSION_RESULT_REPLAY"))
-	else:
-		lines.append(tr("MISSION_RESULT_REWARD").format({"xp": result["xp"], "money": result["money"]}))
-	if bool(result["clean"]):
-		lines.append(tr("MISSION_RESULT_CLEAN"))
-	result_label.text = "\n".join(lines)
-	result_panel.visible = true
-	_result_left_s = RESULT_SECONDS
+	report.show_result(result)
 	title_label.text = ""
 	hint_label.text = ""
 
 
 func _on_failed(_mission_id: StringName, reason_key: String) -> void:
 	fail_reason.text = tr(reason_key)
+	_retry_button.text = tr("STAGE_FAIL_RETRY").format({"key": GameState.get_action_prompt(&"interact")})
 	fail_panel.visible = true
+	_retry_button.grab_focus.call_deferred()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if fail_panel.visible and event.is_action_pressed(&"interact"):
+		_on_retry()
+		get_viewport().set_input_as_handled()
 
 
 func _on_retry() -> void:

@@ -14,7 +14,9 @@ const STEP_LIMIT_S: float = 240.0
 const SHORTEN_FROM_M: float = 42.0
 const SHORTEN_TO_M: float = 25.0
 const REACH_M: float = 1.1
-const STUCK_S: float = 2.5
+const STUCK_S: float = 4.0
+const TRACE_S: float = 5.0
+const FLOOR_M: float = 2.4
 const STUCK_JUMP_S: float = 1.2
 const REPEAT_S: float = 1.0
 const TACKLE_M: float = 1.9
@@ -48,7 +50,9 @@ var _step_index: int = -1
 var _step_s: float = 0.0
 var _total_s: float = 0.0
 var _steering: AISteering = AISteering.new()
+var _way: PackedVector3Array = PackedVector3Array()
 var _is_stopped: bool = false
+var _last_trace: String = ""
 
 
 func _ready() -> void:
@@ -90,6 +94,22 @@ func _physics_process(delta: float) -> void:
 	_total_s += delta
 	if skip_lines and RadioSystem.is_busy():
 		RadioSystem.skip_all()
+	if verbose and fmod(_step_s, TRACE_S) < delta and _step_s > delta:
+		_trace()
+
+
+## What goes on, every few seconds (--verbose).
+func _trace() -> void:
+	var text: String = "player %s %s" % [player.global_position.snappedf(0.1), PlayerController.Mode.keys()[player.mode]]
+	var step: MissionStep = MissionManager.get_current_step()
+	var target: Node3D = stage.actor(step.target_id) if step != null and step.target_id != &"" else null
+	if target != null:
+		text += "  %s %s" % [step.target_id, target.global_position.snappedf(0.1)]
+	if target is Suspect:
+		text += " %s %s" % [Suspect.Mode.keys()[(target as Suspect).mode], ArrestableComponent.State.keys()[(target as Suspect).arrestable.state]]
+	if text != _last_trace:
+		print("    %4.0f s  %s" % [_step_s, text])
+	_last_trace = text
 
 
 func _run() -> void:
@@ -271,57 +291,64 @@ func walk_to_place(place_id: StringName, reach: float = REACH_M, run: bool = tru
 	return await walk_to(MissionManager.get_location_position(place_id) if MissionManager.has_location(place_id) else stage.place_position(place_id), reach, run)
 
 
-## Walks to a point with the move keys. True when he is there. sneak = crouched.
+## Walks to a point with the move keys, along a way that WalkGrid finds. True when he is there. sneak = crouched.
 func walk_to(point: Vector3, reach: float = REACH_M, run: bool = true, sneak: bool = false) -> bool:
 	var index: int = _step_index
 	if world.driving:
 		await leave_car()
-	if absf(point.y - player.global_position.y) > 2.4:
+	if absf(point.y - player.global_position.y) > FLOOR_M:
 		await change_floor(point)
 	if player.global_position.distance_to(point) > SHORTEN_FROM_M:
 		shorten_way(point)
 		await frames(2)
 	await _wait_until_free()
 	player.set_crouching(sneak)
-	_steering.set_goal(player, point)
-	var stuck_s: float = 0.0
-	var last: Vector3 = player.global_position
-	while not step_over(index):
-		if _flat(point) <= reach and absf(point.y - player.global_position.y) < 2.6:
+	_find_way(point)
+	var best_m: float = INF
+	var waited_s: float = 0.0
+	while not step_over(index) and _step_s < STEP_LIMIT_S:
+		if _flat(point) <= reach and absf(point.y - player.global_position.y) < FLOOR_M:
 			release_all()
 			return true
 		await get_tree().physics_frame
 		if player.mode == PlayerController.Mode.WOUNDED:
 			await wait(1.0)
 			continue
-		if not player.input_enabled:
+		if not player.input_enabled or player.mode != PlayerController.Mode.NORMAL:
 			continue
 		var delta: float = get_physics_process_delta_time()
-		var way: Vector3 = _steering.desired_velocity(player, 1.0, delta, [player.get_rid()])
-		if way.length() < 0.05:
-			way = (point - player.global_position)
-			way.y = 0.0
+		while _way.size() > 1 and _flat(_way[0]) < 0.45:
+			_way.remove_at(0)
+		var next: Vector3 = _way[0] if not _way.is_empty() else point
+		var way: Vector3 = next - player.global_position
 		player.set_view(atan2(-way.x, -way.z), -0.1)
 		_hold(&"move_forward", true)
-		_hold(&"sprint", run and not sneak and _flat(point) > 3.0)
-		if player.global_position.distance_to(last) < 0.3 * delta:
-			stuck_s += delta
-			if stuck_s > STUCK_JUMP_S and fmod(stuck_s, 0.6) < delta:
-				Input.action_press(&"jump")
-			elif Input.is_action_pressed(&"jump"):
-				Input.action_release(&"jump")
-			if stuck_s > STUCK_S:
-				helped += 1
-				if verbose:
-					print("  bot: helped over an obstacle on the way to %s from %s" % [point, player.global_position])
-				put_near(point, minf(maxf(reach * 0.5, 0.4), _flat(point)))
-				stuck_s = 0.0
-				_steering.set_goal(player, point)
+		_hold(&"sprint", run and not sneak and _flat(next) > 2.0)
+		# No nearer to the next corner for a while: jump, search again, and at last a little help.
+		var left_m: float = _flat(next) + float(_way.size()) * 100.0
+		if left_m < best_m - 0.15:
+			best_m = left_m
+			waited_s = 0.0
 		else:
-			stuck_s = maxf(0.0, stuck_s - delta * 0.5)
-		last = player.global_position
+			waited_s += delta
+		_hold(&"jump", waited_s > STUCK_JUMP_S and fmod(waited_s, 0.8) < 0.1)
+		if waited_s > STUCK_S:
+			helped += 1
+			if verbose:
+				print("    helped past an obstacle at %s on the way to %s" % [player.global_position.snappedf(0.1), point.snappedf(0.1)])
+			put_near(point, clampf(reach * 0.6, 0.3, 2.0))
+			_find_way(point)
+			waited_s = 0.0
+			best_m = INF
+			await frames(2)
 	release_all()
 	return false
+
+
+func _find_way(point: Vector3) -> void:
+	_way = WalkGrid.new(stage.get_world_3d().direct_space_state).find_path(player.global_position, point)
+	if _way.is_empty() and verbose:
+		print("    no way found from %s to %s" % [player.global_position.snappedf(0.1), point.snappedf(0.1)])
 
 
 ## Another floor or a roof: takes the cast climb that leads there, else is put there.
@@ -510,7 +537,7 @@ func arrest(id: StringName, only_tackle: bool = false) -> void:
 			continue
 		var at: Vector3 = suspect.global_position
 		var distance: float = _flat(at)
-		if absf(at.y - player.global_position.y) > 2.4:
+		if absf(at.y - player.global_position.y) > FLOOR_M:
 			put_near(at, 4.0)
 			helped += 1
 			continue

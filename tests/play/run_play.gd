@@ -1,0 +1,146 @@
+extends SceneTree
+## Play tests: MissionBot plays missions in the real game world with the real controls, much faster than real time.
+##   godot --headless --fixed-fps 30 --path . -s res://tests/play/run_play.gd -- m_0_1 m_1_2      these missions
+##   ... -- all                  every mission script        ... -- story | side | spy | partner | chapter=1
+##   ... -- all --shard=0/4      a part of the list (tools/ci/play_parallel.sh runs the shards)
+##   --verbose                   every step the bot takes
+##   --shots=/tmp/shots          a picture at every step (needs a screen: xvfb-run, no --headless)
+##   --state                     the full world state when a mission hangs or fails
+## Exit code 0 = all passed. A mission that hangs is reported with its step, the place of the player and what is on stage.
+
+const LIMIT_S: float = 1500.0
+const SETTLE_FRAMES: int = 20
+
+var _missions: Array[StringName] = []
+var _verbose: bool = false
+var _dump: bool = false
+var _shots_dir: String = ""
+var _passed: int = 0
+var _failed: Array[String] = []
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	await process_frame
+	await process_frame
+	_read_args()
+	if _missions.is_empty():
+		print("no missions: give ids, all, story, side, spy, partner or chapter=N")
+		quit(1)
+		return
+	print("== Play tests: %d missions ==" % _missions.size())
+	for id: StringName in _missions:
+		await _play(id)
+	print("== %d passed, %d failed ==" % [_passed, _failed.size()])
+	for line: String in _failed:
+		print("   FAILED: %s" % line)
+	quit(0 if _failed.is_empty() else 1)
+
+
+func _read_args() -> void:
+	var manager: Node = root.get_node(^"MissionManager")
+	var shard: Vector2i = Vector2i(0, 1)
+	var ids: Array[StringName] = []
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("--shard="):
+			var parts: PackedStringArray = arg.trim_prefix("--shard=").split("/")
+			shard = Vector2i(parts[0].to_int(), maxi(1, parts[1].to_int()))
+		elif arg.begins_with("--shots="):
+			_shots_dir = arg.trim_prefix("--shots=")
+			DirAccess.make_dir_recursive_absolute(_shots_dir)
+		elif arg == "--verbose":
+			_verbose = true
+		elif arg == "--state":
+			_dump = true
+		elif arg == "all":
+			for kind: StringName in [&"story", &"side", &"spy", &"partner"]:
+				ids.append_array(manager.call(&"get_mission_ids_of", kind))
+		elif arg in ["story", "side", "spy", "partner"]:
+			ids.append_array(manager.call(&"get_mission_ids_of", StringName(arg)))
+		elif arg.begins_with("chapter="):
+			for id: StringName in manager.call(&"get_mission_ids_of", &"story"):
+				if String(id).begins_with("m_%s_" % arg.trim_prefix("chapter=")):
+					ids.append(id)
+		else:
+			ids.append(StringName(arg))
+	for i: int in ids.size():
+		if i % shard.y == shard.x:
+			_missions.append(ids[i])
+
+
+func _play(id: StringName) -> void:
+	var before: int = Time.get_ticks_msec()
+	# A fresh game in which this mission is open: everything before it is done, the rank and the hour fit.
+	(load("res://missions/mission_setup.gd") as GDScript).call(&"prepare", id)
+	var world: Node3D = (load("res://world/game/game_world.tscn") as PackedScene).instantiate() as Node3D
+	world.set("show_briefing", false)
+	world.set("capture_mouse", false)
+	world.set("stream_with_threads", false)
+	root.add_child(world)
+	for i: int in SETTLE_FRAMES:
+		await physics_frame
+	var bot: Node = (load("res://missions/stage/mission_bot.gd") as GDScript).new() as Node
+	bot.set("verbose", _verbose)
+	world.add_child(bot)
+	var picture: Callable = _picture.bind(world, id)
+	var stage: Node = root.get_tree().get_first_node_in_group(&"mission_stage")
+	if not _shots_dir.is_empty():
+		stage.connect(&"step_staged", picture)
+	bot.call(&"play", id)
+	var ticks: int = 0
+	while bool(bot.get("is_playing")) and float(ticks) / float(Engine.physics_ticks_per_second) < LIMIT_S:
+		await physics_frame
+		ticks += 1
+	var report: Dictionary = bot.get("report") as Dictionary
+	if report.is_empty():
+		report = {"ok": false, "step": "?", "reason": "longer than %d s" % int(LIMIT_S), "seconds": LIMIT_S, "helped": 0}
+	var real_s: float = float(Time.get_ticks_msec() - before) / 1000.0
+	if bool(report["ok"]):
+		_passed += 1
+		var result: Dictionary = root.get_node(^"MissionManager").get("last_result") as Dictionary
+		print("  PASS  %-12s %5.0f s played, %3.0f s real, helped %d times, score %d" % [id, float(report["seconds"]), real_s, int(report["helped"]), int(result.get("score", 0))])
+	else:
+		_failed.append("%s at step %s: %s" % [id, report["step"], report["reason"]])
+		print("  FAIL  %-12s at step %s: %s (%.0f s played, %.0f s real)" % [id, report["step"], report["reason"], float(report["seconds"]), real_s])
+		print(_describe(world, stage))
+		if not _shots_dir.is_empty():
+			_picture(&"failed", world, id)
+	# The mission cleans up after itself: nothing of it stays.
+	if bool(report["ok"]):
+		stage.call(&"clear_leftovers")
+		await process_frame
+		await process_frame
+		var left: int = (stage.get_node(^"Cast") as Node).get_child_count()
+		if left > 0:
+			_passed -= 1
+			_failed.append("%s: %d nodes left on stage" % [id, left])
+	bot.queue_free()
+	world.queue_free()
+	await process_frame
+	await process_frame
+
+
+func _describe(world: Node3D, stage: Node) -> String:
+	var manager: Node = root.get_node(^"MissionManager")
+	var lines: Array[String] = ["        player %s, driving %s, hour %.1f, hint: %s" % [(world.call(&"get_player_position") as Vector3).snappedf(0.1),
+			world.get("driving"), float(root.get_node(^"TimeWeather").get("hour")), str(manager.call(&"get_hint_text"))]]
+	var names: Array[String] = []
+	for actor_id: StringName in stage.call(&"get_actor_ids"):
+		var node: Node3D = stage.call(&"actor", actor_id) as Node3D
+		names.append("%s %s" % [actor_id, node.global_position.snappedf(0.1)])
+	lines.append("        on stage: %s" % ", ".join(names))
+	lines.append("        settled: %s" % str(stage.get("resolved")))
+	if _dump:
+		lines.append(JSON.stringify(manager.call(&"get_save_state"), "  "))
+	return "\n".join(lines)
+
+
+func _picture(step_id: StringName, _world: Node3D, id: StringName) -> void:
+	for i: int in 12:
+		await process_frame
+	var image: Image = root.get_texture().get_image()
+	if image != null:
+		image.save_png("%s/%s_%s.png" % [_shots_dir, id, step_id])

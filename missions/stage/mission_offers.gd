@@ -270,7 +270,11 @@ func _on_call_answered(_request_id: int, result: StringName, id: StringName) -> 
 func _show_next_hint() -> void:
 	for id: StringName in MissionManager.get_open_ids():
 		var data: MissionData = MissionManager.load_mission(id)
-		match data.offer.get("kind", MissionData.OFFER_PARTNER) as StringName:
+		var kind: StringName = data.offer.get("kind", MissionData.OFFER_PARTNER) as StringName
+		if kind == MissionData.OFFER_AUTO and MissionManager.get_block_reason(id).is_empty():
+			take(id)
+			return
+		match kind:
 			MissionData.OFFER_PARTNER, MissionData.OFFER_AUTO, MissionData.OFFER_BADGE:
 				var who: String = RadioSystem.get_speaker_name(_partner_of(data))
 				stage.hud.toast(tr("STAGE_NEXT_REST" if MissionManager.is_resting(id) else "STAGE_NEXT_PARTNER").format({"name": who}))

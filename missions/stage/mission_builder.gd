@@ -14,6 +14,7 @@ var data: MissionData = MissionData.new()
 var prefix: String = ""
 ## Dialogue id prefix, for example m12 (dialogue m12_shaul).
 var short_id: String = ""
+var _has_intro: bool = true
 
 var _drafts: Array[StepDraft] = []
 var _script: MissionScript = null
@@ -269,6 +270,12 @@ func intro(dialogue_id: StringName) -> MissionBuilder:
 	return self
 
 
+## No automatic <short>_intro on the radio (the mission opens with a cut-scene that plays the lines itself).
+func no_intro() -> MissionBuilder:
+	_has_intro = false
+	return self
+
+
 func outro(dialogue_id: StringName) -> MissionBuilder:
 	data.outro_dialogue = dialogue_id
 	return self
@@ -383,7 +390,7 @@ func done() -> MissionData:
 		data.places[entry.id] = entry
 	var db: DialogueDB = RadioSystem.dialogue_db
 	if db != null:
-		if data.intro_dialogue == &"" and db.has_dialogue(StringName(short_id + "_intro")):
+		if _has_intro and data.intro_dialogue == &"" and db.has_dialogue(StringName(short_id + "_intro")):
 			data.intro_dialogue = StringName(short_id + "_intro")
 		if data.outro_dialogue == &"" and db.has_dialogue(StringName(short_id + "_outro")):
 			data.outro_dialogue = StringName(short_id + "_outro")

@@ -182,10 +182,18 @@ func capture_orders() -> Dictionary:
 		var o: Vector3 = partner.order_position
 		state[String(partner.partner_id)] = {"order": String(partner.order), "at": [p.x, p.y, p.z], "to": [o.x, o.y, o.z],
 			"facing": atan2(-partner.get_facing().x, -partner.get_facing().z), "riding": partner.vehicle != null}
+	var d: Vector3 = raam.global_position
+	state[String(RAAM)] = {"stays": raam.mode == StageDog.Mode.STAY, "at": [d.x, d.y, d.z], "with_player": raam.leader == world.player}
 	return state
 
 
 func apply_orders(state: Dictionary) -> void:
+	var dog: Dictionary = state.get(String(RAAM), {}) as Dictionary
+	if not dog.is_empty():
+		raam.follow(world.player if bool(dog.get("with_player", false)) else meir)
+		raam.place_at(Transform3D(Basis.IDENTITY, _vector(dog["at"])))
+		if bool(dog.get("stays", false)):
+			raam.stay()
 	for partner: Partner in [rafi, meir]:
 		var saved: Dictionary = state.get(String(partner.partner_id), {}) as Dictionary
 		if saved.is_empty() or bool(saved.get("riding", false)) and world.driving:
@@ -211,7 +219,7 @@ func gather(point: Vector3) -> void:
 		if partner.order == Partner.ORDER_FOLLOW and partner.vehicle == null:
 			partner.place_at(Transform3D(Basis(Vector3.UP, world.player.get_view_yaw()), _free_spot(point, side)))
 			side = 1.0
-	if raam.is_following():
+	if raam.is_following() and (raam.leader == world.player or raam.leader is Partner and (raam.leader as Partner).order == Partner.ORDER_FOLLOW):
 		raam.place_at(Transform3D(Basis.IDENTITY, raam.leader.global_position + Vector3(0.8, 0.0, 0.3) if raam.leader != null else point))
 
 

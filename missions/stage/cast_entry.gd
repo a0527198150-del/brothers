@@ -324,9 +324,9 @@ func solid(is_solid: bool) -> CastEntry:
 	return self
 
 
-## Size factor or box size of a prop.
-func sized(size: Vector3) -> CastEntry:
-	params["size_m"] = size
+## Stretches a prop by these factors (width, height, depth).
+func sized(factor: Vector3) -> CastEntry:
+	params["scale"] = factor
 	return self
 
 

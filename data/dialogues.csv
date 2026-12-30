@@ -5,8 +5,9 @@ m01_buddy,1,buddy,DLG_M01_BUDDY_1
 m01_buddy,2,buddy,DLG_M01_BUDDY_2
 m01_rafi,1,rafi,DLG_M01_RAFI_1
 m01_rafi,2,rafi,DLG_M01_RAFI_2
+m01_rafi,3,meir,DLG_M01_MEIR_2
 m01_meir,1,meir,DLG_M01_MEIR_1
-m01_meir,2,meir,DLG_M01_MEIR_2
+m01_meir,2,meir,DLG_M01_MEIR_3
 m01_locker,1,meir,DLG_M01_LOCKER_1
 m01_locker,2,rafi,DLG_M01_LOCKER_2
 m01_locker,3,meir,DLG_M01_LOCKER_3

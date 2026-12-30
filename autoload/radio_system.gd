@@ -56,6 +56,8 @@ const PRIORITY_CHATTER: int = 2
 ## Channels: &"radio" (Radio bus, click + kshhh) or &"voice" (face to face, Voice bus).
 const CHANNEL_RADIO: StringName = &"radio"
 const CHANNEL_VOICE: StringName = &"voice"
+## A phone or video call.
+const CHANNEL_PHONE: StringName = &"phone"
 
 const PLAYER_UNIT: StringName = &"nesher_1"
 const DISPATCH_UNIT: StringName = &"dispatch"
@@ -296,7 +298,7 @@ func drop_dialogues() -> void:
 		if entry.get("dialogue_id", &"") as StringName == &"":
 			kept.append(entry)
 	message_queue = kept
-	if not current_message.is_empty() and current_message.get("dialogue_id", &"") as StringName != &"":
+	if not current_message.is_empty() and (current_message.get("dialogue_id", &"") as StringName) != &"":
 		skip_current()
 
 
@@ -396,7 +398,7 @@ func _play_audio(entry: Dictionary) -> void:
 	var info: Dictionary = unit_info.get(speaker, {}) as Dictionary
 	var pitch: float = float(info.get("pitch", 1.0))
 	var channel: StringName = entry["channel"] as StringName
-	var bus: StringName = Constants.BUS_RADIO if channel == CHANNEL_RADIO else Constants.BUS_VOICE
+	var bus: StringName = Constants.BUS_RADIO if channel == CHANNEL_RADIO else Constants.BUS_PHONE if channel == CHANNEL_PHONE else Constants.BUS_VOICE
 	var line_id: StringName = entry["line_id"] as StringName
 	var played: bool = false
 	if line_id != &"" and AudioDirector.has_method("play_voice_line"):

@@ -395,6 +395,32 @@ func get_block_reason(mission_id: StringName) -> String:
 	return ""
 
 
+## get_block_reason() as a sentence with its rank, day and hours filled in ("" = it can start).
+func get_block_text(mission_id: StringName) -> String:
+	var key: String = get_block_reason(mission_id)
+	if key.is_empty():
+		return ""
+	var data: MissionData = load_mission(mission_id)
+	if data == null:
+		return tr(key)
+	var window: Array[float] = MissionSchedule.window_hours(data)
+	return tr(key).format({
+		"rank": tr(RankSystem.get_rank_name_key(get_required_rank(mission_id))),
+		"day": tr(MissionSchedule.WEEKDAY_KEYS[maxi(data.weekday, 0)]),
+		"from": MissionSchedule.format_hour(window[0]) if not window.is_empty() else "",
+		"to": MissionSchedule.format_hour(window[1]) if not window.is_empty() else "",
+	})
+
+
+## The rank a mission asks for: the RankSystem table and the mission itself, whichever is higher.
+func get_required_rank(mission_id: StringName) -> int:
+	var data: MissionData = load_mission(mission_id)
+	var wanted: int = data.min_rank if data != null else 1
+	if RankSystem.table != null and RankSystem.table.mission_rank_gates.has(mission_id):
+		wanted = maxi(wanted, int(RankSystem.table.mission_rank_gates[mission_id]))
+	return maxi(wanted, 1)
+
+
 ## Rank and XP gate (partD: 1.10, 2.10, 3.10, 4.10, 5.9 / 5.10) from the RankSystem table and the mission itself.
 func is_gate_open(mission_id: StringName) -> bool:
 	var data: MissionData = load_mission(mission_id)
@@ -550,6 +576,9 @@ func _apply_start_clock(data: MissionData) -> void:
 	if data.start_hour >= 0.0:
 		var hours: float = fposmod(data.start_hour - TimeWeather.hour, MissionSchedule.HOURS_PER_DAY)
 		TimeWeather.advance_time(hours * Constants.REAL_SECONDS_PER_GAME_HOUR)
+	elif is_replay and not is_time_window_open(data):
+		# A night mission from the archive runs at night (the clock goes back when it ends).
+		TimeWeather.advance_time(fposmod(MissionSchedule.window_hours(data)[0] - TimeWeather.hour, MissionSchedule.HOURS_PER_DAY) * Constants.REAL_SECONDS_PER_GAME_HOUR + 1.0)
 	if data.weather != &"":
 		apply_weather(data.weather)
 

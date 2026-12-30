@@ -1,1 +1,6 @@
 dialogue_id,line_no,speaker,text_key
+m01_graves,1,graves,DLG_M01_GRAVES_1
+m01_graves,2,graves,DLG_M01_GRAVES_2
+m01_shaul,1,shaul,DLG_M01_SHAUL_1
+m01_rights,1,meir,DLG_M01_RIGHTS_1
+m01_rights,2,player,DLG_M01_RIGHTS_2

@@ -304,6 +304,7 @@ func _build_ui() -> void:
 	briefing.visible = false
 	briefing.start_requested.connect(_on_briefing_start)
 	briefing.closed.connect(_on_briefing_closed)
+	briefing.wait_requested.connect(wait_for_mission)
 
 
 func _build_pause_menu() -> void:
@@ -580,6 +581,24 @@ func open_briefing(mission_id: StringName = FIRST_MISSION_ID) -> void:
 func _on_briefing_start(mission_id: StringName) -> void:
 	_after_briefing()
 	MissionManager.start_mission(mission_id)
+
+
+## "Wait at the station until ...": a dark moment, the clock runs, the officer is in the station and it starts.
+func wait_for_mission(mission_id: StringName) -> void:
+	var stage: MissionStage = get_tree().get_first_node_in_group(MissionStage.GROUP) as MissionStage
+	var pass_time: Callable = func() -> void:
+		force_exit_car()
+		if not is_player_in_station():
+			player.global_transform = station.get_player_start()
+			streamer.update_now()
+			people.gather(player.global_position)
+		MissionManager.wait_until_open(mission_id)
+		_after_briefing()
+		MissionManager.start_mission(mission_id)
+	if stage != null:
+		stage.hud.fade(pass_time)
+	else:
+		pass_time.call()
 
 
 func _on_briefing_closed(_mission_id: StringName) -> void:

@@ -24,6 +24,8 @@ const RESTORE_LIFT_M: float = 0.25
 const PARTNER_SPREAD_M: float = 1.3
 const HOME_WALK_M: float = 45.0
 const ALARM_EVENT: StringName = &"detected"
+const LEFTOVER_M: float = 45.0
+const LEFTOVER_S: float = 90.0
 const STATE_GONE: StringName = &"gone"
 
 ## The game world (GameWorld).
@@ -65,6 +67,9 @@ var _is_ending: bool = false
 var _root: Node3D = null
 var _step_started_s: float = 0.0
 var _talking_to: StringName = &""
+## [{ "node": Node3D, "left_s": float }]
+var _leftovers: Array[Dictionary] = []
+var _world_points: Dictionary[StringName, Interactable] = {}
 
 
 # --- GameWorld --------------------------------------------------------------------------------------------------------------
@@ -99,6 +104,7 @@ func bind_world(game_world: GameWorld) -> void:
 	hud.name = "StageHud"
 	world.hud_root.add_child(hud)
 	hud.setup(self)
+	_register_world_points()
 	offers = MissionOffers.new()
 	offers.name = "MissionOffers"
 	add_child(offers)
@@ -124,6 +130,27 @@ func bind_world(game_world: GameWorld) -> void:
 	world.player_entered_vehicle.connect(_on_vehicle_changed.bind(true))
 	world.player_exited_vehicle.connect(_on_vehicle_changed.bind(false))
 	world.world_ready.connect(_on_world_ready)
+
+
+## Use points of the station that missions ask for: use(&"weapons_locker"), use(&"monitor_chair"). Without a use of
+## their own (meta "has_use") they are only open while a step wants them.
+func _register_world_points() -> void:
+	_add_world_point(&"weapons_locker", world.station.weapons_locker)
+	_add_world_point(&"monitor_chair", world.station.monitor_seat)
+	world.station.monitor_seat.set_meta(&"has_use", true)
+
+
+func _add_world_point(id: StringName, item: Interactable) -> void:
+	if item == null:
+		return
+	item.set_meta(&"mission_id", id)
+	_world_points[id] = item
+	item.enabled = item.has_meta(&"has_use")
+
+
+## A use point of the world by its mission id, null when there is none.
+func get_world_point(id: StringName) -> Interactable:
+	return _world_points.get(id, null)
 
 
 func _exit_tree() -> void:
@@ -294,11 +321,31 @@ func order(id: StringName, order_id: StringName, at_place: StringName = &"", tar
 			actor(target) if target != &"" else null)
 
 
+## Raam, Meir's dog: stage.dog().track(stage.actor(&"guard_hidden")), .guard(...), .take_down(...), .stay().
+func dog() -> StageDog:
+	return people.raam
+
+
 ## Puts somebody at a place at once.
 func put(id: StringName, at_place: StringName) -> void:
 	var node: Node3D = actor(id)
 	if node != null:
 		_place_node(node, place(at_place))
+
+
+## Brings a partner or a person up from behind the player (he comes running into the picture, nobody sees him appear).
+func bring(id: StringName, from_m: float = 9.0) -> void:
+	var node: Node3D = actor(id)
+	if node == null:
+		return
+	if node is Partner and (node as Partner).order != Partner.ORDER_FOLLOW:
+		(node as Partner).give_order(Partner.ORDER_FOLLOW)
+	var from: Vector3 = world.get_player_position()
+	if node.global_position.distance_to(from) <= from_m:
+		return
+	var back: Vector3 = Basis(Vector3.UP, world.player.get_view_yaw()) * Vector3.BACK
+	var spot: Vector3 = open_point(from, back)
+	_place_node(node, Transform3D(Basis(Vector3.UP, world.player.get_view_yaw()), from.move_toward(spot, from_m)))
 
 
 ## Moves the player (out of the car) to a place: only behind a cut or a fade.
@@ -335,7 +382,7 @@ func open_barrier(id: StringName) -> void:
 		if child is MeshInstance3D:
 			var door: MeshInstance3D = child as MeshInstance3D
 			var tween: Tween = create_tween()
-			tween.tween_property(door, ^"rotation:y", deg_to_rad(96.0), 0.8).set_trans(Tween.TRANS_SINE)
+			tween.tween_property(door, ^"rotation:y", door.rotation.y + deg_to_rad(96.0), 0.8).set_trans(Tween.TRANS_SINE)
 			tween.parallel().tween_property(door, ^"position", Vector3(-0.5, 0.0, 0.5), 0.8)
 
 
@@ -607,6 +654,7 @@ func _on_mission_started(mission_id: StringName) -> void:
 	if story != null:
 		_cleanup()
 	_restored = false
+	clear_leftovers()
 	_load_script(mission_id)
 
 
@@ -725,6 +773,8 @@ func _end(success: bool) -> void:
 		return
 	story.on_end(success)
 	_save_marked()
+	if success:
+		_keep_leftovers()
 	_cleanup()
 	offers.refresh()
 
@@ -736,6 +786,55 @@ func _on_mission_failed(_mission_id: StringName, _reason_key: String) -> void:
 	_close_minigame()
 	lock_input(&"failed", true)
 	_root.process_mode = Node.PROCESS_MODE_DISABLED
+
+
+## After a mission nobody disappears before the player's eyes: what he sees now (arrested men, crates, a car) stays until
+## he looks away or goes, or LEFTOVER_S passed.
+func _keep_leftovers() -> void:
+	var from: Vector3 = world.get_player_position()
+	for id: StringName in _actors.keys():
+		var node: Node3D = _actors[id]
+		if _borrowed.has(id) or not is_instance_valid(node) or not node.visible or node.global_position.distance_to(from) > LEFTOVER_M:
+			continue
+		if entries.has(id) and entries[id].kind in [CastEntry.AREA, CastEntry.ZONE, CastEntry.LISTEN, CastEntry.SPOT, CastEntry.PHOTO]:
+			continue
+		if _behaviours.has(id):
+			_behaviours[id].end()
+			_behaviours.erase(id)
+		var use: Interactable = node.get_node_or_null(^"Use") as Interactable
+		if use != null:
+			use.enabled = false
+		if node is StagePerson and (node as StagePerson).talk_point != null:
+			(node as StagePerson).talk_point.enabled = false
+		vehicles.ended(id)
+		scoring.unwatch(id)
+		_actors.erase(id)
+		_leftovers.append({"node": node, "left_s": LEFTOVER_S})
+
+
+## Takes the leftovers away (a new mission starts, tests).
+func clear_leftovers() -> void:
+	for item: Dictionary in _leftovers:
+		if is_instance_valid(item["node"]):
+			_free_actor(item["node"] as Node3D)
+	_leftovers.clear()
+
+
+func _tick_leftovers(delta: float) -> void:
+	if _leftovers.is_empty():
+		return
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	for item: Dictionary in _leftovers.duplicate():
+		if not is_instance_valid(item["node"]):
+			_leftovers.erase(item)
+			continue
+		var node: Node3D = item["node"] as Node3D
+		item["left_s"] = float(item["left_s"]) - delta
+		var distance: float = node.global_position.distance_to(world.get_player_position())
+		var is_seen: bool = camera != null and distance < LEFTOVER_M * 1.5 and camera.is_position_in_frustum(node.global_position + Vector3.UP)
+		if not is_seen or float(item["left_s"]) <= 0.0:
+			_free_actor(node)
+			_leftovers.erase(item)
 
 
 ## Takes everything off the stage.
@@ -768,6 +867,7 @@ func _cleanup() -> void:
 	data = null
 	_restored = false
 	_is_ending = false
+	_refresh_targets()
 	if is_inside_tree():
 		_apply_input_lock()
 	cleaned.emit()
@@ -917,6 +1017,8 @@ func _spawn(entry: CastEntry) -> Node3D:
 	if node == null:
 		return null
 	_actors[entry.id] = node
+	if entry.kind == CastEntry.ZONE:
+		MapMarkers.set_circle(entry.id, node.global_position, float(entry.params["radius"]))
 	var short_name: StringName = entry.behaviour if entry.behaviour != &"" else StageBuilder.default_behaviour(entry)
 	if short_name != &"":
 		var act: StageBehaviour = _make_behaviour(short_name)
@@ -966,7 +1068,10 @@ func _borrow_partner(entry: CastEntry, at: Transform3D) -> Node3D:
 	if node == null:
 		return null
 	_borrowed[entry.id] = true
-	if entry.place != &"" and not _restored_here(entry):
+	if _restored_here(entry):
+		# Back at a checkpoint in the middle of his part: he stands and does what the checkpoint says.
+		return node
+	if entry.place != &"":
 		_place_node(node, at)
 	var order_id: StringName = entry.params.get("order", Partner.ORDER_FOLLOW) as StringName
 	if node is Partner:
@@ -977,9 +1082,9 @@ func _borrow_partner(entry: CastEntry, at: Transform3D) -> Node3D:
 	return node
 
 
-## After a checkpoint a partner whose part began in an earlier step stays with the player.
+## After a checkpoint a partner whose part began in an earlier step stays where the checkpoint has put him.
 func _restored_here(entry: CastEntry) -> bool:
-	if not _restored or entry.params.get("order", &"") as StringName != &"":
+	if not _restored:
 		return false
 	var first: int = data.find_step(entry.from_step) if entry.from_step != &"" else 0
 	return first < MissionManager.step_index
@@ -1048,6 +1153,8 @@ func _spawn_suspect(entry: CastEntry, at: Transform3D) -> Node3D:
 	suspect.radio_identity.name_key = CharacterCatalog.get_name_key(entry.model)
 	scoring.watch(entry.id, suspect)
 	suspect.arrested.connect(_on_suspect_arrested)
+	# "Down": brought down with a tackle, or out of breath / talked down onto his knees.
+	suspect.arrestable.state_changed.connect(_on_suspect_state.bind(entry.id))
 	suspect.escaped.connect(_on_suspect_escaped)
 	if bool(p.get("calm", false)):
 		suspect.arrestable.remove_from_group(ArrestableComponent.GROUP)
@@ -1100,17 +1207,23 @@ func _despawn(id: StringName) -> void:
 		_borrowed.erase(id)
 		people.release(id)
 		return
+	if entries.has(id) and entries[id].kind == CastEntry.ZONE:
+		MapMarkers.clear_circle(id)
 	vehicles.ended(id)
 	scoring.unwatch(id)
 	if is_instance_valid(node):
-		if node is Suspect:
-			var suspect: Suspect = node as Suspect
-			var driver: GetawayDriver = suspect.get_driver()
-			if driver != null:
-				driver.queue_free()
-			if suspect.mode == Suspect.Mode.IN_VEHICLE and is_instance_valid(suspect.vehicle):
-				RearDoorPoint.ensure(suspect.vehicle).remove_prisoner(suspect)
-		node.queue_free()
+		_free_actor(node)
+
+
+func _free_actor(node: Node3D) -> void:
+	if node is Suspect:
+		var suspect: Suspect = node as Suspect
+		var driver: GetawayDriver = suspect.get_driver()
+		if driver != null:
+			driver.queue_free()
+		if suspect.mode == Suspect.Mode.IN_VEHICLE and is_instance_valid(suspect.vehicle):
+			RearDoorPoint.ensure(suspect.vehicle).remove_prisoner(suspect)
+	node.queue_free()
 
 
 func _despawn_all() -> void:
@@ -1136,10 +1249,14 @@ func _refresh_targets() -> void:
 		var use: Interactable = _actors[id].get_node_or_null(^"Use") as Interactable
 		if use == null:
 			continue
-		var opens_game: bool = running and step.step_type == &"minigame" and step.params.get("at", &"") as StringName == id
+		var opens_game: bool = running and step.step_type == &"minigame" and (step.params.get("at", &"") as StringName) == id
 		var is_free: bool = bool(entry.params.get("always", false)) or entry.kind == CastEntry.FIRE \
 				or (entry.kind == CastEntry.ITEM and _is_bonus_item(id))
 		use.enabled = not resolved.has(id) and (opens_game or is_free or (is_target and step.step_type in [&"interact", &"collect", &"boat_rescue", &"wait"]))
+	for id: StringName in _world_points.keys():
+		if is_instance_valid(_world_points[id]):
+			_world_points[id].enabled = _world_points[id].has_meta(&"has_use") \
+					or (running and step.step_type == &"interact" and String(id).begins_with(String(step.target_id)))
 	# Partners who are a talk target without a cast line.
 	if running and (step.step_type == &"talk" or step.step_type == &"interact") and not _actors.has(step.target_id):
 		_set_talk_enabled(step.target_id, _talking_to != step.target_id)
@@ -1196,6 +1313,8 @@ func get_objective_point() -> Variant:
 		if distance < best_m:
 			best_m = distance
 			best = node.global_position
+	if best == null and _world_points.has(target):
+		return _world_points[target].global_position
 	return best
 
 
@@ -1232,7 +1351,7 @@ func _on_thing_used(id: StringName) -> void:
 	if entry.params.has("noise") and _actors.has(id):
 		noise(_actors[id].global_position, float(entry.params["noise"]))
 	var step: MissionStep = MissionManager.get_current_step()
-	if step != null and step.step_type == &"minigame" and step.params.get("at", &"") as StringName == id:
+	if step != null and step.step_type == &"minigame" and (step.params.get("at", &"") as StringName) == id:
 		_open_step_minigame(step)
 		return
 	if entry.kind == CastEntry.ITEM:
@@ -1253,6 +1372,11 @@ func _on_silent_takedown(target: Node3D) -> void:
 		return
 	resolve(suspect.suspect_id, &"neutralized")
 	report(&"neutralized", suspect.suspect_id)
+
+
+func _on_suspect_state(state: int, _old_state: int, id: StringName) -> void:
+	if state == ArrestableComponent.State.DOWN or state == ArrestableComponent.State.KNEELING:
+		report(&"tackled", id)
 
 
 func _on_suspect_arrested(suspect: Suspect) -> void:
@@ -1326,6 +1450,7 @@ func _physics_process(delta: float) -> void:
 		_down_left_s -= delta
 		if _down_left_s < 0.0 and world.player.health.is_wounded:
 			go_to_hospital()
+	_tick_leftovers(delta)
 	if story == null or _root.process_mode == Node.PROCESS_MODE_DISABLED:
 		return
 	_step_started_s += delta
@@ -1378,6 +1503,8 @@ func _place_node(node: Node3D, where: Transform3D) -> void:
 		(node as StagePerson).place_at(where)
 	elif node is Partner:
 		(node as Partner).place_at(where)
+	elif node is StageDog:
+		(node as StageDog).place_at(where)
 	else:
 		node.global_transform = where
 

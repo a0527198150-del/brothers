@@ -1,0 +1,108 @@
+keys,he
+STAGE_PROMPT_TALK,לדבר
+STAGE_PROMPT_TAKE,לקחת
+STAGE_PROMPT_USE,להשתמש
+STAGE_PROMPT_EXTINGUISH,לכבות את האש
+STAGE_PROMPT_CLIMB_UP,לטפס למעלה
+STAGE_PROMPT_CLIMB_DOWN,לרדת
+STAGE_PROMPT_EVACUATE,להוציא את כולם החוצה
+STAGE_PROMPT_NOTE,לקרוא את הפתק
+STAGE_TIMER_DEFAULT,נשאר זמן
+STAGE_FAIL_TAIL_NOTICED,הוא שם לב שעוקבים אחריו
+STAGE_FAIL_TAIL_LOST,איבדת אותו
+STAGE_FAIL_LEFT_AREA,עזבת את המקום לזמן רב מדי
+STAGE_SCORE_CHOICE,החלטה טובה
+STAGE_SCORE_UNHARMED,עצור בלי שנפגע
+STAGE_SCORE_SHOUT,נכנע אחרי צעקה בלבד
+STAGE_SCORE_NO_SHOOTING,נעצר לפני שירה
+STAGE_SCORE_CIVILIAN_HURT,אזרח נפגע
+STAGE_SCORE_NEEDLESS_SHOT,ירייה בלי סכנה
+STAGE_SCORE_LIFE_SAVED,חיים שניצלו
+STAGE_SCORE_CIVILIAN_SAVED,אזרח שהוצא מסכנה
+STAGE_SCORE_EVIDENCE_LOST,ראיה שהלכה לאיבוד
+STAGE_SCORE_PLAYER_DOWN,נפצעת במהלך המשימה
+STAGE_SCORE_CIVILIANS_SAFE,אף אזרח לא נפגע
+STAGE_SCORE_TIME,זמן טוב
+STAGE_SCORE_DAMAGE,נזק לרכוש של אחרים
+STAGE_TAIL_NERVOUS,הוא מתחיל לחשוד. כדאי לתת לו להתרחק.
+STAGE_GUARD_ALARM,משטרה! לכאן!
+STAGE_PLAYER_DOWN,נפצעת. השותף בדרך אליך. אפשר לזחול לאט.
+STAGE_HOSPITAL_FEE,התעוררת אצל ד״ר לוי בבית החולים. הטיפול עלה ${money}.
+STAGE_HOSPITAL_FREE,התעוררת אצל ד״ר לוי בבית החולים. הכול בסדר.
+STAGE_MEIR_NOT_SENDING_RAAM,מאיר: את רעם לא שולחים אחרי ילדים.
+STAGE_SUSPECT_SEEN,החשוד נראה שוב
+STAGE_SUSPECT_LOST,החשוד נעלם מהעין. מחפשים בתוך העיגול במפה.
+STAGE_SCENE_SKIP,[{key}] לדלג
+STAGE_PHOTO_GOOD,תמונה טובה. נשמרה בתיק.
+STAGE_PHOTO_NOTHING,אין כאן משהו חשוב לתיק
+STAGE_METERS,{m} מ׳
+STAGE_METER_TAIL,חשד
+STAGE_METER_TOO_FAR,הוא מתרחק. עוד {s} שניות
+STAGE_METER_LISTEN,מקשיבים
+STAGE_METER_SEARCH,חיפוש. עוד {s} שניות
+STAGE_BINOCULARS_HELP,[{mark}] לסמן · [{close}] להוריד את המשקפת
+STAGE_CAMERA_HELP,לצלם בלחצן הירי · [{close}] להוריד את המצלמה
+STAGE_OFFER_PHONE,{name} על הקו. לענות?
+STAGE_OFFER_CAMERA,המוקד ראה משהו במצלמה. לשמוע?
+STAGE_NEXT_REST,היום נגמר. {name} מחכה לך מחר בבוקר.
+STAGE_NEXT_PARTNER,ל{name} יש משהו בשבילך
+STAGE_NEXT_NOTE,יש פתק חדש על הלוח בתחנה
+STAGE_NEXT_RESIDENT,מישהו מחפש אותך. הסימן מופיע במפה.
+STAGE_WEEKDAY_0,יום ראשון
+STAGE_WEEKDAY_1,יום שני
+STAGE_WEEKDAY_2,יום שלישי
+STAGE_WEEKDAY_3,יום רביעי
+STAGE_WEEKDAY_4,יום חמישי
+STAGE_WEEKDAY_5,יום שישי
+STAGE_WEEKDAY_6,יום שבת
+STAGE_CHAT_RAFI_1,עוד סיבוב אחד ברגל. ככה מכירים שכונה.
+STAGE_CHAT_RAFI_2,לא הכול בבת אחת. רחוב אחד בכל פעם.
+STAGE_CHAT_RAFI_3,אבא שלך היה עומד בדיוק כאן ושותה תה.
+STAGE_CHAT_RAFI_4,תסתכל לאנשים בעיניים. הם יספרו לך לבד.
+STAGE_CHAT_MEIR_1,רעם אכל לי את הכריך. שוב.
+STAGE_CHAT_MEIR_2,אם צריך מישהו שירוץ – אני כבר רץ.
+STAGE_CHAT_MEIR_3,ספרתי את המדרגות פה. עשרים ושתיים. אל תשאל למה.
+STAGE_CHAT_MEIR_4,רעם אומר שאתה בסדר. הוא לא אומר את זה על כל אחד.
+STAGE_CHAT_BUDDY_1,תביא לי אותה בלי שריטות ואני מאושר.
+STAGE_CHAT_BUDDY_2,המנוע הזה זקן ממני. אבל הוא עוד עובד.
+STAGE_CHAT_BUDDY_3,שמעת את הצליל הזה? זה צליל של שמן ישן.
+STAGE_CHAT_BUDDY_4,לך להציל את העיר. אני אציל את הבלמים.
+STAGE_CHAT_SHALOM_1,המוקד שקט. אני אוהב כשהמוקד שקט.
+STAGE_CHAT_SHALOM_2,אם אני מדבר לאט זה סימן שהכול בסדר.
+STAGE_CHAT_SHALOM_3,שמתי לך קומקום. הוא רועד קצת אבל עובד.
+STAGE_CHAT_SHALOM_4,אני רואה לך את העיניים. תישן קצת.
+STAGE_NUMBER_SIDE,משימת צד
+STAGE_NUMBER_SPY,משימת מרגל
+STAGE_NUMBER_PARTNER,משימת שותף
+STAGE_REPORT_TITLE,דוח משימה
+STAGE_REPORT_SCORE,ציון {score} · {grade}
+STAGE_REPORT_BEST,השיא שלך עד עכשיו: {score}
+STAGE_REPORT_TIME,זמן: {minutes}:{seconds}
+STAGE_REPORT_OBJECTIVES,יעדים
+STAGE_REPORT_LINES,מה נספר
+STAGE_REPORT_POINTS,{points} נקודות
+STAGE_REPORT_BOUNTY,פרס על הראש: ${money} לכסף האישי
+STAGE_REPORT_NOT_CLEAN,המעצר לא היה נקי. הכסף לא הוכפל.
+STAGE_REPORT_CLOSE,[{key}] להמשיך
+STAGE_FAIL_RETRY,[{key}] לנסות שוב מנקודת הביקורת
+STAGE_BRIEFING_WAIT,[{key}] לחכות בתחנה עד {day} בשעה {hour}
+STAGE_TODAY,היום
+STAGE_TOMORROW,מחר
+STAGE_BRIEFING_REPLAY,[{key}] לשחק שוב
+STAGE_BRIEFING_BEST,הושלמה. הציון הטוב ביותר: {score}
+MISSION_BLOCKED_REST,רפי: ננוח עד מחר. גם שוטרים צריכים לישון.
+MISSION_BLOCKED_RANK,רפי: עוד לא. לדבר כזה צריך דרגת {rank}. נעבוד עוד קצת ברחובות ונחזור לזה.
+MISSION_BLOCKED_WEEKDAY,זה קורה רק ב{day}. אפשר לחכות בתחנה.
+MISSION_BLOCKED_HOURS,אפשר לצאת לזה רק בין {from} ל-{to}. אפשר לחכות בתחנה.
+PLAYER_ACTION_SILENT_TAKEDOWN,להפתיע מאחור (החזקה)
+MINIGAME_DONE,זה עובד
+MINIGAME_LOCK_TITLE,פריצת מנעול
+MINIGAME_LOCK_HELP,[{use}] לתפוס את הפין כשהוא בתוך הפס הירוק · [{leave}] לעזוב
+MINIGAME_LOCK_PIN,נתפס
+MINIGAME_LOCK_MISS,הפין החליק. עוד פעם.
+MINIGAME_CABLE_TITLE,לוח החשמל
+MINIGAME_CABLE_HELP,מחברים כל כבל לשקע באותו צבע. חיצים לבחור · [{use}] לחבר · [{leave}] לעזוב
+MINIGAME_CABLE_WRONG,ניצוץ. זה לא השקע שלו.
+MINIGAME_CABLE_RIGHT,מחובר
+STAGE_CHAPTER_0,תחנה ריקה
+STAGE_CHAPTER_1,פרק 1 – הנחש

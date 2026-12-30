@@ -26,6 +26,19 @@ static func weekday_of(day: int) -> int:
 	return posmod(day - 1, DAYS_PER_WEEK)
 
 
+## 20.5 -> "20:30".
+static func format_hour(hour: float) -> String:
+	var minutes: int = roundi(fposmod(hour, HOURS_PER_DAY) * 60.0)
+	@warning_ignore("integer_division")
+	return "%02d:%02d" % [minutes / 60 % 24, minutes % 60]
+
+
+## Day (counted from this one: 0 = today) and hour after some hours have passed.
+static func moment_after(hour: float, hours: float) -> Vector2:
+	var total: float = hour + hours
+	return Vector2(floorf(total / HOURS_PER_DAY), fposmod(total, HOURS_PER_DAY))
+
+
 ## The window of a mission as [from, to) hours; to may be smaller than from (over midnight). [] = any hour.
 static func window_hours(data: MissionData) -> Array[float]:
 	match data.time_window:

@@ -11,7 +11,8 @@ Columns: line_id,text_key,speak_text,speaker,speak_override
   speak_override hand-written text that wins over speak_text (kept between runs; edit this column)
 
 Which lines get a voice:
-  - every text key of data/dialogues.csv (speaker from there),
+  - every text key of data/dialogues.csv and data/dialogues/*.csv (speaker from there; so a mission author
+    writes no voice rows, only an override in data/voice/parts/<area>.csv when a word is read wrong),
   - radio protocol: RADIO_ACK_*, RADIO_NO_UNITS (RadioSystem acks, dispatcher answers),
   - the player's shouts PLAYER_SHOUT_*,
   - every row of data/voice/parts/*.csv (other areas add their lines there: line_id,text_key,speak_text,
@@ -29,6 +30,8 @@ Which lines get a voice:
 A subtitle with another placeholder than {player} (and {unit} in per-partner lines) cannot be one recorded
 sentence: it is skipped unless it has a speak_override. Order = generation priority (shouts, chapter-0
 dialogue, radio protocol, per-speaker lines, chapter 1, parts).
+Characters of data/characters/people.json without a profile get one in data/voice/voice_profiles.json (pitch from
+there; boys are "spy": subtitles only until the ear test).
 Run from the repo root:  python3 tools/voice/build_voice_lines.py [--check]
   --check  only reports whether the file would change (exit 1 if it would).
 """
@@ -44,6 +47,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 STRINGS = os.path.join(ROOT, "localization", "strings.csv")
 STRING_PARTS = os.path.join(ROOT, "localization", "parts", "*.csv")
 DIALOGUES = os.path.join(ROOT, "data", "dialogues.csv")
+DIALOGUE_PARTS = os.path.join(ROOT, "data", "dialogues", "*.csv")
+PEOPLE = os.path.join(ROOT, "data", "characters", "people.json")
+PROFILES = os.path.join(ROOT, "data", "voice", "voice_profiles.json")
 VOICE_LINES = os.path.join(ROOT, "data", "voice", "voice_lines.csv")
 VOICE_PARTS = os.path.join(ROOT, "data", "voice", "parts", "*.csv")
 UNITS = os.path.join(ROOT, "data", "radio", "units.json")
@@ -234,7 +240,10 @@ def speaker_rows(texts, per_speaker, existing_by_id, partners, skipped):
 def build(texts, existing_maps, partners):
     existing, existing_by_id = existing_maps
     per_speaker = {k for k in texts if PER_PARTNER_KEYS.match(k)} | (load_shared_ack_keys(partners) & set(texts))
-    dialogue_rows = read_csv_rows(DIALOGUES)[1:] if os.path.exists(DIALOGUES) else []
+    dialogue_rows = []
+    for path in [DIALOGUES] + sorted(glob.glob(DIALOGUE_PARTS)):
+        if os.path.exists(path):
+            dialogue_rows.extend(read_csv_rows(path)[1:])
     dialogue_speakers = {}
     dialogue_order = []
     for row in dialogue_rows:
@@ -311,6 +320,35 @@ def build(texts, existing_maps, partners):
     return out, skipped
 
 
+def sync_profiles(check_only):
+    """Adds a voice profile for every character of people.json that has none. True when the file changes."""
+    if not os.path.exists(PEOPLE) or not os.path.exists(PROFILES):
+        return False
+    with open(PEOPLE, encoding="utf-8") as handle:
+        people = json.load(handle)["characters"]
+    with open(PROFILES, encoding="utf-8") as handle:
+        text = handle.read()
+    known = json.loads(text)["speakers"]
+    lines = []
+    for name, person in people.items():
+        if name in known:
+            continue
+        spy = person.get("kind") == "spy"
+        pitch = max(float(person.get("pitch", 1.0)), 1.28) if spy else float(person.get("pitch", 1.0))
+        speed = 1.1 if person.get("kind") in ("spy", "suspect") else 1.0
+        lines.append('\t\t"%s": {"pitch": %s, "speed": %s%s}' % (name, pitch, speed, ', "spy": true' if spy else ""))
+    if not lines:
+        return False
+    if not check_only:
+        end = text.rindex("}", 0, text.rindex("}", 0, text.rindex("}")))
+        text = text[:end + 1] + ",\n" + ",\n".join(lines) + text[end + 1:]
+        json.loads(text)
+        with open(PROFILES, "w", encoding="utf-8", newline="") as handle:
+            handle.write(text)
+        print("%d voice profiles added" % len(lines))
+    return True
+
+
 def to_csv(rows):
     buffer = io.StringIO()
     writer = csv.writer(buffer, lineterminator="\n")
@@ -327,6 +365,7 @@ def main(argv):
     text = to_csv(rows)
     current = open(VOICE_LINES, encoding="utf-8").read() if os.path.exists(VOICE_LINES) else ""
     changed = text != current
+    changed = sync_profiles(check_only) or changed
     for key, reason in skipped:
         print("skipped %s: %s" % (key, reason))
     speakers = {}
