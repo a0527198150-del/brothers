@@ -634,6 +634,7 @@ func _move_normal(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= tuning.gravity * delta
 	move_and_slide()
+	StepClimb.climb(self, target_velocity)
 	if in_cover:
 		_cover_point = global_position + (_cover_point - global_position).project(_cover_normal)
 	var flat_speed: float = Vector2(velocity.x, velocity.z).length()
