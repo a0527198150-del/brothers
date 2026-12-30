@@ -27,6 +27,8 @@ var light_positions: PackedVector3Array = PackedVector3Array()
 ## One MultiMesh of halo billboards for all lamps (1 draw call), shown at night only.
 var halos: MultiMeshInstance3D = null
 var max_lights: int = 6
+## 0..1: the camera is in a dark place by day (the river tunnel): the lamps there burn too.
+var cave: float = 0.0
 var _lights: Array[OmniLight3D] = []
 var _timer: float = 0.0
 var _cells: Dictionary = {}
@@ -99,7 +101,7 @@ func _process(delta: float) -> void:
 
 
 func refresh() -> void:
-	_night = _read_night_factor()
+	_night = maxf(_read_night_factor(), cave)
 	var cam: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
 	var origin: Vector3 = cam.global_position if cam != null else Vector3.ZERO
 	var forward: Vector3 = -cam.global_basis.z if cam != null else Vector3.FORWARD

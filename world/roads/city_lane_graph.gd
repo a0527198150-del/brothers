@@ -32,6 +32,11 @@ var segment_lanes: PackedInt32Array = PackedInt32Array()
 ## Junctions with a traffic light: node index per light index, and the other way round.
 var light_nodes: PackedInt32Array = PackedInt32Array()
 var light_of_node: Dictionary[int, int] = {}
+## Per light: turn of the junction (rad; its local X / Z axes run along the two streets), half width of the street
+## along local Z (x) and along local X (y), and which axis is the main road (StreetKit.AXIS_X / AXIS_Z).
+var light_yaw: PackedFloat32Array = PackedFloat32Array()
+var light_half: PackedVector2Array = PackedVector2Array()
+var light_main_axis: PackedInt32Array = PackedInt32Array()
 var net: RoadNetwork = null
 
 ## Lane ids per link: "in travel direction a -> b" and "b -> a", from the innermost lane out.
@@ -56,6 +61,7 @@ func _build() -> void:
 		if n.control == RoadNetwork.Rule.LIGHT:
 			light_of_node[n.index] = light_nodes.size()
 			light_nodes.append(n.index)
+			_measure_light(n)
 	for l: RoadNetwork.Link in net.links:
 		_forward.append(PackedInt32Array())
 		_back.append(PackedInt32Array())
@@ -63,6 +69,32 @@ func _build() -> void:
 			_link_lanes(l)
 	for n2: RoadNetwork.RoadNode in net.nodes:
 		_node_lanes(n2)
+
+
+## Turn, widths and main road of a junction with a light.
+func _measure_light(n: RoadNetwork.RoadNode) -> void:
+	var main: RoadNetwork.Arm = null
+	for a: RoadNetwork.Arm in n.car_arms():
+		if main == null or a.link.road.rank > main.link.road.rank or (a.link.road.rank == main.link.road.rank and a.link.road.half > main.link.road.half + 0.1):
+			main = a
+	var along_x: bool = absf(main.dir.x) >= absf(main.dir.y)
+	# Local X runs along the main road when that road runs east-west, local Z when it runs north-south.
+	var x_dir: Vector2 = main.dir * signf(main.dir.x) if along_x else Vector2(main.dir.y, -main.dir.x) * signf(main.dir.y)
+	light_yaw.append(atan2(-x_dir.y, x_dir.x))
+	light_main_axis.append(StreetKit.AXIS_X if along_x else StreetKit.AXIS_Z)
+	var half: Vector2 = Vector2(3.0, 3.0)
+	for a2: RoadNetwork.Arm in n.car_arms():
+		if _light_axis(light_yaw.size() - 1, a2.dir) == StreetKit.AXIS_X:
+			half.y = maxf(half.y, a2.link.road.half)
+		else:
+			half.x = maxf(half.x, a2.link.road.half)
+	light_half.append(half)
+
+
+## Which of the two phases of light [param light] serves a road that leaves the junction towards [param dir].
+func _light_axis(light: int, dir: Vector2) -> int:
+	var x_dir: Vector2 = Vector2(cos(light_yaw[light]), -sin(light_yaw[light]))
+	return StreetKit.AXIS_X if absf(dir.dot(x_dir)) > 0.7071 else StreetKit.AXIS_Z
 
 
 func _add(points: PackedVector3Array, axis: int, speed: float, junction: bool) -> int:
@@ -99,6 +131,7 @@ func _link_lanes(l: RoadNetwork.Link) -> void:
 			if end_node.control == RoadNetwork.Rule.LIGHT:
 				lane_rule[id] = Rule.LIGHT
 				lane_light[id] = light_of_node[end_node.index]
+				lane_axis[id] = _light_axis(lane_light[id], arm.dir)
 				lane_stop_offset[id] = lane_length[id]
 			elif arm != null and RoadMesher._must_stop(end_node, arm):
 				lane_rule[id] = Rule.STOP if end_node.control == RoadNetwork.Rule.STOP else Rule.YIELD

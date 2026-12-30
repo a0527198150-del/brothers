@@ -8,7 +8,7 @@ extends SceneTree
 ## --chunk=x,y       only that chunk of the district (quick look while working)
 ## --layout-only     save the layout, bake nothing
 ## --bake-only       do not save the layout (tools/build_city.sh: several districts bake side by side)
-## --props           only rebuild the shared prop meshes (parked cars; after TrafficCar's bodies changed)
+## --props           only rebuild the shared vehicle meshes (parked cars, traffic; after TrafficCar's bodies changed)
 
 
 func _initialize() -> void:
@@ -28,6 +28,7 @@ func _initialize() -> void:
 			save_layout = false
 		elif arg == "--props":
 			ParkedCarKit.bake_meshes()
+			TrafficVehicleKit.bake_meshes()
 			quit(0)
 			return
 	var ids: Array[StringName] = []

@@ -56,6 +56,20 @@ static func mesh_of(kind: StringName, far: bool = false) -> ArrayMesh:
 	return m
 
 
+## An open umbrella (origin = the hand that holds it); white canopy, so the instance colour dyes it.
+static func umbrella_mesh() -> ArrayMesh:
+	if not _meshes.has(&"umbrella"):
+		var before: bool = WorldMeshBuilder.capture
+		WorldMeshBuilder.capture = false
+		var mb: WorldMeshBuilder = WorldMeshBuilder.new()
+		mb.add_cylinder(&"wire", Vector3(0.0, -0.12, 0.0), 0.012, 0.012, 0.86, 5)
+		mb.add_cylinder(&"barrier_white", Vector3(0.0, 0.5, 0.0), 0.56, 0.3, 0.12, 9)
+		mb.add_cylinder(&"barrier_white", Vector3(0.0, 0.62, 0.0), 0.3, 0.02, 0.07, 9)
+		WorldMeshBuilder.capture = before
+		_meshes[&"umbrella"] = KitMesh.merge(mb)
+	return _meshes[&"umbrella"]
+
+
 static func _at(x: float, y: float, z: float) -> Transform3D:
 	return Transform3D(Basis.IDENTITY, Vector3(x, y, z))
 

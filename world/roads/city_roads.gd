@@ -394,6 +394,27 @@ static func find_lane_route(from: Vector3, to: Vector3, heading: Vector3 = Vecto
 	return out
 
 
+## Lanes in driving order from lane [param from_lane] to lane [param to_lane], both included (empty = no way).
+static func lane_path(from_lane: int, to_lane: int) -> PackedInt32Array:
+	warm_up()
+	_prepare_astar()
+	var out: PackedInt32Array = PackedInt32Array()
+	for v: int in _astar.get_id_path(from_lane, to_lane):
+		out.append(v)
+	return out
+
+
+## The outermost (right-hand) lane next to [param pos] for traffic that runs towards [param heading]: {lane, offset}.
+static func curb_lane(pos: Vector3, heading: Vector3) -> Dictionary:
+	var n: Dictionary = nearest_lane(pos, heading)
+	if n.is_empty():
+		return n
+	var lane: int = int(n["lane"])
+	while _graph.lane_right[lane] >= 0:
+		lane = _graph.lane_right[lane]
+	return {"lane": lane, "offset": minf(float(n["offset"]), _graph.lane_length[lane])}
+
+
 ## Waypoints from [param from] to [param to] along the traffic lanes (right-hand side, through the right turn lanes),
 ## a point about every 14 m, closer in turns. The first point is the lane point next to [param from], the last one the lane
 ## point next to [param to]. Empty when no road is near. [param heading] = where a car already looks.

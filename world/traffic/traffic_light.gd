@@ -23,13 +23,13 @@ var _timer: float = GREEN_S
 var _lamp_mats: Array = [[], []]  # [axis][LightState] -> ShaderMaterial
 
 
+## When true the light keeps its phase (tests, cut-scenes).
+var hold_phase: bool = false
+
+
 func _ready() -> void:
 	_build()
 	_apply()
-
-
-## When true the light keeps its phase (tests, cut-scenes).
-var hold_phase: bool = false
 
 
 func _process(delta: float) -> void:
@@ -66,6 +66,16 @@ func force_phase(phase: int, hold: bool = false) -> void:
 	hold_phase = hold
 	if is_inside_tree():
 		_apply()
+
+
+## True while the light only blinks yellow (side streets late at night): the smaller street stops, then goes.
+func is_flashing() -> bool:
+	return false
+
+
+## The bigger street of the junction (it keeps driving while the light only blinks).
+func get_main_axis() -> int:
+	return StreetKit.AXIS_X
 
 
 func is_go(axis: int) -> bool:
