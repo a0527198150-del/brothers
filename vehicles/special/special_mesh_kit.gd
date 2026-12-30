@@ -4,6 +4,31 @@ extends VehicleMeshKit
 ## boats, trains and aircraft are made of. One surface per material id, so a whole vehicle costs few draw calls.
 
 
+## Boxes, cylinders and balls are one unit mesh stretched by the transform: a train has hundreds of parts, and a mesh
+## of its own for each costs time and a server resource.
+var _unit_box: BoxMesh = null
+var _unit_round: Dictionary[int, Mesh] = {}
+
+
+func add_box(id: StringName, size: Vector3, xform: Transform3D) -> void:
+	if _unit_box == null:
+		_unit_box = BoxMesh.new()
+	append_mesh(id, _unit_box, xform * Transform3D(Basis.from_scale(size), Vector3.ZERO))
+
+
+func add_cylinder(id: StringName, radius: float, height: float, xform: Transform3D, segments: int = 16) -> void:
+	var unit: CylinderMesh = _unit_round.get(segments) as CylinderMesh
+	if unit == null:
+		unit = CylinderMesh.new()
+		unit.top_radius = 1.0
+		unit.bottom_radius = 1.0
+		unit.height = 1.0
+		unit.radial_segments = segments
+		unit.rings = 1
+		_unit_round[segments] = unit
+	append_mesh(id, unit, xform * Transform3D(Basis.from_scale(Vector3(radius, height, radius)), Vector3.ZERO))
+
+
 ## Skins a row of cross-sections ([param rings]: same number of points each) with smooth normals. A ring point is
 ## shared by its neighbours; [param closed] joins the last point of a ring to the first. [param cap_start] /
 ## [param cap_end] close the ends with flat fans. [param sharp] = ring point indexes that stay a hard edge (chines).
@@ -94,11 +119,15 @@ func add_box_between(id: StringName, a: Vector3, b: Vector3) -> void:
 
 ## An ellipsoid (floats, domes, rotor hubs).
 func add_ellipsoid(id: StringName, center: Vector3, radius: Vector3, segments: int = 14, rings: int = 8) -> void:
-	var sphere: SphereMesh = SphereMesh.new()
-	sphere.radius = 1.0
-	sphere.height = 2.0
-	sphere.radial_segments = segments
-	sphere.rings = rings
+	var key: int = -(segments * 1000 + rings)
+	var sphere: SphereMesh = _unit_round.get(key) as SphereMesh
+	if sphere == null:
+		sphere = SphereMesh.new()
+		sphere.radius = 1.0
+		sphere.height = 2.0
+		sphere.radial_segments = segments
+		sphere.rings = rings
+		_unit_round[key] = sphere
 	append_mesh(id, sphere, Transform3D(Basis.from_scale(radius), center))
 
 

@@ -1,6 +1,6 @@
 extends Node
 ## The special vehicles inside the real game world with HUD, for pictures and for measuring. User args:
-## --do=boat|heli|heli_cam|drone|thermal|metro|metro_ride|station --out=<png> --night --storm --frames=N --at=x,y,z --yaw=deg.
+## --do=boat|heli|heli_cam|drone|thermal|freight|ship|metro|metro_ride|station --out=<png> --night --storm --frames=N --at=x,y,z --yaw=deg.
 ## Prints draw calls, primitives and the time of a physics step.
 
 var world: GameWorld = null
@@ -90,15 +90,25 @@ func _stage() -> void:
 			if _do == "thermal":
 				link.drone.set_thermal(true)
 		"boat":
-			var water: TestWater = TestWater.new()
-			world.world_root.add_child(water)
 			var at: Vector3 = _at if _at.is_finite() else Vector3(-200.0, 0.0, 900.0)
 			var b: Boat = link.spawn_boat(BoatCatalog.POLICE, at, _yaw, &"test_boat")
-			water.global_position = Vector3(at.x, water.global_position.y, at.z)
+			if not WaterProbe.has_surface():
+				var water: TestWater = TestWater.new()
+				world.world_root.add_child(water)
+				water.global_position = Vector3(at.x, water.global_position.y, at.z)
 			link.enter(b)
 			b.set_siren(true)
 			b.set_speed_kmh(48.0)
 			Input.action_press(&"throttle")
+		"freight":
+			var f: FreightLine = link.freight
+			_move_player(_at if _at.is_finite() else Vector3(1569.0, 0.1, 1334.0), _yaw)
+			f.controlled = true
+			f.head_s = f.track.closest(Vector3(1546.0, 0.4, 1350.0))
+			f.speed = 9.0
+		"ship":
+			_move_player(_at if _at.is_finite() else Vector3(190.0, 9.2, 1530.0), _yaw)
+			link.ships.call_ship(true)
 		"metro":
 			_move_player(_at if _at.is_finite() else Vector3(1312.5, 0.1, 1812.0), _yaw)
 			var run: MetroRun = link.metro.call_train(MetroPlan.STREET_4, 1, 1.5)
