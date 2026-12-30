@@ -196,8 +196,6 @@ func _spawn(job: Job) -> void:
 	job.car.traffic = sim.traffic
 	world_root.add_child(job.car)
 	job.car.place(sim.routes.snap_to_road(from))
-	if sim.traffic != null:
-		sim.traffic.emergency_vehicles.append(job.car)
 	var emergency: bool = job.kind in [AMBULANCE, FIRE_ENGINE, EXPERT]
 	job.car.set_siren(emergency or job.kind == TOW_TRUCK or job.kind == TECHNICIAN, PoliceCar.SirenTone.WAIL if emergency else PoliceCar.SirenTone.LIGHTS_ONLY)
 	job.car.arrived.connect(func(_car: UnitVehicle) -> void: _on_arrived(job))

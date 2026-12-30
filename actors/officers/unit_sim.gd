@@ -531,8 +531,6 @@ func show_unit(unit: PoliceUnit) -> UnitAgent:
 	agent.build(unit, self, on_road)
 	agents[unit.id] = agent
 	agent.officer_down.connect(func(_agent: UnitAgent, who: UnitOfficer) -> void: work.on_officer_down(unit, who))
-	if traffic != null:
-		traffic.emergency_vehicles.append(agent.vehicle)
 	if unit.task != null and unit.task.phase in [UnitTask.PHASE_WORK, UnitTask.PHASE_HOLD]:
 		work.on_shown(unit, agent, unit.task)
 	agent_shown.emit(agent)

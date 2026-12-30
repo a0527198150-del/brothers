@@ -18,6 +18,8 @@ signal blocked(vehicle: UnitVehicle, seconds: float)
 
 const POLICE_GROUP: StringName = &"police_vehicle"
 const GROUP: StringName = &"unit_vehicles"
+## The street brakes for it and pulls over for its siren (TrafficManager).
+const TRAFFIC_GROUPS: Array[StringName] = [&"traffic_hazards", &"siren_vehicle"]
 const BOX_Y: float = 0.75
 const ACCELERATION: float = 3.4
 const SIREN_ACCELERATION: float = 5.0
@@ -87,6 +89,8 @@ static func create(model_kind: StringName, in_police_group: bool = true) -> Unit
 
 func _ready() -> void:
 	add_to_group(GROUP)
+	for group: StringName in TRAFFIC_GROUPS:
+		add_to_group(group)
 	sync_to_physics = false
 	collision_layer = Constants.PHYSICS_LAYER_VEHICLES
 	collision_mask = Constants.PHYSICS_LAYER_WORLD | Constants.PHYSICS_LAYER_VEHICLES

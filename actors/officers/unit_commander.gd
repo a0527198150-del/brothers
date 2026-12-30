@@ -307,6 +307,9 @@ func _handle_partners(recipient: StringName, command_id: StringName, _mark: Dict
 func _handle_dispatch(command_id: StringName, mark: Dictionary) -> bool:
 	var player: Vector3 = sim.get_player_position()
 	var at: Vector3 = _request_point(mark)
+	# The vehicles area answers for plates and the tow truck itself (PlateRegistry, fleet).
+	if command_id in [&"plate_check", &"call_tow"] and sim.get_tree().get_first_node_in_group(OfficerWorld.VEHICLE_WORLD_GROUP) != null:
+		return false
 	match command_id:
 		&"plate_check":
 			check_plate(mark)

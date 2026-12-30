@@ -255,8 +255,3 @@ func deliver_prisoners() -> int:
 	door.prisoners.clear()
 	_loaded.clear()
 	return count
-
-
-func _exit_tree() -> void:
-	if sim != null and sim.traffic != null and vehicle != null:
-		sim.traffic.emergency_vehicles.erase(vehicle)

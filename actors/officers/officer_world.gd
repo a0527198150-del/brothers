@@ -13,6 +13,7 @@ extends Node
 signal partners_ready
 
 const GROUP: StringName = &"officer_world"
+const VEHICLE_WORLD_GROUP: StringName = &"vehicle_world"
 const TICK_S: float = 0.4
 const FIRST_MISSION: StringName = &"m_0_1"
 const MARKER: String = "unit_%s"
@@ -115,6 +116,7 @@ func _exit_tree() -> void:
 
 func _on_world_ready() -> void:
 	_link_roads()
+	_link_vehicle_world()
 	_update_partners()
 
 
@@ -137,6 +139,15 @@ func _link_roads() -> void:
 	var graph: DistrictTrafficGraph = DistrictTrafficGraph.build(layout, sim.work.lane_offset(), StreetKit.stop_line_distance(street), 11.0)
 	var none: Array[TrafficLight] = []
 	sim.set_roads(graph.graph, none, null)
+
+
+## The vehicles area (VehicleWorld, group "vehicle_world") has a chase director with backup cars of its own: orders to
+## one unit are carried out by the units here, orders to the dispatcher by the chase director.
+func _link_vehicle_world() -> void:
+	var vehicles: Node = get_tree().get_first_node_in_group(VEHICLE_WORLD_GROUP) if is_inside_tree() else null
+	var chase: Object = vehicles.get(&"chase") as Object if vehicles != null else null
+	if chase != null and &"takes_unit_orders" in chase:
+		chase.set(&"takes_unit_orders", false)
 
 
 func _link_calls() -> void:

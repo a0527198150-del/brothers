@@ -857,9 +857,6 @@ func make_suspect_car(parent: Node, car_name: String, at: Vector3, yaw: float, p
 	car.add_to_group(Suspect.SUSPECT_VEHICLES_GROUP)
 	parent.add_child(car)
 	car.place(Transform3D(Basis(Vector3.UP, yaw), at))
-	var traffic: TrafficManager = get_traffic()
-	if traffic != null:
-		traffic.emergency_vehicles.append(car)
 	return car
 
 

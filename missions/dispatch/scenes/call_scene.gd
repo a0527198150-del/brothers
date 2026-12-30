@@ -9,6 +9,9 @@ extends Node3D
 
 signal finished(ok: bool)
 
+## Cars of the street brake for nodes in this group (TrafficManager).
+const TRAFFIC_HAZARDS: StringName = &"traffic_hazards"
+
 const LEAVE_M: float = 120.0
 
 ## BOT actions: {"do": &"interact", "target": Interactable} (press or hold), {"do": &"go", "at": Vector3},
@@ -272,9 +275,7 @@ func add_car(where: Vector3, yaw: float, variant: int = TrafficCar.Variant.SEDAN
 
 
 func _block_traffic(node: Node3D) -> void:
-	var traffic: TrafficManager = director.get_traffic()
-	if traffic != null:
-		traffic.emergency_vehicles.append(node)
+	node.add_to_group(TRAFFIC_HAZARDS)
 
 
 ## A suspect of the call at [param where]; the director counts him. [param more]: SuspectConfig keys on top.

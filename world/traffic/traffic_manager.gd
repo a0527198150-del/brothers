@@ -93,9 +93,10 @@ var cars: Array[Car] = []
 var player: Node3D = null
 ## Extra obstacles cars brake for: a Callable returning PackedVector3Array (e.g. people on the road).
 var obstacle_provider: Callable = Callable()
-## Other emergency vehicles on the road (patrol units, ambulances: nodes with is_siren_on()): traffic stops
-## behind them, and pulls over for their siren like for the player's.
-var emergency_vehicles: Array[Node3D] = []
+## Things on the road that traffic stops behind (units, ambulances, crashed cars): Node3D in this group.
+const GROUP_HAZARD: StringName = &"traffic_hazards"
+## Vehicles with is_siren_on(): traffic pulls over for their siren like for the player's.
+const GROUP_SIREN: StringName = &"siren_vehicle"
 var _sirens: PackedVector3Array = PackedVector3Array()
 
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -413,16 +414,14 @@ func step(delta: float) -> void:
 
 func _read_emergency_vehicles() -> void:
 	_sirens.clear()
-	for i: int in range(emergency_vehicles.size() - 1, -1, -1):
-		var node: Node3D = emergency_vehicles[i]
-		if not is_instance_valid(node):
-			emergency_vehicles.remove_at(i)
-			continue
-		if node == player or not node.is_inside_tree():
-			continue
-		_obstacles.append(node.global_position)
-		if node.has_method(&"is_siren_on") and node.call(&"is_siren_on") == true:
-			_sirens.append(node.global_position)
+	if not is_inside_tree():
+		return
+	for node: Node in get_tree().get_nodes_in_group(GROUP_HAZARD):
+		if node != player and node is Node3D:
+			_obstacles.append((node as Node3D).global_position)
+	for node: Node in get_tree().get_nodes_in_group(GROUP_SIREN):
+		if node != player and node is Node3D and node.has_method(&"is_siren_on") and node.call(&"is_siren_on") == true:
+			_sirens.append((node as Node3D).global_position)
 
 
 func _step_car(car: Car, delta: float, ppos: Vector3, siren: bool) -> void:
