@@ -30,10 +30,6 @@ func _ready() -> void:
 
 ## When true the light keeps its phase (tests, cut-scenes).
 var hold_phase: bool = false
-## True while the light is broken (see set_out_of_order()).
-var out_of_order: bool = false
-var _out_lit: bool = false
-var _out_directed: bool = false
 
 
 func _process(delta: float) -> void:
@@ -60,6 +56,12 @@ func get_state(axis: int) -> int:
 		4:
 			z_state = LightState.YELLOW
 	return x_state if axis == StreetKit.AXIS_X else z_state
+
+
+## True while the light is broken (see set_out_of_order()).
+var out_of_order: bool = false
+var _out_lit: bool = false
+var _out_directed: bool = false
 
 
 ## Out of order (dispatch call "broken light"): the yellow lamps blink ([param lit]) and every approach has to stop,
