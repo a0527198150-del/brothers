@@ -36,6 +36,10 @@ static func ensure(vehicle: Node3D) -> RearDoorPoint:
 	door.target = vehicle
 	door.position = DOOR_OFFSET
 	door.capacity = VAN_CAPACITY if vehicle.is_in_group(VAN_GROUP) else CAR_CAPACITY
+	var any: DrivableVehicle = vehicle as DrivableVehicle
+	if any != null:
+		door.capacity = any.get_prisoner_capacity()
+		door.position = any.get_prisoner_door()
 	door.enabled = false
 	vehicle.add_child(door)
 	return door
@@ -58,6 +62,8 @@ func add_prisoner(prisoner: Node3D) -> bool:
 	if get_free_seats() <= 0 or prisoners.has(prisoner):
 		return false
 	prisoners.append(prisoner)
+	if target is DrivableVehicle:
+		(target as DrivableVehicle).seat_person(prisoner, VehicleModel.Who.PRISONER, true)
 	enabled = _escorts > 0 and get_free_seats() > 0
 	prisoner_loaded.emit(prisoner)
 	return true
@@ -66,6 +72,8 @@ func add_prisoner(prisoner: Node3D) -> bool:
 ## Takes [param prisoner] out (booking at the station).
 func remove_prisoner(prisoner: Node3D) -> void:
 	prisoners.erase(prisoner)
+	if target is DrivableVehicle:
+		(target as DrivableVehicle).release_person(prisoner)
 
 
 func _prune() -> void:

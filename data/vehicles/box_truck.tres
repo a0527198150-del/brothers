@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="VehicleSpec" format=3]
+
+[ext_resource type="Script" path="res://data/vehicles/vehicle_spec.gd" id="1_jqwtv"]
+[ext_resource type="Script" path="res://vehicles/vehicle_tuning.gd" id="2_2anxc"]
+
+[sub_resource type="Resource" id="Resource_bfj0k"]
+script = ExtResource("2_2anxc")
+mass_kg = 5800.0
+center_of_mass = Vector3(0, 0.6, 0.45)
+torque_curve_rpm = PackedFloat32Array(800, 2000, 3500, 4800, 6000)
+torque_curve_nm = PackedFloat32Array(359.30966, 437.62076, 460.6534, 442.2273, 368.52274)
+gear_ratios = PackedFloat32Array(3.1, 2, 1.45, 1.1)
+final_drive = 8.00044265654111
+max_speed_kmh = 108.0
+max_reverse_kmh = 18.0
+drag_coefficient = 1.436292
+rolling_resistance = 46.4
+downforce_coefficient = 4.308571428571429
+brake_force_n = 31320.000000000004
+handbrake_force_n = 30160.0
+hold_brake_force_n = 10440.0
+max_steer_low_speed_rad = 0.62
+max_steer_high_speed_rad = 0.0815
+steer_falloff_kmh = 90.0
+steer_speed_rad_s = 1.8499999999999999
+wheel_radius_m = 0.46
+suspension_rest_m = 0.24
+suspension_travel_m = 0.28
+suspension_stiffness = 55.0
+max_suspension_force_n = 54520.0
+front_grip = 2.25
+rear_grip = 2.25
+roll_influence = 0.08
+anti_roll_angle_nm_per_kg = 14.0
+anti_roll_rate_nm_per_kg = 2.6
+
+[resource]
+script = ExtResource("1_jqwtv")
+id = &"box_truck"
+name_key = "CAR_NAME_BOX_TRUCK"
+kind = &"heavy"
+body = &"box_truck"
+length = 7.6
+width = 2.34
+height = 3.1
+axle_z = PackedFloat32Array(2.55, -2.05)
+track = 0.9
+wheel_radius = 0.46
+wheel_width = 0.27
+dual_rear = true
+boxes = Array[AABB]([AABB(-1.1232, 0.55, -3.8, 2.2464, 0.6, 7.6), AABB(-1.17, 0.98, -3.8, 2.34, 2.07, 5.3), AABB(-0.98, 1.1, 1.5, 1.96, 1.2, 1.6)])
+seats = PackedVector3Array(0.48, 1.84, 2.08, -0.48, 1.84, 2.08)
+prisoner_seats = PackedInt32Array()
+speed_rating = 4
+control_rating = 3
+durability_rating = 8
+paint_a = Color(0.12, 0.22, 0.45, 1)
+paint_b = Color(0.86, 0.87, 0.88, 1)
+palette = PackedColorArray(0.12, 0.22, 0.45, 1, 0.55, 0.08, 0.06, 1, 0.85, 0.86, 0.87, 1, 0.1, 0.3, 0.2, 1)
+traffic_share = PackedFloat32Array(1, 1.5, 4, 4, 1, 0.6, 1.5)
+traffic_hours = Vector2(6, 20)
+engine_pitch = 0.62
+tuning = SubResource("Resource_bfj0k")

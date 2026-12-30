@@ -55,26 +55,12 @@ func test_builds_body_wheels_lights_and_text() -> void:
 	for wheel: VehicleWheel3D in _car.rear_wheels:
 		assert_true(wheel.use_as_traction and not wheel.use_as_steering, "rear wheel drives (RWD)")
 	assert_eq(_car.collision_layer, Constants.PHYSICS_LAYER_VEHICLES, "vehicle physics layer")
-	assert_not_null(_car.body_mesh, "body mesh")
-	var surfaces: int = _car.body_mesh.mesh.get_surface_count()
-	assert_true(surfaces >= 10 and surfaces <= 14, "body draw calls %d" % surfaces)
-	for id: StringName in PoliceCarBuilder.LIGHT_IDS:
-		assert_true(_car.materials.has(id), "light material %s" % id)
-	# Until the lead merges localization/parts/vehicle.csv into strings.csv the label shows the key.
-	var merged: bool = String(TranslationServer.translate(&"CAR_DOOR_TEXT")) != "CAR_DOOR_TEXT"
-	if not merged:
-		print("        note: CAR_DOOR_TEXT is not in strings.csv yet (merge localization/parts/vehicle.csv)")
-	var labels: int = 0
-	for child: Node in _car.get_children():
-		var label: Label3D = child as Label3D
-		if label != null:
-			labels += 1
-			if merged:
-				assert_true(has_hebrew_letter(label.text), "door text is Hebrew: '%s'" % label.text)
-			else:
-				assert_eq(label.text, "CAR_DOOR_TEXT", "door text uses the CAR_DOOR_TEXT key")
-	assert_eq(labels, 2, "door text on both sides")
-	assert_not_null(PoliceCarBuilder.get_badge_texture(), "badge texture")
+	assert_not_null(_car.model, "model")
+	assert_true(_car.model.near.mesh.get_surface_count() <= 2, "body and glass: at most two draw calls")
+	assert_eq(_car.model.far.mesh.get_surface_count(), 1, "one draw call from afar")
+	assert_eq(_car.spec.seat_count(), 4, "driver, partner and two in the back")
+	assert_true(_car.spec.prisoner_seats.size() >= 1, "a prisoner seat")
+	assert_true(_car.damage.push_bar, "the old cruiser has its push bar")
 
 
 func test_settles_on_its_wheels() -> void:
@@ -176,16 +162,18 @@ func test_exit_and_camera_inputs() -> void:
 func test_wet_road_lowers_grip_and_night_turns_on_headlights() -> void:
 	TimeWeather.set_wetness_immediate(1.0)
 	TimeWeather.set_night(true)
+	_car.set_controlled(true)
 	_car._poll_environment()
 	await _ticks(2)
 	var front: VehicleWheel3D = _car.front_wheels[0]
+	await _ticks(20)
 	assert_near(front.wheel_friction_slip, _car.tuning.front_grip * _car.tuning.wet_grip_factor, 0.001, "wet grip")
 	var spot: SpotLight3D = _car.get_node(^"HeadlightSpotL") as SpotLight3D
 	assert_true(spot.visible, "headlight spots at night")
 	TimeWeather.set_wetness_immediate(0.0)
 	TimeWeather.set_night(false)
 	_car._poll_environment()
-	await _ticks(2)
+	await _ticks(20)
 	assert_near(front.wheel_friction_slip, _car.tuning.front_grip, 0.001, "dry grip")
 	assert_false(spot.visible, "no headlight spots by day")
 

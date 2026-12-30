@@ -1,5 +1,7 @@
 # Hand-off: vehicle (stage 0)
 
+> Newer: `docs/handoff/cars.md` (all vehicles, drivers, chases, fleet). This file: stage 0.
+
 Author: vehicle agent, 2026-12-12/13. Godot 4.7.2, Compatibility renderer, Jolt physics.
 Owned folders: `vehicles/`, `audio/sfx/`, `audio/ambience/`, `tools/audio_synth/`, `shaders/vehicle_*`,
 plus `tests/unit/test_vehicle_*.gd`, `localization/parts/vehicle.csv`, `docs/screenshots/vehicle_*.png`.

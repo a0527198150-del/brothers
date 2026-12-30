@@ -521,6 +521,69 @@ def car_door_open():
 
 
 # ----------------------------------------------------------------------------------------------- driver
+def car_crash():
+    """Sheet-metal crunch: a low body hit, a dense burst of short metal rings, glass crumbs at the end."""
+    rnd = random.Random(771)
+    n = int(1.1 * SR)
+    out = [0.0] * n
+    thud = biquad([rnd.uniform(-1, 1) * math.exp(-i / (0.05 * SR)) for i in range(n)], "lp", 160, 0.9)
+    crunch = [rnd.uniform(-1, 1) * math.exp(-i / (0.13 * SR)) * (0.55 + 0.45 * math.sin(TWO_PI * 31 * i / SR)) for i in range(n)]
+    crunch = biquad(biquad(crunch, "bp", 900, 0.6), "peak", 2300, 1.4, 6)
+    for i in range(n):
+        out[i] = thud[i] * 5.0 + crunch[i] * 1.6
+    for _ in range(26):
+        at = int(rnd.expovariate(7.0) * SR)
+        f = rnd.choice([310, 470, 640, 910, 1330, 1870]) * rnd.uniform(0.92, 1.08)
+        d = rnd.uniform(0.02, 0.09) * SR
+        g = rnd.uniform(0.08, 0.3)
+        for i in range(at, min(n, at + int(d * 5))):
+            out[i] += g * math.sin(TWO_PI * f * (i - at) / SR) * math.exp(-(i - at) / d)
+    for _ in range(30):
+        at = int((0.12 + rnd.expovariate(3.6)) * SR)
+        f = rnd.uniform(3200, 7200)
+        d = rnd.uniform(0.006, 0.025) * SR
+        g = rnd.uniform(0.03, 0.11)
+        for i in range(at, min(n, at + int(d * 5))):
+            out[i] += g * math.sin(TWO_PI * f * (i - at) / SR) * math.exp(-(i - at) / d)
+    fade = int(0.08 * SR)
+    for i in range(fade):
+        out[n - 1 - i] *= i / fade
+    return norm_peak([math.tanh(v * 0.8) for v in out], -2.0)
+
+
+def tire_burst():
+    """A bang and the air rushing out."""
+    rnd = random.Random(772)
+    n = int(0.9 * SR)
+    bang = biquad([rnd.uniform(-1, 1) * math.exp(-i / (0.018 * SR)) for i in range(n)], "lp", 1400, 0.8)
+    hiss = biquad([rnd.uniform(-1, 1) * min(i / 400.0, 1.0) * math.exp(-i / (0.22 * SR)) for i in range(n)], "hp", 2600, 0.8)
+    flap = [0.35 + 0.65 * abs(math.sin(TWO_PI * 13 * i / SR)) for i in range(n)]
+    return norm_peak([bang[i] * 3.0 + hiss[i] * 0.6 * flap[i] for i in range(n)], -3.0)
+
+
+def computer_tone(notes):
+    """Short soft tones of the police computer: [(frequency, start s, length s)]."""
+    n = int((max(a + d for _, a, d in notes) + 0.06) * SR)
+    out = [0.0] * n
+    for f, start, length in notes:
+        s0 = int(start * SR)
+        m = int(length * SR)
+        for i in range(m):
+            env = min(i / 90.0, 1.0) * min((m - i) / 500.0, 1.0)
+            t = i / SR
+            if s0 + i < n:
+                out[s0 + i] += env * (math.sin(TWO_PI * f * t) + 0.25 * math.sin(TWO_PI * 2 * f * t)) * 0.5
+    return norm_peak(out, -9.0)
+
+
+def computer_ok():
+    return computer_tone([(740, 0.0, 0.09), (988, 0.1, 0.16)])
+
+
+def computer_alert():
+    return computer_tone([(880, 0.0, 0.11), (660, 0.13, 0.11), (880, 0.26, 0.11), (660, 0.39, 0.16)])
+
+
 def build_all(root, only):
     sfx = os.path.join(root, "audio", "sfx")
     amb = os.path.join(root, "audio", "ambience")
@@ -537,6 +600,10 @@ def build_all(root, only):
         ("radio_static", sfx, radio_static, False),
         ("car_door_open", sfx, car_door_open, False),
         ("car_door_close", sfx, car_door_close, False),
+        ("car_crash", sfx, car_crash, False),
+        ("tire_burst", sfx, tire_burst, False),
+        ("computer_ok", sfx, computer_ok, False),
+        ("computer_alert", sfx, computer_alert, False),
         ("rain_loop", amb, rain_loop, True),
         ("city_night_loop", amb, city_night_loop, True),
     ]

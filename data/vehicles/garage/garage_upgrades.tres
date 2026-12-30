@@ -1,0 +1,293 @@
+[gd_resource type="Resource" script_class="GarageCatalog" format=3]
+
+[ext_resource type="Script" path="res://data/vehicles/garage_catalog.gd" id="1_bb2hw"]
+[ext_resource type="Script" path="res://data/vehicles/garage_upgrade.gd" id="2_cvg0j"]
+
+[sub_resource type="Resource" id="Resource_mpi30"]
+script = ExtResource("2_cvg0j")
+id = &"engine_1"
+name_key = "GARAGE_ENGINE_1"
+effect_key = "GARAGE_ENGINE_1_FX"
+slot = &"engine"
+price = 1500
+rank_required = 2
+hours = 12.0
+effects = Dictionary[StringName, float]({
+&"accel": 0.08
+})
+
+[sub_resource type="Resource" id="Resource_6abf3"]
+script = ExtResource("2_cvg0j")
+id = &"engine_2"
+name_key = "GARAGE_ENGINE_2"
+effect_key = "GARAGE_ENGINE_2_FX"
+slot = &"engine"
+level = 2
+price = 3500
+rank_required = 5
+hours = 12.0
+needs_previous = true
+effects = Dictionary[StringName, float]({
+&"accel": 0.15,
+&"top_speed": 0.08
+})
+
+[sub_resource type="Resource" id="Resource_bpulm"]
+script = ExtResource("2_cvg0j")
+id = &"engine_3"
+name_key = "GARAGE_ENGINE_3"
+effect_key = "GARAGE_ENGINE_3_FX"
+slot = &"engine"
+level = 3
+price = 7000
+rank_required = 9
+hours = 12.0
+needs_previous = true
+effects = Dictionary[StringName, float]({
+&"accel": 0.25,
+&"top_speed": 0.15
+})
+
+[sub_resource type="Resource" id="Resource_etk78"]
+script = ExtResource("2_cvg0j")
+id = &"brakes_1"
+name_key = "GARAGE_BRAKES_1"
+effect_key = "GARAGE_BRAKES_1_FX"
+slot = &"brakes"
+price = 1000
+rank_required = 2
+effects = Dictionary[StringName, float]({
+&"brake": 0.1
+})
+
+[sub_resource type="Resource" id="Resource_msrb3"]
+script = ExtResource("2_cvg0j")
+id = &"brakes_2"
+name_key = "GARAGE_BRAKES_2"
+effect_key = "GARAGE_BRAKES_2_FX"
+slot = &"brakes"
+level = 2
+price = 2500
+rank_required = 5
+needs_previous = true
+effects = Dictionary[StringName, float]({
+&"brake": 0.2,
+&"wet": 0.05
+})
+
+[sub_resource type="Resource" id="Resource_xdm88"]
+script = ExtResource("2_cvg0j")
+id = &"brakes_3"
+name_key = "GARAGE_BRAKES_3"
+effect_key = "GARAGE_BRAKES_3_FX"
+slot = &"brakes"
+level = 3
+price = 5000
+rank_required = 9
+hours = 12.0
+needs_previous = true
+effects = Dictionary[StringName, float]({
+&"brake": 0.3,
+&"no_fade": 1.0,
+&"wet": 0.05
+})
+
+[sub_resource type="Resource" id="Resource_j7nwv"]
+script = ExtResource("2_cvg0j")
+id = &"tires_street"
+name_key = "GARAGE_TIRES_STREET"
+effect_key = "GARAGE_TIRES_STREET_FX"
+slot = &"tires"
+price = 800
+rank_required = 2
+effects = Dictionary[StringName, float]({
+&"grip": 0.05
+})
+
+[sub_resource type="Resource" id="Resource_ymri7"]
+script = ExtResource("2_cvg0j")
+id = &"tires_pursuit"
+name_key = "GARAGE_TIRES_PURSUIT"
+effect_key = "GARAGE_TIRES_PURSUIT_FX"
+slot = &"tires"
+level = 2
+price = 2000
+rank_required = 6
+effects = Dictionary[StringName, float]({
+&"grip": 0.12,
+&"wet": 0.1
+})
+
+[sub_resource type="Resource" id="Resource_8ftbf"]
+script = ExtResource("2_cvg0j")
+id = &"tires_runflat"
+name_key = "GARAGE_TIRES_RUNFLAT"
+effect_key = "GARAGE_TIRES_RUNFLAT_FX"
+slot = &"tires"
+level = 3
+price = 4000
+rank_required = 10
+effects = Dictionary[StringName, float]({
+&"grip": 0.12,
+&"run_flat_m": 1000.0,
+&"wet": 0.1
+})
+
+[sub_resource type="Resource" id="Resource_jk8hh"]
+script = ExtResource("2_cvg0j")
+id = &"armor_1"
+name_key = "GARAGE_ARMOR_1"
+effect_key = "GARAGE_ARMOR_1_FX"
+slot = &"armor"
+price = 4000
+rank_required = 6
+hours = 12.0
+effects = Dictionary[StringName, float]({
+&"armor": 0.2,
+&"mass": 0.05
+})
+
+[sub_resource type="Resource" id="Resource_3rhxt"]
+script = ExtResource("2_cvg0j")
+id = &"armor_2"
+name_key = "GARAGE_ARMOR_2"
+effect_key = "GARAGE_ARMOR_2_FX"
+slot = &"armor"
+level = 2
+price = 9000
+rank_required = 12
+hours = 12.0
+needs_previous = true
+effects = Dictionary[StringName, float]({
+&"armor": 0.4,
+&"bullet_proof": 1.0,
+&"mass": 0.1
+})
+
+[sub_resource type="Resource" id="Resource_2qgfd"]
+script = ExtResource("2_cvg0j")
+id = &"push_bar"
+name_key = "GARAGE_PUSH_BAR"
+effect_key = "GARAGE_PUSH_BAR_FX"
+slot = &"push_bar"
+price = 1200
+rank_required = 5
+effects = Dictionary[StringName, float]({
+&"pit": 1.0
+})
+
+[sub_resource type="Resource" id="Resource_sorkk"]
+script = ExtResource("2_cvg0j")
+id = &"side_spotlight"
+name_key = "GARAGE_SIDE_SPOTLIGHT"
+effect_key = "GARAGE_SIDE_SPOTLIGHT_FX"
+slot = &"side_spotlight"
+price = 600
+rank_required = 3
+
+[sub_resource type="Resource" id="Resource_g80pc"]
+script = ExtResource("2_cvg0j")
+id = &"car_computer"
+name_key = "GARAGE_CAR_COMPUTER"
+effect_key = "GARAGE_CAR_COMPUTER_FX"
+slot = &"computer"
+price = 1500
+rank_required = 4
+
+[sub_resource type="Resource" id="Resource_eycfp"]
+script = ExtResource("2_cvg0j")
+id = &"siren_wail"
+name_key = "GARAGE_SIREN_WAIL"
+effect_key = "GARAGE_SIREN_WAIL_FX"
+slot = &"siren"
+rank_required = 2
+hours = 0.0
+effects = Dictionary[StringName, float]({
+&"siren_tone": 1.0
+})
+
+[sub_resource type="Resource" id="Resource_lafba"]
+script = ExtResource("2_cvg0j")
+id = &"siren_yelp"
+name_key = "GARAGE_SIREN_YELP"
+effect_key = "GARAGE_SIREN_YELP_FX"
+slot = &"siren"
+price = 300
+rank_required = 4
+effects = Dictionary[StringName, float]({
+&"siren_tone": 2.0
+})
+
+[sub_resource type="Resource" id="Resource_lyit5"]
+script = ExtResource("2_cvg0j")
+id = &"siren_hilo"
+name_key = "GARAGE_SIREN_HILO"
+effect_key = "GARAGE_SIREN_HILO_FX"
+slot = &"siren"
+price = 500
+rank_required = 8
+effects = Dictionary[StringName, float]({
+&"siren_tone": 3.0
+})
+
+[sub_resource type="Resource" id="Resource_1ldqb"]
+script = ExtResource("2_cvg0j")
+id = &"siren_rumbler"
+name_key = "GARAGE_SIREN_RUMBLER"
+effect_key = "GARAGE_SIREN_RUMBLER_FX"
+slot = &"siren"
+price = 800
+rank_required = 12
+effects = Dictionary[StringName, float]({
+&"siren_tone": 4.0
+})
+
+[sub_resource type="Resource" id="Resource_2e402"]
+script = ExtResource("2_cvg0j")
+id = &"paint_classic"
+name_key = "GARAGE_PAINT_CLASSIC"
+effect_key = "GARAGE_PAINT_CLASSIC_FX"
+slot = &"paint"
+rank_required = 2
+paint_a = Color(0.022, 0.023, 0.027, 1)
+paint_b = Color(0.9, 0.91, 0.92, 1)
+
+[sub_resource type="Resource" id="Resource_0s1dw"]
+script = ExtResource("2_cvg0j")
+id = &"paint_city"
+name_key = "GARAGE_PAINT_CITY"
+effect_key = "GARAGE_PAINT_CITY_FX"
+slot = &"paint"
+price = 400
+rank_required = 5
+paint_a = Color(0.04, 0.11, 0.42, 1)
+paint_b = Color(0.92, 0.93, 0.95, 1)
+
+[sub_resource type="Resource" id="Resource_xsfwe"]
+script = ExtResource("2_cvg0j")
+id = &"paint_covert"
+name_key = "GARAGE_PAINT_COVERT"
+effect_key = "GARAGE_PAINT_COVERT_FX"
+slot = &"paint"
+price = 1000
+rank_required = 11
+effects = Dictionary[StringName, float]({
+&"tail": 0.5
+})
+paint_a = Color(0.2, 0.21, 0.23, 1)
+paint_b = Color(0.2, 0.21, 0.23, 1)
+
+[sub_resource type="Resource" id="Resource_xtmya"]
+script = ExtResource("2_cvg0j")
+id = &"paint_seven"
+name_key = "GARAGE_PAINT_SEVEN"
+effect_key = "GARAGE_PAINT_SEVEN_FX"
+slot = &"paint"
+price = 1500
+rank_required = 20
+paint_a = Color(0.03, 0.07, 0.3, 1)
+paint_b = Color(0.8, 0.58, 0.14, 1)
+
+[resource]
+script = ExtResource("1_bb2hw")
+upgrades = Array[ExtResource("2_cvg0j")]([SubResource("Resource_mpi30"), SubResource("Resource_6abf3"), SubResource("Resource_bpulm"), SubResource("Resource_etk78"), SubResource("Resource_msrb3"), SubResource("Resource_xdm88"), SubResource("Resource_j7nwv"), SubResource("Resource_ymri7"), SubResource("Resource_8ftbf"), SubResource("Resource_jk8hh"), SubResource("Resource_3rhxt"), SubResource("Resource_2qgfd"), SubResource("Resource_sorkk"), SubResource("Resource_g80pc"), SubResource("Resource_eycfp"), SubResource("Resource_lafba"), SubResource("Resource_lyit5"), SubResource("Resource_1ldqb"), SubResource("Resource_2e402"), SubResource("Resource_0s1dw"), SubResource("Resource_xsfwe"), SubResource("Resource_xtmya")])

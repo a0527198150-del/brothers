@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="VehicleSpec" format=3]
+
+[ext_resource type="Script" path="res://data/vehicles/vehicle_spec.gd" id="1_kj8h5"]
+[ext_resource type="Script" path="res://vehicles/vehicle_tuning.gd" id="2_efbjw"]
+
+[sub_resource type="Resource" id="Resource_ra4tm"]
+script = ExtResource("2_efbjw")
+mass_kg = 1680.0
+center_of_mass = Vector3(0, 0.42, -0.05)
+torque_curve_rpm = PackedFloat32Array(800, 2000, 3500, 4800, 6000)
+torque_curve_nm = PackedFloat32Array(347.5807, 423.33545, 445.61627, 427.79163, 356.493)
+gear_ratios = PackedFloat32Array(3.1, 2, 1.45, 1.1)
+final_drive = 3.6355447695923133
+max_speed_kmh = 186.0
+drag_coefficient = 0.5454504
+rolling_resistance = 13.44
+downforce_coefficient = 1.248
+brake_force_n = 11424.0
+handbrake_force_n = 8736.0
+hold_brake_force_n = 3024.0
+max_steer_high_speed_rad = 0.0945
+steer_speed_rad_s = 2.15
+max_suspension_force_n = 15792.0
+front_grip = 2.42
+rear_grip = 2.28
+has_abs = false
+
+[resource]
+script = ExtResource("1_kj8h5")
+id = &"muscle_car"
+name_key = "CAR_NAME_MUSCLE_CAR"
+group = &"criminal"
+body = &"muscle"
+length = 4.95
+width = 1.94
+height = 1.42
+axle_z = PackedFloat32Array(1.5, -1.42)
+track = 0.82
+wheel_radius = 0.36
+wheel_width = 0.26
+boxes = Array[AABB]([AABB(-0.97, 0.36, -2.475, 1.94, 0.6056, 4.95), AABB(-0.776, 0.9656, -1.6, 1.552, 0.3944, 2.4)])
+seats = PackedVector3Array(0.39, 1.13, -0.12, -0.39, 1.13, -0.12)
+prisoner_seats = PackedInt32Array()
+speed_rating = 8
+durability_rating = 6
+paint_a = Color(0.03, 0.03, 0.035, 1)
+paint_b = Color(0.75, 0.75, 0.74, 1)
+palette = PackedColorArray(0.03, 0.03, 0.035, 1, 0.3, 0.03, 0.03, 1, 0.1, 0.17, 0.08, 1)
+traffic_share = PackedFloat32Array()
+engine_pitch = 0.88
+tuning = SubResource("Resource_ra4tm")

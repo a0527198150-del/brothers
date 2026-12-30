@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="VehicleSpec" format=3]
+
+[ext_resource type="Script" path="res://data/vehicles/vehicle_spec.gd" id="1_4oflu"]
+[ext_resource type="Script" path="res://vehicles/vehicle_tuning.gd" id="2_p01c0"]
+
+[sub_resource type="Resource" id="Resource_8garp"]
+script = ExtResource("2_p01c0")
+mass_kg = 2600.0
+center_of_mass = Vector3(0, 0.45, -0.100000024)
+torque_curve_rpm = PackedFloat32Array(800, 2000, 3500, 4800, 6000)
+torque_curve_nm = PackedFloat32Array(20.978642, 25.550909, 26.895695, 25.819866, 21.516556)
+gear_ratios = PackedFloat32Array(3.1, 2, 1.45, 1.1)
+final_drive = 15.848702979941493
+max_speed_kmh = 32.0
+governor_band_kmh = 3.0
+drag_coefficient = 0.4791600000000001
+rolling_resistance = 20.8
+downforce_coefficient = 1.9314285714285715
+brake_force_n = 21996.000000000004
+handbrake_force_n = 13520.0
+hold_brake_force_n = 4680.0
+max_steer_high_speed_rad = 0.1075
+steer_speed_rad_s = 2.45
+wheel_radius_m = 0.27
+max_suspension_force_n = 24440.0
+front_grip = 2.62
+rear_grip = 2.48
+
+[resource]
+script = ExtResource("1_4oflu")
+id = &"forklift"
+name_key = "CAR_NAME_FORKLIFT"
+kind = &"slow"
+group = &"service"
+body = &"forklift"
+length = 3.0
+width = 1.1
+height = 2.2
+axle_z = PackedFloat32Array(0.52, -0.72)
+track = 0.45
+wheel_radius = 0.27
+wheel_width = 0.2
+boxes = Array[AABB]([AABB(-0.53, 0.32, -1.25, 1.06, 0.85, 2.15), AABB(-0.45, 1.15, -0.8, 0.9, 0.95, 1)])
+seats = PackedVector3Array(0, 1.8, -0.36)
+prisoner_seats = PackedInt32Array()
+open = true
+speed_rating = 1
+control_rating = 7
+durability_rating = 8
+repair_value = 7000
+paint_a = Color(0.92, 0.6, 0.03, 1)
+paint_b = Color(0.9, 0.91, 0.92, 1)
+metallic = 0.05
+palette = PackedColorArray()
+traffic_share = PackedFloat32Array()
+engine_pitch = 0.8
+tuning = SubResource("Resource_8garp")

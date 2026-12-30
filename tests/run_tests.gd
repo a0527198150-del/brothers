@@ -12,12 +12,15 @@ const SCRIPT_EXTENSION: String = ".gd"
 const WARMUP_FRAMES: int = 2
 ## "--shard=1/4" runs every fourth test file (see tools/ci/test_parallel.sh).
 const SHARD_ARG: String = "--shard="
+## "--dir=res://tests/play/cars/" runs the long simulations there instead (with --fixed-fps 60).
+const DIR_ARG: String = "--dir="
 
 var _passed: int = 0
 var _failed: int = 0
 var _shard_index: int = 0
 var _shard_count: int = 1
 var _failed_names: Array[String] = []
+var _dir: String = TEST_DIR
 
 
 func _initialize() -> void:
@@ -34,6 +37,8 @@ func _run() -> void:
 			var parts: PackedStringArray = arg.trim_prefix(SHARD_ARG).split("/")
 			_shard_index = parts[0].to_int()
 			_shard_count = maxi(1, parts[1].to_int())
+		elif arg.begins_with(DIR_ARG):
+			_dir = arg.trim_prefix(DIR_ARG)
 		else:
 			name_filter = arg
 	print("== Tests (Godot %s) ==" % Engine.get_version_info()["string"])
@@ -42,7 +47,7 @@ func _run() -> void:
 		if i % _shard_count != _shard_index:
 			continue
 		var file_name: String = files[i]
-		await _run_file(TEST_DIR + file_name, name_filter)
+		await _run_file(_dir + file_name, name_filter)
 	print("== %d passed, %d failed ==" % [_passed, _failed])
 	for failed_name: String in _failed_names:
 		print("   FAILED: %s" % failed_name)
@@ -51,7 +56,7 @@ func _run() -> void:
 
 func _list_test_files() -> Array[String]:
 	var files: Array[String] = []
-	for file_name: String in DirAccess.get_files_at(TEST_DIR):
+	for file_name: String in DirAccess.get_files_at(_dir):
 		if file_name.begins_with(TEST_PREFIX) and file_name.ends_with(SCRIPT_EXTENSION):
 			files.append(file_name)
 	files.sort()

@@ -703,6 +703,9 @@ func _enter_getaway_car() -> void:
 	collision_layer = 0
 	collision_mask = 0
 	_desired_velocity = Vector3.ZERO
+	if vehicle is DrivableVehicle and _start_car_chase(vehicle as DrivableVehicle):
+		entered_getaway_car.emit(self, vehicle)
+		return
 	_driver = GetawayDriver.new()
 	_driver.name = "GetawayDriver"
 	vehicle.add_child(_driver)
@@ -723,6 +726,33 @@ func get_out_of_car() -> void:
 		driver.force_stop()
 	if mode == Mode.DRIVING:
 		_on_car_stopped(&"blocked")
+## A real car: he drives it himself and the chase director runs the chase. False when there is none.
+func _start_car_chase(car: DrivableVehicle) -> bool:
+	var chase: ChaseDirector = ChaseDirector.find(get_tree())
+	if chase == null or chase.is_active():
+		return false
+	car.seat_person(self, VehicleModel.Who.CRIMINAL, false, 0)
+	return chase.start(car, {"kind": StringName(str(config.get("car_kind", CriminalCars.STOLEN))),
+			"mission": bool(config.get("report_to_mission", true))})
+
+
+## The car stopped (chase over): he gets out at [param at], hands up when he [param gives_up], else he runs.
+func leave_car(at: Vector3, gives_up: bool) -> void:
+	if vehicle is DrivableVehicle:
+		(vehicle as DrivableVehicle).release_person(self)
+	visible = true
+	collision_layer = Constants.PHYSICS_LAYER_CHARACTERS
+	collision_mask = Constants.PHYSICS_LAYER_WORLD | Constants.PHYSICS_LAYER_VEHICLES
+	global_position = at
+	if gives_up:
+		mode = Mode.SURRENDERED
+		arrestable.force_state(ArrestableComponent.State.SURRENDERED)
+		return
+	mode = Mode.FLEE_FOOT
+	arrestable.force_state(ArrestableComponent.State.FLEEING)
+	var officer: Node3D = _nearest_officer()
+	if officer != null:
+		_threat_origin = officer.global_position
 
 
 func _on_car_stopped(reason: StringName) -> void:

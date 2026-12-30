@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="VehicleSpec" format=3]
+
+[ext_resource type="Script" path="res://data/vehicles/vehicle_spec.gd" id="1_6551w"]
+[ext_resource type="Script" path="res://vehicles/vehicle_tuning.gd" id="2_dk11b"]
+
+[sub_resource type="Resource" id="Resource_q2r4u"]
+script = ExtResource("2_dk11b")
+mass_kg = 1480.0
+center_of_mass = Vector3(0, 0.42, -0.05)
+torque_curve_rpm = PackedFloat32Array(800, 2000, 3500, 4800, 6000)
+torque_curve_nm = PackedFloat32Array(409.71808, 499.01563, 525.2796, 504.2684, 420.22366)
+gear_ratios = PackedFloat32Array(3.1, 2, 1.45, 1.1)
+final_drive = 3.3147614075694625
+max_speed_kmh = 204.0
+drag_coefficient = 0.5454504
+rolling_resistance = 11.84
+downforce_coefficient = 1.0994285714285714
+brake_force_n = 12520.800000000001
+handbrake_force_n = 7696.0
+hold_brake_force_n = 2664.0
+max_steer_high_speed_rad = 0.1075
+steer_speed_rad_s = 2.45
+max_suspension_force_n = 13912.0
+front_grip = 2.62
+rear_grip = 2.48
+has_abs = false
+
+[resource]
+script = ExtResource("1_6551w")
+id = &"meir_race_car"
+name_key = "CAR_NAME_MEIR_RACE_CAR"
+body = &"muscle"
+length = 4.95
+width = 1.94
+height = 1.42
+axle_z = PackedFloat32Array(1.5, -1.42)
+track = 0.82
+wheel_radius = 0.36
+wheel_width = 0.28
+boxes = Array[AABB]([AABB(-0.97, 0.36, -2.475, 1.94, 0.6056, 4.95), AABB(-0.776, 0.9656, -1.6, 1.552, 0.3944, 2.4)])
+seats = PackedVector3Array(0.39, 1.13, -0.12, -0.39, 1.13, -0.12)
+prisoner_seats = PackedInt32Array()
+speed_rating = 9
+control_rating = 7
+repair_value = 12000
+paint_a = Color(0.05, 0.16, 0.42, 1)
+paint_b = Color(0.92, 0.9, 0.82, 1)
+metallic = 0.4
+palette = PackedColorArray()
+traffic_share = PackedFloat32Array()
+engine_pitch = 0.98
+tuning = SubResource("Resource_q2r4u")
