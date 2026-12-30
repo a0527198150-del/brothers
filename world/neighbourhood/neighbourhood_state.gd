@@ -24,6 +24,10 @@ const LANTERN_Y: float = 2.9
 ## Seen from far too: lights, flags, the mural.
 const FAR_PROPS: Array[StringName] = [&"mural", &"string_lights", &"city_flag", &"court_net", &"bunting", &"wreck", &"food_stall", &"market_stall"]
 const EPSILON_M: float = 0.06
+const SHUTTER_TAG_SHARE: float = 0.6
+const SHUTTER_BOTTOM_M: float = 0.14
+const SHUTTER_TOP_M: float = 2.98
+const SHUTTER_SLATS: int = 15
 ## The things of the street are joined into one mesh for every square of this size, so only the near ones are drawn.
 const CELL_M: float = 100.0
 const CELL_HALF_DIAGONAL_M: float = 71.0
@@ -173,18 +177,33 @@ func _plan_walls(rng: RandomNumberGenerator, lots: Array[Dictionary], coord: Vec
 		var front: Transform3D = get_front(lot)
 		var wide: float = get_front_width(lot)
 		if SHOP_KINDS.has(kind) and kind != &"grocery" and shops.get(str(lot["id"]), false):
-			_add(SHUTTER, {"look": "shops"}, rng.randf(), front * Transform3D(Basis.IDENTITY.scaled(Vector3(maxf(wide - 1.6, 2.0), 1.0, 1.0)), Vector3(0.0, 0.0, EPSILON_M)))
+			var opens_at: float = rng.randf()
+			_add(SHUTTER, {"look": "shops"}, opens_at, front * Transform3D(Basis.IDENTITY.scaled(Vector3(maxf(wide - 1.6, 2.0), 1.0, 1.0)), Vector3(0.0, 0.0, EPSILON_M)))
+			if rng.randf() < SHUTTER_TAG_SHARE:
+				var broad: float = clampf(wide * rng.randf_range(0.3, 0.55), 2.2, 5.0)
+				var spot: Vector3 = Vector3(rng.randf_range(-0.5, 0.5) * (wide - 1.6 - broad), rng.randf_range(1.3, 1.7), EPSILON_M * 2.6)
+				_add(TAG, {"look": "graffiti"}, _tag_threshold(opens_at), front * Transform3D(Basis.IDENTITY.scaled(Vector3(broad, broad * 0.42, 1.0)), spot), Color(rng.randf(), rng.randf() * 0.6, 0.0))
 		if not WALL_KINDS.has(kind) or tags >= StationData.i(rules["graffiti_max_per_chunk"]) or rng.randf() > StationData.f(rules["graffiti_per_wall"]):
 			continue
 		var count: int = rng.randi_range(1, 2)
 		for _tag: int in count:
-			var size: Vector2 = Vector2(rng.randf_range(1.7, 3.4), rng.randf_range(0.8, 1.35))
+			var broad: float = minf(rng.randf_range(2.0, 4.4), wide * 0.7)
+			var size: Vector2 = Vector2(broad, broad * rng.randf_range(0.38, 0.48))
 			var x: float = rng.randf_range(-wide * 0.5 + size.x * 0.6, wide * 0.5 - size.x * 0.6)
-			var at: Transform3D = front * Transform3D(Basis.IDENTITY.scaled(Vector3(size.x, size.y, 1.0)), Vector3(x, rng.randf_range(0.9, 1.7), EPSILON_M * 2.0))
+			var at: Transform3D = front * Transform3D(Basis.IDENTITY.scaled(Vector3(size.x, size.y, 1.0)), Vector3(x, size.y * 0.5 + rng.randf_range(0.35, 0.8), EPSILON_M * 2.0))
 			_add(TAG, {"look": "graffiti"}, rng.randf(), at, Color(rng.randf(), rng.randf(), 0.0))
 			tags += 1
 	for index: int in _all_lamps.size():
 		_add(LAMP, {"look": "lamps"}, rng.randf(), _all_lamps[index])
+
+
+## The paint on a shutter goes before (or with) the shutter itself: the threshold of a tag that is gone at the crime level
+## where the shop with [param opens_at] opens.
+static func _tag_threshold(opens_at: float) -> float:
+	for crime: int in range(100, -1, -1):
+		if NeighbourhoodRules.get_share(&"shops", float(crime)) > opens_at:
+			return NeighbourhoodRules.get_share(&"graffiti", float(crime))
+	return 0.0
 
 
 func _plan_row(rng: RandomNumberGenerator, row: Dictionary, lots: Array[Dictionary], area: Rect2) -> void:
@@ -409,11 +428,12 @@ static func _get_mesh(prop: StringName) -> Mesh:
 static func _make_shutter() -> ArrayMesh:
 	var mb: WorldMeshBuilder = WorldMeshBuilder.new()
 	var steel: Color = Color(0.4, 0.42, 0.44)
-	for slat: int in 13:
-		var low: float = 0.57 + float(slat) * 0.185
-		mb.add_quad_auto(&"person", Vector3(-0.5, low, 0.03), Vector3(0.5, low, 0.03), Vector3(0.5, low + 0.185, 0.0), Vector3(-0.5, low + 0.185, 0.0), Vector3(0.0, 0.16, 1.0).normalized(), steel.darkened(0.06 * float(slat % 2)))
-	mb.add_box(&"person", Transform3D(Basis.IDENTITY, Vector3(0.0, 0.57, 0.02)), Vector3(1.0, 0.07, 0.06), steel.darkened(0.45))
-	mb.add_box(&"person", Transform3D(Basis.IDENTITY, Vector3(0.0, 3.02, 0.0)), Vector3(1.0, 0.16, 0.12), steel.darkened(0.3))
+	var high: float = (SHUTTER_TOP_M - SHUTTER_BOTTOM_M) / float(SHUTTER_SLATS)
+	for slat: int in SHUTTER_SLATS:
+		var low: float = SHUTTER_BOTTOM_M + float(slat) * high
+		mb.add_quad_auto(&"person", Vector3(-0.5, low, 0.03), Vector3(0.5, low, 0.03), Vector3(0.5, low + high, 0.0), Vector3(-0.5, low + high, 0.0), Vector3(0.0, 0.16, 1.0).normalized(), steel.darkened(0.06 * float(slat % 2)))
+	mb.add_box(&"person", Transform3D(Basis.IDENTITY, Vector3(0.0, SHUTTER_BOTTOM_M, 0.02)), Vector3(1.0, 0.07, 0.06), steel.darkened(0.45))
+	mb.add_box(&"person", Transform3D(Basis.IDENTITY, Vector3(0.0, SHUTTER_TOP_M + 0.04, 0.0)), Vector3(1.0, 0.16, 0.12), steel.darkened(0.3))
 	var instance: MeshInstance3D = mb.commit_instance("Shutter", false)
 	var mesh: ArrayMesh = instance.mesh as ArrayMesh
 	mesh.surface_set_material(0, WorldMaterials.get_material(&"person"))

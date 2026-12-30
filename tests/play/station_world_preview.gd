@@ -85,6 +85,13 @@ func _take(shot: String) -> void:
 			_look(world.station.to_global(Vector3(3.0, 2.2, 14.0)), world.station.to_global(Vector3(0.0, 2.5, 0.0)))
 			link.toasts.show_card(tr("CHAPTER_NUMBER_1"), tr("CHAPTER_TITLE_1"), tr("CHAPTER_LINE_1"))
 			await _frames(70)
+		"stamina":
+			_look(world.station.to_global(Vector3(3.0, 2.2, 14.0)), world.station.to_global(Vector3(0.0, 2.5, 0.0)))
+			var body: PlayerCondition = link.get_node(^"PlayerCondition")
+			StationOps.form.energy = 40.0
+			body.stamina = 16.0
+			body.step(0.3)
+			body.set_physics_process(false)
 		"hotspot", "jimmy", "club":
 			TimeWeather.set_hour(22.0 if shot == "jimmy" else 12.0)
 			var at: Vector3 = StationOps.city.get_spot_position(&"hs_0_1") if shot == "hotspot" else StreetPoints.JIMMY_CORNERS[0]["at"] if shot == "jimmy" else link.get_location(&"loc_club")
@@ -134,7 +141,7 @@ func _shoot_street(shot: String) -> void:
 			var prop: StringName = {"mural": &"mural", "court": &"court_net", "stall": &"food_stall", "tag": NeighbourhoodState.TAG, "shutter": NeighbourhoodState.SHUTTER}[parts[0]]
 			for candidate: NeighbourhoodState in hood.states.values():
 				for item: NeighbourhoodState.Item in candidate.items:
-					if item.prop == prop and item.on:
+					if item.prop == prop and (item.on or prop == NeighbourhoodState.SHUTTER):
 						var place: Transform3D = (candidate.global_transform * item.at).orthonormalized()
 						world.player.global_position = place * Vector3(1.0, 0.3, 10.0)
 						world.streamer.update_now()

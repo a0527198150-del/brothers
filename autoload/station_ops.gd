@@ -36,6 +36,7 @@ var booking: BookingOffice = BookingOffice.new()
 var stats: RecordBook = RecordBook.new()
 var city: CityChange = CityChange.new()
 var camera_crew: CameraCrew = CameraCrew.new()
+var form: PlayerForm = PlayerForm.new()
 ## Trophies already shown to the player.
 var trophies_seen: Array[StringName] = []
 ## False in tests that move the clock by hand.
@@ -95,6 +96,7 @@ func tick() -> void:
 	visitors.tick(now)
 	inbox.deliver(now)
 	camera_crew.tick(now)
+	form.tick(now)
 
 
 ## Back to a new game.
@@ -195,7 +197,17 @@ func rest_until(target_hour: float) -> float:
 		TimeWeather.advance_time(StationData.real_seconds(step))
 		tick()
 		left -= step
+	form.sleep()
 	return hours
+
+
+## An hour of training in the gym. False when there is no gym, he trained today, or he cannot stay now.
+func train_in_gym() -> bool:
+	if get_rest_block() != &"" or not form.can_train():
+		return false
+	TimeWeather.advance_time(StationData.real_seconds(form.get_value("training_hours")))
+	tick()
+	return form.train()
 
 
 # --- trophies and the photo ------------------------------------------------------------------------
@@ -386,7 +398,7 @@ func get_save_state() -> Dictionary:
 	return {
 		"state_version": STATE_VERSION, "rooms": rooms.get_state(), "ledger": ledger.get_state(), "fleet": fleet.get_state(), "wardrobe": wardrobe.get_state(),
 		"inbox": inbox.get_state(), "mood": mood.get_state(), "visitors": visitors.get_state(), "booking": booking.get_state(), "stats": stats.get_state(),
-		"city": city.get_state(), "camera_crew": camera_crew.get_state(), "trophies_seen": StationData.texts(trophies_seen),
+		"city": city.get_state(), "camera_crew": camera_crew.get_state(), "form": form.get_state(), "trophies_seen": StationData.texts(trophies_seen),
 	}
 
 
@@ -402,5 +414,6 @@ func apply_save_state(state: Dictionary) -> void:
 	stats.apply_state(StationData.dict(state.get("stats", {})))
 	city.apply_state(StationData.dict(state.get("city", {})))
 	camera_crew.apply_state(StationData.dict(state.get("camera_crew", {})))
+	form.apply_state(StationData.dict(state.get("form", {})))
 	trophies_seen = StationData.names(state.get("trophies_seen", []))
 	state_loaded.emit()

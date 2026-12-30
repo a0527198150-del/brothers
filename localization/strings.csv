@@ -3169,9 +3169,14 @@ NOTES_TITLE,לוח הפתקים
 NOTES_SUB,מה שהשכנים משאירים לנו
 NOTES_EMPTY,עוד אף אחד לא השאיר פתק. אולי מחר.
 REST_TITLE,לנוח קצת
-REST_AT,{home}. האנרגיה תתמלא בזמן השינה.
+REST_AT,{home}
+REST_ENERGY,האנרגיה שלך
+REST_ENERGY_NOTE,אנרגיה נמוכה מקצרת את הריצה המהירה. שינה כאן ממלאת עד {energy}.
+REST_TRAIN,"אימון קצר בחדר הכושר, שעה אחת"
+REST_TRAINED,התאמנת היום. עד מחר יש לך יותר כוח לריצה.
 REST_TO_MORNING,"לישון עד הבוקר, 07:00"
 REST_TO_EVENING,"לנוח עד הערב, 20:00"
+NOTICE_TRAINED,אימון טוב. עד מחר יש לך יותר כוח לריצה.
 REST_BLOCK_MISSION,יש משימה פתוחה. קודם מסיימים.
 REST_BLOCK_SUSPECT,עצור מחכה בניידת. קודם רושמים אותו.
 CEREMONY_TITLE,טקס העלאה בדרגה

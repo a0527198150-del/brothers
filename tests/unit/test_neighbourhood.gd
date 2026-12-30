@@ -131,3 +131,12 @@ func test_a_drive_round_the_quarter_and_back() -> void:
 		hood._sync_chunks()
 	assert_true(hood.states.has(coord) and hood.states[coord].items.size() > 0, "the street has its look again")
 	assert_true(hood.states[coord].count_on(NeighbourhoodState.TAG) > 0, "with the same paint")
+
+
+func test_paint_on_a_shutter_never_hangs_in_the_air() -> void:
+	for step: int in 20:
+		var opens_at: float = float(step) / 20.0
+		var tag: float = NeighbourhoodState._tag_threshold(opens_at)
+		for crime: int in 101:
+			if tag < NeighbourhoodRules.get_share(&"graffiti", float(crime)):
+				assert_true(opens_at >= NeighbourhoodRules.get_share(&"shops", float(crime)), "a shutter behind the paint at %d" % crime)

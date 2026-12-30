@@ -5,7 +5,9 @@ extends StationScreen
 
 const CHOICES: Array[String] = ["REST_TO_MORNING", "REST_TO_EVENING"]
 const FADE_S: float = 0.9
+const LOW_ENERGY: float = 40.0
 
+var _energy: VBoxContainer = null
 var _buttons: VBoxContainer = null
 var _fade: ColorRect = null
 var _fade_left: float = 0.0
@@ -34,6 +36,7 @@ func _build_body() -> void:
 	column.custom_minimum_size = Vector2(540.0, 0.0)
 	TabletKit.add_value(column, TimeWeather.get_time_string(), 64, TabletKit.OFF_WHITE, &"title").horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	TabletKit.add_paragraph(column, tr("REST_AT").format({"home": tr("SHOP_" + String(StationOps.wardrobe.get_home()).to_upper())}), TabletKit.TEXT_SIZE, TabletKit.SILVER).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_energy = TabletKit.add_column(column, 4)
 	_buttons = TabletKit.add_column(column, 10)
 	_fade = ColorRect.new()
 	_fade.color = Color(0.0, 0.0, 0.0, 0.0)
@@ -51,6 +54,32 @@ func refresh() -> void:
 		var button: Button = TabletKit.add_button(_buttons, tr(CHOICES[index]), TabletKit.TITLE_SIZE)
 		button.disabled = block != &""
 		button.pressed.connect(_sleep.bind(StationOps.REST_TARGETS[index]))
+
+
+	if StationOps.rooms.is_built(&"gym"):
+		if StationOps.form.has_trained_today():
+			TabletKit.add_paragraph(_buttons, tr("REST_TRAINED"), TabletKit.SMALL_SIZE, TabletKit.GOOD).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		else:
+			var train: Button = TabletKit.add_button(_buttons, tr("REST_TRAIN"), TabletKit.TEXT_SIZE)
+			train.disabled = block != &""
+			train.pressed.connect(_train)
+	_refresh_energy()
+
+
+func _refresh_energy() -> void:
+	TabletKit.clear_children(_energy)
+	var row: HBoxContainer = TabletKit.add_row(_energy, 10)
+	TabletKit.add_text(row, tr("REST_ENERGY"), TabletKit.TEXT_SIZE)
+	var line: TabletBar = TabletKit.add_bar(row, StationOps.form.energy / PlayerForm.FULL, TabletKit.GOOD if StationOps.form.energy >= LOW_ENERGY else TabletKit.WARN)
+	line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	TabletKit.add_value(row, str(roundi(StationOps.form.energy)), TabletKit.TEXT_SIZE)
+	TabletKit.add_paragraph(_energy, tr("REST_ENERGY_NOTE").format({"energy": TabletText.ltr(str(roundi(StationOps.form.get_sleep_energy())))}), TabletKit.SMALL_SIZE, TabletKit.DIM)
+
+
+func _train() -> void:
+	if StationOps.train_in_gym():
+		show_notice(tr("NOTICE_TRAINED"))
+	refresh()
 
 
 func _sleep(target: float) -> void:

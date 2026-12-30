@@ -12,6 +12,7 @@ const PAPER: StringName = &"paper"
 const CHIME: StringName = &"chime"
 const FANFARE: StringName = &"fanfare"
 const ALERT: StringName = &"alert"
+const BREATH: StringName = &"breath"
 const NOTES_FANFARE: Array[float] = [392.0, 523.25, 659.25, 783.99]
 const VOLUME_DB: float = -9.0
 
@@ -41,7 +42,7 @@ static func play(host: Node, id: StringName, bus: StringName = Constants.BUS_UI,
 static func _make(id: StringName) -> AudioStreamWAV:
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = hash(id)
-	var seconds: float = {HUM: 0.5, CLICK: 0.05, STAMP: 0.28, CASH: 0.55, PAPER: 0.3, CHIME: 0.7, FANFARE: 2.2, ALERT: 0.35}.get(id, 0.2)
+	var seconds: float = {HUM: 0.5, CLICK: 0.05, STAMP: 0.28, CASH: 0.55, PAPER: 0.3, CHIME: 0.7, FANFARE: 2.2, ALERT: 0.35, BREATH: 1.3}.get(id, 0.2)
 	var count: int = int(seconds * float(RATE))
 	var data: PackedByteArray = PackedByteArray()
 	data.resize(count * 2)
@@ -78,6 +79,11 @@ static func _make(id: StringName) -> AudioStreamWAV:
 						v += gain / float(overtone) * sin(TAU * NOTES_FANFARE[note] * float(overtone) * local)
 			ALERT:
 				v = 0.4 * sin(TAU * (1250.0 if fmod(t, 0.16) < 0.08 else 940.0) * t) * minf((seconds - t) * 30.0, 1.0)
+			BREATH:
+				# In through the nose (higher, shorter), out through the mouth.
+				var part: float = t / 0.5 if t < 0.5 else (t - 0.58) / 0.68
+				if part > 0.0 and part < 1.0:
+					v = (((noise - low) * 0.12 + low * 0.35) if t < 0.5 else (low * 0.95 + noise * 0.05)) * sin(PI * pow(part, 0.7)) * 0.8
 		data.encode_s16(index * 2, int(clampf(v, -1.0, 1.0) * 32000.0))
 	var wav: AudioStreamWAV = AudioStreamWAV.new()
 	wav.format = AudioStreamWAV.FORMAT_16_BITS

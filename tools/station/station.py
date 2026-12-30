@@ -186,6 +186,14 @@ INSIGNIA = {
 }
 
 
+# The player's body (partE 3.5, partD housing and gym): stamina of 100, 8 a second in a sprint, back 6 walking and 12
+# standing, no sprint under 20. Energy: down in a day of work, up in the station (faster with the gym), full after sleep.
+PLAYER_FORM = {
+    "stamina": 100.0, "sprint_per_s": 8.0, "walk_per_s": 6.0, "stand_per_s": 12.0, "tired_below": 20.0, "rested_above": 40.0, "tired_speed_mps": 3.7,
+    "energy_per_hour": -2.5, "energy_station_per_hour": 5.0, "least_share": 0.6, "training_factor": 1.1, "training_hours": 1.0,
+}
+
+
 def build() -> None:
     rooms = []
     for rid, hours, where, note, effects in ROOMS:
@@ -209,6 +217,7 @@ def build() -> None:
     for key, text in WARDROBE_NOTES.items():
         s("PERSONAL_NOTE_" + key, text)
     write_json("data/station/wardrobe.json", WARDROBE)
+    write_json("data/station/player_form.json", PLAYER_FORM)
     for tid, name, note, _cond, _kind in TROPHIES:
         s("TROPHY_" + tid.upper(), name)
         s("TROPHY_NOTE_" + tid.upper(), note)

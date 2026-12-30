@@ -85,6 +85,8 @@ func test_clothes_change_the_player() -> void:
 
 func test_car_gets_the_upgrades() -> void:
 	await spawn_world()
+	if get_tree().get_first_node_in_group(FleetBridge.GROUP) != null:
+		return  # The real fleet of the vehicles area: test_fleet_bridge.gd.
 	var before: float = world.car.tuning.max_speed_kmh
 	give_money(60000)
 	set_rank(9)

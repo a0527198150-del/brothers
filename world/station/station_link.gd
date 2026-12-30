@@ -64,6 +64,7 @@ func bind_world(game_world: Node) -> void:
 	_add_part(CityCameraFeed.new(), "CityCameraFeed")
 	_add_part(Neighbourhood.new(), "Neighbourhood")
 	_add_part(CombatBridge.new(), "CombatBridge")
+	_add_part(PlayerCondition.new(), "PlayerCondition")
 	CaseFiles.sync_with_missions()
 	apply_wardrobe()
 

@@ -31,7 +31,7 @@ func _ready() -> void:
 	item = Interactable.new()
 	item.kind = Interactable.KIND_USE
 	item.prompt_key = "FIELD_TAKE_EVIDENCE"
-	item.hold_seconds = HOLD_S
+	item.hold_seconds = HOLD_S / RankPerks.get_factor(&"evidence_speed")
 	item.range_m = RANGE_M
 	item.target = self
 	item.position = Vector3(0.0, 0.3, 0.0)

@@ -8,6 +8,7 @@ extends RefCounted
 const GROUP: StringName = &"vehicle_fleet"
 const POLICE_GROUP: StringName = &"police_vehicle"
 const WHERE_GARAGE: int = 2
+const META_POINTS: StringName = &"station_whole_points"
 ## Types of the shop whose real vehicle has another id.
 const TYPES: Dictionary[StringName, StringName] = {
 	&"station_car": &"old_cruiser", &"work_pickup": &"pickup", &"sports_coupe": &"sports_car", &"big_suv": &"black_suv", &"classic_restored": &"muscle_car",
@@ -104,7 +105,8 @@ func note_job(vehicle_id: int, kind: StringName) -> void:
 ## Upgrades, paint and the number on the roof.
 func _dress(vehicle: Dictionary, node: Node3D) -> void:
 	var id: int = StationData.i(vehicle["id"])
-	var signature: String = "%s|%d|%d" % [",".join(StationData.texts(vehicle["upgrades"])), StationData.i(vehicle["side"]), node.get_instance_id()]
+	var toughness: float = RankPerks.get_factor(&"car_damage")
+	var signature: String = "%s|%d|%d|%.2f" % [",".join(StationData.texts(vehicle["upgrades"])), StationData.i(vehicle["side"]), node.get_instance_id(), toughness]
 	if _signatures.get(ids[id], "") != signature:
 		_signatures[ids[id]] = signature
 		var fitted: Array[String] = []
@@ -113,6 +115,11 @@ func _dress(vehicle: Dictionary, node: Node3D) -> void:
 				fitted.append(String(VehicleLink.VEHICLE_IDS[StringName(str(upgrade))]))
 		(node.get(&"upgrades") as Object).call(&"apply_state", {"installed": fitted, "paint": String(VehicleLink.VEHICLE_IDS[StationOps.fleet.get_paint(id)])})
 		node.call(&"refresh_upgrades")
+		# Rank 6: his cars take a tenth less from a crash.
+		var damage: Object = node.get(&"damage")
+		if not node.has_meta(META_POINTS):
+			node.set_meta(META_POINTS, float(damage.get(&"max_points")))
+		damage.set(&"max_points", float(node.get_meta(META_POINTS)) / toughness)
 		if StationData.i(vehicle["side"]) > 0:
 			node.call(&"set_fleet_number", StationData.i(vehicle["side"]))
 	if StationData.b(vehicle["private"]) and node.is_in_group(POLICE_GROUP):
