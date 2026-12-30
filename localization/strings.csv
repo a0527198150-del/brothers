@@ -357,7 +357,7 @@ MISSION_0_3_OPT_UNSEEN,לא להיחשף אף פעם
 MISSION_0_3_OPT_LIST,למצוא את ״רשימת המשלוחים״
 MISSION_0_3_HINT_ARRIVE,הגע ברגל עם רפי ומאיר לדלת האחורית – [Ctrl] התגנבות
 MISSION_0_3_HINT_ORDER_MEIR,[Q] גלגל קשר: מאיר – חכה לסימן
-MISSION_0_3_HINT_ORDER_RAFI,[Q] גלגל קשר: רפי – פתח את המנעול
+MISSION_0_3_HINT_ORDER_RAFI,[T] סמן את השער. אחר כך [Q] רפי – פתח את המנעול
 MISSION_0_3_HINT_LOCK,פתח את המנעול הישן. רפי מכוון אותך
 MISSION_0_3_HINT_GUARDS,"נטרל שומרים מאחור, בשקט: {done} מתוך {total} – [C] מחסה"
 MISSION_0_3_HINT_HIDDEN,רעם מצא שומר מוסתר – נטרל אותו
@@ -1745,3 +1745,9 @@ STAGE_GUARD_MOVE_ON,אין פה מה לראות. תמשיך ללכת.
 DLG_M02_LOOK_WEST_1,עכשיו דרך פנימה. תסתכל מהפינה הימנית של הגג.
 MISSION_0_3_PROMPT_BREAKER,להוריד את המתג
 MISSION_0_3_PROMPT_LOAD,להעמיס את הציוד
+MISSION_0_4_PROMPT_PANEL,לפתוח את לוח החשמל
+MISSION_0_4_PROMPT_LOCKER,להכניס את הציוד לארון
+MISSION_0_4_HINT_WATCH,בחר מסך והתקרב. [Esc] לקום מהכיסא
+DLG_M04_ENDING_1,כאן מוקד טרומדוור. יש אור בתחנה. כולם רואים.
+DLG_M04_ENDING_2,אבא שלך היה מחייך עכשיו.
+STAGE_CHAPTER_1_SUB,הרובע הדרומי והשוק הישן

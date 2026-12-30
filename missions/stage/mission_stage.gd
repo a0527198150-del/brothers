@@ -27,6 +27,7 @@ const HOME_WALK_M: float = 45.0
 const ALARM_EVENT: StringName = &"detected"
 const LEFTOVER_M: float = 45.0
 const LEFTOVER_S: float = 90.0
+const OPEN_WORLD_FLAG: StringName = &"unlock_open_world"
 const LANDMARKS_GROUP: StringName = &"landmark_manager"
 const STATE_GONE: StringName = &"gone"
 
@@ -133,6 +134,8 @@ func bind_world(game_world: GameWorld) -> void:
 	world.player_exited_vehicle.connect(_on_vehicle_changed.bind(false))
 	world.world_ready.connect(_on_world_ready)
 	people.raam.found.connect(_on_dog_found)
+	world.monitor_seat.sat_down.connect(func() -> void: report(&"monitor_opened"))
+	world.monitor_seat.stood_up.connect(func() -> void: report(&"monitor_closed"))
 	for partner: Partner in [people.rafi, people.meir]:
 		partner.noise_made.connect(func(_who: Partner, at: Vector3) -> void: noise(at, PARTNER_NOISE_M))
 
@@ -167,6 +170,8 @@ func _exit_tree() -> void:
 
 
 func _on_world_ready() -> void:
+	if bool(GameState.get_flag(OPEN_WORLD_FLAG, false)):
+		world.station.set_run_down(false)
 	MissionManager.refresh_unlocks()
 	if not MissionManager.pending_resume.is_empty():
 		MissionManager.resume_pending()
@@ -175,10 +180,12 @@ func _on_world_ready() -> void:
 
 # --- For mission scripts: people, places, events --------------------------------------------------------------------------------
 
-## The node of a cast member (or Rafi, Meir, Buddy, Shalom), null when he is not on stage.
+## The node of a cast member (or Rafi, Meir, Buddy, Shalom, &"police_car"), null when he is not on stage.
 func actor(id: StringName) -> Node3D:
 	if _actors.has(id) and is_instance_valid(_actors[id]):
 		return _actors[id]
+	if id == GameWorld.CAR_ID and world != null:
+		return world.car
 	return people.get_person(id) if people != null else null
 
 

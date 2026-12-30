@@ -8,6 +8,7 @@ const USE_RANGE_M: float = 2.4
 const LABEL_FONT_SIZE: int = 48
 const LABEL_PIXEL: float = 0.005
 const LABEL_VISIBLE_M: float = 25.0
+const WINDOW_SIZE: Vector2 = Vector2(1.5, 1.9)
 const LAMP_COLOR: Color = Color(1.0, 0.86, 0.62)
 const FIRE_COLOR: Color = Color(1.0, 0.55, 0.18)
 const SMOKE_COLOR: Color = Color(0.32, 0.32, 0.34, 0.45)
@@ -155,8 +156,23 @@ static func _lamp(entry: CastEntry) -> Node3D:
 	bulb.material_override = glow
 	bulb.position.y = 0.05
 	root.add_child(bulb)
+	if entry.params.has("windows"):
+		bulb.mesh = _window_mesh(entry.params["windows"] as Array, entry.params.get("window_size", WINDOW_SIZE) as Vector2)
+		bulb.position = Vector3.ZERO
+		light.position = entry.params.get("light_at", Vector3.ZERO) as Vector3
 	set_lamp(root, bool(entry.params.get("on", true)))
 	return root
+
+
+## Lit windows of a house front: quads that look along the place's direction, middle points in windows.
+static func _window_mesh(windows: Array, size: Vector2) -> Mesh:
+	var tool: SurfaceTool = SurfaceTool.new()
+	var quad: QuadMesh = QuadMesh.new()
+	quad.size = size
+	quad.orientation = PlaneMesh.FACE_Z
+	for at: Vector3 in windows:
+		tool.append_from(quad, 0, Transform3D(Basis(Vector3.UP, PI), at))
+	return tool.commit()
 
 
 ## Switches a cast lamp.

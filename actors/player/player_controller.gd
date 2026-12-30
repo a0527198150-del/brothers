@@ -207,6 +207,9 @@ func _physics_process(delta: float) -> void:
 	_shout_pose_s = maxf(0.0, _shout_pose_s - delta)
 	if input_enabled:
 		_read_input(delta)
+	if not can_process():
+		# The key put him into a car: this body is switched off now.
+		return
 	_update_mode(delta)
 	_scan_s -= delta
 	if _scan_s <= 0.0:

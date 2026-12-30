@@ -247,6 +247,11 @@ MISSION_0_4_OBJ_LOCKER,להכניס את הציוד לארון
 MISSION_0_4_OBJ_MONITORS,לשבת מול קיר המסכים
 MISSION_0_4_OBJ_CRUISER,להתניע את הניידת הישנה ולקבל קריאה ראשונה
 MISSION_0_4_OPT_FAST,לענות לקריאת מוקד ראשונה תוך דקה מהפתיחה
+MISSION_0_4_PROMPT_PANEL,לפתוח את לוח החשמל
+MISSION_0_4_PROMPT_LOCKER,להכניס את הציוד לארון
+MISSION_0_4_HINT_WATCH,בחר מסך והתקרב. [Esc] לקום מהכיסא
+DLG_M04_ENDING_1,כאן מוקד טרומדוור. יש אור בתחנה. כולם רואים.
+DLG_M04_ENDING_2,אבא שלך היה מחייך עכשיו.
 MISSION_0_4_HINT_BASEMENT,רד עם באדי למרתף
 MISSION_0_4_HINT_PANEL,[E] חבר את הכבלים בלוח החשמל
 MISSION_0_4_HINT_ARMORY,[Tab] טאבלט – קנה את הנשקייה בלשונית התחנה
