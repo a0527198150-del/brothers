@@ -26,6 +26,7 @@ const CAMERA_LABEL_MARGIN: float = 34.0
 const FILL_AT: Vector3 = Vector3(0.9, 0.5, 0.0)
 const FILL_RANGE_M: float = 9.0
 const FILL_ENERGY: float = 0.55
+const FILL_NIGHT_ENERGY: float = 1.2
 const FILL_COLOR: Color = Color(1.0, 0.95, 0.88)
 ## Something nearer than this before the lens (and before what it looks at) spoils a picture.
 const BLOCKED_M: float = 3.0
@@ -253,7 +254,7 @@ func _start_shot(index: int) -> void:
 	_update_camera()
 	camera.make_current()
 	var close: float = 1.0 - clampf((_from.distance_to(stage.place_position(_look_id) + shot.look_offset) - FILL_RANGE_M * 0.6) / (FILL_RANGE_M * 0.6), 0.0, 1.0)
-	_fill.light_energy = FILL_ENERGY * close
+	_fill.light_energy = lerpf(FILL_ENERGY, FILL_NIGHT_ENERGY, TimeWeather.night_factor) * close
 	_fill.visible = close > 0.0 and shot.camera_id == &""
 	if checks_views:
 		_check_view.call_deferred(index)
