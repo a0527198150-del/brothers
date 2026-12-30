@@ -778,7 +778,8 @@ func leave_vehicle() -> void:
 
 ## Door point of this partner's seat: Rafi the front passenger door, others the rear doors (+Z = front).
 func get_seat_door_point(car: Node3D) -> Vector3:
-	var local: Vector3 = Vector3(-1.4, 0.0, 0.6) if partner_id == PartnerProfile.RAFI else Vector3(1.4 * profile.follow_side, 0.0, -0.7)
+	var side: float = maxf((car as DrivableVehicle).spec.width * 0.5 + 0.45, 1.4) if car is DrivableVehicle else 1.4
+	var local: Vector3 = Vector3(-side, 0.0, 0.6) if partner_id == PartnerProfile.RAFI else Vector3(side * profile.follow_side, 0.0, -0.7)
 	return car.global_transform * local
 
 

@@ -55,6 +55,8 @@ var _line_length: float = 0.0
 var _gate_at: PackedFloat32Array = PackedFloat32Array()
 var _finished_count: int = 0
 var _gates: Array[MeshInstance3D] = []
+var _lamp: StandardMaterial3D = null
+var _lamp_next: StandardMaterial3D = null
 var _over: bool = false
 
 
@@ -337,6 +339,8 @@ func _build_gates() -> void:
 	if not show_gates:
 		return
 	var mesh: ArrayMesh = _gate_mesh()
+	_lamp = _lamp_material(GATE_COLOR, 0.9)
+	_lamp_next = _lamp_material(NEXT_COLOR, 2.6)
 	for c: int in checkpoints.size():
 		var gate: MeshInstance3D = MeshInstance3D.new()
 		gate.name = "Gate%d" % c
@@ -346,12 +350,7 @@ func _build_gates() -> void:
 		var dir: Vector3 = _line_direction(_gate_at[c])
 		gate.transform = Transform3D(Basis.looking_at(dir, Vector3.UP, true), checkpoints[c])
 		add_child(gate)
-		var lamp: StandardMaterial3D = StandardMaterial3D.new()
-		lamp.albedo_color = GATE_COLOR
-		lamp.emission_enabled = true
-		lamp.emission = GATE_COLOR
-		lamp.emission_energy_multiplier = 1.6
-		gate.set_surface_override_material(1, lamp)
+		gate.set_surface_override_material(1, _lamp)
 		_gates.append(gate)
 	_color_gates()
 
@@ -390,6 +389,7 @@ func _gate_mesh() -> ArrayMesh:
 	metal.metallic = 0.6
 	metal.roughness = 0.5
 	mesh.surface_set_material(0, metal)
+	mesh.surface_set_material(1, metal)
 	return mesh
 
 
@@ -399,11 +399,17 @@ static func _box(st: SurfaceTool, center: Vector3, size: Vector3) -> void:
 	st.append_from(box, 0, Transform3D(Basis.IDENTITY, center))
 
 
+static func _lamp_material(color: Color, energy: float) -> StandardMaterial3D:
+	var lamp: StandardMaterial3D = StandardMaterial3D.new()
+	lamp.albedo_color = color
+	lamp.emission_enabled = true
+	lamp.emission = color
+	lamp.emission_energy_multiplier = energy
+	return lamp
+
+
 func _color_gates() -> void:
 	var r: Racer = get_player_racer()
 	for c: int in _gates.size():
 		var next: bool = r != null and not r.done and c == next_gate(r)
-		var m: StandardMaterial3D = _gates[c].get_surface_override_material(1) as StandardMaterial3D
-		m.emission = NEXT_COLOR if next else GATE_COLOR
-		m.albedo_color = m.emission
-		m.emission_energy_multiplier = 2.6 if next else 0.9
+		_gates[c].set_surface_override_material(1, _lamp_next if next else _lamp)
