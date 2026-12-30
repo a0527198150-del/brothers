@@ -345,7 +345,7 @@ static func get_surface(pos: Vector3) -> StringName:
 	return surface_of_material(lay.ground)
 
 
-## The freight line as it is built (a point every few metres, corners rounded; y = top of the ballast): from the rail
+## The freight line as it is built (a point every few metres, corners rounded; y = top of the rails): from the rail
 ## yard over the East Bridge to the container terminal. For trains, the map and the level crossings.
 static func get_freight_track() -> PackedVector3Array:
 	warm_up()

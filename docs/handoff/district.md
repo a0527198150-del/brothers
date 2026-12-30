@@ -1,5 +1,7 @@
 # Hand-off: DISTRICT (South Quarter layout, chunk generator, HLOD, streaming)
 
+> **Superseded by `docs/handoff/city.md`** (2026-12-30): layout format, generator, streaming and HLOD changed for the whole city.
+
 Agent: DISTRICT, 2026-12-13. Godot 4.7.2, Compatibility. Worked in `/tmp/district/proj`, copied back only the
 files below. Nothing committed. Spec: CLAUDE.md §7.2, §8.2 steps 5–6, partA "הרובע הדרומי", cameras.md.
 

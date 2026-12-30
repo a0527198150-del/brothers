@@ -11,7 +11,7 @@ enum Turn { NONE, STRAIGHT, RIGHT, LEFT, U_TURN }
 
 const STRAIGHT_DEG: float = 35.0
 const TURN_STEPS: int = 9
-## Round of a turning place: points on the half circle, and the car\'s line from its edge.
+## Round of a turning place: points on the half circle, and the car's line from its edge.
 const ROUND_STEPS: int = 10
 const TURN_EDGE_M: float = 2.9
 const SIDE_ACCEL_MPS2: float = 2.6

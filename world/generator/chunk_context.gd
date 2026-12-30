@@ -56,9 +56,9 @@ var flat: WorldMeshBuilder = WorldMeshBuilder.new()
 var solid: WorldMeshBuilder = WorldMeshBuilder.new()
 var detail: WorldMeshBuilder = WorldMeshBuilder.new()
 var col: ColliderSet = ColliderSet.new()
-## Deterministic random numbers of this chunk.
 ## True where the ground is a terrain mesh (it dips under the roads, so every road carries its own collision).
 var terrain: bool = false
+## Deterministic random numbers of this chunk.
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 var _far: Array[Surface] = []
