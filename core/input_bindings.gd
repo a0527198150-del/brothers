@@ -115,6 +115,8 @@ static func get_rows() -> Array[Dictionary]:
 	rows.append(_row(&"wall_forward", CONTEXT_WALL, [KEY_F], [], [JOY_BUTTON_Y], []))
 	rows.append(_row(&"wall_save_clip", CONTEXT_WALL, [KEY_Z], [], [JOY_BUTTON_DPAD_DOWN], []))
 	rows.append(_row(&"wall_stand", CONTEXT_WALL, [KEY_ESCAPE], [], [JOY_BUTTON_B], []))
+	# --- Helicopter and drone (vehicles/special/special_input.gd) ---------------------------------------
+	rows.append_array(SpecialInput.get_rows())
 	return rows
 
 

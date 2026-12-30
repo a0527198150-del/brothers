@@ -1,0 +1,125 @@
+class_name SpecialMeshKit
+extends VehicleMeshKit
+## VehicleMeshKit plus smooth lofts (hulls, fuselages, tanks), tubes (rails, masts, skids) and flat panels: what
+## boats, trains and aircraft are made of. One surface per material id, so a whole vehicle costs few draw calls.
+
+
+## Skins a row of cross-sections ([param rings]: same number of points each) with smooth normals. A ring point is
+## shared by its neighbours; [param closed] joins the last point of a ring to the first. [param cap_start] /
+## [param cap_end] close the ends with flat fans. [param sharp] = ring point indexes that stay a hard edge (chines).
+func add_loft(id: StringName, rings: Array[PackedVector3Array], closed: bool, cap_start: bool = false,
+		cap_end: bool = false, sharp: Array[int] = [], flip: bool = false) -> void:
+	if rings.size() < 2:
+		return
+	var points: int = rings[0].size()
+	var segments: int = points if closed else points - 1
+	var st: SurfaceTool = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var group: int = 0
+	var groups: Array[int] = []
+	for s: int in segments:
+		if sharp.has(s) and s > 0:
+			group += 1
+		groups.append(group)
+	var along: float = 0.0
+	for r: int in rings.size() - 1:
+		var a: PackedVector3Array = rings[r]
+		var b: PackedVector3Array = rings[r + 1]
+		var step: float = a[0].distance_to(b[0])
+		var around: float = 0.0
+		for s: int in segments:
+			var j: int = (s + 1) % points
+			var w: float = a[s].distance_to(a[j])
+			st.set_smooth_group(groups[s])
+			_quad(st, a[s], a[j], b[j], b[s], Vector2(around, along), Vector2(around + w, along + step), flip)
+			around += w
+		along += step
+	st.generate_normals()
+	st.index()
+	append_mesh(id, st.commit(), Transform3D.IDENTITY)
+	if cap_start:
+		_fan(id, rings[0], not flip)
+	if cap_end:
+		_fan(id, rings[rings.size() - 1], flip)
+
+
+## A round tube through [param path] (rails, masts, davits, skids).
+func add_tube(id: StringName, path: PackedVector3Array, radius: float, segments: int = 6) -> void:
+	for i: int in path.size() - 1:
+		var a: Vector3 = path[i]
+		var b: Vector3 = path[i + 1]
+		var d: Vector3 = b - a
+		if d.length() < 0.001:
+			continue
+		var up: Vector3 = d.normalized()
+		var side: Vector3 = up.cross(Vector3.FORWARD if absf(up.dot(Vector3.FORWARD)) < 0.9 else Vector3.RIGHT).normalized()
+		var basis: Basis = Basis(side, up, side.cross(up))
+		add_cylinder(id, radius, d.length() + radius * 0.6, Transform3D(basis, (a + b) * 0.5), segments)
+
+
+## A flat rectangle [param a]-[param b]-[param c]-[param d] seen from the side [param facing] points to.
+func add_panel(id: StringName, a: Vector3, b: Vector3, c: Vector3, d: Vector3, facing: Vector3) -> void:
+	var st: SurfaceTool = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_add_tri(st, a, b, c, facing)
+	_add_tri(st, a, c, d, facing)
+	st.index()
+	append_mesh(id, st.commit(), Transform3D.IDENTITY)
+
+
+## A box given by two opposite corners.
+func add_box_between(id: StringName, a: Vector3, b: Vector3) -> void:
+	add_box(id, (b - a).abs(), Transform3D(Basis.IDENTITY, (a + b) * 0.5))
+
+
+## An ellipsoid (floats, domes, rotor hubs).
+func add_ellipsoid(id: StringName, center: Vector3, radius: Vector3, segments: int = 14, rings: int = 8) -> void:
+	var sphere: SphereMesh = SphereMesh.new()
+	sphere.radius = 1.0
+	sphere.height = 2.0
+	sphere.radial_segments = segments
+	sphere.rings = rings
+	append_mesh(id, sphere, Transform3D(Basis.from_scale(radius), center))
+
+
+## Ring of an ellipse in the plane z = [param z] (fuselages, tanks): [param count] points, clockwise seen from +Z.
+static func ellipse_ring(z: float, cx: float, cy: float, rx: float, ry: float, count: int, power: float = 1.0) -> PackedVector3Array:
+	var out: PackedVector3Array = PackedVector3Array()
+	for i: int in count:
+		var a: float = TAU * float(i) / float(count)
+		var c: float = cos(a)
+		var s: float = sin(a)
+		out.append(Vector3(cx + signf(c) * pow(absf(c), power) * rx, cy + signf(s) * pow(absf(s), power) * ry, z))
+	return out
+
+
+func _quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, uv0: Vector2, uv1: Vector2, flip: bool) -> void:
+	var tri: Array = [[a, uv0], [b, Vector2(uv1.x, uv0.y)], [c, uv1], [a, uv0], [c, uv1], [d, Vector2(uv0.x, uv1.y)]]
+	if flip:
+		tri = [[a, uv0], [c, uv1], [b, Vector2(uv1.x, uv0.y)], [a, uv0], [d, Vector2(uv0.x, uv1.y)], [c, uv1]]
+	for k: int in [0, 3]:
+		var p0: Vector3 = tri[k][0]
+		var p1: Vector3 = tri[k + 1][0]
+		var p2: Vector3 = tri[k + 2][0]
+		if (p1 - p0).cross(p2 - p0).length_squared() < 0.0000000001:
+			continue
+		for i: int in 3:
+			st.set_uv(tri[k + i][1])
+			st.add_vertex(tri[k + i][0])
+
+
+func _fan(id: StringName, ring: PackedVector3Array, flip: bool) -> void:
+	var center: Vector3 = Vector3.ZERO
+	for p: Vector3 in ring:
+		center += p
+	center /= float(ring.size())
+	var normal: Vector3 = Vector3.ZERO
+	for i: int in ring.size():
+		normal += (ring[i] - center).cross(ring[(i + 1) % ring.size()] - center)
+	normal = normal.normalized() if not flip else -normal.normalized()
+	var st: SurfaceTool = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i: int in ring.size():
+		_add_tri(st, center, ring[i], ring[(i + 1) % ring.size()], normal)
+	st.index()
+	append_mesh(id, st.commit(), Transform3D.IDENTITY)
