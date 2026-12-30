@@ -392,7 +392,7 @@ func give_hint(step: MissionStep) -> void:
 
 # --- bandage -----------------------------------------------------------------------------------------------------------------------------
 
-## The small bandage on the upper arm until the morning (Dr. Levi's; no blood).
+## The small bandage on the upper arm until the morning (from Dr. Levi).
 func _update_band() -> void:
 	var wears: bool = bond.wears_bandage(partner.partner_id)
 	if wears == (_band != null) or partner.model == null or partner.model.skeleton == null:

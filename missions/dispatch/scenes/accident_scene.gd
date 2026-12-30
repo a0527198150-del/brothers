@@ -1,5 +1,5 @@
 extends CallScene
-## Call 10: two cars crashed, one or two men are hurt (sitting, no blood). Close the lane with cones, first aid, the
+## Call 10: two cars crashed, one or two men are hurt (sitting, holding an arm). Close the lane with cones, first aid, the
 ## ambulance, a photo of the scene, and direct the traffic until the ambulance has left.
 
 var wounded: Array[SceneActor] = []

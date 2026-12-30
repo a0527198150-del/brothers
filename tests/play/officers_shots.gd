@@ -218,3 +218,35 @@ func _call_scene(type_id: StringName) -> void:
 	await snap("call_%s_a" % type_id)
 	look(row.position + dir * 9.0 - dir.cross(Vector3.UP) * 4.0 + Vector3.UP * 2.4, row.position + Vector3.UP * 0.8)
 	await snap("call_%s_b" % type_id)
+
+
+## The offer of a call, then a unit that arrests at a scene, with the game's interface.
+func shot_interface() -> void:
+	var j: Vector3 = junction(world.player.global_position)
+	await player_at(j + Vector3(12.0, 0.0, 12.0))
+	var unit: PoliceUnit = add_unit(j + Vector3(60.0, 0.0, 0.0))
+	await wait_frames(60)
+	calls.force_call(&"street_fight")
+	await wait_frames(80)
+	await snap("hud_offer")
+	var row: DispatchCall = calls.offered_call
+	await player_at(row.position + Vector3(9.0, 0.0, 7.0))
+	calls.assign_unit(row, unit)
+	for i: int in 60 * 60:
+		await get_tree().physics_frame
+		var agent: UnitAgent = sim.get_agent(unit)
+		if agent != null and not agent.officers.is_empty() and agent.officers.any(func(o: UnitOfficer) -> bool: return o.visible and o.global_position.distance_to(row.position) < 7.0):
+			break
+	await wait_frames(240)
+	var men: Array = sim.get_agent(unit).officers.filter(func(o: UnitOfficer) -> bool: return o.visible)
+	var at: Vector3 = (men[0] as Node3D).global_position if not men.is_empty() else row.position
+	look(at + Vector3(4.0, 2.2, 4.0), at + Vector3.UP * 0.9)
+	await snap("unit_at_scene")
+	await wait_frames(300)
+	at = (men[0] as Node3D).global_position if not men.is_empty() and is_instance_valid(men[0]) else row.position
+	look(at + Vector3(4.0, 2.2, -4.0), at + Vector3.UP * 0.9)
+	await snap("unit_at_scene_2")
+	RadioSystem.say(unit.id, "OFF_SPIKES_HIT", RadioSystem.PRIORITY_URGENT)
+	look(at + Vector3(5.0, 2.4, 5.0), at + Vector3.UP * 0.9, true)
+	await wait_frames(20)
+	await snap("hud_radio")

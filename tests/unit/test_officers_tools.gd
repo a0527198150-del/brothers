@@ -28,6 +28,9 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	for id: Variant in RadioSystem.units.keys():
+		if String(id).begins_with("unit_"):
+			RadioSystem.unregister_unit(id as StringName)
 	force.reset_state()
 	PartnerBond.shared().reset_state()
 	RadioSystem.reset()
@@ -208,6 +211,13 @@ func test_an_order_from_the_map_goes_over_the_radio() -> void:
 	tablet.queue_free()
 	world.queue_free()
 	await get_tree().process_frame
+
+
+func test_a_unit_speaks_under_its_own_number() -> void:
+	var unit: PoliceUnit = _unit()
+	RadioSystem.register_unit(unit.id, unit.get_sign_key(), unit.get_sign_key(), unit.kind, 1.0, {"n": unit.number})
+	for text: String in [RadioSystem.get_speaker_name(unit.id), RadioSystem.get_call_sign(unit.id)]:
+		assert_true(text.contains(str(unit.number)) and not text.contains("{"), "the number stands in '%s'" % text)
 
 
 func test_squad_power_grows_with_teams_and_help() -> void:

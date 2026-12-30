@@ -240,9 +240,8 @@ func get_speaker_name(speaker_id: StringName) -> String:
 	var info: Dictionary = unit_info.get(speaker_id, {}) as Dictionary
 	var key: String = str(info.get("name_key", ""))
 	if key.is_empty():
-		var sign_key: String = str(info.get("call_sign_key", ""))
-		return tr(sign_key).format(info.get("sign_args", {}) as Dictionary) if not sign_key.is_empty() else str(speaker_id)
-	return tr(key)
+		key = str(info.get("call_sign_key", ""))
+	return tr(key).format(info.get("sign_args", {}) as Dictionary) if not key.is_empty() else str(speaker_id)
 
 
 ## Colour of a speaker in subtitles and the log (partD: dispatcher white, partners gold...).
