@@ -23,6 +23,14 @@ extends Resource
 @export var pit_stress: float = 0.45
 @export var block_crash_min_mps: float = 3.5
 
+@export_group("Fair play")
+## How much of his best speed the fugitive uses by difficulty (easy, normal, hard), and how much he lets up when he is far
+## ahead of the player (a chase one cannot see is no chase).
+@export var pace_by_difficulty: PackedFloat32Array = PackedFloat32Array([0.68, 0.82, 0.96])
+@export var let_up_by_difficulty: PackedFloat32Array = PackedFloat32Array([0.36, 0.26, 0.1])
+@export var let_up_from_m: float = 45.0
+@export var let_up_full_m: float = 130.0
+
 @export_group("Units")
 @export var heat_step_s: float = 30.0
 @export var heat_max: int = 5

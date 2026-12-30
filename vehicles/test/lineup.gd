@@ -16,6 +16,7 @@ func _ready() -> void:
 	var far: bool = false
 	var side: bool = false
 	var hurt: float = 0.0
+	var spin: float = 0.0
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--out="):
 			_out = arg.get_slice("=", 1)
@@ -31,6 +32,8 @@ func _ready() -> void:
 			side = true
 		elif arg == "--far":
 			far = true
+		elif arg.begins_with("--spin="):
+			spin = arg.get_slice("=", 1).to_float()
 		elif arg.begins_with("--hurt="):
 			hurt = arg.get_slice("=", 1).to_float()
 	var rig: WorldEnvironmentRig = WorldEnvironmentRig.new()
@@ -64,6 +67,7 @@ func _ready() -> void:
 			model.set_seat(seat, true, VehicleModel.Who.POLICE if spec.is_police() and seat < 2 else 0)
 		if spec.has_siren:
 			model.set_bar(Vector4(1, 0.2, 0.2, 1))
+		model.set_wheels(spin, spin * 0.3)
 		if hurt > 0.0:
 			model.set_dents(Vector4(hurt, hurt * 0.6, hurt * 0.8, 0.0))
 			model.set_grime(0.7)

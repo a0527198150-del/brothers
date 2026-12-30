@@ -91,9 +91,9 @@ void vertex() {
 			float rear = v_dent.y * smoothstep(0.5, 1.0, -q.z);
 			float left = v_dent.z * smoothstep(0.55, 1.0, q.x) * (1.0 - smoothstep(0.75, 1.0, abs(q.z)));
 			float right = v_dent.w * smoothstep(0.55, 1.0, -q.x) * (1.0 - smoothstep(0.75, 1.0, abs(q.z)));
-			VERTEX.z += (rear - front) * (0.16 + 0.12 * noise);
-			VERTEX.y += (front + rear) * 0.07 * noise * step(-0.2, q.y);
-			VERTEX.x += (right - left) * (0.09 + 0.06 * noise);
+			VERTEX.z += (rear - front) * (0.2 + 0.16 * noise);
+			VERTEX.y += (front + rear) * 0.1 * noise * step(-0.2, q.y);
+			VERTEX.x += (right - left) * (0.1 + 0.09 * noise);
 			NORMAL = normalize(NORMAL + (front + rear + left + right) * 0.35 * vec3(crumple(VERTEX.yzx * 1.7),
 					crumple(VERTEX.zxy * 1.4), noise));
 		}
@@ -144,6 +144,21 @@ vec3 person_color(int seat, int piece, float seed) {
 	return a;
 }
 
+float hash3(vec3 p) {
+	p = fract(p * vec3(0.1031, 0.1137, 0.1379));
+	p += dot(p, p.yzx + 19.19);
+	return fract((p.x + p.y) * p.z);
+}
+
+float vnoise(vec3 p) {
+	vec3 i = floor(p);
+	vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(mix(hash3(i), hash3(i + vec3(1.0, 0.0, 0.0)), f.x), mix(hash3(i + vec3(0.0, 1.0, 0.0)), hash3(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
+			mix(mix(hash3(i + vec3(0.0, 0.0, 1.0)), hash3(i + vec3(1.0, 0.0, 1.0)), f.x), mix(hash3(i + vec3(0.0, 1.0, 1.0)), hash3(i + vec3(1.0)), f.x),
+			f.y), f.z);
+}
+
 void fragment() {
 	vec3 base = tint;
 	float rough = 0.7;
@@ -159,10 +174,20 @@ void fragment() {
 		metal = paint.a;
 		rough = 0.24;
 		spec = 0.6;
-		float hurt = max(max(v_dent.x, v_dent.y), max(v_dent.z, v_dent.w));
-		float streak = sin(local_pos.y * 90.0 + sin(local_pos.z * 5.0) * 3.0) * sin(local_pos.z * 11.0 + local_pos.x * 7.0);
-		worn = hurt * smoothstep(0.75 - hurt * 0.35, 0.95, streak);
-		base = mix(base, vec3(0.16, 0.155, 0.15), worn);
+		float hurt = max(v_dent.x * smoothstep(0.2, 1.7, local_pos.z), v_dent.y * smoothstep(0.2, 1.7, -local_pos.z));
+		hurt = max(hurt, max(v_dent.z * smoothstep(0.3, 0.8, local_pos.x), v_dent.w * smoothstep(0.3, 0.8, -local_pos.x)));
+		if (hurt > 0.02) {
+			// Scratches along the car, and paint knocked off down to the primer and bare metal.
+			float lines = vnoise(vec3(local_pos.x * 5.0, local_pos.y * 46.0, local_pos.z * 1.6));
+			float patches = vnoise(local_pos * 3.1 + 7.0) * 0.65 + vnoise(local_pos * 11.0) * 0.35;
+			float scratch = smoothstep(0.78 - hurt * 0.12, 0.86, lines) * smoothstep(0.75 - hurt * 0.5, 0.95 - hurt * 0.4, patches);
+			float edge = v_dent.x * smoothstep(1.5, 2.5, local_pos.z) + v_dent.y * smoothstep(1.5, 2.5, -local_pos.z) + (v_dent.z + v_dent.w)
+					* 0.35 * smoothstep(0.75, 0.95, abs(local_pos.x));
+			float bare = smoothstep(0.98 - edge * 0.42, 1.0 - edge * 0.38, patches + lines * 0.12);
+			base = mix(base, base * 0.45 + vec3(0.1), scratch * 0.8);
+			base = mix(base, vec3(0.12, 0.118, 0.115) * (0.6 + 0.8 * lines), bare * 0.85);
+			worn = max(scratch * 0.6, bare);
+		}
 	} else if (part == 2) {
 		int finish = int(param + 0.5);
 		rough = finish == 0 ? 0.78 : (finish == 1 ? 0.45 : (finish == 2 ? 0.34 : (finish == 3 ? 0.9 : 0.2)));

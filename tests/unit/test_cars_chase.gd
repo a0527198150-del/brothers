@@ -115,13 +115,8 @@ func test_a_roadblock_stops_him() -> void:
 	_player = _spawn(&"new_cruiser", _on_lane(Vector3(1310.0, 0.0, 1955.0), Vector3.RIGHT), Vector3.RIGHT)
 	# The only way on is through the block: he may not turn off.
 	chase.start(car, {"kind": CriminalCars.STOLEN, "units": false, "hesitation": 0.1})
-	assert_true(chase.order_roadblock(Vector3(1440.0, 0.0, 1955.0)), "units go")
+	assert_true(chase.order_roadblock(Vector3(1470.0, 0.0, 1955.0), true), "units go")
 	assert_eq(chase.units.size(), 2, "two cars from rank 4")
-	# They stand there already (they came on rails out of sight).
-	for unit: DrivableVehicle in chase.units:
-		unit.global_position = unit.global_position
-		(RoadDriver.of(unit).behaviour as BlockBehaviour).deadline_s = 0.05
-		unit.set_simulated(false)
 	RoadDriver.hire(_player, DriverProfile.make_officer(8.0), VehicleModel.Who.POLICE).hunt(car)
 	var results: Array[StringName] = []
 	chase.chase_ended.connect(func(_t: DrivableVehicle, r: StringName) -> void: results.append(r))

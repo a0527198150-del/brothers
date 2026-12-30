@@ -1,6 +1,6 @@
 class_name DriveHud
 extends CanvasLayer
-## What the driver sees while he drives: the speedometer with gear, siren, damage and flat tyres (bottom left), the
+## What the driver sees while he drives: the speedometer with gear, siren, damage and flat tyres (beside the minimap), the
 ## computer's plate card, and the meter of what is going on - a chase (is he getting away, heat), a tail (distance
 ## and suspicion) or a race (place, lap, time). Everything is drawn by three small canvas items, so it costs a
 ## handful of draw calls; numbers are drawn separately from Hebrew words.
@@ -8,6 +8,8 @@ extends CanvasLayer
 const LAYER_INDEX: int = 17
 const DIAL_SIZE: Vector2 = Vector2(210.0, 210.0)
 const EDGE: float = 22.0
+## Room of the round minimap in the bottom right corner.
+const MAP_WIDTH: float = 176.0
 const NAVY: Color = Color(0.043, 0.075, 0.145, 0.78)
 const SILVER: Color = Color(0.78, 0.8, 0.84)
 const DIM: Color = Color(0.5, 0.55, 0.62)
@@ -110,6 +112,7 @@ class Meter:
 	var second: float = 0.0
 	var label: String = ""
 	var value: String = ""
+	var unit: String = ""
 	var note: String = ""
 	var color: Color = SILVER
 	var stars: int = 0
@@ -124,7 +127,11 @@ class Meter:
 		draw_rect(Rect2(Vector2(size.x - 4.0, 0.0), Vector2(4.0, size.y)), color)
 		_right(bold, label, Vector2(size.x - 18.0, 25.0), 19, Color.WHITE)
 		if not value.is_empty():
-			draw_string(bold, Vector2(16.0, 26.0), value, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, color)
+			var x0: float = 16.0
+			if not unit.is_empty():
+				draw_string(small, Vector2(x0, 25.0), unit, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, DIM)
+				x0 += small.get_string_size(unit, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 5.0
+			draw_string(bold, Vector2(x0, 26.0), value, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, color)
 		if mode == &"race":
 			_right(small, note, Vector2(size.x - 18.0, 47.0), 15, DIM)
 			return
@@ -219,7 +226,7 @@ func _ready() -> void:
 	dial.bold = UIManager.get_font(&"ui_bold")
 	dial.title = UIManager.get_font(&"title")
 	dial.small = UIManager.get_font(&"ui")
-	_pin(dial, root, DIAL_SIZE, 0.0, 1.0, Vector2(EDGE, -EDGE))
+	_pin(dial, root, DIAL_SIZE, 1.0, 1.0, Vector2(-MAP_WIDTH - EDGE, -EDGE * 0.6))
 	meter = Meter.new()
 	meter.name = "Meter"
 	meter.bold = dial.bold
@@ -230,7 +237,7 @@ func _ready() -> void:
 	card.bold = dial.bold
 	card.small = dial.small
 	card.title = dial.title
-	_pin(card, root, Vector2(430.0, 90.0), 0.0, 1.0, Vector2(EDGE, -EDGE - DIAL_SIZE.y - 12.0))
+	_pin(card, root, Vector2(430.0, 90.0), 1.0, 1.0, Vector2(-EDGE, -EDGE - DIAL_SIZE.y - 14.0))
 	_beep = AudioStreamPlayer.new()
 	_beep.bus = Constants.BUS_UI
 	add_child(_beep)
@@ -290,6 +297,7 @@ func _update_dial(car: DrivableVehicle) -> void:
 func _update_meter(car: DrivableVehicle) -> void:
 	meter.note = ""
 	meter.value = ""
+	meter.unit = ""
 	meter.stars = 0
 	var was: StringName = meter.mode
 	if race != null and is_instance_valid(race) and race.running and race.get_player_racer() != null:
@@ -316,7 +324,8 @@ func _show_chase() -> void:
 		meter.ratio = clampf(chase.search_s / chase.tuning.search_time_s, 0.0, 1.0)
 		return
 	meter.label = tr("CHASE_HUD_TITLE")
-	meter.value = tr("CHASE_HUD_METERS").format({"m": roundi(minf(chase.distance, 999.0))})
+	meter.value = str(roundi(minf(chase.distance, 999.0)))
+	meter.unit = tr("CHASE_HUD_METERS")
 	meter.color = RED if meter.ratio > 0.7 else (ORANGE if meter.ratio > 0.4 else GREEN)
 	meter.note = tr("CHASE_HUD_SEEN") if chase.seen else tr("CHASE_HUD_UNSEEN")
 
@@ -327,7 +336,8 @@ func _show_tail() -> void:
 	meter.ratio = tail.suspicion
 	meter.second = clampf(tail.distance / 220.0, 0.0, 1.0)
 	meter.label = tr("TAIL_HUD_TITLE")
-	meter.value = tr("CHASE_HUD_METERS").format({"m": roundi(minf(tail.distance, 999.0))})
+	meter.value = str(roundi(minf(tail.distance, 999.0)))
+	meter.unit = tr("CHASE_HUD_METERS")
 	meter.color = RED if tail.suspicion > 0.75 else (ORANGE if tail.suspicion > 0.45 else GREEN)
 	match tail.get_zone():
 		&"near":

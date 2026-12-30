@@ -23,6 +23,9 @@ const STRESS_BLOCK: float = 0.12
 const STRESS_FLAT: float = 0.22
 const RAM_TIME_S: float = 2.2
 const PANIC_AT: float = 0.72
+## Out of nerve: from here on he only looks for a place to stop, and at the second mark he pulls up wherever he is.
+const BROKEN_AT: float = 1.0
+const BEATEN_AT: float = 1.4
 
 ## Police cars that chase him.
 var pursuers: Array[Node3D] = []
@@ -145,7 +148,7 @@ func _feel(driver: RoadDriver, delta: float, police_m: float) -> void:
 	if absf(car.angular_velocity.y) > 2.0 and car.simulated:
 		_spin_s = 1.6
 	_spin_s = maxf(_spin_s - delta, 0.0)
-	var hopeless: bool = car.is_disabled() or (flats >= 2 and _on_rims(car)) or _boxed_s > BOXED_S or (stress >= 1.0 and car.get_speed_mps() < 16.0)
+	var hopeless: bool = car.is_disabled() or (flats >= 2 and _on_rims(car)) or _boxed_s > BOXED_S or (stress >= BROKEN_AT and car.get_speed_mps() < 16.0) or stress >= BEATEN_AT
 	if hopeless or (_spin_s > 0.0 and slow and police_m < 25.0 and stress > 0.3):
 		driver.stop_distance = 0.0
 		driver.speed_cap = 0.0

@@ -130,7 +130,7 @@ CHASE_TIRE,יש לו תקר בצמיג
 CHASE_STOPPED,הרכב נעצר ב{street}. לצאת אליהם בזהירות
 CHASE_ESCAPED,הוא נעלם. נרשום את הלוחית ונחכה לו
 CHASE_HUD_TITLE,מרדף
-CHASE_HUD_METERS,{m}
+CHASE_HUD_METERS,מ׳
 CHASE_HUD_SEEN,רואים אותו
 CHASE_HUD_UNSEEN,אין קשר עין
 CHASE_HUD_SEARCH,מחפשים אותו

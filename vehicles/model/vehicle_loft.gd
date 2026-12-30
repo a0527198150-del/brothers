@@ -104,6 +104,10 @@ static func body(kit: VehicleKit, shape: VehicleShape, paint: int = VehicleKit.P
 		var mid: float = (zs[r] + zs[r + 1]) * 0.5
 		var k: int = SECTION_COLUMNS - 1 - c if c < SECTION_COLUMNS - 1 else c - SECTION_COLUMNS + 2
 		# k = the lower point of the cell on its side (1 .. 10).
+		# The deck under the windows is the inside of the car: dark, not paint.
+		if mid < shape.glass_z.x - 0.12 and mid > shape.glass_z.w + 0.12 and k <= SECTION_COLUMNS / 2 \
+				and rows[r][SECTION_COLUMNS - 1 - k].x < shape.glass_half_base * 1.01:
+			return Vector2i(VehicleKit.Part.TINT_DECAL, 2)
 		if shape.cladding > 0.0 and k >= 9:
 			return Vector2i(VehicleKit.Part.FIXED, VehicleKit.Finish.MATTE)
 		if k > shape.second_paint_rows.x and k <= shape.second_paint_rows.y:

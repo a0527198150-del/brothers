@@ -95,7 +95,7 @@ func is_active() -> bool:
 
 ## Starts a chase of [param vehicle]. Options (all optional): kind (CriminalCars id: nerves, people, reward),
 ## rams (bool), hideout (Vector3: where he wants to get), profile (DriverProfile), stress_factor, hesitation,
-## wrong_turns (chance), area (Rect2: he stays inside), silent (no radio), mission (bool: no open-world rewards),
+## pace (0..1 instead of the difficulty's), wrong_turns (chance), area (Rect2: he stays inside), silent (no radio), mission (bool: no open-world rewards),
 ## suspect (Dictionary: config keys for the people who get out), surrender (0..1), units (bool).
 func start(vehicle: DrivableVehicle, chase_options: Dictionary = {}) -> bool:
 	if vehicle == null or is_active():
@@ -104,6 +104,8 @@ func start(vehicle: DrivableVehicle, chase_options: Dictionary = {}) -> bool:
 	options = chase_options
 	var kind: StringName = StringName(str(options.get("kind", vehicle.get_meta(&"criminal_type", ""))))
 	options["kind"] = kind
+	if kind != &"":
+		vehicle.set_meta(&"criminal_type", kind)
 	state = State.CHASING
 	time_s = 0.0
 	unseen_s = 0.0
@@ -191,6 +193,7 @@ func _update_sight(delta: float) -> void:
 	for unit: DrivableVehicle in units:
 		if is_instance_valid(unit) and unit.global_position.distance_to(at) < distance and lead == null:
 			distance = unit.global_position.distance_to(at)
+	_pace(lead)
 	var now: bool = air_support or can_see(at)
 	if now:
 		last_seen = at
@@ -212,6 +215,15 @@ func _update_sight(delta: float) -> void:
 		search_s += delta
 		if search_s >= tuning.search_time_s and distance > tuning.search_radius_m * 0.5:
 			_finish(ESCAPED)
+
+
+## Keeps the chase a chase: the difficulty sets his pace, and far ahead of the player he lets up a little.
+func _pace(lead: Node3D) -> void:
+	var level: int = clampi(GameState.difficulty, 0, tuning.pace_by_difficulty.size() - 1)
+	var pace: float = float(options.get("pace", tuning.pace_by_difficulty[level]))
+	if lead is DrivableVehicle and state == State.CHASING:
+		pace *= 1.0 - tuning.let_up_by_difficulty[level] * smoothstep(tuning.let_up_from_m, tuning.let_up_full_m, distance)
+	flee.pace = pace
 
 
 ## True when the player or one of the units has the point in view.
@@ -417,16 +429,17 @@ func _dismiss_units() -> void:
 # ----------------------------------------------------------------------------------- roadblocks and spikes
 ## "מחסום בצומת": one car stands across the street or junction at [param at]; from rank 4 two cars close it all.
 ## Works without a chase too (then it waits for one). False when no unit is free.
-func order_roadblock(at: Vector3) -> bool:
-	return _order_block(at, false)
+## [param standing] = it is there already (prepared by a mission).
+func order_roadblock(at: Vector3, standing: bool = false) -> bool:
+	return _order_block(at, false, standing)
 
 
 ## "פרוס דוקרנים": a unit goes there and throws a spike strip when the car comes (rank 6).
-func order_spikes(at: Vector3) -> bool:
-	return _order_block(at, true)
+func order_spikes(at: Vector3, standing: bool = false) -> bool:
+	return _order_block(at, true, standing)
 
 
-func _order_block(at: Vector3, with_spikes: bool) -> bool:
+func _order_block(at: Vector3, with_spikes: bool, standing: bool = false) -> bool:
 	var network: RoadNetwork = RoadNetwork.get_active()
 	var point: Vector3 = at
 	var heading: Vector3 = Vector3.BACK
@@ -456,6 +469,7 @@ func _order_block(at: Vector3, with_spikes: bool) -> bool:
 			place = point + right_side * (2.9 if i == 0 else -2.9) + heading * (0.6 if i == 0 else -0.6)
 		var b: BlockBehaviour = RoadDriver.of(unit).block(place, heading)
 		b.deadline_s = tuning.block_deadline_s
+		b.ready = standing
 		RoadDriver.of(unit).behaviour_done.connect(_on_block_done.bind(unit, with_spikes, point + right_side * 1.9, heading), CONNECT_ONE_SHOT)
 		sent += 1
 	if sent == 0:

@@ -15,6 +15,8 @@ var street_heading: Vector3 = Vector3.BACK
 ## Seconds until it stands there at the latest (0 = as long as it takes): far units appear in time (partE: 40 s).
 var deadline_s: float = 40.0
 var in_place: bool = false
+## Stands there from the start (a roadblock a mission prepared).
+var ready: bool = false
 var _turning: bool = false
 var _time: float = 0.0
 var _turn_s: float = 0.0
@@ -46,9 +48,15 @@ func plan(driver: RoadDriver, delta: float) -> void:
 		driver.stop_distance = 0.0
 		return
 	var cross: Vector3 = _across(car)
-	if not car.simulated and (d < TURN_IN_M or (deadline_s > 0.0 and _time > deadline_s)):
-		# Out of the player's sight: it simply stands there.
-		car.rail_to(Transform3D(Basis.looking_at(cross, Vector3.UP, true), point), 0.0, delta)
+	if ready or (not car.simulated and (d < TURN_IN_M or (deadline_s > 0.0 and _time > deadline_s))):
+		# Out of the player's sight (or set up beforehand): it simply stands there.
+		var place: Transform3D = Transform3D(Basis.looking_at(cross, Vector3.UP, true), point)
+		if car.simulated:
+			car.global_transform = place
+			car.linear_velocity = Vector3.ZERO
+			car.angular_velocity = Vector3.ZERO
+		else:
+			car.rail_to(place, 0.0, delta)
 		_arrive(driver)
 		return
 	if not _turning:

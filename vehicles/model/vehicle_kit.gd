@@ -254,7 +254,7 @@ func decal(center: Vector3, right: Vector3, up: Vector3, uv_rect: Rect2) -> void
 ## The mesh: surface 0 = body, surface 1 = glass (only when there is any).
 func build_mesh() -> ArrayMesh:
 	var mesh: ArrayMesh = ArrayMesh.new()
-	var flags: int = Mesh.ARRAY_CUSTOM_RGBA_HALF << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT
+	var flags: int = Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT
 	for s: int in 2:
 		if _i[s].is_empty():
 			continue
@@ -265,7 +265,7 @@ func build_mesh() -> ArrayMesh:
 		arrays[Mesh.ARRAY_COLOR] = _c[s]
 		arrays[Mesh.ARRAY_TEX_UV] = _uv[s]
 		arrays[Mesh.ARRAY_TEX_UV2] = _uv2[s]
-		arrays[Mesh.ARRAY_CUSTOM0] = _pack_half(_w[s])
+		arrays[Mesh.ARRAY_CUSTOM0] = _w[s]
 		arrays[Mesh.ARRAY_INDEX] = _i[s]
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, flags)
 		mesh.surface_set_name(mesh.get_surface_count() - 1, "body" if s == 0 else "glass")
@@ -275,14 +275,6 @@ func build_mesh() -> ArrayMesh:
 ## Triangles collected so far (both surfaces).
 func get_triangle_count() -> int:
 	return (_i[0].size() + _i[1].size()) / 3
-
-
-static func _pack_half(values: PackedFloat32Array) -> PackedByteArray:
-	var bytes: PackedByteArray = PackedByteArray()
-	bytes.resize(values.size() * 2)
-	for k: int in values.size():
-		bytes.encode_half(k * 2, values[k])
-	return bytes
 
 
 # --- internals ----------------------------------------------------------------------------------------------
