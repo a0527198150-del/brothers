@@ -1,0 +1,218 @@
+[gd_resource type="Resource" script_class="PriceTable" format=3]
+
+[ext_resource type="Script" path="res://data/economy/shop_item_data.gd" id="1_item"]
+[ext_resource type="Script" path="res://data/economy/price_table.gd" id="2_table"]
+
+[sub_resource type="Resource" id="Resource_upg_engine_1"]
+script = ExtResource("1_item")
+item_id = &"upg_engine_1"
+name_key = "SHOP_UPG_ENGINE_1"
+category = &"vehicle_upgrade"
+price = 1500
+rank_required = 2
+required_item = &"garage"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_upg_engine_2"]
+script = ExtResource("1_item")
+item_id = &"upg_engine_2"
+name_key = "SHOP_UPG_ENGINE_2"
+category = &"vehicle_upgrade"
+price = 3500
+rank_required = 5
+required_item = &"garage"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_upg_engine_3"]
+script = ExtResource("1_item")
+item_id = &"upg_engine_3"
+name_key = "SHOP_UPG_ENGINE_3"
+category = &"vehicle_upgrade"
+price = 7000
+rank_required = 9
+required_item = &"garage"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_upg_brakes_1"]
+script = ExtResource("1_item")
+item_id = &"upg_brakes_1"
+name_key = "SHOP_UPG_BRAKES_1"
+category = &"vehicle_upgrade"
+price = 1000
+rank_required = 2
+required_item = &"garage"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_upg_brakes_2"]
+script = ExtResource("1_item")
+item_id = &"upg_brakes_2"
+name_key = "SHOP_UPG_BRAKES_2"
+category = &"vehicle_upgrade"
+price = 2500
+rank_required = 5
+required_item = &"garage"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_upg_brakes_3"]
+script = ExtResource("1_item")
+item_id = &"upg_brakes_3"
+name_key = "SHOP_UPG_BRAKES_3"
+category = &"vehicle_upgrade"
+price = 5000
+rank_required = 9
+required_item = &"garage"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_upg_tires_street"]
+script = ExtResource("1_item")
+item_id = &"upg_tires_street"
+name_key = "SHOP_UPG_TIRES_STREET"
+category = &"vehicle_upgrade"
+price = 800
+rank_required = 2
+required_item = &"garage"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_upg_tires_pursuit"]
+script = ExtResource("1_item")
+item_id = &"upg_tires_pursuit"
+name_key = "SHOP_UPG_TIRES_PURSUIT"
+category = &"vehicle_upgrade"
+price = 2000
+rank_required = 6
+required_item = &"garage"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_upg_tires_runflat"]
+script = ExtResource("1_item")
+item_id = &"upg_tires_runflat"
+name_key = "SHOP_UPG_TIRES_RUNFLAT"
+category = &"vehicle_upgrade"
+price = 4000
+rank_required = 10
+required_item = &"garage"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_upg_armor_1"]
+script = ExtResource("1_item")
+item_id = &"upg_armor_1"
+name_key = "SHOP_UPG_ARMOR_1"
+category = &"vehicle_upgrade"
+price = 4000
+rank_required = 6
+required_item = &"garage"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_upg_armor_2"]
+script = ExtResource("1_item")
+item_id = &"upg_armor_2"
+name_key = "SHOP_UPG_ARMOR_2"
+category = &"vehicle_upgrade"
+price = 9000
+rank_required = 12
+required_item = &"garage"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_upg_push_bumper"]
+script = ExtResource("1_item")
+item_id = &"upg_push_bumper"
+name_key = "SHOP_UPG_PUSH_BUMPER"
+category = &"vehicle_upgrade"
+price = 1200
+rank_required = 5
+required_item = &"garage"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_upg_spotlight"]
+script = ExtResource("1_item")
+item_id = &"upg_spotlight"
+name_key = "SHOP_UPG_SPOTLIGHT"
+category = &"vehicle_upgrade"
+price = 600
+rank_required = 3
+required_item = &"garage"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_upg_computer"]
+script = ExtResource("1_item")
+item_id = &"upg_computer"
+name_key = "SHOP_UPG_COMPUTER"
+category = &"vehicle_upgrade"
+price = 1500
+rank_required = 4
+required_item = &"garage"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_siren_yelp"]
+script = ExtResource("1_item")
+item_id = &"siren_yelp"
+name_key = "SHOP_SIREN_YELP"
+category = &"vehicle_upgrade"
+price = 300
+rank_required = 4
+required_item = &"garage"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_siren_hilo"]
+script = ExtResource("1_item")
+item_id = &"siren_hilo"
+name_key = "SHOP_SIREN_HILO"
+category = &"vehicle_upgrade"
+price = 500
+rank_required = 8
+required_item = &"garage"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_siren_rumbler"]
+script = ExtResource("1_item")
+item_id = &"siren_rumbler"
+name_key = "SHOP_SIREN_RUMBLER"
+category = &"vehicle_upgrade"
+price = 800
+rank_required = 12
+required_item = &"garage"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_paint_classic"]
+script = ExtResource("1_item")
+item_id = &"paint_classic"
+name_key = "SHOP_PAINT_CLASSIC"
+category = &"vehicle_upgrade"
+rank_required = 2
+required_item = &"garage"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_paint_city_blue"]
+script = ExtResource("1_item")
+item_id = &"paint_city_blue"
+name_key = "SHOP_PAINT_CITY_BLUE"
+category = &"vehicle_upgrade"
+price = 400
+rank_required = 5
+required_item = &"garage"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_paint_unmarked"]
+script = ExtResource("1_item")
+item_id = &"paint_unmarked"
+name_key = "SHOP_PAINT_UNMARKED"
+category = &"vehicle_upgrade"
+price = 1000
+rank_required = 11
+required_item = &"garage"
+repeatable = true
+
+[sub_resource type="Resource" id="Resource_paint_seven"]
+script = ExtResource("1_item")
+item_id = &"paint_seven"
+name_key = "SHOP_PAINT_SEVEN"
+category = &"vehicle_upgrade"
+price = 1500
+rank_required = 20
+required_item = &"garage"
+repeatable = true
+
+[resource]
+script = ExtResource("2_table")
+table_id = &"garage"
+items = Array[ExtResource("1_item")]([SubResource("Resource_upg_engine_1"), SubResource("Resource_upg_engine_2"), SubResource("Resource_upg_engine_3"), SubResource("Resource_upg_brakes_1"), SubResource("Resource_upg_brakes_2"), SubResource("Resource_upg_brakes_3"), SubResource("Resource_upg_tires_street"), SubResource("Resource_upg_tires_pursuit"), SubResource("Resource_upg_tires_runflat"), SubResource("Resource_upg_armor_1"), SubResource("Resource_upg_armor_2"), SubResource("Resource_upg_push_bumper"), SubResource("Resource_upg_spotlight"), SubResource("Resource_upg_computer"), SubResource("Resource_siren_yelp"), SubResource("Resource_siren_hilo"), SubResource("Resource_siren_rumbler"), SubResource("Resource_paint_classic"), SubResource("Resource_paint_city_blue"), SubResource("Resource_paint_unmarked"), SubResource("Resource_paint_seven")])

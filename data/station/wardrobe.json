@@ -1,0 +1,100 @@
+{
+	"uniforms": {
+		"day_uniform": {},
+		"casual_clothes": {
+			"outfit": "civilian",
+			"shirt": "#5f7896",
+			"pants": "#2b3347",
+			"hat": "none"
+		},
+		"raincoat": {
+			"jacket": "#d9b62c",
+			"has_jacket": true,
+			"coat": true
+		},
+		"winter_uniform": {
+			"jacket": "#26304a",
+			"has_jacket": true,
+			"coat": true,
+			"collar": "#8a7a66"
+		},
+		"night_patrol_uniform": {
+			"shirt": "#1a2338",
+			"pants": "#141a2a",
+			"reflective": true
+		},
+		"dress_uniform": {
+			"shirt": "#1c2a55",
+			"pants": "#1c2a55",
+			"gold_trim": true,
+			"hat": "police"
+		},
+		"moto_uniform": {
+			"jacket": "#17181b",
+			"has_jacket": true,
+			"outfit": "leather",
+			"hat": "none"
+		},
+		"marine_uniform": {
+			"shirt": "#e8ecf0",
+			"pants": "#1b2742",
+			"hat": "police"
+		},
+		"special_uniform": {
+			"shirt": "#20242a",
+			"pants": "#1b1e23",
+			"jacket": "#2c3138",
+			"has_jacket": true,
+			"hat": "knit"
+		},
+		"coat_command": {
+			"jacket": "#1a2a5e",
+			"has_jacket": true,
+			"coat": true,
+			"gold_trim": true,
+			"hat": "police"
+		},
+		"dress_white": {
+			"shirt": "#f1f1ec",
+			"pants": "#f1f1ec",
+			"gold_trim": true,
+			"hat": "police"
+		}
+	},
+	"hats": {
+		"hat_visor": "police",
+		"hat_winter": "knit",
+		"hat_dress": "police_gold"
+	},
+	"glasses": {
+		"sunglasses": "#101114",
+		"glasses_clear": "#8a8f98"
+	},
+	"watches": {
+		"watch_steel": "#c4c9d0",
+		"watch_field": "#3b4636",
+		"watch_gold": "#d4a72c"
+	},
+	"housing": {
+		"field_bed": {
+			"energy": 0.7,
+			"mood": 0,
+			"cars": 0
+		},
+		"studio_apartment": {
+			"energy": 1.0,
+			"mood": 0,
+			"cars": 0
+		},
+		"city_apartment": {
+			"energy": 1.0,
+			"mood": 5,
+			"cars": 1
+		},
+		"hill_house": {
+			"energy": 1.0,
+			"mood": 8,
+			"cars": 4
+		}
+	}
+}

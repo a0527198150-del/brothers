@@ -308,6 +308,7 @@ func _build() -> ArrayMesh:
 	_build_legs()
 	if police:
 		_build_police_gear(top, jacket, coat)
+	_build_dress_details(police, jacket)
 	var importer: ImporterMesh = ImporterMesh.new()
 	for index: int in _surfaces.size():
 		var surf: SurfaceData = _surfaces[index]
@@ -411,7 +412,7 @@ func _build_torso(top: Color, police: bool, jacket: bool, coat: bool, sleeves_lo
 				Bone.HIPS, 0.112 / 0.163 * _wz / _wx, 1.012)
 		_box(Vector3(0.0, 1.01 * _s, _front_z(1.01) - 0.008 * _s), Vector3(0.042, 0.03, 0.008) * _s, BUCKLE_GREY,
 				Bone.HIPS)
-	if coat:
+	if coat or (_look.long_coat and jacket):
 		_band(_p(0.0, 1.0, 0.004), _p(0.0, 0.62, 0.004), 0.178 * _wx * _s, 0.205 * _wx * _s, top, Bone.HIPS,
 				0.8 * _wz / _wx)
 	if police and not jacket:
@@ -697,7 +698,9 @@ func _build_arms(top: Color, sleeves_long: bool, skin: Color, patches: bool) -> 
 		else:
 			var sleeve_end: Vector3 = shoulder.lerp(elbow, 0.5)
 			_limb(deltoid, elbow, wrist, r_sh, r_el, r_wr, skin, upper, upper + 1)
-			_band(deltoid + Vector3(0.0, r_sh * 0.55, 0.0), sleeve_end, r_sh * 1.1, r_sh * 1.06, top, upper, 1.0)
+			# The sleeve is closed over the shoulder, so no gap shows between it and the shirt.
+			_ellipsoid(deltoid, Vector3(r_sh * 1.1, r_sh * 1.12, r_sh * 1.1), top, upper, false, 12, 8)
+			_band(deltoid, sleeve_end, r_sh * 1.1, r_sh * 1.06, top, upper, 1.0)
 			_band(sleeve_end + Vector3(0.0, 0.012, 0.0) * _s, sleeve_end, r_sh * 1.08, r_sh * 1.08, top.darkened(0.1),
 					upper, 1.0)
 		_build_hand(wrist, sx, skin, upper + 2)
@@ -784,8 +787,10 @@ func _build_police_gear(top: Color, jacket: bool, coat: bool) -> void:
 		_blob(radio, Vector3(0.02, 0.036, 0.013) * _s, GEAR_COLOR, Bone.CHEST, 0.6, Vector3.ZERO, 8, 5)
 		_capsule(radio + Vector3(0.008, 0.03, 0.0) * _s, radio + Vector3(0.008, 0.075, 0.0) * _s, 0.004 * _s,
 				0.003 * _s, GEAR_COLOR, Bone.CHEST, 0.0, 1.0, 6, 1, 1)
-	# Shoulder boards with silver rank stripes.
-	if not jacket:
+	# Shoulder boards with silver rank stripes (or the full insignia of the player's rank).
+	if _look.insignia_rank > 0:
+		_build_insignia(top, jacket)
+	elif not jacket:
 		for sx: float in [-1.0, 1.0]:
 			var board: Vector3 = Vector3(sx * 0.14 * _wx * _s, 1.444 * _s, 0.0)
 			_box(board, Vector3(0.1 * _wx, 0.012, 0.056) * _s, top.darkened(0.3), Bone.CHEST, false,
@@ -811,6 +816,76 @@ func _build_police_gear(top: Color, jacket: bool, coat: bool) -> void:
 	if jacket:
 		_emblem_card(Vector3(-0.07 * _wx * _s, 1.02 * _s, belt_front - 0.008 * _s), Vector3.FORWARD, Vector3.UP,
 				Vector2(0.05, 0.055) * _s, HumanEmblemAtlas.Region.BADGE, Bone.HIPS, 0.0)
+
+
+## The shoulder boards of the player's rank (HumanInsignia).
+func _build_insignia(top: Color, jacket: bool) -> void:
+	var pieces: Array = HumanInsignia.get_pieces(_look.insignia_rank)
+	var lift: float = 1.452 if jacket else 1.446
+	for sx: float in [-1.0, 1.0]:
+		var tilt: Vector3 = Vector3(0.0, 0.0, -sx * 14.0)
+		var board: Vector3 = Vector3(sx * 0.142 * _wx * _s, lift * _s, 0.0)
+		_box(board, Vector3(0.112 * _wx, 0.014, 0.062) * _s, top.darkened(0.45), Bone.CHEST, false, tilt)
+		if _look.gold_trim:
+			_box(board, Vector3(0.118 * _wx, 0.011, 0.068) * _s, HumanInsignia.GOLD, Bone.CHEST, true, tilt)
+		for index: int in pieces.size():
+			var along: float = (float(index) - float(pieces.size() - 1) * 0.5) * 0.026
+			var at: Vector3 = board + Vector3(sx * along, 0.009 - along * 0.25, 0.0) * _s
+			var color: Color = HumanInsignia.GOLD if bool((pieces[index] as Array)[1]) else HumanInsignia.SILVER
+			match (pieces[index] as Array)[0] as StringName:
+				HumanInsignia.PIECE_STRIPE:
+					_box(at, Vector3(0.011, 0.005, 0.054) * _s, color, Bone.CHEST, true, tilt)
+				HumanInsignia.PIECE_STAR:
+					for turn: float in [0.0, 45.0]:
+						_box(at, Vector3(0.017, 0.006, 0.017) * _s, color, Bone.CHEST, true, Vector3(0.0, turn, -sx * 14.0))
+				HumanInsignia.PIECE_LEAF:
+					_blob(at, Vector3(0.008, 0.004, 0.02) * _s, color, Bone.CHEST, 1.0, tilt, 8, 4)
+					for side: float in [-1.0, 1.0]:
+						_blob(at + Vector3(side * 0.006, 0.0, 0.004) * _s, Vector3(0.005, 0.0035, 0.013) * _s, color, Bone.CHEST, 1.0, Vector3(0.0, side * 35.0, -sx * 14.0), 6, 3)
+				HumanInsignia.PIECE_CROWN:
+					_box(at + Vector3(0.0, 0.0, 0.01) * _s, Vector3(0.026, 0.008, 0.008) * _s, color, Bone.CHEST, true, tilt)
+					for spike: float in [-1.0, 0.0, 1.0]:
+						_box(at + Vector3(spike * 0.0095, 0.0, -0.004) * _s, Vector3(0.006, 0.008, 0.024) * _s, color, Bone.CHEST, true, tilt)
+
+
+## Clothes from the wardrobe: gold cuffs and hat band, reflective stripes, medals, glasses and a watch.
+func _build_dress_details(police: bool, jacket: bool) -> void:
+	var k: float = _kh * _s
+	if _look.gold_hat and _look.hat == HumanLook.Hat.POLICE_CAP:
+		_band(_hp(0.0, 1.728, 0.008), _hp(0.0, 1.752, 0.008), 0.1065 * k, 0.109 * k, HumanInsignia.GOLD, Bone.HEAD, 1.045)
+		_box(_hp(0.0, 1.735, -0.137), Vector3(0.11, 0.006, 0.02) * k, HumanInsignia.GOLD, Bone.HEAD, true, Vector3(-14.0, 0.0, 0.0))
+	if _look.glasses_color.a > 0.0:
+		var lens: Color = Color(0.02, 0.02, 0.025) if _look.sunglasses else Color(0.75, 0.82, 0.88)
+		for sx: float in [-1.0, 1.0]:
+			_box(_hp(sx * 0.031, 1.668, -0.101), Vector3(0.044, 0.03, 0.004) * k, _look.glasses_color, Bone.HEAD)
+			_box(_hp(sx * 0.031, 1.668, -0.1035), Vector3(0.037, 0.023, 0.003) * k, lens, Bone.HEAD)
+			_box(_hp(sx * 0.073, 1.672, -0.05), Vector3(0.004, 0.006, 0.1) * k, _look.glasses_color, Bone.HEAD)
+		_box(_hp(0.0, 1.672, -0.103), Vector3(0.02, 0.005, 0.004) * k, _look.glasses_color, Bone.HEAD)
+	for side: int in 2:
+		var hand: int = Bone.HAND_L if side == 0 else Bone.HAND_R
+		var wrist: Vector3 = _joints[hand]
+		if side == 0 and _look.watch_color.a > 0.0:
+			_band(wrist + Vector3(0.0, 0.012, 0.0) * _s, wrist + Vector3(0.0, -0.004, 0.0) * _s, 0.041 * _s, 0.041 * _s, Color(0.05, 0.05, 0.06), hand - 1, 1.0)
+			_disc(wrist + Vector3(-0.043, 0.004, 0.0) * _s, 0.02 * _s, 0.008 * _s, Vector3.LEFT, _look.watch_color, hand - 1, true, 10)
+		if _look.gold_trim:
+			_band(wrist + Vector3(0.0, 0.055, 0.0) * _s, wrist + Vector3(0.0, 0.043, 0.0) * _s, 0.052 * _s, 0.052 * _s, HumanInsignia.GOLD, hand - 1, 1.0)
+	if _look.reflective:
+		var shine: Color = Color(0.86, 0.9, 0.82)
+		for y: float in [1.2, 1.12]:
+			_band(_p(0.0, y, 0.0), _p(0.0, y + 0.028, 0.0), 0.166 * _wx * _s, 0.168 * _wx * _s, shine, Bone.SPINE, 0.122 / 0.166 * _wz / _wx)
+	if not police:
+		return
+	if _look.gold_trim:
+		for i: int in 4:
+			var by: float = 1.38 - 0.085 * float(i)
+			_disc(Vector3(0.0, by * _s, _front_z(by) - 0.013 * _s), 0.009 * _s, 0.004 * _s, Vector3.BACK, HumanInsignia.GOLD, Bone.CHEST, true, 8)
+	for index: int in _look.medals.size():
+		var column: float = float(index % 3)
+		var row: float = floorf(float(index) / 3.0)
+		var y: float = 1.318 - row * 0.034
+		var z: float = _front_z(y) - (0.016 if jacket else 0.008) * _s
+		_box(Vector3((0.062 + column * 0.026) * _wx * _s, y * _s, z), Vector3(0.022, 0.012, 0.005) * _s, _look.medals[index], Bone.CHEST)
+		_disc(Vector3((0.062 + column * 0.026) * _wx * _s, (y - 0.014) * _s, z), 0.008 * _s, 0.004 * _s, Vector3.BACK, HumanInsignia.GOLD, Bone.CHEST, true, 8)
 
 
 # --- primitives -------------------------------------------------------------------------------

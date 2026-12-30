@@ -1,0 +1,234 @@
+{
+	"messages": [
+		{
+			"id": "graves_welcome",
+			"from": "graves",
+			"when": {
+				"mission": "m_0_1"
+			},
+			"delay_days": 0,
+			"subject": "MSG_GRAVES_WELCOME",
+			"body": "MSG_GRAVES_WELCOME_BODY"
+		},
+		{
+			"id": "mayor_opening",
+			"from": "mayor",
+			"when": {
+				"mission": "m_0_4"
+			},
+			"delay_days": 0,
+			"subject": "MSG_MAYOR_OPENING",
+			"body": "MSG_MAYOR_OPENING_BODY"
+		},
+		{
+			"id": "father_lights",
+			"from": "father",
+			"when": {
+				"mission": "m_0_4"
+			},
+			"delay_days": 1,
+			"subject": "MSG_FATHER_LIGHTS",
+			"body": "MSG_FATHER_LIGHTS_BODY"
+		},
+		{
+			"id": "graves_slow",
+			"from": "graves",
+			"when": {
+				"mission": "m_1_1"
+			},
+			"delay_days": 1,
+			"subject": "MSG_GRAVES_SLOW",
+			"body": "MSG_GRAVES_SLOW_BODY"
+		},
+		{
+			"id": "davies_intro",
+			"from": "davies",
+			"when": {
+				"mission": "m_1_1"
+			},
+			"delay_days": 0,
+			"subject": "MSG_DAVIES_INTRO",
+			"body": "MSG_DAVIES_INTRO_BODY"
+		},
+		{
+			"id": "gavriel_noam",
+			"from": "gavriel",
+			"when": {
+				"mission": "m_1_3"
+			},
+			"delay_days": 0,
+			"subject": "MSG_GAVRIEL_NOAM",
+			"body": "MSG_GAVRIEL_NOAM_BODY"
+		},
+		{
+			"id": "father_snake",
+			"from": "father",
+			"when": {
+				"boss": "snake"
+			},
+			"delay_days": 1,
+			"subject": "MSG_FATHER_SNAKE",
+			"body": "MSG_FATHER_SNAKE_BODY"
+		},
+		{
+			"id": "graves_snake",
+			"from": "graves",
+			"when": {
+				"boss": "snake"
+			},
+			"delay_days": 0,
+			"subject": "MSG_GRAVES_SNAKE",
+			"body": "MSG_GRAVES_SNAKE_BODY"
+		},
+		{
+			"id": "father_baron",
+			"from": "father",
+			"when": {
+				"boss": "baron"
+			},
+			"delay_days": 1,
+			"subject": "MSG_FATHER_BARON",
+			"body": "MSG_FATHER_BARON_BODY"
+		},
+		{
+			"id": "graves_baron",
+			"from": "graves",
+			"when": {
+				"boss": "baron"
+			},
+			"delay_days": 0,
+			"subject": "MSG_GRAVES_BARON",
+			"body": "MSG_GRAVES_BARON_BODY"
+		},
+		{
+			"id": "father_captain",
+			"from": "father",
+			"when": {
+				"boss": "captain"
+			},
+			"delay_days": 1,
+			"subject": "MSG_FATHER_CAPTAIN",
+			"body": "MSG_FATHER_CAPTAIN_BODY"
+		},
+		{
+			"id": "mayor_pressure",
+			"from": "mayor",
+			"when": {
+				"mission": "m_4_5"
+			},
+			"delay_days": 1,
+			"subject": "MSG_MAYOR_PRESSURE",
+			"body": "MSG_MAYOR_PRESSURE_BODY"
+		},
+		{
+			"id": "father_truth",
+			"from": "father",
+			"when": {
+				"mission": "m_4_8"
+			},
+			"delay_days": 0,
+			"subject": "MSG_FATHER_TRUTH",
+			"body": "MSG_FATHER_TRUTH_BODY"
+		},
+		{
+			"id": "agent_house",
+			"from": "agent",
+			"when": {
+				"boss": "fox"
+			},
+			"delay_days": 1,
+			"subject": "MSG_AGENT_HOUSE",
+			"body": "MSG_AGENT_HOUSE_BODY"
+		},
+		{
+			"id": "mayor_keys",
+			"from": "mayor",
+			"when": {
+				"boss": "fox"
+			},
+			"delay_days": 0,
+			"subject": "MSG_MAYOR_KEYS",
+			"body": "MSG_MAYOR_KEYS_BODY"
+		},
+		{
+			"id": "graves_suspension",
+			"from": "graves",
+			"when": {
+				"mission": "m_5_7"
+			},
+			"delay_days": 0,
+			"subject": "MSG_GRAVES_SUSPENSION",
+			"body": "MSG_GRAVES_SUSPENSION_BODY"
+		},
+		{
+			"id": "father_suspension",
+			"from": "father",
+			"when": {
+				"mission": "m_5_7"
+			},
+			"delay_days": 0,
+			"subject": "MSG_FATHER_SUSPENSION",
+			"body": "MSG_FATHER_SUSPENSION_BODY"
+		},
+		{
+			"id": "mayor_commander",
+			"from": "mayor",
+			"when": {
+				"boss": "shadow"
+			},
+			"delay_days": 1,
+			"subject": "MSG_MAYOR_COMMANDER",
+			"body": "MSG_MAYOR_COMMANDER_BODY"
+		},
+		{
+			"id": "shalom_jail",
+			"from": "shalom",
+			"when": {
+				"event": "cells_full"
+			},
+			"delay_days": 0,
+			"subject": "MSG_SHALOM_JAIL",
+			"body": "MSG_SHALOM_JAIL_BODY"
+		},
+		{
+			"id": "buddy_old_car",
+			"from": "buddy",
+			"when": {
+				"rank": 2
+			},
+			"delay_days": 0,
+			"subject": "MSG_BUDDY_OLD_CAR",
+			"body": "MSG_BUDDY_OLD_CAR_BODY"
+		},
+		{
+			"id": "academy_open",
+			"from": "academy",
+			"when": {
+				"rank": 4
+			},
+			"delay_days": 0,
+			"subject": "MSG_ACADEMY_OPEN",
+			"body": "MSG_ACADEMY_OPEN_BODY"
+		},
+		{
+			"id": "levy_clinic",
+			"from": "levy",
+			"when": {
+				"rank": 7
+			},
+			"delay_days": 0,
+			"subject": "MSG_LEVY_CLINIC",
+			"body": "MSG_LEVY_CLINIC_BODY"
+		},
+		{
+			"id": "watch_room",
+			"from": "shalom",
+			"when": {
+				"rank": 12
+			},
+			"delay_days": 0,
+			"subject": "MSG_WATCH_ROOM",
+			"body": "MSG_WATCH_ROOM_BODY"
+		}
+	]
+}

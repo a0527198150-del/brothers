@@ -1,0 +1,366 @@
+{
+	"active_radius_m": 55.0,
+	"spawn_radius_m": 120.0,
+	"spots": [
+		{
+			"id": "hs_0_1",
+			"district": 0,
+			"name_key": "HOTSPOT_0_1",
+			"note_key": "HOTSPOT_0_1_NOTE",
+			"kind": "corner",
+			"men": 3,
+			"at": [
+				1829,
+				2128
+			]
+		},
+		{
+			"id": "hs_0_2",
+			"district": 0,
+			"name_key": "HOTSPOT_0_2",
+			"note_key": "HOTSPOT_0_2_NOTE",
+			"kind": "exchange",
+			"men": 2,
+			"at": [
+				1309,
+				2046
+			]
+		},
+		{
+			"id": "hs_0_3",
+			"district": 0,
+			"name_key": "HOTSPOT_0_3",
+			"note_key": "HOTSPOT_0_3_NOTE",
+			"kind": "chop_shop",
+			"men": 2,
+			"at": [
+				1569,
+				2292
+			]
+		},
+		{
+			"id": "hs_0_4",
+			"district": 0,
+			"name_key": "HOTSPOT_0_4",
+			"note_key": "HOTSPOT_0_4_NOTE",
+			"kind": "lookout",
+			"men": 2,
+			"at": [
+				1069,
+				1964
+			]
+		},
+		{
+			"id": "hs_1_1",
+			"district": 1,
+			"name_key": "HOTSPOT_1_1",
+			"note_key": "HOTSPOT_1_1_NOTE",
+			"kind": "exchange",
+			"men": 2,
+			"at": [
+				560,
+				1900
+			]
+		},
+		{
+			"id": "hs_1_2",
+			"district": 1,
+			"name_key": "HOTSPOT_1_2",
+			"note_key": "HOTSPOT_1_2_NOTE",
+			"kind": "corner",
+			"men": 3,
+			"at": [
+				430,
+				1980
+			]
+		},
+		{
+			"id": "hs_1_3",
+			"district": 1,
+			"name_key": "HOTSPOT_1_3",
+			"note_key": "HOTSPOT_1_3_NOTE",
+			"kind": "lookout",
+			"men": 2,
+			"at": [
+				650,
+				2080
+			]
+		},
+		{
+			"id": "hs_1_4",
+			"district": 1,
+			"name_key": "HOTSPOT_1_4",
+			"note_key": "HOTSPOT_1_4_NOTE",
+			"kind": "exchange",
+			"men": 2,
+			"at": [
+				330,
+				1560
+			]
+		},
+		{
+			"id": "hs_2_1",
+			"district": 2,
+			"name_key": "HOTSPOT_2_1",
+			"note_key": "HOTSPOT_2_1_NOTE",
+			"kind": "chop_shop",
+			"men": 3,
+			"at": [
+				2750,
+				2100
+			]
+		},
+		{
+			"id": "hs_2_2",
+			"district": 2,
+			"name_key": "HOTSPOT_2_2",
+			"note_key": "HOTSPOT_2_2_NOTE",
+			"kind": "chop_shop",
+			"men": 2,
+			"at": [
+				2880,
+				1800
+			]
+		},
+		{
+			"id": "hs_2_3",
+			"district": 2,
+			"name_key": "HOTSPOT_2_3",
+			"note_key": "HOTSPOT_2_3_NOTE",
+			"kind": "exchange",
+			"men": 3,
+			"at": [
+				2250,
+				2330
+			]
+		},
+		{
+			"id": "hs_2_4",
+			"district": 2,
+			"name_key": "HOTSPOT_2_4",
+			"note_key": "HOTSPOT_2_4_NOTE",
+			"kind": "stash",
+			"men": 2,
+			"at": [
+				2600,
+				2150
+			]
+		},
+		{
+			"id": "hs_2_5",
+			"district": 2,
+			"name_key": "HOTSPOT_2_5",
+			"note_key": "HOTSPOT_2_5_NOTE",
+			"kind": "stash",
+			"men": 2,
+			"at": [
+				2380,
+				1900
+			]
+		},
+		{
+			"id": "hs_3_1",
+			"district": 3,
+			"name_key": "HOTSPOT_3_1",
+			"note_key": "HOTSPOT_3_1_NOTE",
+			"kind": "exchange",
+			"men": 3,
+			"at": [
+				200,
+				420
+			]
+		},
+		{
+			"id": "hs_3_2",
+			"district": 3,
+			"name_key": "HOTSPOT_3_2",
+			"note_key": "HOTSPOT_3_2_NOTE",
+			"kind": "corner",
+			"men": 2,
+			"at": [
+				420,
+				900
+			]
+		},
+		{
+			"id": "hs_3_3",
+			"district": 3,
+			"name_key": "HOTSPOT_3_3",
+			"note_key": "HOTSPOT_3_3_NOTE",
+			"kind": "stash",
+			"men": 3,
+			"at": [
+				640,
+				620
+			]
+		},
+		{
+			"id": "hs_3_4",
+			"district": 3,
+			"name_key": "HOTSPOT_3_4",
+			"note_key": "HOTSPOT_3_4_NOTE",
+			"kind": "exchange",
+			"men": 2,
+			"at": [
+				210,
+				260
+			]
+		},
+		{
+			"id": "hs_4_1",
+			"district": 4,
+			"name_key": "HOTSPOT_4_1",
+			"note_key": "HOTSPOT_4_1_NOTE",
+			"kind": "exchange",
+			"men": 2,
+			"at": [
+				1450,
+				700
+			]
+		},
+		{
+			"id": "hs_4_2",
+			"district": 4,
+			"name_key": "HOTSPOT_4_2",
+			"note_key": "HOTSPOT_4_2_NOTE",
+			"kind": "lookout",
+			"men": 2,
+			"at": [
+				1580,
+				660
+			]
+		},
+		{
+			"id": "hs_4_3",
+			"district": 4,
+			"name_key": "HOTSPOT_4_3",
+			"note_key": "HOTSPOT_4_3_NOTE",
+			"kind": "stash",
+			"men": 2,
+			"at": [
+				1700,
+				520
+			]
+		},
+		{
+			"id": "hs_4_4",
+			"district": 4,
+			"name_key": "HOTSPOT_4_4",
+			"note_key": "HOTSPOT_4_4_NOTE",
+			"kind": "stash",
+			"men": 2,
+			"at": [
+				1300,
+				860
+			]
+		},
+		{
+			"id": "hs_5_1",
+			"district": 5,
+			"name_key": "HOTSPOT_5_1",
+			"note_key": "HOTSPOT_5_1_NOTE",
+			"kind": "stash",
+			"men": 2,
+			"at": [
+				2350,
+				640
+			]
+		},
+		{
+			"id": "hs_5_2",
+			"district": 5,
+			"name_key": "HOTSPOT_5_2",
+			"note_key": "HOTSPOT_5_2_NOTE",
+			"kind": "chop_shop",
+			"men": 2,
+			"at": [
+				2500,
+				900
+			]
+		},
+		{
+			"id": "hs_5_3",
+			"district": 5,
+			"name_key": "HOTSPOT_5_3",
+			"note_key": "HOTSPOT_5_3_NOTE",
+			"kind": "stash",
+			"men": 2,
+			"at": [
+				2200,
+				300
+			]
+		},
+		{
+			"id": "hs_5_4",
+			"district": 5,
+			"name_key": "HOTSPOT_5_4",
+			"note_key": "HOTSPOT_5_4_NOTE",
+			"kind": "corner",
+			"men": 3,
+			"at": [
+				2600,
+				560
+			]
+		},
+		{
+			"id": "hs_6_1",
+			"district": 6,
+			"name_key": "HOTSPOT_6_1",
+			"note_key": "HOTSPOT_6_1_NOTE",
+			"kind": "corner",
+			"men": 3,
+			"at": [
+				900,
+				2700
+			]
+		},
+		{
+			"id": "hs_6_2",
+			"district": 6,
+			"name_key": "HOTSPOT_6_2",
+			"note_key": "HOTSPOT_6_2_NOTE",
+			"kind": "chop_shop",
+			"men": 2,
+			"at": [
+				1300,
+				2760
+			]
+		},
+		{
+			"id": "hs_6_3",
+			"district": 6,
+			"name_key": "HOTSPOT_6_3",
+			"note_key": "HOTSPOT_6_3_NOTE",
+			"kind": "lookout",
+			"men": 3,
+			"at": [
+				1900,
+				3060
+			]
+		},
+		{
+			"id": "hs_6_4",
+			"district": 6,
+			"name_key": "HOTSPOT_6_4",
+			"note_key": "HOTSPOT_6_4_NOTE",
+			"kind": "exchange",
+			"men": 3,
+			"at": [
+				3200,
+				2100
+			]
+		},
+		{
+			"id": "hs_6_5",
+			"district": 6,
+			"name_key": "HOTSPOT_6_5",
+			"note_key": "HOTSPOT_6_5_NOTE",
+			"kind": "stash",
+			"men": 2,
+			"at": [
+				1960,
+				2740
+			]
+		}
+	]
+}

@@ -189,7 +189,7 @@ func test_item_ids_unique_and_named() -> void:
 			assert_true(keys.has(item.name_key), "%s has a string" % item.name_key)
 			assert_true(item.wallet == &"station" or item.wallet == &"personal", "%s wallet" % item.item_id)
 			assert_true(item.price >= 0)
-	assert_eq(seen.size(), 92, "all five tables loaded")
+	assert_eq(seen.size(), 127, "all eight tables loaded")
 
 
 func test_donation_only_personal_to_station() -> void:

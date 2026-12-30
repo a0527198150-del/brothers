@@ -51,6 +51,8 @@ static func draw_marker(ci: CanvasItem, kind: StringName, at: Vector2, r: float,
 		MapMarkers.KIND_WAYPOINT:
 			draw_waypoint(ci, at, r)
 		_:
+			if MapLayers.draw_marker(ci, kind, at, r):
+				return
 			ci.draw_circle(at, r, OUTLINE)
 			ci.draw_circle(at, r - 2.0, SILVER)
 

@@ -1,0 +1,955 @@
+{
+	"rules": {
+		"patience": 10,
+		"patience_rank": 12,
+		"patience_bonus": 1,
+		"evidence_pressure": [
+			15,
+			30
+		],
+		"unrelated_pressure": -5,
+		"unrelated_trust": -5,
+		"friendly_trust": 15,
+		"friendly_pressure": -5,
+		"push_pressure": 20,
+		"push_trust": -10,
+		"push_low_factor": 0.6,
+		"push_good_from": 50,
+		"silence_pressure": 5,
+		"contradiction_pressure": 35,
+		"wrong_contradiction_trust": -10,
+		"confess_pressure": 80,
+		"coop_trust": 70,
+		"deal_trust": 50,
+		"deal_min_strength": 50,
+		"confession_points": 20,
+		"coop_points": 4,
+		"friendly_nervous_bonus": 5,
+		"strong_evidence_points": 4,
+		"silence_max_in_row": 2
+	},
+	"suspects": {
+		"eddie": {
+			"case": "snake",
+			"mission": "m_0_4",
+			"temper": "nervous",
+			"pressure": 25,
+			"trust": 15,
+			"deal": false,
+			"right_hand": false,
+			"name_key": "INT_EDDIE_NAME",
+			"role_key": "INT_EDDIE_ROLE",
+			"hello_key": "INT_EDDIE_HELLO",
+			"statements": [
+				{
+					"id": "s1",
+					"text_key": "INT_EDDIE_SAYS_1",
+					"against": [
+						"story_1_6",
+						"story_1_1",
+						"spy_photo"
+					]
+				},
+				{
+					"id": "s2",
+					"text_key": "INT_EDDIE_SAYS_2",
+					"against": [
+						"stolen_goods",
+						"weapon",
+						"keys"
+					]
+				},
+				{
+					"id": "s3",
+					"text_key": "INT_EDDIE_SAYS_3",
+					"against": [
+						"clip",
+						"photo"
+					]
+				}
+			],
+			"confess_key": "INT_EDDIE_CONFESS",
+			"coop_key": "INT_EDDIE_COOP",
+			"lead_key": "INT_EDDIE_LEAD",
+			"lead_spot": "hs_0_1"
+		},
+		"marcus": {
+			"case": "snake",
+			"mission": "m_1_7",
+			"temper": "tough",
+			"pressure": 15,
+			"trust": 10,
+			"deal": true,
+			"right_hand": true,
+			"name_key": "INT_MARCUS_NAME",
+			"role_key": "INT_MARCUS_ROLE",
+			"hello_key": "INT_MARCUS_HELLO",
+			"statements": [
+				{
+					"id": "s1",
+					"text_key": "INT_MARCUS_SAYS_1",
+					"against": [
+						"clip",
+						"story_1_9",
+						"photo"
+					]
+				},
+				{
+					"id": "s2",
+					"text_key": "INT_MARCUS_SAYS_2",
+					"against": [
+						"story_1_6",
+						"spy_photo"
+					]
+				},
+				{
+					"id": "s3",
+					"text_key": "INT_MARCUS_SAYS_3",
+					"against": [
+						"story_1_5",
+						"story_1_4"
+					]
+				}
+			],
+			"confess_key": "INT_MARCUS_CONFESS",
+			"coop_key": "INT_MARCUS_COOP",
+			"lead_key": "INT_MARCUS_LEAD",
+			"lead_spot": "hs_1_4"
+		},
+		"franco": {
+			"case": "snake",
+			"mission": "m_1_5",
+			"temper": "talker",
+			"pressure": 20,
+			"trust": 25,
+			"deal": false,
+			"right_hand": false,
+			"name_key": "INT_FRANCO_NAME",
+			"role_key": "INT_FRANCO_ROLE",
+			"hello_key": "INT_FRANCO_HELLO",
+			"statements": [
+				{
+					"id": "s1",
+					"text_key": "INT_FRANCO_SAYS_1",
+					"against": [
+						"stolen_goods",
+						"story_1_4"
+					]
+				},
+				{
+					"id": "s2",
+					"text_key": "INT_FRANCO_SAYS_2",
+					"against": [
+						"story_1_5",
+						"ledger"
+					]
+				},
+				{
+					"id": "s3",
+					"text_key": "INT_FRANCO_SAYS_3",
+					"against": [
+						"clip",
+						"story_1_6"
+					]
+				}
+			],
+			"confess_key": "INT_FRANCO_CONFESS",
+			"coop_key": "INT_FRANCO_COOP",
+			"lead_key": "INT_FRANCO_LEAD",
+			"lead_spot": "hs_1_1"
+		},
+		"kobalsky": {
+			"case": "baron",
+			"mission": "m_2_1",
+			"temper": "tough",
+			"pressure": 15,
+			"trust": 20,
+			"deal": false,
+			"right_hand": false,
+			"name_key": "INT_KOBALSKY_NAME",
+			"role_key": "INT_KOBALSKY_ROLE",
+			"hello_key": "INT_KOBALSKY_HELLO",
+			"statements": [
+				{
+					"id": "s1",
+					"text_key": "INT_KOBALSKY_SAYS_1",
+					"against": [
+						"story_2_1",
+						"plate",
+						"document"
+					]
+				},
+				{
+					"id": "s2",
+					"text_key": "INT_KOBALSKY_SAYS_2",
+					"against": [
+						"photo",
+						"story_2_3",
+						"phone"
+					]
+				},
+				{
+					"id": "s3",
+					"text_key": "INT_KOBALSKY_SAYS_3",
+					"against": [
+						"clip",
+						"testimony"
+					]
+				}
+			],
+			"confess_key": "INT_KOBALSKY_CONFESS",
+			"coop_key": "INT_KOBALSKY_COOP",
+			"lead_key": "INT_KOBALSKY_LEAD",
+			"lead_spot": "hs_2_1"
+		},
+		"brenner": {
+			"case": "baron",
+			"mission": "m_2_7",
+			"temper": "polite",
+			"pressure": 10,
+			"trust": 30,
+			"deal": false,
+			"right_hand": false,
+			"name_key": "INT_BRENNER_NAME",
+			"role_key": "INT_BRENNER_ROLE",
+			"hello_key": "INT_BRENNER_HELLO",
+			"statements": [
+				{
+					"id": "s1",
+					"text_key": "INT_BRENNER_SAYS_1",
+					"against": [
+						"fake_bill",
+						"story_2_2"
+					]
+				},
+				{
+					"id": "s2",
+					"text_key": "INT_BRENNER_SAYS_2",
+					"against": [
+						"story_2_7",
+						"story_2_4"
+					]
+				},
+				{
+					"id": "s3",
+					"text_key": "INT_BRENNER_SAYS_3",
+					"against": [
+						"story_2_3",
+						"clip"
+					]
+				}
+			],
+			"confess_key": "INT_BRENNER_CONFESS",
+			"coop_key": "INT_BRENNER_COOP",
+			"lead_key": "INT_BRENNER_LEAD",
+			"lead_spot": "hs_2_4"
+		},
+		"finch": {
+			"case": "baron",
+			"mission": "m_2_9",
+			"temper": "nervous",
+			"pressure": 30,
+			"trust": 25,
+			"deal": true,
+			"right_hand": true,
+			"name_key": "INT_FINCH_NAME",
+			"role_key": "INT_FINCH_ROLE",
+			"hello_key": "INT_FINCH_HELLO",
+			"statements": [
+				{
+					"id": "s1",
+					"text_key": "INT_FINCH_SAYS_1",
+					"against": [
+						"story_2_9",
+						"document"
+					]
+				},
+				{
+					"id": "s2",
+					"text_key": "INT_FINCH_SAYS_2",
+					"against": [
+						"story_2_8"
+					]
+				},
+				{
+					"id": "s3",
+					"text_key": "INT_FINCH_SAYS_3",
+					"against": [
+						"phone",
+						"ledger"
+					]
+				}
+			],
+			"confess_key": "INT_FINCH_CONFESS",
+			"coop_key": "INT_FINCH_COOP",
+			"lead_key": "INT_FINCH_LEAD",
+			"lead_spot": "hs_2_2"
+		},
+		"dan": {
+			"case": "captain",
+			"mission": "m_3_6",
+			"temper": "talker",
+			"pressure": 15,
+			"trust": 30,
+			"deal": false,
+			"right_hand": false,
+			"name_key": "INT_DAN_NAME",
+			"role_key": "INT_DAN_ROLE",
+			"hello_key": "INT_DAN_HELLO",
+			"statements": [
+				{
+					"id": "s1",
+					"text_key": "INT_DAN_SAYS_1",
+					"against": [
+						"phone",
+						"testimony",
+						"story_3_2"
+					]
+				},
+				{
+					"id": "s2",
+					"text_key": "INT_DAN_SAYS_2",
+					"against": [
+						"photo",
+						"clip"
+					]
+				},
+				{
+					"id": "s3",
+					"text_key": "INT_DAN_SAYS_3",
+					"against": [
+						"phone",
+						"story_3_4"
+					]
+				}
+			],
+			"confess_key": "INT_DAN_CONFESS",
+			"coop_key": "INT_DAN_COOP",
+			"lead_key": "INT_DAN_LEAD",
+			"lead_spot": "hs_3_2"
+		},
+		"wells": {
+			"case": "captain",
+			"mission": "m_3_3",
+			"temper": "nervous",
+			"pressure": 35,
+			"trust": 20,
+			"deal": false,
+			"right_hand": false,
+			"name_key": "INT_WELLS_NAME",
+			"role_key": "INT_WELLS_ROLE",
+			"hello_key": "INT_WELLS_HELLO",
+			"statements": [
+				{
+					"id": "s1",
+					"text_key": "INT_WELLS_SAYS_1",
+					"against": [
+						"story_3_3",
+						"clip"
+					]
+				},
+				{
+					"id": "s2",
+					"text_key": "INT_WELLS_SAYS_2",
+					"against": [
+						"testimony",
+						"stolen_goods"
+					]
+				},
+				{
+					"id": "s3",
+					"text_key": "INT_WELLS_SAYS_3",
+					"against": [
+						"story_3_1",
+						"document"
+					]
+				}
+			],
+			"confess_key": "INT_WELLS_CONFESS",
+			"coop_key": "INT_WELLS_COOP",
+			"lead_key": "INT_WELLS_LEAD",
+			"lead_spot": "hs_3_3"
+		},
+		"malone": {
+			"case": "captain",
+			"mission": "m_3_9",
+			"temper": "tough",
+			"pressure": 10,
+			"trust": 15,
+			"deal": true,
+			"right_hand": true,
+			"name_key": "INT_MALONE_NAME",
+			"role_key": "INT_MALONE_ROLE",
+			"hello_key": "INT_MALONE_HELLO",
+			"statements": [
+				{
+					"id": "s1",
+					"text_key": "INT_MALONE_SAYS_1",
+					"against": [
+						"story_3_7",
+						"weapon",
+						"story_3_5"
+					]
+				},
+				{
+					"id": "s2",
+					"text_key": "INT_MALONE_SAYS_2",
+					"against": [
+						"photo",
+						"clip",
+						"story_3_4"
+					]
+				},
+				{
+					"id": "s3",
+					"text_key": "INT_MALONE_SAYS_3",
+					"against": [
+						"document",
+						"story_3_9",
+						"fingerprint"
+					]
+				}
+			],
+			"confess_key": "INT_MALONE_CONFESS",
+			"coop_key": "INT_MALONE_COOP",
+			"lead_key": "INT_MALONE_LEAD",
+			"lead_spot": "hs_3_4"
+		},
+		"kruger": {
+			"case": "fox",
+			"mission": "m_4_1",
+			"temper": "polite",
+			"pressure": 10,
+			"trust": 20,
+			"deal": false,
+			"right_hand": false,
+			"name_key": "INT_KRUGER_NAME",
+			"role_key": "INT_KRUGER_ROLE",
+			"hello_key": "INT_KRUGER_HELLO",
+			"statements": [
+				{
+					"id": "s1",
+					"text_key": "INT_KRUGER_SAYS_1",
+					"against": [
+						"story_4_1",
+						"document"
+					]
+				},
+				{
+					"id": "s2",
+					"text_key": "INT_KRUGER_SAYS_2",
+					"against": [
+						"clip",
+						"testimony"
+					]
+				},
+				{
+					"id": "s3",
+					"text_key": "INT_KRUGER_SAYS_3",
+					"against": [
+						"phone",
+						"story_4_4"
+					]
+				}
+			],
+			"confess_key": "INT_KRUGER_CONFESS",
+			"coop_key": "INT_KRUGER_COOP",
+			"lead_key": "INT_KRUGER_LEAD",
+			"lead_spot": "hs_4_1"
+		},
+		"coleman": {
+			"case": "fox",
+			"mission": "m_4_2",
+			"temper": "talker",
+			"pressure": 20,
+			"trust": 20,
+			"deal": false,
+			"right_hand": false,
+			"name_key": "INT_COLEMAN_NAME",
+			"role_key": "INT_COLEMAN_ROLE",
+			"hello_key": "INT_COLEMAN_HELLO",
+			"statements": [
+				{
+					"id": "s1",
+					"text_key": "INT_COLEMAN_SAYS_1",
+					"against": [
+						"story_4_2",
+						"clip"
+					]
+				},
+				{
+					"id": "s2",
+					"text_key": "INT_COLEMAN_SAYS_2",
+					"against": [
+						"story_4_3",
+						"phone"
+					]
+				},
+				{
+					"id": "s3",
+					"text_key": "INT_COLEMAN_SAYS_3",
+					"against": [
+						"keys",
+						"testimony"
+					]
+				}
+			],
+			"confess_key": "INT_COLEMAN_CONFESS",
+			"coop_key": "INT_COLEMAN_COOP",
+			"lead_key": "INT_COLEMAN_LEAD",
+			"lead_spot": "hs_5_2"
+		},
+		"stone": {
+			"case": "fox",
+			"mission": "m_4_5",
+			"temper": "nervous",
+			"pressure": 40,
+			"trust": 35,
+			"deal": true,
+			"right_hand": false,
+			"name_key": "INT_STONE_NAME",
+			"role_key": "INT_STONE_ROLE",
+			"hello_key": "INT_STONE_HELLO",
+			"statements": [
+				{
+					"id": "s1",
+					"text_key": "INT_STONE_SAYS_1",
+					"against": [
+						"story_4_4",
+						"clip"
+					]
+				},
+				{
+					"id": "s2",
+					"text_key": "INT_STONE_SAYS_2",
+					"against": [
+						"document",
+						"ledger"
+					]
+				},
+				{
+					"id": "s3",
+					"text_key": "INT_STONE_SAYS_3",
+					"against": [
+						"phone",
+						"testimony"
+					]
+				}
+			],
+			"confess_key": "INT_STONE_CONFESS",
+			"coop_key": "INT_STONE_COOP",
+			"lead_key": "INT_STONE_LEAD",
+			"lead_spot": "hs_4_4"
+		},
+		"hale": {
+			"case": "fox",
+			"mission": "m_4_7",
+			"temper": "polite",
+			"pressure": 10,
+			"trust": 10,
+			"deal": true,
+			"right_hand": true,
+			"name_key": "INT_HALE_NAME",
+			"role_key": "INT_HALE_ROLE",
+			"hello_key": "INT_HALE_HELLO",
+			"statements": [
+				{
+					"id": "s1",
+					"text_key": "INT_HALE_SAYS_1",
+					"against": [
+						"story_4_6",
+						"clip"
+					]
+				},
+				{
+					"id": "s2",
+					"text_key": "INT_HALE_SAYS_2",
+					"against": [
+						"story_4_7",
+						"fingerprint"
+					]
+				},
+				{
+					"id": "s3",
+					"text_key": "INT_HALE_SAYS_3",
+					"against": [
+						"story_4_4",
+						"phone"
+					]
+				}
+			],
+			"confess_key": "INT_HALE_CONFESS",
+			"coop_key": "INT_HALE_COOP",
+			"lead_key": "INT_HALE_LEAD",
+			"lead_spot": "hs_4_3"
+		},
+		"turbo": {
+			"case": "shadow",
+			"mission": "m_5_2",
+			"temper": "talker",
+			"pressure": 15,
+			"trust": 35,
+			"deal": false,
+			"right_hand": false,
+			"name_key": "INT_TURBO_NAME",
+			"role_key": "INT_TURBO_ROLE",
+			"hello_key": "INT_TURBO_HELLO",
+			"statements": [
+				{
+					"id": "s1",
+					"text_key": "INT_TURBO_SAYS_1",
+					"against": [
+						"document",
+						"story_5_1"
+					]
+				},
+				{
+					"id": "s2",
+					"text_key": "INT_TURBO_SAYS_2",
+					"against": [
+						"photo",
+						"testimony"
+					]
+				},
+				{
+					"id": "s3",
+					"text_key": "INT_TURBO_SAYS_3",
+					"against": [
+						"fake_bill",
+						"ledger"
+					]
+				}
+			],
+			"confess_key": "INT_TURBO_CONFESS",
+			"coop_key": "INT_TURBO_COOP",
+			"lead_key": "INT_TURBO_LEAD",
+			"lead_spot": "hs_6_2"
+		},
+		"green": {
+			"case": "shadow",
+			"mission": "m_5_4",
+			"temper": "nervous",
+			"pressure": 25,
+			"trust": 30,
+			"deal": false,
+			"right_hand": false,
+			"name_key": "INT_GREEN_NAME",
+			"role_key": "INT_GREEN_ROLE",
+			"hello_key": "INT_GREEN_HELLO",
+			"statements": [
+				{
+					"id": "s1",
+					"text_key": "INT_GREEN_SAYS_1",
+					"against": [
+						"story_5_4",
+						"clip"
+					]
+				},
+				{
+					"id": "s2",
+					"text_key": "INT_GREEN_SAYS_2",
+					"against": [
+						"phone",
+						"testimony"
+					]
+				},
+				{
+					"id": "s3",
+					"text_key": "INT_GREEN_SAYS_3",
+					"against": [
+						"photo",
+						"clip"
+					]
+				}
+			],
+			"confess_key": "INT_GREEN_CONFESS",
+			"coop_key": "INT_GREEN_COOP",
+			"lead_key": "INT_GREEN_LEAD",
+			"lead_spot": "hs_6_4"
+		},
+		"price": {
+			"case": "shadow",
+			"mission": "m_5_5",
+			"temper": "polite",
+			"pressure": 20,
+			"trust": 15,
+			"deal": true,
+			"right_hand": true,
+			"name_key": "INT_PRICE_NAME",
+			"role_key": "INT_PRICE_ROLE",
+			"hello_key": "INT_PRICE_HELLO",
+			"statements": [
+				{
+					"id": "s1",
+					"text_key": "INT_PRICE_SAYS_1",
+					"against": [
+						"story_5_5",
+						"phone"
+					]
+				},
+				{
+					"id": "s2",
+					"text_key": "INT_PRICE_SAYS_2",
+					"against": [
+						"clip",
+						"document"
+					]
+				},
+				{
+					"id": "s3",
+					"text_key": "INT_PRICE_SAYS_3",
+					"against": [
+						"story_5_4",
+						"testimony"
+					]
+				}
+			],
+			"confess_key": "INT_PRICE_CONFESS",
+			"coop_key": "INT_PRICE_COOP",
+			"lead_key": "INT_PRICE_LEAD",
+			"lead_spot": "hs_6_3"
+		}
+	},
+	"generic": {
+		"street_tough": {
+			"temper": "tough",
+			"pressure": 20,
+			"trust": 15,
+			"hello_key": "INT_STREET_TOUGH_HELLO",
+			"confess_key": "INT_STREET_TOUGH_CONFESS",
+			"coop_key": "INT_STREET_TOUGH_COOP",
+			"lead_key": "INT_STREET_TOUGH_LEAD",
+			"statements": [
+				{
+					"id": "s1",
+					"text_key": "INT_STREET_TOUGH_SAYS_1",
+					"against": [
+						"clip",
+						"photo"
+					]
+				},
+				{
+					"id": "s2",
+					"text_key": "INT_STREET_TOUGH_SAYS_2",
+					"against": [
+						"fingerprint",
+						"stolen_goods",
+						"weapon",
+						"burglary_tools"
+					]
+				},
+				{
+					"id": "s3",
+					"text_key": "INT_STREET_TOUGH_SAYS_3",
+					"against": [
+						"testimony",
+						"spy_photo"
+					]
+				}
+			]
+		},
+		"street_nervous": {
+			"temper": "nervous",
+			"pressure": 35,
+			"trust": 25,
+			"hello_key": "INT_STREET_NERVOUS_HELLO",
+			"confess_key": "INT_STREET_NERVOUS_CONFESS",
+			"coop_key": "INT_STREET_NERVOUS_COOP",
+			"lead_key": "INT_STREET_NERVOUS_LEAD",
+			"statements": [
+				{
+					"id": "s1",
+					"text_key": "INT_STREET_NERVOUS_SAYS_1",
+					"against": [
+						"clip",
+						"photo",
+						"testimony"
+					]
+				},
+				{
+					"id": "s2",
+					"text_key": "INT_STREET_NERVOUS_SAYS_2",
+					"against": [
+						"stolen_goods",
+						"fake_bill",
+						"burglary_tools"
+					]
+				},
+				{
+					"id": "s3",
+					"text_key": "INT_STREET_NERVOUS_SAYS_3",
+					"against": [
+						"phone",
+						"spy_photo"
+					]
+				}
+			]
+		}
+	},
+	"pools": {
+		"nervous": {
+			"friendly": [
+				"INT_NERVOUS_FRIENDLY_1",
+				"INT_NERVOUS_FRIENDLY_2",
+				"INT_NERVOUS_FRIENDLY_3"
+			],
+			"push": [
+				"INT_NERVOUS_PUSH_1",
+				"INT_NERVOUS_PUSH_2",
+				"INT_NERVOUS_PUSH_3"
+			],
+			"silence": [
+				"INT_NERVOUS_SILENCE_1",
+				"INT_NERVOUS_SILENCE_2"
+			],
+			"evidence": [
+				"INT_NERVOUS_EVIDENCE_1",
+				"INT_NERVOUS_EVIDENCE_2"
+			],
+			"unrelated": [
+				"INT_NERVOUS_UNRELATED_1",
+				"INT_NERVOUS_UNRELATED_2"
+			],
+			"caught": [
+				"INT_NERVOUS_CAUGHT_1",
+				"INT_NERVOUS_CAUGHT_2"
+			],
+			"missed": [
+				"INT_NERVOUS_MISSED_1",
+				"INT_NERVOUS_MISSED_2"
+			],
+			"deal": [
+				"INT_NERVOUS_DEAL_1"
+			],
+			"no_deal": [
+				"INT_NERVOUS_NO_DEAL_1"
+			],
+			"lawyer": [
+				"INT_NERVOUS_LAWYER_1"
+			]
+		},
+		"tough": {
+			"friendly": [
+				"INT_TOUGH_FRIENDLY_1",
+				"INT_TOUGH_FRIENDLY_2",
+				"INT_TOUGH_FRIENDLY_3"
+			],
+			"push": [
+				"INT_TOUGH_PUSH_1",
+				"INT_TOUGH_PUSH_2",
+				"INT_TOUGH_PUSH_3"
+			],
+			"silence": [
+				"INT_TOUGH_SILENCE_1",
+				"INT_TOUGH_SILENCE_2"
+			],
+			"evidence": [
+				"INT_TOUGH_EVIDENCE_1",
+				"INT_TOUGH_EVIDENCE_2"
+			],
+			"unrelated": [
+				"INT_TOUGH_UNRELATED_1",
+				"INT_TOUGH_UNRELATED_2"
+			],
+			"caught": [
+				"INT_TOUGH_CAUGHT_1",
+				"INT_TOUGH_CAUGHT_2"
+			],
+			"missed": [
+				"INT_TOUGH_MISSED_1",
+				"INT_TOUGH_MISSED_2"
+			],
+			"deal": [
+				"INT_TOUGH_DEAL_1"
+			],
+			"no_deal": [
+				"INT_TOUGH_NO_DEAL_1"
+			],
+			"lawyer": [
+				"INT_TOUGH_LAWYER_1"
+			]
+		},
+		"talker": {
+			"friendly": [
+				"INT_TALKER_FRIENDLY_1",
+				"INT_TALKER_FRIENDLY_2",
+				"INT_TALKER_FRIENDLY_3"
+			],
+			"push": [
+				"INT_TALKER_PUSH_1",
+				"INT_TALKER_PUSH_2",
+				"INT_TALKER_PUSH_3"
+			],
+			"silence": [
+				"INT_TALKER_SILENCE_1",
+				"INT_TALKER_SILENCE_2"
+			],
+			"evidence": [
+				"INT_TALKER_EVIDENCE_1",
+				"INT_TALKER_EVIDENCE_2"
+			],
+			"unrelated": [
+				"INT_TALKER_UNRELATED_1",
+				"INT_TALKER_UNRELATED_2"
+			],
+			"caught": [
+				"INT_TALKER_CAUGHT_1",
+				"INT_TALKER_CAUGHT_2"
+			],
+			"missed": [
+				"INT_TALKER_MISSED_1",
+				"INT_TALKER_MISSED_2"
+			],
+			"deal": [
+				"INT_TALKER_DEAL_1"
+			],
+			"no_deal": [
+				"INT_TALKER_NO_DEAL_1"
+			],
+			"lawyer": [
+				"INT_TALKER_LAWYER_1"
+			]
+		},
+		"polite": {
+			"friendly": [
+				"INT_POLITE_FRIENDLY_1",
+				"INT_POLITE_FRIENDLY_2",
+				"INT_POLITE_FRIENDLY_3"
+			],
+			"push": [
+				"INT_POLITE_PUSH_1",
+				"INT_POLITE_PUSH_2",
+				"INT_POLITE_PUSH_3"
+			],
+			"silence": [
+				"INT_POLITE_SILENCE_1",
+				"INT_POLITE_SILENCE_2"
+			],
+			"evidence": [
+				"INT_POLITE_EVIDENCE_1",
+				"INT_POLITE_EVIDENCE_2"
+			],
+			"unrelated": [
+				"INT_POLITE_UNRELATED_1",
+				"INT_POLITE_UNRELATED_2"
+			],
+			"caught": [
+				"INT_POLITE_CAUGHT_1",
+				"INT_POLITE_CAUGHT_2"
+			],
+			"missed": [
+				"INT_POLITE_MISSED_1",
+				"INT_POLITE_MISSED_2"
+			],
+			"deal": [
+				"INT_POLITE_DEAL_1"
+			],
+			"no_deal": [
+				"INT_POLITE_NO_DEAL_1"
+			],
+			"lawyer": [
+				"INT_POLITE_LAWYER_1"
+			]
+		}
+	}
+}

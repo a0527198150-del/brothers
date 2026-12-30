@@ -1,0 +1,203 @@
+{
+	"trophies": [
+		{
+			"id": "father_photo",
+			"when": {
+				"mission": "m_0_1"
+			},
+			"kind": "photo"
+		},
+		{
+			"id": "first_cuffs",
+			"when": {
+				"mission": "m_0_1"
+			},
+			"kind": "shelf"
+		},
+		{
+			"id": "warehouse_sign",
+			"when": {
+				"mission": "m_0_3"
+			},
+			"kind": "shelf"
+		},
+		{
+			"id": "snake_chain",
+			"when": {
+				"boss": "snake"
+			},
+			"kind": "medal"
+		},
+		{
+			"id": "baron_cane",
+			"when": {
+				"boss": "baron"
+			},
+			"kind": "medal"
+		},
+		{
+			"id": "captain_cap",
+			"when": {
+				"boss": "captain"
+			},
+			"kind": "medal"
+		},
+		{
+			"id": "fox_pin",
+			"when": {
+				"boss": "fox"
+			},
+			"kind": "medal"
+		},
+		{
+			"id": "black_rook",
+			"when": {
+				"boss": "shadow"
+			},
+			"kind": "medal"
+		},
+		{
+			"id": "clean_south",
+			"when": {
+				"clean": 0
+			},
+			"kind": "shelf"
+		},
+		{
+			"id": "clean_market",
+			"when": {
+				"clean": 1
+			},
+			"kind": "shelf"
+		},
+		{
+			"id": "clean_industrial",
+			"when": {
+				"clean": 2
+			},
+			"kind": "shelf"
+		},
+		{
+			"id": "clean_harbor",
+			"when": {
+				"clean": 3
+			},
+			"kind": "shelf"
+		},
+		{
+			"id": "clean_downtown",
+			"when": {
+				"clean": 4
+			},
+			"kind": "shelf"
+		},
+		{
+			"id": "clean_hill",
+			"when": {
+				"clean": 5
+			},
+			"kind": "shelf"
+		},
+		{
+			"id": "clean_outskirts",
+			"when": {
+				"clean": 6
+			},
+			"kind": "shelf"
+		},
+		{
+			"id": "hundred_arrests",
+			"when": {
+				"stat": [
+					"arrests",
+					100
+				]
+			},
+			"kind": "shelf"
+		},
+		{
+			"id": "clean_hands",
+			"when": {
+				"stat": [
+					"clean_arrests",
+					50
+				]
+			},
+			"kind": "shelf"
+		},
+		{
+			"id": "life_keeper",
+			"when": {
+				"stat": [
+					"lives_saved",
+					10
+				]
+			},
+			"kind": "medal"
+		},
+		{
+			"id": "kids_home",
+			"when": {
+				"stat": [
+					"kids_returned",
+					20
+				]
+			},
+			"kind": "photo"
+		},
+		{
+			"id": "sealed_case",
+			"when": {
+				"stat": [
+					"sealed_cases",
+					1
+				]
+			},
+			"kind": "shelf"
+		}
+	],
+	"father_photo": [
+		{
+			"when": {
+				"mission": "m_0_1"
+			},
+			"text_key": "FATHER_PHOTO_1"
+		},
+		{
+			"when": {
+				"mission": "m_0_4"
+			},
+			"text_key": "FATHER_PHOTO_2"
+		},
+		{
+			"when": {
+				"boss": "snake"
+			},
+			"text_key": "FATHER_PHOTO_3"
+		},
+		{
+			"when": {
+				"boss": "baron"
+			},
+			"text_key": "FATHER_PHOTO_4"
+		},
+		{
+			"when": {
+				"boss": "captain"
+			},
+			"text_key": "FATHER_PHOTO_5"
+		},
+		{
+			"when": {
+				"mission": "m_4_8"
+			},
+			"text_key": "FATHER_PHOTO_6"
+		},
+		{
+			"when": {
+				"boss": "shadow"
+			},
+			"text_key": "FATHER_PHOTO_7"
+		}
+	]
+}

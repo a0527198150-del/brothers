@@ -9,7 +9,8 @@ extends Node3D
 signal footstep(left_foot: bool)
 
 enum Pose { LOCOMOTION, HANDS_UP, KNEEL_HANDS_ON_HEAD, KNEEL_CUFFED, STAND_CUFFED, PRONE, PRONE_CUFFED,
-		SIT_WOUNDED, LUNGE, KNEEL_WORK, STAND_WORK, SHOUT, CRAWL }
+		SIT_WOUNDED, LUNGE, KNEEL_WORK, STAND_WORK, SHOUT, CRAWL,
+		SIT_CELL, SIT_TALK }
 
 const HIPS: int = HumanMeshBuilder.Bone.HIPS
 const SPINE: int = HumanMeshBuilder.Bone.SPINE
@@ -209,6 +210,10 @@ func animate(delta: float, snap: bool = false) -> void:
 			_rot(CHEST, -4.0, 0.0, 0.0)
 		Pose.CRAWL:
 			_pose_crawl(delta)
+		Pose.SIT_CELL:
+			_pose_sit_indoors(false)
+		Pose.SIT_TALK:
+			_pose_sit_indoors(true)
 	if overlay != 0:
 		_target = HumanOverlay.apply(_target, overlay, aim_pitch_deg, overlay_t)
 	_apply(delta, snap)
@@ -233,6 +238,27 @@ func _pose_stand_idle() -> void:
 	_rot(FOREARM_L, 8.0, 0.0, 0.0)
 	_rot(FOREARM_R, 8.0, 0.0, 0.0)
 	_hips_offset_target = Vector3(0.0, breath * 0.003 * _scale, 0.0)
+
+
+## Sitting on something about 0.45 m high: leaning on the knees (cell bench), or the arms on a table.
+func _pose_sit_indoors(at_table: bool) -> void:
+	var breath: float = sin(_time * TAU * BREATH_RATE_HZ)
+	var turn: float = sin(_time * 0.37 + _scale * 40.0)
+	_rot(THIGH_L, 84.0, 0.0, -5.0)
+	_rot(THIGH_R, 84.0, 0.0, 5.0)
+	_rot(SHIN_L, -86.0, 0.0, 0.0)
+	_rot(SHIN_R, -86.0, 0.0, 0.0)
+	_rot(SPINE, -6.0 if at_table else -16.0, 0.0, 0.0)
+	_rot(CHEST, breath * 1.6 - (2.0 if at_table else 8.0), 0.0, 0.0)
+	_rot(NECK, 2.0 - breath, turn * 5.0, 0.0)
+	_rot(HEAD, 2.0 if at_table else -4.0, turn * 9.0, 0.0)
+	var arm: float = 40.0 if at_table else 30.0
+	var bend: float = 62.0 if at_table else 44.0
+	_rot(ARM_L, arm, 0.0, -9.0)
+	_rot(ARM_R, arm, 0.0, 9.0)
+	_rot(FOREARM_L, bend, 0.0, 16.0)
+	_rot(FOREARM_R, bend, 0.0, -16.0)
+	_hips_offset_target = Vector3(0.0, -0.46 * _scale, 0.0)
 
 
 func _pose_locomotion(delta: float) -> void:

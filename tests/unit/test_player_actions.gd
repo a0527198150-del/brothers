@@ -59,7 +59,8 @@ func test_shout_reaches_only_within_radius() -> void:
 	assert_eq(far.arrestable.state, ArrestableComponent.State.FREE, "far suspect did not hear")
 	assert_eq(lines, ["PLAYER_SHOUT_POLICE"] as Array[String], "police line")
 	assert_eq(_player.try_shout(), 0, "cooldown blocks an instant second shout")
-	await get_tree().create_timer(_player.arrest_tuning.shout_cooldown_s + 0.1).timeout
+	# The cooldown counts physics time. A timer on real time runs out in one frame after a slow test, so wait in physics time.
+	await get_tree().create_timer(_player.arrest_tuning.shout_cooldown_s + 0.1, true, true).timeout
 	_player.try_shout()
 	assert_eq(near.arrestable.state, ArrestableComponent.State.KNEELING, "second shout: on the knees")
 	assert_eq(lines[lines.size() - 1], "PLAYER_SHOUT_KNEEL", "kneel line")

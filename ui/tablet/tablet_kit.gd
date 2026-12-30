@@ -102,6 +102,17 @@ static func add_value(parent: Control, text: String, size: int = TEXT_SIZE, colo
 	return label
 
 
+## Gives the choice to [param control] once this frame's layout is done (if its screen is still there).
+static func focus_later(control: Control) -> void:
+	_focus_now.call_deferred(weakref(control))
+
+
+static func _focus_now(kept: WeakRef) -> void:
+	var control: Control = kept.get_ref() as Control
+	if control != null and control.is_inside_tree() and control.is_visible_in_tree() and control.focus_mode != Control.FOCUS_NONE:
+		control.grab_focus()
+
+
 ## A button with already-translated [param text].
 static func add_button(parent: Control, text: String, size: int = SMALL_SIZE) -> Button:
 	var button: Button = Button.new()

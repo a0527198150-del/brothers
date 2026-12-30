@@ -1,0 +1,289 @@
+{
+	"delivery_hours": 1,
+	"repair_hours_per_stage": 1,
+	"damage_stages": 4,
+	"first_side_number": 11,
+	"old_cruiser_modifiers": {
+		"accel": 0.82,
+		"top_speed": 0.86,
+		"brake_distance": 1.2
+	},
+	"types": {
+		"station_car": {
+			"cell": 1,
+			"kind": "car"
+		},
+		"old_cruiser": {
+			"cell": 1,
+			"kind": "car"
+		},
+		"new_cruiser": {
+			"cell": 1,
+			"kind": "car"
+		},
+		"prisoner_van": {
+			"cell": 6,
+			"kind": "car"
+		},
+		"motorcycle": {
+			"cell": 0,
+			"kind": "motorcycle"
+		},
+		"k9_vehicle": {
+			"cell": 0,
+			"kind": "car"
+		},
+		"jeep": {
+			"cell": 1,
+			"kind": "car"
+		},
+		"pursuit_cruiser": {
+			"cell": 1,
+			"kind": "car"
+		},
+		"unmarked_car": {
+			"cell": 1,
+			"kind": "car"
+		},
+		"police_boat": {
+			"cell": 0,
+			"kind": "boat"
+		},
+		"armored_cruiser": {
+			"cell": 2,
+			"kind": "car"
+		},
+		"command_vehicle": {
+			"cell": 0,
+			"kind": "car"
+		},
+		"helicopter": {
+			"cell": 0,
+			"kind": "air"
+		},
+		"old_sedan": {
+			"cell": 0,
+			"kind": "private"
+		},
+		"work_pickup": {
+			"cell": 0,
+			"kind": "private"
+		},
+		"sports_coupe": {
+			"cell": 0,
+			"kind": "private"
+		},
+		"big_suv": {
+			"cell": 0,
+			"kind": "private"
+		},
+		"classic_restored": {
+			"cell": 0,
+			"kind": "private"
+		}
+	},
+	"upgrades": [
+		{
+			"id": "upg_engine_1",
+			"kind": "engine",
+			"level": 1,
+			"hours": 1,
+			"effects": {
+				"accel": 1.08
+			}
+		},
+		{
+			"id": "upg_engine_2",
+			"kind": "engine",
+			"level": 2,
+			"hours": 12,
+			"effects": {
+				"accel": 1.15,
+				"top_speed": 1.08
+			}
+		},
+		{
+			"id": "upg_engine_3",
+			"kind": "engine",
+			"level": 3,
+			"hours": 12,
+			"effects": {
+				"accel": 1.25,
+				"top_speed": 1.15
+			}
+		},
+		{
+			"id": "upg_brakes_1",
+			"kind": "brakes",
+			"level": 1,
+			"hours": 1,
+			"effects": {
+				"brake_distance": 0.9
+			}
+		},
+		{
+			"id": "upg_brakes_2",
+			"kind": "brakes",
+			"level": 2,
+			"hours": 12,
+			"effects": {
+				"brake_distance": 0.8,
+				"wet_grip": 1.08
+			}
+		},
+		{
+			"id": "upg_brakes_3",
+			"kind": "brakes",
+			"level": 3,
+			"hours": 12,
+			"effects": {
+				"brake_distance": 0.7,
+				"wet_grip": 1.08,
+				"no_brake_fade": true
+			}
+		},
+		{
+			"id": "upg_tires_street",
+			"kind": "tires",
+			"level": 1,
+			"hours": 1,
+			"effects": {
+				"grip": 1.05
+			}
+		},
+		{
+			"id": "upg_tires_pursuit",
+			"kind": "tires",
+			"level": 2,
+			"hours": 1,
+			"effects": {
+				"grip": 1.12,
+				"wet_grip": 1.15
+			}
+		},
+		{
+			"id": "upg_tires_runflat",
+			"kind": "tires",
+			"level": 3,
+			"hours": 12,
+			"effects": {
+				"grip": 1.12,
+				"wet_grip": 1.15,
+				"runflat_m": 1000
+			}
+		},
+		{
+			"id": "upg_armor_1",
+			"kind": "armor",
+			"level": 1,
+			"hours": 12,
+			"effects": {
+				"damage": 0.8,
+				"mass": 1.05
+			}
+		},
+		{
+			"id": "upg_armor_2",
+			"kind": "armor",
+			"level": 2,
+			"hours": 12,
+			"effects": {
+				"damage": 0.6,
+				"mass": 1.1,
+				"bulletproof_glass": true
+			}
+		},
+		{
+			"id": "upg_push_bumper",
+			"kind": "bumper",
+			"level": 1,
+			"hours": 1,
+			"effects": {
+				"pit_stability": 1.25,
+				"front_protected": true
+			}
+		},
+		{
+			"id": "upg_spotlight",
+			"kind": "spotlight",
+			"level": 1,
+			"hours": 1,
+			"effects": {
+				"side_spotlight": true
+			}
+		},
+		{
+			"id": "upg_computer",
+			"kind": "computer",
+			"level": 1,
+			"hours": 1,
+			"effects": {
+				"mdt": true
+			}
+		},
+		{
+			"id": "siren_yelp",
+			"kind": "siren",
+			"level": 1,
+			"hours": 1,
+			"effects": {
+				"tone": 2,
+				"yield_faster": 1.1
+			}
+		},
+		{
+			"id": "siren_hilo",
+			"kind": "siren",
+			"level": 1,
+			"hours": 1,
+			"effects": {
+				"tone": 3,
+				"heard_farther": 1.2
+			}
+		},
+		{
+			"id": "siren_rumbler",
+			"kind": "siren",
+			"level": 1,
+			"hours": 1,
+			"effects": {
+				"tone": 4,
+				"rumble": true
+			}
+		},
+		{
+			"id": "paint_classic",
+			"kind": "paint",
+			"level": 1,
+			"hours": 1,
+			"effects": {}
+		},
+		{
+			"id": "paint_city_blue",
+			"kind": "paint",
+			"level": 1,
+			"hours": 12,
+			"effects": {
+				"patrol_trust": 1
+			}
+		},
+		{
+			"id": "paint_unmarked",
+			"kind": "paint",
+			"level": 1,
+			"hours": 12,
+			"effects": {
+				"unmarked": true
+			}
+		},
+		{
+			"id": "paint_seven",
+			"kind": "paint",
+			"level": 1,
+			"hours": 12,
+			"effects": {
+				"parade": true
+			}
+		}
+	]
+}

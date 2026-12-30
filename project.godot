@@ -34,6 +34,8 @@ SaveSystem="*res://autoload/save_system.gd"
 AudioDirector="*res://autoload/audio_director.gd"
 UIManager="*res://autoload/ui_manager.gd"
 CameraSystem="*res://autoload/camera_system.gd"
+StationOps="*res://autoload/station_ops.gd"
+CaseFiles="*res://autoload/case_files.gd"
 
 [debug]
 

@@ -266,6 +266,8 @@ func test_cameras_tab_stays_locked_until_the_camera_room() -> void:
 	_set_rank(CAMERA_ROOM_RANK)
 	EconomySystem.station_funds += CAMERA_ROOM_FUNDS
 	assert_true(EconomySystem.purchase(TabletModel.CAMERA_ROOM_ITEM), "camera room bought")
+	assert_false(CameraSystem.has_camera_room(), "the builders need a day")
+	StationOps.rooms.tick(INF)
 	assert_true(CameraSystem.has_camera_room(), "room built")
 	assert_true(tablet.open(TabletModel.TAB_CAMERAS), "opens again")
 	await get_tree().process_frame

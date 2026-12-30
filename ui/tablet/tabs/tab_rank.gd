@@ -38,6 +38,7 @@ func refresh() -> void:
 	TabletKit.add_text(money_column, tr("TABLET_RANK_OFFICER_CAP").format({
 		"count": TabletText.number_ltr(RankSystem.get_officer_cap(rank))}), TabletKit.SMALL_SIZE, TabletKit.OFF_WHITE)
 	if bool(info["is_max"]):
+		_add_ladder(column, rank)
 		return
 	TabletKit.add_header(column, tr("TABLET_RANK_NEXT").format({"name": tr(str(info["next_name_key"]))}))
 	var next_card: PanelContainer = TabletKit.add_card(column)
@@ -50,3 +51,31 @@ func refresh() -> void:
 	TabletKit.add_text(next_column, tr("TABLET_RANK_NEXT_ALSO").format({
 		"money": TabletText.money_ltr(EconomySystem.compute_salary(int(info["next_rank"])))}), TabletKit.SMALL_SIZE,
 		TabletKit.DIM)
+	_add_ladder(column, rank)
+
+
+## The whole ladder: badge number, name, experience and what every rank opens.
+func _add_ladder(parent: Control, rank: int) -> void:
+	TabletKit.add_header(parent, tr("TABLET_RANK_LADDER"))
+	for number: int in range(1, RankSystem.get_max_rank() + 1):
+		var passed: bool = number <= rank
+		var card: PanelContainer = TabletKit.add_card(parent, TabletKit.CARD.lightened(0.06) if number == rank else (TabletKit.CARD if passed else TabletKit.CARD_LOCKED), 7)
+		card.focus_mode = Control.FOCUS_ALL
+		var row: HBoxContainer = TabletKit.add_row(card, 12)
+		var badge: Label = TabletKit.add_value(row, str(number), TabletKit.TEXT_SIZE, TabletKit.GOLD if passed else TabletKit.DIM, &"title_black")
+		badge.custom_minimum_size = Vector2(36.0, 0.0)
+		var name_label: Label = TabletKit.add_text(row, tr(RankSystem.get_rank_name_key(number)), TabletKit.SMALL_SIZE, TabletKit.OFF_WHITE if passed else TabletKit.DIM, &"ui_bold")
+		name_label.custom_minimum_size = Vector2(170.0, 0.0)
+		var opens: PackedStringArray = PackedStringArray()
+		for key: String in _unlock_keys(number):
+			opens.append(tr(key))
+		var text: Label = TabletKit.add_paragraph(row, ", ".join(opens), TabletKit.TINY_SIZE, TabletKit.SILVER if passed else TabletKit.DIM)
+		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		TabletKit.add_value(row, TabletText.number(RankSystem.get_xp_required(number)), TabletKit.TINY_SIZE, TabletKit.DIM)
+
+
+static func _unlock_keys(number: int) -> Array[String]:
+	var keys: Array[String] = []
+	for unlock_id: StringName in RankSystem.get_unlocks_for_rank(number):
+		keys.append(RankSystem.get_unlock_name_key(unlock_id))
+	return keys

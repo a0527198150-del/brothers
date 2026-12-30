@@ -94,6 +94,14 @@ var unit_positions: Dictionary = {}
 var crimes: Array[Dictionary] = []
 ## Ring buffer of position samples: {"t": float (real s), "vehicles": {id: [x, y, z, plate]}}.
 var samples: Array[Dictionary] = []
+## Tracked people the cameras may show (suspects, officers, passers-by): id -> {"look": int, "position": Vector3}.
+var people: Dictionary = {}
+## Where the player is: only cameras near him are really recorded (elsewhere there is no traffic to record).
+var viewer_position: Vector3 = Vector3.INF
+## The camera room (rank 12): the recording of a game day, following from camera to camera, the watching officer.
+var recorder: CameraRecorder = CameraRecorder.new()
+var tracker: CameraTracker = CameraTracker.new()
+var watcher: CameraWatcher = CameraWatcher.new()
 ## Real seconds counter of the samples (advances in tick()).
 var clock_s: float = 0.0
 ## Economy, crime and clock systems (the autoloads; tests may put fresh instances here).
@@ -186,6 +194,9 @@ func reset_state() -> void:
 	_seen_crimes.clear()
 	_plate_alert_at.clear()
 	_hold.clear()
+	recorder.clear()
+	tracker.stop()
+	watcher.apply_state({})
 	live_camera = &""
 	_next_call_id = 1
 	_next_clip_id = 1
@@ -257,6 +268,9 @@ func has_world_pose(camera_id: StringName) -> bool:
 func get_point_transform(camera_id: StringName) -> Transform3D:
 	if point_transforms.has(camera_id):
 		return point_transforms[camera_id] as Transform3D
+	var known: Dictionary = CameraSites.find_pose(camera_id)
+	if not known.is_empty():
+		return known["transform"]
 	var point: CameraPoint = get_point(camera_id)
 	if point == null:
 		return Transform3D.IDENTITY
@@ -478,9 +492,19 @@ func grant_cameras(camera_ids: Array[StringName]) -> Array[StringName]:
 	return result
 
 
+## Installs (and mends) every camera [param mission_id] needs, for free: a mission is never locked by a camera that was
+## not bought or that somebody broke. Returns the mission's cameras.
+func grant_mission_cameras(mission_id: StringName) -> Array[StringName]:
+	var cameras: Array[StringName] = get_mission_cameras(mission_id)
+	grant_cameras(cameras)
+	for camera_id: StringName in cameras:
+		repair_camera(camera_id, true)
+	return cameras
+
+
 func _on_mission_started(mission_id: StringName) -> void:
 	if not settings.grant_at_end_missions.has(mission_id):
-		grant_cameras(get_mission_cameras(mission_id))
+		grant_mission_cameras(mission_id)
 
 
 func _on_mission_completed(mission_id: StringName) -> void:
@@ -565,6 +589,7 @@ func _on_hour_changed(_hour: int) -> void:
 	var now_days: float = get_game_days()
 	for district: int in Constants.DISTRICT_COUNT:
 		roll_breakage(district, now_days, _rng.randf(), _rng.randf())
+	watcher.on_hour()
 
 
 # --- Data checks: crimes and plates ---------------------------------------------------------------------
@@ -583,6 +608,15 @@ func update_vehicle(vehicle_id: StringName, plate: String, world_position: Vecto
 ## A vehicle left the simulation.
 func remove_vehicle(vehicle_id: StringName) -> void:
 	vehicles.erase(vehicle_id)
+
+
+## The world pushes a person a camera may show: [param look] is the seed of his looks.
+func update_person(person_id: StringName, look: int, world_position: Vector3) -> void:
+	people[person_id] = {"look": look, "position": world_position}
+
+
+func remove_person(person_id: StringName) -> void:
+	people.erase(person_id)
 
 
 ## The officer system pushes where a field unit is (to preselect the nearest unit in the radio wheel).
@@ -639,6 +673,8 @@ func run_data_checks(elapsed_s: float) -> void:
 	crimes = keep
 	if has_camera_room():
 		_check_plates()
+		tracker.update(elapsed_s)
+		watcher.tick(StationData.now_hours())
 
 
 ## Makes the dispatch call of a camera that saw [param crime]: event log, camera_alert, and a RadioSystem
@@ -668,13 +704,15 @@ func create_camera_call(camera_id: StringName, crime: Dictionary) -> Dictionary:
 	return dispatch_call
 
 
+## Camera room: every car that passes a camera is looked up; a stolen or a wanted one makes an alert with the way it
+## drives (partF §13), and stays as a mark on the time line of that camera.
 func _check_plates() -> void:
-	if wanted_plates.is_empty():
-		return
+	var stolen: Array[String] = _get_stolen_plates()
 	for vehicle_id: Variant in vehicles.keys():
 		var data: Dictionary = vehicles[vehicle_id] as Dictionary
 		var plate: String = str(data["plate"])
-		if not wanted_plates.has(plate):
+		var is_wanted: bool = wanted_plates.has(plate)
+		if not is_wanted and not stolen.has(plate):
 			continue
 		var seeing: Array[StringName] = get_cameras_seeing(data["position"] as Vector3, Constants.CAMERA_PLATE_RANGE_M)
 		if seeing.is_empty():
@@ -683,16 +721,41 @@ func _check_plates() -> void:
 		if clock_s - float(_plate_alert_at.get(key, -1000000.0)) < settings.plate_alert_cooldown_s:
 			continue
 		_plate_alert_at[key] = clock_s
-		_log_event(seeing[0], &"wanted_plate")
+		_log_event(seeing[0], &"wanted_plate" if is_wanted else &"stolen_plate")
+		recorder.add_mark(seeing[0], StationData.now_hours(), "CAM_MARK_WANTED" if is_wanted else "CAM_MARK_STOLEN")
+		add_wanted_plate(plate)
 		plate_spotted.emit(seeing[0], plate)
 		var radio: Node = get_node_or_null(^"/root/RadioSystem")
 		if radio != null and radio.has_method(&"say"):
-			radio.call(&"say", DISPATCH_UNIT, "CAM_RADIO_PLATE_SPOTTED", 1, {"camera": get_screen_name(seeing[0]), "plate": plate})
+			radio.call(&"say", DISPATCH_UNIT, "CAM_RADIO_PLATE_SPOTTED" if is_wanted else "CAM_RADIO_PLATE_STOLEN", 1, {"camera": get_screen_name(seeing[0]), "plate": plate,
+				"way": tr(CameraSites.get_direction_key(_get_way_of(vehicle_id as StringName)))})
+
+
+func _get_stolen_plates() -> Array[String]:
+	var files: Node = get_node_or_null(^"/root/CaseFiles")
+	return (files.get(&"plates") as PlateLookup).stolen if files != null else ([] as Array[String])
+
+
+## Direction a vehicle drove during the last samples.
+func _get_way_of(vehicle_id: StringName) -> Vector3:
+	var first: Vector3 = Vector3.INF
+	var last: Vector3 = Vector3.INF
+	for sample: Dictionary in samples.slice(maxi(samples.size() - int(settings.sample_hz * 2.0), 0)):
+		var row: Array = (sample["vehicles"] as Dictionary).get(vehicle_id, []) as Array
+		if row.is_empty():
+			continue
+		last = Vector3(float(row[0]), 0.0, float(row[2]))
+		if first == Vector3.INF:
+			first = last
+	return last - first if first != Vector3.INF else Vector3.ZERO
 
 
 ## True when the camera room was built (recording, automatic plates, REC).
 func has_camera_room() -> bool:
-	return economy != null and bool(economy.call(&"owns", settings.camera_room_item_id))
+	if economy == null or not bool(economy.call(&"owns", settings.camera_room_item_id)):
+		return false
+	var ops: Node = get_node_or_null(^"/root/StationOps")
+	return ops == null or economy.name != &"EconomySystem" or not (ops.get(&"rooms") as StationRooms).is_building(settings.camera_room_item_id)
 
 
 ## Adds a plate to the "wanted vehicles" list. Returns false when it was already there.
@@ -738,9 +801,28 @@ func record_sample() -> void:
 		cars[vehicle_id] = [p.x, p.y, p.z, str(data["plate"])]
 		count += 1
 	samples.append({"t": clock_s, "vehicles": cars})
-	var max_samples: int = maxi(int(ceilf(get_buffer_seconds() * settings.sample_hz)), 1)
+	_record_day()
+	# The raw samples only serve the last seconds; the long recording lives in the recorder, a lot smaller.
+	var max_samples: int = maxi(int(ceilf(settings.buffer_seconds_without_room * settings.sample_hz)), 1)
 	while samples.size() > max_samples:
 		samples.pop_front()
+
+
+## Hands this moment to the recorder: everything near the working cameras around the player.
+func _record_day() -> void:
+	recorder.keep_h = CameraRecorder.HOURS_KEPT if has_camera_room() else maxf(settings.buffer_seconds_without_room, Constants.CAMERA_CLIP_SECONDS + 1.0) / CameraRecorder.REAL_S_PER_HOUR
+	var near: Array[StringName] = []
+	for camera_id: StringName in installed:
+		if is_working(camera_id) and has_world_pose(camera_id) and viewer_position != Vector3.INF and get_point_position(camera_id).distance_to(viewer_position) < settings.record_range_m:
+			near.append(camera_id)
+	if near.is_empty():
+		return
+	var things: Array[Dictionary] = []
+	for vehicle_id: Variant in vehicles.keys():
+		things.append({"kind": CameraRecorder.KIND_CAR, "who": vehicle_id, "look": hash(vehicle_id), "plate": vehicles[vehicle_id]["plate"], "pos": vehicles[vehicle_id]["position"]})
+	for person_id: Variant in people.keys():
+		things.append({"kind": CameraRecorder.KIND_PERSON, "who": person_id, "look": people[person_id]["look"], "plate": "", "pos": people[person_id]["position"]})
+	recorder.record(StationData.now_hours(), things, near)
 
 
 ## Number of samples in the buffer.
@@ -748,38 +830,35 @@ func get_sample_count() -> int:
 	return samples.size()
 
 
-## Saves the last Constants.CAMERA_CLIP_SECONDS of [param camera_id] as an evidence clip: the samples of
-## the vehicles within Constants.CAMERA_FAR_M of the camera (data, no video), also written to
-## user://saves/clips/. Returns the clip ({} when the camera does not work).
-func save_clip(camera_id: StringName) -> Dictionary:
-	if not is_working(camera_id):
+## Saves a clip of [param camera_id] as evidence (Z): the last Constants.CAMERA_CLIP_SECONDS, or with the camera room
+## and [param middle_h] (a moment of the recording) settings.clip_seconds_with_room around it. Data, no video: "frames"
+## hold what the picture showed five times a second; it is also written to user://saves/clips/. {} when the camera does
+## not work.
+func save_clip(camera_id: StringName, middle_h: float = -1.0) -> Dictionary:
+	if not is_working(camera_id) and middle_h < 0.0:
 		return {}
-	var origin: Vector3 = get_point_position(camera_id)
-	var from_t: float = clock_s - Constants.CAMERA_CLIP_SECONDS
-	var clip_samples: Array = []
-	for sample: Dictionary in samples:
-		if float(sample["t"]) < from_t:
-			continue
-		var cars: Dictionary = {}
-		var all_cars: Dictionary = sample["vehicles"] as Dictionary
-		for vehicle_id: Variant in all_cars.keys():
-			var row: Array = all_cars[vehicle_id] as Array
-			if Vector3(float(row[0]), float(row[1]), float(row[2])).distance_to(origin) <= Constants.CAMERA_FAR_M:
-				cars[str(vehicle_id)] = row
-		clip_samples.append({"t": float(sample["t"]), "vehicles": cars})
+	var seconds: float = Constants.CAMERA_CLIP_SECONDS
+	var from_h: float = StationData.now_hours() - seconds / CameraRecorder.REAL_S_PER_HOUR
+	if middle_h >= 0.0 and has_camera_room():
+		seconds = settings.clip_seconds_with_room
+		from_h = minf(middle_h + seconds * 0.5 / CameraRecorder.REAL_S_PER_HOUR, StationData.now_hours()) - seconds / CameraRecorder.REAL_S_PER_HOUR
+	var frames: Array[Array] = recorder.make_frames(camera_id, from_h, seconds)
+	var middle: float = from_h + seconds * 0.5 / CameraRecorder.REAL_S_PER_HOUR
 	var clip: Dictionary = {
 		"id": _next_clip_id,
 		"camera_id": String(camera_id),
-		"day": _game_day(),
-		"minute": _game_minute(),
-		"seconds": Constants.CAMERA_CLIP_SECONDS,
-		"sample_count": clip_samples.size(),
+		"day": StationData.day_of(middle),
+		"minute": roundi((middle - floorf(middle / settings.hours_per_day) * settings.hours_per_day) * Constants.MINUTES_PER_HOUR) % int(settings.hours_per_day * Constants.MINUTES_PER_HOUR),
+		"from_h": from_h,
+		"seconds": seconds,
+		"sample_count": frames.size(),
+		"scene": _find_scene_in(camera_id, from_h, seconds),
 		"file": "%s/clip_%d.json" % [CLIP_DIR, _next_clip_id],
 	}
 	_next_clip_id += 1
-	_write_clip_file(str(clip["file"]), clip, clip_samples)
+	_write_clip_file(str(clip["file"]), clip, frames)
 	var kept: Dictionary = clip.duplicate()
-	kept["samples"] = clip_samples
+	kept["frames"] = frames
 	clips.append(kept)
 	while clips.size() > settings.max_clips:
 		clips.pop_front()
@@ -788,10 +867,30 @@ func save_clip(camera_id: StringName) -> Dictionary:
 	return kept
 
 
-func _write_clip_file(path: String, clip: Dictionary, clip_samples: Array) -> void:
+## Planted scene that this piece of the recording shows ("" when none).
+func _find_scene_in(camera_id: StringName, from_h: float, seconds: float) -> String:
+	for id: StringName in recorder.scenes:
+		var scene: Dictionary = recorder.scenes[id]
+		if scene["camera_id"] == camera_id and float(scene["h"]) >= from_h - 0.1 and float(scene["h"]) <= from_h + seconds / CameraRecorder.REAL_S_PER_HOUR:
+			return String(id)
+	return ""
+
+
+## A saved clip by its number, with its frames read from the file when they are not in memory. {} when unknown.
+func get_clip(clip_id: int) -> Dictionary:
+	for clip: Dictionary in clips:
+		if int(clip["id"]) != clip_id:
+			continue
+		if not clip.has("frames") and FileAccess.file_exists(str(clip["file"])):
+			clip["frames"] = StationData.list(StationData.read(str(clip["file"])).get("frames", []))
+		return clip
+	return {}
+
+
+func _write_clip_file(path: String, clip: Dictionary, frames: Array) -> void:
 	DirAccess.make_dir_recursive_absolute(CLIP_DIR)
 	var data: Dictionary = clip.duplicate()
-	data["samples"] = clip_samples
+	data["frames"] = frames
 	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 	if file == null:
 		push_warning("CameraSystem: could not write clip " + path)
@@ -855,6 +954,29 @@ func read_plate_in_rect(camera_id: StringName, camera_transform: Transform3D, fo
 	return best
 
 
+## The same reading on a moment of the recording: [param entities] from CameraRecorder.get_entities().
+func read_plate_in_picture(camera_id: StringName, camera_transform: Transform3D, fov_deg: float, zoom: float, screen_size: Vector2, rect: Rect2, entities: Array[Dictionary]) -> Dictionary:
+	var grown: Rect2 = rect.abs().grow(settings.plate_rect_margin_px * screen_size.x / float(Constants.CAMERA_LIVE_SIZE.x))
+	var best: Dictionary = {}
+	var best_px: float = INF
+	for entity: Dictionary in entities:
+		if entity["kind"] != CameraRecorder.KIND_CAR:
+			continue
+		var at: Vector3 = (entity["pos"] as Vector3) + Vector3(0.0, 0.6, 0.0)
+		var px: Vector2 = project_point(camera_transform, fov_deg, screen_size, at)
+		if px.x < 0.0 or not grown.has_point(px) or px.distance_to(grown.get_center()) >= best_px:
+			continue
+		best_px = px.distance_to(grown.get_center())
+		best = {"vehicle_id": entity["who"], "plate": str(entity["plate"]), "distance_m": camera_transform.origin.distance_to(at), "speed_mps": float(entity["speed"])}
+	if best.is_empty():
+		return {}
+	best["sharp"] = is_plate_sharp(float(best["distance_m"]), float(best["speed_mps"]), zoom)
+	if bool(best["sharp"]):
+		add_wanted_plate(str(best["plate"]))
+	plate_read.emit(camera_id, str(best["plate"]), bool(best["sharp"]))
+	return best
+
+
 ## True when a plate at [param distance_m] moving at [param speed_mps] can be read at [param zoom]
 ## (night and rain shrink the sharp distance).
 func is_plate_sharp(distance_m: float, speed_mps: float, zoom: float) -> bool:
@@ -898,7 +1020,7 @@ func get_save_state() -> Dictionary:
 	var clip_list: Array = []
 	for clip: Dictionary in clips:
 		var meta: Dictionary = clip.duplicate()
-		meta.erase("samples")
+		meta.erase("frames")
 		clip_list.append(meta)
 	return {
 		"state_version": STATE_VERSION,
@@ -912,6 +1034,8 @@ func get_save_state() -> Dictionary:
 		"next_clip_id": _next_clip_id,
 		"next_call_id": _next_call_id,
 		"live_camera": String(live_camera),
+		"recorder": recorder.get_state(),
+		"watcher": watcher.get_state(),
 	}
 
 
@@ -945,6 +1069,8 @@ func apply_save_state(state: Dictionary) -> void:
 	_next_clip_id = maxi(int(state.get("next_clip_id", 1)), 1)
 	_next_call_id = maxi(int(state.get("next_call_id", 1)), 1)
 	live_camera = StringName(str(state.get("live_camera", "")))
+	recorder.apply_state(state.get("recorder", {}) as Dictionary)
+	watcher.apply_state(state.get("watcher", {}) as Dictionary)
 
 
 func _ids_to_strings(ids: Array[StringName]) -> Array:

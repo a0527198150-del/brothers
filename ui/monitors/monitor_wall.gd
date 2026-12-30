@@ -10,6 +10,8 @@ extends Control
 ## hold Q opens the radio wheel with the nearest unit chosen, Z saves the last 20 s as data, Space pauses,
 ## arrows step frames of the event log, a rectangle dragged on a paused picture reads a plate, R / F scrub the
 ## log with the camera room, hold Space returns to live, right click / Esc returns to the grid.
+## With the camera room: hold R / F runs the recording back / on (up to a game day), a time line under the picture, Z cuts
+## the piece around that moment, T follows a car or a man from camera to camera, live and through the recording.
 ## Uses the wall_* actions of the Input Map plus mark (T), radio_wheel (Q), radio_yes / radio_no (Y / N).
 
 signal stood_up
@@ -33,6 +35,10 @@ const GRID_SEPARATION_PX: int = 14
 const PAGE_MARGIN_PX: int = 22
 const MARK_PICK_RADIUS_PX: float = 40.0
 const STICK_DEADZONE: float = 0.2
+## Hours of the recording that pass in a real second while R / F is held: at once, and after some seconds.
+const REWIND_SLOW_H: float = 0.06
+const REWIND_FAST_H: float = 1.6
+const REWIND_FULL_S: float = 3.5
 
 var is_open: bool = false
 var enlarged: bool = false
@@ -64,6 +70,19 @@ var disable_main_3d_while_open: bool = false
 ## Bubbles of far cameras on this page (world/cameras/camera_bubble.gd), id -> Node3D.
 var bubbles: Dictionary = {}
 
+## The recording (camera room; without it only the last seconds of a stopped picture): the moment on the screen in
+## absolute game hours, -1 = live.
+var play_h: float = -1.0
+var replay: ReplayStage = null
+var timeline: MonitorTimeline = null
+## Followed on the recording (a car or a man of the recorder), &"" = nobody.
+var replay_target: StringName = &""
+## True after the picture was run back: a target that leaves the picture is then looked for where he came from.
+var replay_backwards: bool = false
+
+var _rewind_s: float = 0.0
+var _hum: AudioStreamPlayer = AudioStreamPlayer.new()
+var _puppets: CameraPuppets = null
 var _header_title: Label = null
 var _header_page: Label = null
 var _header_clock: Label = null
@@ -101,6 +120,16 @@ func _ready() -> void:
 	_bubble_root = Node3D.new()
 	_bubble_root.name = "CameraBubbles"
 	add_child(_bubble_root)
+	replay = ReplayStage.new()
+	add_child(replay)
+	_hum.stream = StationSounds.get_sound(StationSounds.HUM)
+	_hum.bus = Constants.BUS_MONITORS
+	_hum.volume_db = -16.0
+	add_child(_hum)
+	_puppets = CameraPuppets.new()
+	_bubble_root.add_child(_puppets)
+	CameraSystem.tracker.target_moved.connect(_on_target_moved)
+	CameraSystem.tracker.target_lost.connect(_on_target_lost)
 	CameraSystem.camera_state_changed.connect(_on_camera_state_changed)
 	CameraSystem.camera_alert.connect(_on_camera_alert)
 	CameraSystem.pinned_changed.connect(func(_ids: Array[StringName]) -> void: refresh_page())
@@ -122,6 +151,7 @@ func _process(delta: float) -> void:
 func open() -> void:
 	is_open = true
 	visible = true
+	_header_title.text = tr("CAM_WALL_TITLE_ROOM" if CameraSystem.has_camera_room() else "CAM_WALL_TITLE")
 	enlarged = false
 	zoom_view.visible = false
 	_grid.visible = true
@@ -147,6 +177,11 @@ func close() -> void:
 	if radio_wheel.is_open:
 		radio_wheel.close(false)
 	live_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	play_h = -1.0
+	replay_target = &""
+	_hum.stop()
+	replay.set_camera(&"")
+	_puppets.clear()
 	_free_bubbles()
 	if disable_main_3d_while_open:
 		get_viewport().disable_3d = _main_3d_was_disabled
@@ -237,6 +272,8 @@ func enlarge() -> void:
 	enlarged = true
 	paused = false
 	frame_back = 0
+	play_h = -1.0
+	replay_target = &""
 	_grid.visible = false
 	zoom_view.visible = true
 	zoom_view.set_texture(live_viewport.get_texture())
@@ -251,6 +288,9 @@ func return_to_grid() -> void:
 		return
 	enlarged = false
 	paused = false
+	play_h = -1.0
+	replay_target = &""
+	timeline.visible = false
 	zoom_view.visible = false
 	_grid.visible = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -278,27 +318,158 @@ func set_zoom(value: float) -> void:
 	_apply_live_camera_pose()
 
 
-## Freezes or resumes the picture (Space). Resuming goes back to live.
+## Stops the picture or lets it go on (Space). Without a recording on the screen going on means live.
 func set_paused(value: bool) -> void:
 	paused = value
-	frame_back = 0
+	if not is_playing_back():
+		frame_back = 0
 	_update_mouse_mode()
 	_update_zoom_view()
+
+
+# --- the recording ----------------------------------------------------------------------------------------
+
+## True while the screen shows a moment of the past.
+func is_playing_back() -> bool:
+	return play_h >= 0.0
+
+
+## Oldest moment that can be shown: a game day with the room, the last seconds without it.
+func get_oldest_h() -> float:
+	var day_one: float = StationData.hours_at(Constants.START_DAY, 0.0)
+	if CameraSystem.has_camera_room():
+		return maxf(StationData.now_hours() - CameraRecorder.HOURS_KEPT, day_one)
+	return maxf(StationData.now_hours() - CameraSystem.settings.buffer_seconds_without_room / CameraRecorder.REAL_S_PER_HOUR, day_one)
+
+
+## Shows the moment [param at_h] of the recording; "now" or later goes back to live.
+func seek(at_h: float) -> void:
+	if at_h >= StationData.now_hours():
+		go_live()
+		return
+	play_h = clampf(at_h, get_oldest_h(), StationData.now_hours())
+	replay.set_camera(get_selected_camera())
+	_live_left_s = minf(_live_left_s, 0.0)
+	var found: Array[StringName] = CameraSystem.recorder.look_at_moment(get_selected_camera(), play_h)
+	if not found.is_empty() and str(CameraSystem.recorder.scenes[found[0]]["text_key"]) != "":
+		zoom_view.show_message(tr(str(CameraSystem.recorder.scenes[found[0]]["text_key"])))
+	zoom_view.set_texture(replay.get_texture())
+	_update_zoom_view()
+
+
+## Back to the live picture (hold Space).
+func go_live() -> void:
+	var was_back: bool = is_playing_back()
+	play_h = -1.0
+	frame_back = 0
+	replay_target = &""
+	paused = false
+	zoom_view.set_texture(live_viewport.get_texture())
+	_update_mouse_mode()
+	_update_zoom_view()
+	if was_back:
+		StationSounds.play(self, StationSounds.CLICK, Constants.BUS_MONITORS)
+
+
+## R / F held: faster the longer it is held.
+func _run_recording(delta: float) -> void:
+	var back: bool = Input.is_action_pressed(&"wall_rewind")
+	var on: bool = Input.is_action_pressed(&"wall_forward")
+	if back == on or not CameraSystem.has_camera_room():
+		_rewind_s = 0.0
+		if _hum.playing:
+			_hum.stop()
+		if is_playing_back() and not paused:
+			replay_backwards = false
+			seek(play_h + delta / CameraRecorder.REAL_S_PER_HOUR)
+		return
+	_rewind_s += delta
+	if not _hum.playing:
+		_hum.play()
+	_hum.pitch_scale = 0.8 + 0.7 * clampf(_rewind_s / REWIND_FULL_S, 0.0, 1.0)
+	var speed: float = lerpf(REWIND_SLOW_H, REWIND_FAST_H, pow(clampf(_rewind_s / REWIND_FULL_S, 0.0, 1.0), 2.0))
+	replay_backwards = back
+	seek((play_h if is_playing_back() else StationData.now_hours()) + speed * delta * (-1.0 if back else 1.0))
+
+
+## The man or the car followed through the recording left the picture: the camera where he came from, or went to.
+func _follow_replay_target() -> void:
+	if replay_target == &"" or not is_playing_back():
+		return
+	for entity: Dictionary in replay.entities:
+		if entity["who"] == replay_target:
+			return
+	var place: Dictionary = CameraSystem.recorder.find_next(replay_target, get_selected_camera(), play_h, replay_backwards)
+	if place.is_empty():
+		zoom_view.show_message(tr("CAM_TRACK_LOST").format({"camera": CameraSystem.get_screen_name(get_selected_camera()), "time": isolate_ltr(StationData.clock_text(play_h))}))
+		replay_target = &""
+		return
+	var target: StringName = replay_target
+	var at_h: float = float(place["to_h"]) - 0.002 if replay_backwards else float(place["from_h"]) + 0.002
+	if show_camera(place["camera_id"]):
+		zoom_view.show_message(tr("CAM_TRACK_NEXT").format({"camera": CameraSystem.get_screen_name(place["camera_id"])}))
+		seek(at_h)
+		replay_target = target
+
+
+## Shows [param camera_id] on the big screen, turning to the page of its district. False when it is not installed.
+func show_camera(camera_id: StringName) -> bool:
+	var point: CameraPoint = CameraSystem.get_point(camera_id)
+	if point == null or not CameraSystem.installed.has(camera_id):
+		return false
+	if not slot_ids.has(camera_id):
+		var page: int = pages.find(point.district)
+		if page < 0:
+			return false
+		page_index = page
+		refresh_page()
+	var at: float = play_h
+	select_slot(slot_ids.find(camera_id))
+	if not enlarged:
+		enlarge()
+	elif at < 0.0:
+		zoom_view.set_texture(live_viewport.get_texture())
+	else:
+		play_h = at
+		replay.set_camera(camera_id)
+	_update_zoom_view()
+	return true
+
+
+func _on_target_moved(camera_id: StringName) -> void:
+	if not is_open or is_playing_back():
+		return
+	if enlarged and camera_id != get_selected_camera() and show_camera(camera_id):
+		zoom_view.show_message(tr("CAM_TRACK_NEXT").format({"camera": CameraSystem.get_screen_name(camera_id)}))
+	else:
+		for tile: MonitorTile in tiles:
+			if tile.camera_id == camera_id:
+				tile.flash_alert()
+
+
+func _on_target_lost(_camera_id: StringName, _at_h: float) -> void:
+	if is_open and enlarged and not is_playing_back():
+		zoom_view.show_message(CameraSystem.tracker.get_lost_text())
 
 
 ## Mouse captured while the enlarged picture is live (the mouse turns the camera); visible on the grid,
 ## on a paused picture (to drag the plate rectangle) and while the radio wheel is open.
 func _update_mouse_mode() -> void:
-	var capture: bool = is_open and enlarged and not paused and not radio_wheel.is_open
+	var capture: bool = is_open and enlarged and not paused and not radio_wheel.is_open and not is_playing_back()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if capture else Input.MOUSE_MODE_VISIBLE
 
 
-## Steps the paused picture [param steps] samples back (positive) or forward (negative) in the event log.
+## Steps the stopped picture [param steps] samples back (positive) or on (negative).
 func step_frames(steps: int) -> void:
 	if not paused:
 		return
-	frame_back = clampi(frame_back + steps, 0, maxi(CameraSystem.get_sample_count() - 1, 0))
-	_update_zoom_view()
+	var step_h: float = float(steps) / (CameraSystem.settings.sample_hz * CameraRecorder.REAL_S_PER_HOUR)
+	var target: float = (play_h if is_playing_back() else StationData.now_hours()) - step_h
+	if target >= StationData.now_hours() - step_h * 0.01 and steps < 0:
+		return
+	replay_backwards = steps > 0
+	seek(target)
+	frame_back = roundi((StationData.now_hours() - play_h) * CameraSystem.settings.sample_hz * CameraRecorder.REAL_S_PER_HOUR)
 
 
 ## Current pose of the live camera (point pose + rotation), Camera3D convention.
@@ -315,38 +486,53 @@ func get_live_fov() -> float:
 	return rad_to_deg(2.0 * atan(tan(deg_to_rad(base_fov) * 0.5) / zoom))
 
 
-## T in the enlarged view: marks the tracked vehicle nearest the crosshair, else the ground under it.
-## Returns the mark slot (-1 when nothing could be marked).
+## T in the enlarged view: marks the car or the man nearest the crosshair, else the ground under it. With the camera
+## room he is also followed from camera to camera. On a recording T only follows (the past cannot be marked on the
+## map). Returns the mark slot (-1 when nothing was marked).
 func mark_at_crosshair() -> int:
 	var eye: Transform3D = get_live_transform()
 	var fov: float = get_live_fov()
-	var screen: Vector2 = Vector2(Constants.CAMERA_LIVE_SIZE)
-	var center: Vector2 = screen * 0.5
-	var best_id: StringName = &""
-	var best_position: Vector3 = Vector3.ZERO
-	var best_distance: float = MARK_PICK_RADIUS_PX
+	if is_playing_back():
+		_pick_replay_target(eye, fov)
+		return -1
+	var best: Dictionary = {"px": MARK_PICK_RADIUS_PX}
 	for vehicle_id: Variant in CameraSystem.vehicles.keys():
-		var world_point: Vector3 = (CameraSystem.vehicles[vehicle_id] as Dictionary)["position"] as Vector3
-		var p: Vector2 = CameraSystem.project_point(eye, fov, screen, world_point)
-		if p.x < 0.0:
-			continue
-		var distance: float = p.distance_to(center)
-		if distance < best_distance:
-			best_distance = distance
-			best_id = vehicle_id as StringName
-			best_position = world_point
+		_consider(best, eye, fov, vehicle_id as StringName, (CameraSystem.vehicles[vehicle_id] as Dictionary)["position"] as Vector3, &"vehicle")
+	for person_id: Variant in CameraSystem.people.keys():
+		_consider(best, eye, fov, person_id as StringName, ((CameraSystem.people[person_id] as Dictionary)["position"] as Vector3) + Vector3.UP, &"suspect")
 	var slot: int = -1
-	if best_id != &"":
-		slot = RadioSystem.place_mark(best_position, best_id, &"vehicle")
+	if best.has("who"):
+		slot = RadioSystem.place_mark(best["at"], best["who"], best["kind"])
+		CameraSystem.tracker.follow(best["who"], CameraRecorder.KIND_CAR if best["kind"] == &"vehicle" else CameraRecorder.KIND_PERSON, get_selected_camera())
 	else:
 		var forward: Vector3 = -eye.basis.z
 		if forward.y < -0.01:
 			var t: float = -eye.origin.y / forward.y
 			slot = RadioSystem.place_mark(eye.origin + forward * t, &"", &"ground")
 	if slot >= 0:
-		zoom_view.show_message(tr("CAM_WALL_MARKED").format({"letter": RadioSystem.MARK_LETTERS[slot]}))
+		zoom_view.show_message(tr("CAM_WALL_FOLLOWED" if CameraSystem.has_camera_room() and best.has("who") else "CAM_WALL_MARKED").format({"letter": RadioSystem.MARK_LETTERS[slot]}))
 	_refresh_marks()
 	return slot
+
+
+func _consider(best: Dictionary, eye: Transform3D, fov: float, who: StringName, at: Vector3, kind: StringName) -> void:
+	if at.distance_to(eye.origin) > Constants.CAMERA_FAR_M:
+		return
+	var screen: Vector2 = Vector2(Constants.CAMERA_LIVE_SIZE)
+	var p: Vector2 = CameraSystem.project_point(eye, fov, screen, at)
+	if p.x >= 0.0 and p.distance_to(screen * 0.5) < float(best["px"]):
+		best["px"] = p.distance_to(screen * 0.5)
+		best["who"] = who
+		best["at"] = at
+		best["kind"] = kind
+
+
+func _pick_replay_target(eye: Transform3D, fov: float) -> void:
+	var best: Dictionary = {"px": MARK_PICK_RADIUS_PX}
+	for entity: Dictionary in replay.entities:
+		_consider(best, eye, fov, entity["who"], (entity["pos"] as Vector3) + Vector3.UP, entity["kind"])
+	replay_target = best.get("who", &"")
+	zoom_view.show_message(tr("CAM_TRACK_ON" if replay_target != &"" else "CAM_TRACK_NOBODY"))
 
 
 ## Opens the radio wheel over the screen with the unit nearest to the newest mark (or the crosshair) chosen.
@@ -370,13 +556,13 @@ func open_radio_wheel() -> void:
 			radio_wheel.select_recipient(i)
 
 
-## Z: saves the last 20 s of the selected camera as evidence (data). Returns the clip.
+## Z: saves a clip as evidence: the last seconds, or the piece of the recording around the moment on the screen.
 func save_clip() -> Dictionary:
-	var clip: Dictionary = CameraSystem.save_clip(get_selected_camera())
+	var clip: Dictionary = CameraSystem.save_clip(get_selected_camera(), play_h if is_playing_back() and CameraSystem.has_camera_room() else -1.0)
 	if clip.is_empty():
 		zoom_view.show_message(tr("CAM_WALL_CLIP_FAILED"))
 	else:
-		zoom_view.show_message(tr("CAM_WALL_CLIP_SAVED").format({"seconds": int(Constants.CAMERA_CLIP_SECONDS)}))
+		zoom_view.show_message(tr("CAM_WALL_CLIP_SAVED").format({"seconds": roundi(float(clip["seconds"]))}))
 	return clip
 
 
@@ -385,15 +571,22 @@ func read_plate(picture_rect: Rect2) -> Dictionary:
 	if not paused:
 		zoom_view.show_message(tr("CAM_WALL_PLATE_NEED_PAUSE"))
 		return {}
-	var index: int = CameraSystem.get_sample_count() - 1 - frame_back
-	var result: Dictionary = CameraSystem.read_plate_in_rect(get_selected_camera(), get_live_transform(), get_live_fov(), zoom, Vector2(Constants.CAMERA_LIVE_SIZE), picture_rect, index)
-	if result.is_empty():
-		zoom_view.show_message(tr("CAM_WALL_PLATE_NONE"))
-	elif bool(result["sharp"]):
-		zoom_view.show_message(tr("CAM_WALL_PLATE_SHARP").format({"plate": isolate_ltr(str(result["plate"]))}))
+	var result: Dictionary = {}
+	if is_playing_back():
+		result = CameraSystem.read_plate_in_picture(get_selected_camera(), get_live_transform(), get_live_fov(), zoom, Vector2(Constants.CAMERA_LIVE_SIZE), picture_rect, replay.entities)
 	else:
-		zoom_view.show_message(tr("CAM_WALL_PLATE_BLURRY").format({"plate": isolate_ltr(CameraSystem.blur_plate(str(result["plate"])))}))
+		result = CameraSystem.read_plate_in_rect(get_selected_camera(), get_live_transform(), get_live_fov(), zoom, Vector2(Constants.CAMERA_LIVE_SIZE), picture_rect)
+	zoom_view.show_message(get_plate_text(result))
 	return result
+
+
+## What a manual plate reading says on the screen.
+static func get_plate_text(result: Dictionary) -> String:
+	if result.is_empty():
+		return StationData.text("CAM_WALL_PLATE_NONE")
+	if bool(result["sharp"]):
+		return StationData.text("CAM_WALL_PLATE_SHARP").format({"plate": isolate_ltr(str(result["plate"]))})
+	return StationData.text("CAM_WALL_PLATE_BLURRY").format({"plate": isolate_ltr(CameraSystem.blur_plate(str(result["plate"])))})
 
 
 # --- Rendering: one live screen at 10 fps, stills in turns, never two renders in a frame ----------------
@@ -401,14 +594,20 @@ func read_plate(picture_rect: Rect2) -> Dictionary:
 func _schedule_renders(delta: float) -> void:
 	_live_left_s -= delta
 	_still_left_s -= delta
-	var live_due: bool = tiles[selected_slot].wants_still() and not paused and _live_left_s <= 0.0
+	var live_due: bool = (is_playing_back() or (tiles[selected_slot].wants_still() and not paused)) and _live_left_s <= 0.0
 	var still_due: bool = not enlarged and _still_left_s <= 0.0
 	# On a slow frame both are due: after a live render a waiting still goes first, so the stills never
 	# starve; the live screen still gets at least every second frame.
 	if live_due and not (still_due and _last_was_live):
 		if CameraSystem.claim_render_frame():
-			_apply_live_camera_pose()
-			live_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+			if is_playing_back():
+				replay.set_pose(get_live_transform(), get_live_fov())
+				replay.show_moment(play_h, not paused and is_zero_approx(_rewind_s))
+				replay.render()
+			else:
+				_apply_live_camera_pose()
+				_update_far_people()
+				live_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 			live_renders += 1
 			_last_was_live = true
 			_live_left_s = maxf(_live_left_s + Constants.CAMERA_LIVE_INTERVAL_S, 0.0)
@@ -425,6 +624,14 @@ func _schedule_renders(delta: float) -> void:
 		still_renders += 1
 		_last_was_live = false
 		_still_left_s = snapshot_interval_s
+
+
+## The live picture of a far camera has its own few cars and passers-by; near the player the real street is seen.
+func _update_far_people() -> void:
+	var camera_id: StringName = get_selected_camera()
+	var far: bool = bubbles.has(camera_id)
+	var nothing: Array[Dictionary] = []
+	_puppets.show_entities(CameraSystem.recorder.get_entities(camera_id, StationData.now_hours()) if far else nothing)
 
 
 func _next_still_tile() -> MonitorTile:
@@ -484,7 +691,7 @@ func _enlarged_input(event: InputEvent) -> void:
 		_accept()
 		return
 	var motion: InputEventMouseMotion = event as InputEventMouseMotion
-	if motion != null and not paused and not radio_wheel.is_open:
+	if motion != null and not paused and not radio_wheel.is_open and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var k: float = CameraSystem.settings.mouse_degrees_per_px / zoom
 		rotate_view(-motion.relative.x * k, -motion.relative.y * k)
 		return
@@ -555,13 +762,10 @@ func _process_enlarged(delta: float) -> void:
 	if _space_held_s >= 0.0:
 		_space_held_s += delta
 		if _space_held_s >= CameraSystem.settings.hold_threshold_s:
-			set_paused(false)
+			go_live()
 			_space_held_s = -1.0
-	if paused and CameraSystem.has_camera_room():
-		if Input.is_action_pressed(&"wall_rewind"):
-			step_frames(1)
-		elif Input.is_action_pressed(&"wall_forward"):
-			step_frames(-1)
+	_run_recording(delta)
+	_follow_replay_target()
 	if not paused and not radio_wheel.is_open:
 		var stick: Vector2 = Input.get_vector(&"look_left", &"look_right", &"look_up", &"look_down", STICK_DEADZONE)
 		if stick != Vector2.ZERO:
@@ -580,8 +784,12 @@ func _step_camera(direction: int) -> void:
 		var index: int = posmod(selected_slot + step * direction, tiles.size())
 		if tiles[index].wants_still():
 			select_slot(index)
-			zoom_view.set_texture(live_viewport.get_texture())
-			paused = false
+			if is_playing_back():
+				replay_target = &""
+				seek(play_h)
+			else:
+				zoom_view.set_texture(live_viewport.get_texture())
+				paused = false
 			_update_zoom_view()
 			return
 
@@ -626,10 +834,28 @@ func _refresh_marks() -> void:
 func _update_zoom_view() -> void:
 	if zoom_view == null:
 		return
-	var back_s: float = float(frame_back) / maxf(CameraSystem.settings.sample_hz, 0.1)
-	zoom_view.set_view_state(paused, back_s, zoom, yaw_deg, pitch_deg, CameraSystem.has_camera_room())
-	zoom_view.set_texts(CameraSystem.get_screen_name(get_selected_camera()), _clock_text(), "")
+	var has_room: bool = CameraSystem.has_camera_room()
+	zoom_view.set_view_state(paused, 0.0, zoom, yaw_deg, pitch_deg, has_room and not is_playing_back())
+	if is_playing_back():
+		zoom_view.set_playback(_ago_text(), paused)
+	zoom_view.set_texts(CameraSystem.get_screen_name(get_selected_camera()), StationData.moment_text(play_h) if is_playing_back() else _clock_text(), "")
+	timeline.visible = has_room and enlarged
+	if timeline.visible:
+		timeline.set_state(get_selected_camera(), StationData.now_hours(), play_h)
 	_legend.text = _legend_text()
+
+
+## "3 hours ago" for the corner of a recording.
+func _ago_text() -> String:
+	var hours: float = StationData.now_hours() - play_h
+	if hours < 1.0 / Constants.MINUTES_PER_HOUR:
+		return tr("CAM_AGO_SECONDS").format({"count": isolate_ltr("%.1f" % (hours * CameraRecorder.REAL_S_PER_HOUR))})
+	if hours < 1.0:
+		return tr("CAM_AGO_MINUTES").format({"count": isolate_ltr(str(roundi(hours * Constants.MINUTES_PER_HOUR)))})
+	var whole: int = floori(hours)
+	if whole == 1:
+		return tr("CAM_AGO_HOUR")
+	return tr("CAM_AGO_TWO_HOURS") if whole == 2 else tr("CAM_AGO_HOURS").format({"count": isolate_ltr(str(whole))})
 
 
 func _update_clocks() -> void:
@@ -668,6 +894,10 @@ func _legend_text() -> String:
 		parts.append(_prompt_text(GameState.get_action_prompt(&"radio_wheel"), "CAM_ACT_SEND"))
 		parts.append(_prompt_text(GameState.get_action_prompt(&"wall_save_clip"), "CAM_ACT_CLIP"))
 		parts.append(_prompt_text(GameState.get_action_prompt(&"wall_pause"), "CAM_ACT_PAUSE"))
+		if CameraSystem.has_camera_room():
+			parts.append(_prompt_text(GameState.get_action_prompt(&"wall_rewind") + " / " + GameState.get_action_prompt(&"wall_forward"), "CAM_ACT_RUN"))
+		if is_playing_back():
+			parts.append(_prompt_text(GameState.get_action_prompt(&"wall_pause"), "CAM_ACT_LIVE"))
 		if paused:
 			parts.append(_prompt_text(GameState.get_action_prompt(&"wall_frame_prev") + " / " + GameState.get_action_prompt(&"wall_frame_next"), "CAM_ACT_FRAME"))
 			parts.append(_prompt_text(tr("CAM_KEY_DRAG"), "CAM_ACT_PLATE"))
@@ -720,6 +950,8 @@ func _on_camera_state_changed(_camera_id: StringName, _state: StringName) -> voi
 
 
 func _on_camera_alert(camera_id: StringName, _event_id: StringName) -> void:
+	if is_open:
+		StationSounds.play(self, StationSounds.ALERT, Constants.BUS_MONITORS, -16.0)
 	for tile: MonitorTile in tiles:
 		if tile.camera_id == camera_id:
 			tile.flash_alert()
@@ -815,6 +1047,12 @@ func _build_layout() -> void:
 		tile.pressed.connect(_on_tile_pressed)
 		_grid.add_child(tile)
 		tiles.append(tile)
+	timeline = MonitorTimeline.new()
+	timeline.visible = false
+	timeline.moment_chosen.connect(func(at_h: float) -> void:
+		replay_backwards = false
+		seek(at_h))
+	column.add_child(timeline)
 	var footer: PanelContainer = PanelContainer.new()
 	footer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var footer_style: StyleBoxFlat = StyleBoxFlat.new()

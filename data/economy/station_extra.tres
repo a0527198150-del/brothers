@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="PriceTable" format=3]
+
+[ext_resource type="Script" path="res://data/economy/shop_item_data.gd" id="1_item"]
+[ext_resource type="Script" path="res://data/economy/price_table.gd" id="2_table"]
+
+[sub_resource type="Resource" id="Resource_club_hoops"]
+script = ExtResource("1_item")
+item_id = &"club_hoops"
+name_key = "SHOP_CLUB_HOOPS"
+category = &"club"
+price = 1500
+required_item = &"youth_club"
+
+[sub_resource type="Resource" id="Resource_club_computers"]
+script = ExtResource("1_item")
+item_id = &"club_computers"
+name_key = "SHOP_CLUB_COMPUTERS"
+category = &"club"
+price = 2000
+
+[sub_resource type="Resource" id="Resource_club_darkroom"]
+script = ExtResource("1_item")
+item_id = &"club_darkroom"
+name_key = "SHOP_CLUB_DARKROOM"
+category = &"club"
+price = 2000
+required_item = &"youth_club"
+
+[sub_resource type="Resource" id="Resource_club_kitchen"]
+script = ExtResource("1_item")
+item_id = &"club_kitchen"
+name_key = "SHOP_CLUB_KITCHEN"
+category = &"club"
+price = 2500
+required_item = &"youth_club"
+
+[sub_resource type="Resource" id="Resource_club_indoor_court"]
+script = ExtResource("1_item")
+item_id = &"club_indoor_court"
+name_key = "SHOP_CLUB_INDOOR_COURT"
+category = &"club"
+price = 8000
+required_item = &"youth_club"
+
+[sub_resource type="Resource" id="Resource_hq_academy"]
+script = ExtResource("1_item")
+item_id = &"hq_academy"
+name_key = "SHOP_HQ_ACADEMY"
+category = &"hq"
+price = 40000
+rank_required = 20
+
+[sub_resource type="Resource" id="Resource_hq_hall"]
+script = ExtResource("1_item")
+item_id = &"hq_hall"
+name_key = "SHOP_HQ_HALL"
+category = &"hq"
+price = 10000
+rank_required = 20
+
+[resource]
+script = ExtResource("2_table")
+table_id = &"station_extra"
+items = Array[ExtResource("1_item")]([SubResource("Resource_club_hoops"), SubResource("Resource_club_computers"), SubResource("Resource_club_darkroom"), SubResource("Resource_club_kitchen"), SubResource("Resource_club_indoor_court"), SubResource("Resource_hq_academy"), SubResource("Resource_hq_hall")])

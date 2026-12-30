@@ -32,6 +32,9 @@ const EXTRA_ACTIONS: Array[StringName] = [
 	&"look_left", &"look_right", &"look_up", &"look_down", &"weapon_next", &"weapon_prev",
 ]
 
+## The pad buttons of every menu, added to Godot's built-in actions.
+const MENU_PAD_BUTTONS: Dictionary[StringName, JoyButton] = {&"ui_accept": JOY_BUTTON_A, &"ui_cancel": JOY_BUTTON_B}
+
 
 ## Returns one Dictionary per action: action, context, keys (physical Key), mouse (MouseButton),
 ## pad_buttons (JoyButton), pad_axes (Vector2(JoyAxis, direction)), deadzone.

@@ -140,10 +140,12 @@ func _ready() -> void:
 	_home = global_position
 	stamina = float(config["stamina"])
 	var seed_value: int = int(config["look_seed"])
-	if seed_value != 0:
-		rng.seed = seed_value
-	else:
+	if seed_value == 0:
+		# Keep the drawn seed: the booking photo, the cell and the interrogation show the same man.
 		rng.randomize()
+		seed_value = rng.randi_range(1, 999999)
+		config["look_seed"] = seed_value
+	rng.seed = seed_value
 	lod = AILod.new(rng.randf() * Constants.AI_NEAR_TICK_S)
 	_build_body()
 	_build_components()
