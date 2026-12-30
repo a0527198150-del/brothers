@@ -80,6 +80,8 @@ func test_missions_and_ranks_unlock() -> void:
 func test_buying_puts_it_on() -> void:
 	_reach_rank(3)
 	EconomySystem.add_income(EconomySystem.WALLET_STATION, 20000, &"test")
+	assert_false(EconomySystem.purchase(GearCatalog.TASER), "the armory room comes first")
+	EconomySystem.owned_items["armory"] = 1
 	assert_true(EconomySystem.purchase(GearCatalog.TASER))
 	assert_true(_loadout.has_item(GearCatalog.TASER))
 	assert_eq(_loadout.get_loaded(GearCatalog.TASER) + _loadout.get_reserve(GearCatalog.TASER), 4, "four cartridges")

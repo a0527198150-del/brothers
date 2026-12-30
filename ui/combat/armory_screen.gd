@@ -22,6 +22,8 @@ const AMBER: Color = Color(1.0, 0.76, 0.35)
 const DIM: Color = Color(0.6, 0.65, 0.72)
 const SILVER: Color = Color(0.8, 0.84, 0.9)
 const CONFIRM_S: float = 3.0
+## The station room without which nothing is sold (partD: the armory, $5,000).
+const ROOM: StringName = &"armory"
 ## Shown in this order.
 const LOCKER_ITEMS: Array[StringName] = [GearCatalog.PISTOL, GearCatalog.TASER, GearCatalog.HANDCUFFS, GearCatalog.SPRAY,
 	GearCatalog.BATON, GearCatalog.RUBBER_RIFLE, GearCatalog.SHOTGUN, GearCatalog.RIFLE, GearCatalog.SHIELD, GearCatalog.RAM,
@@ -196,7 +198,12 @@ func rebuild() -> void:
 	if target == null and grid.get_child_count() > 0:
 		target = grid.get_child(0) as Control
 	if target != null and is_inside_tree():
-		target.grab_focus.call_deferred()
+		_focus.call_deferred(target)
+
+
+func _focus(card: Control) -> void:
+	if is_instance_valid(card) and card.is_inside_tree() and is_open:
+		card.grab_focus()
 
 
 ## The cards now: {id, icon, name_key, status, color, action, locked}. action: take, put_back, buy, stock, none.
@@ -243,7 +250,7 @@ func _locker_entries() -> Array[Dictionary]:
 				entry["color"] = DIM
 				entry["locked"] = true
 			elif reason != &"" and reason != &"not_enough_money":
-				entry["status"] = tr(EconomySystem.get_purchase_fail_key(reason))
+				entry["status"] = tr("COMBAT_LOCKER_NEEDS_ROOM" if row.required_item == ROOM and reason == &"item_required" else EconomySystem.get_purchase_fail_key(reason))
 				entry["color"] = DIM
 				entry["locked"] = true
 			else:

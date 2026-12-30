@@ -180,7 +180,7 @@ func shot_photo() -> void:
 
 func shot_locker() -> void:
 	_player().loadout.clear_temporary()
-	for id: StringName in [&"taser", &"rubber_rifle", &"shotgun", &"riot_shield", &"battering_ram", &"vest_2", &"pepper_spray"]:
+	for id: StringName in [&"armory", &"taser", &"rubber_rifle", &"shotgun", &"riot_shield", &"battering_ram", &"vest_2", &"pepper_spray"]:
 		EconomySystem.owned_items[String(id)] = 1
 	_player().loadout.refresh()
 	await _go(world.get_location(&"loc_station_room_armory").origin + Vector3.UP * 0.2 if world.has_location(&"loc_station_room_armory") else world.station.get_player_start().origin, 0.0)
