@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="VehicleSpec" format=3]
+
+[ext_resource type="Script" path="res://data/vehicles/vehicle_spec.gd" id="1_5cjcw"]
+[ext_resource type="Script" path="res://vehicles/vehicle_tuning.gd" id="2_upfbe"]
+
+[sub_resource type="Resource" id="Resource_wpors"]
+script = ExtResource("2_upfbe")
+mass_kg = 11500.0
+center_of_mass = Vector3(0, 0.6, 0.45)
+torque_curve_rpm = PackedFloat32Array(800, 2000, 3500, 4800, 6000)
+torque_curve_nm = PackedFloat32Array(420.8581, 512.58356, 539.56165, 517.9792, 431.64932)
+gear_ratios = PackedFloat32Array(3.1, 2, 1.45, 1.1)
+final_drive = 10.672527259219862
+max_speed_kmh = 88.0
+max_reverse_kmh = 18.0
+drag_coefficient = 1.5345
+rolling_resistance = 92.0
+downforce_coefficient = 8.542857142857143
+brake_force_n = 62100.00000000001
+handbrake_force_n = 59800.0
+hold_brake_force_n = 20700.0
+max_steer_low_speed_rad = 0.62
+max_steer_high_speed_rad = 0.075
+steer_falloff_kmh = 90.0
+steer_speed_rad_s = 1.7
+wheel_radius_m = 0.5
+suspension_rest_m = 0.24
+suspension_travel_m = 0.28
+suspension_stiffness = 55.0
+max_suspension_force_n = 108100.0
+front_grip = 2.2
+rear_grip = 2.2
+roll_influence = 0.08
+anti_roll_angle_nm_per_kg = 14.0
+anti_roll_rate_nm_per_kg = 2.6
+
+[resource]
+script = ExtResource("1_5cjcw")
+id = &"city_bus"
+name_key = "CAR_NAME_CITY_BUS"
+kind = &"bus"
+group = &"service"
+body = &"bus"
+length = 11.0
+width = 2.5
+height = 3.1
+axle_z = PackedFloat32Array(3.25, -2.75)
+track = 1.02
+wheel_radius = 0.5
+wheel_width = 0.3
+dual_rear = true
+boxes = Array[AABB]([AABB(-1.25, 0.55, -5.5, 2.5, 0.57, 11), AABB(-1, 1.12, -5.4, 2, 1.88, 10.8)])
+seats = PackedVector3Array(0.7, 1.92, 4.5, 0.75, 1.98, 3.3, -0.75, 1.98, 3.3, 0.75, 1.98, 2.3375, -0.75, 1.98, 2.3375, 0.75, 1.98, 1.375, -0.75, 1.98, 1.375, 0.75, 1.98, 0.4125, 0.75, 1.98, -0.55, 0.75, 1.98, -1.5125, -0.75, 1.98, -1.5125, 0.75, 1.98, -2.475, -0.75, 1.98, -2.475, 0.75, 1.98, -3.4375, -0.75, 1.98, -3.4375, 0.75, 1.98, -4.4, -0.75, 1.98, -4.4)
+prisoner_seats = PackedInt32Array()
+speed_rating = 3
+control_rating = 2
+durability_rating = 9
+player_may_drive = false
+paint_a = Color(0.98, 0.72, 0.04, 1)
+paint_b = Color(0.9, 0.91, 0.92, 1)
+metallic = 0.05
+palette = PackedColorArray()
+traffic_share = PackedFloat32Array(1, 0.8, 0.6, 0.4, 1.5, 0.4, 0)
+traffic_hours = Vector2(5, 24)
+engine_pitch = 0.55
+tuning = SubResource("Resource_wpors")

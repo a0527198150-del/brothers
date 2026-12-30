@@ -103,8 +103,11 @@ var hud_root: Node
 var streamer: ChunkStreamer
 var environment_rig: WorldEnvironmentRig
 var station: StationBuilding
-var car: PoliceCar
+## The vehicle he drives, or drove last (at first the station's police car); every other one: [member fleet].
+var car: DrivableVehicle
 var car_door: Interactable
+## Every enterable vehicle, the station's own ones, towing, Buddy's garage (set by the VehicleWorld extension).
+var fleet: VehicleFleet
 var life: DistrictLife
 var frame: CityFrameRuntime
 var director: Mission01Director
@@ -134,6 +137,8 @@ var _locations: Dictionary[StringName, Transform3D] = {}
 var _extra_locations: Dictionary[StringName, Transform3D] = {}
 var _partners: Dictionary[StringName, Node3D] = {}
 var _rafi_riding: bool = false
+## Seat he sits on while he is in a vehicle (0 = he drives).
+var _seat: int = 0
 var _cooldown_s: float = 0.0
 var _state_timer_s: float = 0.0
 var _fade: ColorRect = null
@@ -269,7 +274,6 @@ func _build_car() -> void:
 	car_door.target = car
 	car_door.position = Vector3(0.0, 1.0, 0.0)
 	car.add_child(car_door)
-	car.exit_requested.connect(_on_car_exit_requested)
 
 
 ## Where the police car stands at a new game (behind the station's garage door).
@@ -512,6 +516,40 @@ func get_player_vehicle() -> Node3D:
 	return car if driving else null
 
 
+## Puts a vehicle of [param type] (VehicleCatalog id) into the world; he may get in when [param enterable].
+func spawn_vehicle(type: StringName, xform: Transform3D, id: StringName = &"", enterable: bool = true) -> DrivableVehicle:
+	return fleet.spawn_vehicle(type, xform, id, enterable) if fleet != null else null
+
+
+## Lets him get into a vehicle somebody else built (a mission's).
+func register_vehicle(vehicle: DrivableVehicle, enterable: bool = true) -> void:
+	if fleet != null:
+		fleet.register_vehicle(vehicle, enterable)
+
+
+## He gets into any vehicle: at the wheel, or as a passenger on [param seat] while its driver drives (a RoadDriver).
+func enter_vehicle(vehicle: DrivableVehicle, seat: int = 0) -> bool:
+	if vehicle == null or driving or _cooldown_s > 0.0:
+		return false
+	if seat == 0 and (RoadDriver.of(vehicle) != null or not vehicle.spec.player_may_drive):
+		return false
+	car = vehicle
+	_seat = clampi(seat, 0, vehicle.spec.seat_count() - 1)
+	var door: Interactable = vehicle.get_node_or_null(^"Door") as Interactable
+	if door != null:
+		car_door = door
+	return enter_car()
+
+
+## Out of this vehicle and into another at once (loading a save).
+func switch_vehicle(vehicle: DrivableVehicle) -> bool:
+	_cooldown_s = 0.0
+	if driving:
+		exit_car()
+		_cooldown_s = 0.0
+	return enter_vehicle(vehicle)
+
+
 ## A mission location: the layout's (district ids) or the station's rooms; Transform3D.IDENTITY when unknown.
 ## Station rooms are also reachable as loc_station_room_<room id> (lobby, armory, corridor, ...).
 func get_location(id: StringName) -> Transform3D:
@@ -694,6 +732,8 @@ func enter_car() -> bool:
 	if driving or _cooldown_s > 0.0:
 		return false
 	driving = true
+	if not car.exit_requested.is_connected(_on_car_exit_requested):
+		car.exit_requested.connect(_on_car_exit_requested)
 	_cooldown_s = settings.enter_exit_cooldown_s
 	player.release_takedown()
 	player.release_interact()
@@ -703,7 +743,9 @@ func enter_car() -> bool:
 	player.collision_layer = 0
 	car_door.enabled = false
 	car.play_door_sound(true)
+	car.passenger = _seat > 0
 	car.set_controlled(true)
+	car.seat_person(player, VehicleModel.Who.POLICE, false, _seat)
 	if not gameplay_input_enabled:
 		_apply_car_input_lock()
 	_set_rafi_riding(true)
@@ -714,7 +756,7 @@ func enter_car() -> bool:
 	if life != null:
 		life.set_player(car)
 	MissionManager.register_player(car)
-	MissionManager.report_event(&"vehicle_entered", CAR_ID)
+	MissionManager.report_event(&"vehicle_entered", car.get_vehicle_id() if car.vehicle_id != &"" else CAR_ID)
 	prompts.show_prompt(&"exit_vehicle", "SLICE_PROMPT_EXIT_CAR")
 	_store_world_state()
 	player_entered_vehicle.emit(car)
@@ -728,8 +770,11 @@ func exit_car() -> bool:
 	driving = false
 	_cooldown_s = settings.enter_exit_cooldown_s
 	car.set_controlled(false)
+	car.passenger = false
+	car.release_person(player)
 	car.play_door_sound(false)
-	var out: Vector3 = car.global_transform * settings.car_exit_offset
+	var out: Vector3 = car.get_exit_position(_seat)
+	_seat = 0
 	player.process_mode = Node.PROCESS_MODE_INHERIT
 	player.collision_layer = Constants.PHYSICS_LAYER_CHARACTERS
 	player.global_position = out
@@ -764,12 +809,14 @@ func _set_rafi_riding(riding: bool) -> void:
 		if not rafi.following or rafi.global_position.distance_to(car.global_position) > settings.partner_catch_up_m:
 			return
 		_rafi_riding = true
+		car.seat_person(rafi, VehicleModel.Who.RAFI, false, 1)
 		rafi.visible = false
 		rafi.process_mode = Node.PROCESS_MODE_DISABLED
 		rafi.collision_layer = 0
 	elif _rafi_riding:
 		_rafi_riding = false
-		rafi.global_position = car.global_transform * settings.partner_ride_offset
+		car.release_person(rafi)
+		rafi.global_position = car.get_exit_position(1)
 		rafi.velocity = Vector3.ZERO
 		rafi.collision_layer = Constants.PHYSICS_LAYER_CHARACTERS
 		rafi.process_mode = Node.PROCESS_MODE_INHERIT
@@ -777,8 +824,8 @@ func _set_rafi_riding(riding: bool) -> void:
 
 
 func _on_vehicle_enter_requested(vehicle: Node) -> void:
-	if vehicle == car:
-		enter_car()
+	if vehicle is DrivableVehicle:
+		enter_vehicle(vehicle as DrivableVehicle)
 
 
 func _on_car_exit_requested() -> void:
@@ -796,6 +843,9 @@ func set_gameplay_input_enabled(enabled: bool) -> void:
 
 func _apply_car_input_lock() -> void:
 	if not driving:
+		return
+	car.toggles_locked = not gameplay_input_enabled
+	if _seat > 0:
 		return
 	if gameplay_input_enabled:
 		# set_controlled(true) gives the keys back to the car (and keeps its camera current).

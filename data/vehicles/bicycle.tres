@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="VehicleSpec" format=3]
+
+[ext_resource type="Script" path="res://data/vehicles/vehicle_spec.gd" id="1_4hi8h"]
+[ext_resource type="Script" path="res://vehicles/vehicle_tuning.gd" id="2_gqo3x"]
+
+[sub_resource type="Resource" id="Resource_ho1nc"]
+script = ExtResource("2_gqo3x")
+mass_kg = 95.0
+center_of_mass = Vector3(0, 0.26, -0.05)
+torque_curve_rpm = PackedFloat32Array(800, 2000, 3500, 4800, 6000)
+torque_curve_nm = PackedFloat32Array(0.6707114, 0.8168921, 0.8598864, 0.82549095, 0.6879091)
+gear_ratios = PackedFloat32Array(3.1, 2, 1.45, 1.1)
+final_drive = 22.137870829124626
+max_speed_kmh = 28.0
+governor_band_kmh = 3.0
+max_reverse_kmh = 4.0
+drag_coefficient = 0.20196
+rolling_resistance = 0.76
+downforce_coefficient = 0.07057142857142858
+brake_force_n = 820.8000000000001
+handbrake_force_n = 494.0
+handbrake_rear_grip = 0.6
+hold_brake_force_n = 171.0
+max_steer_low_speed_rad = 0.7
+max_steer_high_speed_rad = 0.11399999999999999
+steer_speed_rad_s = 2.5999999999999996
+wheel_radius_m = 0.33
+max_suspension_force_n = 893.0
+front_grip = 2.7199999999999998
+rear_grip = 2.5799999999999996
+roll_influence = 0.02
+anti_roll_angle_nm_per_kg = 30.0
+anti_roll_rate_nm_per_kg = 4.0
+lean_max_deg = 20.0
+physics_track_m = 0.2
+
+[resource]
+script = ExtResource("1_4hi8h")
+id = &"bicycle"
+name_key = "CAR_NAME_BICYCLE"
+kind = &"bicycle"
+body = &"bicycle"
+length = 1.75
+width = 0.6
+height = 1.7
+axle_z = PackedFloat32Array(0.54, -0.52)
+track = 0.0
+wheel_radius = 0.33
+wheel_width = 0.05
+boxes = Array[AABB]([AABB(-0.22, 0.3, -0.8, 0.44, 1.2, 1.6)])
+seats = PackedVector3Array(0, 1.66, 0)
+prisoner_seats = PackedInt32Array()
+open = true
+speed_rating = 1
+control_rating = 8
+durability_rating = 1
+repair_value = 100
+player_may_drive = false
+paint_a = Color(0.75, 0.05, 0.03, 1)
+paint_b = Color(0.9, 0.91, 0.92, 1)
+palette = PackedColorArray(0.75, 0.05, 0.03, 1, 0.95, 0.62, 0.03, 1, 0.05, 0.2, 0.62, 1, 0.88, 0.89, 0.9, 1, 0.03, 0.03, 0.035, 1)
+traffic_share = PackedFloat32Array()
+engine_pitch = 1.25
+tuning = SubResource("Resource_ho1nc")

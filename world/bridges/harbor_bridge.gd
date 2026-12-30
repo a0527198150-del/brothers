@@ -192,7 +192,7 @@ func is_clear() -> bool:
 		return false
 	if traffic != null and is_instance_valid(traffic):
 		for car: TrafficManager.Car in traffic.cars:
-			if _on_leaves(car.node.position, car.half_len):
+			if _on_leaves(car.node.position, car.half_length):
 				return false
 	if is_inside_tree():
 		for group: StringName in TrafficManager.OBSTACLE_GROUPS:

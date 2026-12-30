@@ -4,17 +4,20 @@ extends Node3D
 ## junction, stop at red, at stop signs and at closed gates (open bridge, level crossing), give way, keep their
 ## distance, slow down for bends, brake for the police car, people and other vehicles on the road, honk when the player
 ## blocks them, and pull over for a siren. Cars are kinematic; within 60 m of the player they get a collision body.
-## Some are criminal cars (count from CrimeSystem for the player's district): dark paint, some with wanted plates, faster,
-## closer, and sometimes they run a red light. A traffic crime the player can see emits traffic_crime_witnessed.
-## Positions and plates go to CameraSystem.
+## Which vehicles drive is the VehicleCatalog's (district and hour). Some are criminal cars (count from CrimeSystem for the
+## player's district), one of CriminalCars' kinds with its people and outer signs, some with wanted plates; sometimes they
+## run a red light. A traffic crime the player can see emits traffic_crime_witnessed. Positions and plates go to CameraSystem.
+## take_over(car) turns a street car into a physical DrivableVehicle with a driver (the chase director's traffic stops, and
+## by itself just before a real vehicle hits it).
 ##
 ## With a TrafficMix (the city: DistrictLife sets it) there are also buses on their lines, taxis that stop for
 ## passengers, lorries, garbage, delivery, tow and emergency vehicles, a few nervous drivers who change lanes, and the
 ## number of cars follows the hour, the district and the weather.
 ##
 ## For other systems:
-## - groups "traffic_obstacle", "vehicles" and "traffic_hazards" (Node3D): cars brake for these nodes (officers' cars, a
-##   chased car, a broken-down van, a roadblock);
+## - group "traffic_obstacle" (Node3D): cars brake for these nodes; "traffic_hazards" (spike strips...) likewise; real
+##   vehicles (DrivableVehicle: officers' cars, a chased car, a roadblock) are seen by their real size and passed when they
+##   stand at the side;
 ## - group "siren_vehicle" (Node3D with is_siren_on()): cars pull over for them as for the player's car.
 ##
 ## Two ways to use it:
@@ -27,6 +30,8 @@ signal car_despawned(car_id: StringName)
 signal honked(car_id: StringName)
 ## A bus of line [param line] opened its doors at a stop.
 signal bus_stopped(car_id: StringName, line: int, world_position: Vector3)
+## A street car became a physical vehicle (it is no longer in [member cars]).
+signal car_taken_over(car: Car, vehicle: DrivableVehicle)
 
 const CAR_SCENE_PATH: String = "res://vehicles/traffic_car.tscn"
 const HORN_PATH: String = "res://audio/sfx/horn.wav"
@@ -34,14 +39,14 @@ const CAR_LENGTH_M: float = 4.6
 const CAR_BOX_CLEARANCE_M: float = 0.05
 ## Legacy constant (stage-0 street API).
 const MAX_SPEED_MPS: float = 11.0
-const PLATE_LETTERS: String = "ABCDEFGHJKLMNPRSTUVWXYZ"
 const CRIME_RED_LIGHT: StringName = &"red_light"
 const CRIME_SPEEDING: StringName = &"speeding"
 ## Every manager is in this group.
 const GROUP: StringName = &"traffic_managers"
 const GROUP_OBSTACLE: StringName = &"traffic_obstacle"
 ## All groups whose nodes stand or drive on the road as real things.
-const OBSTACLE_GROUPS: Array[StringName] = [GROUP_OBSTACLE, &"vehicles", &"traffic_hazards"]
+const OBSTACLE_GROUPS: Array[StringName] = [GROUP_OBSTACLE, &"vehicles"]
+const GROUP_HAZARDS: StringName = &"traffic_hazards"
 const GROUP_SIREN: StringName = &"siren_vehicle"
 ## Length of road behind a closed gate where no car may appear.
 const SHUT_OFF_M: float = 100.0
@@ -50,10 +55,28 @@ const AIR_HORN_SHARE: float = 0.6
 const FLAG_BRAKE: int = 1
 const FLAG_HAZARD: int = 2
 const FLAG_BEACON: int = 4
-## Models a criminal keeps when an ordinary car turns out to be one.
-const CRIMINAL_MODELS: Array[StringName] = [&"sedan", &"hatchback", &"pickup", &"van", &"truck"]
-const BODY_OF_MODEL: Dictionary[StringName, int] = {&"sedan": TrafficCar.Variant.SEDAN, &"hatchback": TrafficCar.Variant.HATCHBACK,
-		&"van": TrafficCar.Variant.VAN, &"pickup": TrafficCar.Variant.PICKUP, &"taxi": TrafficCar.Variant.TAXI}
+## A real vehicle that would hit a street car within this time turns it into a real one first.
+const TAKE_OVER_S: float = 0.3
+const TAKE_OVER_RANGE_M: float = 22.0
+const TAKE_OVER_MIN_CLOSING: float = 2.0
+const LOOSE_KEEP_M: float = 170.0
+const REAL_REFRESH_S: float = 0.5
+## Half as long as a lorry: it does not squeeze to the curb for a siren, it slows down.
+const LONG_HALF_M: float = 3.4
+const HAZARD_HALF_WIDTH_M: float = 3.4
+## The vehicle types (VehicleCatalog) of every kind of the TrafficMix; which one is a matter of the district and the hour.
+const TYPES_OF_MODEL: Dictionary[StringName, Array] = {
+	&"sedan": [&"sedan", &"old_sedan", &"luxury_sedan", &"limousine", &"sports_car", &"black_suv"], &"hatchback": [&"hatchback"],
+	&"van": [&"small_van"], &"pickup": [&"pickup"], &"taxi": [&"taxi"], &"bus": [&"city_bus"], &"truck": [&"long_hood_truck", &"box_truck"],
+	&"delivery": [&"box_truck", &"refrigerated_truck"], &"garbage": [&"garbage_truck"], &"tow": [&"tow_truck"],
+	&"ambulance": [&"ambulance"], &"fire": [&"fire_engine"],
+}
+## Types the mix does not know as a kind of its own (motorcycles, tractors) and their simple shape, if any, from far.
+const EXTRA_TYPES: Array[StringName] = [&"civil_motorcycle", &"tractor"]
+const FAR_MODELS: Dictionary[StringName, StringName] = {
+	&"muscle_car": &"sedan", &"flour_truck": &"delivery", &"money_transport": &"delivery", &"box_truck": &"delivery",
+	&"refrigerated_truck": &"delivery", &"black_suv": &"van",
+}
 
 
 ## One runtime lane.
@@ -164,17 +187,28 @@ class Car:
 	var body: AnimatableBody3D = null
 	var base_color: Color = Color.WHITE
 	var past_stop: bool = false
-	## TrafficVehicleKit model ("" = a node of its own only), paint now, half length, distance between the axles.
+	## Vehicle type (VehicleCatalog) and, for a criminal car, its kind (CriminalCars).
+	var type: StringName = &"sedan"
+	var criminal_type: StringName = &""
+	## Kind of the TrafficMix = TrafficVehicleKit model from far ("" = always its own node), paint now, the real vehicle's
+	## half length, half width and height, distance between the axles.
 	var model: StringName = &""
 	var paint: Color = Color.WHITE
-	var half_len: float = 2.3
+	var half_length: float = 2.3
+	var half_width: float = 0.95
+	var height: float = 1.45
 	var wheelbase: float = 2.7
 	## Rear axle (it follows the front one, so long vehicles swing round corners).
 	var rear: Vector3 = Vector3.INF
-	var detailed: bool = true
 	var speed_factor: float = 1.0
 	var nervous: bool = false
 	var panics: bool = false
+	## Does not notice a siren until it is right behind him; how long he has heard one.
+	var sleepy: bool = false
+	var siren_notice_s: float = 0.0
+	## Keeps this far to the side to get past a real vehicle, and how long it already waits behind one.
+	var dodge: float = 0.0
+	var behind_real_s: float = 0.0
 	var did_stop: bool = false
 	var wait_s: float = 0.0
 	var stuck_s: float = 0.0
@@ -226,6 +260,11 @@ var _feed_timer: float = 0.0
 var _horn: AudioStreamPlayer3D = null
 var _horn_left_s: float = 0.0
 var _obstacles: PackedVector3Array = PackedVector3Array()
+## Real vehicles that came from the street and are not the player's: freed when he is far away.
+var loose: Array[DrivableVehicle] = []
+var _real: Array[DrivableVehicle] = []
+var _real_timer: float = 0.0
+var _hazards: PackedVector3Array = PackedVector3Array()
 var _sirens: PackedVector3Array = PackedVector3Array()
 var _seeded: bool = false
 var _renderer: TrafficRenderer = null
@@ -397,23 +436,35 @@ func get_radius() -> float:
 ## (never fewer than the criminal cars and a few honest ones).
 func get_target_count() -> int:
 	var cap: int = get_cap()
-	if mix == null or max_cars_override >= 0:
+	if max_cars_override >= 0:
 		return cap
+	if mix == null:
+		return mini(maxi(roundi(float(cap) * hour_factor(TimeWeather.hour)), get_criminal_target() + _t().night_civil_cars), cap)
 	var n: int = roundi(float(cap) * mix.density(TimeWeather.hour, district, TimeWeather.get_weather()))
 	return clampi(maxi(n, get_criminal_target() + mix.min_honest), 0, cap)
 
 
-## Spawns a traffic car on [param lane] at [param offset]: with a mix a model that suits the district and hour, else
-## a plain car or a taxi.
-func spawn_car(lane: Lane, offset: float, criminal: bool = false) -> Car:
-	var model: StringName = &""
-	if mix != null:
-		model = mix.pick_criminal(_rng, district, TimeWeather.is_night) if criminal else mix.pick(_rng, district, TimeWeather.hour)
-	elif _rng.randf() < _t().taxi_chance:
-		model = &"taxi"
-	var car: Car = spawn_model(lane, offset, model)
+## Share of the cap at [param hour]: 1 in the rush hours (07:30-09:00, 16:30-18:30), two thirds by day.
+static func hour_factor(hour: float) -> float:
+	if (hour >= 7.5 and hour <= 9.0) or (hour >= 16.5 and hour <= 18.5):
+		return 1.0
+	if hour >= 23.0 or hour < 5.0:
+		return 0.16
+	if hour >= 20.5 or hour < 6.5:
+		return 0.45
+	return 0.67
+
+
+## Spawns a traffic car on [param lane] at [param offset]: [param type] (VehicleCatalog), else with a mix a vehicle that
+## suits the district and hour, else one of the catalog's.
+func spawn_car(lane: Lane, offset: float, criminal: bool = false, type: StringName = &"") -> Car:
+	var chosen: StringName = type
+	if chosen == &"":
+		chosen = _pick_type()
+	var car: Car = _spawn_type(lane, offset, chosen)
+	car.sleepy = _rng.randf() < _t().siren_unaware_chance
 	if mix != null and not criminal:
-		car.nervous = _rng.randf() < mix.nervous_chance and TrafficVehicleKit.DETAILED.has(car.model)
+		car.nervous = _rng.randf() < mix.nervous_chance and car.half_length < LONG_HALF_M
 		car.panics = _rng.randf() < mix.panic_chance
 		if car.nervous:
 			car.speed_factor *= _t().nervous_speed_factor
@@ -423,46 +474,95 @@ func spawn_car(lane: Lane, offset: float, criminal: bool = false) -> Car:
 	return car
 
 
-## Spawns a vehicle of [param model] (TrafficVehicleKit.MODELS; "" = a plain car of any body).
+## A vehicle for the district and the hour. The mix says what kind; its types share it as the catalog has them there.
+func _pick_type() -> StringName:
+	if mix == null:
+		return VehicleCatalog.pick_traffic_type(_rng, district, TimeWeather.hour)
+	var extra: float = 0.0
+	for id: StringName in EXTRA_TYPES:
+		extra += VehicleCatalog.traffic_weight(VehicleCatalog.get_spec(id), district, TimeWeather.hour)
+	if extra > 0.0 and _rng.randf() * VehicleCatalog.traffic_total(district, TimeWeather.hour) < extra:
+		return _weighted(EXTRA_TYPES)
+	return _type_of(mix.pick(_rng, district, TimeWeather.hour))
+
+
+## The vehicle type for a kind of the mix here and now.
+func _type_of(model: StringName) -> StringName:
+	return _weighted(TYPES_OF_MODEL.get(model, [&"sedan"]))
+
+
+func _weighted(types: Array) -> StringName:
+	var total: float = 0.0
+	for id: StringName in types:
+		total += VehicleCatalog.traffic_weight(VehicleCatalog.get_spec(id), district, TimeWeather.hour)
+	var roll: float = _rng.randf() * total
+	for id: StringName in types:
+		var w: float = VehicleCatalog.traffic_weight(VehicleCatalog.get_spec(id), district, TimeWeather.hour)
+		roll -= w
+		if w > 0.0 and roll <= 0.0:
+			return id
+	return types[0]
+
+
+## The mix's kind of a vehicle type ("" = none: the vehicle is drawn by its own node at every distance).
+static func model_of(type: StringName) -> StringName:
+	if FAR_MODELS.has(type):
+		return FAR_MODELS[type]
+	for model: StringName in TYPES_OF_MODEL.keys():
+		if (TYPES_OF_MODEL[model] as Array).has(type):
+			return model
+	return &""
+
+
+## Spawns a vehicle of the kind [param model] (a key of TYPES_OF_MODEL).
 func spawn_model(lane: Lane, offset: float, model: StringName) -> Car:
-	var node: Node3D = null
-	var detailed: bool = model == &"" or BODY_OF_MODEL.has(model)
-	if detailed:
-		if _car_scene == null:
-			_car_scene = load(CAR_SCENE_PATH) as PackedScene
-		node = _car_scene.instantiate() as Node3D
-	else:
-		node = Node3D.new()
+	return _spawn_type(lane, offset, _type_of(model))
+
+
+func _spawn_type(lane: Lane, offset: float, type: StringName) -> Car:
+	if _car_scene == null:
+		_car_scene = load(CAR_SCENE_PATH) as PackedScene
+	var node: TrafficCar = _car_scene.instantiate() as TrafficCar
 	node.name = "Car%03d" % _next_id
-	var palette: Array[Color] = TrafficCar.SEDAN_COLORS
-	var paint: Color = palette[_rng.randi_range(0, palette.size() - 1)]
-	var tc: TrafficCar = node as TrafficCar
-	if tc != null and model != &"":
-		tc.variant = TrafficCar.Variant.TAXI if model == &"taxi" else TrafficCar.Variant.SEDAN
-		tc.body_type = BODY_OF_MODEL[model] if model != &"taxi" else TrafficCar.BODY_AUTO
+	node.vehicle_type = type
 	var factor: float = _rng.randf_range(0.85, 1.05)
+	var model: StringName = model_of(type)
 	if mix != null:
 		factor *= mix.speed.get(model, 1.0)
+		node.set_view_distance(_t().car_view_by_quality[clampi(_quality(), 0, 2)])
 	var car: Car = add_car_node(lane, offset, node, factor, true)
-	car.base_color = TrafficCar.TAXI_COLOR if model == &"taxi" else paint
-	car.paint = car.base_color
-	car.detailed = detailed
-	if tc != null:
-		tc.set_paint_color(car.base_color)
-		if model == &"":
-			car.model = BODY_OF_MODEL.find_key(tc.get_body_type())
-	if model != &"":
-		_set_model(car, model)
+	_fit(car, type)
 	if mix != null and mix.halts.has(model):
 		car.halt_in_s = mix.halts[model].x * _rng.randf_range(0.3, 1.2)
 	return car
 
 
-func _set_model(car: Car, model: StringName) -> void:
-	car.model = model
-	car.half_len = TrafficVehicleKit.size_of(model).z * 0.5
-	car.wheelbase = TrafficVehicleKit.wheelbase_of(model)
+## Gives [param car] the vehicle [param type] with a paint of its palette, its size, people and plate.
+func _fit(car: Car, type: StringName) -> void:
+	var node: TrafficCar = car.node as TrafficCar
+	if node == null:
+		return
+	var spec: VehicleSpec = VehicleCatalog.get_spec(type)
+	car.type = type
+	car.half_length = spec.length * 0.5
+	car.half_width = spec.width * 0.5
+	car.height = spec.height
+	car.model = model_of(type)
+	car.wheelbase = absf(spec.axle_z[0] - spec.axle_z[spec.axle_z.size() - 1]) if spec.axle_z.size() > 1 else 2.7
 	car.rear = Vector3.INF
+	car.base_color = spec.paint_a if spec.palette.is_empty() else spec.palette[_rng.randi_range(0, spec.palette.size() - 1)]
+	car.paint = car.base_color
+	node.set_vehicle_type(type, car.base_color)
+	node.model.set_plate(car.plate)
+	node.model.set_grime(_rng.randf_range(0.05, 0.5))
+	var most: int = mini(spec.seat_count(), 4 if spec.kind == VehicleSpec.KIND_CAR else 2)
+	if spec.kind == VehicleSpec.KIND_BUS:
+		most = spec.seat_count()
+	var people: int = 1
+	for i: int in most - 1:
+		if _rng.randf() < (0.55 if spec.kind == VehicleSpec.KIND_BUS else 0.3):
+			people += 1
+	node.set_people(people)
 	_place(car)
 
 
@@ -471,6 +571,7 @@ func spawn_bus(route: BusRoutes.Route, index: int, offset: float) -> Car:
 	var car: Car = spawn_model(lanes[route.lanes[index]], offset, &"bus")
 	car.route = route
 	car.route_i = index
+	(car.node as TrafficCar).model.set_fleet_number(route.line)
 	car.next_lane = _pick_next(car.lane, car)
 	var offs: PackedFloat32Array = route.stops.get(route.lanes[index], PackedFloat32Array())
 	for o: float in offs:
@@ -531,28 +632,35 @@ func notify_air_horn(at: Vector3) -> void:
 	for car: Car in cars:
 		if car.node.position.distance_to(at) < _t().siren_react_range_m * AIR_HORN_SHARE:
 			car.panics = false
+			car.sleepy = false
 			if not car.lane.is_junction and _player_siren_on():
 				car.pulling_over = true
 
 
-## Makes [param car] a criminal car (dark paint, faster, closer, maybe a wanted plate) or a normal one.
-func set_criminal(car: Car, value: bool) -> void:
+## Makes [param car] a criminal car of [param kind] (&"" = one that fits the district and the hour): its vehicle and
+## people, faster or slower, closer, maybe a wanted plate and signs a good policeman sees - or a normal one again.
+func set_criminal(car: Car, value: bool, kind: StringName = &"") -> void:
 	if car.criminal == value:
 		return
 	car.criminal = value
 	var t: LifeTuning = _t()
+	var node: TrafficCar = car.node as TrafficCar
 	if value:
-		car.speed_factor = t.criminal_speed_factor
-		car.max_speed = car.lane.speed_limit * t.criminal_speed_factor
-		car.gap_m = t.car_min_gap_m * t.criminal_gap_factor
+		car.criminal_type = kind if kind != &"" else CriminalCars.pick(_rng, district, TimeWeather.is_night)
+		var row: Dictionary = CriminalCars.get_type(car.criminal_type)
+		car.speed_factor = float(row["speed"])
+		car.max_speed = car.lane.speed_limit * car.speed_factor
+		car.gap_m = t.car_min_gap_m * (t.criminal_gap_factor if car.speed_factor > 1.0 else 1.0)
 		car.halt_in_s = INF
+		car.nervous = false
 		car.wanted = _rng.randf() < t.criminal_wanted_plate_chance
-		var paint: Color = t.criminal_paints[_rng.randi_range(0, t.criminal_paints.size() - 1)]
-		if car.node.has_method(&"set_variant"):
-			car.node.call(&"set_variant", 0)
-			if car.model == &"taxi":
-				_set_model(car, &"sedan")
-		_paint(car, paint)
+		if node != null:
+			_fit(car, CriminalCars.pick_vehicle(_rng, car.criminal_type))
+			if car.criminal_type != CriminalCars.COUNTERFEIT and _rng.randf() < 0.7:
+				_paint(car, t.criminal_paints[_rng.randi_range(0, t.criminal_paints.size() - 1)])
+			var span: Array = row["people"]
+			node.set_people(_rng.randi_range(int(span[0]), int(span[1])), VehicleModel.Who.CRIMINAL)
+			_put_signs(node.model)
 		if car.wanted and report_wanted_plates and _has_camera_system():
 			CameraSystem.add_wanted_plate(car.plate)
 	else:
@@ -561,7 +669,20 @@ func set_criminal(car: Car, value: bool) -> void:
 		car.gap_m = t.car_min_gap_m
 		car.wanted = false
 		car.run_red = false
-		_paint(car, car.base_color)
+		car.criminal_type = &""
+		if node != null:
+			_fit(car, _type_of(&"sedan") if mix != null else VehicleCatalog.pick_traffic_type(_rng, district, TimeWeather.hour))
+			node.model.set_window_tint(0.0)
+			node.model.set_plate_dirt(0.0)
+			node.model.set_broken_lamps(0)
+
+
+func _put_signs(model: VehicleModel) -> void:
+	var chances: Dictionary[StringName, float] = CriminalCars.SIGN_CHANCES
+	model.set_window_tint(0.85 if _rng.randf() < chances[&"tint"] else 0.25)
+	model.set_plate_dirt(0.8 if _rng.randf() < chances[&"dirty_plate"] else 0.0)
+	if _rng.randf() < chances[&"broken_lamp"]:
+		model.set_broken_lamps([VehicleModel.HEAD_LEFT, VehicleModel.HEAD_RIGHT, VehicleModel.TAIL_LEFT, VehicleModel.TAIL_RIGHT][_rng.randi_range(0, 3)])
 
 
 static func _paint(car: Car, color: Color) -> void:
@@ -608,7 +729,7 @@ func apply_criminal_target(target: int, force: bool = false) -> void:
 		if not force and player != null and (car.node.position.distance_to(ppos) < _t().physics_radius_m \
 				or player_can_see(car.node.position, ppos, _t().recolour_view_m)):
 			continue
-		if current < target and not car.criminal and (car.model == &"" or CRIMINAL_MODELS.has(car.model) or car.model == &"taxi"):
+		if current < target and not car.criminal and car.route == null:
 			set_criminal(car, true)
 			current += 1
 		elif current > target and car.criminal:
@@ -628,14 +749,109 @@ func get_car_count() -> int:
 	return cars.size()
 
 
-## US-style plate: digit, three letters, three digits (no I, O, Q).
+## A plate of the city, "482-ק17" (VehicleDecals draws it).
 static func make_plate(rng: RandomNumberGenerator) -> String:
-	var s: String = str(rng.randi_range(1, 9))
-	for i: int in 3:
-		s += PLATE_LETTERS[rng.randi_range(0, PLATE_LETTERS.length() - 1)]
-	for i: int in 3:
-		s += str(rng.randi_range(0, 9))
-	return s
+	return VehicleDecals.make_plate(rng)
+
+
+## Turns [param car] into a physical vehicle with its driver at the wheel: same type, paint, plate, people and
+## speed. It drives on like before until it gets another order. The caller may keep it; others are freed when the
+## player is far away (loose).
+func take_over(car: Car, profile: DriverProfile = null) -> DrivableVehicle:
+	if not is_instance_valid(car.node):
+		return null
+	var node: TrafficCar = car.node as TrafficCar
+	var vehicle: DrivableVehicle = DrivableVehicle.create(car.type, true)
+	vehicle.name = String(car.id).to_pascal_case()
+	vehicle.vehicle_id = car.id
+	vehicle.plate = car.plate
+	var holder: Node = get_parent() if get_parent() != null else self
+	holder.add_child(vehicle)
+	vehicle.global_transform = car.node.global_transform.translated(Vector3.UP * 0.03)
+	vehicle.linear_velocity = _forward(car) * car.speed
+	vehicle.rail_speed = car.speed
+	if node != null:
+		var old: VehicleModel = node.model
+		vehicle.model.set_paint(old.paint_a, old.paint_b)
+		vehicle.model.set_people_seed(int(old.people.w))
+		vehicle.model.set_window_tint(old.extra.x)
+		vehicle.model.set_plate_dirt(old.extra.y)
+		vehicle.damage.broken_lamps = old.get_broken_lamps()
+		vehicle.model.set_broken_lamps(old.get_broken_lamps())
+		vehicle.model.set_grime(old.wheels.z)
+		for i: int in vehicle.spec.seat_count():
+			if old.is_seat_shown(i):
+				vehicle.seat_person(null, old.get_seat_who(i), vehicle.spec.prisoner_seats.has(i), i)
+	vehicle.set_meta(&"criminal_type", car.criminal_type)
+	vehicle.set_meta(&"wanted", car.wanted)
+	var style: StringName = DriverProfile.CIVILIAN
+	if car.criminal_type != &"":
+		style = CriminalCars.get_type(car.criminal_type)["driver"]
+	elif vehicle.spec.kind == VehicleSpec.KIND_HEAVY or vehicle.spec.kind == VehicleSpec.KIND_BUS:
+		style = DriverProfile.HEAVY
+	var driver: RoadDriver = RoadDriver.hire(vehicle, profile if profile != null else DriverProfile.make(style))
+	driver.lateral = car.lateral
+	driver.patrol()
+	cars.erase(car)
+	car.lane.cars.erase(car)
+	loose.append(vehicle)
+	_real.append(vehicle)
+	if feed_cameras and _has_camera_system():
+		CameraSystem.remove_vehicle(car.id)
+	car.node.queue_free()
+	car_taken_over.emit(car, vehicle)
+	return vehicle
+
+
+## Puts a real vehicle that drives normally again back under this manager's care (freed when far).
+func let_go(vehicle: DrivableVehicle) -> void:
+	if not loose.has(vehicle):
+		loose.append(vehicle)
+
+
+## Keeps a real vehicle for a mission or the garage: the manager forgets it.
+func keep(vehicle: DrivableVehicle) -> void:
+	loose.erase(vehicle)
+
+
+## Frees the loose real vehicles the player left behind.
+func _sweep_loose(ppos: Vector3) -> void:
+	for vehicle: DrivableVehicle in loose.duplicate():
+		if not is_instance_valid(vehicle):
+			loose.erase(vehicle)
+			continue
+		if player == vehicle or vehicle.is_controlled():
+			continue
+		if vehicle.global_position.distance_to(ppos) > LOOSE_KEEP_M:
+			loose.erase(vehicle)
+			vehicle.queue_free()
+
+
+## A real vehicle about to hit a street car: the street car becomes real, so the crash is one.
+func _meet_real_vehicles(car: Car, pos: Vector3) -> bool:
+	for vehicle: DrivableVehicle in _real:
+		if not is_instance_valid(vehicle) or not vehicle.simulated or not vehicle.is_inside_tree():
+			continue
+		var rel: Vector3 = vehicle.global_position - pos
+		if rel.length_squared() > TAKE_OVER_RANGE_M * TAKE_OVER_RANGE_M:
+			continue
+		var fwd: Vector3 = _forward(car)
+		var right: Vector3 = fwd.cross(Vector3.UP)
+		var closing: Vector3 = vehicle.linear_velocity - fwd * car.speed
+		if closing.length() < TAKE_OVER_MIN_CLOSING:
+			continue
+		var soon: Vector3 = rel + closing * TAKE_OVER_S
+		var reach: float = vehicle.spec.length * 0.5
+		var turned: float = absf(vehicle.global_basis.z.dot(right))
+		var along: float = car.half_length + lerpf(reach, vehicle.spec.width * 0.5, turned)
+		var across: float = car.half_width + lerpf(vehicle.spec.width * 0.5, reach, turned)
+		# The path between now and then crosses the box.
+		for k: int in 4:
+			var at: Vector3 = rel.lerp(soon, float(k) / 3.0)
+			if absf(at.dot(fwd)) < along and absf(at.dot(right)) < across:
+				take_over(car)
+				return true
+	return false
 
 
 # --- simulation --------------------------------------------------------------------------------------
@@ -658,12 +874,13 @@ func step(delta: float) -> void:
 	if is_inside_tree():
 		for group: StringName in OBSTACLE_GROUPS:
 			for n: Node in get_tree().get_nodes_in_group(group):
-				if n != player and n is Node3D and not _obstacles.has((n as Node3D).global_position):
+				if n != player and n is Node3D and not n is DrivableVehicle and not _obstacles.has((n as Node3D).global_position):
 					_obstacles.append((n as Node3D).global_position)
 		for n2: Node in get_tree().get_nodes_in_group(GROUP_SIREN):
 			if n2 != player and n2 is Node3D and n2.has_method(&"is_siren_on") and n2.call(&"is_siren_on") == true:
 				_sirens.append((n2 as Node3D).global_position)
 	var ppos: Vector3 = _player_pos()
+	_look_for_real_vehicles(delta, ppos)
 	for car: Car in cars.duplicate():
 		# Far away in the city a car thinks every third step.
 		var d: float = delta
@@ -693,6 +910,25 @@ func step(delta: float) -> void:
 		_feed_camera_system()
 
 
+## Real vehicles, hazards on the road and sirens that are not the player's.
+func _look_for_real_vehicles(delta: float, ppos: Vector3) -> void:
+	_real_timer -= delta
+	if _real_timer <= 0.0 and is_inside_tree():
+		_real_timer = REAL_REFRESH_S
+		_real.clear()
+		for node: Node in get_tree().get_nodes_in_group(DrivableVehicle.GROUP):
+			if node is DrivableVehicle:
+				_real.append(node as DrivableVehicle)
+		_hazards.clear()
+		for node: Node in get_tree().get_nodes_in_group(GROUP_HAZARDS):
+			if node is Node3D:
+				_hazards.append((node as Node3D).global_position)
+		_sweep_loose(ppos)
+	for vehicle: DrivableVehicle in _real:
+		if is_instance_valid(vehicle) and vehicle != player and vehicle.is_inside_tree() and vehicle.is_siren_on():
+			_sirens.append(vehicle.global_position)
+
+
 func _step_car(car: Car, delta: float, ppos: Vector3) -> void:
 	var t: LifeTuning = _t()
 	car.honk_cooldown = maxf(0.0, car.honk_cooldown - delta)
@@ -700,28 +936,42 @@ func _step_car(car: Car, delta: float, ppos: Vector3) -> void:
 	car.change_cooldown = maxf(0.0, car.change_cooldown - delta)
 	var pos: Vector3 = car.node.position
 	var dist_player: float = pos.distance_to(ppos) if player != null else INF
-	_hear_siren(car, pos)
+	if dist_player < t.physics_radius_m and _meet_real_vehicles(car, pos):
+		return
+	_hear_siren(car, delta, pos)
 	var limit: float = _distance_limit(car, delta)
 	var player_limit: float = INF
 	if player != null and dist_player < t.obstacle_look_ahead_m + 5.0 and not _player_siren_on():
-		player_limit = _obstacle_distance(car, ppos) - t.obstacle_gap_m - (car.half_len - CAR_LENGTH_M * 0.5)
+		player_limit = _obstacle_distance(car, ppos) - t.obstacle_gap_m - (car.half_length - CAR_LENGTH_M * 0.5)
 	for o: Vector3 in _obstacles:
-		limit = minf(limit, _obstacle_distance(car, o) - t.pedestrian_gap_m - (car.half_len - CAR_LENGTH_M * 0.5))
+		limit = minf(limit, _obstacle_distance(car, o) - t.pedestrian_gap_m - (car.half_length - CAR_LENGTH_M * 0.5))
 	limit = minf(limit, player_limit)
+	var real_limit: float = _real_limit(car, pos, _player_siren_on())
+	limit = minf(limit, real_limit)
 	limit = minf(limit, _halts(car, delta))
 	# Sideways: to the right for a siren or a stop at the curb, back to the lane centre otherwise.
 	var lateral_target: float = 0.0
-	if car.pulling_over:
-		lateral_target = 0.0 if car.panics else t.pull_over_offset_m
+	if car.pulling_over and not car.panics:
+		# In a queue he only moves over half a metre; heavy vehicles just slow down.
+		lateral_target = t.pull_over_offset_m if car.speed > 0.6 or car.lateral > 0.55 else 0.5
+		if car.half_length > LONG_HALF_M:
+			lateral_target = 0.5
+	elif car.dodge != 0.0:
+		lateral_target = car.dodge
 	elif car.halting:
 		lateral_target = t.halt_offset_m
 	elif not _sirens.is_empty() and car.speed < 0.5 and car.wait_s > 0.0:
 		lateral_target = t.red_gap_shift_m
 	if car.speed > 0.3 or absf(lateral_target) > 0.0:
-		car.lateral = move_toward(car.lateral, lateral_target, t.pull_over_rate_mps * delta)
+		car.lateral = move_toward(car.lateral, lateral_target, t.pull_over_rate_mps * (_siren_haste() if car.pulling_over else 1.0) * delta)
 	var target_speed: float = car.max_speed
+	if car.dodge != 0.0:
+		target_speed = minf(target_speed, t.pass_speed_mps)
 	if car.pulling_over:
-		target_speed = 0.0 if car.panics or absf(car.lateral - t.pull_over_offset_m) < 0.05 else minf(target_speed, 3.0)
+		if car.half_length > LONG_HALF_M and not car.panics:
+			target_speed = minf(target_speed, 2.5)
+		else:
+			target_speed = 0.0 if car.panics or absf(car.lateral - t.pull_over_offset_m) < 0.05 else minf(target_speed, 3.0)
 	target_speed = minf(target_speed, _bend_limit(car))
 	var allowed: float = sqrt(maxf(0.0, 2.0 * t.car_brake_mps2 * maxf(limit, 0.0)))
 	target_speed = minf(target_speed, allowed)
@@ -734,8 +984,13 @@ func _step_car(car: Car, delta: float, ppos: Vector3) -> void:
 		car.speed = minf(target_speed, car.speed + t.car_accel_mps2 * delta)
 	else:
 		car.speed = maxf(target_speed, car.speed - t.car_brake_mps2 * 1.5 * delta)
-	# Honk when the player car blocks the way.
-	if player_limit < t.honk_block_distance_m and car.speed < 0.5:
+	_signal_turn(car)
+	car.behind_real_s = car.behind_real_s + delta if real_limit < 2.0 and car.speed < 0.3 else 0.0
+	if car.behind_real_s > t.stuck_gone_s and auto_spawn and not player_can_see(pos, ppos, dist_player + 1.0):
+		despawn_car(car)
+		return
+	# Honk when the player car (or a car somebody left on the road) blocks the way.
+	if (player_limit < t.honk_block_distance_m or real_limit < 1.0) and car.speed < 0.5:
 		car.blocked_s += delta
 		if car.blocked_s > t.honk_after_blocked_s * (0.5 if car.model == &"taxi" else 1.0) and car.honk_cooldown <= 0.0:
 			_honk(car)
@@ -757,6 +1012,11 @@ func _step_car(car: Car, delta: float, ppos: Vector3) -> void:
 			despawn_car(car)
 			return
 	_place(car)
+	if car.node.visible and dist_player < t.physics_radius_m * 1.5 and car.node is TrafficCar:
+		var road_turn: float = 0.0
+		if car.lane.is_junction:
+			road_turn = clampf(_forward(car).signed_angle_to(_flat(car.lane.tangent(car.lane.length)), Vector3.UP), -0.55, 0.55)
+		(car.node as TrafficCar).roll(car.speed * delta, road_turn)
 	_update_body(car, dist_player)
 
 
@@ -775,7 +1035,7 @@ func _enter(car: Car, lane: Lane) -> void:
 	car.wait_s = 0.0
 	car.max_speed = lane.speed_limit * car.speed_factor
 	if car.criminal:
-		var chance: float = t.criminal_red_run_chance_night if TimeWeather.is_night else t.criminal_red_run_chance_day
+		var chance: float = float(CriminalCars.get_type(car.criminal_type)["red"]) * (1.0 if TimeWeather.is_night else 0.5)
 		car.run_red = _rng.randf() < chance
 		# Criminals only slow down at a stop sign.
 		car.did_stop = _rng.randf() < t.criminal_rolling_stop_chance
@@ -783,7 +1043,9 @@ func _enter(car: Car, lane: Lane) -> void:
 		car.max_speed = lane.speed_limit * _rng.randf_range(0.85, 1.05)
 
 
-func _hear_siren(car: Car, pos: Vector3) -> void:
+## The nearest siren (partE 6.3): heard 80 m away (the hi-lo 96 m), drivers in front of it pull over to the right within a
+## second or two and go on once it has passed; one in ten does not notice until the air horn or until it is right behind him.
+func _hear_siren(car: Car, delta: float, pos: Vector3) -> void:
 	var t: LifeTuning = _t()
 	if player == null and _sirens.is_empty():
 		return
@@ -794,9 +1056,11 @@ func _hear_siren(car: Car, pos: Vector3) -> void:
 		if d < near:
 			near = d
 			at = s
-	if near == INF or near > t.siren_release_range_m:
+	var hearing: float = t.siren_react_range_m * (t.siren_hilo_range_factor if _siren_tone() == DrivableVehicle.SirenTone.HI_LO else 1.0)
+	if near == INF or near > hearing + t.siren_release_margin_m:
 		car.pulling_over = false
 		car.siren_passed = false
+		car.siren_notice_s = 0.0
 		car.last_siren_m = INF
 		return
 	# Once it has driven past and moves away, everybody goes on.
@@ -805,8 +1069,22 @@ func _hear_siren(car: Car, pos: Vector3) -> void:
 	car.last_siren_m = near
 	if car.siren_passed:
 		car.pulling_over = false
-	elif near < t.siren_react_range_m and not car.lane.is_junction:
-		car.pulling_over = true
+	elif near < hearing and not car.lane.is_junction:
+		var behind: bool = (at - pos).dot(_forward(car)) < 12.0
+		if not behind and near > hearing * 0.6:
+			return
+		car.siren_notice_s += delta * _siren_haste()
+		if car.siren_notice_s >= t.siren_notice_s and (not car.sleepy or near < t.siren_unaware_range_m):
+			car.pulling_over = true
+
+
+## The yelp clears the road faster (partD).
+func _siren_haste() -> float:
+	return _t().siren_yelp_factor if _siren_tone() == DrivableVehicle.SirenTone.YELP else 1.0
+
+
+func _siren_tone() -> int:
+	return int(player.call(&"get_siren_tone")) if player != null and player.has_method(&"get_siren_tone") else 0
 
 
 ## Highest speed now so that the bends ahead (and the turn at the end of the lane) are taken slowly enough.
@@ -881,7 +1159,7 @@ func _distance_limit(car: Car, delta: float) -> float:
 	var lane: Lane = car.lane
 	var next: Lane = car.next_lane
 	var after_next: Lane = next.next[0] if next != null and next.next.size() == 1 else null
-	var gap: float = car.gap_m + car.half_len - CAR_LENGTH_M
+	var gap: float = car.gap_m + car.half_length - CAR_LENGTH_M
 	var ahead: Car = null
 	for other: Car in lane.cars:
 		if other == car:
@@ -891,7 +1169,7 @@ func _distance_limit(car: Car, delta: float) -> float:
 			if not lane.wrap:
 				continue
 			d += lane.length
-		d -= gap + other.half_len
+		d -= gap + other.half_length
 		if d < limit:
 			limit = d
 			ahead = other
@@ -899,25 +1177,25 @@ func _distance_limit(car: Car, delta: float) -> float:
 	if next != null:
 		for other2: Car in next.cars:
 			if other2 != car:
-				limit = minf(limit, remaining + other2.offset - gap - other2.half_len)
+				limit = minf(limit, remaining + other2.offset - gap - other2.half_length)
 	if after_next != null:
 		for other3: Car in after_next.cars:
 			if other3 == car:
 				continue
-			var d3: float = remaining + next.length + other3.offset - gap - other3.half_len
+			var d3: float = remaining + next.length + other3.offset - gap - other3.half_length
 			limit = minf(limit, d3)
 	if ahead != null and car.change_cooldown <= 0.0:
 		_consider_lane_change(car, ahead, limit)
 	if car.route != null:
 		_follow_route_lane(car, remaining)
 	for g: Array in lane.gates:
-		var wait_at: float = float(g[1]) - (car.half_len - CAR_LENGTH_M * 0.5) - car.offset
+		var wait_at: float = float(g[1]) - (car.half_length - CAR_LENGTH_M * 0.5) - car.offset
 		if wait_at > -2.0 and CityRoads.is_gate_closed(g[0]):
 			limit = minf(limit, maxf(wait_at, 0.0))
 	var lane_light: TrafficLight = lane.light
 	if lane_light == null and lane.wrap:
 		lane_light = light
-	var margin: float = lane.stop_margin + car.half_len - CAR_LENGTH_M * 0.5 if not lane.wrap else lane.stop_margin
+	var margin: float = lane.stop_margin + car.half_length - CAR_LENGTH_M * 0.5 if not lane.wrap else lane.stop_margin
 	var held: bool = false
 	if lane.stop_offset >= 0.0 and not car.past_stop:
 		var to_stop: float = lane.stop_offset - margin - car.offset
@@ -960,10 +1238,10 @@ func _stopped_at(car: Car, to_stop: float) -> bool:
 
 ## Whether the lane behind the junction has no room for [param car].
 func _exit_full(car: Car, exit: Lane) -> bool:
-	if exit.length < car.half_len * 2.0 + 8.0:
+	if exit.length < car.half_length * 2.0 + 8.0:
 		return false
 	for other: Car in exit.cars:
-		if other.speed < 1.5 and other.offset - other.half_len < car.half_len * 2.0 + 2.0:
+		if other.speed < 1.5 and other.offset - other.half_length < car.half_length * 2.0 + 2.0:
 			return true
 	return false
 
@@ -1037,7 +1315,7 @@ func change_lane(car: Car, to: Lane, force: bool = false) -> bool:
 			return false
 		for other: Car in to.cars:
 			var d: float = other.offset - off
-			var room: float = car.half_len + other.half_len + 3.0
+			var room: float = car.half_length + other.half_length + 3.0
 			if d > -room - maxf(other.speed - car.speed, 0.0) * 1.5 and d < room + 2.0:
 				return false
 	var side: float = (here - to.sample(off)).dot(to.tangent(off).cross(Vector3.UP).normalized())
@@ -1105,10 +1383,87 @@ func _obstacle_distance(car: Car, point: Vector3) -> float:
 	return along
 
 
+## Free road up to the next real vehicle (a roadblock, a stopped car, somebody driving in front) or hazard on the
+## lane. One that stands at the side is passed slowly on its left when there is room without leaving the lane much.
+func _real_limit(car: Car, pos: Vector3, siren: bool) -> float:
+	var t: LifeTuning = _t()
+	var limit: float = INF
+	car.dodge = 0.0
+	if _real.is_empty() and _hazards.is_empty():
+		return limit
+	var fwd: Vector3 = _forward(car)
+	var right: Vector3 = fwd.cross(Vector3.UP)
+	var sight: float = t.obstacle_look_ahead_m + car.half_length
+	for vehicle: DrivableVehicle in _real:
+		if not is_instance_valid(vehicle) or not vehicle.is_inside_tree():
+			continue
+		var rel: Vector3 = vehicle.global_position - pos
+		if rel.length_squared() > sight * sight * 1.4 or absf(rel.y) > t.obstacle_height_m:
+			continue
+		if vehicle == player and siren and vehicle.linear_velocity.length_squared() > 1.0:
+			continue
+		var along: float = rel.dot(fwd)
+		var turned: float = absf(vehicle.global_basis.z.dot(right))
+		var reach: float = lerpf(vehicle.spec.length, vehicle.spec.width, turned) * 0.5
+		var across: float = lerpf(vehicle.spec.width, vehicle.spec.length, turned) * 0.5
+		var gap: float = along - reach - car.half_length
+		if along <= 0.0 and gap < -(car.half_length * 2.0 + reach * 2.0) or gap > sight:
+			continue
+		# Its place across the lane, measured from the lane's middle.
+		var side: float = rel.dot(right) + car.lateral
+		var need: float = across + car.half_width + t.pass_clearance_m
+		if absf(side) >= need:
+			continue
+		var ahead_speed: float = vehicle.get_velocity().dot(fwd)
+		var pass_at: float = side - need
+		if side > 0.0 and pass_at > -t.pass_left_m and absf(ahead_speed) < 1.5:
+			car.dodge = minf(car.dodge, pass_at)
+			# Beside it already, or far enough over: go on.
+			if along < reach or car.lateral <= pass_at + 0.12:
+				continue
+		if along <= 0.0:
+			continue
+		var room: float = gap - t.real_gap_m
+		if ahead_speed > 0.0:
+			room += ahead_speed * ahead_speed / (2.0 * t.car_brake_mps2)
+		limit = minf(limit, room)
+	for point: Vector3 in _hazards:
+		var rel: Vector3 = point - pos
+		var along: float = rel.dot(fwd)
+		if along > 0.0 and along < sight and absf(rel.dot(right)) < HAZARD_HALF_WIDTH_M and absf(rel.y) < t.obstacle_height_m:
+			limit = minf(limit, along - car.half_length - t.real_gap_m)
+	return limit
+
+
+## Indicators before a turn, hazard lights while he stands at the side.
+func _signal_turn(car: Car) -> void:
+	var node: TrafficCar = car.node as TrafficCar
+	if node == null:
+		return
+	var state: int = 0
+	if car.halting or car.halt_left_s > 0.0:
+		state = 3
+	elif car.pulling_over:
+		state = 2
+	elif car.next_lane != null and car.next_lane.is_junction and car.lane.length - car.offset < 28.0:
+		var turn: float = _forward(car).signed_angle_to(_flat(car.next_lane.tangent(car.next_lane.length)), Vector3.UP)
+		if absf(turn) > 0.6:
+			state = 1 if turn > 0.0 else 2
+	elif car.lane.is_junction:
+		var turn: float = _flat(car.lane.tangent(0.0)).signed_angle_to(_flat(car.lane.tangent(car.lane.length)), Vector3.UP)
+		if absf(turn) > 0.6:
+			state = 1 if turn > 0.0 else 2
+	node.set_indicator(state)
+
+
 func _forward(car: Car) -> Vector3:
-	var f: Vector3 = car.lane.tangent(car.offset)
-	f.y = 0.0
-	return f.normalized() if f.length_squared() > 0.0001 else Vector3.FORWARD
+	return _flat(car.lane.tangent(car.offset))
+
+
+## [param v] on the ground plane, length 1.
+static func _flat(v: Vector3) -> Vector3:
+	v.y = 0.0
+	return v.normalized() if v.length_squared() > 0.0001 else Vector3.FORWARD
 
 
 func _check_crimes(car: Car, old_offset: float, ppos: Vector3) -> void:
@@ -1118,14 +1473,14 @@ func _check_crimes(car: Car, old_offset: float, ppos: Vector3) -> void:
 	var crime: StringName = &""
 	var lane_light: TrafficLight = car.lane.light
 	if lane_light != null and car.lane.stop_offset >= 0.0 and not car.past_stop:
-		var line: float = car.lane.stop_offset - car.lane.stop_margin + 0.5
+		var line: float = car.lane.stop_offset - car.lane.stop_margin - (car.half_length - CAR_LENGTH_M * 0.5) + 0.5
 		if old_offset < line and car.offset >= line:
 			car.past_stop = true
 			if lane_light.get_state(car.lane.axis) == TrafficLight.LightState.RED and not lane_light.is_flashing():
 				crime = CRIME_RED_LIGHT
-	if crime == &"" and car.speed > car.lane.speed_limit * t.speeding_factor * t.criminal_speed_factor:
+	if crime == &"" and car.speed > car.lane.speed_limit * t.speeding_factor:
 		crime = CRIME_SPEEDING
-	if crime == &"" or car.crime_cooldown > 0.0:
+	if crime == &"" or (car.crime_cooldown > 0.0 and crime == CRIME_SPEEDING):
 		return
 	if not player_can_see(car.node.position, ppos):
 		return
@@ -1192,12 +1547,15 @@ func _update_body(car: Car, dist_player: float) -> void:
 		body.name = "Body"
 		body.collision_layer = Constants.PHYSICS_LAYER_VEHICLES
 		body.collision_mask = 0
+		# With sync_to_physics the body stays behind when only its parent moves (an invisible car on the road).
+		body.sync_to_physics = false
 		body.set_meta(&"traffic_car_id", car.id)
 		var shape: CollisionShape3D = CollisionShape3D.new()
 		var box: BoxShape3D = BoxShape3D.new()
-		box.size = TrafficVehicleKit.size_of(car.model)
+		var real: bool = car.node is TrafficCar
+		box.size = Vector3(car.half_width * 2.0, car.height - 0.25, car.half_length * 2.0) if real else TrafficVehicleKit.size_of(car.model)
 		shape.shape = box
-		shape.position = Vector3(0.0, box.size.y * 0.5 + CAR_BOX_CLEARANCE_M, 0.0)
+		shape.position = Vector3(0.0, car.height * 0.5 + 0.1 if real else box.size.y * 0.5 + CAR_BOX_CLEARANCE_M, 0.0)
 		body.add_child(shape)
 		car.node.add_child(body)
 		car.body = body
@@ -1214,6 +1572,13 @@ func _maintain_population(ppos: Vector3) -> void:
 		if d > get_radius() or (car.stuck_s > t.stuck_despawn_s and not player_can_see(car.node.position, ppos, d + 1.0) \
 				and d > t.physics_radius_m):
 			despawn_car(car)
+	# The rush hour is over: cars that turn off far away do not come back.
+	if cars.size() > get_target_count() + 1:
+		for car: Car in cars.duplicate():
+			var away: float = car.node.position.distance_to(ppos)
+			if not car.criminal and car.route == null and away > t.thin_out_distance_m and not player_can_see(car.node.position, ppos, away + 1.0):
+				despawn_car(car)
+				break
 	if cars.size() >= get_target_count() or _entry_lanes.is_empty():
 		return
 	var options: Array[Lane] = []
@@ -1239,14 +1604,14 @@ func is_shut_off(lane: Lane, offset: float) -> bool:
 ## No car on [param lane] within [param clear_m] of [param offset].
 func is_clear(lane: Lane, offset: float, clear_m: float) -> bool:
 	for car: Car in lane.cars:
-		if absf(car.offset - offset) < clear_m + car.half_len - CAR_LENGTH_M * 0.5:
+		if absf(car.offset - offset) < clear_m + car.half_length - CAR_LENGTH_M * 0.5:
 			return false
 	return true
 
 
 # --- drawing (city traffic) ----------------------------------------------------------------------------
 
-## Near cars show their own detailed node, all others (and every bus and lorry) come from the MultiMeshes.
+## Near cars show their own vehicle model, all others come from the MultiMeshes (one draw call per kind).
 func draw_cars() -> void:
 	if _renderer == null:
 		_renderer = TrafficRenderer.new()
@@ -1263,10 +1628,8 @@ func draw_cars() -> void:
 		if car.model == &"":
 			continue
 		var d: float = car.node.position.distance_to(_eye)
-		var shown: bool = car.detailed and car.node.visible
-		var near: bool = car.detailed and d < near_m + (3.0 if shown else 0.0)
-		if car.detailed:
-			car.node.visible = near
+		var near: bool = d < near_m + (3.0 if car.node.visible else 0.0)
+		car.node.visible = near
 		var flags: int = FLAG_BRAKE if car.braking else 0
 		if car.halt_left_s > 0.0 or car.pulling_over:
 			flags |= FLAG_HAZARD
@@ -1275,7 +1638,7 @@ func draw_cars() -> void:
 		if not near and d < view_m:
 			_renderer.add(car.model, car.node.transform, car.paint, flags)
 		if d < view_m:
-			_renderer.add_beam(car.node.transform, car.half_len)
+			_renderer.add_beam(car.node.transform, car.half_length)
 	_renderer.finish()
 
 
@@ -1286,6 +1649,9 @@ func _feed_camera_system() -> void:
 		return
 	for car: Car in cars:
 		CameraSystem.update_vehicle(car.id, car.plate, car.node.global_position)
+	for vehicle: DrivableVehicle in loose:
+		if is_instance_valid(vehicle):
+			CameraSystem.update_vehicle(vehicle.get_vehicle_id(), vehicle.plate, vehicle.global_position)
 
 
 func _has_camera_system() -> bool:

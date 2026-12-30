@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="VehicleSpec" format=3]
+
+[ext_resource type="Script" path="res://data/vehicles/vehicle_spec.gd" id="1_jt7em"]
+[ext_resource type="Script" path="res://vehicles/vehicle_tuning.gd" id="2_iosob"]
+
+[sub_resource type="Resource" id="Resource_e1t5p"]
+script = ExtResource("2_iosob")
+mass_kg = 2800.0
+center_of_mass = Vector3(0, 0.42, -0.05)
+torque_curve_rpm = PackedFloat32Array(800, 2000, 3500, 4800, 6000)
+torque_curve_nm = PackedFloat32Array(316.6431, 385.65506, 405.9527, 389.7146, 324.76215)
+gear_ratios = PackedFloat32Array(3.1, 2, 1.45, 1.1)
+final_drive = 4.633299834135983
+max_speed_kmh = 150.0
+drag_coefficient = 1.060488
+rolling_resistance = 22.400000000000002
+downforce_coefficient = 2.08
+brake_force_n = 22680.0
+handbrake_force_n = 14560.0
+hold_brake_force_n = 5040.0
+max_steer_high_speed_rad = 0.0945
+steer_speed_rad_s = 2.15
+wheel_radius_m = 0.37
+max_suspension_force_n = 26320.0
+front_grip = 2.42
+rear_grip = 2.28
+
+[resource]
+script = ExtResource("1_jt7em")
+id = &"ambulance"
+name_key = "CAR_NAME_AMBULANCE"
+group = &"service"
+body = &"large_van"
+length = 5.7
+width = 2.06
+height = 2.6
+axle_z = PackedFloat32Array(1.86, -1.72)
+track = 0.86
+wheel_radius = 0.37
+wheel_width = 0.24
+boxes = Array[AABB]([AABB(-1.03, 0.36, -2.85, 2.06, 0.76, 5.7), AABB(-0.824, 1.12, -2.75, 1.648, 1.3, 4.5)])
+seats = PackedVector3Array(0.44, 1.72, 1.12, -0.44, 1.72, 1.12, 0.5, 1.7, -0.6)
+prisoner_seats = PackedInt32Array()
+speed_rating = 6
+durability_rating = 6
+has_siren = true
+paint_a = Color(0.9, 0.91, 0.92, 1)
+paint_b = Color(0.9, 0.91, 0.92, 1)
+metallic = 0.05
+palette = PackedColorArray()
+traffic_share = PackedFloat32Array()
+engine_pitch = 0.85
+tuning = SubResource("Resource_e1t5p")

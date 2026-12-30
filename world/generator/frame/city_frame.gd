@@ -357,7 +357,8 @@ static func rail_crossings(net: CityRoadNet) -> Array[Dictionary]:
 					continue
 				var id: StringName = l.road.gate if l.road.gate != &"" else StringName("crossing_%s" % l.road.id)
 				var d: Vector3 = line[i + 1] - line[i]
-				out.append({"id": id, "position": Vector3(rail.x, road.y, rail.z), "yaw": atan2(d.x, d.z),
+				var r: Vector3 = l.pts[k + 1] - l.pts[k]
+				out.append({"id": id, "position": Vector3(rail.x, road.y, rail.z), "yaw": atan2(d.x, d.z), "road_x": absf(r.x) > absf(r.z),
 						"road_id": l.road.id, "link": l.index, "half": l.road.half + l.road.sidewalk + 0.5})
 	return out
 

@@ -1,0 +1,240 @@
+keys,he
+CAR_DECAL_FORCE,משטרת טרומדוור
+CAR_DECAL_POLICE,משטרה
+CAR_DECAL_CITY,טרומדוור
+CAR_DECAL_K9,יחידת כלבנים
+CAR_DECAL_PURSUIT,יחידת מרדפים
+CAR_DECAL_PRISONERS,הסעת עצורים
+CAR_DECAL_COMMAND,רכב פיקוד נייד
+CAR_DECAL_HQ,המטה הראשי
+CAR_DECAL_SPECIAL,יחידה מיוחדת
+CAR_DECAL_TAXI,מונית
+CAR_DECAL_AMBULANCE,אמבולנס
+CAR_DECAL_FIRE,כבאות והצלה
+CAR_DECAL_BUS,אוטובוס עירוני
+CAR_DECAL_FLOUR,קמח טרי למאפייה
+CAR_DECAL_FISH,דגים קפואים
+CAR_DECAL_MONEY,הובלת כספים
+CAR_DECAL_TOW,שירותי גרירה
+CAR_DECAL_GARBAGE,העיר נקייה
+CAR_DECAL_PARCEL,משלוחים מהירים
+CAR_DECAL_CARTONS,קרטוני המזרח
+CAR_DECAL_GUARD,מגן הגבעה
+CAR_DECAL_MOVERS,הובלות ואחסנה
+CAR_NAME_OLD_CRUISER,ניידת ישנה
+CAR_NAME_NEW_CRUISER,ניידת חדשה
+CAR_NAME_PRISONER_VAN,טנדר עצורים
+CAR_NAME_MOTORCYCLE,אופנוע משטרה
+CAR_NAME_K9_VEHICLE,ניידת כלבנים
+CAR_NAME_JEEP,ג'יפ שטח
+CAR_NAME_PURSUIT_CRUISER,ניידת מרדפים
+CAR_NAME_UNMARKED_CAR,רכב בלשים סמוי
+CAR_NAME_ARMORED_CRUISER,ניידת משוריינת
+CAR_NAME_COMMAND_VEHICLE,רכב פיקוד נייד
+CAR_NAME_HQ_CAR,רכב השרד של המטה
+CAR_NAME_SEDAN,מכונית משפחתית
+CAR_NAME_OLD_SEDAN,מכונית ישנה
+CAR_NAME_HATCHBACK,מכונית קטנה
+CAR_NAME_PICKUP,טנדר
+CAR_NAME_SMALL_VAN,מסחרית קטנה
+CAR_NAME_LUXURY_SEDAN,מכונית יוקרה
+CAR_NAME_LIMOUSINE,לימוזינה
+CAR_NAME_SPORTS_CAR,מכונית ספורט
+CAR_NAME_TAXI,מונית
+CAR_NAME_CITY_BUS,אוטובוס עירוני
+CAR_NAME_LONG_HOOD_TRUCK,משאית עם חרטום ארוך
+CAR_NAME_BOX_TRUCK,משאית ארגז
+CAR_NAME_TOW_TRUCK,גרר
+CAR_NAME_REFRIGERATED_TRUCK,משאית קירור
+CAR_NAME_FLOUR_TRUCK,משאית קמח
+CAR_NAME_GARBAGE_TRUCK,משאית אשפה
+CAR_NAME_MONEY_TRANSPORT,רכב הובלת כספים
+CAR_NAME_RACE_CAR,מכונית מרוץ
+CAR_NAME_MEIR_RACE_CAR,מכונית המרוץ הישנה של מאיר
+CAR_NAME_MUSCLE_CAR,מכונית כוח שחורה
+CAR_NAME_BARON_LIMOUSINE,הלימוזינה המשוריינת של הברון
+CAR_NAME_BLACK_SUV,ג'יפ שחור
+CAR_NAME_TRACTOR,טרקטור
+CAR_NAME_AMBULANCE,אמבולנס
+CAR_NAME_FIRE_ENGINE,כבאית
+CAR_NAME_FORKLIFT,מלגזה
+CAR_NAME_CIVIL_MOTORCYCLE,אופנוע
+CAR_NAME_DIRT_BIKE,אופנוע שטח
+CAR_NAME_BICYCLE,אופניים
+CAR_NICKNAME_OLD,הזקנה
+GARAGE_ENGINE_1,מנוע רמה 1
+GARAGE_ENGINE_1_FX,תאוצה טובה ב-8%
+GARAGE_ENGINE_2,מנוע רמה 2
+GARAGE_ENGINE_2_FX,תאוצה טובה ב-15% ומהירות גבוהה ב-8%
+GARAGE_ENGINE_3,מנוע רמה 3
+GARAGE_ENGINE_3_FX,תאוצה טובה ב-25% ומהירות גבוהה ב-15%
+GARAGE_BRAKES_1,בלמים רמה 1
+GARAGE_BRAKES_1_FX,מרחק בלימה קצר ב-10%
+GARAGE_BRAKES_2,בלמים רמה 2
+GARAGE_BRAKES_2_FX,מרחק בלימה קצר ב-20%
+GARAGE_BRAKES_3,בלמים רמה 3
+GARAGE_BRAKES_3_FX,מרחק בלימה קצר ב-30% והבלמים לא מתחממים
+GARAGE_TIRES_STREET,צמיגי כביש
+GARAGE_TIRES_STREET_FX,אחיזה טובה ב-5%
+GARAGE_TIRES_PURSUIT,צמיגי מרדף
+GARAGE_TIRES_PURSUIT_FX,אחיזה טובה ב-12% וטובה יותר בגשם
+GARAGE_TIRES_RUNFLAT,צמיגים חסיני תקר
+GARAGE_TIRES_RUNFLAT_FX,ממשיכים לנסוע קילומטר אחד גם אחרי תקר
+GARAGE_ARMOR_1,מיגון רמה 1
+GARAGE_ARMOR_1_FX,20% פחות נזק והרכב כבד ב-5%
+GARAGE_ARMOR_2,מיגון רמה 2
+GARAGE_ARMOR_2_FX,40% פחות נזק ושמשות חסינות כדורים
+GARAGE_PUSH_BAR,פגוש דחיפה
+GARAGE_PUSH_BAR_FX,עוצרים רכב בדחיפה בלי נזק לניידת
+GARAGE_SIDE_SPOTLIGHT,זרקור צד
+GARAGE_SIDE_SPOTLIGHT_FX,אור חזק לצד הדרך בלילה
+GARAGE_CAR_COMPUTER,מחשב ניידת
+GARAGE_CAR_COMPUTER_FX,בדיקת לוחית מראה גם איפה הרכב נראה לאחרונה
+GARAGE_SIREN_WAIL,סירנה יבבה
+GARAGE_SIREN_WAIL_FX,הצליל הרגיל
+GARAGE_SIREN_YELP,סירנה יאפ
+GARAGE_SIREN_YELP_FX,נהגים מפנים את הדרך מהר יותר
+GARAGE_SIREN_HILO,סירנה היי-לו
+GARAGE_SIREN_HILO_FX,נשמעת רחוק יותר ב-20%
+GARAGE_SIREN_RUMBLER,סירנה רועם
+GARAGE_SIREN_RUMBLER_FX,בס נמוך שמרגישים בגוף
+GARAGE_PAINT_CLASSIC,שחור-לבן
+GARAGE_PAINT_CLASSIC_FX,הצבע הרגיל של הניידות
+GARAGE_PAINT_CITY,כחול-לבן עירוני
+GARAGE_PAINT_CITY_FX,צבע בלבד
+GARAGE_PAINT_COVERT,אפור סמוי
+GARAGE_PAINT_COVERT_FX,פושעים מזהים את הרכב רק מקרוב
+GARAGE_PAINT_SEVEN,משמר השבעה
+GARAGE_PAINT_SEVEN_FX,כחול כהה עם פס זהב - צבע הניצחון
+DRIVE_KMH,קמ״ש
+DRIVE_LIGHTS_OFF,אורות כבויים
+CHASE_START,יחידות! רכב בורח ב{street}: {car}. מתחיל מרדף!
+CHASE_TURN,"חשוד פונה מ{from} ל{to}, {dir}"
+CHASE_DIR_NORTH,צפונה
+CHASE_DIR_SOUTH,דרומה
+CHASE_DIR_EAST,מזרחה
+CHASE_DIR_WEST,מערבה
+CHASE_STREET_UNKNOWN,האזור שלך
+CHASE_SAW_BLOCK,הוא ראה את המחסום ומחפש דרך אחרת
+CHASE_LOST_SIGHT,איבדנו קשר עין ליד {street}. תחפשו ברחובות סביב
+CHASE_SEEN_AGAIN,יש קשר עין! הוא ב{street}
+CHASE_UNIT_JOINS,עוד ניידת בדרך אליך
+CHASE_SPIKES_READY,הדוקרנים מוכנים ב{street}
+CHASE_BLOCK_READY,המחסום עומד ב{street}
+CHASE_NO_SPIKES,אין לנו דוקרנים. צריך לקנות בחנות הציוד
+CHASE_SPIKES_HIT,הוא עלה על הדוקרנים! הצמיגים שלו נגמרו
+CHASE_HIT_BLOCK,הוא נתקע במחסום!
+CHASE_PIT,יפה! הוא הסתובב!
+CHASE_SCORE_PIT,סיבוב הרכב הבורח
+CHASE_TIRE,יש לו תקר בצמיג
+CHASE_STOPPED,הרכב נעצר ב{street}. לצאת אליהם בזהירות
+CHASE_ESCAPED,הוא נעלם. נרשום את הלוחית ונחכה לו
+CHASE_HUD_TITLE,מרדף
+CHASE_HUD_METERS,מ׳
+CHASE_HUD_SEEN,רואים אותו
+CHASE_HUD_UNSEEN,אין קשר עין
+CHASE_HUD_SEARCH,מחפשים אותו
+CHASE_HUD_SEARCH_NOTE,חפש ברחובות סביב המקום האחרון
+TAIL_HUD_TITLE,מעקב שקט
+TAIL_HUD_NEAR,קרוב מדי
+TAIL_HUD_FAR,הוא מתרחק
+RACE_HUD_PLACE,מקום {place} מתוך {count}
+RACE_HUD_LAP,סיבוב {lap} מתוך {laps}
+RACE_HUD_GATES,שער {done} מתוך {all}
+PLATE_CHECKING,בודק
+PLATE_CLEAN,הכול תקין
+PLATE_STOLEN,רכב גנוב
+PLATE_WANTED,בעל הרכב מבוקש
+PLATE_FAKE,לוחית מזויפת
+PLATE_FAMILY,קשור למשפחת פשע
+PLATE_FAMILY_SNAKE,קשור לכנופיית הנחש
+PLATE_FAMILY_BARON,קשור לאנשי הברון
+PLATE_FAMILY_CAPTAIN,קשור לאנשי הקפטן
+PLATE_FAMILY_FOX,קשור לאנשי השועל
+PLATE_FAMILY_SHADOW,קשור לאנשי הצל
+PLATE_OWNER,על שם {owner}
+PLATE_LAST_SEEN,נראה לאחרונה ב{street}
+PLATE_RADIO_CLEAN,"בדקתי. הכול תקין, הרכב של {owner}"
+PLATE_RADIO_STOLEN,זה רכב גנוב! לעצור אותו
+PLATE_RADIO_WANTED,"בעל הרכב, {owner}, מבוקש. לעצור אותו"
+PLATE_RADIO_FAKE,הלוחית לא שייכת לרכב הזה. משהו לא בסדר
+PLATE_RADIO_FAMILY,הרכב {family}. היזהר
+PLATE_RADIO_GONE,איבדתי את הרכב הזה. תסמן אותו שוב
+PLATE_FIRST_1,יעקב
+PLATE_FIRST_2,דוד
+PLATE_FIRST_3,משה
+PLATE_FIRST_4,אברהם
+PLATE_FIRST_5,שלמה
+PLATE_FIRST_6,אהרן
+PLATE_FIRST_7,נחמן
+PLATE_FIRST_8,ישראל
+PLATE_FIRST_9,ברוך
+PLATE_FIRST_10,אפרים
+PLATE_FIRST_11,מרדכי
+PLATE_FIRST_12,צבי
+PLATE_LAST_1,גרין
+PLATE_LAST_2,הארט
+PLATE_LAST_3,ברוקס
+PLATE_LAST_4,קליין
+PLATE_LAST_5,פרקר
+PLATE_LAST_6,וולטרס
+PLATE_LAST_7,סטון
+PLATE_LAST_8,בייקר
+PLATE_LAST_9,רוס
+PLATE_LAST_10,פלדמן
+PLATE_LAST_11,הופר
+PLATE_LAST_12,מילר
+STOP_DRIVER_NAME,הנהג
+STOP_PROMPT_TALK,לדבר עם הנהג
+STOP_RADIO,"מוקד, עצרתי רכב לבדיקה"
+STOP_TITLE,מה עושים איתו?
+STOP_HOW,בחר מספר או לחץ על כפתור. אפשר לחזור לרכב ולבדוק את הלוחית קודם
+STOP_LICENCE,רישיון נהיגה
+STOP_LICENCE_NAME,שם
+STOP_LICENCE_CAR,רכב
+STOP_CHOICE_RELEASE,1. לשחרר אותו לדרכו
+STOP_CHOICE_TICKET,2. לתת דו״ח
+STOP_CHOICE_SEARCH,3. לבדוק בתא המטען
+STOP_CHOICE_ARREST,4. לעצור אותו
+STOP_LOOKS_NERVOUS,הוא מסתכל הצידה והידיים שלו רועדות
+STOP_VIOLATION_LAMP,פנס אחד לא עובד
+STOP_VIOLATION_LICENSE,תוקף הרישיון נגמר
+STOP_VIOLATION_BELT,נסע בלי חגורה
+STOP_VIOLATION_PHONE,דיבר בטלפון בנסיעה
+STOP_VIOLATION_SPEED,נסע מהר מדי
+STOP_FIND_TOOLS,מצאת כלי פריצה וחוטים שלופים מההגה
+STOP_FIND_WEAPON,מצאת נשק לא חוקי מתחת לשמיכה
+STOP_FIND_GOODS,מצאת ארגזים של סחורה מוברחת
+STOP_FIND_MONEY,מצאת חבילות של שטרות מזויפים
+STOP_FIND_LOOT,מצאת את השלל מהשוד
+STOP_FIND_NOTHING,תא המטען ריק
+STOP_FOUND,"יש כאן משהו שלא אמור להיות. עכשיו יש סיבה לעצור אותו"
+STOP_FOUND_NOTHING,"לא מצאת שום דבר חשוד"
+STOP_DRIVER_HELLO_1,"שלום השוטר, קרה משהו?"
+STOP_DRIVER_HELLO_2,"שלום השוטר. הנה הרישיון שלי"
+STOP_DRIVER_HELLO_3,"סליחה, לא שמתי לב. עשיתי משהו?"
+STOP_DRIVER_HELLO_4,"אני רק בדרך הביתה מהעבודה"
+STOP_DRIVER_NERVOUS_1,"אה... שלום. הרכב? של חבר שלי"
+STOP_DRIVER_NERVOUS_2,"אין לי זמן לזה, אני ממהר"
+STOP_DRIVER_NERVOUS_3,"מה? לא, אין שום דבר בתא המטען"
+STOP_SAY_THANKS,"תודה רבה, השוטר. נסיעה טובה"
+STOP_SAY_RELIEF,"באמת? טוב... להתראות"
+STOP_SAY_TICKET_FAIR,"אתה צודק. אני אתקן את זה עוד היום"
+STOP_SAY_TICKET_UNFAIR,"דו״ח? אבל לא עשיתי כלום!"
+STOP_SAY_ARREST,צא מהרכב בידיים למעלה!
+STOP_SAY_NO_REASON,"לעצור אותי? על מה? אין לך שום סיבה!"
+CAR_HIT_SAY_1,"הרכב שלי! תסתכל לאן אתה נוסע!"
+CAR_HIT_SAY_2,"ככה נוהגת המשטרה?"
+CAR_HIT_SAY_3,"אני מצלם את זה!"
+CAR_HIT_SAY_4,"מי ישלם לי על הפגוש?"
+GARAGE_READY_BOUGHT,"הרכב החדש בחצר: {car}, מספר {number}"
+GARAGE_READY_REPAIRED,"סיימתי לעבוד על הרכב: {car}, מספר {number}. הוא מחכה בחצר"
+DRIVE_PROMPT_ENTER,להיכנס לרכב
+DRIVE_PROMPT_EXIT,לצאת מהרכב
+SPIKES_TAKE,לקחת מחסום דוקרנים
+SPIKES_LAY,לפרוס דוקרנים כאן
+SPIKES_PICK_UP,לאסוף את הדוקרנים
+TOW_DONE,הגרר סיים. הרכב אצלנו בחצר.
+TOW_NO_NO_MONEY,אין מספיק כסף בקופה בשביל גרר.
+TOW_NO_IN_USE,"אתה יושב ברכב הזה, המפקד. קודם תצא ממנו."
+TOW_NO_UNKNOWN,לא מצאתי שם רכב לגרור. תסמן אותו שוב.

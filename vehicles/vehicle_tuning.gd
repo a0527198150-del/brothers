@@ -83,6 +83,20 @@ extends Resource
 ## Yaw damping per kg while sliding hard (light stability help; 0 = off).
 @export var stability_yaw_nm_per_kg: float = 0.35
 
+@export_group("Layout")
+## Which axle drives: 0 = rear, 1 = front, 2 = all.
+@export_enum("Rear", "Front", "All") var driven: int = 0
+## Without ABS the wheels lock under hard braking and the car slides straight on (old cars).
+@export var has_abs: bool = true
+## Two-wheelers: how far they lean into a corner (degrees; 0 = does not lean).
+@export var lean_max_deg: float = 0.0
+## Two-wheelers stand on four narrow physics wheels this far from the middle (m; 0 = the real track).
+@export var physics_track_m: float = 0.0
+## Brakes fade when they are used for long (heavy trucks): share of the force that can be lost.
+@export var brake_fade: float = 0.0
+## Grip left on dirt, gravel and grass is multiplied by this (off-roaders > 1).
+@export var offroad_factor: float = 1.0
+
 @export_group("Feel")
 @export var camera_fov_still_deg: float = 70.0
 @export var camera_fov_fast_deg: float = 85.0

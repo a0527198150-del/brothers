@@ -91,14 +91,15 @@ func _build_fixed() -> void:
 		add_crossing(row[0], s, bool(row[2]), float(row[3]))
 
 
-## Replaces the crossings by the city generator's own list: {id, position, yaw of the track, half (optional)}.
+## Replaces the crossings by the city generator's own list: {id, position, yaw of the track, road_x (the road runs
+## along x), half (optional)}.
 func set_crossings(rows: Array[Dictionary]) -> void:
 	for c: LevelCrossing in crossings:
 		c.queue_free()
 	crossings.clear()
 	for row: Dictionary in rows:
 		var at: Vector3 = row["position"]
-		add_crossing(StringName(str(row["id"])), track.closest(at), absf(cos(float(row.get("yaw", 0.0)))) > 0.7, float(row.get("half", 7.0)))
+		add_crossing(StringName(str(row["id"])), track.closest(at), bool(row.get("road_x", absf(cos(float(row.get("yaw", 0.0)))) > 0.7)), float(row.get("half", 7.0)))
 
 
 ## Adds a crossing at [param s]; the road runs along x ([param road_x]) or z.

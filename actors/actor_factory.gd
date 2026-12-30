@@ -63,7 +63,7 @@ static func link_world(world: Node) -> void:
 	if world_root is Node:
 		root = world_root as Node
 	for node: Node in root.find_children("*", "VehicleBody3D", true, false):
-		if node is PoliceCar:
+		if node is DrivableVehicle and (node as DrivableVehicle).spec.is_police():
 			register_police_car(node as Node3D)
 
 

@@ -29,6 +29,7 @@ const ARRIVE_M: float = 12.0
 var _world: GameWorld = null
 var _log: bool = false
 var _failed: Array[String] = []
+var _network: RoadNetwork = null
 
 
 ## Plays the legs named in [param args]; returns how many failed.
@@ -67,6 +68,7 @@ func run(args: PackedStringArray) -> int:
 	for k: int in 10:
 		await get_tree().physics_frame
 	_world.enter_car()
+	_network = RoadNetwork.get_active()
 	var start: Dictionary = CityRoads.nearest_lane(Vector3(1650.0, 0.0, 1789.0), Vector3.RIGHT)
 	if legs[0] != "tunnel":
 		start = _start_of(legs[0])
@@ -74,6 +76,10 @@ func run(args: PackedStringArray) -> int:
 	for k2: int in 30:
 		await get_tree().physics_frame
 	print("== City drive: %s ==" % ", ".join(legs))
+	(_world.car as DrivableVehicle).crashed.connect(func(speed_change: float, other: Node, _at: Vector3) -> void:
+		if speed_change > 4.0:
+			print("CRASH %.0f km/h with %s (%s) at %s" % [speed_change * 3.6, other.name if other != null else &"?", other.get_parent().name if other != null else &"?",
+					_world.car.global_position.round()]))
 	var t0: int = Time.get_ticks_msec()
 	for leg: String in legs:
 		await _drive_leg(leg)
@@ -158,7 +164,7 @@ func _drive_leg(leg: String) -> void:
 		if here.y - pos.y > FALL_M:
 			_fail(leg, "fell at %s (road at %.1f)" % [pos, here.y])
 			break
-		still = 0.0 if pos.distance_to(last) > 1.5 else still + dt
+		still = 0.0 if pos.distance_to(last) > 1.5 or not (_network == null or _network.shut_gates.is_empty()) else still + dt
 		if still == 0.0:
 			last = pos
 		if still > (STUCK_S if not _world.with_life else STUCK_S * 5.0):
@@ -219,6 +225,12 @@ func _steer(car: Node3D, way: PackedVector3Array, i: int, here: Vector3, mps: fl
 		limit = minf(limit, maxf(sqrt(2.0 * BRAKE_MPS2 * to_end), 2.5))
 	var gas: float = clampf((limit - mps) * 0.6, 0.0, 1.0)
 	var brake: float = clampf((mps - limit - 0.6) * 0.45, 0.0, 1.0)
+	# Level crossings and the harbour bridge: like every driver he waits at the barrier.
+	var gate: float = _network.gate_distance(here, way, i + 1, 60.0) if _network != null else INF
+	if gate < INF:
+		limit = minf(limit, sqrt(2.0 * BRAKE_MPS2 * maxf(gate - 0.5, 0.0)))
+		gas = clampf((limit - mps) * 0.6, 0.0, 1.0)
+		brake = clampf((mps - limit) * 0.45, 0.0, 1.0)
 	if _world.with_life and _blocked(car, mps):
 		gas = 0.0
 		brake = 0.8
@@ -232,13 +244,25 @@ func _blocked(car: Node3D, mps: float) -> bool:
 	for c: TrafficManager.Car in _world.life.traffic.cars:
 		var rel: Vector3 = c.node.global_position - car.global_position
 		var along: float = rel.dot(f)
-		if along > 1.0 and along < reach + c.half_len and absf(rel.dot(f.cross(Vector3.UP))) < 1.9 and absf(rel.y) < 3.0:
+		if along > 1.0 and along < reach + c.half_length and absf(rel.dot(f.cross(Vector3.UP))) < 1.9 and absf(rel.y) < 3.0:
+			return true
+	# Street cars that became real ones (TrafficManager.take_over) and everything else with wheels.
+	for n: Node in get_tree().get_nodes_in_group(DrivableVehicle.GROUP):
+		var v: DrivableVehicle = n as DrivableVehicle
+		if v == null or v == car:
+			continue
+		var rel2: Vector3 = v.global_position - car.global_position
+		var along2: float = rel2.dot(f)
+		if along2 > 1.0 and along2 < reach + v.spec.length * 0.5 and absf(rel2.dot(f.cross(Vector3.UP))) < 1.9 and absf(rel2.y) < 3.0:
 			return true
 	return false
 
 
 func _fail(leg: String, why: String) -> void:
+	var damage: VehicleDamage = (_world.car as DrivableVehicle).damage
+	why += " (damage stage %d, %.0f points)" % [damage.stage, damage.points_lost]
 	_failed.append("%s: %s" % [leg, why])
 	print("FAIL  %s: %s" % [leg, why])
+	damage.repair()
 	# The next leg starts where this one should have ended.
 	_put_car(CityRoads.nearest_lane((LEGS[leg] as Array)[(LEGS[leg] as Array).size() - 1]))

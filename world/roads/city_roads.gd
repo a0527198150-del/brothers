@@ -612,6 +612,11 @@ static func is_gate_closed(id: StringName) -> bool:
 	return _gates.has(id) and bool((_gates[id] as Dictionary)["closed"])
 
 
+## {center, half, closed, lanes, stops} of a gate ({} = unknown).
+static func get_gate(id: StringName) -> Dictionary:
+	return _gates.get(id, {})
+
+
 static func get_gate_ids() -> Array[StringName]:
 	warm_up()
 	var out: Array[StringName] = []

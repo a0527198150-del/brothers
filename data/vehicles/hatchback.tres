@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="VehicleSpec" format=3]
+
+[ext_resource type="Script" path="res://data/vehicles/vehicle_spec.gd" id="1_mdenb"]
+[ext_resource type="Script" path="res://vehicles/vehicle_tuning.gd" id="2_abppr"]
+
+[sub_resource type="Resource" id="Resource_o5cq3"]
+script = ExtResource("2_abppr")
+mass_kg = 1120.0
+center_of_mass = Vector3(0, 0.42, -0.05)
+torque_curve_rpm = PackedFloat32Array(800, 2000, 3500, 4800, 6000)
+torque_curve_nm = PackedFloat32Array(56.602684, 68.93917, 72.56754, 69.66484, 58.054035)
+gear_ratios = PackedFloat32Array(3.1, 2, 1.45, 1.1)
+final_drive = 5.391602659842921
+max_speed_kmh = 108.0
+drag_coefficient = 0.52569
+rolling_resistance = 8.96
+downforce_coefficient = 0.832
+brake_force_n = 9475.2
+handbrake_force_n = 5824.0
+hold_brake_force_n = 2016.0
+max_steer_high_speed_rad = 0.1075
+steer_speed_rad_s = 2.45
+wheel_radius_m = 0.31
+max_suspension_force_n = 10528.0
+front_grip = 2.62
+rear_grip = 2.48
+driven = 1
+
+[resource]
+script = ExtResource("1_mdenb")
+id = &"hatchback"
+name_key = "CAR_NAME_HATCHBACK"
+body = &"hatchback"
+length = 4.0
+width = 1.77
+height = 1.5
+axle_z = PackedFloat32Array(1.22, -1.24)
+track = 0.75
+wheel_radius = 0.31
+wheel_width = 0.2
+boxes = Array[AABB]([AABB(-0.885, 0.36, -2, 1.77, 0.66, 4), AABB(-0.708, 1.02, -1.9, 1.416, 0.46, 2.85)])
+seats = PackedVector3Array(0.36, 1.24, 0.08, -0.36, 1.24, 0.08, -0.36, 1.23, -0.72, 0.36, 1.23, -0.72)
+prisoner_seats = PackedInt32Array()
+speed_rating = 4
+control_rating = 7
+durability_rating = 3
+paint_a = Color(0.75, 0.76, 0.78, 1)
+paint_b = Color(0.9, 0.91, 0.92, 1)
+palette = PackedColorArray(0.75, 0.76, 0.78, 1, 0.16, 0.17, 0.19, 1, 0.86, 0.86, 0.85, 1, 0.1, 0.17, 0.36, 1, 0.42, 0.05, 0.05, 1, 0.3, 0.32, 0.35, 1, 0.09, 0.22, 0.14, 1, 0.45, 0.4, 0.33, 1, 0.03, 0.03, 0.035, 1, 0.2, 0.33, 0.45, 1)
+traffic_share = PackedFloat32Array(3, 4, 2, 2, 4, 2, 2)
+engine_pitch = 1.2
+tuning = SubResource("Resource_o5cq3")
