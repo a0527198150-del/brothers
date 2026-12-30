@@ -98,3 +98,8 @@ func _has_pad_axis(action: StringName, axis: JoyAxis) -> bool:
 		if event is InputEventJoypadMotion and (event as InputEventJoypadMotion).axis == axis:
 			return true
 	return false
+
+
+func test_menus_listen_to_the_pad() -> void:
+	assert_true(_has_pad_button(&"ui_accept", JOY_BUTTON_A), "A = choose")
+	assert_true(_has_pad_button(&"ui_cancel", JOY_BUTTON_B), "B = back")

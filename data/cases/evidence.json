@@ -690,6 +690,39 @@
 			"name_key": "EV_KEYS",
 			"place_key": "",
 			"note_key": "EV_KEYS_NOTE"
+		},
+		"footprint": {
+			"kind": "fingerprint",
+			"points": 2,
+			"case": "",
+			"lab": "fingerprint",
+			"mission": "",
+			"quality": 60,
+			"name_key": "EV_FOOTPRINT",
+			"place_key": "",
+			"note_key": "EV_FOOTPRINT_NOTE"
+		},
+		"tire_track": {
+			"kind": "fingerprint",
+			"points": 2,
+			"case": "",
+			"lab": "fingerprint",
+			"mission": "",
+			"quality": 60,
+			"name_key": "EV_TIRE_TRACK",
+			"place_key": "",
+			"note_key": "EV_TIRE_TRACK_NOTE"
+		},
+		"sample": {
+			"kind": "object",
+			"points": 2,
+			"case": "",
+			"lab": "document",
+			"mission": "",
+			"quality": 60,
+			"name_key": "EV_SAMPLE",
+			"place_key": "",
+			"note_key": "EV_SAMPLE_NOTE"
 		}
 	},
 	"story": {

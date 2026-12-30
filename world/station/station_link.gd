@@ -174,6 +174,7 @@ func open_screen(id: StringName, args: Dictionary = {}) -> StationScreen:
 	made.closed.connect(_on_screen_closed.bind(id, made))
 	made.screen_requested.connect(queue_screen)
 	made.map_point_requested.connect(show_on_map)
+	made.tablet_requested.connect(open_tablet)
 	screen_opened.emit(id, made)
 	return made
 
@@ -199,6 +200,13 @@ func show_on_map(at: Vector3) -> void:
 	var tablet: Node = get_tree().get_first_node_in_group(Tablet.GROUP)
 	if tablet != null:
 		tablet.call(&"show_map_point", at)
+
+
+## Opens the tablet on a tab (the academy's folder on the office desk opens the officers).
+func open_tablet(tab_id: StringName) -> void:
+	var tablet: Node = get_tree().get_first_node_in_group(Tablet.GROUP)
+	if tablet != null:
+		tablet.call(&"open", tab_id)
 
 
 func _process(delta: float) -> void:

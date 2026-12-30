@@ -2042,6 +2042,12 @@ EV_PLATE,לוחית מזויפת
 EV_PLATE_NOTE,הצבע עוד טרי.
 EV_KEYS,צרור מפתחות
 EV_KEYS_NOTE,לא ברור מה הם פותחים. עדיין.
+EV_FOOTPRINT,עקבת נעל
+EV_FOOTPRINT_NOTE,יציקה של סוליה. המעבדה תגיד איזו נעל ואיזו מידה.
+EV_TIRE_TRACK,סימן צמיג
+EV_TIRE_TRACK_NOTE,"רוחב, דוגמה ושחיקה. כל צמיג נשחק אחרת."
+EV_SAMPLE,דגימה מהזירה
+EV_SAMPLE_NOTE,"אבק, צבע או סיב בשקית קטנה."
 BOSS_NICK_SNAKE,הנחש
 BOSS_NAME_SNAKE,טוני ריבס
 BOSS_BUSINESS_SNAKE,"כנופיות רחוב, שוד, גניבות ודמי חסות"
@@ -2881,7 +2887,7 @@ INT_HINT_WAIT,רפי: אל תצעק עליו. זה רק יסגור אותו.
 PLATE_ANSWER_CLEAN,"{plate}: תקין. {vehicle}, רשום על {owner}."
 PLATE_ANSWER_STOLEN,"{plate}: גנוב! {vehicle}, שייך ל{owner}."
 PLATE_ANSWER_WANTED,"{plate}: מבוקש! {vehicle}, רשום על {owner}."
-STATION_HINT_CLOSE,{key} לסגור
+STATION_HINT_CLOSE,לסגור  {key}
 STATION_OK,בסדר
 STATION_CANCEL,לא עכשיו
 STATION_BUY,לקנות
@@ -2998,6 +3004,7 @@ OFFICE_SUB,"החדרים, הכסף והאנשים"
 OFFICE_ROOMS,חדרים ובנייה
 OFFICE_BOOKS,כספים
 OFFICE_MOOD,מצב רוח
+OFFICE_ACADEMY,התיקייה מהאקדמיה
 OFFICE_CELLS,מקומות בתאים
 OFFICE_PARKING,רכבים בחצר
 OFFICE_AWAY,ניידות בדרך לכלא

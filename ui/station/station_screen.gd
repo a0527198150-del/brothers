@@ -11,6 +11,8 @@ signal closed
 signal screen_requested(screen_id: StringName, args: Dictionary)
 ## Show a place on the map (opens the tablet map).
 signal map_point_requested(world_position: Vector3)
+## The screen closed and the tablet should open on a tab.
+signal tablet_requested(tab_id: StringName)
 
 const LAYER: int = 42
 const GROUP: StringName = &"station_screen"
@@ -37,6 +39,8 @@ var _subtitle: Label = null
 var _station_money: Label = null
 var _personal_money: Label = null
 var _hint: Label = null
+## Mouse and pad way out; the choice falls back to it when a screen has nothing to press.
+var _leave: Button = null
 var _notice: Label = null
 var _overlay: Control = null
 var _overlay_accept: Callable = Callable()
@@ -152,8 +156,9 @@ func focus_first() -> void:
 	if not is_open:
 		return
 	var control: Control = find_focusable(_overlay if _overlay != null else body)
-	if control != null:
-		control.grab_focus()
+	if control == null:
+		control = _leave
+	control.grab_focus()
 
 
 ## First control under [param node] that can take the focus.
@@ -317,10 +322,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed(&"ui_cancel") or event.is_action_pressed(&"pause") or event.is_action_pressed(&"tablet"):
 		_handled()
-		if _overlay != null:
-			_close_overlay()
-		elif not on_back():
-			close()
+		_go_back()
 		return
 	if _overlay == null and handle_screen_input(event):
 		_handled()
@@ -331,6 +333,13 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouse or event is InputEventJoypadMotion or _is_navigation(event):
 		return
 	_handled()
+
+
+func _go_back() -> void:
+	if _overlay != null:
+		_close_overlay()
+	elif not on_back():
+		close()
 
 
 ## Esc / B inside the screen (e.g. from a detail back to the list). True = it was used.
@@ -381,9 +390,8 @@ func _update_money() -> void:
 
 func _update_hint() -> void:
 	var close_key: String = "B" if GameState.last_input_device == Constants.INPUT_DEVICE_PAD else "Esc"
-	var line: String = tr("STATION_HINT_CLOSE").format({"key": TabletText.ltr(close_key)})
-	var extra: String = get_extra_hint()
-	_hint.text = line if extra == "" else "%s   ·   %s" % [line, extra]
+	_leave.text = tr("STATION_HINT_CLOSE").format({"key": TabletText.ltr(close_key)})
+	_hint.text = get_extra_hint()
 
 
 func _set_gameplay_input(enabled: bool) -> void:
@@ -443,6 +451,8 @@ func _build_frame() -> void:
 	body = TabletKit.add_column(column, 12)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var footer: HBoxContainer = TabletKit.add_row(column, 12)
+	_leave = TabletKit.add_button(footer, "", TabletKit.TINY_SIZE)
+	_leave.pressed.connect(_go_back)
 	_hint = TabletKit.add_text(footer, "", TabletKit.TINY_SIZE, TabletKit.DIM)
 	TabletKit.add_spacer(footer)
 	_notice = TabletKit.add_text(footer, "", TabletKit.SMALL_SIZE, TabletKit.GOLD, &"ui_bold")

@@ -111,3 +111,23 @@ func test_trust_brings_tips_and_calls() -> void:
 	assert_eq(StationOps.city.known_spots.size(), 1, "one tip in the morning")
 	for level: int in 4:
 		assert_true(has_hebrew_letter(tr("TRUST_EFFECT_%d" % level)))
+
+
+func test_a_drive_round_the_quarter_and_back() -> void:
+	_set_crime(60.0)
+	await spawn_world()
+	var hood: Neighbourhood = link.get_node(^"Neighbourhood")
+	for _n: int in 20:
+		hood._sync_chunks()
+	var coord: Vector2i = hood.states.keys()[0]
+	var streamer: ChunkStreamer = world.streamer
+	streamer._unload(coord)
+	await frames(3)
+	hood._sync_chunks()
+	assert_false(hood.states.has(coord) and not is_instance_valid(hood.states[coord]), "nothing left of a chunk that went away")
+	streamer.update_now()
+	await frames(3)
+	for _n: int in 20:
+		hood._sync_chunks()
+	assert_true(hood.states.has(coord) and hood.states[coord].items.size() > 0, "the street has its look again")
+	assert_true(hood.states[coord].count_on(NeighbourhoodState.TAG) > 0, "with the same paint")

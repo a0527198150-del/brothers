@@ -114,7 +114,7 @@ PLATE_ANSWER_CLEAN = {plate}: תקין. {vehicle}, רשום על {owner}.
 PLATE_ANSWER_STOLEN = {plate}: גנוב! {vehicle}, שייך ל{owner}.
 PLATE_ANSWER_WANTED = {plate}: מבוקש! {vehicle}, רשום על {owner}.
 # common
-STATION_HINT_CLOSE = {key} לסגור
+STATION_HINT_CLOSE = לסגור  {key}
 STATION_OK = בסדר
 STATION_CANCEL = לא עכשיו
 STATION_BUY = לקנות
@@ -235,6 +235,7 @@ OFFICE_SUB = החדרים, הכסף והאנשים
 OFFICE_ROOMS = חדרים ובנייה
 OFFICE_BOOKS = כספים
 OFFICE_MOOD = מצב רוח
+OFFICE_ACADEMY = התיקייה מהאקדמיה
 OFFICE_CELLS = מקומות בתאים
 OFFICE_PARKING = רכבים בחצר
 OFFICE_AWAY = ניידות בדרך לכלא

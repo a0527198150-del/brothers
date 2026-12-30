@@ -98,7 +98,19 @@ func build_input_map() -> int:
 			InputMap.action_add_event(action, motion_event)
 		added_actions.append(action)
 		count += 1
+	_add_pad_to_menus()
 	return count
+
+
+## Godot's own menu actions know the d-pad and the stick but no confirm or back button: A = ui_accept, B = ui_cancel.
+func _add_pad_to_menus() -> void:
+	for action: StringName in InputBindings.MENU_PAD_BUTTONS:
+		if not InputMap.has_action(action) or InputMap.action_get_events(action).any(func(event: InputEvent) -> bool: return event is InputEventJoypadButton):
+			continue
+		var pad_event: InputEventJoypadButton = InputEventJoypadButton.new()
+		pad_event.device = Constants.INPUT_ALL_DEVICES
+		pad_event.button_index = InputBindings.MENU_PAD_BUTTONS[action]
+		InputMap.action_add_event(action, pad_event)
 
 
 ## Short label of the key/button that triggers [param action] on the last used device, e.g. "F" or "B".

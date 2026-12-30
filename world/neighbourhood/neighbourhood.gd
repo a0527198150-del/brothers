@@ -14,7 +14,8 @@ const TIP_TRUST: int = 2
 const RESIDENT_MARKER: String = "st_resident_"
 
 var link: StationLink = null
-var states: Dictionary[Node, NeighbourhoodState] = {}
+## Chunk coordinate -> its look. The state is a child of the chunk and goes away with it.
+var states: Dictionary[Vector2i, NeighbourhoodState] = {}
 
 var _left_s: float = 0.0
 var _dawn: bool = false
@@ -38,9 +39,9 @@ func _on_hour(hour: int) -> void:
 
 ## Everything is looked at again from the start (a loaded game).
 func rebuild() -> void:
-	for chunk: Node in states.keys():
-		if is_instance_valid(chunk):
-			states[chunk].queue_free()
+	for coord: Vector2i in states.keys():
+		if is_instance_valid(states[coord]):
+			states[coord].queue_free()
 	states.clear()
 
 
@@ -66,16 +67,16 @@ func _process(delta: float) -> void:
 
 ## A new chunk gets its look at once; one per call, so a drive stays smooth.
 func _sync_chunks() -> void:
-	for chunk: Node in states.keys():
-		if not is_instance_valid(chunk):
-			states.erase(chunk)
+	for coord: Vector2i in states.keys():
+		if not is_instance_valid(states[coord]) or states[coord].is_queued_for_deletion():
+			states.erase(coord)
 	var streamer: Node = _get_streamer()
 	if streamer == null or not streamer.get(&"loaded") is Dictionary:
 		return
 	var loaded: Dictionary = streamer.get(&"loaded")
-	for coord: Variant in loaded:
+	for coord: Vector2i in loaded:
 		var chunk: Node3D = loaded[coord] as Node3D
-		if chunk == null or states.has(chunk):
+		if chunk == null or states.has(coord):
 			continue
 		var layout: DistrictLayout = find_layout(coord)
 		if layout == null:
@@ -83,7 +84,7 @@ func _sync_chunks() -> void:
 		var state: NeighbourhoodState = NeighbourhoodState.new()
 		chunk.add_child(state)
 		state.setup(chunk, coord, layout, CrimeSystem.get_district_index(layout.district_id))
-		states[chunk] = state
+		states[coord] = state
 		return
 
 

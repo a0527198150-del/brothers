@@ -103,6 +103,8 @@ func _take(shot: String) -> void:
 		await _shoot_street(shot)
 	if shot.begins_with("gallery"):
 		_build_gallery(int(shot.trim_prefix("gallery")))
+	if shot.begins_with("perf"):
+		await _measure(shot)
 	await _frames(50)
 	get_viewport().get_texture().get_image().save_png("%s/w_%s.png" % [out, shot])
 	print("shot ", shot)
@@ -118,15 +120,18 @@ func _shoot_street(shot: String) -> void:
 	var at: Vector3 = Vector3(1486.0, 0.3, 1881.0)
 	world.player.global_position = at
 	world.streamer.update_now()
+	var hood: Neighbourhood = link.find_child("Neighbourhood", false, false) as Neighbourhood
 	await _frames(30)
-	var state: NeighbourhoodState = (link.find_child("Neighbourhood", false, false) as Neighbourhood).states.values()[0]
+	while hood.states.size() < world.streamer.loaded.size():
+		await _frames(5)
+	var state: NeighbourhoodState = hood.states.values()[0]
 	print(shot, " tags ", state.count_on(&"tag"), "/", state.count_all(&"tag"), " shutters ", state.count_on(&"shutter"), "/", state.count_all(&"shutter"), " dead lamps ", state.count_on(&"dead_lamp"), "/", state.count_all(&"dead_lamp"), " things ", state.items.size())
 	match parts[0]:
 		"street":
 			_look(at + Vector3(0.0, 2.3, -17.0), at + Vector3(-21.0, 1.6, 2.0))
 		_:
 			var prop: StringName = {"mural": &"mural", "court": &"court_net", "stall": &"food_stall"}[parts[0]]
-			for candidate: NeighbourhoodState in (link.find_child("Neighbourhood", false, false) as Neighbourhood).states.values():
+			for candidate: NeighbourhoodState in hood.states.values():
 				for item: NeighbourhoodState.Item in candidate.items:
 					if item.prop == prop and item.on:
 						var place: Transform3D = candidate.global_transform * item.at
@@ -135,6 +140,23 @@ func _shoot_street(shot: String) -> void:
 						await _frames(20)
 						_look(place * Vector3(3.0, 2.2, 9.0), place * Vector3(0.0, 1.4, 0.0))
 						return
+
+
+## "perf-85": what the look of the neighbourhood costs from the player's own camera at a crossing (draw calls, triangles).
+func _measure(shot: String) -> void:
+	GameState.apply_quality_level(Constants.QUALITY_LOW)
+	await _shoot_street("street-%s" % shot.trim_prefix("perf-"))
+	var hood: Neighbourhood = link.find_child("Neighbourhood", false, false) as Neighbourhood
+	hood.set_process(false)
+	for turn: int in 4:
+		var eye: Vector3 = Vector3(1486.0, 2.4, 1881.0)
+		_look(eye, eye + Vector3.FORWARD.rotated(Vector3.UP, float(turn) * PI * 0.5) * 20.0 + Vector3(0.0, -0.6, 0.0))
+		for shown: bool in [true, false]:
+			for state: NeighbourhoodState in hood.states.values():
+				state.visible = shown
+			await _frames(6)
+			print("perf %s turn %d look %s draw calls %d triangles %d" % [shot, turn, "on" if shown else "off", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])
+	hood.set_process(true)
 
 
 func _build_gallery(page: int) -> void:

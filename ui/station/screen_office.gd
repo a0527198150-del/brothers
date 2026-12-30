@@ -1,7 +1,7 @@
 class_name ScreenOffice
 extends StationScreen
 ## The commander's office desk: the rooms of the station (what each gives, building time, price), the books (week,
-## 28 days, forecast, receipts), and the mood with what moved it. The same data as the tablet's station tab.
+## 28 days, forecast, receipts), the mood with what moved it, and the academy's folder of candidates. The same data as the tablet's station tab.
 
 const PAGE_ROOMS: int = 0
 const PAGE_BOOKS: int = 1
@@ -33,7 +33,14 @@ func _build_body() -> void:
 		button.button_group = group
 		button.button_pressed = index == page
 		button.pressed.connect(_show_page.bind(index))
+	TabletKit.add_button(tabs, tr("OFFICE_ACADEMY")).pressed.connect(open_academy)
 	_holder = TabletKit.add_scroll_column(body, 10)
+
+
+## The folder of the academy's candidates: the officers tab of the tablet.
+func open_academy() -> void:
+	close()
+	tablet_requested.emit(TabletModel.TAB_OFFICERS)
 
 
 func _show_page(index: int) -> void:

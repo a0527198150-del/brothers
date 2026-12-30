@@ -124,3 +124,59 @@ func test_hot_spot_is_cleared_once() -> void:
 	assert_true(await use(box.item), "into the bag with E")
 	assert_eq(CaseFiles.evidence.items.size(), count + 1)
 	assert_false(link.hot_spots.spawn(spot) and StationOps.city.clean_spot(spot), "only once")
+
+
+func test_the_academys_folder_opens_the_officers_tab() -> void:
+	await spawn_world()
+	var office: ScreenOffice = link.open_screen(&"office") as ScreenOffice
+	await get_tree().process_frame
+	var button: Button = null
+	for candidate: Node in office.find_children("*", "Button", true, false):
+		if (candidate as Button).text == tr("OFFICE_ACADEMY"):
+			button = candidate as Button
+	assert_not_null(button, "the folder lies on the desk")
+	button.pressed.emit()
+	await get_tree().process_frame
+	var tablet: Tablet = get_tree().get_first_node_in_group(Tablet.GROUP) as Tablet
+	assert_true(link.screen == null, "he left the desk")
+	assert_true(tablet.is_open and tablet.current_tab == TabletModel.TAB_OFFICERS, "the officers tab is open")
+	tablet.close()
+
+
+func _pad(button: JoyButton) -> void:
+	for down: bool in [true, false]:
+		var event: InputEventJoypadButton = InputEventJoypadButton.new()
+		event.button_index = button
+		event.pressed = down
+		event.pressure = 1.0 if down else 0.0
+		Input.parse_input_event(event)
+		Input.flush_buffered_events()
+		await get_tree().process_frame
+
+
+func test_every_screen_with_the_pad() -> void:
+	await spawn_world()
+	give_money(1000)
+	StationOps.booking.add_arrest({"look_seed": 5, "charges": ["theft"]})
+	StationOps.booking.load_in_car(1)
+	StationOps.booking.deliver_car()
+	for id: StringName in StationTerminals.POINTS:
+		assert_not_null(link.open_screen(id), str(id))
+		await get_tree().process_frame
+		await get_tree().process_frame
+		var first: Control = get_viewport().gui_get_focus_owner()
+		assert_not_null(first, "%s: something is chosen when it opens" % id)
+		var seen: Dictionary[Control, bool] = {first: true}
+		for button: JoyButton in [JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_UP]:
+			await _pad(button)
+			var now: Control = get_viewport().gui_get_focus_owner()
+			assert_not_null(now, "%s: the choice is never lost" % id)
+			if now != null:
+				seen[now] = true
+		if link.screen.find_children("*", "Button", true, false).filter(func(node: Node) -> bool: return (node as Button).is_visible_in_tree() and not (node as Button).disabled).size() > 1:
+			assert_true(seen.size() > 1, "%s: the arrows move the choice" % id)
+		await _pad(JOY_BUTTON_B)
+		assert_true(link.screen == null, "%s: B closes it" % id)
+		if link.screen != null:
+			link.screen.close()
+		await get_tree().process_frame
