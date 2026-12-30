@@ -85,6 +85,8 @@ var _deferred: Array[Callable] = []
 var _uploads: Array[Dictionary] = []
 var _dress_stage: int = 0
 var _storey_info: Dictionary[int, Dictionary] = {}
+## Lower and upper ends of every flight and ladder (the runtime draws the next storey near them).
+var _stair_ends: PackedVector3Array = PackedVector3Array()
 var _door_meshes: Array[MeshInstance3D] = []
 var _bounds: AABB = AABB()
 var _has_bounds: bool = false
@@ -703,11 +705,8 @@ func stairs_u(rect: Rect2, front_yaw: float, y_top: float, rail_top: bool = true
 
 
 func _stairs_points(low: Vector3, high: Vector3) -> void:
-	for index: int in _storey_info.keys():
-		var pts: PackedVector3Array = _storey_info[index]["stairs"]
-		pts.append(low)
-		pts.append(high)
-		_storey_info[index]["stairs"] = pts
+	_stair_ends.append(low)
+	_stair_ends.append(high)
 
 
 ## Guard rail from [param a] to [param b] (floor points, absolute y), with collision.
@@ -1520,11 +1519,19 @@ func finish() -> void:
 	runtime.name = "Runtime"
 	runtime.landmark = root
 	runtime.lights = lights
+	for storey_index: int in _storey_info.keys():
+		_storey_info[storey_index]["stairs"] = _stair_ends
 	runtime.storeys = _storey_info
 	runtime.bounds = _bounds
 	for d: LandmarkDoor in doors.values():
 		runtime.doors.append(d)
 	root.add_child(runtime)
+
+
+## Lets go of what still waits for dress() (a landmark freed half way): waiting callables may hold this kit.
+func release() -> void:
+	_deferred.clear()
+	_uploads.clear()
 
 
 ## Meshes, materials, texts, signs and lamp lights; main thread, inside the tree. With a [param budget_us] it stops

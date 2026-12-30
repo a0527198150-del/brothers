@@ -117,6 +117,12 @@ func build() -> void:
 		k.finish()
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		for k: InteriorKit in _kits:
+			k.release()
+
+
 func _ready() -> void:
 	build()
 	if not dress_later:

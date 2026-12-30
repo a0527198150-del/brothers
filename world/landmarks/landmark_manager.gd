@@ -62,13 +62,22 @@ func _exit_tree() -> void:
 ## Called by GameWorld: reads the entries, registers every spot, builds what is close.
 func bind_world(world: Node) -> void:
 	_world = world
-	_load_states()
 	setup(collect_entries(world))
 	update_now()
+	if not SaveSystem.loaded.is_connected(_on_game_loaded):
+		SaveSystem.loaded.connect(_on_game_loaded)
+
+
+## Another game was loaded into this world: its switches count, what stands is built anew.
+func _on_game_loaded(_slot: int) -> void:
+	_load_states()
+	for id: StringName in _nodes.keys():
+		_free(id)
 
 
 ## Uses these landmark entries (layout format). Tests and tools call it directly.
 func setup(entries: Array[Dictionary]) -> void:
+	_load_states()
 	for e: Dictionary in entries:
 		var id: StringName = StringName(str(e.get("id", "")))
 		var script: GDScript = load(str(e["script"])) as GDScript if ResourceLoader.exists(str(e.get("script", ""))) else null
