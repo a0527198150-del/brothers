@@ -64,10 +64,13 @@ func begin() -> void:
 	_suspect.idle_behaviour = _think
 	_suspect.arrestable.silent_takedown_check = can_be_taken_from
 	_suspect.arrestable.shouted_at.connect(_on_shouted_at)
+	_suspect.let_go_silently.connect(_on_let_go)
 
 
 func end() -> void:
 	if _suspect != null and is_instance_valid(_suspect):
+		if _suspect.let_go_silently.is_connected(_on_let_go):
+			_suspect.let_go_silently.disconnect(_on_let_go)
 		_suspect.idle_behaviour = Callable()
 		_suspect.arrestable.silent_takedown_check = Callable()
 
@@ -123,6 +126,13 @@ func reveal(by: Vector3 = Vector3.INF) -> void:
 		_look_s = STARE_S
 		state = State.LOOK
 	stage.report(&"found", entry.id)
+
+
+## Held from behind and let go again: he turns to where he felt somebody. What he sees there decides the rest.
+func _on_let_go(officer: Node3D) -> void:
+	is_hidden = false
+	if officer != null:
+		hear(officer.global_position)
 
 
 func _on_shouted_at(_origin: Vector3, _kneel: bool) -> void:

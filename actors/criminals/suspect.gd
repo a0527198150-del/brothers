@@ -9,6 +9,8 @@ extends CharacterBody3D
 ## car (E at the rear door). Health 0 = "wounded and out of action": sits, white bandage icon, nothing graphic.
 ## Thinks on a distance-staggered timer (AILod); far away (abstract) he does no node work.
 
+## The officer who held him from behind let go before he was cuffed (missions decide what a guard does then).
+signal let_go_silently(officer: Node3D)
 signal decided(suspect: Suspect, choice: StringName)
 signal arrested(suspect: Suspect)
 signal searched(suspect: Suspect, items: Array)
@@ -703,7 +705,10 @@ func hold_silently(on: bool) -> void:
 	held_silently = on
 	_desired_velocity = Vector3.ZERO
 	if not on and arrestable.state == ArrestableComponent.State.FREE:
-		if awareness != null:
+		if idle_behaviour.is_valid():
+			# A mission's guard has a head of his own (GuardBehaviour): he turns round to look, no fight by itself.
+			let_go_silently.emit(_nearest_officer())
+		elif awareness != null:
 			awareness.raise_alarm(_nearest_officer())
 		else:
 			combat.begin(_nearest_officer())

@@ -66,6 +66,7 @@ const REVIVE_WORK_S: float = 2.0
 const OFFICER_DOWN_SPEED_BONUS: float = 1.2
 const SHOUT_RANGE_M: float = 12.0
 const TACKLE_REACH_M: float = 1.8
+const CUFF_WALK_MPS: float = 1.2
 const CUFF_REACH_M: float = 1.3
 const REACH_OVER_M: float = 1.1
 const REACH_AFTER_S: float = 2.5
@@ -470,7 +471,11 @@ func _act_arrest(_bb: BTBlackboard, delta: float) -> int:
 				_stop()
 				comp.apply_tackle(rng.randf() < tackle_chance())
 				return BTNode.Status.RUNNING
-	_walk_to(suspect.global_position, profile.run_speed, delta, false)
+	var speed: float = profile.run_speed
+	if comp.state != ArrestableComponent.State.FLEEING:
+		# He waits for the cuffs: the officer slows down, or far from the player (long steps of thought) he runs past him.
+		speed = minf(speed, maxf(CUFF_WALK_MPS, (distance - CUFF_REACH_M * 0.5) / maxf(delta, 0.1)))
+	_walk_to(suspect.global_position, speed, delta, false)
 	return BTNode.Status.RUNNING
 
 

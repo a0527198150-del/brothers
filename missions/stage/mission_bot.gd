@@ -10,6 +10,11 @@ extends Node
 ## { "ok": bool, "mission": StringName, "step": StringName, "reason": String, "seconds": float, "helped": int }
 signal finished(report: Dictionary)
 
+## Things lie up to so high above the floor.
+const ROUTE_AHEAD_M: float = 6.0
+const BACK_OFF_TRIES: int = 3
+const BACK_OFF_S: float = 1.3
+const FURNITURE_M: float = 1.8
 const STEP_LIMIT_S: float = 240.0
 const SHORTEN_FROM_M: float = 42.0
 const SHORTEN_TO_M: float = 25.0
@@ -391,7 +396,7 @@ func walk_to(point: Vector3, reach: float = REACH_M, run: bool = true, sneak: bo
 		if waited_s > STUCK_S:
 			helped += 1
 			if verbose:
-				print("    helped past an obstacle at %s on the way to %s" % [player.global_position.snappedf(0.1), point.snappedf(0.1)])
+				print("    helped past an obstacle at %s on the way to %s%s" % [player.global_position.snappedf(0.1), point.snappedf(0.1), _touching()])
 			put_near(point, clampf(reach * 0.6, 0.3, 2.0))
 			_find_way(point, reach)
 			waited_s = 0.0
@@ -414,10 +419,23 @@ func _closed_door_ahead(way: Vector3) -> Node3D:
 	return null
 
 
+## What the officer runs against (for the log).
+func _touching() -> String:
+	var text: String = ", next corner %s" % (_way[0] as Vector3).snappedf(0.1) if not _way.is_empty() else ""
+	for i: int in player.get_slide_collision_count():
+		var hit: KinematicCollision3D = player.get_slide_collision(i)
+		text += "; %s at %s normal %s" % [hit.get_collider().get_path() if hit.get_collider() is Node else str(hit.get_collider()),
+				hit.get_position().snappedf(0.1), hit.get_normal().snappedf(0.1)]
+	return text
+
+
 func _find_way(point: Vector3, reach: float = 1.2) -> void:
 	var grid: WalkGrid = WalkGrid.new(stage.get_world_3d().direct_space_state)
 	grid.passable = StageWays.get_open_doors(get_tree(), true)
 	_way = grid.find_path(player.global_position, point, maxf(1.2, reach * 0.8))
+	if _way.is_empty() and absf(point.y - player.global_position.y) < FURNITURE_M:
+		# It lies on a desk or a crate: nobody can stand there, he goes beside it.
+		_way = grid.find_path(player.global_position, Vector3(point.x, player.global_position.y, point.z), maxf(1.2, reach * 0.8))
 	if _way.is_empty() and verbose:
 		print("    no way found from %s to %s" % [player.global_position.snappedf(0.1), point.snappedf(0.1)])
 
@@ -447,6 +465,8 @@ func change_floor(point: Vector3) -> void:
 	if not _way.is_empty() or await _take_ladder(point):
 		return
 	helped += 1
+	if verbose:
+		print("    helped to another floor from %s to %s" % [player.global_position.snappedf(0.1), point.snappedf(0.1)])
 	put_near(point, 0.6)
 	await frames(2)
 
@@ -660,6 +680,8 @@ func arrest(id: StringName, only_tackle: bool = false) -> void:
 		var at: Vector3 = suspect.global_position
 		var distance: float = _flat(at)
 		if absf(at.y - player.global_position.y) > FLOOR_M:
+			if verbose:
+				print("    helped to the floor of %s at %s from %s" % [id, at.snappedf(0.1), player.global_position.snappedf(0.1)])
 			put_near(at, 4.0)
 			helped += 1
 			continue
@@ -975,13 +997,16 @@ func leave_car() -> void:
 	await frames(2)
 
 
-## Drives the patrol car to a point (long ways are shortened to a street point near it).
+## Drives the patrol car to a point along the street lanes (long ways are shortened to the last part of the route), backs
+## off when something stands in the way.
 func drive_to(point: Vector3, reach: float = 9.0) -> void:
 	var index: int = _step_index
 	await enter_car()
+	var route: PackedVector3Array = CityRoads.find_route(world.car.global_position, point)
 	if world.car.global_position.distance_to(point) > DRIVE_NEAR_M * 1.4:
-		_put_car(point, DRIVE_NEAR_M)
+		route = _put_car_on_route(route, point)
 	var stuck_s: float = 0.0
+	var tries: int = 0
 	while not step_over(index) and _step_s < STEP_LIMIT_S:
 		await get_tree().physics_frame
 		var car: PoliceCar = world.car
@@ -992,12 +1017,52 @@ func drive_to(point: Vector3, reach: float = 9.0) -> void:
 			if step_over(index) or car.get_speed_kmh() < 2.0:
 				return
 			continue
+		while not route.is_empty() and Vector2(route[0].x - car.global_position.x, route[0].z - car.global_position.z).length() < ROUTE_AHEAD_M:
+			route.remove_at(0)
+		if not route.is_empty():
+			way = route[0] - car.global_position
+			way.y = 0.0
 		_steer(way, 34.0)
 		stuck_s = stuck_s + get_physics_process_delta_time() if car.get_speed_kmh() < 2.0 else 0.0
-		if stuck_s > 4.0:
+		if stuck_s > 2.5:
 			stuck_s = 0.0
+			tries += 1
+			if tries <= BACK_OFF_TRIES:
+				await _back_off(way, 1.0 if tries % 2 == 1 else -1.0)
+				continue
 			helped += 1
+			if verbose:
+				print("    helped the car on from %s to %s" % [car.global_position.snappedf(0.1), point.snappedf(0.1)])
 			_put_car(point, maxf(reach * 0.5, 2.0))
+
+
+## Backwards for a moment with the wheels turned, then on past the thing in front.
+func _back_off(_way_on: Vector3, side: float) -> void:
+	for turn: Vector3 in [Vector3(0.0, 1.0, -side), Vector3(0.7, 0.0, side)]:
+		var left_s: float = BACK_OFF_S
+		while left_s > 0.0 and world.driving:
+			world.car.set_drive_input(turn.x, turn.y, turn.z, false)
+			await get_tree().physics_frame
+			left_s -= get_physics_process_delta_time()
+
+
+## Puts the car on its lane DRIVE_NEAR_M before the end of [param route]; returns what is left of it.
+func _put_car_on_route(route: PackedVector3Array, point: Vector3) -> PackedVector3Array:
+	var left_m: float = 0.0
+	for k: int in range(route.size() - 1, 0, -1):
+		left_m += route[k].distance_to(route[k - 1])
+		if left_m < DRIVE_NEAR_M:
+			continue
+		var ahead: Vector3 = route[k] - route[k - 1]
+		var at: Vector3 = route[k - 1] + ahead.normalized() * (left_m - DRIVE_NEAR_M)
+		var car: PoliceCar = world.car
+		car.global_transform = Transform3D(Basis(Vector3.UP, atan2(ahead.x, ahead.z)), at + Vector3.UP * 0.6)
+		car.linear_velocity = Vector3.ZERO
+		car.angular_velocity = Vector3.ZERO
+		world.streamer.update_now()
+		return route.slice(k)
+	_put_car(point, DRIVE_NEAR_M)
+	return PackedVector3Array()
 
 
 func _steer(way: Vector3, kmh: float) -> void:

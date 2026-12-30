@@ -176,7 +176,17 @@ func test_treats_once_a_day() -> void:
 func test_a_whole_week_in_the_books() -> void:
 	complete(&"m_0_4")
 	set_rank(5)
-	EconomySystem.paid_officers = 3
+	# Three men on the roster (the payroll is the officers' own list): the quota of rank 5 is full.
+	OfficerForce.shared().reset_state()
+	for id: int in 3:
+		var man: Officer = Officer.new()
+		man.id = OfficerForce.shared().next_id
+		OfficerForce.shared().next_id += 1
+		for skill: StringName in OfficerConfig.SKILLS:
+			man.skills[skill] = 5
+		OfficerForce.shared().officers.append(man)
+	OfficerForce.shared().sync_payroll()
+	assert_eq(EconomySystem.paid_officers, 3)
 	EconomySystem.last_wage_day = TimeWeather.day
 	var station_before: int = EconomySystem.station_funds
 	var personal_before: int = EconomySystem.personal_funds
@@ -198,6 +208,7 @@ func test_a_whole_week_in_the_books() -> void:
 	assert_false(text.contains("LEDGER_"), "all lines translated: " + text)
 	var forecast: Dictionary = StationOps.ledger.forecast_week()
 	assert_eq(int(forecast["net"]), 2500 - 2100)
+	OfficerForce.shared().reset_state()
 
 
 func test_debt_lowers_the_mood_every_day() -> void:

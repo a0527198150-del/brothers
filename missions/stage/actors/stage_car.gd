@@ -7,7 +7,7 @@ const BOX_SIZE: Vector3 = Vector3(1.75, 1.35, 4.4)
 const WOBBLE_PER_M: float = 3.2
 const GROUND_PROBE_M: float = 3.0
 ## Names the missions use -> vehicle of VehicleCatalog (any id of the catalog works too).
-const MODELS: Dictionary = {&"van": &"small_van"}
+const MODELS: Dictionary = {&"van": &"small_van", &"bus": &"city_bus"}
 
 var car_id: StringName = &""
 var model_id: StringName = &"sedan"
