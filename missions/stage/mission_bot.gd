@@ -220,7 +220,7 @@ func do_step(step: MissionStep) -> void:
 			await evacuate(step.target_id)
 		&"command":
 			var parts: PackedStringArray = String(step.target_id).split(":")
-			command(StringName(parts[0]), StringName(parts[1]) if parts.size() > 1 and not parts[1].is_empty() else &"follow_me")
+			command(StringName(parts[0]), StringName(parts[1]) if parts.size() > 1 and not parts[1].is_empty() else &"follow_me", step.marker)
 		&"purchase":
 			EconomySystem.purchase(step.target_id)
 		&"defend":
@@ -264,7 +264,8 @@ func get_actor(id: StringName) -> Node3D:
 
 ## First cast id with this prefix that is still open (not collected, not used).
 func first_open(prefix: StringName) -> StringName:
-	return _first(prefix, func(id: StringName) -> bool: return not stage.is_resolved(id))
+	return _first(prefix, func(id: StringName) -> bool:
+		return not stage.is_resolved(id) and (stage.get_entry(id) == null or stage.get_entry(id).kind != CastEntry.PROP))
 
 
 func first_at_large(prefix: StringName) -> StringName:
@@ -770,7 +771,7 @@ func choose(step: MissionStep) -> void:
 		RadioSystem.answer_request(bool(answers.get(step.id, true)))
 
 
-## Gives an order on the radio wheel. at = a place to mark first.
+## Gives an order on the radio wheel. at = a place to mark first (T).
 func command(recipient: StringName, command_id: StringName, at: StringName = &"") -> void:
 	if at != &"":
 		RadioSystem.place_mark(stage.place_position(at))

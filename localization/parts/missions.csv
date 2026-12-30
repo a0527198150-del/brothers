@@ -220,10 +220,12 @@ MISSION_0_3_OBJ_GEAR,למצוא את ציוד התחנה
 MISSION_0_3_OBJ_LOAD,להעמיס את הציוד לטנדר של באדי
 MISSION_0_3_OPT_UNSEEN,לא להיחשף אף פעם
 MISSION_0_3_OPT_LIST,למצוא את ״רשימת המשלוחים״
+MISSION_0_3_PROMPT_BREAKER,להוריד את המתג
+MISSION_0_3_PROMPT_LOAD,להעמיס את הציוד
 MISSION_0_3_HINT_ARRIVE,הגע ברגל עם רפי ומאיר לדלת האחורית – [Ctrl] התגנבות
 MISSION_0_3_HINT_ORDER_MEIR,[Q] גלגל קשר: מאיר – חכה לסימן
-MISSION_0_3_HINT_ORDER_RAFI,[Q] גלגל קשר: רפי – פתח את המנעול
-MISSION_0_3_HINT_LOCK,רפי פותח את המנעול...
+MISSION_0_3_HINT_ORDER_RAFI,[T] סמן את השער. אחר כך [Q] רפי – פתח את המנעול
+MISSION_0_3_HINT_LOCK,פתח את המנעול הישן. רפי מכוון אותך
 MISSION_0_3_HINT_GUARDS,"נטרל שומרים מאחור, בשקט: {done} מתוך {total} – [C] מחסה"
 MISSION_0_3_HINT_HIDDEN,רעם מצא שומר מוסתר – נטרל אותו
 MISSION_0_3_HINT_GEAR,מצא את ציוד התחנה: {done} מתוך {total}

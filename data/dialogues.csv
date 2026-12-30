@@ -37,10 +37,10 @@ m03_gear,2,meir,DLG_M03_GEAR_2
 m03_gear,3,meir,DLG_M03_GEAR_3
 m03_gear,4,rafi,DLG_M03_GEAR_4
 m03_load,1,buddy,DLG_M03_LOAD_1
-m03_eddie,1,meir,DLG_M03_EDDIE_1
-m03_eddie,2,rafi,DLG_M03_EDDIE_2
-m03_eddie,3,meir,DLG_M03_EDDIE_3
-m03_eddie,4,rafi,DLG_M03_EDDIE_4
+m03_eddie_1,1,meir,DLG_M03_EDDIE_1
+m03_eddie_1,2,rafi,DLG_M03_EDDIE_2
+m03_eddie_2,1,meir,DLG_M03_EDDIE_3
+m03_eddie_2,2,rafi,DLG_M03_EDDIE_4
 m03_outro,1,dispatch,DLG_M03_OUTRO_1
 m04_intro,1,buddy,DLG_M04_INTRO_1
 m04_lights,1,buddy,DLG_M04_LIGHTS_1

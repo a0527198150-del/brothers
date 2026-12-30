@@ -358,7 +358,7 @@ MISSION_0_3_OPT_LIST,למצוא את ״רשימת המשלוחים״
 MISSION_0_3_HINT_ARRIVE,הגע ברגל עם רפי ומאיר לדלת האחורית – [Ctrl] התגנבות
 MISSION_0_3_HINT_ORDER_MEIR,[Q] גלגל קשר: מאיר – חכה לסימן
 MISSION_0_3_HINT_ORDER_RAFI,[Q] גלגל קשר: רפי – פתח את המנעול
-MISSION_0_3_HINT_LOCK,רפי פותח את המנעול...
+MISSION_0_3_HINT_LOCK,פתח את המנעול הישן. רפי מכוון אותך
 MISSION_0_3_HINT_GUARDS,"נטרל שומרים מאחור, בשקט: {done} מתוך {total} – [C] מחסה"
 MISSION_0_3_HINT_HIDDEN,רעם מצא שומר מוסתר – נטרל אותו
 MISSION_0_3_HINT_GEAR,מצא את ציוד התחנה: {done} מתוך {total}
@@ -1743,3 +1743,5 @@ DLG_M02_NIGHT_1,תסתכל על זה. שבעה שומרים על מחסן אחד
 DLG_M02_NIGHT_2,אבא שלך היה יושב פה לילות שלמים. בוא. ניפגש אחרי החושך.
 STAGE_GUARD_MOVE_ON,אין פה מה לראות. תמשיך ללכת.
 DLG_M02_LOOK_WEST_1,עכשיו דרך פנימה. תסתכל מהפינה הימנית של הגג.
+MISSION_0_3_PROMPT_BREAKER,להוריד את המתג
+MISSION_0_3_PROMPT_LOAD,להעמיס את הציוד

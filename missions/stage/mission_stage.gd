@@ -20,6 +20,7 @@ const PLACE_LOCATION_PREFIX: String = "stage_"
 const LIT_NEAR_LAMP_M: float = 6.0
 const SIGHT_MASK: int = Constants.PHYSICS_LAYER_WORLD | Constants.PHYSICS_LAYER_VEHICLES
 const MARKED_FLAG: StringName = &"stage_marked"
+const PARTNER_NOISE_M: float = 16.0
 const RESTORE_LIFT_M: float = 0.25
 const PARTNER_SPREAD_M: float = 1.3
 const HOME_WALK_M: float = 45.0
@@ -130,6 +131,9 @@ func bind_world(game_world: GameWorld) -> void:
 	world.player_entered_vehicle.connect(_on_vehicle_changed.bind(true))
 	world.player_exited_vehicle.connect(_on_vehicle_changed.bind(false))
 	world.world_ready.connect(_on_world_ready)
+	people.raam.found.connect(_on_dog_found)
+	for partner: Partner in [people.rafi, people.meir]:
+		partner.noise_made.connect(func(_who: Partner, at: Vector3) -> void: noise(at, PARTNER_NOISE_M))
 
 
 ## Use points of the station that missions ask for: use(&"weapons_locker"), use(&"monitor_chair"). Without a use of
@@ -324,6 +328,12 @@ func order(id: StringName, order_id: StringName, at_place: StringName = &"", tar
 ## Raam, Meir's dog: stage.dog().track(stage.actor(&"guard_hidden")), .guard(...), .take_down(...), .stay().
 func dog() -> StageDog:
 	return people.raam
+
+
+## A spot beside Meir (where Raam starts when he comes in with him).
+func meir_side() -> Transform3D:
+	var meir: Partner = people.meir
+	return Transform3D(Basis.IDENTITY, meir.global_position + meir.get_facing() * 1.1)
 
 
 ## Puts somebody at a place at once.
@@ -1312,7 +1322,7 @@ func get_objective_point() -> Variant:
 	if not ids.has(target):
 		ids.append(target)
 	for id: StringName in ids:
-		if not String(id).begins_with(String(target)) or resolved.has(id):
+		if not String(id).begins_with(String(target)) or resolved.has(id) or (entries.has(id) and entries[id].kind == CastEntry.PROP):
 			continue
 		var node: Node3D = actor(id)
 		if node == null or not node.is_inside_tree():
@@ -1385,6 +1395,18 @@ func _on_silent_takedown(target: Node3D) -> void:
 		return
 	resolve(suspect.suspect_id, &"neutralized")
 	report(&"neutralized", suspect.suspect_id)
+
+
+## Raam sits and barks beside somebody hidden: now the officer sees him too.
+func _on_dog_found(target: Node3D) -> void:
+	var suspect: Suspect = target as Suspect
+	if suspect == null or story == null:
+		return
+	var guard: GuardBehaviour = behaviour(suspect.suspect_id) as GuardBehaviour
+	if guard != null:
+		guard.reveal(people.raam.global_position)
+	else:
+		report(&"found", suspect.suspect_id)
 
 
 func _on_suspect_state(state: int, _old_state: int, id: StringName) -> void:

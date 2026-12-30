@@ -32,6 +32,7 @@ const CHECK_SPEED: float = 1.7
 const BOUND_CHECK_S: float = 0.7
 const FOUND_M: float = 2.2
 const FULL_CONE: float = 360.0
+const STARE_S: float = 25.0
 const WARN_AGAIN_S: float = 9.0
 
 ## 0-1, drawn by StageHud over his head.
@@ -112,12 +113,16 @@ func raise_alarm() -> void:
 	_suspect.arrestable.force_state(ArrestableComponent.State.FLEEING)
 
 
-## The dog or the player found the hidden one.
-func reveal() -> void:
+## The dog or the player found the hidden one. He stands up and stares at who found him.
+func reveal(by: Vector3 = Vector3.INF) -> void:
 	if not is_hidden:
 		return
 	is_hidden = false
 	_suspect.model.crouching = false
+	if by.is_finite():
+		_check_point = by
+		_look_s = STARE_S
+		state = State.LOOK
 	stage.report(&"found", entry.id)
 
 
