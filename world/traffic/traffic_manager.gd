@@ -93,6 +93,10 @@ var cars: Array[Car] = []
 var player: Node3D = null
 ## Extra obstacles cars brake for: a Callable returning PackedVector3Array (e.g. people on the road).
 var obstacle_provider: Callable = Callable()
+## Other emergency vehicles on the road (patrol units, ambulances: nodes with is_siren_on()): traffic stops
+## behind them, and pulls over for their siren like for the player's.
+var emergency_vehicles: Array[Node3D] = []
+var _sirens: PackedVector3Array = PackedVector3Array()
 
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _car_scene: PackedScene = null
@@ -383,6 +387,7 @@ func step(delta: float) -> void:
 	_obstacles = PackedVector3Array()
 	if obstacle_provider.is_valid():
 		_obstacles = obstacle_provider.call()
+	_read_emergency_vehicles()
 	var ppos: Vector3 = _player_pos()
 	var siren: bool = _player_siren_on()
 	for car: Car in cars.duplicate():
@@ -406,6 +411,20 @@ func step(delta: float) -> void:
 		_feed_camera_system()
 
 
+func _read_emergency_vehicles() -> void:
+	_sirens.clear()
+	for i: int in range(emergency_vehicles.size() - 1, -1, -1):
+		var node: Node3D = emergency_vehicles[i]
+		if not is_instance_valid(node):
+			emergency_vehicles.remove_at(i)
+			continue
+		if node == player or not node.is_inside_tree():
+			continue
+		_obstacles.append(node.global_position)
+		if node.has_method(&"is_siren_on") and node.call(&"is_siren_on") == true:
+			_sirens.append(node.global_position)
+
+
 func _step_car(car: Car, delta: float, ppos: Vector3, siren: bool) -> void:
 	var t: LifeTuning = _t()
 	car.honk_cooldown = maxf(0.0, car.honk_cooldown - delta)
@@ -413,11 +432,13 @@ func _step_car(car: Car, delta: float, ppos: Vector3, siren: bool) -> void:
 	var pos: Vector3 = car.node.position
 	var dist_player: float = pos.distance_to(ppos) if player != null else INF
 	# Siren: pull over to the right and stop.
-	if player != null:
-		if siren and dist_player < t.siren_react_range_m and not car.lane.is_junction:
-			car.pulling_over = true
-		elif car.pulling_over and (not siren or dist_player > t.siren_release_range_m):
-			car.pulling_over = false
+	var siren_m: float = dist_player if siren else INF
+	for at: Vector3 in _sirens:
+		siren_m = minf(siren_m, pos.distance_to(at))
+	if siren_m < t.siren_react_range_m and not car.lane.is_junction:
+		car.pulling_over = true
+	elif car.pulling_over and siren_m > t.siren_release_range_m:
+		car.pulling_over = false
 	var lateral_target: float = t.pull_over_offset_m if car.pulling_over else 0.0
 	car.lateral = move_toward(car.lateral, lateral_target, t.pull_over_rate_mps * delta)
 	var limit: float = _distance_limit(car)

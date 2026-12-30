@@ -50,6 +50,8 @@ var cfg: OfficerConfig = OfficerConfig.shared()
 var officers: Array[Officer] = []
 var candidates: Array[Officer] = []
 var units: Array[PoliceUnit] = []
+## Officers lent by the district HQ for one operation (SquadController): never on the roster, the payroll or in a save.
+var loaned: Array[Officer] = []
 ## Free officers already taken (picked or sent).
 var free_taken: int = 0
 var free_waiting_since: int = -1
@@ -102,6 +104,9 @@ func reset_state() -> void:
 
 func get_officer(officer_id: int) -> Officer:
 	for officer: Officer in officers:
+		if officer.id == officer_id:
+			return officer
+	for officer: Officer in loaned:
 		if officer.id == officer_id:
 			return officer
 	return null
@@ -630,6 +635,38 @@ func create_unit(kind: StringName, crew: Array[Officer], vehicle: StringName = &
 	return unit
 
 
+## A unit lent for one operation: [param size] men with skills around [param level]. Give it back with return_loaned().
+func add_loaned_unit(kind: StringName, size: int, level: int = 6) -> PoliceUnit:
+	var unit: PoliceUnit = PoliceUnit.new()
+	unit.kind = kind
+	unit.number = _next_number(kind)
+	unit.id = StringName("unit_%d" % unit.number)
+	unit.loaned = true
+	unit.position = get_station_position()
+	for i: int in size:
+		var officer: Officer = _make_candidate(rng, TimeWeather.day, 0)
+		officer.id = -100 - loaned.size()
+		officer.status = Officer.STATUS_READY
+		officer.unit_id = unit.id
+		officer.mood = 75
+		for skill: StringName in OfficerConfig.SKILLS:
+			officer.skills[skill] = clampi(level + rng.randi_range(-1, 1), 1, cfg.skill_max)
+		loaned.append(officer)
+		unit.officer_ids.append(officer.id)
+	units.append(unit)
+	units_changed.emit()
+	return unit
+
+
+## Sends every lent unit back to the HQ.
+func return_loaned() -> void:
+	for unit: PoliceUnit in units.duplicate():
+		if unit.loaned:
+			units.erase(unit)
+	loaned.clear()
+	units_changed.emit()
+
+
 func _next_number(kind: StringName) -> int:
 	var range_row: Array = cfg.kind_row(kind)["numbers"] as Array
 	var used: Array[int] = []
@@ -1038,7 +1075,7 @@ func get_save_state() -> Dictionary:
 		"week": list_week, "seed": academy_seed,
 		"officers": officers.map(func(o: Officer) -> Dictionary: return o.get_state()),
 		"candidates": candidates.map(func(o: Officer) -> Dictionary: return o.get_state()),
-		"units": units.map(func(u: PoliceUnit) -> Dictionary: return u.get_state()),
+		"units": units.filter(func(u: PoliceUnit) -> bool: return not u.loaned).map(func(u: PoliceUnit) -> Dictionary: return u.get_state()),
 	}
 
 

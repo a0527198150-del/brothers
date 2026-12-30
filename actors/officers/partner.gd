@@ -90,6 +90,8 @@ const STATION_LOCATION: StringName = &"loc_station_door"
 
 var partner_id: StringName = PartnerProfile.RAFI
 var profile: PartnerProfile
+## False for officers of a unit (UnitOfficer): not in the partners' group, the unit commander gives him orders.
+var is_partner: bool = true
 var model: HumanModel
 var health: HealthComponent
 var radio_identity: RadioIdentity
@@ -147,9 +149,11 @@ func setup(id: StringName) -> void:
 
 
 func _ready() -> void:
-	profile = PartnerProfile.for_id(partner_id)
+	if profile == null:
+		profile = PartnerProfile.for_id(partner_id)
 	add_to_group(GROUP)
-	add_to_group(PARTNERS_GROUP)
+	if is_partner:
+		add_to_group(PARTNERS_GROUP)
 	collision_layer = Constants.PHYSICS_LAYER_CHARACTERS
 	collision_mask = Constants.PHYSICS_LAYER_WORLD | Constants.PHYSICS_LAYER_VEHICLES
 	_facing_yaw = rotation.y
@@ -158,7 +162,7 @@ func _ready() -> void:
 	lod = AILod.new(rng.randf() * Constants.AI_NEAR_TICK_S)
 	_build_body()
 	_build_brain()
-	if is_instance_valid(RadioSystem) and not RadioSystem.command_issued.is_connected(_on_command_issued):
+	if is_partner and is_instance_valid(RadioSystem) and not RadioSystem.command_issued.is_connected(_on_command_issued):
 		RadioSystem.command_issued.connect(_on_command_issued)
 		if not RadioSystem.unit_info.has(partner_id):
 			RadioSystem.register_unit(partner_id, profile.call_sign_key, profile.name_key, &"partner", profile.pitch)

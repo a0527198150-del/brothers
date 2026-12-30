@@ -32,6 +32,7 @@ signal open_world_arrest_rewarded(result: Dictionary)
 ## A street crime started that the player can see: {position, street_id, suspect}.
 signal street_crime_started(info: Dictionary)
 
+const GROUP: StringName = &"dispatch_director"
 const SETTINGS_PATH: String = "res://data/dispatch/dispatch_settings.tres"
 const HUD_SCENE_PATH: String = "res://ui/dispatch/dispatch_hud.tscn"
 ## Closed calls kept for the calls list.
@@ -125,6 +126,7 @@ func _process(delta: float) -> void:
 ## the HUD, and offers the first call if mission 0.4 already waits for it.
 func bind_world(game_world: Node) -> void:
 	world = game_world
+	add_to_group(GROUP)
 	layout = game_world.get("layout") as DistrictLayout
 	generator.layout = layout
 	var root_3d: Node3D = game_world.get("world_root") as Node3D

@@ -23,6 +23,8 @@ var route: Array[Vector3] = []
 var speed: float = 0.0
 var driven_m: float = 0.0
 var active: bool = false
+## After a spike strip: metres he still crawls before the car stops for good (0 = tyres are fine).
+var flat_tyres_m: float = 0.0
 var _blocked_s: float = 0.0
 var _heading: Vector3 = Vector3.FORWARD
 
@@ -75,6 +77,11 @@ func step(delta: float) -> void:
 		car.global_position += motion
 	car.look_at(car.global_position - _heading, Vector3.UP)
 	driven_m += moved
+	if flat_tyres_m > 0.0:
+		flat_tyres_m -= moved
+		if flat_tyres_m <= 0.0:
+			_stop(&"blocked")
+			return
 	if moved / maxf(delta, 0.0001) < blocked_speed:
 		_blocked_s += delta
 		if _blocked_s >= blocked_give_up_s:
@@ -111,6 +118,12 @@ func _avoid(wanted: Vector3) -> Vector3:
 		if space.intersect_ray(side).is_empty():
 			return direction
 	return wanted
+
+
+## The car is stopped from outside (rammed at the rear corner, boxed in): the driver gives up driving.
+func force_stop() -> void:
+	if active:
+		_stop(&"blocked")
 
 
 func _stop(reason: StringName) -> void:

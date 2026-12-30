@@ -4,3 +4,141 @@ radio_ack_dog_search,RADIO_ACK_DOG_SEARCH,,meir
 radio_ack_scan_area,RADIO_ACK_SCAN_AREA,,rafi
 radio_ack_talk_witness,RADIO_ACK_TALK_WITNESS,,rafi
 radio_no_contact,RADIO_NO_CONTACT,,dispatch
+off_ack_eta,OFF_ACK_ETA,"קיבלתי, בדרך.",officer
+off_ack_hold,OFF_ACK_HOLD,ממתין במקום.,officer
+off_ack_station,OFF_ACK_STATION,"קיבלתי, חוזר לתחנה.",officer
+off_ack_patrol,OFF_ACK_PATROL,חוזר לסיור.,officer
+off_slipped,OFF_SLIPPED,"החלקתי. אני בסדר, הניידת תקועה.",officer
+off_still_stuck,OFF_STILL_STUCK,הניידת עוד תקועה. גרר היה עוזר.,officer
+off_no_crew,OFF_NO_CREW,אין צוות עכשיו.,officer
+off_busy,OFF_BUSY,"שלילי, אני באמצע משהו.",officer
+off_cant,OFF_CANT,"שלילי, את זה אני לא יכול לעשות מכאן.",officer
+off_thanks,OFF_THANKS,,officer
+off_holding_fire,OFF_HOLDING_FIRE,"קיבלתי, לא יורים בלי פקודה.",officer
+off_in_place,OFF_IN_PLACE,במקום.,officer
+off_on_scene,OFF_ON_SCENE,במקום. יוצאים מהרכב.,officer
+off_guarding,OFF_GUARDING,שומרים על המקום. אף אחד לא נכנס ולא יוצא.,officer
+off_all_covered,OFF_ALL_COVERED,,officer
+off_back_on_patrol,OFF_BACK_ON_PATROL,חוזר לסיור שגרתי.,officer
+off_at_door,OFF_AT_DOOR,בעמדה ליד הדלת.,officer
+off_door_open,OFF_DOOR_OPEN,,officer
+off_backup_here,OFF_BACKUP_HERE,אנחנו איתך.,officer
+off_with_you,OFF_WITH_YOU,"אחריך, המפקד.",officer
+off_lost_target,OFF_LOST_TARGET,"שלילי, אין קשר עין. איבדתי אותו.",officer
+off_on_foot,OFF_ON_FOOT,,officer
+off_roadblock_set,OFF_ROADBLOCK_SET,אנחנו במחסום.,officer
+off_spikes_set,OFF_SPIKES_SET,דוקרנים פרוסים.,officer
+off_spikes_hit,OFF_SPIKES_HIT,,officer
+off_block_stopped,OFF_BLOCK_STOPPED,,officer
+off_leaves_block,OFF_LEAVES_BLOCK,,officer
+off_broke_through,OFF_BROKE_THROUGH,הוא עבר את המחסום!,officer
+off_pit_done,OFF_PIT_DONE,,officer
+off_chase_report,OFF_CHASE_REPORT,אני אחריו.,officer
+off_car_stopped,OFF_CAR_STOPPED,,officer
+off_car_clean,OFF_CAR_CLEAN,,officer
+off_car_empty,OFF_CAR_EMPTY,,officer
+off_cuffed_transport,OFF_CUFFED_TRANSPORT,,officer
+off_cuffed_no_seat,OFF_CUFFED_NO_SEAT,,officer
+off_quiet_leaving,OFF_QUIET_LEAVING,שקט כאן. חוזרים לסיור.,officer
+off_no_prisoner,OFF_NO_PRISONER,אין כאן עצור להסיע.,officer
+off_transporting,OFF_TRANSPORTING,,officer
+off_delivered,OFF_DELIVERED,העצור בתא. חוזרים לשטח.,officer
+off_delivered_central,OFF_DELIVERED_CENTRAL,התאים בתחנה מלאים. העברנו אותו לכלא המרכזי.,officer
+off_tail_stopped,OFF_TAIL_STOPPED,במעקב שקט. הוא עצר. לא שם לב אלינו.,officer
+off_tail_report,OFF_TAIL_REPORT,במעקב שקט. הוא ממשיך.,officer
+off_found_man,OFF_FOUND_MAN,,officer
+off_room_clear,OFF_ROOM_CLEAR,,officer
+off_building_clear,OFF_BUILDING_CLEAR,הבניין נקי. אין אף אחד בפנים.,officer
+off_building_clue,OFF_BUILDING_CLUE,הבניין נקי. מצאנו משהו.,officer
+off_camera_on,OFF_CAMERA_ON,המצלמה מחוברת.,officer
+off_camera_fixed,OFF_CAMERA_FIXED,המצלמה שוב משדרת.,officer
+off_camera_no_money,OFF_CAMERA_NO_MONEY,אין כסף בקופה למצלמה הזאת.,officer
+off_say_wound_light,OFF_SAY_WOUND_LIGHT,הוא קיבל מכה ביד. יושב רגע וחוזר לעבודה.,officer
+off_say_wound_ambulance,OFF_SAY_WOUND_AMBULANCE,שוטר נפגע! הוא בהכרה. צריך אמבולנס.,officer
+off_ambulance_eta,OFF_AMBULANCE_ETA,אמבולנס בדרך.,dispatch
+off_tow_eta,OFF_TOW_ETA,גרר בדרך.,dispatch
+off_tow_no_money,OFF_TOW_NO_MONEY,,dispatch
+off_towed,OFF_TOWED,,dispatch
+off_backup_sent,OFF_BACKUP_SENT,קיבלתי. שולח יחידה.,dispatch
+off_backup_sent_two,OFF_BACKUP_SENT_TWO,קיבלתי. שולח שתי יחידות.,dispatch
+off_no_units_next,OFF_NO_UNITS_NEXT,אין לי יחידות פנויות עכשיו.,dispatch
+off_surround_partners,OFF_SURROUND_PARTNERS,,rafi
+off_plate_stolen,OFF_PLATE_STOLEN,הרכב דווח כגנוב.,dispatch
+off_plate_clean,OFF_PLATE_CLEAN,הלוחית נקייה. אין עליה כלום.,dispatch
+off_plate_unreadable,OFF_PLATE_UNREADABLE,אני לא מצליח לקרוא את הלוחית. תתקרב קצת.,dispatch
+off_drone_eta,OFF_DRONE_ETA,הרחפן ממריא.,dispatch
+off_drone_moved,OFF_DRONE_MOVED,,dispatch
+off_drone_too_far,OFF_DRONE_TOO_FAR,,dispatch
+off_heli_none,OFF_HELI_NONE,,dispatch
+off_rep_done_stolen_car,OFF_REP_DONE_STOLEN_CAR,,officer
+off_rep_done_wanted_man,OFF_REP_DONE_WANTED_MAN,,officer
+off_rep_done_open_door,OFF_REP_DONE_OPEN_DOOR,,officer
+off_rep_done_crowd,OFF_REP_DONE_CROWD,,officer
+off_rep_done_accident,OFF_REP_DONE_ACCIDENT,,officer
+off_rep_done_gang_kid,OFF_REP_DONE_GANG_KID,,officer
+off_rep_done_criminal_car,OFF_REP_DONE_CRIMINAL_CAR,,officer
+off_rep_failed,OFF_REP_FAILED,,officer
+off_rep_continue,OFF_REP_CONTINUE,,officer
+off_rep_acts,OFF_REP_ACTS,,officer
+off_rep_better,OFF_REP_BETTER,הרובע שקט היום. אנשים יושבים בחוץ.,officer
+off_rep_kids_play,OFF_REP_KIDS_PLAY,הבנים במגרש ביקשו שננפנף להם. נפנפנו.,officer
+off_rep_cone,OFF_REP_CONE,מישהו השאיר קונוס באמצע הכביש. הזזנו.,officer
+off_rep_crossing,OFF_REP_CROSSING,"עוצרים רגע, עוזרים לקשיש לחצות.",officer
+off_day_off_thanks,OFF_DAY_OFF_THANKS,,officer
+off_day_off_no,OFF_DAY_OFF_NO,,officer
+off_transfer_stays,OFF_TRANSFER_STAYS,,officer
+off_transfer_goes,OFF_TRANSFER_GOES,,officer
+off_moment_thanks,OFF_MOMENT_THANKS,,officer
+off_moment_birthday,OFF_MOMENT_BIRTHDAY,לכל היחידות: יש לנו היום יום הולדת בתחנה. מזל טוב!,dispatch
+off_moment_treat,OFF_MOMENT_TREAT,,officer
+off_moment_gruff,OFF_MOMENT_GRUFF,התקשר תושב. הוא אומר שאחד השוטרים דיבר אליו לא יפה.,dispatch
+off_moment_clue,OFF_MOMENT_CLUE,,officer
+off_moment_find,OFF_MOMENT_FIND,,officer
+off_moment_intro,OFF_MOMENT_INTRO,מתייצב לתפקיד. מתרגש קצת.,officer
+off_moment_back,OFF_MOMENT_BACK,חזרתי מבית החולים. מתגעגעים לעבודה.,officer
+off_moment_rank,OFF_MOMENT_RANK,לכל היחידות: יש לנו עלייה בדרגה. כל הכבוד!,dispatch
+off_moment_left,OFF_MOMENT_LEFT,הוא עזב את התחנה. נתגעגע אליו.,dispatch
+off_moment_hospital,OFF_MOMENT_HOSPITAL,דוקטור לוי התקשר. השוטר בסדר.,dispatch
+off_brief_open,OFF_BRIEF_OPEN,,dispatch
+off_brief_night_quiet,OFF_BRIEF_NIGHT_QUIET,,dispatch
+off_brief_night_busy,OFF_BRIEF_NIGHT_BUSY,בלילה היו לנו כמה קריאות.,dispatch
+off_brief_district,OFF_BRIEF_DISTRICT,הנה המצב בשכונות.,dispatch
+off_brief_hospital,OFF_BRIEF_HOSPITAL,יש לנו שוטרים בבית החולים.,dispatch
+off_brief_spy,OFF_BRIEF_SPY,,dispatch
+off_brief_rain,OFF_BRIEF_RAIN,,dispatch
+off_brief_close,OFF_BRIEF_CLOSE,,dispatch
+off_chat_1a,OFF_CHAT_1A,,officer
+off_chat_1b,OFF_CHAT_1B,,officer
+off_chat_2a,OFF_CHAT_2A,,officer
+off_chat_2b,OFF_CHAT_2B,,officer
+off_chat_3a,OFF_CHAT_3A,,officer
+off_chat_3b,OFF_CHAT_3B,,officer
+off_chat_4a,OFF_CHAT_4A,,officer
+off_chat_4b,OFF_CHAT_4B,,officer
+off_chat_5a,OFF_CHAT_5A,,officer
+off_chat_5b,OFF_CHAT_5B,,officer
+off_chat_6a,OFF_CHAT_6A,,officer
+off_chat_6b,OFF_CHAT_6B,,officer
+off_chat_7a,OFF_CHAT_7A,,officer
+off_chat_7b,OFF_CHAT_7B,,officer
+off_chat_8a,OFF_CHAT_8A,,officer
+off_chat_8b,OFF_CHAT_8B,,officer
+off_brief_hospital_one,OFF_BRIEF_HOSPITAL_ONE,,dispatch
+off_sq_ready,OFF_SQ_READY,מוכנים. מחכים לך.,officer
+off_sq_moving,OFF_SQ_MOVING,בדרך.,officer
+off_sq_in_place,OFF_SQ_IN_PLACE,בעמדה. ממתינים לפקודה שלך.,officer
+off_sq_entering,OFF_SQ_ENTERING,נכנסים.,officer
+off_sq_room,OFF_SQ_ROOM,"חדר נקי, ממשיכים.",officer
+off_sq_clear,OFF_SQ_CLEAR,המקום נקי.,officer
+off_sq_found,OFF_SQ_FOUND,מצאנו. בואו לראות.,officer
+off_sq_contact,OFF_SQ_CONTACT,יש תנועה בפנים!,officer
+off_sq_help_wait,OFF_SQ_HELP_WAIT,,officer
+off_sq_thanks_help,OFF_SQ_THANKS_HELP,,officer
+off_sq_arrested,OFF_SQ_ARRESTED,כולם אזוקים.,officer
+off_sq_locked,OFF_SQ_LOCKED,"הדלת נעולה, ושקט בפנים. מחכים לך.",officer
+off_sq_wounded,OFF_SQ_WOUNDED,"מישהו קיבל מכה. הוא בסדר, יושב בצד.",officer
+off_sq_fell_back,OFF_SQ_FELL_BACK,נסוגנו לרכבים. צריך עוד אנשים.,officer
+off_sq_intercepted,OFF_SQ_INTERCEPTED,עצרנו אותם. אין נפגעים.,officer
+off_sq_escaped,OFF_SQ_ESCAPED,"הם חמקו לנו. מצטער, המפקד.",officer
+off_sq_line,OFF_SQ_LINE,,officer
+off_sq_all_clear,OFF_SQ_ALL_CLEAR,,officer

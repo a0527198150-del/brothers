@@ -45,6 +45,8 @@ var arrests: int = 0
 var stuck_s: float = 0.0
 ## Units that belong to a mission squad are not sent anywhere else.
 var squad: StringName = &""
+## Lent by the district HQ for one operation (not saved).
+var loaned: bool = false
 
 ## Runtime only: the route and the visible node of UnitSim.
 var route: UnitRoute = null
@@ -109,7 +111,7 @@ static func from_state(data: Dictionary) -> PoliceUnit:
 	unit.asked_rest = bool(data.get("asked", false))
 	unit.resting = bool(data.get("resting", false))
 	var task_state: Dictionary = data.get("task", {}) as Dictionary
-	if not task_state.is_empty():
+	if not task_state.is_empty() and UnitTask.KEPT_KINDS.has(StringName(str(task_state.get("kind", "")))):
 		unit.task = UnitTask.from_state(task_state)
 	unit.prisoners = int(data.get("prisoners", 0))
 	unit.damage = int(data.get("damage", 0))

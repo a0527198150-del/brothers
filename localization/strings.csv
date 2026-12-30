@@ -1790,3 +1790,200 @@ RADIO_NO_CONTACT_NOTICE,אין קליטה כאן
 RADIO_LOG_FILTER_UNITS,כל היחידות
 RADIO_WHEEL_UNIT,{unit} – {m} מ׳
 RADIO_LOG_SHOW_PLACE,להראות במפה איפה היחידה הייתה
+OFF_CAR_POLICE,משטרה
+OFF_CAR_K9,יחידת כלבנים
+OFF_CAR_AMBULANCE,אמבולנס
+OFF_CAR_FIRE,כבאות והצלה
+OFF_CAR_CITY,עיריית טרומדוור
+OFF_CAR_EXPERT,מומחה חבלה
+OFF_TIME_SOON,פחות מדקה
+OFF_TIME_ONE,דקה
+OFF_TIME_TWO,שתי דקות
+OFF_TIME_MANY,{n} דקות
+OFF_DIR_NORTH,צפונה
+OFF_DIR_SOUTH,דרומה
+OFF_DIR_EAST,מזרחה
+OFF_DIR_WEST,מערבה
+OFF_DIR_HERE,במקום
+OFF_ACK_ETA,"כאן {unit}. קיבלתי, בדרך. {time}."
+OFF_ACK_HOLD,"{player}, כאן {unit}. ממתין במקום."
+OFF_ACK_STATION,"כאן {unit}. קיבלתי, חוזר לתחנה."
+OFF_ACK_PATROL,כאן {unit}. חוזר לסיור.
+OFF_SLIPPED,"{player}, החלקתי. אני בסדר, הניידת תקועה."
+OFF_STILL_STUCK,כאן {unit}. הניידת עוד תקועה. גרר היה עוזר.
+OFF_NO_CREW,{unit} לא זמין. אין לו צוות עכשיו.
+OFF_BUSY,"כאן {unit}. שלילי, אני {what}. מתפנה בעוד {time}. עבור."
+OFF_CANT,"כאן {unit}. שלילי, את זה אני לא יכול לעשות מכאן."
+OFF_REQ_SURE,"{player}, כאן {unit}. לוודא: ""{what}"". אתה בטוח?"
+OFF_THANKS,"תודה, המפקד! ממשיכים."
+OFF_HOLDING_FIRE,"כאן {unit}. קיבלתי, לא יורים בלי פקודה."
+OFF_TASK_CALL,באמצע קריאה
+OFF_TASK_TRANSPORT,עם עצור בדרך לתחנה
+OFF_TASK_SQUAD,בצוות של המבצע
+OFF_IN_PLACE,"כאן {unit}, במקום."
+OFF_ON_SCENE,"כאן {unit}, במקום. יוצאים מהרכב."
+OFF_GUARDING,כאן {unit}. שומרים על המקום. אף אחד לא נכנס ולא יוצא.
+OFF_ALL_COVERED,כל היציאות מכוסות. אף אחד לא יוצא מהבניין.
+OFF_BACK_ON_PATROL,{unit} חוזר לסיור שגרתי. {district}.
+OFF_AT_DOOR,"כאן {unit}, בעמדה ליד הדלת."
+OFF_DOOR_OPEN,הדלת פתוחה. נכנסים.
+OFF_BACKUP_HERE,"{player}, כאן {unit}. אנחנו איתך."
+OFF_WITH_YOU,"כאן {unit}. אחריך, המפקד."
+OFF_LOST_TARGET,"שלילי, אין קשר עין. איבדתי אותו ליד {place}."
+OFF_ON_FOOT,הוא ברגל! אני אחריו.
+OFF_ROADBLOCK_SET,{unit} במחסום. {place}.
+OFF_SPIKES_SET,דוקרנים פרוסים. {place}.
+OFF_SPIKES_HIT,הוא עלה על הדוקרנים! הרכב מאט.
+OFF_BLOCK_STOPPED,הוא עצר מולנו! יוצאים אליו.
+OFF_LEAVES_BLOCK,הוא בורח! אני עוזב את המחסום ונוסע אחריו!
+OFF_BROKE_THROUGH,הוא עבר את המחסום! פונה {dir}.
+OFF_REQ_CHASE_CAR,"{player}, כאן {unit}. לעזוב את המחסום ולרדוף אחריו?"
+OFF_REQ_PIT,"{player}, כאן {unit}. הכביש פנוי. לדחוף אותו מהכביש?"
+OFF_PIT_DONE,הסטתי אותו! הרכב עומד.
+OFF_CHASE_REPORT,"כאן {unit}. אני אחריו, {place}, נוסע {dir}."
+OFF_CAR_STOPPED,הרכב עצר. ניגשים אל הנהג.
+OFF_CAR_CLEAN,"בדקתי את הנהג. הניירות בסדר, משחרר אותו."
+OFF_CAR_EMPTY,הרכב ריק. הוא הספיק לברוח.
+OFF_CUFFED_TRANSPORT,החשוד אזוק. אין נפגעים. מעביר לתחנה.
+OFF_CUFFED_NO_SEAT,"החשוד אזוק. אין לי מקום ברכב, צריך הסעה."
+OFF_QUIET_LEAVING,כאן {unit}. שקט כאן. חוזרים לסיור.
+OFF_NO_PRISONER,כאן {unit}. אין כאן עצור להסיע.
+OFF_TRANSPORTING,העצור ברכב. נוסעים לתחנה.
+OFF_DELIVERED,כאן {unit}. העצור בתא. חוזרים לשטח.
+OFF_DELIVERED_CENTRAL,כאן {unit}. התאים בתחנה מלאים. העברנו אותו לכלא המרכזי.
+OFF_TAIL_STOPPED,כאן {unit}. במעקב שקט. הוא עצר. {place}. לא שם לב אלינו.
+OFF_TAIL_REPORT,"כאן {unit}. במעקב שקט. {place}, ממשיך {dir}."
+OFF_FOUND_MAN,מצאתי אותו! הוא מתחבא כאן.
+OFF_ROOM_CLEAR,חדר נקי.
+OFF_BUILDING_CLEAR,כאן {unit}. הבניין נקי. אין אף אחד בפנים.
+OFF_BUILDING_CLUE,"כאן {unit}. הבניין נקי. מצאנו משהו, שולחים ללוח הראיות."
+OFF_CAMERA_ON,כאן {unit}. המצלמה מחוברת.
+OFF_CAMERA_FIXED,כאן {unit}. המצלמה שוב משדרת.
+OFF_CAMERA_NO_MONEY,כאן {unit}. אין כסף בקופה למצלמה הזאת.
+OFF_SAY_WOUND_LIGHT,{officer} קיבל מכה ביד. יושב רגע וחוזר לעבודה.
+OFF_SAY_WOUND_AMBULANCE,"שוטר נפגע! {officer}, {place}. הוא בהכרה. צריך אמבולנס."
+OFF_AMBULANCE_ETA,אמבולנס בדרך. {time}.
+OFF_TOW_ETA,גרר בדרך. {time}.
+OFF_TOW_NO_MONEY,אין כסף בקופה לגרר.
+OFF_TOWED,הגרר לקח את הרכב למגרש התחנה.
+OFF_BACKUP_SENT,"{player}, קיבלתי. שולח את {a}. {time}."
+OFF_BACKUP_SENT_TWO,"{player}, קיבלתי. שולח את {a} ואת {b}. {time}."
+OFF_NO_UNITS_NEXT,"{player}, אין לי יחידות פנויות. {unit} מתפנה בעוד {time}."
+OFF_SURROUND_PARTNERS,אין יחידות פנויות. אנחנו נכסה מה שאפשר.
+OFF_PLATE_ASK,"מוקד, תבדוק לי לוחית {plate}. עבור."
+OFF_PLATE_STOLEN,"{player}, הרכב דווח כגנוב לפני {days}. לוחית {plate}."
+OFF_PLATE_CLEAN,"{player}, הלוחית {plate} נקייה. אין עליה כלום."
+OFF_PLATE_UNREADABLE,"{player}, אני לא מצליח לקרוא את הלוחית. תתקרב קצת."
+OFF_DRONE_ETA,הרחפן ממריא. {time}.
+OFF_DRONE_MOVED,הרחפן עובר לסימון החדש.
+OFF_DRONE_TOO_FAR,זה רחוק מדי לרחפן שבתא המטען. צריך חדר רחפנים בתחנה.
+OFF_DRONE_HERE,הרחפן באוויר. {place}. התמונה במפה.
+OFF_DRONE_BATTERY,הסוללה של הרחפן נגמרת. מחזירים אותו.
+OFF_HELI_ETA,"{unit}, קיבלנו. באוויר. {time}."
+OFF_HELI_HERE,כאן {unit}. מעל {place}.
+OFF_HELI_MOVED,כאן {unit}. עוברים לסימון החדש.
+OFF_HELI_LEAVES,"כאן {unit}. הדלק נגמר, חוזרים למנחת."
+OFF_HELI_NONE,"אין לנו מסוק, המפקד. עדיין."
+OFF_AIR_HAS_HIM,כאן {unit}. יש לי אותו. {place}.
+OFF_AIR_SEEN,נראה מהאוויר
+OFF_REP_STOLEN_CAR,"{player}, כאן {unit}. רכב חשוד, {place}. הלוחית נראית לי מזויפת. מבקש אישור לעצור אותו."
+OFF_REP_WANTED_MAN,"{player}, כאן {unit}. אני רואה מישהו מרשימת המבוקשים. {place}. לעצור?"
+OFF_REP_OPEN_DOOR,"{player}, כאן {unit}. דלת פרוצה, {place}. מבקש אישור להיכנס ולבדוק."
+OFF_REP_CROWD,"{player}, כאן {unit}. יש התקהלות ב{place}, נראה כמו ריב. מבקש אישור לפזר. עבור."
+OFF_REP_ACCIDENT,"{player}, כאן {unit}. תאונה קלה, {place}. לעצור ולכוון תנועה?"
+OFF_REP_GANG_KID,"{player}, כאן {unit}. ילד מהכנופיה מסתובב לבד, {place}. לקחת אותו למועדון לגבריאל?"
+OFF_REP_CRIMINAL_CAR,"{player}, כאן {unit}. רכב של הכנופיה, {place}. לבדוק את תא המטען?"
+OFF_REP_DONE_STOLEN_CAR,"הרכב באמת גנוב. הנהג אזוק, הרכב בדרך למגרש."
+OFF_REP_DONE_WANTED_MAN,החשוד אזוק. אין נפגעים.
+OFF_REP_DONE_OPEN_DOOR,הבית ריק. סגרנו את הדלת והשארנו פתק לבעל הבית.
+OFF_REP_DONE_CROWD,הם נרגעו והתפזרו. הכל שקט.
+OFF_REP_DONE_ACCIDENT,הרכבים זזו הצידה. התנועה זורמת.
+OFF_REP_DONE_GANG_KID,"הילד במועדון, אצל גבריאל. הוא ביקש סליחה."
+OFF_REP_DONE_CRIMINAL_CAR,מצאנו סחורה מזויפת בתא המטען. שני עצורים.
+OFF_REP_FAILED,"הוא ברח לנו בסמטה. מצטער, המפקד."
+OFF_REP_CONTINUE,"קיבלתי, ממשיך בסיור."
+OFF_REP_ACTS,אין תשובה? אני נכנס בינתיים.
+OFF_REP_BETTER,"{player}, הרובע שקט היום. אנשים יושבים בחוץ."
+OFF_REP_KIDS_PLAY,כאן {unit}. הבנים במגרש ביקשו שננפנף להם. נפנפנו.
+OFF_REP_CONE,כאן {unit}. מישהו השאיר קונוס באמצע הכביש. הזזנו.
+OFF_REP_CROSSING,"כאן {unit}. עוצרים רגע, עוזרים לקשיש לחצות."
+OFF_REQ_REST,"{player}, {unit} מסיים משמרת. מבקש לחזור לתחנה."
+OFF_REQ_BREAK,"המפקד, כאן {unit}. אנחנו גמורים. מבקשים הפסקה."
+OFF_REQ_DAY_OFF,"המפקד, {officer} מבקש יום חופש. לאשר?"
+OFF_DAY_OFF_THANKS,"תודה, המפקד. מחר אני חוזר עם כוחות."
+OFF_DAY_OFF_NO,"הבנתי, המפקד. ממשיך."
+OFF_REQ_TRANSFER,"המפקד, {officer} מבקש לעבור לתחנה אחרת. לדבר איתו ולבקש שיישאר?"
+OFF_TRANSFER_STAYS,אתה יודע מה? אני נשאר. תודה שדיברת איתי.
+OFF_TRANSFER_GOES,"תודה על הכל, המפקד. אני צריך התחלה חדשה."
+OFF_MOMENT_THANKS,"המפקד, רציתי להגיד: טוב לעבוד כאן. זהו. סוף."
+OFF_MOMENT_BIRTHDAY,לכל היחידות: ל{officer} יש היום יום הולדת. מזל טוב!
+OFF_MOMENT_TREAT,הבאתי עוגיות לחדר הצוות. מי שמאחר מפסיד.
+OFF_MOMENT_GRUFF,"{player}, התקשר תושב. הוא אומר ש{officer} דיבר אליו לא יפה."
+OFF_MOMENT_CLUE,"המפקד, מצאנו קצה חוט בתיק ישן. הוא בלוח הראיות."
+OFF_MOMENT_FIND,הכלב סימן משהו מאחורי מכולה. סחורה גנובה. הכסף בקופה.
+OFF_MOMENT_INTRO,"{player}, כאן {officer}. מתייצב לתפקיד. מתרגש קצת."
+OFF_MOMENT_BACK,כאן {officer}. חזרתי מבית החולים. מתגעגעים לעבודה.
+OFF_MOMENT_RANK,לכל היחידות: {officer} עלה לדרגת {rank}. כל הכבוד!
+OFF_MOMENT_LEFT,{officer} עזב את התחנה. נתגעגע אליו.
+OFF_MOMENT_HOSPITAL,"{player}, ד""ר לוי התקשר. {officer} בסדר, יחזור בעוד {days}."
+OFF_HOSPITAL_VISIT,באת לבקר? זה עושה לי טוב. תגיד לכולם שאני חוזר בקרוב.
+OFF_BRIEF_OPEN,"בוקר טוב לכל היחידות. כאן מוקד, תדרוך הבוקר."
+OFF_BRIEF_NIGHT_QUIET,הלילה היה שקט. כל הכבוד לכולם.
+OFF_BRIEF_NIGHT_BUSY,בלילה טיפלנו ב-{done} קריאות. {missed} נשארו פתוחות.
+OFF_BRIEF_DISTRICT,{district}: {tier}. {n} יחידות בסיור.
+OFF_BRIEF_HOSPITAL,{n} שוטרים עדיין בבית החולים.
+OFF_BRIEF_SPY,הגיע דיווח מהמרגלים. הוא בטאבלט.
+OFF_BRIEF_RAIN,גשם היום. סעו לאט.
+OFF_BRIEF_CLOSE,סוף תדרוך. שמרו על עצמכם.
+OFF_CHAT_1A,אתה רואה אותו?
+OFF_CHAT_1B,"חיובי, הוא בצד שלך."
+OFF_CHAT_2A,מי לוקח קפה היום?
+OFF_CHAT_2B,"אני. שניים בלי סוכר, כרגיל."
+OFF_CHAT_3A,אמרתי לך לפנות ימינה.
+OFF_CHAT_3B,אמרת שמאלה. שמעתי טוב.
+OFF_CHAT_4A,הכביש ליד התחנה שוב חסום?
+OFF_CHAT_4B,"שלילי. עברתי שם לפני דקה, פתוח."
+OFF_CHAT_5A,שקט אצלך?
+OFF_CHAT_5B,שקט. כמעט משעמם. שיישאר ככה.
+OFF_CHAT_6A,ראית את המשחק של הבנים במגרש?
+OFF_CHAT_6B,ראיתי. המגן שלהם יותר טוב ממני.
+OFF_CHAT_7A,הרמזור הזה לוקח שעה.
+OFF_CHAT_7B,סבלנות. אנחנו דוגמה.
+OFF_CHAT_8A,מישהו השאיר לי פנס בניידת. של מי?
+OFF_CHAT_8B,"שלי. אל תיגע, הוא חדש."
+OFF_DAYS_ONE,יום
+OFF_DAYS_TWO,יומיים
+OFF_DAYS_MANY,{n} ימים
+OFF_BRIEF_HOSPITAL_ONE,שוטר אחד עדיין בבית החולים.
+OFF_BRIEF_DISTRICT_ONE,{district}: {tier}. יחידה אחת בסיור.
+OFF_BRIEF_DISTRICT_NONE,{district}: {tier}. אין שם סיור שלנו.
+OFF_TIER_0,בשליטת הפשע
+OFF_TIER_1,מסוכן
+OFF_TIER_2,מתאושש
+OFF_TIER_3,כמעט נקי
+OFF_TIER_4,נקי
+OFF_TEAM_SIGN,צוות {n}
+OFF_TEAM_A,א׳
+OFF_TEAM_B,ב׳
+OFF_TEAM_C,ג׳
+OFF_TEAM_D,ד׳
+OFF_TEAM_UNIT,{team} – {site}
+OFF_SQ_READY,כאן {unit}. מוכנים. מחכים לך.
+OFF_SQ_MOVING,כאן {unit}. בדרך אל {site}.
+OFF_SQ_IN_PLACE,"כאן {unit}, בעמדה. {site}. ממתינים לפקודה שלך."
+OFF_SQ_ENTERING,כאן {unit}. נכנסים. {site}.
+OFF_SQ_ROOM,"{site}. חדר נקי, ממשיכים."
+OFF_SQ_CLEAR,{site} נקי.
+OFF_SQ_FOUND,{site}. מצאנו. בואו לראות.
+OFF_SQ_CONTACT,"{site}, יש תנועה! {n} אנשים בפנים."
+OFF_SQ_HELP,"{player}, כאן {unit}. {site}, נתקלים בהתנגדות. מבקש תגבורת."
+OFF_SQ_HELP_WAIT,קיבלתי. מחזיקים מעמד.
+OFF_SQ_THANKS_HELP,התגבורת כאן! מתקדמים.
+OFF_SQ_ARRESTED,{site}. כולם אזוקים. {n} עצורים.
+OFF_SQ_LOCKED,"{site}. הדלת נעולה, ושקט בפנים. מחכים לך."
+OFF_SQ_WOUNDED,"{officer} קיבל מכה. הוא בסדר, יושב בצד."
+OFF_SQ_FELL_BACK,{site}. נסוגנו לרכבים. צריך עוד אנשים.
+OFF_SQ_INTERCEPTED,כאן {unit}. עצרנו אותם. אין נפגעים.
+OFF_SQ_ESCAPED,"כאן {unit}. הם חמקו לנו. מצטער, המפקד."
+OFF_SQ_LINE,השורה סגורה. אף אחד לא עובר כאן.
+OFF_SQ_ALL_CLEAR,כל הצוותים: סיימנו. אין אף אחד בפנים.

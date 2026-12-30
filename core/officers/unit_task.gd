@@ -28,6 +28,10 @@ const BACKUP: StringName = &"backup"
 const SQUAD: StringName = &"squad"
 const INVESTIGATE: StringName = &"investigate"
 
+## Kinds a save keeps (the others need a man or a car that is not there after loading).
+const KEPT_KINDS: Array[StringName] = [MOVE_TO, GUARD, HOLD, ROADBLOCK, SPIKES, PATROL, RETURN_PATROL, RETURN_STATION, INSTALL_CAMERA,
+		REPAIR_CAMERA, SEARCH, CALL]
+
 const PHASE_REACT: StringName = &"react"
 const PHASE_DRIVE: StringName = &"drive"
 const PHASE_WORK: StringName = &"work"
