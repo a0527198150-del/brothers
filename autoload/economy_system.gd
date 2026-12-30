@@ -266,6 +266,15 @@ func purchase(item_id: StringName) -> bool:
 	return true
 
 
+## A mission hands an item out for free, whatever its shop rules say (the monitor corner in 0.4). False when owned.
+func give_item(item_id: StringName) -> bool:
+	if owns(item_id) or get_item(item_id) == null:
+		return false
+	owned_items[String(item_id)] = get_owned_count(item_id) + 1
+	purchase_made.emit(item_id, 0)
+	return true
+
+
 ## Adds [param amount] (> 0) to [param wallet] from [param source]. Returns false for a bad amount.
 func add_income(wallet: StringName, amount: int, source: StringName) -> bool:
 	if amount <= 0 or not _is_wallet(wallet):

@@ -15,6 +15,8 @@ const SHORTEN_FROM_M: float = 42.0
 const SHORTEN_TO_M: float = 25.0
 const REACH_M: float = 1.1
 const STUCK_S: float = 4.0
+const SEARCH_EVERY_S: float = 0.8
+const PROBE_M: float = 0.3
 const TRACE_S: float = 5.0
 const FLOOR_M: float = 2.4
 const STUCK_JUMP_S: float = 1.2
@@ -51,7 +53,8 @@ var _mission_id: StringName = &""
 var _step_index: int = -1
 var _step_s: float = 0.0
 var _total_s: float = 0.0
-var _steering: AISteering = AISteering.new()
+var _probe: SphereShape3D = SphereShape3D.new()
+var _search_s: float = 0.0
 var _way: PackedVector3Array = PackedVector3Array()
 var _is_stopped: bool = false
 var _last_trace: String = ""
@@ -62,6 +65,7 @@ func _ready() -> void:
 	stage = get_tree().get_first_node_in_group(MissionStage.GROUP) as MissionStage
 	player = world.player if world != null else null
 	process_physics_priority = -50
+	_probe.radius = PROBE_M
 
 
 ## Starts a mission (when it does not run yet) and plays it to its end.
@@ -147,15 +151,24 @@ func _run() -> void:
 		if _step_s > STEP_LIMIT_S:
 			_finish(false, "hung for %d s" % int(STEP_LIMIT_S))
 			return
-		var index: int = _step_index
-		var is_done: bool = false
-		if stage.story != null:
-			is_done = await stage.story.autoplay(self, step.id)
-		if not is_done and not step_over(index):
-			await do_step(step)
+		await _play_step(step, _step_index)
 		release_all()
-		if not step_over(index) and step.step_type != &"scene":
-			await wait(REPEAT_S)
+
+
+## The author's way first, then the bot's own. (Early returns on purpose: in Godot 4.7 a condition with "and" / "or"
+## right after an await that waited can come out wrong.)
+func _play_step(step: MissionStep, index: int) -> void:
+	if stage.story != null:
+		var answer: Variant = await stage.story.autoplay(self, step.id)
+		if answer == true:
+			return
+	if step_over(index):
+		return
+	await do_step(step)
+	if step_over(index):
+		return
+	if step.step_type != &"scene":
+		await wait(REPEAT_S)
 
 
 func _finish(ok: bool, reason: String) -> void:
@@ -602,13 +615,29 @@ func _behind(suspect: Suspect, distance: float) -> Vector3:
 	return suspect.global_position + back * room
 
 
-## One frame of running towards a moving target.
+## One frame of running towards a moving target: straight when nothing is between, else along a searched way.
 func _step_towards(at: Vector3, delta: float, run: bool) -> void:
-	if _steering.waypoints.is_empty() or _steering.waypoints[-1].distance_to(at) > 0.6:
-		_steering.set_goal(player, at)
-	var way: Vector3 = _steering.desired_velocity(player, 1.0, delta, [player.get_rid()])
-	if way.length() < 0.05:
-		way = at - player.global_position
+	_search_s -= delta
+	var from: Vector3 = player.global_position + Vector3.UP * 0.5
+	var query: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
+	query.shape = _probe
+	query.transform = Transform3D(Basis.IDENTITY, from + Vector3.UP * 0.35)
+	query.motion = Vector3(at.x - from.x, 0.0, at.z - from.z)
+	query.collision_mask = Constants.PHYSICS_LAYER_WORLD | Constants.PHYSICS_LAYER_VEHICLES
+	query.exclude = [player.get_rid()]
+	var open_share: float = stage.get_world_3d().direct_space_state.cast_motion(query)[0]
+	var next: Vector3 = at
+	if open_share < 0.95:
+		if _search_s <= 0.0 or _way.is_empty() or _way[-1].distance_to(at) > 4.0:
+			_search_s = SEARCH_EVERY_S
+			_way = WalkGrid.new(stage.get_world_3d().direct_space_state).find_path(player.global_position, at, 2.0)
+		while _way.size() > 1 and _flat(_way[0]) < 0.5:
+			_way.remove_at(0)
+		if not _way.is_empty():
+			next = _way[0]
+	else:
+		_way = PackedVector3Array()
+	var way: Vector3 = next - player.global_position
 	player.set_view(atan2(-way.x, -way.z), -0.1)
 	_hold(&"move_forward", true)
 	_hold(&"sprint", run)

@@ -98,6 +98,12 @@ static func at(location: Variant, offset: Vector3 = Vector3.ZERO, yaw_degrees: f
 	return place
 
 
+## A spot of a landmark (Landmark.get_spots): spot("bank", "vault", Vector3(1, 0, 0), 90). It is the location
+## loc_<landmark>_<spot>; give .or_at(pos(...)) when the building may be missing.
+static func spot(landmark: String, spot_name: String, offset: Vector3 = Vector3.ZERO, yaw_degrees: float = 0.0) -> MissionPlace:
+	return at(StringName("loc_%s_%s" % [landmark, spot_name]), offset, yaw_degrees)
+
+
 ## Like at(), but offset and yaw are in world axes (x east, z south; yaw 0 looks north).
 static func near(location: Variant, offset: Vector3 = Vector3.ZERO, yaw_degrees: float = 0.0) -> MissionPlace:
 	var place: MissionPlace = at(location, offset, yaw_degrees)

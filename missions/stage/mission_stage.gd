@@ -27,6 +27,7 @@ const HOME_WALK_M: float = 45.0
 const ALARM_EVENT: StringName = &"detected"
 const LEFTOVER_M: float = 45.0
 const LEFTOVER_S: float = 90.0
+const LANDMARKS_GROUP: StringName = &"landmark_manager"
 const STATE_GONE: StringName = &"gone"
 
 ## The game world (GameWorld).
@@ -379,6 +380,34 @@ func set_light(id: StringName, on: bool) -> void:
 		StageBuilder.set_lamp(node, on)
 
 
+## The manager of the enterable buildings (group landmark_manager), null when this build has none.
+func _landmarks() -> Node:
+	return get_tree().get_first_node_in_group(LANDMARKS_GROUP)
+
+
+## A built landmark (Landmark), null when it is unknown or still only a block in the distance.
+func landmark(id: StringName) -> Node3D:
+	var manager: Node = _landmarks()
+	return manager.call(&"get_landmark", id) as Node3D if manager != null else null
+
+
+## Flips a switch of a landmark: "lights" / "lights:<room>" = "on", "dim", "off", "blackout"; "door:<id>" = "open",
+## "closed", "locked"; "set:<id>" = true / false; or a word of its own (Landmark.set_state).
+func set_landmark(id: StringName, key: StringName, value: Variant) -> void:
+	var manager: Node = _landmarks()
+	if manager != null and bool(manager.call(&"has_landmark", id)):
+		manager.call(&"set_state", id, key, value)
+
+
+func _hold_landmarks(on: bool) -> void:
+	var manager: Node = _landmarks()
+	if manager == null or data == null:
+		return
+	for id: StringName in data.landmarks:
+		if bool(manager.call(&"has_landmark", id)):
+			manager.call(&"require" if on else &"release", id)
+
+
 ## Opens a barrier / door of the cast: it turns aside and nothing blocks any more.
 func open_barrier(id: StringName) -> void:
 	var node: Node3D = actor(id)
@@ -690,6 +719,7 @@ func _load_script(mission_id: StringName) -> void:
 	story.stage = self
 	story.world = world
 	story.player = world.player
+	_hold_landmarks(true)
 	_register_places()
 	entries.clear()
 	_order.clear()
@@ -742,6 +772,11 @@ func _on_step_started(_mission_id: StringName, _index: int, _hint: String) -> vo
 		return
 	step_staged.emit(step.id)
 	match step.step_type:
+		&"interact":
+			# A thing that was usable all the time and is used already counts now.
+			for id: StringName in resolved.keys():
+				if resolved[id] == &"used" and step.target_id != &"" and String(id).begins_with(String(step.target_id)):
+					report.call_deferred(&"interacted", id)
 		&"scene":
 			play_scene.call_deferred(step.target_id, report.bind(&"scene_done", step.target_id))
 		&"minigame":
@@ -865,6 +900,7 @@ func _cleanup() -> void:
 	_is_ending = true
 	scenes.stop()
 	_close_minigame()
+	_hold_landmarks(false)
 	_despawn_all()
 	for place_id: StringName in _place_ids:
 		MissionManager.unregister_location(place_id)
@@ -983,7 +1019,7 @@ func _save_marked() -> void:
 func is_wanted(entry: CastEntry, index: int) -> bool:
 	if resolved.has(entry.id) and not _stays_when_resolved(entry):
 		return false
-	if not entry.is_condition_met(story.vars):
+	if not entry.is_condition_met(story.vars, world.has_location):
 		return false
 	if bool(entry.params.get("forced", false)):
 		return true

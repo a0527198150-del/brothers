@@ -60,6 +60,8 @@ extends Resource
 @export var unlock_flags: Array[StringName] = []
 ## Cameras the mission gives for free (canon §1).
 @export var cameras_granted: Array[StringName] = []
+## Landmarks that must stand while the mission runs, however far the player is.
+@export var landmarks: Array[StringName] = []
 ## Dialogues before the first step (dispatcher briefing) and after the last.
 @export var intro_dialogue: StringName = &""
 @export var outro_dialogue: StringName = &""

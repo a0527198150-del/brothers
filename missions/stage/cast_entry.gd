@@ -7,6 +7,7 @@ extends RefCounted
 const PERSON: StringName = &"person"
 const KID: StringName = &"kid"
 const PARTNER: StringName = &"partner"
+const LOCATION_PREFIX: String = "loc_"
 const DOG: StringName = &"dog"
 const GUARD: StringName = &"guard"
 const SUSPECT: StringName = &"suspect"
@@ -81,7 +82,8 @@ func during(steps: Array[StringName]) -> CastEntry:
 	return self
 
 
-## Only when a mission var or a GameState flag is true ("not:x" = when it is not).
+## Only when a mission var or a GameState flag is true, or a world location exists ("loc_bank_vault"); "not:x" turns
+## it round.
 func only_if(var_or_flag: String) -> CastEntry:
 	condition = var_or_flag
 	return self
@@ -388,10 +390,12 @@ func acts(script_name: StringName, more: Dictionary = {}) -> CastEntry:
 
 
 ## True when a mission var / flag condition holds.
-func is_condition_met(vars: Dictionary) -> bool:
+func is_condition_met(vars: Dictionary, has_location: Callable = Callable()) -> bool:
 	if condition.is_empty():
 		return true
 	var turned_round: bool = condition.begins_with("not:")
 	var key: String = condition.trim_prefix("not:")
+	if key.begins_with(LOCATION_PREFIX) and has_location.is_valid():
+		return bool(has_location.call(StringName(key))) != turned_round
 	var value: bool = bool(vars[key]) if vars.has(key) else bool(GameState.get_flag(StringName(key), false))
 	return value != turned_round

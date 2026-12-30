@@ -4,7 +4,7 @@ extends Node3D
 ## Shalom at his desk (StagePersons). GameWorld builds it; MissionStage borrows them for a mission and gives them back.
 ## Rafi walks with the player from the first day, Meir and Raam wait in the station until they are called (radio:
 ## "join me") or a mission brings them. A partner who follows and is left behind appears again behind the player, never
-## where the camera looks.
+## where the camera looks. In an open fist fight near the player they join by themselves: each takes one man.
 
 const RAFI: StringName = &"rafi"
 const MEIR: StringName = &"meir"
@@ -15,6 +15,8 @@ const CATCH_UP_M: float = 20.0
 const CATCH_UP_STUCK_M: float = 8.0
 const CATCH_UP_STUCK_S: float = 5.0
 const CHECK_S: float = 0.5
+const HELP_M: float = 14.0
+const HELP_ORDERS: Array[StringName] = [Partner.ORDER_FOLLOW, Partner.ORDER_WAIT_SIGNAL]
 const BEHIND_M: float = 4.0
 const NAME_HEIGHT_M: float = 0.32
 const TALK_RANGE_M: float = 2.6
@@ -243,8 +245,28 @@ func _physics_process(delta: float) -> void:
 	if _check_s > 0.0 or world == null or world.driving:
 		return
 	_check_s = CHECK_S
+	_help_in_fights()
 	for partner: Partner in [rafi, meir]:
 		_check_partner(partner)
+
+
+## Somebody fights the officer with his hands: partners who are near and have nothing else to do bring him down.
+func _help_in_fights() -> void:
+	var taken: Array[Node3D] = []
+	for partner: Partner in [rafi, meir]:
+		if partner.order == Partner.ORDER_ARREST and partner.order_target != null and is_instance_valid(partner.order_target):
+			taken.append(partner.order_target)
+	for node: Node in get_tree().get_nodes_in_group(Suspect.GROUP):
+		var fighter: Suspect = node as Suspect
+		if fighter == null or fighter.mode != Suspect.Mode.FIGHT or not fighter.is_at_large() or bool(fighter.config.get("armed", false)) \
+				or taken.has(fighter) or fighter.global_position.distance_to(world.player.global_position) > HELP_M:
+			continue
+		for partner: Partner in [rafi, meir]:
+			if partner.order in HELP_ORDERS and partner.hit_left_s <= 0.0 and partner.vehicle == null \
+					and partner.global_position.distance_to(fighter.global_position) < HELP_M * 1.5:
+				partner.give_order(Partner.ORDER_ARREST, fighter.global_position, fighter)
+				taken.append(fighter)
+				break
 
 
 func _check_partner(partner: Partner) -> void:

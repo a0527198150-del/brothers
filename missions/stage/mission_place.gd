@@ -14,6 +14,14 @@ extends Resource
 @export var yaw_degrees: float = 0.0
 ## True = offset and yaw are in world axes even with a location.
 @export var world_axes: bool = false
+## Used when none of the locations exists (a landmark that is not in this build).
+@export var fallback: MissionPlace = null
+
+
+## This place, or another one when its location does not exist: at(&"loc_bank_vault").or_at(pos(...)).
+func or_at(other: MissionPlace) -> MissionPlace:
+	fallback = other
+	return self
 
 
 ## The place in the world. locate: func(location_id: StringName) -> Variant (Transform3D, or null when unknown).
@@ -30,4 +38,4 @@ func resolve(locate: Callable) -> Variant:
 			return Transform3D(yaw, at.origin + offset)
 		var flat: Basis = Basis(Vector3.UP, at.basis.get_euler().y)
 		return Transform3D(flat * yaw, at.origin + flat * offset)
-	return null
+	return fallback.resolve(locate) if fallback != null else null

@@ -240,6 +240,12 @@ func cameras(ids: Array[StringName]) -> MissionBuilder:
 	return self
 
 
+## Landmarks (enterable buildings) the mission plays in: they are built when it starts and stay until it ends.
+func landmarks(ids: Array[StringName]) -> MissionBuilder:
+	data.landmarks = ids
+	return self
+
+
 ## Side / spy / partner missions: opens once this mission is done (instead of the chapter rule).
 func opens_after(mission_id: StringName) -> MissionBuilder:
 	data.opens_when = {"after": [mission_id]}
