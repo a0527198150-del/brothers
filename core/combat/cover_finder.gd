@@ -8,6 +8,7 @@ const EYE_M: float = 1.45
 const BODY_M: float = 0.75
 const STAND_M: float = 1.5
 const HUG_M: float = 1.9
+const NEAREST_M: float = 6.5
 const STAND_OFF_M: float = 0.55
 const DIRECTIONS: int = 14
 const PEEK_STEP_M: float = 0.95
@@ -29,8 +30,9 @@ static func find(space: PhysicsDirectSpaceState3D, from: Vector3, threat: Vector
 		for i: int in count:
 			var spot: Vector3 = from + Vector3.FORWARD.rotated(Vector3.UP, TAU * float(i) / float(count) + ring) * ring
 			var score: float = -ring * 0.45 + away * 0.35 * (_flat(spot, threat) - _flat(from, threat))
-			if _flat(spot, threat) < 5.0:
-				score -= 6.0
+			# Never the crate the other one hides behind.
+			if _flat(spot, threat) < NEAREST_M:
+				continue
 			if score <= best_score:
 				continue
 			var hit: Dictionary = _ray(space, eye, spot + Vector3.UP * BODY_M, own)

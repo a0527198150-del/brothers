@@ -8,4 +8,4 @@ item_id = &"lockpick_kit"
 name_key = "SHOP_LOCKPICK_KIT"
 kind = &"tool"
 wheel_order = -1
-model_id = &""
+model_id = &"lockpick"

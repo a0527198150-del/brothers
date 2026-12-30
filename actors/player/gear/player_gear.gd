@@ -108,6 +108,7 @@ var _forensic_s: float = 0.0
 var _last_view: Vector2 = Vector2.ZERO
 var _view_speed: float = 0.0
 var _photo_count: int = 0
+var _shot_a_lock: bool = false
 var _fire_held: bool = false
 
 
@@ -136,6 +137,8 @@ func attach_children() -> void:
 	loadout.note.connect(func(key: String) -> void: note.emit(key))
 	loadout.undercover_changed.connect(func(_on: bool) -> void: _refresh_rig())
 	loadout.weapons_allowed_changed.connect(func(_on: bool) -> void: _refresh_rig())
+	player.wounded.connect(_refresh_rig)
+	player.revived.connect(_refresh_rig)
 	# The pools of effects and sounds are there before the first shot.
 	CombatFx.get_fx(player)
 	CombatAudio.get_pool(player)
@@ -332,6 +335,11 @@ func _tick_view(delta: float) -> void:
 	var view_now: Vector2 = player.get_view_angles()
 	_view_speed = lerpf(_view_speed, view_now.distance_to(_last_view) / maxf(delta, 0.001), 0.25)
 	_last_view = view_now
+
+
+## Breath left while he holds it, 0..1 (HUD).
+func get_breath_ratio() -> float:
+	return clampf(breath_left_s / maxf(_tuning.hold_breath_s, 0.01), 0.0, 1.0)
 
 
 func aim_ratio_or_view() -> float:
@@ -628,7 +636,10 @@ func fire_round() -> bool:
 	loadout.consume_round(item.item_id)
 	var origin: Vector3 = get_shot_origin()
 	var direction: Vector3 = (aim_point - origin).normalized()
+	_shot_a_lock = false
 	var end: Vector3 = _shoot(item, origin, direction, get_spread_deg(blind), rubber)
+	# Opening a door by its hinges is work, not firing for nothing.
+	in_danger = in_danger or _shot_a_lock
 	_after_shot(item, origin, end, rubber, in_danger)
 	return true
 
@@ -713,6 +724,7 @@ func _check_hinges(item: GearItemData, trace: Dictionary) -> void:
 		return
 	var door: LockableDoor = LockableDoor.find_near(player.get_tree(), trace["point"] as Vector3, 1.7)
 	if door != null:
+		_shot_a_lock = true
 		door.apply_shot(player)
 
 
@@ -1104,8 +1116,10 @@ func _refresh_rig() -> void:
 		model_id = &"binoculars"
 	elif view_mode == View.CAMERA:
 		model_id = &"camera"
-	rig.set_hand(model_id)
-	rig.set_shield(shield_up)
+	# On the ground both hands are on the bandage.
+	var down: bool = player.mode == PlayerController.Mode.WOUNDED
+	rig.set_hand(&"" if down else model_id)
+	rig.set_shield(shield_up and not down)
 	rig.set_holster(not loadout.undercover and loadout.belt.has(GearCatalog.PISTOL) and loadout.current != GearCatalog.PISTOL)
 	var back: StringName = &""
 	if not loadout.undercover:

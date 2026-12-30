@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_gear")
 item_id = &"plastic_cuffs"
+model_id = &"ties"
 name_key = "SHOP_PLASTIC_CUFFS"
 kind = &"restraint"
 uses_max = 1

@@ -2,7 +2,7 @@ class_name CombatFx
 extends Node3D
 ## Short-lived effects of shooting: muzzle flash (with one shared light), tracers, puffs of dust or sparks by
 ## material, cartridge cases on the ground, small marks on walls, taser wires. Everything is pooled and
-## pooled things that are not in use are hidden, so quiet moments cost no draw calls. No blood, ever: a person
+## pooled things that are not in use are hidden, so quiet moments cost no draw calls. Nothing graphic, ever: a person
 ## who is hit gives a small grey puff from his jacket.
 ##   CombatFx.get_fx(self).muzzle_flash(point, direction)
 

@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_gear")
 item_id = &"radio_upgrade"
+model_id = &"radio"
 name_key = "SHOP_RADIO_UPGRADE"
 kind = &"radio"
 range_m = 2000.0

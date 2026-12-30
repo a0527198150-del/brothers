@@ -24,6 +24,10 @@ const SIZES: Dictionary[StringName, Vector2] = {FINGERPRINT: Vector2(0.1, 0.12),
 	TIRE_TRACK: Vector2(0.34, 2.6), SHELL_CASE: Vector2(0.05, 0.05), COUNTERFEIT: Vector2(0.16, 0.07),
 	DOCUMENT: Vector2(0.21, 0.29), SAMPLE: Vector2(0.12, 0.12)}
 const COLLECT_HOLD_S: float = 3.0
+## The powder and the lamp make traces shine in forensic mode.
+const SCAN_COLOR: Color = Color(0.35, 0.78, 1.0)
+const SCAN_ENERGY: float = 1.1
+const SNAP_M: float = 0.6
 ## Seen without forensic mode at all (cases, papers); prints stay almost invisible.
 const NAKED_ALPHA: Dictionary[StringName, float] = {SHELL_CASE: 0.9, COUNTERFEIT: 0.95, DOCUMENT: 0.95, TIRE_TRACK: 0.4,
 	FOOTPRINT: 0.22, FINGERPRINT: 0.05, SAMPLE: 0.3}
@@ -49,6 +53,7 @@ var _phase: float = 0.0
 static var _textures: Dictionary = {}
 
 
+## Puts a trace at [param at]. One that lies on the ground is laid on the real floor under (or just above) the point.
 static func place(parent: Node, id: StringName, kind_id: StringName, at: Vector3, normal: Vector3 = Vector3.UP,
 		hidden: bool = false, extra: Dictionary = {}) -> EvidenceTrace:
 	var trace: EvidenceTrace = EvidenceTrace.new()
@@ -59,8 +64,17 @@ static func place(parent: Node, id: StringName, kind_id: StringName, at: Vector3
 	trace.hidden_trace = hidden
 	trace.data = extra
 	parent.add_child(trace)
-	trace.global_position = at
+	trace.global_position = _snap(trace, at) if normal.y > 0.9 else at
 	return trace
+
+
+static func _snap(trace: EvidenceTrace, at: Vector3) -> Vector3:
+	if not trace.is_inside_tree():
+		return at
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(at + Vector3.UP * SNAP_M, at + Vector3.DOWN * SNAP_M,
+			Constants.PHYSICS_LAYER_WORLD)
+	var hit: Dictionary = trace.get_world_3d().direct_space_state.intersect_ray(query)
+	return hit["position"] as Vector3 if not hit.is_empty() else at
 
 
 func _ready() -> void:
@@ -82,6 +96,7 @@ func set_scanning(on: bool, hint_m: float, uv: bool) -> void:
 	var naked: float = 0.0 if hidden_trace else NAKED_ALPHA.get(trace_kind, 0.3)
 	enabled = not collected and (_scanning or (naked >= 0.9 and not hidden_trace))
 	_material.albedo_color.a = 0.95 if _scanning else naked
+	_material.emission_enabled = _scanning
 	_glint.visible = false
 	set_process(_scanning)
 
@@ -128,6 +143,8 @@ func _build() -> void:
 	_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_material.albedo_texture = _get_texture(trace_kind)
 	_material.roughness = 0.9
+	_material.emission = SCAN_COLOR
+	_material.emission_energy_multiplier = SCAN_ENERGY
 	_mesh.material_override = _material
 	add_child(_mesh)
 	var up: Vector3 = Vector3.UP if absf(surface_normal.y) < 0.9 else Vector3.FORWARD

@@ -139,8 +139,17 @@ static func _build(model_id: StringName) -> ArrayMesh:
 		&"medkit":
 			_box(st, Vector3(0.0, -0.06, 0.0), Vector3(0.26, 0.17, 0.11), WHITE)
 			_box(st, Vector3(0.0, 0.035, 0.0), Vector3(0.1, 0.02, 0.03), DARK)
-			_box(st, Vector3(0.0, -0.06, -0.056), Vector3(0.09, 0.028, 0.004), GLASS)
-			_box(st, Vector3(0.0, -0.06, -0.056), Vector3(0.028, 0.09, 0.004), GLASS)
+			_box(st, Vector3(0.0, -0.06, -0.056), Vector3(0.264, 0.05, 0.004), ORANGE)
+			_box(st, Vector3(0.0, -0.06, -0.059), Vector3(0.15, 0.042, 0.004), Color(0.93, 0.8, 0.66), Vector3(0.0, 0.0, 28.0))
+			_box(st, Vector3(0.0, -0.06, -0.062), Vector3(0.045, 0.038, 0.004), WHITE, Vector3(0.0, 0.0, 28.0))
+		&"ammo_box":
+			_box(st, Vector3(0.0, 0.1, 0.0), Vector3(0.34, 0.2, 0.18), GREEN)
+			_box(st, Vector3(0.0, 0.212, 0.0), Vector3(0.36, 0.03, 0.2), GREEN.darkened(0.25))
+			_box(st, Vector3(0.0, 0.245, 0.0), Vector3(0.14, 0.012, 0.025), DARK)
+			_box(st, Vector3(-0.065, 0.235, 0.0), Vector3(0.012, 0.03, 0.025), DARK)
+			_box(st, Vector3(0.065, 0.235, 0.0), Vector3(0.012, 0.03, 0.025), DARK)
+			_box(st, Vector3(0.0, 0.1, -0.0915), Vector3(0.2, 0.05, 0.004), YELLOW)
+			_box(st, Vector3(0.0, 0.18, -0.094), Vector3(0.05, 0.07, 0.01), SILVER)
 		&"spikes":
 			_cylinder(st, Vector3(-0.2, 0.0, 0.0), Vector3(0.2, 0.0, 0.0), 0.055, 0.055, DARK)
 			for i: int in 9:
@@ -151,6 +160,64 @@ static func _build(model_id: StringName) -> ArrayMesh:
 				for sz: float in [-1.0, 1.0]:
 					_box(st, Vector3(sx * 0.12, 0.01, sz * 0.1), Vector3(0.14, 0.012, 0.018), POLYMER, Vector3(0.0, sx * sz * 35.0, 0.0))
 					_cylinder(st, Vector3(sx * 0.18, 0.02, sz * 0.14), Vector3(sx * 0.18, 0.026, sz * 0.14), 0.085, 0.085, STEEL)
+		&"magazine", &"big_magazine":
+			var tall: float = 0.115 if model_id == &"magazine" else 0.165
+			_box(st, Vector3(0.0, 0.0, 0.0), Vector3(0.024, tall, 0.036), STEEL, Vector3(-12.0, 0.0, 0.0))
+			_box(st, Vector3(0.0, -tall * 0.5, tall * 0.11), Vector3(0.028, 0.012, 0.044), DARK, Vector3(-12.0, 0.0, 0.0))
+			for i: int in 5:
+				_box(st, Vector3(0.0125, tall * (0.3 - 0.14 * float(i)), -tall * (0.3 - 0.14 * float(i)) * 0.2 + 0.004), Vector3(0.001, 0.006, 0.006), ORANGE)
+			_cylinder(st, Vector3(0.0, tall * 0.5 + 0.006, 0.008), Vector3(0.0, tall * 0.5 + 0.009, -0.022), 0.0065, 0.005, Color(0.8, 0.62, 0.3))
+		&"vest", &"vest_heavy", &"vest_helmet":
+			_vest(st, model_id)
+		&"cuffs":
+			for side: float in [-1.0, 1.0]:
+				for i: int in 14:
+					var a: float = TAU * float(i) / 14.0
+					_box(st, Vector3(side * 0.062 + cos(a) * 0.042, sin(a) * 0.042, 0.0), Vector3(0.014, 0.021, 0.012), SILVER, Vector3(0.0, 0.0, rad_to_deg(a)))
+				_box(st, Vector3(side * 0.028, 0.03, 0.0), Vector3(0.026, 0.022, 0.015), STEEL)
+			for i: int in 3:
+				_box(st, Vector3(-0.01 + 0.01 * float(i), 0.036 - 0.004 * float(i % 2), 0.0), Vector3(0.009, 0.006, 0.006), SILVER)
+		&"ties":
+			for side: float in [-1.0, 1.0]:
+				for i: int in 14:
+					var a: float = TAU * float(i) / 14.0
+					_box(st, Vector3(side * 0.05 + cos(a) * 0.045, sin(a) * 0.045, 0.0), Vector3(0.006, 0.022, 0.014), WHITE, Vector3(0.0, 0.0, rad_to_deg(a)))
+			_box(st, Vector3(0.0, 0.0, 0.0), Vector3(0.022, 0.024, 0.022), WHITE)
+			_box(st, Vector3(0.03, -0.07, 0.0), Vector3(0.006, 0.07, 0.013), WHITE, Vector3(0.0, 0.0, 24.0))
+		&"lockpick":
+			_box(st, Vector3(0.0, -0.02, 0.0), Vector3(0.15, 0.1, 0.014), WOOD.darkened(0.25))
+			for i: int in 5:
+				_box(st, Vector3(-0.056 + 0.028 * float(i), 0.03, 0.01), Vector3(0.006, 0.12 - 0.008 * float(i % 3), 0.003), SILVER)
+				_box(st, Vector3(-0.053 + 0.028 * float(i), 0.088 - 0.004 * float(i % 3), 0.01), Vector3(0.012, 0.005, 0.003), SILVER, Vector3(0.0, 0.0, 30.0 * float(i % 2)))
+		&"kit", &"kit_uv":
+			_box(st, Vector3(0.0, 0.0, 0.0), Vector3(0.28, 0.17, 0.1), DARK if model_id == &"kit" else NAVY)
+			_box(st, Vector3(0.0, 0.0, 0.0), Vector3(0.284, 0.012, 0.104), SILVER)
+			_box(st, Vector3(0.0, 0.1, 0.0), Vector3(0.09, 0.02, 0.025), STEEL)
+			for side: float in [-1.0, 1.0]:
+				_box(st, Vector3(side * 0.09, 0.012, 0.053), Vector3(0.022, 0.03, 0.006), SILVER)
+			# A fingerprint of thin rings on the lid.
+			for i: int in 4:
+				for k: int in 9:
+					var a: float = PI * (0.1 + 0.8 * float(k) / 8.0)
+					var r: float = 0.012 + 0.0095 * float(i)
+					_box(st, Vector3(cos(a) * r, -0.052 + sin(a) * r, 0.0515), Vector3(0.0035, r * 0.36, 0.003), WHITE if model_id == &"kit" else Color(0.65, 0.5, 1.0), Vector3(0.0, 0.0, rad_to_deg(a)))
+		&"weapon_light":
+			_box(st, Vector3(0.0, 0.0, 0.0), Vector3(0.03, 0.03, 0.05), DARK)
+			_cylinder(st, Vector3(0.0, 0.0, -0.025), Vector3(0.0, 0.0, -0.055), 0.014, 0.017, STEEL)
+			_cylinder(st, Vector3(0.0, 0.0, -0.054), Vector3(0.0, 0.0, -0.058), 0.014, 0.014, WHITE)
+			_box(st, Vector3(0.0, 0.019, 0.0), Vector3(0.02, 0.008, 0.045), STEEL)
+		&"dot":
+			_box(st, Vector3(0.0, 0.0, 0.0), Vector3(0.032, 0.014, 0.06), DARK)
+			_box(st, Vector3(0.0, 0.026, -0.018), Vector3(0.036, 0.038, 0.006), DARK)
+			_box(st, Vector3(0.0, 0.026, -0.0215), Vector3(0.028, 0.03, 0.002), GLASS)
+			_box(st, Vector3(0.0, 0.026, -0.0235), Vector3(0.004, 0.004, 0.002), RED)
+		&"radio":
+			_box(st, Vector3(0.0, 0.0, 0.0), Vector3(0.06, 0.12, 0.034), DARK)
+			_cylinder(st, Vector3(-0.018, 0.06, 0.0), Vector3(-0.018, 0.16, 0.0), 0.006, 0.004, DARK)
+			_cylinder(st, Vector3(0.016, 0.06, 0.0), Vector3(0.016, 0.076, 0.0), 0.009, 0.009, STEEL)
+			_box(st, Vector3(0.0, 0.03, 0.018), Vector3(0.044, 0.024, 0.003), GREEN)
+			for i: int in 4:
+				_box(st, Vector3(0.0, -0.008 - 0.012 * float(i), 0.018), Vector3(0.036, 0.004, 0.003), STEEL)
 		&"shield":
 			return _shield(st)
 		_:
@@ -179,6 +246,24 @@ static func _pistol(st: SurfaceTool, light: bool, dot: bool) -> void:
 		_box(st, Vector3(0.0, 0.096, 0.02), Vector3(0.026, 0.01, 0.045), DARK)
 		_box(st, Vector3(0.0, 0.114, 0.004), Vector3(0.028, 0.026, 0.004), GLASS)
 		_box(st, Vector3(0.0, 0.129, 0.004), Vector3(0.03, 0.004, 0.006), DARK)
+
+
+static func _vest(st: SurfaceTool, model_id: StringName) -> void:
+	var cloth: Color = NAVY.lightened(0.12)
+	_box(st, Vector3(0.0, 0.0, 0.0), Vector3(0.36, 0.42, 0.1), cloth)
+	for side: float in [-1.0, 1.0]:
+		_box(st, Vector3(side * 0.115, 0.25, 0.0), Vector3(0.09, 0.12, 0.09), cloth, Vector3(0.0, 0.0, side * 8.0))
+		_box(st, Vector3(side * 0.2, -0.06, 0.0), Vector3(0.05, 0.22, 0.11), DARK)
+	_box(st, Vector3(0.0, 0.09, 0.053), Vector3(0.27, 0.07, 0.008), WHITE)
+	if model_id != &"vest":
+		for i: int in 3:
+			_box(st, Vector3(-0.11 + 0.11 * float(i), -0.09, 0.066), Vector3(0.088, 0.13, 0.04), NAVY)
+			_box(st, Vector3(-0.11 + 0.11 * float(i), -0.04, 0.088), Vector3(0.09, 0.03, 0.006), DARK)
+	if model_id == &"vest_helmet":
+		for i: int in 5:
+			var r: float = [0.135, 0.13, 0.112, 0.082, 0.04][i]
+			_cylinder(st, Vector3(0.0, 0.36 + 0.032 * float(i), 0.0), Vector3(0.0, 0.392 + 0.032 * float(i), 0.0), r, [0.13, 0.112, 0.082, 0.04, 0.005][i], NAVY.lightened(0.06))
+		_box(st, Vector3(0.0, 0.4, 0.12), Vector3(0.2, 0.07, 0.02), GLASS)
 
 
 static func _guard(st: SurfaceTool, color: Color) -> void:
@@ -241,7 +326,7 @@ static func _box(st: SurfaceTool, center: Vector3, size: Vector3, color: Color, 
 
 
 static func _quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, color: Color) -> void:
-	for p: Vector3 in [a, b, c, a, c, d]:
+	for p: Vector3 in [a, c, b, a, d, c]:
 		st.set_color(color)
 		st.set_smooth_group(-1)
 		st.add_vertex(p)
@@ -260,10 +345,10 @@ static func _cylinder(st: SurfaceTool, from: Vector3, to: Vector3, r0: float, r1
 		var d0: Vector3 = side * cos(a0) + up * sin(a0)
 		var d1: Vector3 = side * cos(a1) + up * sin(a1)
 		st.set_smooth_group(1)
-		for p: Vector3 in [from + d0 * r0, to + d0 * r1, to + d1 * r1, from + d0 * r0, to + d1 * r1, from + d1 * r0]:
+		for p: Vector3 in [from + d0 * r0, to + d1 * r1, to + d0 * r1, from + d0 * r0, from + d1 * r0, to + d1 * r1]:
 			st.set_color(color)
 			st.add_vertex(p)
 		st.set_smooth_group(-1)
-		for p: Vector3 in [from, from + d0 * r0, from + d1 * r0, to, to + d1 * r1, to + d0 * r1]:
+		for p: Vector3 in [from, from + d1 * r0, from + d0 * r0, to, to + d0 * r1, to + d1 * r1]:
 			st.set_color(color)
 			st.add_vertex(p)

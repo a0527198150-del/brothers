@@ -2,7 +2,7 @@ class_name PlayerInjury
 extends Node
 ## Damage to the player (partE §2.4, partF §9): difficulty, vest, shield, where it came from, near misses, and the
 ## wait for a partner at health 0 (grey picture, dull sound, 60 / 30 / 15 s, crawling). Nobody dies: when the time
-## runs out or nobody is near, [signal hospital_needed] sends him to Dr. Levi (HospitalFlow). No blood, no red.
+## runs out or nobody is near, [signal hospital_needed] sends him to Dr. Levi (HospitalFlow). Nothing graphic on the screen.
 
 signal hit_taken(amount: float, direction: Vector3)
 signal down_started(seconds: float)
@@ -132,7 +132,12 @@ func _tick_down(delta: float) -> void:
 func find_helper() -> Node3D:
 	var best: Node3D = null
 	var best_distance: float = _tuning.partner_comes_within_m
-	for node: Node in player.get_tree().get_nodes_in_group(&"partners"):
+	var helpers: Array[Node] = player.get_tree().get_nodes_in_group(&"partners")
+	# Rafi of the first missions (SlicePartner) counts while he walks with the officer.
+	for node: Node in player.get_tree().get_nodes_in_group(LineOfFire.STATION_GROUP):
+		if bool(node.get("following")):
+			helpers.append(node)
+	for node: Node in helpers:
 		var partner: Node3D = node as Node3D
 		if partner == null or not partner.visible:
 			continue
@@ -156,7 +161,7 @@ func _on_wounded() -> void:
 	down_started.emit(down_total_s)
 	CombatBus.get_bus().player_down.emit(down_total_s)
 	if helper != null and is_instance_valid(RadioSystem):
-		var speaker: Variant = helper.get("partner_id")
+		var speaker: Variant = helper.get("partner_id") if helper.get("partner_id") != null else helper.get("person_id")
 		RadioSystem.say(speaker as StringName if speaker is StringName else &"rafi", "COMBAT_RADIO_COMING_TO_YOU", RadioSystem.PRIORITY_URGENT)
 
 

@@ -1296,6 +1296,7 @@ func _on_arrested() -> void:
 	if bool(config.get("report_to_mission", true)) and is_instance_valid(MissionManager) and MissionManager.has_method("notify_arrest"):
 		MissionManager.notify_arrest(suspect_id)
 	arrested.emit(self)
+	CombatBus.get_bus().suspect_arrested.emit(self)
 
 
 func _on_wounded() -> void:
@@ -1333,6 +1334,7 @@ func go_to_hospital() -> void:
 		arrestable.force_state(ArrestableComponent.State.CUFFED)
 		arrestable.arrested.emit()
 	stop_escort()
+	remove_from_group(PartnerCombat.WAITING_GROUP)
 	mode = Mode.IN_VEHICLE
 	vehicle = null
 	handle.enabled = false

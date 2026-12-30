@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_gear")
 item_id = &"forensic_kit_basic"
+model_id = &"kit"
 name_key = "SHOP_FORENSIC_KIT_BASIC"
 kind = &"evidence"
 uses_max = 10

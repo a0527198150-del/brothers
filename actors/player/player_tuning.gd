@@ -28,6 +28,10 @@ extends Resource
 @export var camera_distance: float = 2.7
 @export var camera_height: float = 1.6
 @export var crouch_camera_height: float = 1.15
+## The wounded officer sits on the ground: the camera looks down at him from further away.
+@export var wounded_camera_height: float = 1.5
+@export var wounded_camera_distance: float = 3.3
+@export var wounded_camera_tilt_deg: float = -16.0
 @export var shoulder_offset: float = 0.55
 @export var shoulder_swap_rate: float = 8.0
 @export var camera_follow_rate: float = 16.0

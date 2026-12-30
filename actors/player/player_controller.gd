@@ -836,14 +836,22 @@ func _update_camera(delta: float) -> void:
 		var assist: Vector2 = gear.get_assist_turn(delta)
 		_yaw += assist.x
 		_pitch = clampf(_pitch + assist.y, deg_to_rad(tuning.pitch_min_deg), deg_to_rad(tuning.pitch_max_deg))
-	var height: float = tuning.crouch_camera_height if crouching or mode == Mode.WOUNDED else tuning.camera_height
+	var down: bool = mode == Mode.WOUNDED
+	var height: float = tuning.camera_height
+	if down:
+		height = tuning.wounded_camera_height
+	elif crouching:
+		height = tuning.crouch_camera_height
 	var wanted: Vector3 = global_position + Vector3.UP * height
 	var follow: float = 1.0 - exp(-tuning.camera_follow_rate * delta)
 	_rig.global_position = _rig.global_position.lerp(wanted, follow)
 	_rig.rotation = Vector3(0.0, _yaw + gear.view_offset.x, 0.0)
-	_pitch_node.rotation = Vector3(_pitch + gear.view_offset.y, 0.0, 0.0)
+	var tilt: float = deg_to_rad(tuning.wounded_camera_tilt_deg) if down else 0.0
+	_pitch_node.rotation = Vector3(_pitch + gear.view_offset.y + tilt, 0.0, 0.0)
 	var in_view: bool = gear.view_mode != PlayerGear.View.NONE
 	var wanted_arm: float = 0.0 if in_view else (tuning.aim_camera_distance if gear.aiming else tuning.camera_distance)
+	if down:
+		wanted_arm = tuning.wounded_camera_distance
 	_arm_length = lerpf(_arm_length, wanted_arm, 1.0 - exp(-tuning.aim_zoom_rate * delta))
 	_arm.spring_length = _arm_length
 	camera.fov = lerpf(camera.fov, gear.get_wanted_fov(tuning.fov_deg), 1.0 - exp(-tuning.aim_zoom_rate * delta))
@@ -852,7 +860,7 @@ func _update_camera(delta: float) -> void:
 		camera.rotation = Vector3(rng.randf_range(-shake, shake), rng.randf_range(-shake, shake), rng.randf_range(-shake, shake) * 0.5)
 	elif camera.rotation != Vector3.ZERO:
 		camera.rotation = Vector3.ZERO
-	var shoulder_target: float = 0.0 if in_view else tuning.shoulder_offset * (1.0 if right_shoulder else -1.0)
+	var shoulder_target: float = 0.0 if in_view or down else tuning.shoulder_offset * (1.0 if right_shoulder else -1.0)
 	_shoulder_x = lerpf(_shoulder_x, shoulder_target, 1.0 - exp(-tuning.shoulder_swap_rate * delta))
 	_arm.position = Vector3(_shoulder_x, 0.0, 0.0)
 

@@ -17,6 +17,8 @@ signal trigger_blocked(reason: StringName)
 signal civilian_hit(victim: Node3D)
 ## A suspect was put out of action. [param cause] = GearItemData id, &"tackle", &"dog", &"fall".
 signal suspect_neutralized(suspect: Node3D, cause: StringName, non_lethal: bool)
+## A suspect is in cuffs (by anybody).
+signal suspect_arrested(suspect: Node3D)
 ## A suspect was hit but goes on; [param zone] = CombatMath.ZONE_*.
 signal suspect_hit(suspect: Node3D, zone: StringName, cause: StringName)
 signal severe_injury_started(suspect: Node3D)

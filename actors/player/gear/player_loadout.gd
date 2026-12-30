@@ -545,6 +545,33 @@ func refill_free() -> void:
 	_after_change()
 
 
+## Takes [param share] of the spare rounds away (hospital on hard: half of what he fired is not given back).
+func lose_ammo(share: float) -> void:
+	for id: StringName in _carried_firearms():
+		if loose.has(id):
+			loose[id] = int(float(int(loose[id])) * (1.0 - share))
+		var counts: Array = get_spares(id).duplicate()
+		var keep: int = ceili(float(counts.size()) * (1.0 - share))
+		while counts.size() > keep:
+			counts.remove_at(counts.size() - 1)
+		if spare.has(id):
+			spare[id] = counts
+	_after_change()
+
+
+## Something that costs nothing is not full (taser cartridges, spray, kits, vest).
+func needs_free_refill() -> bool:
+	for id: StringName in GearCatalog.IDS:
+		var item: GearItemData = GearCatalog.get_item(id)
+		if not is_unlocked(id) or item.kind == GearItemData.KIND_GRENADE:
+			continue
+		if item.uses_max > 0 and id != GearCatalog.SPIKES and get_uses(id) < item.uses_max:
+			return true
+		if item.kind == GearItemData.KIND_TASER and get_loaded(id) + get_spares(id).size() < item.magazines_max:
+			return true
+	return vest != &"" and vest_condition < GearCatalog.get_item(vest).vest_capacity - 0.5
+
+
 ## Grenades are used up: takes one from what the station owns.
 func spend_owned(id: StringName) -> void:
 	var owned: int = EconomySystem.get_owned_count(id)
@@ -552,14 +579,18 @@ func spend_owned(id: StringName) -> void:
 		EconomySystem.owned_items[String(id)] = owned - 1
 
 
-## A partner's ammunition box in a raid: two pistol magazines and one load for the long gun.
-func take_ammo_box() -> void:
+## A partner's ammunition box in a raid: up to two loads for every firearm he carries. False = he had everything.
+func take_ammo_box() -> bool:
+	var took: bool = false
 	for id: StringName in _carried_firearms():
 		for i: int in 2:
 			if _packs_missing(id) > 0:
 				_add_pack(id)
-	note.emit("COMBAT_NOTE_AMMO_BOX")
-	_after_change()
+				took = true
+	if took:
+		note.emit("COMBAT_NOTE_AMMO_BOX")
+		_after_change()
+	return took
 
 
 # --- vest ------------------------------------------------------------------------------------------------------

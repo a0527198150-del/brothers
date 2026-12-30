@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_gear")
 item_id = &"weapon_light"
+model_id = &"weapon_light"
 name_key = "SHOP_WEAPON_LIGHT"
 kind = &"upgrade"
 fits_item = &"service_pistol"

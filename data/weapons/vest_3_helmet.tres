@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_gear")
 item_id = &"vest_3_helmet"
+model_id = &"vest_helmet"
 name_key = "SHOP_VEST_3_HELMET"
 kind = &"vest"
 slot = &"vest"
