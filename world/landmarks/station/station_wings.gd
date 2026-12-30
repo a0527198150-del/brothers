@@ -235,8 +235,8 @@ func set_floor_power(storey: int, on: bool) -> void:
 	if not is_dressed or kit == null or not FLOORS.has(storey):
 		return
 	for zone_id: StringName in POWER[FLOORS.find(storey)]:
-		# The basement keeps one weak emergency lamp, so the fuse box can be found.
-		var dark: LandmarkLights.State = LandmarkLights.State.DIM if zone_id in [&"power", &"b_hall"] else LandmarkLights.State.OFF
+		# Weak emergency lamps on the way down, so the fuse box can be found.
+		var dark: LandmarkLights.State = LandmarkLights.State.DIM if zone_id in [&"power", &"b_hall", &"stairs_0"] else LandmarkLights.State.OFF
 		kit.lights.set_state(LandmarkLights.State.ON if on else dark, zone_id)
 
 
@@ -500,7 +500,7 @@ func _lobby(k: InteriorKit) -> void:
 
 func _floor_1(k: InteriorKit) -> void:
 	k.begin_storey(1, Y1, 3.0, Y2 - Y1 - 3.0)
-	k.room(&"hall_1", Rect2(-HX, -16.0, HX * 2.0, 8.4), {"floor": &"in_floor_tile", "wall": &"in_wall_dado_blue", "ceiling": &"in_ceiling_tile", "level": 0.65, "day": 0.05, "facade": &""})
+	k.room(&"hall_1", Rect2(-HX, -16.0, HX * 2.0, 8.4), {"floor": &"in_floor_tile", "wall": &"in_wall_dado_blue", "ceiling": &"in_ceiling_tile", "level": 0.65, "day": 0.12, "facade": &""})
 	k.replace_room(&"hall_1", [Rect2(-5.9, -16.0, 5.8, 6.0), Rect2(-HX, -10.0, HX * 2.0, 2.4)])
 	k.room(&"office", Rect2(-HX, -7.6, 7.7, 7.3), {"floor": &"in_carpet_blue", "wall": &"in_wood_panel", "ceiling": &"in_ceiling", "level": 0.65, "day": 0.3, "lamp": InteriorKit.LAMP_WARM, "facade": &""})
 	k.room(&"detectives", Rect2(-5.0, -7.6, 10.0, 7.3), {"floor": &"in_floor_wood", "wall": &"in_plaster_cream", "ceiling": &"in_ceiling_tile", "level": 0.7, "day": 0.3, "facade": &""})
@@ -688,7 +688,7 @@ func _archive_lab_camera(k: InteriorKit) -> void:
 
 func _floor_2(k: InteriorKit) -> void:
 	k.begin_storey(2, Y2, 2.95, ROOF_Y - Y2 - 2.95)
-	k.room(&"hall_2", Rect2(-HX, -16.0, HX * 2.0, 8.4), {"floor": &"in_floor_lino_green", "wall": &"in_wall_dado_green", "ceiling": &"in_ceiling_old", "level": 0.6, "day": 0.05, "facade": &""})
+	k.room(&"hall_2", Rect2(-HX, -16.0, HX * 2.0, 8.4), {"floor": &"in_floor_lino_green", "wall": &"in_wall_dado_green", "ceiling": &"in_ceiling_old", "level": 0.6, "day": 0.12, "facade": &""})
 	k.replace_room(&"hall_2", [Rect2(-5.9, -16.0, 5.8, 6.0), Rect2(-HX, -10.0, HX * 2.0, 2.4)])
 	k.room(&"clinic", Rect2(-HX, -7.6, 8.7, 7.3), {"floor": &"in_floor_tile", "wall": &"in_tile_green", "ceiling": &"in_ceiling_tile", "level": 0.9, "day": 0.3, "facade": &""})
 	k.room(&"rest", Rect2(-4.0, -7.6, 6.0, 7.3), {"floor": &"in_floor_wood", "wall": &"in_wallpaper_blue", "ceiling": &"in_ceiling", "level": 0.5, "day": 0.3, "lamp": InteriorKit.LAMP_WARM, "facade": &""})

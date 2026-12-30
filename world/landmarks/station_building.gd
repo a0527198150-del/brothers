@@ -266,10 +266,10 @@ func set_room_built(room_id: StringName, built: bool) -> void:
 	if wings != null:
 		wings.set_room(room_id, built)
 	if room_id == &"youth_club" and is_inside_tree():
-		var manager: LandmarkManager = LandmarkManager.find(get_tree())
-		if manager != null and manager.has_landmark(&"youth_club"):
-			manager.set_state(&"youth_club", &"set:renovated", built)
-			manager.set_state(&"youth_club", &"set:old", not built)
+		var manager: Node = get_tree().get_first_node_in_group(&"landmark_manager")
+		if manager != null and bool(manager.call(&"has_landmark", &"club")):
+			manager.call(&"set_state", &"club", &"set:renovated", built)
+			manager.call(&"set_state", &"club", &"set:old", not built)
 	room_changed.emit(room_id, built)
 
 
@@ -943,7 +943,7 @@ func _label(key: String, pos: Vector3, color: Color) -> Label3D:
 	var label: Label3D = Label3D.new()
 	label.name = "Label_%s" % key
 	label.text = tr(key)
-	label.font = UIManager.get_font(&"ui_bold")
+	label.font = KitServices.get_font()
 	label.font_size = LABEL_FONT_SIZE
 	label.pixel_size = LABEL_PIXEL_SIZE
 	label.outline_size = 0

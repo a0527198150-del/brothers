@@ -13,6 +13,8 @@ extends Landmark
 
 const KEY_FLAG: StringName = &"main_hq_keys"
 const PHASE: StringName = &"phase"
+## Daylight in the rooms counts this much more while no lamp burns.
+const UNLIT_DAY_GAIN: float = 2.2
 const PHASES: Array[StringName] = [&"abandoned", &"half", &"restored"]
 const WINGS: Array[StringName] = [&"academy", &"achievements"]
 const LOT: Vector2 = Vector2(56.0, 56.0)
@@ -188,6 +190,7 @@ func _show_phase() -> void:
 	kit.set_shown(&"war_dust", phase == &"abandoned")
 	kit.set_shown(&"war_half", phase == &"half")
 	kit.set_shown(&"war_on", restored)
+	kit.lights.day_gain = 1.0 if restored else UNLIT_DAY_GAIN
 	kit.lights.set_state(LandmarkLights.State.ON if restored else LandmarkLights.State.OFF)
 	if phase == &"half":
 		for id: StringName in HALLS:
