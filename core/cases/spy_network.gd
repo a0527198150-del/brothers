@@ -279,7 +279,7 @@ func _write_line(report: Dictionary, spy_id: StringName, day: int) -> Dictionary
 	elif kind in ["car", "photo"]:
 		args["place_key"] = str(info["where_key"])
 	if kind in ["car", "photo"]:
-		var plate: String = PlateRegistry.make_plate(_rng)
+		var plate: String = PlateLookup.make_plate(_rng)
 		line["plate"] = plate
 		args["plate"] = TabletText.ltr(plate)
 	if kind == "rumour":

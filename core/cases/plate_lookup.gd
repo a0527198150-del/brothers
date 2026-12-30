@@ -1,4 +1,4 @@
-class_name PlateRegistry
+class_name PlateLookup
 extends RefCounted
 ## What dispatch knows about a licence plate (partE §5.9): owner, colour and model, and whether it is stolen or
 ## wanted. The answer for a plate is always the same (drawn from the plate itself), unless the city says more.

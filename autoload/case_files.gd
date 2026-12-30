@@ -21,7 +21,7 @@ var lab: ForensicLab = ForensicLab.new(evidence)
 var board: CaseBoard = CaseBoard.new(evidence)
 var spies: SpyNetwork = SpyNetwork.new()
 var informant: Informant = Informant.new()
-var plates: PlateRegistry = PlateRegistry.new()
+var plates: PlateLookup = PlateLookup.new()
 ## Named suspects already interrogated: id -> {"outcome", "day"}.
 var interrogated: Dictionary = {}
 ## Men who will talk at a quiet place: {"place", "location", "at_h", "until_h", "district", "seed", "facts"}.
@@ -255,7 +255,7 @@ func _on_spy_task_done(spy_id: StringName, task_id: StringName, success: bool) -
 		&"photo_cars":
 			var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 			rng.randomize()
-			var plate: String = PlateRegistry.make_plate(rng)
+			var plate: String = PlateLookup.make_plate(rng)
 			CameraSystem.add_wanted_plate(plate)
 			add_evidence(&"spy_photo", {"district": district, "plate": plate, "finder_key": name_key, "place_key": str(spies.get_info(spy_id)["where_key"])})
 		&"observe", &"rumours", &"find_place":

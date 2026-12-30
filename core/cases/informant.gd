@@ -61,7 +61,7 @@ func buy(offer: StringName, district: int) -> Dictionary:
 	if not spots.is_empty():
 		tip["spot"] = String(spots[_rng.randi_range(0, spots.size() - 1)])
 	if offer == &"medium":
-		tip["plate"] = PlateRegistry.make_plate(_rng)
+		tip["plate"] = PlateLookup.make_plate(_rng)
 	if offer == &"big":
 		tip["case"] = String(CaseFiles.board.get_case_of_district(district))
 	if price > 0:

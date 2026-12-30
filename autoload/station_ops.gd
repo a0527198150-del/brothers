@@ -65,7 +65,7 @@ func _ready() -> void:
 	fleet.job_done.connect(_on_fleet_job_done)
 	booking.sent_to_jail.connect(func(_ids: Array[int]) -> void: inbox.check_story(&"cells_full"))
 	booking.record_added.connect(_on_arrest_recorded)
-	booking.booked.connect(func(_id: int) -> void: stats.add(&"booked"))
+	booking.booked.connect(_on_booked)
 	booking.suspect_returned.connect(_on_suspect_returned)
 	stats.stat_changed.connect(func(_stat: StringName, _value: int) -> void: check_trophies())
 	city.hot_spot_cleaned.connect(func(_spot: StringName, _district: int) -> void: stats.add(&"hot_spots"))
@@ -319,6 +319,30 @@ func _on_fleet_job_done(vehicle_id: int, kind: StringName) -> void:
 
 func _on_arrest_recorded(record_id: int) -> void:
 	stats.add_arrest(StationData.b(booking.get_record(record_id)["clean"]))
+
+
+## Tells the books how clean an arrest was once the call or the mission is over.
+func set_arrest_clean(record_id: int, clean: bool) -> void:
+	var record: Dictionary = booking.get_record(record_id)
+	if record.is_empty() or StationData.b(record["clean"]) == clean:
+		return
+	record["clean"] = clean
+	if not clean:
+		stats.undo_clean_arrest()
+	booking.record_changed.emit(record_id)
+
+
+## What the desk kept as evidence goes to the evidence store too (one piece of every kind).
+func _on_booked(record_id: int) -> void:
+	stats.add(&"booked")
+	var record: Dictionary = booking.get_record(record_id)
+	var kinds: Array[String] = []
+	for item: Variant in StationData.list(record["tagged"]):
+		var def_id: String = str(booking.get_item(str(item)).get("evidence_def", ""))
+		if def_id == "" or kinds.has(def_id):
+			continue
+		kinds.append(def_id)
+		CaseFiles.add_evidence(StringName(def_id), {"district": StationData.i(record["district"]), "record": record_id, "quality": 70})
 
 
 func _on_suspect_returned(record_id: int) -> void:

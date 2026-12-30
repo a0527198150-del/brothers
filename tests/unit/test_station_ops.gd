@@ -109,7 +109,7 @@ func test_paint_and_sirens() -> void:
 	assert_eq(StationOps.fleet.get_paint(car), &"paint_city_blue")
 	StationOps.fleet.buy_upgrade(car, &"siren_hilo")
 	pass_hours(2.0)
-	assert_eq(StationOps.fleet.get_siren_tones(car), [0, 2] as Array[int])
+	assert_eq(StationOps.fleet.get_siren_tones(car), [0, 1, 3] as Array[int])
 
 
 func test_repair_costs_ten_percent_a_stage() -> void:

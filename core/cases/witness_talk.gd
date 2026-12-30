@@ -51,7 +51,7 @@ static func create(district_index: int, seed_value: int, scene: Dictionary = {},
 		if field == "color" and rng.randf() < StationData.f(talk._data["conflict_chance"]):
 			index = (index + 1) % options.size()
 		talk.facts[field] = str(options[index % options.size()])
-	talk.facts["plate"] = str(scene.get("plate", PlateRegistry.make_plate(rng)))
+	talk.facts["plate"] = str(scene.get("plate", PlateLookup.make_plate(rng)))
 	if talk.scared:
 		var places: Array = talk._data["meet_places"]
 		talk.meet_place = places[rng.randi_range(0, places.size() - 1)]

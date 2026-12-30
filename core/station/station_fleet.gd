@@ -314,9 +314,9 @@ func get_paint(vehicle_id: int) -> StringName:
 	return &"paint_classic"
 
 
-## Siren tones fitted besides the wail that every police car has.
+## Siren tones of a vehicle (PoliceCar.SirenTone): lights only and the wail come with every police car.
 func get_siren_tones(vehicle_id: int) -> Array[int]:
-	var tones: Array[int] = [0]
+	var tones: Array[int] = [0, 1]
 	for id: Variant in StationData.list(get_vehicle(vehicle_id).get("upgrades", [])):
 		var effects: Dictionary = StationData.dict(get_upgrade(StringName(str(id))).get("effects", {}))
 		if effects.has("tone"):

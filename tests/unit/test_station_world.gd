@@ -1,0 +1,126 @@
+extends StationWorldCase
+## The station link in the real game world: every terminal opens its screen with E and closes with Esc, a man goes
+## from the handcuffs to the bench, a hot spot is cleared, a ceremony starts by walking in.
+
+
+func test_every_terminal_opens_and_closes() -> void:
+	await spawn_world()
+	assert_not_null(link, "station link in the world")
+	give_money(1000)
+	StationOps.booking.add_arrest({"look_seed": 5, "charges": ["theft"]})
+	StationOps.booking.load_in_car(1)
+	StationOps.booking.deliver_car()
+	for id: StringName in StationTerminals.POINTS:
+		var ok: bool = await use(link.terminals.points[id])
+		assert_true(ok, "%s: E reaches it" % id)
+		assert_true(link.screen != null and link.screen.is_open, "%s: its screen opens" % id)
+		await get_tree().process_frame
+		await press_key(KEY_ESCAPE)
+		assert_true(link.screen == null, "%s: Esc closes it" % id)
+		if link.screen != null:
+			link.screen.close()
+		await get_tree().process_frame
+
+
+func test_closed_before_mission_0_4() -> void:
+	await spawn_world([&"m_0_1"])
+	link.terminals.refresh()
+	assert_false(link.terminals.points[&"armory"].enabled, "counter closed in chapter 0")
+	assert_true(link.terminals.points[&"rest"].enabled, "the camp bed works")
+
+
+func test_street_arrest_to_the_bench() -> void:
+	await spawn_world()
+	var man: Suspect = world.spawn_suspect({"position": world.car.global_position + Vector3(3.0, 0.0, 0.0), "archetype": &"thief", "look_seed": 77, "report_to_mission": false,
+		"arrest_info": {"charges": ["burglary"], "district": 0}}) as Suspect
+	await frames(3)
+	link.arrests.step(0.5)
+	man.arrestable.force_state(ArrestableComponent.State.CUFFED) if man.arrestable.has_method(&"force_state") else man.arrestable.finish_cuffing()
+	if ArrestFlow.get_record_of(man) == 0:
+		man.arrested.emit(man)
+	var record_id: int = ArrestFlow.get_record_of(man)
+	assert_true(record_id > 0, "a record was opened")
+	assert_eq(StationOps.booking.get_record(record_id)["true_charges"], ["burglary"] as Array[String])
+	man.complete_search()
+	assert_true(man.load_into(world.car), "into the rear door of the player's car")
+	assert_eq(str(StationOps.booking.get_record(record_id)["stage"]), "car")
+	# The car stands in front of the station: he goes in to the desk.
+	link.arrests.step(0.5)
+	assert_eq(str(StationOps.booking.get_record(record_id)["stage"]), "desk")
+	link.people.refresh()
+	assert_true(link.people.waiting.has(record_id), "he sits on the bench")
+	StationOps.booking.auto_book(record_id, StationOps.rooms.get_cell_capacity())
+	link.people.refresh()
+	link.people.refresh()
+	assert_true(link.people.prisoners.has(record_id), "he sits in the cell")
+	assert_false(link.people.waiting.has(record_id))
+
+
+func test_ceremony_when_he_walks_in() -> void:
+	await spawn_world()
+	set_rank(2)
+	RankSystem.pending_ceremonies.assign([2])
+	assert_eq(StationLink.get_badge_rank(), 1, "old badge until the ceremony")
+	for _n: int in 80:
+		await get_tree().process_frame
+		if link.screen != null:
+			break
+	assert_true(link.screen is ScreenCeremony, "the ceremony starts in the lobby")
+	assert_false(RankSystem.has_pending_ceremony())
+	assert_eq((world.player.look as HumanLook).insignia_rank, 2, "the new badge is on the uniform")
+
+
+func test_clothes_change_the_player() -> void:
+	await spawn_world()
+	give_money(0, 5000)
+	set_rank(5)
+	RankSystem.pending_ceremonies.clear()
+	StationOps.wardrobe.changed.emit()
+	var before: Color = world.player.look.shirt_color
+	assert_eq(StationOps.buy(&"dress_uniform"), &"", "bought")
+	assert_true(world.player.look.gold_trim, "dress uniform on the player's own model")
+	assert_eq(world.player.model.look, world.player.look)
+	assert_true(before != world.player.look.shirt_color or world.player.look.gold_trim)
+
+
+func test_car_gets_the_upgrades() -> void:
+	await spawn_world()
+	var before: float = world.car.tuning.max_speed_kmh
+	give_money(60000)
+	set_rank(9)
+	assert_eq(StationOps.buy(&"garage"), &"", "Buddy's workshop first")
+	pass_hours(7.0)
+	var car_id: int = StationData.i(StationOps.fleet.get_active()["id"])
+	for id: StringName in [&"upg_engine_1", &"upg_engine_2"]:
+		assert_eq(StationOps.fleet.buy_upgrade(car_id, id), &"")
+		pass_hours(13.0)
+	assert_true(world.car.tuning.max_speed_kmh > before * 1.05, "faster after the second engine stage")
+	assert_eq(StationOps.fleet.buy_upgrade(car_id, &"siren_hilo"), &"")
+	pass_hours(2.0)
+	assert_true(world.car.available_tones.has(PoliceCar.SirenTone.HI_LO))
+	assert_false(world.car.available_tones.has(PoliceCar.SirenTone.RUMBLER))
+
+
+func test_hot_spot_is_cleared_once() -> void:
+	await spawn_world()
+	var spot: StringName = &"hs_0_3"
+	world.player.global_position = StationOps.city.get_spot_position(spot) + Vector3(0.0, 0.3, 30.0)
+	world.streamer.update_now()
+	await frames(4)
+	assert_true(link.hot_spots.spawn(spot), "men stand there")
+	var men: Array = link.hot_spots.active["men"]
+	assert_eq(men.size(), StationData.i(StationOps.city.get_spot(spot)["men"]))
+	await frames(2)
+	var crime: float = CrimeSystem.get_crime(0)
+	link.arrests.step(0.5)
+	for man: Suspect in men:
+		man.arrested.emit(man)
+	link.hot_spots.step()
+	assert_true(StationOps.city.is_spot_cleaned(spot), "cleaned")
+	assert_near(CrimeSystem.get_crime(0), crime - 5.0, 3.0, "crime went down")
+	assert_eq(link.field.boxes.size(), 1, "they left something")
+	var box: EvidenceBox = link.field.boxes[0]
+	var count: int = CaseFiles.evidence.items.size()
+	assert_true(await use(box.item), "into the bag with E")
+	assert_eq(CaseFiles.evidence.items.size(), count + 1)
+	assert_false(link.hot_spots.spawn(spot) and StationOps.city.clean_spot(spot), "only once")

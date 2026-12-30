@@ -329,8 +329,8 @@ func test_plates_answer_the_same_every_time() -> void:
 	assert_eq(str(CaseFiles.plates.look_up("3KLM482")["status"]), "stolen")
 	CameraSystem.add_wanted_plate("3KLM482")
 	assert_eq(str(CaseFiles.plates.look_up("3KLM482")["status"]), "wanted")
-	assert_false(PlateRegistry.get_answer_text(first).contains("{"))
-	assert_near(PlateRegistry.get_answer_seconds(false), 3.0, 0.01)
+	assert_false(PlateLookup.get_answer_text(first).contains("{"))
+	assert_near(PlateLookup.get_answer_seconds(false), 3.0, 0.01)
 
 
 func test_tail_meter() -> void:

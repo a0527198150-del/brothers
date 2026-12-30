@@ -38,6 +38,12 @@ func add_arrest(clean: bool) -> void:
 		set_value(&"clean_streak", 0)
 
 
+## An arrest that was counted as clean turned out not to be (somebody was hurt, one got away).
+func undo_clean_arrest() -> void:
+	set_value(&"clean_arrests", maxi(get_value(&"clean_arrests") - 1, 0))
+	set_value(&"clean_streak", 0)
+
+
 ## Share of clean arrests, 0..1.
 func get_clean_share() -> float:
 	return float(get_value(&"clean_arrests")) / float(maxi(get_value(&"arrests"), 1))

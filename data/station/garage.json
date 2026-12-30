@@ -227,7 +227,7 @@
 			"level": 1,
 			"hours": 1,
 			"effects": {
-				"tone": 1,
+				"tone": 2,
 				"yield_faster": 1.1
 			}
 		},
@@ -237,7 +237,7 @@
 			"level": 1,
 			"hours": 1,
 			"effects": {
-				"tone": 2,
+				"tone": 3,
 				"heard_farther": 1.2
 			}
 		},
