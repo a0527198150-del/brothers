@@ -12,6 +12,8 @@ const GLASS_SHADER: String = "res://shaders/vehicle_glass.gdshader"
 const NEAR_BY_QUALITY: Array[float] = [26.0, 42.0, 70.0]
 const MAX_SEAT_KINDS: int = 8
 const HEAD_LEFT: int = 1
+## Bit of v_people.x (vehicle_body.gdshader).
+const INSIDE_BIT: int = 20
 const HEAD_RIGHT: int = 2
 const TAIL_LEFT: int = 4
 const TAIL_RIGHT: int = 8
@@ -29,6 +31,7 @@ var dents: Vector4 = Vector4.ZERO
 var wheels: Vector4 = Vector4.ZERO
 var suspension: Vector4 = Vector4.ZERO
 var people: Vector4 = Vector4.ZERO
+var _inside: bool = false
 var plate: Vector4 = Vector4(482.0, 18.0, 17.0, 0.0)
 var extra: Vector4 = Vector4.ZERO
 var plate_text: String = ""
@@ -245,8 +248,14 @@ func set_people_seed(value: int) -> void:
 	_push_people()
 
 
+## The camera sits on the driver's seat: the lid that darkens the cabin from outside is not drawn.
+func set_seen_from_inside(on: bool) -> void:
+	_inside = on
+	_push_people()
+
+
 func _push_people() -> void:
-	people.x = float(_people_mask)
+	people.x = float(_people_mask | ((1 << INSIDE_BIT) if _inside else 0))
 	people.y = float(_people_kinds)
 	people.z = float(_broken_lamps)
 	_push(&"v_people", people)

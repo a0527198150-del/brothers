@@ -29,9 +29,13 @@ const CAMERA_MODE_COUNT: int = 4
 const KMH_PER_MPS: float = 3.6
 const GRAVITY: float = 9.8
 const HEADLIGHT_SPOT_RANGE_M: float = 42.0
-const HEADLIGHT_SPOT_ANGLE_DEG: float = 30.0
-const HEADLIGHT_SPOT_ENERGY: float = 3.5
-const HEADLIGHT_SPOT_TILT_DEG: float = 5.0
+const HEADLIGHT_SPOT_ANGLE_DEG: float = 33.0
+const HEADLIGHT_SPOT_ENERGY: float = 15.0
+const HEADLIGHT_SPOT_TILT_DEG: float = 9.0
+## The light source stands a little above the lamp: at the lamp's own height the beam only grazes the road and
+## nothing of it is seen.
+const HEADLIGHT_SPOT_LIFT_M: float = 0.8
+const HEADLIGHT_SPOT_FADE: float = 0.7
 const HEADLIGHT_COLOR: Color = Color(1.0, 0.96, 0.86)
 const BAR_LIGHT_RANGE_M: float = 12.0
 const BAR_LIGHT_ENERGY_DAY: float = 0.12
@@ -1171,10 +1175,11 @@ func _ensure_spots() -> void:
 	for side: float in [1.0, -1.0]:
 		var spot: SpotLight3D = SpotLight3D.new()
 		spot.name = "HeadlightSpot%s" % ("L" if side > 0.0 else "R")
-		spot.position = Vector3(half * side, spec.wheel_radius * 2.1, spec.length * 0.5 + 0.05)
+		spot.position = Vector3(half * side, spec.wheel_radius * 2.1 + HEADLIGHT_SPOT_LIFT_M, spec.length * 0.5 + 0.05)
 		spot.rotation = Vector3(-deg_to_rad(HEADLIGHT_SPOT_TILT_DEG), PI, 0.0)
 		spot.spot_range = HEADLIGHT_SPOT_RANGE_M
 		spot.spot_angle = HEADLIGHT_SPOT_ANGLE_DEG
+		spot.spot_attenuation = HEADLIGHT_SPOT_FADE
 		spot.light_energy = HEADLIGHT_SPOT_ENERGY
 		spot.light_color = HEADLIGHT_COLOR
 		spot.shadow_enabled = false

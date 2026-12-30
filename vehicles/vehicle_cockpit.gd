@@ -10,6 +10,8 @@ const MIRROR_SIZE: Vector2i = Vector2i(192, 64)
 const MIRROR_INTERVAL_S: float = 0.1
 const WHEEL_TURNS: float = 4.2
 const LOOK_RATE: float = 6.0
+const MAX_FOV: float = 68.0
+const SKIN: Color = Color(0.72, 0.52, 0.4)
 
 var camera: Camera3D = null
 var _wheel: Node3D = null
@@ -39,7 +41,10 @@ class Dials:
 		_dial(Vector2(120, 66), 56.0, clampf(speed_kmh / max_kmh, 0.0, 1.0), 9, max_kmh)
 		_dial(Vector2(392, 66), 56.0, clampf(rpm / 7000.0, 0.0, 1.0), 8, 7.0)
 		var letter: String = "R" if gear < 0 else str(gear)
-		draw_string(font, Vector2(243, 74), letter, HORIZONTAL_ALIGNMENT_LEFT, -1, 36, Color(0.95, 0.96, 0.98))
+		var digits: String = str(roundi(speed_kmh))
+		var width: float = font.get_string_size(digits, HORIZONTAL_ALIGNMENT_LEFT, -1, 46).x
+		draw_string(font, Vector2(256.0 - width * 0.5, 54), digits, HORIZONTAL_ALIGNMENT_LEFT, -1, 46, Color(0.95, 0.96, 0.98))
+		draw_string(font, Vector2(247, 86), letter, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color(0.92, 0.72, 0.28))
 		draw_circle(Vector2(256, 100), 6.0, Color(0.2, 0.45, 1.0) if siren else Color(0.05, 0.07, 0.12))
 		draw_circle(Vector2(282, 100), 6.0, Color(1.0, 0.55, 0.05) if stage >= 2 else Color(0.1, 0.06, 0.03))
 		draw_circle(Vector2(230, 100), 6.0, Color(0.15, 0.85, 0.35) if night > 0.3 else Color(0.03, 0.1, 0.05))
@@ -71,10 +76,15 @@ func setup(vehicle: DrivableVehicle) -> void:
 	var width: float = vehicle.spec.width
 	var kit: VehicleKit = VehicleKit.new()
 	var center_x: float = -head.x
-	kit.use(VehicleKit.Part.FIXED, Color(0.075, 0.075, 0.08), VehicleKit.Finish.CLOTH)
+	kit.use(VehicleKit.Part.FIXED, Color(0.13, 0.13, 0.14), VehicleKit.Finish.CLOTH)
 	kit.slab(Vector3(center_x, -0.4, 0.78), Vector3(width * 0.94, 0.26, 0.5), 0.06)
+	kit.slab(Vector3(center_x, -0.37, 1.16), Vector3(width * 0.94, 0.14, 0.5), 0.04)
 	kit.slab(Vector3(0.0, -0.265, 0.66), Vector3(0.42, 0.09, 0.26), 0.035)
-	kit.use(VehicleKit.Part.FIXED, Color(0.05, 0.05, 0.055), VehicleKit.Finish.CLOTH)
+	kit.use(VehicleKit.Part.FIXED, Color(0.1, 0.1, 0.105), VehicleKit.Finish.CLOTH)
+	# Doors, floor and the lap: nothing of the street shows through the body.
+	for side: float in [1.0, -1.0]:
+		kit.slab(Vector3(center_x + width * 0.48 * side, -0.56, 0.1), Vector3(0.05, 0.56, 1.9), 0.02)
+	kit.slab(Vector3(center_x, -0.86, 0.1), Vector3(width * 0.96, 0.06, 2.0), 0.02)
 	# Windshield posts, roof edge, door sills.
 	var roof: float = vehicle.spec.height - head.y - 0.02
 	if vehicle.spec.has_siren and vehicle.spec.kind == VehicleSpec.KIND_CAR:
@@ -84,7 +94,7 @@ func setup(vehicle: DrivableVehicle) -> void:
 		var x: float = center_x + width * 0.42 * side
 		kit.bar(Vector3(center_x + width * 0.46 * side, -0.3, 0.98), Vector3(x - 0.06 * side, roof, 0.3), 0.06, 0.075)
 		kit.bar(Vector3(center_x + width * 0.47 * side, -0.27, 1.0), Vector3(center_x + width * 0.47 * side, -0.27, -0.6), 0.07)
-	kit.slab(Vector3(center_x, roof + 0.02, 0.1), Vector3(width * 0.84, 0.05, 0.5), 0.02)
+	kit.slab(Vector3(center_x, roof + 0.045, 0.06), Vector3(width * 0.84, 0.05, 0.46), 0.02)
 	kit.slab(Vector3(center_x, roof - 0.075, 0.36), Vector3(0.27, 0.09, 0.03), 0.015)
 	_parts = MeshInstance3D.new()
 	_parts.mesh = kit.build_mesh()
@@ -107,14 +117,14 @@ func _build_wheel() -> void:
 	kit.slab(Vector3.ZERO, Vector3(0.11, 0.09, 0.04), 0.02)
 	for a: float in [0.0, PI, -PI * 0.5]:
 		kit.bar(Vector3.ZERO, Vector3(cos(a), sin(a), 0.0) * 0.175, 0.018, 0.04)
-	# Hands (dark gloves) at ten to two.
-	kit.use(VehicleKit.Part.FIXED, Color(0.045, 0.045, 0.05), VehicleKit.Finish.CLOTH)
+	# Hands at ten to two, sleeves of the uniform.
+	kit.use(VehicleKit.Part.FIXED, SKIN, VehicleKit.Finish.MATTE)
 	for side: float in [1.0, -1.0]:
 		var at: Vector3 = Vector3(0.165 * side, 0.07, -0.01)
 		kit.ball(at, Vector3(0.036, 0.05, 0.036), 8)
 		kit.use(VehicleKit.Part.FIXED, Color(0.1, 0.15, 0.32), VehicleKit.Finish.CLOTH)
 		kit.rod(at + Vector3(0.012 * side, -0.02, -0.03), at + Vector3(0.09 * side, -0.24, -0.3), 0.036, 0.05, 8, false)
-		kit.use(VehicleKit.Part.FIXED, Color(0.045, 0.045, 0.05), VehicleKit.Finish.CLOTH)
+		kit.use(VehicleKit.Part.FIXED, SKIN, VehicleKit.Finish.MATTE)
 	var mesh: MeshInstance3D = MeshInstance3D.new()
 	mesh.mesh = kit.build_mesh()
 	mesh.set_surface_override_material(0, VehicleModel.get_body_material())
@@ -176,6 +186,7 @@ func _build_mirror(vehicle: DrivableVehicle, at: Vector3) -> void:
 func set_active(vehicle: DrivableVehicle, on: bool) -> void:
 	visible = on
 	vehicle.model.set_seat(0, not on and vehicle.is_seat_taken(0), vehicle.model.get_seat_who(0))
+	vehicle.model.set_seen_from_inside(on)
 	_dial_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS if on else SubViewport.UPDATE_DISABLED
 	if on:
 		camera.make_current()
@@ -184,7 +195,7 @@ func set_active(vehicle: DrivableVehicle, on: bool) -> void:
 
 
 func update(vehicle: DrivableVehicle, delta: float, fov: float) -> void:
-	camera.fov = minf(fov, 78.0)
+	camera.fov = minf(fov, MAX_FOV)
 	var back: bool = Input.is_action_pressed(&"look_back")
 	var turn: float = PI if back else clampf(vehicle.steering * 0.5, -0.25, 0.25)
 	_look = lerpf(_look, turn, 1.0 - exp(-LOOK_RATE * delta))

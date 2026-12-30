@@ -15,6 +15,8 @@ const RUN_OVER_KMH: float = 25.0
 ## The "get out" prompt goes away above this speed and comes back below the other.
 const PROMPT_OFF_KMH: float = 12.0
 const PROMPT_ON_KMH: float = 3.0
+## And it stays only this long at a time.
+const PROMPT_S: float = 5.0
 const TOW_REACH_M: float = 9.0
 const DISPATCH: StringName = &"dispatch"
 
@@ -30,6 +32,7 @@ var network: RoadNetwork = null
 var spikes: SpikeKit = null
 var _warm: bool = false
 var _prompt_on: bool = true
+var _prompt_s: float = 0.0
 
 
 func _init() -> void:
@@ -210,7 +213,7 @@ func _on_player_crashed(speed_change: float, other: Node, _local: Vector3) -> vo
 	AngryDriver.get_out(hit, get_lead())
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if not _warm:
 		_warm = VehicleModel.prewarm(PREWARM)
 	if world == null:
@@ -221,20 +224,28 @@ func _process(_delta: float) -> void:
 	if car != null and not locked and Input.is_action_just_pressed(&"mark"):
 		mark_ahead()
 	if car != null:
-		_update_exit_prompt(car)
+		_update_exit_prompt(car, delta)
 
 
-func _update_exit_prompt(car: DrivableVehicle) -> void:
+## "[E] out" shows for a few seconds after he sat down and whenever he stops, not over the road all the way.
+func _update_exit_prompt(car: DrivableVehicle, delta: float) -> void:
 	var v: float = absf(car.get_speed_kmh())
+	if _prompt_s > 0.0:
+		_prompt_s -= delta
+		if _prompt_s <= 0.0:
+			(world.get(&"prompts") as PromptsHud).show_prompt(&"", "")
 	if _prompt_on and v > PROMPT_OFF_KMH:
 		_prompt_on = false
-		(world.get(&"prompts") as PromptsHud).show_prompt(&"", "")
+		if _prompt_s > 0.0:
+			_prompt_s = 0.0
+			(world.get(&"prompts") as PromptsHud).show_prompt(&"", "")
 	elif not _prompt_on and v < PROMPT_ON_KMH:
 		_prompt_on = true
 		_show_exit_prompt(car)
 
 
 func _show_exit_prompt(car: DrivableVehicle) -> void:
+	_prompt_s = PROMPT_S
 	(world.get(&"prompts") as PromptsHud).show_prompt(&"exit_vehicle", "SLICE_PROMPT_EXIT_CAR" if car.spec.is_police() else "DRIVE_PROMPT_EXIT")
 
 

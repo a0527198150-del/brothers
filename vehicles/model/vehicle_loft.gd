@@ -234,7 +234,7 @@ static func glasshouse(kit: VehicleKit, shape: VehicleShape) -> void:
 			var y: float = shape.deck_at(z) + 0.004
 			rows2.append(PackedVector3Array([Vector3(w, y, z), Vector3(w * 0.75, y + shape.crown * 0.5, z), Vector3(0.0, y
 					+ shape.crown, z), Vector3(-w * 0.75, y + shape.crown * 0.5, z), Vector3(-w, y, z)]))
-		kit.use(VehicleKit.Part.FIXED, shape.interior_color * 0.55, VehicleKit.Finish.CLOTH)
+		kit.use(VehicleKit.Part.FIXED, shape.interior_color * 0.55, VehicleKit.Finish.INSIDE)
 		kit.grid_facing(rows2, Vector3.UP)
 
 
@@ -572,11 +572,11 @@ static func interior(kit: VehicleKit, shape: VehicleShape, seats: PackedVector3A
 		return
 	var belt: float = shape.deck_at(shape.glass_z.x)
 	var w: float = shape.glass_half_base * 0.93
-	kit.use(VehicleKit.Part.FIXED, shape.interior_color * 0.6, VehicleKit.Finish.CLOTH)
+	kit.use(VehicleKit.Part.FIXED, shape.interior_color * 0.6, VehicleKit.Finish.INSIDE)
 	kit.slab(Vector3(0.0, belt + 0.0, shape.glass_z.x - 0.32), Vector3(w * 2.0, 0.09, 0.42), 0.03)
 	var driver: Vector3 = seats[0]
 	var hub: Vector3 = Vector3(driver.x, driver.y - 0.27, driver.z + 0.44)
-	kit.use(VehicleKit.Part.FIXED, Color(0.03, 0.03, 0.032), VehicleKit.Finish.SATIN)
+	kit.use(VehicleKit.Part.FIXED, Color(0.03, 0.03, 0.032), VehicleKit.Finish.INSIDE)
 	kit.ring(Transform3D(Basis(Vector3.RIGHT, 0.45), hub), 0.18, 0.016, 14, 5)
 	kit.bar(hub + Vector3(-0.16, 0, 0), hub + Vector3(0.16, 0, 0), 0.02, 0.05)
 	kit.use(VehicleKit.Part.FIXED, shape.interior_color, VehicleKit.Finish.CLOTH)
@@ -587,6 +587,7 @@ static func interior(kit: VehicleKit, shape: VehicleShape, seats: PackedVector3A
 			kit.slab(Vector3(0.0, belt + 0.1, z), Vector3(w * 1.8, 0.34, 0.14), 0.05, Basis(Vector3.RIGHT, -0.2))
 		else:
 			for x: float in x_list:
+				kit.use(VehicleKit.Part.FIXED, shape.interior_color, VehicleKit.Finish.INSIDE if row == 0 and x == driver.x else VehicleKit.Finish.CLOTH)
 				var head_y: float = seats[0].y
 				var back_h: float = maxf(head_y - 0.12 - (belt - 0.06), 0.1)
 				kit.slab(Vector3(x, belt - 0.06 + back_h * 0.5, z), Vector3(0.46, back_h, 0.13), 0.05, Basis(Vector3.RIGHT, -0.2))

@@ -1,6 +1,6 @@
 class_name DriveHud
 extends CanvasLayer
-## What the driver sees while he drives: the speedometer with gear, siren, damage and flat tyres (beside the minimap), the
+## What the driver sees while he drives: the speedometer with gear, siren, damage and flat tyres (above the minimap), the
 ## computer's plate card, and the meter of what is going on - a chase (is he getting away, heat), a tail (distance
 ## and suspicion) or a race (place, lap, time). Everything is drawn by three small canvas items, so it costs a
 ## handful of draw calls; numbers are drawn separately from Hebrew words.
@@ -8,8 +8,8 @@ extends CanvasLayer
 const LAYER_INDEX: int = 17
 const DIAL_SIZE: Vector2 = Vector2(210.0, 210.0)
 const EDGE: float = 22.0
-## Room of the round minimap in the bottom right corner.
-const MAP_WIDTH: float = 176.0
+## Height of the round minimap in the bottom right corner with its margin: the dial stands on it.
+const MAP_HEIGHT: float = 192.0
 const NAVY: Color = Color(0.043, 0.075, 0.145, 0.78)
 const SILVER: Color = Color(0.78, 0.8, 0.84)
 const DIM: Color = Color(0.5, 0.55, 0.62)
@@ -33,9 +33,11 @@ var _refresh_s: float = 0.0
 var _beep: AudioStreamPlayer = null
 
 
-## Round speedometer.
+## Round speedometer: the face is one quad with a shader, the numbers stand on it.
 class Dial:
 	extends Control
+	const FACE_SHADER: String = "res://shaders/ui_speed_dial.gdshader"
+	const RPM_FULL: float = 6200.0
 	var speed: float = 0.0
 	var top: float = 160.0
 	var gear: int = 1
@@ -44,49 +46,56 @@ class Dial:
 	var tone_text: String = ""
 	var stage: int = 0
 	var flats: int = 0
-	var hazard: int = 0
 	var lights_off: bool = false
 	var blink: float = 0.0
 	var bold: Font = null
 	var title: Font = null
 	var small: Font = null
+	var _face: ColorRect = null
+	var _paint: ShaderMaterial = null
+
+	func _ready() -> void:
+		_face = ColorRect.new()
+		_face.name = "Face"
+		_face.show_behind_parent = true
+		_face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_paint = ShaderMaterial.new()
+		_paint.shader = load(FACE_SHADER) as Shader
+		_face.material = _paint
+		add_child(_face)
+
+	func get_step() -> int:
+		return 20 if top <= 200.0 else 40
+
+	## The face follows the values (called with every refresh).
+	func paint_face() -> void:
+		var t: float = clampf(speed / top, 0.0, 1.0)
+		_paint.set_shader_parameter(&"value", t)
+		_paint.set_shader_parameter(&"rpm", clampf(rpm / RPM_FULL, 0.0, 1.0))
+		_paint.set_shader_parameter(&"top_speed", top)
+		_paint.set_shader_parameter(&"tick_step", float(get_step()))
+		_paint.set_shader_parameter(&"arc_color", SILVER.lerp(ORANGE, smoothstep(0.6, 0.85, t)).lerp(RED, smoothstep(0.85, 1.0, t)))
+		_paint.set_shader_parameter(&"siren", 1.0 if siren else 0.0)
+		_paint.set_shader_parameter(&"phase", fmod(blink, 0.5) * 2.0)
 
 	func _draw() -> void:
 		var c: Vector2 = size * 0.5
 		var r: float = size.x * 0.5 - 6.0
-		draw_circle(c, r, NAVY)
-		draw_arc(c, r, 0.0, TAU, 64, Color(1, 1, 1, 0.12), 2.0, true)
-		var a0: float = PI * 0.75
-		var a1: float = PI * 2.25
-		draw_arc(c, r - 9.0, a0, a1, 48, Color(1, 1, 1, 0.14), 7.0, true)
-		var t: float = clampf(speed / top, 0.0, 1.0)
-		var color: Color = SILVER.lerp(ORANGE, smoothstep(0.6, 0.85, t)).lerp(RED, smoothstep(0.85, 1.0, t))
-		if t > 0.005:
-			draw_arc(c, r - 9.0, a0, lerpf(a0, a1, t), 48, color, 7.0, true)
-		var step: int = 20 if top <= 200.0 else 40
+		if stage > 0 or flats > 0:
+			_draw_damage(c + Vector2(0.0, -58.0))
+		_center(title, str(roundi(speed)), c + Vector2(0.0, -4.0), 52, Color.WHITE)
+		_center(bold, "R" if gear < 0 else str(gear), c + Vector2(0.0, 58.0), 24, GOLD)
+		var step: int = get_step() * 2
 		var v: int = 0
 		while v <= int(top):
-			var a: float = lerpf(a0, a1, float(v) / top)
-			var d: Vector2 = Vector2.from_angle(a)
-			draw_line(c + d * (r - 24.0), c + d * (r - 16.0), SILVER if v % (step * 2) == 0 else DIM, 2.0, true)
-			if v % (step * 2) == 0:
-				_center(small, str(v), c + d * (r - 37.0), 13, DIM)
+			_center(small, str(v), c + Vector2.from_angle(lerpf(PI * 0.75, PI * 2.25, float(v) / top)) * (r - 37.0), 13, DIM)
 			v += step
-		_center(title, str(roundi(speed)), c + Vector2(0.0, -4.0), 52, Color.WHITE)
 		_center(small, tr("DRIVE_KMH"), c + Vector2(0.0, 30.0), 14, DIM)
-		_center(bold, "R" if gear < 0 else str(gear), c + Vector2(0.0, 58.0), 24, GOLD)
-		# rpm: a thin inner arc.
-		var turn: float = clampf(rpm / 6200.0, 0.0, 1.0)
-		draw_arc(c, r - 17.0, a0, lerpf(a0, a1, turn), 40, Color(BLUE, 0.75), 2.0, true)
 		if siren:
-			var on: bool = fmod(blink, 0.5) < 0.25
-			draw_circle(c + Vector2(-34.0, 62.0), 6.0, RED if on else Color(RED, 0.25))
-			draw_circle(c + Vector2(34.0, 62.0), 6.0, BLUE if not on else Color(BLUE, 0.25))
 			_center(small, tone_text, c + Vector2(0.0, 82.0), 13, SILVER)
 		elif lights_off:
 			_center(small, tr("DRIVE_LIGHTS_OFF"), c + Vector2(0.0, 82.0), 13, ORANGE)
-		if stage > 0 or flats > 0:
-			_draw_damage(c + Vector2(0.0, -58.0))
 
 	## A small car with its hurt: colour by stage, flat wheels in red.
 	func _draw_damage(at: Vector2) -> void:
@@ -146,9 +155,9 @@ class Meter:
 			draw_rect(line, Color(1, 1, 1, 0.13))
 			draw_rect(Rect2(line.end.x - line.size.x * 0.68, line.position.y, line.size.x * 0.45, line.size.y), Color(GREEN, 0.45))
 			var x: float = line.end.x - line.size.x * clampf(second, 0.0, 1.0)
-			draw_circle(Vector2(x, line.position.y + 2.0), 5.0, Color.WHITE)
+			draw_rect(Rect2(x - 2.5, line.position.y - 4.0, 5.0, 12.0), Color.WHITE)
 		for i: int in stars:
-			draw_circle(Vector2(24.0 + 15.0 * float(i), 57.0), 4.0, ORANGE if stars < 4 else RED)
+			draw_rect(Rect2(20.0 + 14.0 * float(i), 54.0, 9.0, 5.0), ORANGE if stars < 4 else RED)
 		if not note.is_empty():
 			_right(small, note, Vector2(size.x - 18.0, 61.0 if mode == &"chase" else 74.0), 15, SILVER)
 
@@ -226,7 +235,7 @@ func _ready() -> void:
 	dial.bold = UIManager.get_font(&"ui_bold")
 	dial.title = UIManager.get_font(&"title")
 	dial.small = UIManager.get_font(&"ui")
-	_pin(dial, root, DIAL_SIZE, 1.0, 1.0, Vector2(-MAP_WIDTH - EDGE, -EDGE * 0.6))
+	_pin(dial, root, DIAL_SIZE, 1.0, 1.0, Vector2(-4.0, -MAP_HEIGHT))
 	meter = Meter.new()
 	meter.name = "Meter"
 	meter.bold = dial.bold
@@ -237,7 +246,7 @@ func _ready() -> void:
 	card.bold = dial.bold
 	card.small = dial.small
 	card.title = dial.title
-	_pin(card, root, Vector2(430.0, 90.0), 1.0, 1.0, Vector2(-EDGE, -EDGE - DIAL_SIZE.y - 14.0))
+	_pin(card, root, Vector2(430.0, 90.0), 0.5, 0.0, Vector2(60.0, EDGE + 84.0 + 10.0))
 	_beep = AudioStreamPlayer.new()
 	_beep.bus = Constants.BUS_UI
 	add_child(_beep)
@@ -279,6 +288,7 @@ func _process(delta: float) -> void:
 
 
 func _update_dial(car: DrivableVehicle) -> void:
+	card.visible = source == null or source.stops.current == null or not source.stops.current.talking
 	dial.visible = car != null and car.camera_mode != DrivableVehicle.CameraMode.COCKPIT
 	if not dial.visible:
 		return
@@ -291,6 +301,7 @@ func _update_dial(car: DrivableVehicle) -> void:
 	dial.stage = car.get_damage_stage()
 	dial.flats = car.damage.flat_count()
 	dial.lights_off = car.lights_off
+	dial.paint_face()
 	dial.queue_redraw()
 
 

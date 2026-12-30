@@ -32,6 +32,9 @@ const HARD_BRAKE: float = 6.8
 const MIN_CORNER_MPS: float = 3.4
 const GRAVITY: float = 9.8
 const SIDE_CLEARANCE_M: float = 0.55
+## "Beside him" (not in front): bumper gap and speed difference.
+const BESIDE_AHEAD_M: float = 1.0
+const BESIDE_SPEED_MPS: float = 9.0
 const PERSON_CLEARANCE_M: float = 1.6
 const GAP_STILL_M: float = 2.2
 const GAP_S: float = 0.9
@@ -58,6 +61,7 @@ class Obstacle:
 	## Its speed along the path.
 	var speed: float = 0.0
 	var half_width: float = 1.0
+	var behind: bool = false
 	var person: bool = false
 
 
@@ -620,13 +624,17 @@ func _add_obstacle(node: Node3D, at: Vector3, velocity: Vector3, half_length: fl
 	else:
 		best_s = rel.dot(dir)
 		side = rel.dot(dir.cross(Vector3.UP))
-	if best_s <= 0.05 and rel.dot(vehicle.global_basis.z) < 0.0:
-		return
+	var behind: bool = best_s <= 0.05 and rel.dot(vehicle.global_basis.z) < 0.0
+	if behind:
+		best_s = rel.dot(vehicle.global_basis.z)
+		if person or best_s < -vehicle.spec.length:
+			return
 	# A car standing across takes its length as width.
 	var across: float = absf(facing.dot(dir.cross(Vector3.UP)))
 	var o: Obstacle = Obstacle.new()
 	o.node = node
 	o.person = person
+	o.behind = behind
 	o.side = side
 	o.half_width = lerpf(half_width, half_length, across)
 	o.ahead = best_s - lerpf(half_length, half_width, across) - vehicle.spec.length * 0.5
@@ -635,7 +643,7 @@ func _add_obstacle(node: Node3D, at: Vector3, velocity: Vector3, half_length: fl
 		# Where he will be in a second.
 		o.side += velocity.dot(dir.cross(Vector3.UP)) * 0.8
 		o.half_width += absf(velocity.dot(dir.cross(Vector3.UP))) * 0.5
-	if o.ahead < -vehicle.spec.length:
+	if o.ahead < -vehicle.spec.length * 2.0:
 		return
 	obstacles.append(o)
 
@@ -647,10 +655,11 @@ func _need(o: Obstacle, clearance: float) -> float:
 
 ## Picks the side to pass on: hurried drivers go round everything, others only round what stands still for a while.
 func _choose_side() -> void:
+	want_lateral = _beside(want_lateral)
 	var wish: float = want_lateral
 	var slowest: Obstacle = null
 	for o: Obstacle in obstacles:
-		if absf(o.side - wish) < _need(o, SIDE_CLEARANCE_M) and (slowest == null or o.ahead < slowest.ahead):
+		if not o.behind and absf(o.side - wish) < _need(o, SIDE_CLEARANCE_M) and (slowest == null or o.ahead < slowest.ahead):
 			slowest = o
 	if slowest == null:
 		_blocked_s = 0.0
@@ -670,7 +679,21 @@ func _choose_side() -> void:
 			best_cost = cost
 			best = candidate
 		candidate += 0.65
-	want_lateral = best
+	want_lateral = _beside(best)
+
+
+## Somebody drives right beside him: he keeps to his own side of him instead of leaning on him.
+func _beside(wish: float) -> float:
+	var me: float = actual_lateral() if path.size() >= 2 else lateral
+	var out: float = wish
+	for o: Obstacle in obstacles:
+		if o.person or o.ahead > BESIDE_AHEAD_M or o.ahead < -vehicle.spec.length * 2.0 or absf(o.speed - vehicle.get_speed_mps()) > BESIDE_SPEED_MPS:
+			continue
+		var need: float = _need(o, SIDE_CLEARANCE_M)
+		if absf(o.side - me) < 0.8:
+			continue
+		out = minf(out, o.side - need) if o.side > me else maxf(out, o.side + need)
+	return clampf(out, LEFT_LIMIT_M, RIGHT_LIMIT_M)
 
 
 func _side_cost(candidate: float, wish: float) -> float:
@@ -679,7 +702,7 @@ func _side_cost(candidate: float, wish: float) -> float:
 	for o: Obstacle in obstacles:
 		var need: float = _need(o, PERSON_CLEARANCE_M if o.person else SIDE_CLEARANCE_M)
 		var overlap: float = need - absf(o.side - candidate)
-		if overlap <= 0.0:
+		if overlap <= 0.0 or o.behind:
 			continue
 		var closing: float = mine - o.speed
 		if closing <= 0.2:
@@ -756,6 +779,8 @@ func _choose_speed() -> void:
 	if stop < INF:
 		speed = minf(speed, sqrt(2.0 * brake * 0.85 * maxf(stop, 0.0)))
 	for o: Obstacle in obstacles:
+		if o.behind:
+			continue
 		var clear: float = absf(o.side - lateral) - _need(o, 0.0)
 		if o.person:
 			if clear > PERSON_CLEARANCE_M:
@@ -797,6 +822,9 @@ func _drive(delta: float) -> void:
 	var to: Vector3 = aim - rear
 	to.y = 0.0
 	var angle: float = vehicle.global_basis.z.signed_angle_to(to, Vector3.UP) if to.length_squared() > 0.25 else 0.0
+	if direct_point == Vector3.INF and v > 3.0 and path_left() <= 0.0:
+		# Past the end of the path at speed: straight on until he stands, not round to the last point.
+		angle = 0.0
 	var wanted: float = atan2(2.0 * vehicle.spec.wheelbase() * sin(angle), maxf(to.length(), 2.0))
 	if absf(angle) > 1.7:
 		wanted = signf(angle) * 0.6

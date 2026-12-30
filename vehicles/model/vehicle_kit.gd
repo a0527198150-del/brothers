@@ -13,7 +13,8 @@ extends VehicleMeshKit
 enum Part { PAINT_A, PAINT_B, FIXED, CHROME, HEAD, TAIL, REVERSE, TURN, BAR, DECAL, TINT_DECAL, PLATE, NUMBER,
 		PERSON, GLASS }
 ## Finish (UV2.y) of FIXED parts.
-enum Finish { MATTE, SATIN, METAL, CLOTH, GLOSS }
+## INSIDE = like cloth, but gone when the camera sits in the car (its own cockpit takes the place).
+enum Finish { MATTE, SATIN, METAL, CLOTH, GLOSS, INSIDE }
 
 const RUBBER: Color = Color(0.035, 0.035, 0.038)
 const PLASTIC: Color = Color(0.05, 0.05, 0.055)

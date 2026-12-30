@@ -34,6 +34,8 @@ varying float param;
 varying vec3 tint;
 varying vec3 local_pos;
 
+// Bit of v_people.x: the camera sits inside (VehicleModel.INSIDE_BIT).
+const int INSIDE_BIT = 20;
 const float GLYPH_W = 48.0 / 1024.0;
 const float GLYPH_H = 96.0 / 1024.0;
 
@@ -57,6 +59,10 @@ void vertex() {
 	part = int(UV2.x + 0.5);
 	param = UV2.y;
 	tint = to_linear(COLOR.rgb);
+	if (((part == 10 && param > 1.5) || (part == 2 && param > 4.5)) && bit(v_people.x, INSIDE_BIT)) {
+		// Seen from the driver's seat: the lid under the windows is away, the cockpit has its own dashboard.
+		VERTEX = vec3(0.0);
+	}
 	int wheel = int(CUSTOM0.w + 0.5);
 	if (wheel > 0) {
 		vec3 c = CUSTOM0.xyz;
@@ -190,7 +196,7 @@ void fragment() {
 		}
 	} else if (part == 2) {
 		int finish = int(param + 0.5);
-		rough = finish == 0 ? 0.78 : (finish == 1 ? 0.45 : (finish == 2 ? 0.34 : (finish == 3 ? 0.9 : 0.2)));
+		rough = finish == 0 ? 0.78 : (finish == 1 ? 0.45 : (finish == 2 ? 0.34 : (finish == 3 || finish == 5 ? 0.9 : 0.2)));
 		metal = finish == 2 ? 0.75 : 0.0;
 	} else if (part == 3) {
 		base = vec3(0.62, 0.63, 0.65);
