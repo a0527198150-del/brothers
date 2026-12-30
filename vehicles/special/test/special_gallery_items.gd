@@ -86,6 +86,12 @@ static func build(root: Node3D, id: String, args: PackedStringArray) -> Node3D:
 		drone.is_flying = id != "drone_ground"
 		drone._air = Vector3.ZERO
 		return drone
+	if id == "ship":
+		var water: TestWater = TestWater.new()
+		root.add_child(water)
+		var ship: CargoShip = CargoShip.create()
+		root.add_child(ship)
+		return ship
 	if id.begins_with("metro"):
 		return _metro(root, id)
 	return null

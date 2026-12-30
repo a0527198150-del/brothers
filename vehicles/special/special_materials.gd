@@ -25,6 +25,7 @@ const PAINTS: Dictionary[StringName, Array] = {
 	&"cabin_white": [Color(0.82, 0.83, 0.82), 0.42, 0.05, 0.4],
 	&"cabin_cream": [Color(0.74, 0.7, 0.6), 0.5, 0.0, 0.6],
 	&"deck_grey": [Color(0.4, 0.42, 0.44), 0.88, 0.0, 0.7],
+	&"deck_green": [Color(0.09, 0.19, 0.14), 0.9, 0.0, 0.8],
 	&"deck_teak": [Color(0.44, 0.3, 0.17), 0.65, 0.0, 0.6],
 	&"wood_dark": [Color(0.2, 0.12, 0.07), 0.5, 0.0, 0.5],
 	&"rubber_grey": [Color(0.24, 0.25, 0.26), 0.8, 0.0, 0.5],
@@ -147,7 +148,7 @@ static func get_dirt_texture(heavy: bool = false) -> Texture2D:
 	noise.fractal_gain = 0.62
 	noise.seed = 71
 	var ramp: Gradient = Gradient.new()
-	ramp.set_color(0, Color(0.7, 0.66, 0.61) if heavy else Color(0.86, 0.85, 0.83))
+	ramp.set_color(0, Color(0.78, 0.745, 0.7) if heavy else Color(0.86, 0.85, 0.83))
 	ramp.set_color(1, Color(1.0, 1.0, 1.0))
 	ramp.set_offset(0, 0.18)
 	ramp.set_offset(1, 0.7)

@@ -77,6 +77,8 @@ func add_tube(id: StringName, path: PackedVector3Array, radius: float, segments:
 
 ## A flat rectangle [param a]-[param b]-[param c]-[param d] seen from the side [param facing] points to.
 func add_panel(id: StringName, a: Vector3, b: Vector3, c: Vector3, d: Vector3, facing: Vector3) -> void:
+	if (b - a).cross(c - a).length() + (c - a).cross(d - a).length() < 0.00001:
+		return
 	var st: SurfaceTool = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	_add_tri(st, a, b, c, facing)

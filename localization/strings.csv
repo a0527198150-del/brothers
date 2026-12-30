@@ -1588,3 +1588,7 @@ AIR_TEXT_POLICE,משטרה
 AIR_POLICE_HELICOPTER,מסוק משטרה
 AIR_PRIVATE_HELICOPTER,מסוק פרטי
 AIR_PROMPT_PILOT_DOOR,לפתוח את דלת הטייס
+SHIP_NORTH_STAR,כוכב הצפון
+SHIP_SOUTH_WIND,רוח דרומית
+SHIP_IRON_GULL,שחף הברזל
+SHIP_LONG_ROAD,הדרך הארוכה
