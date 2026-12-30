@@ -10,6 +10,9 @@ enum Level { NEAR, MID, FAR }
 ## A think never gets more than this much time at once (after a long abstract spell).
 const MAX_THINK_DELTA_S: float = 1.0
 
+## Camera of a cut-scene far from the player (ScenePlayer sets it, INF = none): who stands before it is near too.
+static var scene_eye: Vector3 = Vector3.INF
+
 ## Level of the last update().
 var level: Level = Level.NEAR
 ## Time gathered since the last think (passed to the tree as its delta).
@@ -27,6 +30,11 @@ static func level_for_distance(distance_m: float) -> Level:
 	if distance_m <= Constants.AI_MID_RADIUS_M:
 		return Level.MID
 	return Level.FAR
+
+
+## The distance that counts for somebody at [param at]: to the player ([param distance_m]) or to the scene's camera.
+static func with_scene(distance_m: float, at: Vector3) -> float:
+	return minf(distance_m, at.distance_to(scene_eye)) if scene_eye.is_finite() else distance_m
 
 
 ## Think interval for a level; -1 = abstract (no thinking).

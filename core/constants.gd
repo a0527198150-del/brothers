@@ -163,7 +163,9 @@ const RENDER_LAYER_HLOD: int = 1 << 1
 const RENDER_LAYER_CAMERA_BUBBLE: int = 1 << 2
 ## Small props hidden from security cameras.
 const RENDER_LAYER_SMALL_DETAILS: int = 1 << 3
-const PLAYER_CAMERA_CULL_MASK: int = RENDER_LAYER_WORLD | RENDER_LAYER_HLOD | RENDER_LAYER_SMALL_DETAILS
+## Names over heads: the game's cameras only, no cut-scenes and no security cameras.
+const RENDER_LAYER_NAMES: int = 1 << 4
+const PLAYER_CAMERA_CULL_MASK: int = RENDER_LAYER_WORLD | RENDER_LAYER_HLOD | RENDER_LAYER_SMALL_DETAILS | RENDER_LAYER_NAMES
 const SECURITY_CAMERA_CULL_MASK: int = RENDER_LAYER_WORLD | RENDER_LAYER_CAMERA_BUBBLE
 
 # --- Audio (CLAUDE.md §8.3, partG audio section) ------------------------------------------------------------------

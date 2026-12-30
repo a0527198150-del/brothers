@@ -127,7 +127,7 @@ func set_manual_step(on: bool) -> void:
 func step(delta: float) -> void:
 	if mode == Mode.HOME:
 		return
-	if lod.update(delta, global_position.distance_to(_focus_position())):
+	if lod.update(delta, AILod.with_scene(global_position.distance_to(_focus_position()), global_position)):
 		think(lod.take_think_delta())
 	_move(delta)
 
@@ -383,6 +383,7 @@ func _move(delta: float) -> void:
 		velocity.z = _desired_velocity.z
 		velocity.y = 0.0 if is_on_floor() else velocity.y - GRAVITY * delta
 		move_and_slide()
+		StepClimb.climb(self, _desired_velocity)
 	else:
 		velocity = Vector3.ZERO
 	model.move_speed = Vector2(velocity.x, velocity.z).length() if moving else 0.0

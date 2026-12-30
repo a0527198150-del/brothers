@@ -7,9 +7,17 @@ extends RefCounted
 ## has regions, or a sidewalk graph given by the world) are followed when present. Detects being stuck
 ## and side-steps. One instance per actor; call desired_velocity() when the actor thinks.
 
+## Optional way round walls (MissionStage sets it): func(steering: AISteering, from: Vector3, goal: Vector3) -> void.
+## Asked in set_goal(); when the straight way is not free it hands over the way a moment later with take_way().
+static var way_finder: Callable = Callable()
+## Bodies nobody has to walk round: the leaves of unlocked doors, which open for whoever comes (MissionStage keeps it).
+static var passable: Array[RID] = []
+
 const PROBE_COUNT: int = 12
 const PROBE_HEIGHT_M: float = 0.9
 const WAYPOINT_REACHED_M: float = 1.0
+## The same on a way round walls and through doors: no cutting of corners.
+const TIGHT_REACHED_M: float = 0.4
 const STUCK_CHECK_S: float = 1.2
 const STUCK_MOVE_M: float = 0.25
 const UNSTUCK_S: float = 0.9
@@ -29,6 +37,7 @@ var body_radius_m: float = 0.32
 ## Use NavigationServer3D paths when the world's navigation map has regions.
 var use_navigation_map: bool = true
 
+var _reached_m: float = WAYPOINT_REACHED_M
 var _stuck_timer: float = 0.0
 var _stuck_from: Vector3 = Vector3.ZERO
 var _unstuck_left: float = 0.0
@@ -39,6 +48,7 @@ var _unstuck_direction: Vector3 = Vector3.ZERO
 ## only waypoint. Returns the number of waypoints.
 func set_goal(body: Node3D, goal: Vector3) -> int:
 	waypoints.clear()
+	_reached_m = WAYPOINT_REACHED_M
 	_stuck_timer = 0.0
 	if body != null and body.is_inside_tree():
 		_stuck_from = body.global_position
@@ -48,14 +58,26 @@ func set_goal(body: Node3D, goal: Vector3) -> int:
 			var path: PackedVector3Array = NavigationServer3D.map_get_path(map, body.global_position, goal, true)
 			for i: int in range(1, path.size()):
 				waypoints.append(path[i])
+	if waypoints.is_empty() and way_finder.is_valid() and body != null and body.is_inside_tree():
+		way_finder.call(self, body.global_position, goal)
 	if waypoints.is_empty():
 		waypoints.append(goal)
 	return waypoints.size()
 
 
+## A way that was looked for in the background ([param way] ends at the goal). Ignored when the goal changed meanwhile.
+func take_way(goal: Vector3, way: PackedVector3Array) -> void:
+	if way.is_empty() or waypoints.is_empty() or not waypoints[-1].is_equal_approx(goal):
+		return
+	waypoints.assign(way)
+	waypoints[-1] = goal
+	_reached_m = TIGHT_REACHED_M
+	detour_side = 0.0
+
+
 ## The next point to walk to (the goal when there are no waypoints left).
 func get_next_point(from: Vector3) -> Vector3:
-	while waypoints.size() > 1 and _flat_distance(from, waypoints[0]) < WAYPOINT_REACHED_M:
+	while waypoints.size() > 1 and _flat_distance(from, waypoints[0]) < _reached_m:
 		waypoints.remove_at(0)
 	return waypoints[0] if not waypoints.is_empty() else from
 
@@ -126,7 +148,7 @@ func clear() -> void:
 func _is_open(space: PhysicsDirectSpaceState3D, from: Vector3, direction: Vector3, length: float, exclude: Array[RID]) -> bool:
 	var origin: Vector3 = from + Vector3.UP * PROBE_HEIGHT_M
 	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(origin, origin + direction * length, collision_mask)
-	query.exclude = exclude
+	query.exclude = exclude if passable.is_empty() else exclude + passable
 	if not space.intersect_ray(query).is_empty():
 		return false
 	if body_radius_m <= 0.0:

@@ -5,6 +5,7 @@ extends Control
 ## cut round by a canvas shader), everything on top from one texture (MapIconSheet): about five draw calls in all, no
 ## extra 3D render.
 
+const AREA_POINTS: int = 48
 const MASK_SHADER: Shader = preload("res://ui/map/mini_map_mask.gdshader")
 const RING_WIDTH: float = 5.0
 const RING_COLOR: Color = Color(0.03, 0.03, 0.04, 0.95)
@@ -224,7 +225,7 @@ func place(world_position: Vector3, to_rim: bool) -> Variant:
 	return MapProjection.clamp_to_circle(center, at, limit)
 
 
-## The unmasked top layer: rim, north, markers, waypoint and the player arrow, all from the icon sheet.
+## The unmasked top layer: rim, north, mission areas, markers, waypoint and the player arrow, all from the icon sheet.
 class MiniMapOverlay:
 	extends Control
 
@@ -237,6 +238,7 @@ class MiniMapOverlay:
 		var radius: float = minimap.get_radius()
 		var sheet: MapIconSheet = minimap._sheet
 		var tex: Texture2D = sheet.get_texture()
+		_draw_areas(center, radius)
 		_put(tex, sheet.region_of(MapIconSheet.KEY_RIM), center)
 		for entry: Dictionary in MapMarkers.shared().get_entries():
 			var kind: StringName = entry["kind"] as StringName
@@ -263,6 +265,22 @@ class MiniMapOverlay:
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		if minimap.distance_text != "":
 			minimap.painter.draw_label(self, minimap.distance_text, pill, MiniMap.DISTANCE_SIZE, MapIcons.OFF_WHITE)
+
+	## Mission areas and search circles, cut off at the rim.
+	func _draw_areas(center: Vector2, radius: float) -> void:
+		for circle: Dictionary in MapMarkers.shared().circles.values():
+			var at: Vector3 = circle["center"] as Vector3
+			var color: Color = circle["color"] as Color
+			var middle: Vector2 = minimap.projection.world_to_map(Vector2(at.x, at.z))
+			var reach: float = float(circle["radius"]) * minimap.projection.pixels_per_meter
+			if middle.distance_to(center) + reach < radius:
+				draw_circle(middle, reach, Color(color, 0.2))
+			var last: Vector2 = middle + Vector2(reach, 0.0)
+			for i: int in range(1, MiniMap.AREA_POINTS + 1):
+				var next: Vector2 = middle + Vector2.from_angle(TAU * float(i) / float(MiniMap.AREA_POINTS)) * reach
+				if last.distance_to(center) < radius and next.distance_to(center) < radius:
+					draw_line(last, next, Color(color, 0.9), 2.0, true)
+				last = next
 
 	func _put(tex: Texture2D, region: Rect2, at: Vector2) -> void:
 		var s: Vector2 = region.size / MapIconSheet.SCALE

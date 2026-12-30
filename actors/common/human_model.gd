@@ -11,7 +11,8 @@ signal footstep(left_foot: bool)
 enum Pose { LOCOMOTION, HANDS_UP, KNEEL_HANDS_ON_HEAD, KNEEL_CUFFED, STAND_CUFFED, PRONE, PRONE_CUFFED,
 		SIT_WOUNDED, LUNGE, KNEEL_WORK, STAND_WORK, SHOUT, CRAWL,
 		SIT_CELL, SIT_TALK,
-		SIT_RIDE, DIRECT_TRAFFIC, LEAN, TALK, SIT_BENCH }
+		SIT_RIDE, DIRECT_TRAFFIC, LEAN, TALK, SIT_BENCH,
+		SIT_CHAIR }
 
 const HIPS: int = HumanMeshBuilder.Bone.HIPS
 const SPINE: int = HumanMeshBuilder.Bone.SPINE
@@ -249,6 +250,8 @@ func animate(delta: float, snap: bool = false) -> void:
 			_rot(ARM_R, 34.0, 0.0, 4.0)
 			_rot(FOREARM_L, 40.0, 0.0, 0.0)
 			_rot(FOREARM_R, 40.0, 0.0, 0.0)
+		Pose.SIT_CHAIR:
+			_pose_sit_chair()
 	if overlay != 0:
 		_target = HumanOverlay.apply(_target, overlay, aim_pitch_deg, overlay_t)
 	_apply(delta, snap)
@@ -453,6 +456,22 @@ func _pose_kneel_work() -> void:
 	_add_rot(ARM_L, work, 0.0, 0.0)
 	_add_rot(ARM_R, -work, 0.0, 0.0)
 	_hips_offset_target = Vector3(0.0, -0.4 * _scale, 0.0)
+
+
+## Sits on a chair or a crate (0.45 m), hands on the knees.
+func _pose_sit_chair() -> void:
+	var breath: float = sin(_time * TAU * BREATH_RATE_HZ)
+	_hips_offset_target = Vector3(0.0, -0.44 * _scale, 0.0)
+	_rot(THIGH_L, 88.0, 0.0, -5.0)
+	_rot(THIGH_R, 88.0, 0.0, 5.0)
+	_rot(SHIN_L, -88.0, 0.0, 0.0)
+	_rot(SHIN_R, -88.0, 0.0, 0.0)
+	_rot(SPINE, -4.0, 0.0, 0.0)
+	_rot(CHEST, 2.0 * breath * 0.5, 0.0, 0.0)
+	_rot(ARM_L, 38.0, 0.0, -ARM_REST_OUT_DEG)
+	_rot(ARM_R, 38.0, 0.0, ARM_REST_OUT_DEG)
+	_rot(FOREARM_L, 42.0, 0.0, 0.0)
+	_rot(FOREARM_R, 42.0, 0.0, 0.0)
 
 
 func _pose_crawl(delta: float) -> void:

@@ -85,6 +85,9 @@ var escort_officer: Node3D = null
 var vehicle: Node3D = null
 ## Optional world hook: func(from: Vector3, threat: Vector3) -> Vector3 (a sidewalk / street point to run to).
 var flee_point_provider: Callable = Callable()
+## Optional: what he does while nobody bothers him (a guard's round, MissionStage): func(think_delta: float) -> void;
+## it moves him with set_desired_velocity() and face().
+var idle_behaviour: Callable = Callable()
 ## Brain.
 var runner: BTRunner
 var decision: BTUtilitySelector
@@ -306,7 +309,7 @@ func step(delta: float) -> void:
 	combat.update_pose()
 	_strike_pose_s = maxf(0.0, _strike_pose_s - delta)
 	var distance: float = global_position.distance_to(_focus_position())
-	if lod.update(delta, distance):
+	if lod.update(delta, AILod.with_scene(distance, global_position)):
 		think(lod.take_think_delta())
 	_update_escape(delta, distance)
 	_apply_visual_lod()
@@ -351,9 +354,14 @@ func gather_facts(origin: Vector3) -> int:
 ## Runs the utility choice for a shout from [param origin]; returns the chosen id.
 func decide(origin: Vector3) -> StringName:
 	gather_facts(origin)
-	var sub: BTRunner = BTRunner.new(decision, runner.blackboard)
-	sub.tick(0.0)
-	choice = runner.blackboard.get_string_name(&"choice", CHOICE_FLEE_FOOT)
+	var forced: StringName = StringName(str(config.get("choice", "")))
+	if CHOICES.has(forced) and not (forced == CHOICE_FLEE_CAR and vehicle == null) and not (forced == CHOICE_HIDE and not _has_hide_spot):
+		# A mission decided what he does (SuspectConfig key "choice").
+		choice = forced
+	else:
+		var sub: BTRunner = BTRunner.new(decision, runner.blackboard)
+		sub.tick(0.0)
+		choice = runner.blackboard.get_string_name(&"choice", CHOICE_FLEE_FOOT)
 	decided.emit(self, choice)
 	return choice
 
@@ -420,6 +428,9 @@ func _score_fight(bb: BTBlackboard) -> float:
 # --- behaviours (BT actions) -----------------------------------------------------------------------
 
 func _act_idle(_bb: BTBlackboard, delta: float) -> int:
+	if idle_behaviour.is_valid():
+		idle_behaviour.call(delta)
+		return BTNode.Status.RUNNING
 	_desired_velocity = Vector3.ZERO
 	model.crouching = false
 	combat.think_idle(delta)
@@ -935,6 +946,22 @@ func get_out_of_car() -> void:
 		_on_car_stopped(&"blocked")
 
 
+## He sits at the wheel of [param car] already and drives off now (missions).
+func drive_off_in(car: Node3D) -> void:
+	if car == null or not is_at_large() or mode == Mode.DRIVING:
+		return
+	vehicle = car
+	choice = CHOICE_FLEE_CAR
+	mode = Mode.TO_CAR
+	arrestable.force_state(ArrestableComponent.State.FLEEING)
+	_enter_getaway_car()
+
+
+## The driver of his getaway car (null when he does not drive).
+func get_driver() -> GetawayDriver:
+	return _driver if _driver != null and is_instance_valid(_driver) else null
+
+
 func _on_car_stopped(reason: StringName) -> void:
 	if reason != &"blocked" or mode != Mode.DRIVING:
 		return
@@ -944,7 +971,8 @@ func _on_car_stopped(reason: StringName) -> void:
 	global_position = get_car_door_point(vehicle)
 	var officer: Node3D = _nearest_officer()
 	var near: bool = officer != null and _flat_distance(officer.global_position, global_position) < 6.0
-	if near and float(config["courage"]) < 0.6:
+	var after_car: StringName = StringName(str(config.get("choice_after_car", "")))
+	if (near and float(config["courage"]) < 0.6 and after_car != CHOICE_FLEE_FOOT) or after_car == CHOICE_SURRENDER:
 		mode = Mode.SURRENDERED
 		arrestable.force_state(ArrestableComponent.State.SURRENDERED)
 	else:
@@ -1042,6 +1070,22 @@ func choose_flee_point() -> Vector3:
 ## Horizontal facing of the body.
 func get_facing() -> Vector3:
 	return Vector3(-sin(_facing_yaw), 0.0, -cos(_facing_yaw))
+
+
+## Walking velocity for idle_behaviour (horizontal, m/s).
+func set_desired_velocity(new_velocity: Vector3) -> void:
+	_desired_velocity = new_velocity
+
+
+## Turns him towards a direction (idle_behaviour, cut-scenes).
+func face(direction: Vector3) -> void:
+	_face(direction)
+
+
+## He is gone now (the end of a scripted escape route, the search area was left).
+func escape_now() -> void:
+	if is_at_large():
+		_escape()
 
 
 ## True while he can still be arrested (not escaped, not cuffed).
@@ -1176,6 +1220,7 @@ func _move(delta: float) -> void:
 		velocity.z = _desired_velocity.z
 		velocity.y = 0.0 if is_on_floor() else velocity.y - GRAVITY * delta
 		move_and_slide()
+		StepClimb.climb(self, _desired_velocity)
 	else:
 		velocity = Vector3.ZERO
 	var flat_speed: float = Vector2(velocity.x, velocity.z).length() if moving else 0.0

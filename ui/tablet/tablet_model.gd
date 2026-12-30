@@ -249,11 +249,14 @@ static func crime_display_value(value: float) -> int:
 # --- Missions ---------------------------------------------------------------------------------------------
 
 ## {"active": StringName (&"" when none), "available": Array[StringName], "completed": Array[StringName]}
-## in story order.
+## in story order, then the side, spy and partner missions.
 static func mission_lists() -> Dictionary:
 	var available: Array[StringName] = []
 	var completed: Array[StringName] = []
-	for mission_id: StringName in MissionManager.get_mission_ids():
+	var ids: Array[StringName] = MissionManager.get_mission_ids()
+	for kind: StringName in [MissionCatalog.KIND_SIDE, MissionCatalog.KIND_SPY, MissionCatalog.KIND_PARTNER]:
+		ids.append_array(MissionManager.get_mission_ids_of(kind))
+	for mission_id: StringName in ids:
 		if MissionManager.is_completed(mission_id):
 			completed.append(mission_id)
 		elif mission_id != MissionManager.active_mission_id and MissionManager.is_available(mission_id):

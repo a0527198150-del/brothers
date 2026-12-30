@@ -274,7 +274,7 @@ func step(delta: float) -> void:
 	if manual_step:
 		health.tick(delta)
 	var distance: float = global_position.distance_to(_focus_position())
-	if lod.update(delta, distance):
+	if lod.update(delta, AILod.with_scene(distance, global_position)):
 		think(lod.take_think_delta())
 	combat.update_pose()
 	_move(delta)
@@ -997,6 +997,25 @@ func ask_to_chase(suspect: Suspect) -> int:
 	return last_request_id
 
 
+# --- mission stage ------------------------------------------------------------------------------------
+
+## Turns him to a point (a talk, a cut-scene).
+func look_at_point(point: Vector3) -> void:
+	_face(point - global_position)
+
+
+## Puts him somewhere at once, looking along the transform's -Z.
+func place_at(where: Transform3D) -> void:
+	if vehicle != null:
+		leave_vehicle()
+	global_position = where.origin + Vector3.UP * 0.1
+	velocity = Vector3.ZERO
+	_desired_velocity = Vector3.ZERO
+	_facing_yaw = where.basis.get_euler().y
+	model.rotation.y = _facing_yaw
+	steering.clear()
+
+
 # --- helpers -------------------------------------------------------------------------------------------
 
 func _should_take_cover() -> bool:
@@ -1160,6 +1179,7 @@ func _move(delta: float) -> void:
 		velocity.z = _desired_velocity.z
 		velocity.y = 0.0 if is_on_floor() else velocity.y - GRAVITY * delta
 		move_and_slide()
+		StepClimb.climb(self, _desired_velocity)
 	else:
 		velocity = Vector3.ZERO
 	model.move_speed = Vector2(velocity.x, velocity.z).length() if moving else 0.0

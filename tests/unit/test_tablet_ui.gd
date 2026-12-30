@@ -301,23 +301,28 @@ func test_map_markers_follow_the_game_state() -> void:
 	if closed_district >= 0:
 		var closed_camera: StringName = CameraSystem.get_district_point_ids(closed_district)[0]
 		assert_false(markers.has(StringName(CityMap.CAMERA_PREFIX + String(closed_camera))), "closed district: none")
-	# An available story mission shows a star where it starts; a running one shows only its objective.
+	# An open story mission shows a star where the player gets it (MissionOffers writes these points: Rafi, the board, a
+	# resident); a running one shows only its objective (MissionStage writes that point). The same with the real world:
+	# test_gameworld_scene::test_map_shows_the_next_mission_and_its_objective.
 	MissionManager.apply_save_state({"completed": CHAPTER_0_MISSIONS, "available": [FIRST_STORY_MISSION],
 		"best_grades": {}})
+	var start: Vector3 = world.get_location(FIRST_STORY_START).origin
+	MissionManager.offer_positions[FIRST_STORY_MISSION] = start
 	city_map.refresh_markers()
 	var star_id: StringName = StringName(CityMap.AVAILABLE_PREFIX + String(FIRST_STORY_MISSION))
 	var star: Dictionary = markers.get_entry(star_id)
 	assert_false(star.is_empty(), "start star")
 	assert_eq(star.get("kind", &""), MapMarkers.KIND_STORY, "story icon")
-	var start: Vector3 = world.get_location(FIRST_STORY_START).origin
-	assert_near((star.get("position", Vector3.ZERO) as Vector3).distance_to(start), 0.0, EPSILON, "at the garage")
+	assert_near((star.get("position", Vector3.ZERO) as Vector3).distance_to(start), 0.0, EPSILON, "where it is offered")
 	assert_true(MissionManager.start_mission(FIRST_STORY_MISSION, true), "mission started")
+	MissionManager.set_objective_position(start)
 	city_map.refresh_markers()
 	assert_true(markers.has(CityMap.OBJECTIVE_MARKER_ID), "objective marked")
 	assert_false(markers.has(star_id), "start star gone while a mission runs")
 	MissionManager.abandon_mission()
 	city_map.refresh_markers()
 	assert_false(markers.has(CityMap.OBJECTIVE_MARKER_ID), "objective cleared")
+	MissionManager.offer_positions.clear()
 	await _free_all([city_map, world])
 
 

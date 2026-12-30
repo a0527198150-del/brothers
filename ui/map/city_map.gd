@@ -15,6 +15,11 @@ const OBJECTIVE_MARKER_ID: StringName = &"mission_objective"
 const STATION_MARKER_ID: StringName = &"station"
 const STATION_LOCATION_ID: StringName = &"loc_station_door"
 const AVAILABLE_PREFIX: String = "mission_"
+## Marker of each mission kind.
+const MISSION_KIND_MARKERS: Dictionary = {
+	MissionCatalog.KIND_STORY: MapMarkers.KIND_STORY, MissionCatalog.KIND_SIDE: MapMarkers.KIND_SIDE,
+	MissionCatalog.KIND_SPY: MapMarkers.KIND_SPY, MissionCatalog.KIND_PARTNER: MapMarkers.KIND_PARTNER,
+}
 const CAMERA_PREFIX: String = "camera_"
 ## A camera marker follows its point when the known position changes by more than this (m).
 const CAMERA_MOVED_M: float = 0.5
@@ -177,24 +182,28 @@ func _update_mission_markers() -> void:
 	var objective: Variant = null
 	if MissionManager.has_active_mission():
 		var step: MissionStep = MissionManager.get_current_step()
-		if step != null:
+		objective = MissionManager.get_objective_position()
+		if objective == null and step != null and step.id == &"":
+			# Missions without a stage (old .tres files): the location of the step.
 			objective = _find_location(step.location_id)
 	if objective != null:
 		MapMarkers.add_marker(OBJECTIVE_MARKER_ID, MapMarkers.KIND_STORY, objective as Vector3)
 	else:
 		MapMarkers.remove_marker(OBJECTIVE_MARKER_ID)
-	# Story missions open now: a gold star where they start (only while no mission runs).
+	# Missions open now, where the player gets them (only while no mission runs): a gold star for the story, a white
+	# exclamation mark for residents, an orange basketball for the little spies, a badge for the partners.
 	var wanted: Array[StringName] = []
 	if not MissionManager.has_active_mission():
-		for mission_id: StringName in TabletModel.mission_lists()["available"] as Array:
-			var data: MissionData = MissionManager.load_mission(mission_id)
-			if data == null or data.steps.is_empty():
-				continue
-			var start: Variant = _find_location(data.steps[0].location_id)
+		for mission_id: StringName in MissionManager.get_open_ids():
+			var start: Variant = MissionManager.offer_positions.get(mission_id, null)
+			if start == null and MissionManager.offer_positions.is_empty():
+				var data: MissionData = MissionManager.load_mission(mission_id)
+				start = _find_location(data.steps[0].location_id) if data != null and not data.steps.is_empty() else null
 			if start == null:
 				continue
 			var marker_id: StringName = StringName(AVAILABLE_PREFIX + String(mission_id))
-			MapMarkers.add_marker(marker_id, MapMarkers.KIND_STORY, start as Vector3)
+			MapMarkers.add_marker(marker_id, MISSION_KIND_MARKERS.get(MissionCatalog.parse_id(mission_id).get("kind", &""),
+				MapMarkers.KIND_STORY) as StringName, start as Vector3)
 			wanted.append(marker_id)
 	for old_id: StringName in _available_ids:
 		if not wanted.has(old_id):

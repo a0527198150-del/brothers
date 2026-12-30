@@ -23,6 +23,10 @@ extends RefCounted
 ##   flee_area_center: Vector3, flee_area_radius: float   keeps the run inside an arena (0 = off)
 ##   left_alone_flee_chance: float   uncuffed and alone for 20 s -> may run (partE §4.1)
 ##   aimed_at, dark_alley: bool   partE §3.2 facts the caller knows (a weapon is pointed at him, dark alley)
+##   choice: StringName        the answer to the first shout, decided by the mission: surrender, flee_foot, flee_car,
+##                             fight, hide ("" = the scored choice)
+##   choice_after_car: StringName  surrender or flee_foot when his car was stopped ("" = by courage)
+##   look: HumanLook           his look (else HumanLook.random_suspect)
 ##   route: Array[Vector3]     getaway route for the car (else straight away from the police)
 ##   weapon: StringName        pistol, shotgun, rifle (EnemyWeapon); only with armed; default by archetype
 ##   morale: int               courage points 0-100 (40 street, 60 soldier, 80 professional, 90 boss, partE §1.6);

@@ -145,19 +145,14 @@ func test_slice_places_station_and_starts_in_lobby() -> void:
 	assert_true(lot.grow(0.1).encloses(plot), "station on its district lot (Street 4 x Liberty)")
 	var lobby: Vector3 = slice.station.get_room_point(StationBuilding.ROOM_LOBBY)
 	assert_true(slice.player.global_position.distance_to(lobby) < 4.0, "player starts in the lobby")
-	var to_rafi: Vector3 = slice.director.rafi.global_position - slice.player.global_position
+	var to_rafi: Vector3 = slice.people.rafi.global_position - slice.player.global_position
 	var facing: Vector3 = -slice.player.global_transform.basis.z
 	assert_true(Vector2(facing.x, facing.z).dot(Vector2(to_rafi.x, to_rafi.z).normalized()) > 0.7, "player faces Rafi")
 	var staff: Vector3 = MissionManager.get_location_position(&"loc_station_staff_room")
 	assert_true(plot.has_point(Vector2(staff.x, staff.z)), "staff room is inside the station")
 	var garage: Vector3 = MissionManager.get_location_position(&"loc_station_garage")
 	assert_true(plot.has_point(Vector2(garage.x, garage.z)), "garage is inside the station")
-	assert_eq(slice.director.locker, slice.station.weapons_locker, "0.1 uses the armory's weapons locker")
-	assert_null_label(slice)
-
-
-func assert_null_label(slice: GameWorld) -> void:
-	assert_true(slice.director.get_node_or_null(^"StationLabel") == null, "no stand-in 'station' label")
+	assert_eq(slice.station.weapons_locker.get_meta(&"mission_id") as StringName, &"weapons_locker", "0.1 uses the armory's weapons locker")
 
 
 func test_player_stands_on_the_station_floor() -> void:
@@ -171,22 +166,14 @@ func test_player_stands_on_the_station_floor() -> void:
 func test_mission_0_1_demo_completes_in_the_station() -> void:
 	var slice: GameWorld = _spawn_slice()
 	await get_tree().physics_frame
-	var done: Array[bool] = [false, false]
-	slice.director.demo_finished.connect(func(completed: bool) -> void:
-		done[0] = true
-		done[1] = completed)
+	# The bot plays it with the real controls (tests/play/run_play.gd plays every mission this way).
 	slice.fast = true
-	Engine.time_scale = 3.0
-	slice.director.run_demo()
+	slice.run_demo()
 	var frames: int = 0
-	while not done[0] and frames < 6000:
-		if RadioSystem.is_busy():
-			RadioSystem.skip_all()
+	while slice.is_demo_running() and frames < 6000:
 		await get_tree().physics_frame
 		frames += 1
-	assert_true(done[0], "demo finished (frames %d)" % frames)
-	assert_true(done[1], "0.1 completed")
-	assert_true(MissionManager.is_completed(Mission01Director.MISSION_ID), "0.1 marked completed")
+	assert_true(MissionManager.is_completed(&"m_0_1"), "0.1 completed (frames %d)" % frames)
 
 
 func _esc() -> InputEventAction:

@@ -305,11 +305,11 @@ MISSION_0_1_OBJ_CUFF,לאזוק את החשוד
 MISSION_0_1_OPT_STREET5,לתפוס אותו לפני שהוא חוצה את רחוב 5
 MISSION_0_1_HINT_STAFF,סייר בתחנה: חדר הצוות
 MISSION_0_1_HINT_CELLS,סייר בתחנה: תאי המעצר
-MISSION_0_1_HINT_GARAGE,סייר בתחנה: המוסך של באדי
+MISSION_0_1_HINT_GARAGE,סייר בתחנה: דבר עם באדי במוסך
 MISSION_0_1_HINT_RAFI,[E] דבר עם רפי
 MISSION_0_1_HINT_MEIR,[E] דבר עם מאיר
 MISSION_0_1_HINT_LOCKER,[E] פתח את ארון הנשק
-MISSION_0_1_HINT_RADIO,הקשר מצפצף – הקשב לשלום
+MISSION_0_1_HINT_RADIO,הקשר מצפצף. הקשב לשלום
 MISSION_0_1_HINT_GROCERY,רוץ למכולת של שאול ברחוב 3 – [Shift] ריצה
 MISSION_0_1_HINT_CHASE,"תפוס את הגנב – [Space] קפיצה מעל הגדר, [F] הפלה"
 MISSION_0_1_HINT_MEIR_CUFFS,מאיר מגיע עם אזיקים
@@ -357,8 +357,8 @@ MISSION_0_3_OPT_UNSEEN,לא להיחשף אף פעם
 MISSION_0_3_OPT_LIST,למצוא את ״רשימת המשלוחים״
 MISSION_0_3_HINT_ARRIVE,הגע ברגל עם רפי ומאיר לדלת האחורית – [Ctrl] התגנבות
 MISSION_0_3_HINT_ORDER_MEIR,[Q] גלגל קשר: מאיר – חכה לסימן
-MISSION_0_3_HINT_ORDER_RAFI,[Q] גלגל קשר: רפי – פתח את המנעול
-MISSION_0_3_HINT_LOCK,רפי פותח את המנעול...
+MISSION_0_3_HINT_ORDER_RAFI,[T] סמן את השער. אחר כך [Q] רפי – פתח את המנעול
+MISSION_0_3_HINT_LOCK,פתח את המנעול הישן. רפי מכוון אותך
 MISSION_0_3_HINT_GUARDS,"נטרל שומרים מאחור, בשקט: {done} מתוך {total} – [C] מחסה"
 MISSION_0_3_HINT_HIDDEN,רעם מצא שומר מוסתר – נטרל אותו
 MISSION_0_3_HINT_GEAR,מצא את ציוד התחנה: {done} מתוך {total}
@@ -390,8 +390,8 @@ MISSION_0_4_HINT_CRUISER,[E] היכנס לניידת הישנה
 MISSION_0_4_HINT_CALL,[Y] קבל את קריאת המוקד הראשונה
 MISSION_1_1_TITLE,המוסך הנטוש
 MISSION_1_1_PLACE,"המוסך הנטוש ברחוב 11, בקצה הרובע הדרומי ליד כביש הטבעת"
-MISSION_1_1_TIME,לילה
-MISSION_1_1_WEATHER,"לח, ערפל קל"
+MISSION_1_1_TIME,"יום, עד 19:00"
+MISSION_1_1_WEATHER,"לח, מעונן"
 MISSION_1_1_SOURCE,תושב מרחוב 11 מדווח על רעש של מכונות בלילה.
 MISSION_1_1_SUSPECTS,שלושה מבוגרים שמפרקים רכב גנוב. אחד מהם ינסה לברוח ברכב.
 MISSION_1_1_GEAR,"מצלמת ראיות, פנס, הניידת הישנה."
@@ -405,8 +405,8 @@ MISSION_1_1_OBJ_CHASE,לעצור את הנהג שבורח
 MISSION_1_1_OBJ_NOTEBOOK,למצוא את מה שהם השאירו
 MISSION_1_1_OPT_CHASSIS,לצלם את מספר השלדה לפני שהחשוד מגרד אותו
 MISSION_1_1_HINT_ARRIVE,סע למוסך הנטוש ברחוב 11
-MISSION_1_1_HINT_INSIDE,היכנס למוסך
-MISSION_1_1_HINT_ARREST,עצור את החשודים במוסך: {done} מתוך {total}
+MISSION_1_1_HINT_INSIDE,לך אחרי עקבות הצמיגים אל הסמטה
+MISSION_1_1_HINT_ARREST,עצור את שני החשודים ליד הרכב הגנוב: {done} מתוך {total}
 MISSION_1_1_HINT_CHASE,רדוף אחרי הרכב המפורק – הגלגל השמאלי מתנדנד
 MISSION_1_1_HINT_NOTEBOOK,חפש במוסך עם רפי
 MISSION_1_2_TITLE,הטיפ הראשון
@@ -465,7 +465,7 @@ DLG_M01_MEIR_2,"בוא, אני אראה לך את ארון הנשק. תתכונ�
 DLG_M01_LOCKER_1,ריק. רק אבק.
 DLG_M01_LOCKER_2,יש פה פתק: ״תודה – הנחש״.
 DLG_M01_LOCKER_3,הם לקחו לנו הכל. אפילו את האזיקים.
-DLG_M01_CALL_1,"נשר 1, כאן מוקד. גנב במכולת של שאול, רחוב 3! הוא בורח לכיוון מגרש הכדורסל. עבור."
+DLG_M01_CALL_1,"נשר 1, כאן מוקד. גנב במכולת של שאול, רחוב 3! שאול חוסם לו את הדלת. מהר. עבור."
 DLG_M01_CALL_2,"זה שלך, חדש. רוץ! אני מגיע אחריך."
 DLG_M01_CHASE_1,"נשר 1, כאן נשר 2. הוא קופץ מעל הגדר של המגרש. אל תאבד אותו."
 DLG_M01_CUFFS_1,"הבאתי אזיקים ישנים מהבית. ככה, לאט. לא צריך נשק בשביל זה."
@@ -478,7 +478,7 @@ DLG_M01_OUTRO_1,"נשר 1, כאן מוקד. יום ראשון ומעצר ראש�
 DLG_M02_INTRO_1,"נשר 1, כאן נשר 2. אני על הגג של השיכון מול המחסן ברחוב 9. תעלה במדרגות החירום. בשקט."
 DLG_M02_BINOCULARS_1,"קח. המשקפת הפרטית שלי. ישנה, אבל רואה רחוק."
 DLG_M02_BINOCULARS_2,"תספור את השומרים: כמה בכניסה, כמה על הגג, ומתי הם מתחלפים. סמן כל אחד."
-DLG_M02_BACK_DOOR_1,דלת אחורית עם מנעול ישן.
+DLG_M02_BACK_DOOR_1,הסמטה הזאת מגיעה עד החצר. יש שם דלת אחורית עם מנעול ישן.
 DLG_M02_BACK_DOOR_2,את זה אני פותח.
 DLG_M02_REPORT_1,קיבלתי. רשמתי הכל. הלילה נכנסים.
 DLG_M02_OUTRO_1,"נשר 1, כאן מוקד. רפי אומר שעבדת יפה על הגג. תנוחו – הלילה מתחילים."
@@ -4979,3 +4979,251 @@ TABLET_CALL_STATE_UNIT,אצל יחידה
 TABLET_CALL_END_FAILED,נסגרה בלי תוצאה
 OFF_MAP_MARKED,סימון {letter} על המפה. עכשיו אפשר לתת פקודה בקשר.
 OFF_CLIP_SAVED,הקטע מהמצלמה נשמר כראיה.
+CHAR_FATHER,שמעון שגיא
+CHAR_NISIM,ניסים האופה
+CHAR_MAYOR,ראש העיר פרנקלין
+CHAR_STONE,חבר המועצה סטון
+CHAR_DAVIS,התובע דייוויס
+CHAR_LEVI,ד״ר לוי
+CHAR_JIMMY,ג׳ימי החולדה
+CHAR_MILTON,הפרופסור
+CHAR_BOBBY,בובי שו
+CHAR_TOM_HARPER,טום הארפר
+CHAR_JOHANSSON,סמל ראשון יוהנסון
+CHAR_ALBERT_FINE,אלברט פיין
+CHAR_ADAMS,רב־פקד אדמס
+CHAR_HANK_MORGAN,הנק מורגן
+CHAR_BILL_RUSSELL,ביל ראסל
+CHAR_MACK,מק
+CHAR_ARNIE,ארני
+CHAR_TEDDY,טדי מקגי
+CHAR_DANNY,דני אדלר
+CHAR_WALTER_BAKER,וולטר בייקר
+CHAR_SAM_PATTERSON,סם פטרסון
+CHAR_GEORGE_MILLER,ג׳ורג׳ מילר
+CHAR_HENRY_WELLS,הנרי וולס
+CHAR_ELI,אלי
+CHAR_SHMULIK,שמוליק
+CHAR_BARAK,ברק
+CHAR_YONI,יוני
+CHAR_DUDI,דודי
+CHAR_ITAMAR,איתמר
+CHAR_TZVIKA,צביקה
+CHAR_ELI_FATHER,אבא של אלי
+CHAR_SHMULIK_FATHER,אבא של שמוליק
+CHAR_BARAK_FATHER,אבא של ברק
+CHAR_YONI_FATHER,אבא של יוני
+CHAR_DUDI_FATHER,אבא של דודי
+CHAR_ITAMAR_FATHER,אבא של איתמר
+CHAR_TZVIKA_FATHER,אבא של צביקה
+CHAR_SNAKE,הנחש
+CHAR_BIG_LOU,לואי פרנקו
+CHAR_MARCUS,מרקוס הניב
+CHAR_BARON,הברון
+CHAR_GUS,גאס המגנט
+CHAR_OTTO,אוטו ברנר
+CHAR_FINCH,הרברט פינץ׳
+CHAR_CAPTAIN,הקפטן
+CHAR_OSCAR_DUNN,אוסקר דאן
+CHAR_LARS_HOLM,לארס הולם
+CHAR_VINCE,וינס העוגן
+CHAR_FOX,השועל
+CHAR_KRUGER,סטן קרוגר
+CHAR_COLEMAN,בראד קולמן
+CHAR_LUCAS_REED,לוקאס ריד
+CHAR_HALE,ויקטור הייל
+CHAR_SHADOW,הצל
+CHAR_TURBO,ריי טורבו קרטר
+CHAR_FLINT,פלינט
+CHAR_FELIX_GREEN,פיליקס גרין
+CHAR_PRICE,פקד אלן פרייס
+CHAR_DRAKE,ווייד דרייק
+CHAR_SHOPKEEPER,בעל חנות
+CHAR_WORKER,פועל
+CHAR_SAILOR,מלח
+CHAR_CLERK,פקיד
+CHAR_DRIVER,נהג
+CHAR_BOY,ילד
+CHAR_GANG_KID,ילד מהכנופיה
+CHAR_OFFICER,שוטר
+CHAR_GUARD,שומר
+CHAR_SNAKE_MAN,איש של הנחש
+CHAR_TALL_COLLECTOR,הגובה הגבוה
+CHAR_BARON_MAN,איש של הברון
+CHAR_CAPTAIN_MAN,איש של הקפטן
+CHAR_FOX_MAN,איש של השועל
+CHAR_HILL_GUARD,מאבטח של מגן הגבעה
+CHAR_RACER,נהג מרוצים
+CHAR_SHADOW_MAN,איש של הצל
+MISSION_0_1_HINT_ENTER,היכנס לתחנה
+DLG_M02_SHIFT_1,ראית? הם מתחלפים. כל עשרים דקות בדיוק.
+DLG_M02_SHIFT_2,עכשיו אתה יודע מתי נכנסים.
+DLG_M02_LOOK_WEST_1,עכשיו דרך פנימה. תבדוק את הסמטה שלצד המחסן.
+DLG_M02_NIGHT_1,תסתכל על זה. שבעה שומרים על מחסן אחד.
+DLG_M02_NIGHT_2,אבא שלך היה יושב פה לילות שלמים. בוא. ניפגש אחרי החושך.
+MISSION_0_3_PROMPT_BREAKER,להוריד את המתג
+MISSION_0_3_PROMPT_LOAD,להעמיס את הציוד
+MISSION_0_4_PROMPT_PANEL,לפתוח את לוח החשמל
+MISSION_0_4_PROMPT_LOCKER,להכניס את הציוד לארון
+MISSION_0_4_HINT_WATCH,בחר מסך והתקרב. [Esc] לקום מהכיסא
+DLG_M04_ENDING_1,כאן מוקד טרומדוור. יש אור בתחנה. כולם רואים.
+DLG_M04_ENDING_2,אבא שלך היה מחייך עכשיו.
+MISSION_1_1_PROMPT_ENGINE,לבדוק את המנוע
+MISSION_1_1_HINT_ENGINE,בדוק את הרכב המפורק ליד המוסך
+MISSION_1_1_HINT_TRACKS,חפש סימנים על הקרקע
+DLG_M11_BOARD_1,טוני ריבס. הנחש. זה כל מה שיש לנו עליו.
+DLG_M11_BOARD_2,אף אחד לא ראה אותו פעמיים באותו מקום.
+DLG_M11_BOARD_3,אז מתחילים מלמטה. מי שעובד בשבילו יוביל אותנו אליו.
+MISSION_1_2_HINT_RECORDING,ההקלטה מיום חמישי שעבר
+MISSION_1_2_HINT_CLOTHES,החלף לבגדים אזרחיים – בארון בחדר הצוות
+MISSION_1_2_PROMPT_CLOTHES,ללבוש בגדים אזרחיים
+MISSION_1_2_HINT_EARLY,מוקדם מדי – הכסף עוד לא עבר ידיים
+MISSION_1_2_HINT_LOST,שלום מאבד אותו מהמצלמה
+MISSION_1_2_HINT_SEARCH,חפש אצל אדי את הכסף המסומן
+MISSION_1_2_HINT_RAFI_WEAK,דבר עם רפי
+MISSION_1_2_SCORE_EARLY,עצרת לפני שהכסף עבר ידיים
+MISSION_1_2_OPT_WAITED,לחכות שהכסף המסומן יעבור ידיים
+MISSION_1_3_HINT_BIKES,הסתכל על האופנועים שהגובים השאירו ליד הבניין
+MISSION_1_3_HINT_NOW,נועם מתחיל לדווח
+MISSION_1_3_HINT_LATER,נועם יתחיל לדווח בעוד יומיים
+MISSION_1_3_CHOICE_ANSWER,מה אתה עונה לנועם?
+MISSION_1_3_CHOICE_ANSWER_HERE,לא חייבים להיכנס. נדבר כאן.
+MISSION_1_3_CHOICE_ANSWER_BIKES,איפה בדיוק ראית את האופנועים?
+MISSION_1_3_CHOICE_ANSWER_FATHER,אבא שלך יודע שאתה כאן?
+DLG_M01_MEIR_3,בוא לסיבוב קצר. חמש דקות ואתה מכיר פה הכול.
+DLG_M01_GRAVES_1,ניצב גרייבס. זה הבית של אבא שלך.
+DLG_M01_GRAVES_2,תראה מה אתה יכול לעשות שם.
+DLG_M01_SHAUL_1,הנה הוא! הוא לקח לי את הקופה! תעצרו אותו!
+DLG_M01_RIGHTS_1,עכשיו הזכויות שלו. בקול ברור.
+DLG_M01_RIGHTS_2,מותר לך לשתוק. כל מה שתגיד נרשם. ומותר לך לדבר עם עורך דין.
+DLG_M12_EDDIE_1,"יום חמישי היום, שאול. אתה יודע למה אני כאן."
+DLG_M12_EDDIE_2,הנה. זה כל מה שיש לי השבוע.
+DLG_M12_EDDIE_3,חבר טוב. נתראה בשבוע הבא.
+DLG_M12_EARLY_1,מוקדם מדי! הכסף עוד לא עבר ידיים.
+DLG_M12_GUIDE_1,"הוא שמאלה בסמטה האחורית, לכיוון השדרה!"
+DLG_M12_WEAK_1,אדי נשאר במעצר בגלל הציוד שלנו שמצאנו אצלו במחסן. אבל על דמי החסות אין לנו ראיה. התיק חלש.
+DLG_M12_WEAK_2,בפעם הבאה מחכים שהכסף יעבור ידיים.
+DLG_M13_ANSWER_HERE_1,תודה. אם יראו אותי נכנס לתחנה – מחר כולם ידברו על זה.
+DLG_M13_ANSWER_BIKES_1,"ליד הכניסה של הבניין שלנו, רחוב 6. שניים. ירוקים. הם באים כל ערב."
+DLG_M13_ANSWER_FATHER_1,"עוד לא. רציתי קודם לספר לך, ואחר כך לו."
+DLG_M13_WAY_1,יש קיצור דרך! ברחוב 4 יש שער ירוק בקיר. אף אחד לא עובר שם.
+DLG_M13_WAY_2,רק לא בשדרת החירות. שם כולם מכירים אותי.
+DLG_M13_COURT_1,זה המגרש שלנו. מהספסל אני רואה את כל הרחוב.
+DLG_M13_WARN_1,"פה כולם רואים אותנו... בוא, נחזור לסמטה."
+DLG_M13_SEEN_1,אוי. בעל הקיוסק נופף לי. הוא ראה אותנו יחד.
+DLG_M13_BIKES_1,שם. אלה האופנועים שלהם.
+DLG_M13_LATER_1,"כאן גבריאל. ראו אתכם יחד בשדרה. לא קרה כלום, אבל ליתר ביטחון נועם יתחיל לדווח רק בעוד יומיים."
+STAGE_PROMPT_TALK,לדבר
+STAGE_PROMPT_TAKE,לקחת
+STAGE_PROMPT_USE,להשתמש
+STAGE_PROMPT_EXTINGUISH,לכבות את האש
+STAGE_PROMPT_CLIMB_UP,לטפס למעלה
+STAGE_PROMPT_CLIMB_DOWN,לרדת
+STAGE_PROMPT_EVACUATE,להוציא את כולם החוצה
+STAGE_PROMPT_NOTE,לקרוא את הפתק
+STAGE_TIMER_DEFAULT,נשאר זמן
+STAGE_FAIL_TAIL_NOTICED,הוא שם לב שעוקבים אחריו
+STAGE_FAIL_TAIL_LOST,איבדת אותו
+STAGE_FAIL_LEFT_AREA,עזבת את המקום לזמן רב מדי
+STAGE_SCORE_CHOICE,החלטה טובה
+STAGE_SCORE_UNHARMED,עצור בלי שנפגע
+STAGE_SCORE_SHOUT,נכנע אחרי צעקה בלבד
+STAGE_SCORE_NO_SHOOTING,נעצר לפני שירה
+STAGE_SCORE_CIVILIAN_HURT,אזרח נפגע
+STAGE_SCORE_NEEDLESS_SHOT,ירייה בלי סכנה
+STAGE_SCORE_LIFE_SAVED,חיים שניצלו
+STAGE_SCORE_CIVILIAN_SAVED,אזרח שהוצא מסכנה
+STAGE_SCORE_EVIDENCE_LOST,ראיה שהלכה לאיבוד
+STAGE_SCORE_PLAYER_DOWN,נפצעת במהלך המשימה
+STAGE_SCORE_CIVILIANS_SAFE,אף אזרח לא נפגע
+STAGE_SCORE_TIME,זמן טוב
+STAGE_SCORE_DAMAGE,נזק לרכוש של אחרים
+STAGE_TAIL_NERVOUS,הוא מתחיל לחשוד. כדאי לתת לו להתרחק.
+STAGE_GUARD_ALARM,משטרה! לכאן!
+STAGE_PLAYER_DOWN,נפצעת. השותף בדרך אליך. אפשר לזחול לאט.
+STAGE_HOSPITAL_FEE,התעוררת אצל ד״ר לוי בבית החולים. הטיפול עלה ${money}.
+STAGE_HOSPITAL_FREE,התעוררת אצל ד״ר לוי בבית החולים. הכול בסדר.
+STAGE_SUSPECT_SEEN,החשוד נראה שוב
+STAGE_SUSPECT_LOST,החשוד נעלם מהעין. מחפשים בתוך העיגול במפה.
+STAGE_SCENE_SKIP,[{key}] לדלג
+STAGE_PHOTO_GOOD,תמונה טובה. נשמרה בתיק.
+STAGE_PHOTO_NOTHING,אין כאן משהו חשוב לתיק
+STAGE_METERS,{m} מ׳
+STAGE_METER_TAIL,חשד
+STAGE_METER_TOO_FAR,הוא מתרחק. עוד {s} שניות
+STAGE_METER_LISTEN,מקשיבים
+STAGE_METER_SEARCH,חיפוש. עוד {s} שניות
+STAGE_BINOCULARS_HELP,[{mark}] לסמן · [{close}] להוריד את המשקפת
+STAGE_CAMERA_HELP,לצלם בלחצן הירי · [{close}] להוריד את המצלמה
+STAGE_OFFER_PHONE,{name} על הקו. לענות?
+STAGE_OFFER_CAMERA,המוקד ראה משהו במצלמה. לשמוע?
+STAGE_NEXT_REST,היום נגמר. {name} מחכה לך מחר בבוקר.
+STAGE_NEXT_PARTNER,ל{name} יש משהו בשבילך
+STAGE_NEXT_NOTE,יש פתק חדש על הלוח בתחנה
+STAGE_NEXT_RESIDENT,מישהו מחפש אותך. הסימן מופיע במפה.
+STAGE_WEEKDAY_0,יום ראשון
+STAGE_WEEKDAY_1,יום שני
+STAGE_WEEKDAY_2,יום שלישי
+STAGE_WEEKDAY_3,יום רביעי
+STAGE_WEEKDAY_4,יום חמישי
+STAGE_WEEKDAY_5,יום שישי
+STAGE_WEEKDAY_6,יום שבת
+STAGE_CHAT_RAFI_1,עוד סיבוב אחד ברגל. ככה מכירים שכונה.
+STAGE_CHAT_RAFI_2,לא הכול בבת אחת. רחוב אחד בכל פעם.
+STAGE_CHAT_RAFI_3,אבא שלך היה עומד בדיוק כאן ושותה תה.
+STAGE_CHAT_RAFI_4,תסתכל לאנשים בעיניים. הם יספרו לך לבד.
+STAGE_CHAT_MEIR_1,רעם אכל לי את הכריך. שוב.
+STAGE_CHAT_MEIR_2,אם צריך מישהו שירוץ – אני כבר רץ.
+STAGE_CHAT_MEIR_3,ספרתי את המדרגות פה. עשרים ושתיים. אל תשאל למה.
+STAGE_CHAT_MEIR_4,רעם אומר שאתה בסדר. הוא לא אומר את זה על כל אחד.
+STAGE_CHAT_BUDDY_1,תביא לי אותה בלי שריטות ואני מאושר.
+STAGE_CHAT_BUDDY_2,המנוע הזה זקן ממני. אבל הוא עוד עובד.
+STAGE_CHAT_BUDDY_3,שמעת את הצליל הזה? זה צליל של שמן ישן.
+STAGE_CHAT_BUDDY_4,לך להציל את העיר. אני אציל את הבלמים.
+STAGE_CHAT_SHALOM_1,המוקד שקט. אני אוהב כשהמוקד שקט.
+STAGE_CHAT_SHALOM_2,אם אני מדבר לאט זה סימן שהכול בסדר.
+STAGE_CHAT_SHALOM_3,שמתי לך קומקום. הוא רועד קצת אבל עובד.
+STAGE_CHAT_SHALOM_4,אני רואה לך את העיניים. תישן קצת.
+STAGE_NUMBER_SIDE,משימת צד
+STAGE_NUMBER_SPY,משימת מרגל
+STAGE_NUMBER_PARTNER,משימת שותף
+STAGE_REPORT_TITLE,דוח משימה
+STAGE_REPORT_SCORE,ציון {score} · {grade}
+STAGE_REPORT_BEST,השיא שלך עד עכשיו: {score}
+STAGE_REPORT_TIME,זמן: {minutes}:{seconds}
+STAGE_REPORT_OBJECTIVES,יעדים
+STAGE_REPORT_LINES,מה נספר
+STAGE_REPORT_POINTS,{points} נקודות
+STAGE_REPORT_BOUNTY,פרס על הראש: ${money} לכסף האישי
+STAGE_REPORT_NOT_CLEAN,המעצר לא היה נקי. הכסף לא הוכפל.
+STAGE_REPORT_CLOSE,[{key}] להמשיך
+STAGE_FAIL_RETRY,[{key}] לנסות שוב מנקודת הביקורת
+STAGE_BRIEFING_WAIT,[{key}] לחכות בתחנה עד {day} בשעה {hour}
+STAGE_TODAY,היום
+STAGE_TOMORROW,מחר
+STAGE_BRIEFING_REPLAY,[{key}] לשחק שוב
+STAGE_BRIEFING_BEST,הושלמה. הציון הטוב ביותר: {score}
+MISSION_BLOCKED_REST,רפי: ננוח עד מחר. גם שוטרים צריכים לישון.
+MISSION_BLOCKED_RANK,רפי: עוד לא. לדבר כזה צריך דרגת {rank}. נעבוד עוד קצת ברחובות ונחזור לזה.
+MISSION_BLOCKED_WEEKDAY,זה קורה רק ב{day}. אפשר לחכות בתחנה.
+MISSION_BLOCKED_HOURS,אפשר לצאת לזה רק בין {from} ל-{to}. אפשר לחכות בתחנה.
+PLAYER_ACTION_SILENT_TAKEDOWN,להפתיע מאחור (החזקה)
+MINIGAME_DONE,זה עובד
+MINIGAME_LOCK_TITLE,פריצת מנעול
+MINIGAME_LOCK_HELP,[{use}] לתפוס את הפין כשהוא בתוך הפס הירוק · [{leave}] לעזוב
+MINIGAME_LOCK_PIN,נתפס
+MINIGAME_LOCK_MISS,הפין החליק. עוד פעם.
+MINIGAME_CABLE_TITLE,לוח החשמל
+MINIGAME_CABLE_HELP,מחברים כל כבל לשקע באותו צבע. חיצים לבחור · [{use}] לחבר · [{leave}] לעזוב
+MINIGAME_CABLE_WRONG,ניצוץ. זה לא השקע שלו.
+MINIGAME_CABLE_RIGHT,מחובר
+STAGE_CHAPTER_0,תחנה ריקה
+STAGE_CHAPTER_1,פרק 1 – הנחש
+STAGE_GUARD_MOVE_ON,אין פה מה לראות. תמשיך ללכת.
+STAGE_CHAPTER_1_SUB,הרובע הדרומי והשוק הישן
+STAGE_CAMERA_LIVE,שידור חי
+STAGE_CAMERA_RECORDED,הקלטה
+STAGE_CAMERA_LAST_THURSDAY,הקלטה מיום חמישי שעבר
+STAGE_SHORTCUT,קיצור דרך
+STAGE_PROMPT_SHORTCUT,לעבור בקיצור הדרך
+TABLET_MISSION_REPLAY,לשחק שוב

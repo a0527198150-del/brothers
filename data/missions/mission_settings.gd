@@ -18,5 +18,5 @@ extends Resource
 @export var proximity_check_s: float = 0.2
 ## Missions open at a new game.
 @export var start_missions: Array[StringName] = [&"m_0_1"]
-## Story missions in order (the mission files are res://data/missions/<id>.tres).
+## Story missions in order (the missions are res://missions/story/<id>.gd; ids of scripts are added by themselves).
 @export var mission_order: Array[StringName] = [&"m_0_1", &"m_0_2", &"m_0_3", &"m_0_4", &"m_1_1", &"m_1_2", &"m_1_3"]

@@ -6,6 +6,8 @@ extends Control
 
 signal start_requested(mission_id: StringName)
 signal closed(mission_id: StringName)
+## Wait at the station until the mission may start, then start it.
+signal wait_requested(mission_id: StringName)
 
 const ICON_SCRIPT: GDScript = preload("res://ui/dialogs/objective_icon.gd")
 const CARD_SIZE: Vector2 = Vector2(1000.0, 640.0)
@@ -14,6 +16,15 @@ const COLOR_LABEL: Color = Color(0.62, 0.76, 0.98)
 const COLOR_NOTE: Color = Color(0.98, 0.86, 0.55)
 const ROW_FONT_SIZE: int = 19
 
+const COLOR_BLOCKED: Color = Color(0.98, 0.66, 0.42)
+const NUMBER_KEYS: Dictionary[StringName, String] = {
+	&"side": "STAGE_NUMBER_SIDE",
+	&"spy": "STAGE_NUMBER_SPY",
+	&"partner": "STAGE_NUMBER_PARTNER",
+}
+
+## What E does: &"start", &"wait" or &"" (nothing, only "later").
+var main_action: StringName = &""
 var mission_id: StringName = &""
 
 var _card: PanelContainer = null
@@ -68,9 +79,12 @@ func show_mission(data: MissionData) -> void:
 		child.queue_free()
 	var header: Label = _label(tr("MISSION_BRIEFING_HEADER"), Constants.UI_FONT_SIZE_SMALL, &"ui_bold", COLOR_LABEL)
 	_rows.add_child(header)
-	var file_line: Label = _label(tr("MISSION_BRIEFING_FILE").format({"number": data.number_text, "title": tr(data.title_key)}), Constants.UI_FONT_SIZE_LARGE, &"title", Constants.UI_COLOR_TEXT)
+	var file_line: Label = _label(make_file_line(data), Constants.UI_FONT_SIZE_LARGE, &"title", Constants.UI_COLOR_TEXT)
 	_rows.add_child(file_line)
-	var meta: Array[String] = [tr(data.district_key), tr(data.time_key), tr(data.weather_key)]
+	var meta: Array[String] = []
+	for key: String in [data.district_key, data.time_key, data.weather_key]:
+		if _has_text(key):
+			meta.append(tr(key))
 	if data.time_window == &"night":
 		meta.append(tr("MISSION_BRIEFING_TIME_NIGHT"))
 	_rows.add_child(_label(" | ".join(meta), Constants.UI_FONT_SIZE_SMALL, &"ui", Constants.UI_COLOR_TEXT_DIM))
@@ -81,36 +95,84 @@ func show_mission(data: MissionData) -> void:
 	_add_objectives(data)
 	_add_field("MISSION_BRIEFING_GEAR", data.gear_key)
 	_add_field("MISSION_BRIEFING_TEAM", data.team_key)
-	var note: Label = _label("%s %s" % [tr("MISSION_BRIEFING_NOTE"), tr(data.dispatcher_note_key)], ROW_FONT_SIZE, &"ui_bold", COLOR_NOTE)
-	_rows.add_child(note)
+	if _has_text(data.dispatcher_note_key):
+		_rows.add_child(_label("%s %s" % [tr("MISSION_BRIEFING_NOTE"), tr(data.dispatcher_note_key)], ROW_FONT_SIZE, &"ui_bold", COLOR_NOTE))
 	_rows.add_child(HSeparator.new())
 	var reward: String = tr("MISSION_BRIEFING_REWARD_VALUE").format({"xp": data.xp_reward, "money": data.station_reward})
 	_rows.add_child(_rich_field(tr("MISSION_BRIEFING_REWARD"), reward))
-	_rows.add_child(_rich_field(tr("MISSION_BRIEFING_UNLOCKS"), tr(data.unlock_text_key)))
+	_add_field("MISSION_BRIEFING_UNLOCKS", data.unlock_text_key)
+	var main_text: String = _choose_action(data)
 	var buttons: HBoxContainer = HBoxContainer.new()
 	buttons.add_theme_constant_override(&"separation", 16)
 	_rows.add_child(buttons)
-	var start_button: Button = Button.new()
-	start_button.text = tr("MISSION_BRIEFING_START").format({"key": GameState.get_action_prompt(&"interact")})
-	start_button.pressed.connect(_on_start)
-	buttons.add_child(start_button)
+	var main_button: Button = Button.new()
+	main_button.text = main_text
+	main_button.visible = main_action != &""
+	main_button.pressed.connect(_on_main)
+	buttons.add_child(main_button)
 	var later_button: Button = Button.new()
 	later_button.text = tr("MISSION_BRIEFING_LATER").format({"key": GameState.get_action_prompt(&"pause")})
 	later_button.pressed.connect(_on_later)
 	buttons.add_child(later_button)
 	visible = true
-	start_button.call_deferred(&"grab_focus")
+	(main_button if main_action != &"" else later_button).call_deferred(&"grab_focus")
+
+
+## "File 1.2 – title"; side, spy and partner missions carry their kind instead of a chapter.
+static func make_file_line(data: MissionData) -> String:
+	var number: String = data.number_text
+	if NUMBER_KEYS.has(data.xp_source):
+		number = "%s %s" % [TranslationServer.translate(NUMBER_KEYS[data.xp_source]), number]
+	return String(TranslationServer.translate("MISSION_BRIEFING_FILE")).format({"number": number, "title": TranslationServer.translate(data.title_key)})
+
+
+## Decides what E does and adds the line that explains it. Returns the text of the button.
+func _choose_action(data: MissionData) -> String:
+	var key: String = GameState.get_action_prompt(&"interact")
+	main_action = &"start"
+	if MissionManager.is_completed(data.id):
+		var best: int = int(MissionManager.best_scores.get(data.id, 0))
+		_rows.add_child(_label(tr("STAGE_BRIEFING_BEST").format({"score": best}), ROW_FONT_SIZE, &"ui_bold", COLOR_LABEL))
+		return tr("STAGE_BRIEFING_REPLAY").format({"key": key})
+	var reason: String = MissionManager.get_block_text(data.id)
+	if reason.is_empty():
+		return tr("MISSION_BRIEFING_START").format({"key": key})
+	_rows.add_child(_label(reason, ROW_FONT_SIZE, &"ui_bold", COLOR_BLOCKED))
+	var reason_key: String = MissionManager.get_block_reason(data.id)
+	if reason_key in ["MISSION_BLOCKED_REST", "MISSION_BLOCKED_WEEKDAY", "MISSION_BLOCKED_NIGHT_ONLY", "MISSION_BLOCKED_DAY_ONLY", "MISSION_BLOCKED_HOURS"] \
+			and MissionManager.is_gate_open(data.id):
+		main_action = &"wait"
+		var until: Vector2 = MissionSchedule.moment_after(TimeWeather.hour, MissionManager.get_hours_until_open(data.id))
+		var days: int = int(until.x)
+		var day_text: String = tr("STAGE_TODAY") if days == 0 else tr("STAGE_TOMORROW") if days == 1 \
+				else tr(MissionSchedule.WEEKDAY_KEYS[MissionSchedule.weekday_of(TimeWeather.day + days)])
+		return tr("STAGE_BRIEFING_WAIT").format({"key": key, "day": day_text, "hour": MissionSchedule.format_hour(until.y)})
+	main_action = &""
+	return ""
+
+
+static func _has_text(key: String) -> bool:
+	return not key.is_empty() and String(TranslationServer.translate(key)) != key
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
 	if event.is_action_pressed(&"interact"):
-		_on_start()
+		_on_main()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed(&"pause"):
 		_on_later()
 		get_viewport().set_input_as_handled()
+
+
+func _on_main() -> void:
+	match main_action:
+		&"start":
+			_on_start()
+		&"wait":
+			visible = false
+			wait_requested.emit(mission_id)
 
 
 func _on_start() -> void:
@@ -124,7 +186,7 @@ func _on_later() -> void:
 
 
 func _add_field(label_key: String, value_key: String) -> void:
-	if value_key.is_empty():
+	if not _has_text(value_key):
 		return
 	_rows.add_child(_rich_field(tr(label_key), tr(value_key)))
 

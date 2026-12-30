@@ -157,6 +157,7 @@ func _physics_process(delta: float) -> void:
 		velocity.z = _wish.z
 		velocity.y = 0.0 if is_on_floor() else velocity.y - GRAVITY * delta
 		move_and_slide()
+		StepClimb.climb(self, _wish)
 	model.move_speed = Vector2(velocity.x, velocity.z).length()
 	model.rotation.y = lerp_angle(model.rotation.y, _yaw, 1.0 - exp(-TURN_RATE * delta))
 

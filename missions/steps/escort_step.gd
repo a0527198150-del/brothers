@@ -9,8 +9,13 @@ func _on_start() -> void:
 
 
 func _on_proximity() -> void:
-	if MissionManager.is_player_near(step.location_id, step.radius_m):
+	if MissionManager.is_player_near(step.location_id, step.radius_m) and _is_together():
 		complete()
+
+
+## The one he walks home has to arrive too (MissionStage knows where he is; without a stage nobody asks).
+func _is_together() -> bool:
+	return not MissionManager.escort_check.is_valid() or bool(MissionManager.escort_check.call(step.target_id))
 
 
 func _on_event(event_id: StringName, subject_id: StringName) -> void:

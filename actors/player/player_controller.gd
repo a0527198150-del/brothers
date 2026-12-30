@@ -17,6 +17,9 @@ signal cuff_progressed(target: Node3D, ratio: float)
 signal cuff_cancelled(target: Node3D)
 ## The cuffs closed (the suspect's ArrestableComponent also emitted arrested).
 signal suspect_cuffed(target: Node3D)
+## A silent takedown from behind started / the guard is down (then suspect_cuffed comes too).
+signal silent_takedown_started(target: Node3D)
+signal silent_takedown_done(target: Node3D)
 signal interaction_started(interactable: Interactable)
 signal interaction_progressed(interactable: Interactable, ratio: float)
 signal interaction_completed(interactable: Interactable)
@@ -41,11 +44,11 @@ enum Mode { NORMAL, LUNGE, TACKLE_RECOVER, FALLEN, CUFFING, INTERACTING, CLIMBIN
 const SHOUT_LINE_KEY: String = "PLAYER_SHOUT_POLICE"
 const KNEEL_LINE_KEY: String = "PLAYER_SHOUT_KNEEL"
 const PROMPT_CUFF_KEY: String = "PLAYER_ACTION_CUFF"
+const PROMPT_SILENT_KEY: String = "PLAYER_ACTION_SILENT_TAKEDOWN"
 const PROMPT_TACKLE_KEY: String = "PLAYER_ACTION_TACKLE"
 const PROMPT_SHOUT_KEY: String = "PLAYER_ACTION_SHOUT"
 const PROMPT_KNEEL_KEY: String = "PLAYER_ACTION_KNEEL"
 const PROMPT_USE_KEY: String = "PLAYER_ACTION_USE"
-const PROMPT_SILENT_KEY: String = "COMBAT_PROMPT_SILENT"
 const PROMPT_NEXT_COVER_KEY: String = "COMBAT_PROMPT_NEXT_COVER"
 const PROMPT_HEAL_KEY: String = "COMBAT_PROMPT_HEAL"
 const ACTION_COVER: StringName = &"cover"
@@ -54,6 +57,8 @@ const ACTION_TAKEDOWN: StringName = &"takedown_cuff"
 const ACTION_INTERACT: StringName = &"interact"
 const NO_ACTION: StringName = &""
 const HIDE_RING: float = -1.0
+## Things more than this above or below the officer (another floor, a roof) are out of reach.
+const INTERACT_HEIGHT_M: float = 2.4
 const COVER_MASK: int = Constants.PHYSICS_LAYER_WORLD | Constants.PHYSICS_LAYER_VEHICLES
 const SPRINT_FORWARD_DOT: float = 0.2
 
@@ -244,6 +249,9 @@ func _physics_process(delta: float) -> void:
 		gear.read_input(delta)
 	elif gear.aiming:
 		gear.set_aiming(false)
+	if not can_process():
+		# The key put him into a car: this body is switched off now.
+		return
 	_update_mode(delta)
 	gear.tick(delta)
 	_scan_s -= delta
@@ -541,6 +549,8 @@ func find_interactable() -> Interactable:
 		if item == null or not item.enabled or not item.is_inside_tree():
 			continue
 		var to_item: Vector3 = item.global_position - global_position
+		if absf(to_item.y) > INTERACT_HEIGHT_M:
+			continue
 		to_item.y = 0.0
 		var distance: float = to_item.length()
 		if distance > item.range_m or not item.is_height_reachable(global_position.y):
@@ -679,6 +689,7 @@ func _move_normal(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= tuning.gravity * delta
 	move_and_slide()
+	StepClimb.climb(self, target_velocity)
 	if in_cover:
 		_cover_point = global_position + (_cover_point - global_position).project(_cover_normal)
 	var flat_speed: float = Vector2(velocity.x, velocity.z).length()
@@ -737,7 +748,7 @@ func _update_lunge(delta: float) -> void:
 	if target == null or not is_instance_valid(target) or not target.can_be_tackled():
 		_set_mode(Mode.NORMAL)
 		return
-	var success: bool = rng.randf() < arrest_tuning.get_tackle_chance(_tackle_distance)
+	var success: bool = not target.slips_tackles and rng.randf() < arrest_tuning.get_tackle_chance(_tackle_distance)
 	target.apply_tackle(success)
 	tackle_attempted.emit(target.body, success)
 	if success:
@@ -899,6 +910,15 @@ func set_view(yaw: float, pitch: float) -> void:
 	if _rig != null:
 		_rig.global_position = global_position + Vector3.UP * tuning.camera_height
 		_update_camera(0.0)
+
+
+## Yaw / pitch of the camera (radians).
+func get_view_yaw() -> float:
+	return _yaw
+
+
+func get_view_pitch() -> float:
+	return _pitch
 
 
 func _scan_targets() -> void:
@@ -1191,11 +1211,19 @@ func find_silent_target() -> Node3D:
 	var numbers: CombatTuning = CombatTuning.get_default()
 	for node: Node in get_tree().get_nodes_in_group(&"suspects"):
 		var guard: Node3D = node as Node3D
-		if guard == null or not guard.has_method("is_unaware") or not bool(guard.call("is_unaware")):
+		if guard == null:
 			continue
 		var to_me: Vector3 = global_position - guard.global_position
 		to_me.y = 0.0
-		if to_me.length() > numbers.silent_range_m or to_me.length() < 0.05:
+		if to_me.length() > numbers.silent_range_m:
+			continue
+		# A guard of a mission (GuardBehaviour) says himself whether he can be taken from there.
+		var comp: ArrestableComponent = guard.get(&"arrestable") as ArrestableComponent
+		if comp != null and comp.silent_takedown_check.is_valid():
+			if comp.can_be_taken_silently(global_position):
+				return guard
+			continue
+		if to_me.length() < 0.05 or not guard.has_method("is_unaware") or not bool(guard.call("is_unaware")):
 			continue
 		var facing: Vector3 = guard.call("get_facing") as Vector3
 		if facing.dot(to_me.normalized()) < -numbers.silent_behind_dot and get_facing().dot(-to_me.normalized()) > 0.2:
@@ -1211,6 +1239,7 @@ func _start_silent(guard: Node3D) -> void:
 	guard.call("hold_silently", true)
 	_set_mode(Mode.SILENT)
 	cuff_started.emit(guard)
+	silent_takedown_started.emit(guard)
 	hold_progressed.emit(0.0)
 
 
@@ -1232,6 +1261,7 @@ func _hold_silent(delta: float) -> bool:
 	CombatAudio.play_ui(self, &"zip_tie", -6.0)
 	guard.call("finish_silent_takedown", self)
 	CombatBus.get_bus().silent_takedown.emit(guard, self)
+	silent_takedown_done.emit(guard)
 	suspect_cuffed.emit(guard)
 	_scan_s = 0.0
 	return true

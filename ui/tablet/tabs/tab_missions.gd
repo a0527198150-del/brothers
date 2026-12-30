@@ -95,6 +95,11 @@ func _add_completed_row(parent: Control, mission_id: StringName) -> void:
 	if grade_key != "":
 		TabletKit.add_text(row, tr("TABLET_MISSION_GRADE").format({"grade": tr(grade_key)}), TabletKit.SMALL_SIZE,
 			TabletKit.GOLD)
+	# The case archive (partC 8): the briefing card offers to play it again without touching the town.
+	var button: Button = TabletKit.add_button(row, tr("TABLET_MISSION_REPLAY"))
+	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	button.disabled = MissionManager.has_active_mission()
+	button.pressed.connect(_on_briefing.bind(mission_id))
 
 
 func _objective_position() -> Variant:
