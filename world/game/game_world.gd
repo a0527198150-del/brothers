@@ -52,7 +52,7 @@ const MEASURE_FRAMES: int = 60
 const STATION_LOCATIONS: Dictionary[StringName, StringName] = {
 	&"loc_station_staff_room": StationBuilding.ROOM_STAFF,
 	&"loc_station_cells": StationBuilding.ROOM_CELLS,
-	&"loc_station_basement": StationBuilding.ROOM_CORRIDOR,
+	&"loc_station_basement": StationBuilding.ROOM_POWER,
 	&"loc_station_garage": StationBuilding.ROOM_GARAGE,
 }
 const LOC_MONITOR_CORNER: StringName = &"loc_monitor_corner"
@@ -124,6 +124,8 @@ var gameplay_input_enabled: bool = true
 var restored_from_save: bool = false
 
 var _locations: Dictionary[StringName, Transform3D] = {}
+## Places extensions add (landmark spots); they stay when the layout's locations are registered again.
+var _extra_locations: Dictionary[StringName, Transform3D] = {}
 var _partners: Dictionary[StringName, Node3D] = {}
 var _cooldown_s: float = 0.0
 var _state_timer_s: float = 0.0
@@ -533,10 +535,18 @@ func _register_locations() -> void:
 	for id2: StringName in STATION_LOCATIONS.keys():
 		_locations[id2] = Transform3D(station.global_basis, station.get_room_point(STATION_LOCATIONS[id2]))
 	_locations[LOC_MONITOR_CORNER] = Transform3D(station.global_basis, station.to_global(StationBuilding.MONITOR_CHAIR_POS))
-	for room: StringName in StationBuilding.ROOM_POINTS.keys():
+	for room: StringName in StationBuilding.get_room_ids():
 		_locations[StringName(LOC_STATION_PREFIX + String(room))] = Transform3D(station.global_basis, station.get_room_point(room))
+	_locations.merge(_extra_locations)
 	for id3: StringName in _locations.keys():
 		MissionManager.register_location_position(id3, _locations[id3].origin)
+
+
+## A place of an extension (LandmarkManager: every spot of every landmark), known to missions like the layout's.
+func add_location(id: StringName, xform: Transform3D) -> void:
+	_extra_locations[id] = xform
+	_locations[id] = xform
+	MissionManager.register_location_position(id, xform.origin)
 
 
 func _on_chunk_changed(_coord: Vector2i) -> void:

@@ -20,7 +20,8 @@ const STEP_TOP: float = 0.48
 
 ## [param open_entrance] (station agent): leave the doorway under the arch open (no door leaves, no door glass), for
 ## the enterable station (StationBuilding builds the interior behind it). Default false = the closed facade as before.
-static func build(node_name: String, open_entrance: bool = false) -> Node3D:
+## [param roof_hole] (x / z): the stairs come out there. [param back_door] (x / y): opening of the garage door.
+static func build(node_name: String, open_entrance: bool = false, roof_hole: Rect2 = Rect2(), back_door: Rect2 = Rect2()) -> Node3D:
 	var root: Node3D = Node3D.new()
 	root.name = node_name
 	var mb: WorldMeshBuilder = WorldMeshBuilder.new()
@@ -51,7 +52,13 @@ static func build(node_name: String, open_entrance: bool = false) -> Node3D:
 			side_cols, float(UPPER_FLOORS), wcol)
 	_wall(mb, Vector3(-hw, 0.0, -DEPTH), Vector3(-hw, 0.0, 0.0), GROUND_H, Vector3.LEFT, side_cols, 1.0, gcol)
 	_wall(mb, Vector3(hw, 0.0, 0.0), Vector3(hw, 0.0, -DEPTH), top, Vector3.RIGHT, 1.0, 1.0, plain)
-	_wall(mb, Vector3(hw, 0.0, -DEPTH), Vector3(-hw, 0.0, -DEPTH), top, Vector3.FORWARD, 1.0, 1.0, plain)
+	if back_door.has_area():
+		_wall(mb, Vector3(hw, 0.0, -DEPTH), Vector3(back_door.end.x, 0.0, -DEPTH), back_door.end.y, Vector3.FORWARD, 1.0, 1.0, plain)
+		_wall(mb, Vector3(back_door.position.x, 0.0, -DEPTH), Vector3(-hw, 0.0, -DEPTH), back_door.end.y, Vector3.FORWARD, 1.0, 1.0, plain)
+		_wall(mb, Vector3(hw, back_door.end.y, -DEPTH), Vector3(-hw, back_door.end.y, -DEPTH), GROUND_H - back_door.end.y, Vector3.FORWARD, 1.0, 1.0, plain)
+		_wall(mb, Vector3(hw, GROUND_H, -DEPTH), Vector3(-hw, GROUND_H, -DEPTH), top - GROUND_H, Vector3.FORWARD, float(COLS), float(UPPER_FLOORS), wcol)
+	else:
+		_wall(mb, Vector3(hw, 0.0, -DEPTH), Vector3(-hw, 0.0, -DEPTH), top, Vector3.FORWARD, 1.0, 1.0, plain)
 	# Stone base course, belt course, quoins.
 	mb.add_box(&"trim_stone", _at(Vector3(0.0, 0.5, 0.08)), Vector3(WIDTH + 0.16, 1.0, 0.16))
 	mb.add_box(&"trim_stone", _at(Vector3(-hw - 0.08, 0.5, -DEPTH * 0.5)), Vector3(0.16, 1.0, DEPTH))
@@ -95,8 +102,12 @@ static func build(node_name: String, open_entrance: bool = false) -> Node3D:
 	mb.add_box(FACADE, _at(Vector3(0.0, top + 0.5, -DEPTH + 0.15)), Vector3(WIDTH, 1.0, 0.3), plain)
 	mb.add_box(&"trim_stone", _at(Vector3(0.0, top + 1.05, -0.15)), Vector3(WIDTH + 0.12, 0.1, 0.45))
 	mb.add_box(&"trim_stone", _at(Vector3(0.0, top + 1.25, -0.15)), Vector3(6.0, 0.5, 0.4))
-	mb.add_quad_auto(&"roof", Vector3(-hw, top, 0.0), Vector3(hw, top, 0.0), Vector3(hw, top, -DEPTH),
-			Vector3(-hw, top, -DEPTH), Vector3.UP)
+	var holes: Array[Rect2] = []
+	if roof_hole.has_area():
+		holes.append(roof_hole)
+	for r: Rect2 in InteriorKit.cut_rect(Rect2(-hw, -DEPTH, WIDTH, DEPTH), holes):
+		mb.add_quad_auto(&"roof", Vector3(r.position.x, top, r.end.y), Vector3(r.end.x, top, r.end.y), Vector3(r.end.x, top, r.position.y),
+				Vector3(r.position.x, top, r.position.y), Vector3.UP)
 	_radio_mast(mb, Vector3(hw - 4.0, top, -DEPTH * 0.6))
 	root.add_child(mb.commit_instance("Mesh"))
 	# Emblem plaque on the centre column, above the entrance sign.

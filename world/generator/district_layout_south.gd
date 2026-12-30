@@ -52,9 +52,11 @@ static func build(seed: int = SEED) -> DistrictLayout:
 		lay.streets.append({"id": a["id"], "name_key": a["name_key"], "axis": DistrictLayout.AXIS_Z,
 				"coord": a["x"], "from": Z_MIN, "to": Z_MAX, "half_road": a["half"]})
 	_add_landmarks(lay)
+	LandmarksSouthQuarter.apply_lots(lay)
 	_add_generic_lots(lay, seed)
 	_add_cameras(lay)
 	_add_locations(lay)
+	LandmarksSouthQuarter.apply_locations(lay)
 	lay.elevated = [
 		{"from": Vector3(1300.0, 0.0, Z_MIN), "to": Vector3(1300.0, 0.0, 2000.0)},
 		{"from": Vector3(1300.0, 0.0, 2000.0), "to": Vector3(1300.0, 0.0, Z_MAX)},

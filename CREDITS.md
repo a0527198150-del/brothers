@@ -31,4 +31,4 @@ plus the font licenses above.
 ## Sounds (original)
 All sounds in `audio/sfx/`, `audio/ambience/` and `actors/kids/whistle.wav` (sirens יבבה/יאפ/היי-לו/רועם, horn, air horn, engine loops,
 tire skid, radio clicks and static, doors, rain, city night, whistle) are synthesized for this project by
-`tools/audio_synth/synth_vehicle_audio.py` and the LIFE agent's generator. No external audio.
+`tools/audio_synth/synth_vehicle_audio.py`, `tools/audio_synth/synth_landmark_audio.py` and the LIFE agent's generator. No external audio.
