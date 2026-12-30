@@ -292,11 +292,6 @@ func get_power_panel() -> Interactable:
 	return wings.power_panel if wings != null and _wings_up else null
 
 
-## The big chair in the camera room (rank 12): sits down at the same wall of screens.
-func is_camera_seat(item: Interactable) -> bool:
-	return _wings_up and item != null and item == wings.get_interactable(&"camera_seat")
-
-
 func are_wings_ready() -> bool:
 	return _wings_up
 

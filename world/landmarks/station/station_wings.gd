@@ -37,6 +37,7 @@ const ROOMS: Dictionary = {
 const POWER: Array = [[&"b_hall", &"power", &"evidence"], [&"stairs_0"], [&"hall_1", &"office", &"detectives", &"archive"], [&"hall_2", &"rest"]]
 ## Desks and boards upstairs that open a screen: id -> the shop room they stand in (&"" = there after mission 0.4).
 const TERMINALS: Dictionary[StringName, StringName] = {&"office": &"", &"trophies": &"", &"board": &"", &"rest": &"", &"lab": &"forensic_lab_room", &"briefing": &"briefing_room"}
+const ROOM_SOUND_S: float = 11.0
 const FLOORS: Array[int] = [-1, 0, 1, 2]
 const PARKING_BASE: Array[Vector3] = [Vector3(6.5, YARD_Y, -28.0), Vector3(9.6, YARD_Y, -28.0), Vector3(12.7, YARD_Y, -28.0), Vector3(15.8, YARD_Y, -28.0)]
 
@@ -161,6 +162,23 @@ func _on_landmark_ready() -> void:
 	for id: StringName in ROOMS.keys():
 		set_room(id, bool(rooms_built.get(id, false)))
 	set_restored(restored)
+	var timer: Timer = Timer.new()
+	timer.name = "RoomSounds"
+	timer.wait_time = ROOM_SOUND_S
+	timer.autostart = true
+	timer.timeout.connect(_room_sounds)
+	add_child(timer)
+
+
+## A bought room is heard in the building: dull shots from the range, barking in the yard.
+func _room_sounds() -> void:
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	if cam == null or cam.global_position.distance_to(global_position) > 60.0:
+		return
+	if bool(rooms_built.get(&"shooting_range", false)) and randf() < 0.45:
+		KitServices.play_at(self, "res://audio/sfx/range_shots.wav", to_global(Vector3(2.0, B_Y + 1.2, -18.8)), 26.0, -5.0)
+	elif bool(rooms_built.get(&"kennel", false)) and randf() < 0.45:
+		KitServices.play_at(self, "res://audio/sfx/dog_bark.wav", to_global(Vector3(-8.6, YARD_Y + 0.6, -28.0)), 45.0, -2.0)
 
 
 # --- Switches ------------------------------------------------------------------------------------------------------
@@ -660,7 +678,7 @@ func _archive_lab_camera(k: InteriorKit) -> void:
 	k.put_wall(&"screens", &"back", 9.6, {"cols": 3, "rows": 3, "y": 1.7, "on": true, "size": Vector2(1.45, 0.82)})
 	k.put(&"counter", Vector3(9.6, 0.0, -19.3), 0.0, {"w": 4.0, "h": 0.8, "d": 0.8, "color": Color(0.16, 0.18, 0.2)})
 	k.put(&"office_chair", Vector3(9.6, 0.0, -18.3), PI, {"color": Color(0.07, 0.07, 0.08)})
-	k.interact(&"camera_seat", Vector3(9.6, 0.9, -18.3), "STATION_PROMPT_MONITORS", {"range": 1.6})
+	k.interact(&"camera_seat", Vector3(9.6, 0.9, -18.3), "STATION_PROMPT_MONITORS", {"range": 1.6, "group": &"camera_wall_seats"})
 	k.put_wall(&"servers", &"left", -13.6, {"n": 4, "on": true})
 	k.put_wall(&"desk", &"right", -13.4, {"w": 1.7, "computer": true, "phone": true, "color": Color(0.24, 0.26, 0.28)})
 	k.end_set()

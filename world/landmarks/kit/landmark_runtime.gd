@@ -7,6 +7,8 @@ extends Node
 const TICK_S: float = 0.2
 const DOOR_REACH_M: float = 45.0
 const PROMPT_REACH_M: float = 5.0
+## Near stairs the storeys they lead to are drawn too.
+const STAIRS_NEAR_M: float = 7.5
 ## Beyond this distance from the building nothing inside is updated.
 const SLEEP_M: float = 60.0
 
@@ -86,9 +88,10 @@ func _cull_storeys(eye: Vector3, inside: bool) -> void:
 		# Outside at street level: the cellar and rooms high above are not seen into.
 		var show_it: bool = on_it if inside else (y1 > 0.0 and y0 < eye.y + 14.0 and not bool(s.get("closed", false)))
 		var near_stairs: bool = false
-		if inside and not on_it:
+		if inside and not on_it and y0 - eye.y < 4.8 and eye.y - y0 < 7.6:
+			# The next storey up or down, while he is near stairs that lead to its floor.
 			for p: Vector3 in s.get("stairs", PackedVector3Array()) as PackedVector3Array:
-				if Vector2(p.x - eye.x, p.z - eye.z).length() < 7.5 and absf(p.y - eye.y) < 6.5:
+				if absf(p.y - y0) < 0.7 and Vector2(p.x - eye.x, p.z - eye.z).length() < STAIRS_NEAR_M:
 					near_stairs = true
 		for node: Node3D in s["nodes"] as Array:
 			node.visible = show_it or near_stairs

@@ -101,6 +101,12 @@ static func get_patrols() -> Dictionary[StringName, PackedVector3Array]:
 	return {}
 
 
+## Optional: the switches (set_state) with which every spot can be reached, for places that open bit by bit. The
+## reach checker, the tests and pictures of the finished place use them.
+static func get_open_states() -> Dictionary[StringName, Variant]:
+	return {}
+
+
 ## Builds everything once. Override _build_landmark(), not this.
 func build() -> void:
 	if is_built:

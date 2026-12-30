@@ -55,7 +55,7 @@ func run(args: Dictionary) -> void:
 
 
 ## Surfaces in view per part of the world (without the shadow pass): which building costs how many draw calls.
-func _print_count(world: Node, cam: Camera3D) -> void:
+static func _print_count(world: Node, cam: Camera3D) -> void:
 	var planes: Array[Plane] = cam.get_frustum()
 	var by_part: Dictionary = {}
 	for node: Node in world.find_children("*", "GeometryInstance3D", true, false):
@@ -77,10 +77,16 @@ func _print_count(world: Node, cam: Camera3D) -> void:
 			surfaces = (gi as MeshInstance3D).mesh.get_surface_count()
 		elif gi is MultiMeshInstance3D and (gi as MultiMeshInstance3D).multimesh != null and (gi as MultiMeshInstance3D).multimesh.mesh != null:
 			surfaces = (gi as MultiMeshInstance3D).multimesh.mesh.get_surface_count()
+		var tris: int = 0
+		if gi is MeshInstance3D and (gi as MeshInstance3D).mesh != null:
+			tris = (gi as MeshInstance3D).mesh.get_faces().size() / 3
+		elif gi is MultiMeshInstance3D and (gi as MultiMeshInstance3D).multimesh != null and (gi as MultiMeshInstance3D).multimesh.mesh != null:
+			tris = (gi as MultiMeshInstance3D).multimesh.mesh.get_faces().size() / 3 * (gi as MultiMeshInstance3D).multimesh.instance_count
 		var path: PackedStringArray = String(world.get_path_to(gi)).split("/")
 		var key: String = "/".join(path.slice(0, mini(4, path.size() - 1)))
-		by_part[key] = int(by_part.get(key, 0)) + surfaces
+		var sum: Vector2i = by_part.get(key, Vector2i.ZERO)
+		by_part[key] = sum + Vector2i(surfaces, tris)
 	var keys: Array = by_part.keys()
-	keys.sort_custom(func(a: String, b: String) -> bool: return int(by_part[a]) > int(by_part[b]))
+	keys.sort_custom(func(a: String, b: String) -> bool: return (by_part[a] as Vector2i).x > (by_part[b] as Vector2i).x)
 	for k: String in keys.slice(0, 40):
-		print("   %4d  %s" % [by_part[k], k])
+		print("   %4d surfaces %7d triangles  %s" % [(by_part[k] as Vector2i).x, (by_part[k] as Vector2i).y, k])

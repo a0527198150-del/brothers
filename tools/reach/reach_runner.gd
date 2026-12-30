@@ -34,6 +34,9 @@ func _run() -> void:
 		var ground: StaticBody3D = ReachFlood.make_ground(script, script.call(&"get_size"))
 		add_child(ground)
 		add_child(lm)
+		var open_states: Dictionary = script.call(&"get_open_states")
+		for key: StringName in open_states.keys():
+			lm.set_state(key, open_states[key])
 		await get_tree().physics_frame
 		await get_tree().physics_frame
 		var r: Dictionary = ReachFlood.check_landmark(lm)

@@ -164,4 +164,5 @@ func _on_step(who: Node3D, s: int) -> void:
 	var body: CharacterBody3D = who as CharacterBody3D
 	if body == null or Vector2(body.velocity.x, body.velocity.z).length() < CREAK_SPEED_MPS:
 		return
+	KitServices.play_at(self, "res://audio/sfx/floor_creak.wav", body.global_position, 20.0)
 	creaked.emit(s)

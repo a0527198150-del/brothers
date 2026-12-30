@@ -269,6 +269,7 @@ func _arrive() -> void:
 	level = target_level
 	phase = Phase.OPENING
 	_refresh()
+	KitServices.play_at(self, "res://audio/sfx/lift_ding.wav", _cab.global_position + Vector3.UP * 2.0, 22.0, -4.0)
 	arrived.emit(level)
 
 

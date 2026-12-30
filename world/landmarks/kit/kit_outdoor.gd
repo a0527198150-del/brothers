@@ -411,3 +411,19 @@ static func tyre_tracks(k: InteriorKit, o: Dictionary) -> void:
 			var up: Vector3 = Vector3(0.0, 0.014, 0.0)
 			im.add_quad(&"in_contact", k.frame * (a + s0 * (sx - 0.12) + up), k.frame * (b + s1 * (sx - 0.12) + up), k.frame * (b + s1 * (sx + 0.12) + up),
 					k.frame * (a + s0 * (sx + 0.12) + up), Vector3.UP, uvs, uvs, Color(1.0, 1.0, 1.0, 1.4))
+
+
+## Flag pole with the police flag of the city (blue, silver band). Options: h.
+static func flag_pole(k: InteriorKit, o: Dictionary) -> void:
+	var h: float = float(o.get("h", 8.0))
+	k.group = InteriorKit.Group.DETAIL
+	k.cyl(&"trim_stone", Vector3.ZERO, 0.4, 0.3, Color.WHITE, 12, 0.34)
+	k.cyl(&"metal_grey", Vector3(0.0, 0.3, 0.0), 0.06, h - 0.3, Color.WHITE, 8, 0.035)
+	k.ball(&"metal_grey", Vector3(0.0, h + 0.05, 0.0), Vector3(0.09, 0.09, 0.09), Color.WHITE, 5, 8)
+	k.collide(Vector3(0.0, h * 0.5, 0.0), Vector3(0.16, h, 0.16))
+	for q: int in 8:
+		var x: float = 0.12 + 0.26 * float(q)
+		var z: float = sin(float(q) * 0.9) * 0.09
+		var dip: float = 0.02 * float(q)
+		k.box(&"in_fabric", Vector3(x, h - 0.75 - dip, z), Vector3(0.27, 1.2, 0.02), Color(0.1, 0.17, 0.38) if q % 2 == 0 else Color(0.085, 0.15, 0.34), false, false)
+		k.box(&"in_fabric", Vector3(x, h - 0.75 - dip, z), Vector3(0.272, 0.26, 0.024), Color(0.75, 0.77, 0.8), false, false)

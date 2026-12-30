@@ -13,6 +13,8 @@ signal blocked
 
 const WALL_SCENE_PATH: String = "res://ui/monitors/monitor_wall.tscn"
 const WALL_LAYER: int = 40
+## Other chairs in front of the same wall of screens (camera room, war room of the main headquarters).
+const CAMERA_SEATS: StringName = &"camera_wall_seats"
 const UNLOCK_POLL_S: float = 0.5
 ## Frames after the wall closed in which Esc still belongs to it (the same key press).
 const PAUSE_GRACE_FRAMES: int = 2
@@ -98,7 +100,7 @@ func _process(delta: float) -> void:
 
 
 func _on_interaction_completed(interactable: Interactable) -> void:
-	if station != null and (interactable == station.monitor_seat or station.is_camera_seat(interactable)):
+	if station != null and (interactable == station.monitor_seat or interactable.is_in_group(CAMERA_SEATS)):
 		station.monitor_seat_used.emit(is_unlocked())
 		try_open()
 

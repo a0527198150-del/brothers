@@ -1628,3 +1628,17 @@ LM_ST_USE_BOARD,לעבור על לוח הראיות
 LM_ST_USE_REST,לנוח
 LM_ST_USE_LAB,לעבוד במעבדה
 LM_ST_USE_BRIEFING,לפתוח תדריך
+LM_HQ_SIGN,משטרת טרומדוור – המטה הראשי
+LM_HQ_LOCKED,המטה סגור. צריך את המפתחות
+LM_HQ_WAR_LOCKED,"נעול: ""חדר המצב"""
+LM_HQ_WAR_ROOM,חדר המצב
+LM_HQ_COMMANDERS,המפקדים של טרומדוור
+LM_HQ_FLOOR_0,קומת קרקע
+LM_HQ_FLOOR_1,קומה 1
+LM_HQ_FLOOR_2,קומה 2
+LM_HQ_FLOOR_3,קומה 3
+LM_HQ_CASE_1,תיק הנחש
+LM_HQ_CASE_2,תיק הברון
+LM_HQ_CASE_3,תיק הקפטן
+LM_HQ_CASE_4,תיק השועל
+LM_HQ_CASE_5,תיק הצל

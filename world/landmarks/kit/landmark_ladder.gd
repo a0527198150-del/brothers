@@ -10,6 +10,8 @@ signal climbed(actor: Node, up: bool)
 const GROUP: StringName = &"landmark_ladders"
 const PROMPT_UP: String = "LM_LADDER_UP"
 const PROMPT_DOWN: String = "LM_LADDER_DOWN"
+const STEP_SOUND: String = "res://audio/sfx/ladder_step.wav"
+const STEP_SOUND_S: float = 0.42
 const SPEED_MPS: float = 1.6
 const STAND_OFF_M: float = 0.45
 const RANGE_M: float = 1.3
@@ -80,6 +82,7 @@ func climb(actor: Node, up: bool) -> bool:
 	var climb_s: float = height / SPEED_MPS
 	var step_s: float = 0.45
 	var yaw: float = global_rotation.y
+	_step_sounds(climb_s, up)
 	if KitServices.is_player(who):
 		who.call(&"set_facing_yaw", yaw)
 		var started: bool = who.call(&"start_ladder_climb", rung_high, exit, climb_s + step_s, climb_s / (climb_s + step_s)) if up \
@@ -98,3 +101,15 @@ func climb(actor: Node, up: bool) -> bool:
 	climbed.emit(actor, up)
 	return true
 
+
+## A tap on the rungs about twice a second while somebody climbs.
+func _step_sounds(climb_s: float, up: bool) -> void:
+	if not is_inside_tree() or DisplayServer.get_name() == "headless":
+		return
+	var n: int = maxi(2, int(climb_s / STEP_SOUND_S))
+	var tween: Tween = create_tween()
+	for k: int in n:
+		var f: float = float(k) / float(n)
+		var at: Vector3 = global_transform * Vector3(0.0, height * (f if up else 1.0 - f), STAND_OFF_M)
+		tween.tween_callback(KitServices.play_at.bind(self, STEP_SOUND, at, 18.0, -6.0))
+		tween.tween_interval(STEP_SOUND_S)

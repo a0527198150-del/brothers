@@ -1096,3 +1096,15 @@ static func mail_boxes(k: InteriorKit, o: Dictionary) -> void:
 			k.box(&"in_solid", p + Vector3(0.0, -0.03, 0.008), Vector3(0.09, 0.03, 0.003), Color(0.85, 0.83, 0.75), false, false)
 	if k.rng.randf() < 0.8:
 		k.box(&"in_solid", Vector3(0.12, y0 + 0.24 + 0.05, 0.17), Vector3(0.12, 0.012, 0.08), Color(0.88, 0.87, 0.8))
+
+
+## Old globe on a wooden stand, centred.
+static func globe(k: InteriorKit, _o: Dictionary) -> void:
+	k.contact(Vector3.ZERO, Vector2(0.5, 0.5))
+	for q: int in 3:
+		var a: float = TAU * float(q) / 3.0
+		k.rod(&"in_wood", Vector3(cos(a) * 0.28, 0.0, sin(a) * 0.28), Vector3(cos(a) * 0.1, 0.62, sin(a) * 0.1), 0.022, WOOD_DARK, 6)
+	k.cyl(&"in_wood", Vector3(0.0, 0.6, 0.0), 0.14, 0.05, WOOD_DARK, 12)
+	k.ball(&"in_gloss", Vector3(0.0, 0.92, 0.0), Vector3(0.25, 0.25, 0.25), Color(0.36, 0.47, 0.5), 8, 14)
+	k.cyl(&"in_metal", Vector3(0.0, 0.915, 0.0), 0.285, 0.02, Color(0.68, 0.55, 0.28), 18)
+	k.collide(Vector3(0.0, 0.55, 0.0), Vector3(0.5, 1.1, 0.5))

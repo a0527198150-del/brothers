@@ -40,7 +40,7 @@ const SET_STRIDE: int = 1024
 ## Which class makes which piece of put().
 const CATALOGS: Array[GDScript] = [preload("res://world/landmarks/kit/kit_furniture.gd"),
 		preload("res://world/landmarks/kit/kit_industrial.gd"), preload("res://world/landmarks/kit/kit_outdoor.gd"),
-		preload("res://world/landmarks/kit/kit_leisure.gd")]
+		preload("res://world/landmarks/kit/kit_leisure.gd"), preload("res://world/landmarks/kit/kit_police.gd")]
 
 var root: Node3D
 var materials: InteriorMaterials = InteriorMaterials.new()
@@ -487,7 +487,7 @@ func door(id: StringName, at: Vector3, yaw: float, width: float, opts: Dictionar
 	return d
 
 
-## Something to press E on. Missions connect to [code]landmark.interactables[id].interaction_completed[/code].
+## Something to press E on (options: kind, hold, range, enabled, group). Missions connect to [code]landmark.interactables[id].interaction_completed[/code].
 func interact(id: StringName, at: Vector3, prompt_key: String, opts: Dictionary = {}) -> Interactable:
 	var item: Interactable = Interactable.new()
 	item.name = "Use_%s" % id
@@ -498,6 +498,8 @@ func interact(id: StringName, at: Vector3, prompt_key: String, opts: Dictionary 
 	item.enabled = bool(opts.get("enabled", true))
 	item.position = frame * (at + Vector3(0.0, floor_y if frame == Transform3D.IDENTITY else 0.0, 0.0))
 	item.target = root
+	if opts.has("group"):
+		item.add_to_group(opts["group"] as StringName)
 	root.add_child(item)
 	interactables[id] = item
 	if _set_id != &"":

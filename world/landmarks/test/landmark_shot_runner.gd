@@ -3,6 +3,8 @@ extends Node
 
 const SETTLE: int = 14
 
+const COUNTER: GDScript = preload("res://world/landmarks/test/world_shot_runner.gd")
+
 var _args: Dictionary = {}
 
 
@@ -77,6 +79,8 @@ func _run() -> void:
 		img.save_png("%s_%s.png" % [out, id2])
 		print("SHOT %s_%s.png draws=%d prims=%d" % [out, id2, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
 				RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])
+		if _args.has("count"):
+			COUNTER.call(&"_print_count", get_tree().root, cam)
 	get_tree().quit(0)
 
 

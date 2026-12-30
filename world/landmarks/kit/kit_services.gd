@@ -37,3 +37,19 @@ static func night_factor() -> float:
 ## The officer's own controller (climbs ladders and rides lifts by its own code).
 static func is_player(who: Node) -> bool:
 	return who != null and who.has_method(&"start_ladder_climb")
+
+
+## A sound once at a world point under [param parent] (nothing in tests / headless or without the file).
+static func play_at(parent: Node3D, path: String, at: Vector3, max_m: float = 28.0, volume_db: float = 0.0) -> void:
+	if not parent.is_inside_tree() or DisplayServer.get_name() == "headless" or not ResourceLoader.exists(path):
+		return
+	var p: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
+	p.stream = load(path) as AudioStream
+	p.bus = Constants.BUS_SFX
+	p.max_distance = max_m
+	p.volume_db = volume_db
+	p.pitch_scale = randf_range(0.95, 1.06)
+	p.finished.connect(p.queue_free)
+	parent.add_child(p)
+	p.global_position = at
+	p.play()
