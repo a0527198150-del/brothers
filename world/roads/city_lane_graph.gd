@@ -13,6 +13,8 @@ const STRAIGHT_DEG: float = 35.0
 const TURN_STEPS: int = 9
 const SIDE_ACCEL_MPS2: float = 2.6
 const MIN_TURN_SPEED_MPS: float = 3.2
+## Where a road loses or gains a lane, the lane slides over within this length (m).
+const MERGE_M: float = 26.0
 
 ## Per lane: what stops cars at its end.
 @export var lane_rule: PackedInt32Array = PackedInt32Array()
@@ -193,14 +195,21 @@ func _node_lanes(n: RoadNetwork.RoadNode) -> void:
 		_u_turn(n, arms[0])
 		return
 	if n.control == RoadNetwork.Rule.JOINT:
+		var joined: Array[Dictionary] = []
 		for i: int in 2:
 			var ins: PackedInt32Array = _incoming(n, arms[i])
 			var outs: PackedInt32Array = _outgoing(n, arms[1 - i])
-			for k: int in ins.size():
-				connect_lanes(ins[k], outs[mini(k, outs.size() - 1)])
-			# A road that gains lanes: the outer lane also leads into the new ones.
+			for k: int in mini(ins.size(), outs.size()):
+				connect_lanes(ins[k], outs[k])
+			# The road loses a lane: it slides over into its neighbour and gives way to it.
+			for k3: int in range(outs.size(), ins.size()):
+				_trim(ins[k3], false)
+				_connector(n, ins[k3], outs[outs.size() - 1], Turn.STRAIGHT, i, 1 - i, joined)
+				_yield_once(int(joined[joined.size() - 1]["lane"]), ins[outs.size() - 1])
+			# The road gains a lane: the outer lane also leads into the new one.
 			for k2: int in range(ins.size(), outs.size()):
-				connect_lanes(ins[ins.size() - 1], outs[k2])
+				_trim(outs[k2], true)
+				_connector(n, ins[ins.size() - 1], outs[k2], Turn.STRAIGHT, i, 1 - i, joined)
 		return
 	# Connectors of every arm: {turn, lane, from arm, to arm}.
 	var made: Array[Dictionary] = []
@@ -209,6 +218,25 @@ func _node_lanes(n: RoadNetwork.RoadNode) -> void:
 	for i3: int in arms.size():
 		_feed_lanes(n, arms, i3, made)
 	_yields(n, arms, made)
+
+
+## Shortens a lane by MERGE_M at its start or end (at most two fifths of it).
+func _trim(lane: int, at_start: bool) -> void:
+	var len: float = lane_length[lane]
+	var cut: float = minf(MERGE_M, len * 0.4)
+	var a: float = cut if at_start else 0.0
+	var b: float = len if at_start else len - cut
+	var pts: PackedVector3Array = PackedVector3Array([sample(lane, a)])
+	var acc: float = 0.0
+	for i: int in range(1, lane_points[lane].size()):
+		acc += lane_points[lane][i - 1].distance_to(lane_points[lane][i])
+		if acc > a + 0.3 and acc < b - 0.3:
+			pts.append(lane_points[lane][i])
+	pts.append(sample(lane, b))
+	lane_points[lane] = pts
+	lane_length[lane] = get_lane_length(lane)
+	if lane_stop_offset[lane] >= 0.0:
+		lane_stop_offset[lane] = lane_length[lane]
 
 
 ## Lanes that lead away and that no connector reached (the middle lane after a T junction, a road that gains lanes)
@@ -376,3 +404,23 @@ func sample(lane: int, off: float) -> Vector3:
 			return pts[i].lerp(pts[i + 1], left / d)
 		left -= d
 	return pts[pts.size() - 1]
+
+
+## Distance along [param lane] of its point nearest to [param p].
+func nearest_offset(lane: int, p: Vector3) -> float:
+	return offset_on(lane_points[lane], p)
+
+
+## Distance along the polyline [param pts] of its point nearest to [param p].
+static func offset_on(pts: PackedVector3Array, p: Vector3) -> float:
+	var best: float = INF
+	var out: float = 0.0
+	var acc: float = 0.0
+	for i: int in pts.size() - 1:
+		var q: Vector3 = Geometry3D.get_closest_point_to_segment(p, pts[i], pts[i + 1])
+		var d: float = q.distance_squared_to(p)
+		if d < best:
+			best = d
+			out = acc + pts[i].distance_to(q)
+		acc += pts[i].distance_to(pts[i + 1])
+	return out

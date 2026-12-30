@@ -12,6 +12,7 @@ signal district_changed(district: int)
 const CLOCK_WRAP_S: float = 36000.0
 const COURT_RANGE_M: float = 260.0
 const LOOKOUT_RANGE_M: float = 450.0
+const LOOKOUT_MIN_CRIME: float = 25.0
 const CROWD_MIN_SIDEWALK_M: float = 1.5
 const CROWD_SPOT_RANGE_M: float = 130.0
 const CROWD_KEEP_M: float = 185.0
@@ -421,11 +422,13 @@ func _update_kids(at: Vector3) -> void:
 			var r: Rect2 = zone["rect"]
 			if zone.get("kind", &"") == &"court" and r.get_center().distance_to(Vector2(at.x, at.z)) < COURT_RANGE_M:
 				court_zone = zone
+		# The gang keeps lookouts only while the neighbourhood is still in trouble.
+		var gang: bool = CrimeSystem.get_crime(lay.district_index) >= LOOKOUT_MIN_CRIME
 		for post: Vector3 in lay.lookout_posts:
-			var near: bool = post.distance_to(at) < LOOKOUT_RANGE_M
+			var near: bool = gang and post.distance_to(at) < LOOKOUT_RANGE_M
 			if near and not _lookout_at.has(post):
 				_add_lookout(post)
-			elif not near and _lookout_at.has(post) and post.distance_to(at) > LOOKOUT_RANGE_M * 1.2:
+			elif not near and _lookout_at.has(post) and (not gang or post.distance_to(at) > LOOKOUT_RANGE_M * 1.2):
 				lookouts.erase(_lookout_at[post])
 				_lookout_at[post].queue_free()
 				_lookout_at.erase(post)

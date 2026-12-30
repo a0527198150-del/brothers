@@ -121,6 +121,10 @@ class Lane:
 		var d: float = cum[i + 1] - cum[i]
 		return pts[i].lerp(pts[i + 1], (off - cum[i]) / d) if d > 0.0001 else pts[i]
 
+	## Distance along the lane of its point nearest to [param p].
+	func offset_of(p: Vector3) -> float:
+		return CityLaneGraph.offset_on(pts, p)
+
 	## Travel direction at [param off].
 	func tangent(off: float) -> Vector3:
 		var i: int = segment_of(off)
@@ -987,8 +991,12 @@ func change_lane(car: Car, to: Lane, force: bool = false) -> bool:
 	var t: LifeTuning = _t()
 	if to == null:
 		return false
-	var off: float = clampf(car.offset * to.length / maxf(car.lane.length, 0.1), 0.0, to.length)
+	# The place beside the car on the other lane (it may start later or end earlier).
+	var here: Vector3 = car.lane.sample(car.offset)
+	var off: float = to.offset_of(here)
 	if not force:
+		if absf((to.sample(off) - here).dot(car.lane.tangent(car.offset))) > 1.5:
+			return false
 		if car.offset < 5.0 or car.lane.length - car.offset < t.lane_change_room_m:
 			return false
 		for other: Car in to.cars:
@@ -996,8 +1004,7 @@ func change_lane(car: Car, to: Lane, force: bool = false) -> bool:
 			var room: float = car.half_len + other.half_len + 3.0
 			if d > -room - maxf(other.speed - car.speed, 0.0) * 1.5 and d < room + 2.0:
 				return false
-	var before: Vector3 = car.lane.sample(car.offset)
-	var side: float = (before - to.sample(off)).dot(to.tangent(off).cross(Vector3.UP).normalized())
+	var side: float = (here - to.sample(off)).dot(to.tangent(off).cross(Vector3.UP).normalized())
 	car.lane.cars.erase(car)
 	car.lane = to
 	to.cars.append(car)

@@ -15,7 +15,7 @@ func test_saved_layout_loads_and_equals_builder() -> void:
 	var lay: DistrictLayout = _layout()
 	if not assert_not_null(lay, "layout resource loads"):
 		return
-	var fresh: DistrictLayout = DistrictLayoutSouth.build()
+	var fresh: DistrictLayout = LayoutSouthQuarter.build()
 	assert_eq(lay.lots.size(), fresh.lots.size(), "saved layout = builder output (lots)")
 	for c: Dictionary in fresh.cameras:
 		assert_eq(lay.get_camera_transform(c["id"]), fresh.get_camera_transform(c["id"]),
@@ -63,6 +63,33 @@ func test_lots_stay_off_streets_and_inside_district() -> void:
 				if bad < 4:
 					fail("lot %s on street %s" % [l["id"], s["id"]])
 	assert_eq(bad, 0, "lots off the streets and inside the district")
+
+
+func test_lots_of_every_district() -> void:
+	for lay: DistrictLayout in CityLayout.get_city().layouts:
+		var bad: PackedStringArray = PackedStringArray()
+		var ids: Dictionary = {}
+		var cells: Dictionary = {}
+		for l: Dictionary in lay.lots:
+			var r: Rect2 = (l["rect"] as Rect2).grow(-0.05)
+			if ids.has(l["id"]):
+				bad.append("%s twice" % l["id"])
+			ids[l["id"]] = true
+			if not lay.bounds.encloses(r):
+				bad.append("%s outside" % l["id"])
+			for s: Dictionary in lay.streets:
+				if r.intersects(lay.street_rect(s)):
+					bad.append("%s on %s" % [l["id"], s["id"]])
+			for cx: int in range(floori(r.position.x / 100.0), floori(r.end.x / 100.0) + 1):
+				for cy: int in range(floori(r.position.y / 100.0), floori(r.end.y / 100.0) + 1):
+					var key: Vector2i = Vector2i(cx, cy)
+					var list: Array = cells.get(key, [])
+					for other: Variant in list:
+						if ((other as Dictionary)["rect"] as Rect2).intersects(r) and not bool((other as Dictionary).get("overlap", false)):
+							bad.append("%s overlaps %s" % [l["id"], (other as Dictionary)["id"]])
+					list.append(l)
+					cells[key] = list
+		assert_eq(bad.size(), 0, "%s: %s" % [lay.district_id, ", ".join(bad.slice(0, 6))])
 
 
 func test_landmarks_present() -> void:

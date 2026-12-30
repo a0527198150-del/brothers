@@ -4,6 +4,8 @@ extends RefCounted
 ## function writes one of DistrictLayout's dictionaries; docs/handoff/city.md explains every field. All positions
 ## are world coordinates; yaw 0 = the front looks south (+Z), PI = north, PI/2 = east, -PI/2 = west.
 
+## Bounds of the outskirts (an L round the other districts).
+const WHOLE_CITY: Rect2 = Rect2(0.0, 0.0, 3500.0, 3500.0)
 const LOT_GAP: float = 0.3
 const PATH_STEP_M: float = 6.0
 
@@ -19,7 +21,7 @@ static func start(index: int, seed_value: int, style: StringName, ground: String
 	lay.chunk_size = CityPlan.CHUNK_SIZE
 	for c: Vector2i in CityPlan.DISTRICT_CHUNKS[index]:
 		lay.chunks.append(c)
-	lay.bounds = CityPlan.DISTRICT_RECTS.get(index, Rect2(150.0, 2500.0, 3350.0, 1000.0))
+	lay.bounds = CityPlan.DISTRICT_RECTS.get(index, WHOLE_CITY)
 	return lay
 
 
@@ -205,7 +207,7 @@ static func fill_grid(lay: DistrictLayout, xs: Array[StringName], zs: Array[Stri
 			var key: String = "%d_%d" % [i, j]
 			out[key] = r
 			if not skip.has(key) and r.size.x > 12.0 and r.size.y > 12.0:
-				fill_block(lay, "%s_%s" % [String(lay.district_id).left(2), key], r, options)
+				fill_block(lay, "%s_%s" % [xs[i], zs[j]], r, options)
 	return out
 
 

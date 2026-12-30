@@ -157,7 +157,7 @@ static func _add_edges(lay: DistrictLayout) -> void:
 	var x: float = X_MIN + 4.0
 	var k: int = 0
 	while x < X_MAX - 20.0:
-		var r: Rect2 = Rect2(x, 1511.5, 58.0, z1 - 1513.0)
+		var r: Rect2 = Rect2(x, 1511.5, minf(58.0, X_MAX - 2.0 - x), z1 - 1513.0)
 		if not LayoutKit.is_taken(lay, r):
 			LayoutKit.lot(lay, "river_green_%d" % k, &"park", r, 0.0, {"density": 0.7})
 		x += 60.0

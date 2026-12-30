@@ -94,16 +94,22 @@ func test_locations_layout_and_station_rooms() -> void:
 func test_locations_survive_chunk_streaming() -> void:
 	var world: GameWorld = _spawn()
 	await get_tree().physics_frame
+	var garage_room: Vector3 = world.station.get_room_point(StationBuilding.ROOM_GARAGE)
+	# Every place of every district is known from the start, also where no chunk is loaded.
+	for lay: DistrictLayout in world.city.layouts:
+		for loc: Dictionary in lay.locations:
+			assert_true(MissionManager.has_location(loc["id"]), "%s of %s registered" % [loc["id"], lay.district_id])
+	# The station's chunk goes away and comes back: the station places stay at the real rooms.
 	var station_chunk: Vector2i = world.layout.chunk_of(world.station.global_position)
-	# A chunk (re)loading registers the layout's yard point for loc_station_garage again, unloading removes it.
-	MissionManager.register_location_position(&"loc_station_garage", Vector3(1610.0, 0.0, 1732.0))
-	MissionManager.unregister_location(&"loc_station_staff_room")
-	world.streamer.chunk_loaded.emit(station_chunk)
-	await get_tree().process_frame
-	await get_tree().process_frame
-	var garage: Vector3 = MissionManager.get_location_position(&"loc_station_garage")
-	assert_true(garage.distance_to(world.station.get_room_point(StationBuilding.ROOM_GARAGE)) < 0.01, "garage asserted again")
-	assert_true(MissionManager.has_location(&"loc_station_staff_room"), "staff room registered again")
+	world.player.global_position = Vector3(400.0, 1.0, 400.0)
+	world.streamer.load_around_now(world.player.global_position)
+	world.streamer.update_now()
+	assert_false(world.streamer.get_loaded_coords().has(station_chunk), "the station's chunk is unloaded")
+	assert_true(MissionManager.get_location_position(&"loc_station_garage").distance_to(garage_room) < 0.01, "garage known while far")
+	world.streamer.load_around_now(world.station.global_position)
+	assert_true(world.streamer.get_loaded_coords().has(station_chunk), "loaded again")
+	assert_true(MissionManager.get_location_position(&"loc_station_garage").distance_to(garage_room) < 0.01, "garage = station room")
+	assert_true(MissionManager.has_location(&"loc_station_staff_room"), "staff room still registered")
 
 
 func test_spawn_suspect() -> void:

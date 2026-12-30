@@ -24,11 +24,15 @@ const SURFACE_CONCRETE: StringName = &"concrete"
 
 const CELL_M: float = 50.0
 const HEIGHT_WEIGHT: float = 3.0
-const RAIL_HALF_M: float = 2.0
+const TRACK_NEAR_M: float = 20.0
+const RAIL_HALF_M: float = 1.5
+const BALLAST_HALF_M: float = 2.8
 const LANE_CHANGE_COST_M: float = 25.0
 const CORRIDOR_M: float = 2.0
 const DEFAULT_SEARCH_CELLS: int = 12
 const ROUTE_STEP_M: float = 14.0
+## The lanes of the other direction count as "the same road" up to this much farther away (m).
+const OTHER_SIDE_M: float = 16.0
 
 static var _graph: CityLaneGraph = null
 static var _net: RoadNetwork = null
@@ -38,6 +42,7 @@ static var _astar: AStar3D = null
 static var _vmax: float = 25.0
 static var _crossings: Array[Dictionary] = []
 static var _gates: Dictionary = {}       # id -> {center, half, closed}
+static var _track: PackedVector3Array = PackedVector3Array()
 
 
 ## Builds the graph now (some hundred milliseconds) instead of at the first question.
@@ -309,8 +314,35 @@ static func get_surface(pos: Vector3) -> StringName:
 				return SURFACE_SIDEWALK
 			if d <= road.half + road.shoulder:
 				return SURFACE_GRAVEL
+	var rail: float = _track_distance(pos)
+	if rail < RAIL_HALF_M:
+		return SURFACE_RAIL
+	if rail < BALLAST_HALF_M:
+		return SURFACE_GRAVEL
 	var lay: DistrictLayout = CityLayout.get_city().get_layout(CityPlan.district_at(pos))
 	return surface_of_material(lay.ground)
+
+
+## The freight line as it is built (a point every few metres, corners rounded; y = top of the ballast): from the rail
+## yard over the East Bridge to the container terminal. For trains, the map and the level crossings.
+static func get_freight_track() -> PackedVector3Array:
+	warm_up()
+	if _track.is_empty():
+		_track = CityFrame.freight_track(_net)
+	return _track
+
+
+## Distance on the ground plane to the freight track (INF when it is not near).
+static func _track_distance(pos: Vector3) -> float:
+	var best: float = INF
+	var pts: PackedVector3Array = get_freight_track()
+	for i: int in pts.size() - 1:
+		if absf(pts[i].x - pos.x) > TRACK_NEAR_M or absf(pts[i].z - pos.z) > TRACK_NEAR_M:
+			continue
+		var q: Vector3 = Geometry3D.get_closest_point_to_segment(pos, pts[i], pts[i + 1])
+		if absf(q.y - pos.y) < 3.0:
+			best = minf(best, Vector2(q.x - pos.x, q.z - pos.z).length())
+	return best
 
 
 ## Surface name of a ground material key.
@@ -353,45 +385,99 @@ static func _prepare_astar() -> void:
 
 
 ## Lanes from [param from] to [param to] in driving order (a neighbour lane may follow a lane: a lane change). Empty
-## when there is no way (never inside the city). Closed gates count as closed only with [param avoid_closed].
+## when there is no way (never inside the city). Without [param heading] both directions of the road at [param from] are
+## tried, and always both at [param to]; the shorter drive wins. Closed gates count only with [param avoid_closed].
 static func find_lane_route(from: Vector3, to: Vector3, heading: Vector3 = Vector3.ZERO, avoid_closed: bool = false) -> PackedInt32Array:
+	return _plan(from, to, heading, avoid_closed)["lanes"]
+
+
+## {lanes, start (offset on the first lane), end (offset on the last lane)}.
+static func _plan(from: Vector3, to: Vector3, heading: Vector3, avoid_closed: bool) -> Dictionary:
 	warm_up()
 	_prepare_astar()
-	var a: Dictionary = nearest_lane(from, heading)
-	if a.is_empty():
-		a = nearest_lane(from)
-	var b: Dictionary = nearest_lane(to)
-	var out: PackedInt32Array = PackedInt32Array()
-	if a.is_empty() or b.is_empty():
+	var out: Dictionary = {"lanes": PackedInt32Array(), "start": 0.0, "end": 0.0}
+	var starts: Array[Dictionary] = []
+	if heading.length_squared() > 0.0001:
+		var one: Dictionary = nearest_lane(from, heading)
+		if not one.is_empty():
+			starts.append(one)
+	if starts.is_empty():
+		starts = _both_ways(from)
+	var ends: Array[Dictionary] = _both_ways(to)
+	if starts.is_empty() or ends.is_empty():
 		return out
-	var la: int = int(a["lane"])
-	var lb: int = int(b["lane"])
-	if la == lb and float(b["offset"]) >= float(a["offset"]) - 1.0:
-		return PackedInt32Array([la])
+	if avoid_closed:
+		starts = _not_shut_in(starts, true)
+		ends = _not_shut_in(ends, false)
+	var keep: PackedInt32Array = PackedInt32Array()
+	for o: Dictionary in starts + ends:
+		keep.append(int(o["lane"]))
 	var shut: Array[int] = []
 	if avoid_closed:
 		for gate: Variant in _gates.values():
 			if bool((gate as Dictionary)["closed"]):
 				for id: int in (gate as Dictionary)["lanes"]:
-					if id != la and id != lb and not _astar.is_point_disabled(id):
+					if not keep.has(id) and not _astar.is_point_disabled(id):
 						_astar.set_point_disabled(id, true)
 						shut.append(id)
-	if la == lb:
-		# Behind us on the same lane: once round the block.
-		var best: PackedInt64Array = PackedInt64Array()
-		for n: int in _graph.lane_next[la]:
-			var p: PackedInt64Array = _astar.get_id_path(n, lb)
-			if not p.is_empty() and (best.is_empty() or p.size() < best.size()):
-				best = p
-		out.append(la)
-		for v: int in best:
-			out.append(v)
-	else:
-		for v2: int in _astar.get_id_path(la, lb):
-			out.append(v2)
+	var best: float = INF
+	for a: Dictionary in starts:
+		for b: Dictionary in ends:
+			var lanes: PackedInt32Array = _lanes_between(int(a["lane"]), float(a["offset"]), int(b["lane"]), float(b["offset"]))
+			if lanes.is_empty():
+				continue
+			var cost: float = -float(a["offset"]) * _astar.get_point_weight_scale(lanes[0])
+			for k: int in lanes.size() - 1:
+				cost += _graph.lane_length[lanes[k]] * _astar.get_point_weight_scale(lanes[k])
+			cost += float(b["offset"]) * _astar.get_point_weight_scale(lanes[lanes.size() - 1])
+			if cost < best:
+				best = cost
+				out = {"lanes": lanes, "start": float(a["offset"]), "end": float(b["offset"])}
 	for id2: int in shut:
 		_astar.set_point_disabled(id2, false)
 	return out
+
+
+## The nearest lane of the road at [param pos] and the nearest one that runs the other way.
+static func _both_ways(pos: Vector3) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var a: Dictionary = nearest_lane(pos)
+	if a.is_empty():
+		return out
+	out.append(a)
+	var b: Dictionary = nearest_lane(pos, -(a["direction"] as Vector3))
+	if not b.is_empty() and float(b["distance"]) < float(a["distance"]) + OTHER_SIDE_M:
+		out.append(b)
+	return out
+
+
+## The places of [param list] without a closed gate ahead ([param ahead]) or behind on their lane; all when none is left.
+static func _not_shut_in(list: Array[Dictionary], ahead: bool) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for o: Dictionary in list:
+		var free: bool = true
+		for g: Array in gates_on_lane(int(o["lane"])):
+			if is_gate_closed(g[0]) and (float(o["offset"]) <= float(g[1])) == ahead:
+				free = false
+		if free:
+			out.append(o)
+	return out if not out.is_empty() else list
+
+
+static func _lanes_between(la: int, from_off: float, lb: int, to_off: float) -> PackedInt32Array:
+	if la != lb:
+		return lane_path(la, lb)
+	if to_off >= from_off - 1.0:
+		return PackedInt32Array([la])
+	# Behind us on the same lane: once round the block.
+	var best: PackedInt32Array = PackedInt32Array()
+	for n: int in _graph.lane_next[la]:
+		var p: PackedInt32Array = lane_path(n, lb)
+		if not p.is_empty() and (best.is_empty() or p.size() < best.size()):
+			best = p
+	if best.is_empty():
+		return best
+	return PackedInt32Array([la]) + best
 
 
 ## Lanes in driving order from lane [param from_lane] to lane [param to_lane], both included (empty = no way).
@@ -420,26 +506,21 @@ static func curb_lane(pos: Vector3, heading: Vector3) -> Dictionary:
 ## point next to [param to]. Empty when no road is near. [param heading] = where a car already looks.
 static func find_route(from: Vector3, to: Vector3, heading: Vector3 = Vector3.ZERO, avoid_closed: bool = false) -> PackedVector3Array:
 	var out: PackedVector3Array = PackedVector3Array()
-	var lanes: PackedInt32Array = find_lane_route(from, to, heading, avoid_closed)
-	if lanes.is_empty():
-		return out
-	var a: Dictionary = nearest_lane(from, heading)
-	if a.is_empty():
-		a = nearest_lane(from)
-	var b: Dictionary = nearest_lane(to)
-	var start: float = float(a["offset"])
+	var plan: Dictionary = _plan(from, to, heading, avoid_closed)
+	var lanes: PackedInt32Array = plan["lanes"]
+	var start: float = plan["start"]
 	for i: int in lanes.size():
 		var id: int = lanes[i]
 		var len: float = _graph.lane_length[id]
 		var end: float = len
 		if i == lanes.size() - 1:
-			end = float(b["offset"]) if id == int(b["lane"]) else len
+			end = plan["end"]
 		elif _graph.lane_left[id] == lanes[i + 1] or _graph.lane_right[id] == lanes[i + 1]:
 			# Lane change: slide over within the next 30 m (or what is left of the lane).
 			var from_off: float = start + minf((len - start) * 0.25, 10.0)
 			var to_off: float = minf(from_off + 30.0, len - minf(4.0, (len - from_off) * 0.3))
 			_append_lane(out, id, start, from_off)
-			start = minf(to_off, _graph.lane_length[lanes[i + 1]])
+			start = _graph.nearest_offset(lanes[i + 1], _graph.sample(id, to_off))
 			continue
 		_append_lane(out, id, start, end)
 		start = 0.0

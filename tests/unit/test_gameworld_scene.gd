@@ -80,7 +80,9 @@ func test_menus_open_the_game_world() -> void:
 func test_world_builds_station_player_car_and_mission_props() -> void:
 	var world: GameWorld = _spawn_world()
 	await get_tree().physics_frame
-	assert_eq(world.streamer.get_loaded_coords().size(), 4, "all four South Quarter chunks loaded at the start")
+	assert_eq(world.streamer.get_loaded_coords().size(), 9, "the 3x3 chunks round the station loaded at the start")
+	for c: Vector2i in CityPlan.DISTRICT_CHUNKS[CityPlan.SOUTH_QUARTER]:
+		assert_true(world.streamer.get_loaded_coords().has(c), "South Quarter chunk %s loaded" % c)
 	assert_not_null(world.player, "player")
 	assert_not_null(world.car, "car")
 	assert_not_null(world.hud, "status HUD")
@@ -246,24 +248,21 @@ func test_old_slice_still_builds() -> void:
 			assert_false(plot.has_point(Vector2(b.position.x, b.position.z + 1.0)), "no street building on the plot: %s" % b.name)
 
 
-func test_world_edges_and_fall_reset() -> void:
+func test_map_edges_and_fall_reset() -> void:
 	var world: GameWorld = _spawn_world()
 	await get_tree().physics_frame
-	var edges: Node = world.world_root.get_node_or_null(^"WorldEdges")
-	assert_not_null(edges, "invisible walls round the district")
-	if edges != null:
-		assert_eq(edges.get_child_count(), 4, "four walls")
+	assert_eq(world.world_root.get_node_or_null(^"WorldEdges"), null, "no invisible walls round the South Quarter")
 	await get_tree().physics_frame
-	# Street 4 ends at the west edge of the quarter (x 1000): the wall stops a ray along it.
+	# Street 4 goes on into the Old Market: nothing stops a ray across the quarter's west edge.
 	var street_4: Dictionary = world.layout.get_street(&"street_4")
 	var z: float = float(street_4["coord"])
-	var space: PhysicsDirectSpaceState3D = world.get_world_3d().direct_space_state
-	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(Vector3(world.layout.bounds.position.x + 5.0, 1.0, z),
-			Vector3(world.layout.bounds.position.x - 5.0, 1.0, z), Constants.PHYSICS_LAYER_WORLD)
-	var hit: Dictionary = space.intersect_ray(query)
-	assert_false(hit.is_empty(), "the west edge is closed")
-	if not hit.is_empty():
-		assert_near((hit["position"] as Vector3).x, world.layout.bounds.position.x, 0.05, "at the edge of the built ground")
+	var edge_x: float = world.layout.bounds.position.x
+	var hit: Dictionary = _ray(world, Vector3(edge_x + 25.0, 1.0, z), Vector3(edge_x - 25.0, 1.0, z))
+	assert_true(hit.is_empty(), "the west edge of the quarter is open: %s" % hit)
+	# The real end of the map: a wall of hills behind the outer fields, in the south.
+	assert_false(_ray(world, Vector3(1210.0, 4.0, 2940.0), Vector3(1210.0, 4.0, 3080.0)).is_empty(), "the south ridge closes the map")
+	assert_false(MapEdge.is_inside(1210.0, 3080.0), "outside behind the ridge")
+	assert_true(MapEdge.is_inside(1210.0, 2900.0), "inside in front of it")
 	# Fallen on foot: back at the station door.
 	world.player.global_position = Vector3(1500.0, world.settings.fall_reset_y - 5.0, 1800.0)
 	assert_true(world.check_fall(), "fallen")
@@ -275,3 +274,49 @@ func test_world_edges_and_fall_reset() -> void:
 	world.car.global_position = Vector3(1500.0, world.settings.fall_reset_y - 5.0, 1800.0)
 	assert_true(world.check_fall(), "car fell")
 	assert_true(world.car.global_position.distance_to(world.get_car_park_transform().origin) < 0.5, "car at its parking place")
+
+
+func test_out_of_the_water_onto_the_quay() -> void:
+	var world: GameWorld = _spawn_world()
+	await get_tree().physics_frame
+	var rescues: Array[int] = [0]
+	world.rescued_from_water.connect(func() -> void: rescues[0] += 1)
+	for at: Vector3 in [Vector3(1300.0, -4.0, 1440.0), Vector3(1300.0, -4.0, 1395.0), Vector3(40.0, -4.0, 2100.0)]:
+		world.player.global_position = at
+		assert_true(world.is_in_water(at), "%s is under water" % at)
+		assert_true(world.check_fall(), "taken out of the water at %s" % at)
+		var p: Vector3 = world.player.global_position
+		assert_false(WaterSurface.is_water(p), "on land: %s" % p)
+		assert_near(p.y, 0.0, 1.0, "at street level: %s" % p)
+		assert_true(Vector2(p.x - at.x, p.z - at.z).length() < 260.0, "not far from where he fell in: %s" % p)
+	assert_eq(rescues[0], 3, "rescued_from_water emitted every time")
+	assert_false(world.is_in_water(Vector3(1300.0, 1.0, 1440.0)), "above the water (a bridge) is not in it")
+	# In the car: the car goes back to the nearest lane.
+	world.player.global_position = world.car.global_position + Vector3(2.0, 0.3, 0.0)
+	assert_true(world.enter_car(), "in the car")
+	world.car.global_position = Vector3(1300.0, -4.0, 1470.0)
+	assert_true(world.check_fall(), "car taken out")
+	var lane: Dictionary = CityRoads.nearest_lane(world.car.global_position)
+	assert_true((lane["point"] as Vector3).distance_to(world.car.global_position) < 1.5, "the car stands in a lane")
+
+
+func test_district_lookup_and_signal() -> void:
+	var world: GameWorld = _spawn_world()
+	await get_tree().physics_frame
+	assert_eq(world.district, CityPlan.SOUTH_QUARTER, "starts in the South Quarter")
+	assert_eq(world.city.layouts.size(), CityPlan.DISTRICT_COUNT, "all districts known")
+	assert_eq(world.get_district_at(Vector3(500.0, 0.0, 700.0)), CityPlan.HARBOR)
+	assert_eq(world.get_district_layout(CityPlan.HARBOR).district_id, &"harbor")
+	assert_eq(world.get_district_layout().district_id, &"south_quarter", "no index = the player's district")
+	var seen: Array[int] = []
+	world.district_changed.connect(func(d: int) -> void: seen.append(d))
+	world.player.global_position = Vector3(900.0, 0.3, 1791.0)
+	world.call(&"_check_district")
+	world.call(&"_check_district")
+	assert_eq(seen, [CityPlan.OLD_MARKET] as Array[int], "district_changed once, with the new district")
+	assert_eq(world.get_district_layout().district_id, &"old_market")
+
+
+func _ray(world: GameWorld, from: Vector3, to: Vector3) -> Dictionary:
+	return world.get_world_3d().direct_space_state.intersect_ray(
+			PhysicsRayQueryParameters3D.create(from, to, Constants.PHYSICS_LAYER_WORLD))

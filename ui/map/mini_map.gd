@@ -180,13 +180,13 @@ func _update_route(player_position: Vector3) -> void:
 	var w: Vector3 = MapMarkers.get_waypoint()
 	var here: Vector2 = Vector2(player_position.x, player_position.z)
 	var passed: int = -1
-	var lost: bool = true
+	var nearest: float = ROUTE_LOST_M
 	for i: int in mini(route.size() - 1, 12):
-		var q: Vector2 = Geometry2D.get_closest_point_to_segment(here, route[i], route[i + 1])
-		if q.distance_to(here) < ROUTE_LOST_M:
-			lost = false
+		var d: float = Geometry2D.get_closest_point_to_segment(here, route[i], route[i + 1]).distance_to(here)
+		if d < nearest:
+			nearest = d
 			passed = i
-			break
+	var lost: bool = passed < 0
 	if w != _route_to or (lost and _route_left_s <= 0.0):
 		_route_to = w
 		_route_left_s = ROUTE_REFRESH_S
