@@ -1,0 +1,25 @@
+{
+	"comment": "Talks of Rafi and Meir in the car (partB 'the partners together'). district: 0 South Quarter, 1 Old Market, 2 Industrial, 3 Harbor, 4 Downtown, 5 Hill, 6 Outskirts, -1 anywhere. min_trust / max_trust: of the lower of the two. night / rain: only then. after / before: a mission. lines: [speaker, text key].",
+	"talks": [
+		{"id": "south_1", "district": 0, "lines": [["meir", "OFF_ROAD_SOUTH_1_1"], ["rafi", "OFF_ROAD_SOUTH_1_2"], ["meir", "OFF_ROAD_SOUTH_1_3"]]},
+		{"id": "south_2", "district": 0, "lines": [["rafi", "OFF_ROAD_SOUTH_2_1"], ["meir", "OFF_ROAD_SOUTH_2_2"], ["rafi", "OFF_ROAD_SOUTH_2_3"]]},
+		{"id": "south_3", "district": 0, "min_trust": 60, "lines": [["rafi", "OFF_ROAD_SOUTH_3_1"], ["meir", "OFF_ROAD_SOUTH_3_2"]]},
+		{"id": "market_1", "district": 1, "lines": [["meir", "OFF_ROAD_MARKET_1_1"], ["rafi", "OFF_ROAD_MARKET_1_2"], ["meir", "OFF_ROAD_MARKET_1_3"]]},
+		{"id": "market_2", "district": 1, "lines": [["rafi", "OFF_ROAD_MARKET_2_1"], ["meir", "OFF_ROAD_MARKET_2_2"]]},
+		{"id": "industry_1", "district": 2, "lines": [["rafi", "OFF_ROAD_INDUSTRY_1_1"], ["meir", "OFF_ROAD_INDUSTRY_1_2"], ["rafi", "OFF_ROAD_INDUSTRY_1_3"]]},
+		{"id": "industry_2", "district": 2, "lines": [["meir", "OFF_ROAD_INDUSTRY_2_1"], ["rafi", "OFF_ROAD_INDUSTRY_2_2"]]},
+		{"id": "harbor_1", "district": 3, "lines": [["rafi", "OFF_ROAD_HARBOR_1_1"], ["meir", "OFF_ROAD_HARBOR_1_2"]]},
+		{"id": "harbor_2", "district": 3, "lines": [["meir", "OFF_ROAD_HARBOR_2_1"], ["rafi", "OFF_ROAD_HARBOR_2_2"], ["meir", "OFF_ROAD_HARBOR_2_3"]]},
+		{"id": "downtown_1", "district": 4, "lines": [["meir", "OFF_ROAD_DOWNTOWN_1_1"], ["rafi", "OFF_ROAD_DOWNTOWN_1_2"]]},
+		{"id": "downtown_2", "district": 4, "lines": [["rafi", "OFF_ROAD_DOWNTOWN_2_1"], ["meir", "OFF_ROAD_DOWNTOWN_2_2"], ["rafi", "OFF_ROAD_DOWNTOWN_2_3"]]},
+		{"id": "hill_1", "district": 5, "lines": [["meir", "OFF_ROAD_HILL_1_1"], ["rafi", "OFF_ROAD_HILL_1_2"]]},
+		{"id": "hill_2", "district": 5, "lines": [["rafi", "OFF_ROAD_HILL_2_1"], ["meir", "OFF_ROAD_HILL_2_2"]]},
+		{"id": "outskirts_1", "district": 6, "max_trust": 84, "lines": [["rafi", "OFF_ROAD_OUTSKIRTS_1_1"], ["meir", "OFF_ROAD_OUTSKIRTS_1_2"]]},
+		{"id": "outskirts_2", "district": 6, "min_trust": 85, "lines": [["meir", "OFF_ROAD_OUTSKIRTS_2_1"], ["meir", "OFF_ROAD_OUTSKIRTS_2_2"], ["rafi", "OFF_ROAD_OUTSKIRTS_2_3"]]},
+		{"id": "night", "district": -1, "night": true, "lines": [["meir", "OFF_ROAD_NIGHT_1"], ["rafi", "OFF_ROAD_NIGHT_2"]]},
+		{"id": "rain", "district": -1, "rain": true, "lines": [["rafi", "OFF_ROAD_RAIN_1"], ["meir", "OFF_ROAD_RAIN_2"], ["rafi", "OFF_ROAD_RAIN_3"]]},
+		{"id": "cold", "district": -1, "max_trust": 29, "lines": [["rafi", "OFF_ROAD_COLD_1"], ["meir", "OFF_ROAD_COLD_2"]]},
+		{"id": "close", "district": -1, "min_trust": 60, "lines": [["meir", "OFF_ROAD_CLOSE_1"], ["rafi", "OFF_ROAD_CLOSE_2"]]},
+		{"id": "brothers", "district": -1, "min_trust": 85, "lines": [["rafi", "OFF_ROAD_BROTHERS_1"], ["meir", "OFF_ROAD_BROTHERS_2"], ["rafi", "OFF_ROAD_BROTHERS_3"]]}
+	]
+}

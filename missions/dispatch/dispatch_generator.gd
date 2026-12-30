@@ -12,6 +12,15 @@ const EXCLUDED_LOT_PREFIX: String = "lot_station"
 const CORNER_DISTANCE_M: float = 45.0
 ## How far (m) in front of a lot the place is (on the sidewalk).
 const FRONT_OFFSET_M: float = 1.5
+const PLACE_LOT: StringName = &"lot"
+const PLACE_STREET: StringName = &"street"
+const PLACE_JUNCTION: StringName = &"junction"
+const PLACE_WATER: StringName = &"water"
+const STREET_STEP_M: float = 26.0
+const STREET_CLEAR_M: float = 24.0
+const KERB_M: float = 1.6
+## Kerb points tried on the country roads of a district without a street grid.
+const COUNTRY_POINTS: int = 14
 const PLACE_KEY_STREET: String = "DISPATCH_AT_%s"
 const PLACE_KEY_CORNER: String = "DISPATCH_CORNER_%s_%s"
 
@@ -20,6 +29,8 @@ var layout: DistrictLayout = null
 ## Call types in the order of settings.call_type_paths (the order the weights are rolled in).
 var types: Array[DispatchCallType] = []
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+## Types that can't come now (the director: no unit that could be in a chase).
+var blocked_types: Array[StringName] = []
 var _next_id: int = 1
 
 
@@ -59,18 +70,24 @@ func get_type(type_id: StringName) -> DispatchCallType:
 
 ## Weight of every type id for a district in crime [param tier] at [param hour] and [param rank].
 ## The tutorial type never comes at random.
-func get_weights(tier: int, hour: float, rank: int) -> Dictionary:
+## [param district] (-1 = anywhere) and the weather weigh in too; boats need a quay, a unit's chase needs units.
+func get_weights(tier: int, hour: float, rank: int, district: int = -1, rain: bool = false, fog: bool = false) -> Dictionary:
 	var weights: Dictionary = {}
 	for call_type: DispatchCallType in types:
 		if call_type.id == settings.tutorial_type_id:
 			continue
-		weights[call_type.id] = call_type.get_weight(tier, hour, rank)
+		var weight: float = call_type.get_weight(tier, hour, rank) * call_type.get_place_factor(district, rain, fog)
+		if call_type.place_mode == PLACE_WATER and find_quays().is_empty():
+			weight = 0.0
+		if blocked_types.has(call_type.id):
+			weight = 0.0
+		weights[call_type.id] = weight
 	return weights
 
 
 ## Picks a call type by the weights (null when every weight is 0).
-func pick_type(tier: int, hour: float, rank: int) -> DispatchCallType:
-	var weights: Dictionary = get_weights(tier, hour, rank)
+func pick_type(tier: int, hour: float, rank: int, district: int = -1, rain: bool = false, fog: bool = false) -> DispatchCallType:
+	var weights: Dictionary = get_weights(tier, hour, rank, district, rain, fog)
 	var total: float = 0.0
 	for type_id: Variant in weights.keys():
 		total += float(weights[type_id])
@@ -89,20 +106,20 @@ func pick_type(tier: int, hour: float, rank: int) -> DispatchCallType:
 	return last
 
 
-## Calls per base interval in a district with [param crime_value] (0..100): the lower the crime, the
-## rarer the calls; x1.5 at night (partA).
-func compute_rate_factor(crime_value: float, is_night: bool) -> float:
-	var factor: float = lerpf(settings.crime_rate_min_factor, 1.0, clampf(crime_value / 100.0, 0.0, 1.0))
-	if is_night:
-		factor *= settings.night_rate_factor
-	return factor
+## Real seconds between two calls in a district with [param crime_value] (partC "how calls are made": 3 / 5 / 8 / 12
+## minutes by crime tier, 15 in a clean district); crime calls come 1.5 times as often at night.
+func get_interval(crime_value: float, is_night: bool) -> float:
+	var tier: int = CrimeSystem.get_tier_for_value(crime_value)
+	var minutes: float = settings.clock_minutes[clampi(tier, 0, settings.clock_minutes.size() - 1)]
+	if is_night and tier < settings.clock_minutes.size() - 1:
+		minutes /= settings.night_rate_factor
+	return minutes * 60.0
 
 
 ## Seconds until the next generated call (with the random jitter).
 func next_interval(crime_value: float, is_night: bool) -> float:
-	var base_s: float = settings.base_interval_s / maxf(compute_rate_factor(crime_value, is_night), 0.01)
 	var jitter: float = (rng.randf() * 2.0 - 1.0) * settings.interval_jitter
-	return base_s * (1.0 + jitter)
+	return get_interval(crime_value, is_night) * (1.0 + jitter)
 
 
 ## Front of a lot: the point on the sidewalk in front of it and the yaw that faces the street.
@@ -191,6 +208,10 @@ func find_lots(kinds: Array[StringName], origin: Vector3, min_m: float, max_m: f
 ## distance band of the settings, then any of its kinds, then any building. Returns {place_id,
 ## position, yaw, street_id, cross_street_id}.
 func pick_place(call_type: DispatchCallType, origin: Vector3) -> Dictionary:
+	if call_type != null and call_type.place_mode != PLACE_LOT:
+		var special: Dictionary = _pick_special_place(call_type.place_mode, origin)
+		if not special.is_empty():
+			return special
 	var kinds: Array[StringName] = []
 	if call_type != null:
 		kinds = call_type.place_kinds
@@ -213,6 +234,127 @@ func pick_place(call_type: DispatchCallType, origin: Vector3) -> Dictionary:
 	return place
 
 
+## A place on the road (&"street": at the kerb, away from junctions), in a crossing (&"junction") or at a quay (&"water"),
+## in the distance band. Adds road_yaw. {} when the layout has none.
+func _pick_special_place(mode: StringName, origin: Vector3) -> Dictionary:
+	var options: Array[Dictionary] = []
+	match mode:
+		PLACE_JUNCTION:
+			options = find_junctions()
+		PLACE_WATER:
+			options = find_quays()
+		_:
+			options = find_street_points()
+			if options.is_empty():
+				options = find_country_points(origin)
+	if options.is_empty():
+		return {}
+	var near: Array[Dictionary] = []
+	for option: Dictionary in options:
+		var distance: float = (option["position"] as Vector3).distance_to(Vector3(origin.x, 0.0, origin.z))
+		if distance >= settings.min_distance_m and distance <= settings.max_distance_m:
+			near.append(option)
+	if near.is_empty():
+		near = options
+	var place: Dictionary = near[rng.randi_range(0, near.size() - 1)].duplicate()
+	place["place_id"] = &""
+	place.merge(describe_place(place["position"] as Vector3))
+	return place
+
+
+## Crossings of the layout: [{position, yaw, road_yaw}].
+func find_junctions() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if layout == null:
+		return out
+	for a: Dictionary in layout.streets:
+		if int(a.get("axis", 0)) != DistrictLayout.AXIS_X:
+			continue
+		for b: Dictionary in layout.streets:
+			if int(b.get("axis", 0)) != DistrictLayout.AXIS_Z:
+				continue
+			var x: float = float(b["coord"])
+			var z: float = float(a["coord"])
+			if x < float(a["from"]) or x > float(a["to"]) or z < float(b["from"]) or z > float(b["to"]):
+				continue
+			out.append({"position": Vector3(x, 0.0, z), "yaw": 0.0, "road_yaw": PI * 0.5})
+	return out
+
+
+## Points at the kerb of every street, STREET_STEP_M apart and clear of the crossings: [{position, yaw, road_yaw}].
+func find_street_points() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if layout == null:
+		return out
+	var crossings: Array[Dictionary] = find_junctions()
+	for street: Dictionary in layout.streets:
+		var along_x: bool = int(street.get("axis", 0)) == DistrictLayout.AXIS_X
+		var half: float = float(street.get("half_road", 6.0))
+		var along: float = float(street["from"]) + STREET_CLEAR_M
+		while along < float(street["to"]) - STREET_CLEAR_M:
+			for side: float in [1.0, -1.0]:
+				var off: float = float(street["coord"]) + side * (half - KERB_M)
+				var at: Vector3 = Vector3(along, 0.0, off) if along_x else Vector3(off, 0.0, along)
+				var clear: bool = true
+				for crossing: Dictionary in crossings:
+					if (crossing["position"] as Vector3).distance_to(at) < STREET_CLEAR_M:
+						clear = false
+						break
+				if not clear:
+					continue
+				# Right-hand traffic: the lane on the +Z side of an east-west street runs east, on the +X side of a
+				# north-south street it runs north.
+				var road_yaw: float = (PI * 0.5 * side) if along_x else (PI if side > 0.0 else 0.0)
+				out.append({"position": at, "yaw": (0.0 if side < 0.0 else PI) if along_x else (PI * 0.5 if side < 0.0 else -PI * 0.5), "road_yaw": road_yaw})
+			along += STREET_STEP_M
+	return out
+
+
+## The outskirts have no street grid: points at the right edge of the city's roads (CityRoads) around [param origin].
+func find_country_points(origin: Vector3) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if layout == null or not CityPlan.DISTRICT_IDS.has(layout.district_id):
+		return out
+	for _attempt: int in COUNTRY_POINTS:
+		var at: Vector3 = CityRoads.random_point_on_road(origin, settings.min_distance_m, settings.max_distance_m, rng)
+		if not at.is_finite():
+			break
+		var lane: Dictionary = CityRoads.nearest_lane(at)
+		if lane.is_empty() or CityPlan.DISTRICT_IDS[CityPlan.district_at(at)] != layout.district_id:
+			continue
+		var ahead: Vector3 = lane["direction"]
+		var right: Vector3 = ahead.cross(Vector3.UP).normalized()
+		out.append({"position": at + right * KERB_M * 0.5, "yaw": atan2(-right.x, -right.z), "road_yaw": atan2(ahead.x, ahead.z)})
+	return out
+
+
+## Quays of the layout: locations "loc_quay*" / "loc_pier*", lots of kind quay / pier / dock, or the sea wall when the
+## district touches the shore: [{position, yaw (to the water), road_yaw}].
+func find_quays() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if layout == null:
+		return out
+	for location: Dictionary in layout.locations:
+		var id: String = String(location.get("id", &""))
+		if id.begins_with("loc_quay") or id.begins_with("loc_pier"):
+			out.append({"position": location["position"], "yaw": float(location.get("yaw", -PI * 0.5)), "road_yaw": 0.0})
+	for lot: Dictionary in layout.lots:
+		if (lot.get("kind", &"") as StringName) in [&"quay", &"pier", &"dock"]:
+			var front: Dictionary = lot_front(lot)
+			out.append({"position": front["position"], "yaw": front["yaw"], "road_yaw": 0.0})
+	if out.is_empty() and layout.bounds.size.y > 0.0 and layout.bounds.position.x <= CityPlan.SHORE_X + 40.0:
+		var z: float = layout.bounds.position.y + 60.0
+		while z < layout.bounds.end.y - 60.0:
+			out.append({"position": Vector3(CityPlan.SHORE_X + 4.0, 0.0, z), "yaw": -PI * 0.5, "road_yaw": 0.0})
+			z += 120.0
+	return out
+
+
+## New calls get ids above [param call_id] (after loading open calls).
+func keep_id_above(call_id: int) -> void:
+	_next_id = maxi(_next_id, call_id + 1)
+
+
 ## A value between [param low] and [param high], rounded to [param step] and kept in the range.
 func roll_rounded(low: int, high: int, step: int) -> int:
 	var value: int = rng.randi_range(mini(low, high), maxi(low, high))
@@ -231,7 +373,10 @@ func make_call(call_type: DispatchCallType, place: Dictionary, rank: int, distri
 	dispatch_call.district = district
 	dispatch_call.place_id = place.get("place_id", &"") as StringName
 	dispatch_call.position = place.get("position", Vector3.ZERO) as Vector3
+	# On the hill and in the outskirts the street is not at height 0.
+	dispatch_call.position.y = maxf(dispatch_call.position.y, CityPlan.ground_height(dispatch_call.position.x, dispatch_call.position.z))
 	dispatch_call.yaw = float(place.get("yaw", 0.0))
+	dispatch_call.road_yaw = float(place.get("road_yaw", 0.0))
 	dispatch_call.street_id = place.get("street_id", &"") as StringName
 	dispatch_call.cross_street_id = place.get("cross_street_id", &"") as StringName
 	dispatch_call.suspects_count = rng.randi_range(call_type.suspects_min, maxi(call_type.suspects_min, call_type.suspects_max))
@@ -246,7 +391,7 @@ func make_call(call_type: DispatchCallType, place: Dictionary, rank: int, distri
 
 ## A whole random call near [param origin] in a district of crime [param tier] (null when no type fits).
 func generate(origin: Vector3, tier: int, hour: float, rank: int, district: int) -> DispatchCall:
-	var call_type: DispatchCallType = pick_type(tier, hour, rank)
+	var call_type: DispatchCallType = pick_type(tier, hour, rank, district, TimeWeather.rain_enabled, TimeWeather.fog_enabled)
 	if call_type == null:
 		return null
 	return make_call(call_type, pick_place(call_type, origin), rank, district)

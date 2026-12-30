@@ -1,0 +1,366 @@
+line_id,text_key,speak_text,speaker
+radio_ack_send_dog,RADIO_ACK_SEND_DOG,,meir
+radio_ack_dog_search,RADIO_ACK_DOG_SEARCH,,meir
+radio_ack_scan_area,RADIO_ACK_SCAN_AREA,,rafi
+radio_ack_talk_witness,RADIO_ACK_TALK_WITNESS,,rafi
+radio_no_contact,RADIO_NO_CONTACT,,dispatch
+off_ack_eta,OFF_ACK_ETA,"קיבלתי, בדרך.",officer
+off_ack_hold,OFF_ACK_HOLD,ממתין במקום.,officer
+off_ack_station,OFF_ACK_STATION,"קיבלתי, חוזר לתחנה.",officer
+off_ack_patrol,OFF_ACK_PATROL,חוזר לסיור.,officer
+off_slipped,OFF_SLIPPED,"החלקתי. אני בסדר, הניידת תקועה.",officer
+off_still_stuck,OFF_STILL_STUCK,הניידת עוד תקועה. גרר היה עוזר.,officer
+off_no_crew,OFF_NO_CREW,אין צוות עכשיו.,officer
+off_busy,OFF_BUSY,"שלילי, אני באמצע משהו.",officer
+off_cant,OFF_CANT,"שלילי, את זה אני לא יכול לעשות מכאן.",officer
+off_thanks,OFF_THANKS,,officer
+off_holding_fire,OFF_HOLDING_FIRE,"קיבלתי, לא יורים בלי פקודה.",officer
+off_in_place,OFF_IN_PLACE,במקום.,officer
+off_on_scene,OFF_ON_SCENE,במקום. יוצאים מהרכב.,officer
+off_guarding,OFF_GUARDING,שומרים על המקום. אף אחד לא נכנס ולא יוצא.,officer
+off_all_covered,OFF_ALL_COVERED,,officer
+off_back_on_patrol,OFF_BACK_ON_PATROL,חוזר לסיור שגרתי.,officer
+off_at_door,OFF_AT_DOOR,בעמדה ליד הדלת.,officer
+off_door_open,OFF_DOOR_OPEN,,officer
+off_backup_here,OFF_BACKUP_HERE,אנחנו איתך.,officer
+off_with_you,OFF_WITH_YOU,"אחריך, המפקד.",officer
+off_lost_target,OFF_LOST_TARGET,"שלילי, אין קשר עין. איבדתי אותו.",officer
+off_on_foot,OFF_ON_FOOT,,officer
+off_roadblock_set,OFF_ROADBLOCK_SET,אנחנו במחסום.,officer
+off_spikes_set,OFF_SPIKES_SET,דוקרנים פרוסים.,officer
+off_spikes_hit,OFF_SPIKES_HIT,,officer
+off_block_stopped,OFF_BLOCK_STOPPED,,officer
+off_leaves_block,OFF_LEAVES_BLOCK,,officer
+off_broke_through,OFF_BROKE_THROUGH,הוא עבר את המחסום!,officer
+off_pit_done,OFF_PIT_DONE,,officer
+off_chase_report,OFF_CHASE_REPORT,אני אחריו.,officer
+off_car_stopped,OFF_CAR_STOPPED,,officer
+off_car_clean,OFF_CAR_CLEAN,,officer
+off_car_empty,OFF_CAR_EMPTY,,officer
+off_cuffed_transport,OFF_CUFFED_TRANSPORT,,officer
+off_cuffed_no_seat,OFF_CUFFED_NO_SEAT,,officer
+off_quiet_leaving,OFF_QUIET_LEAVING,שקט כאן. חוזרים לסיור.,officer
+off_no_prisoner,OFF_NO_PRISONER,אין כאן עצור להסיע.,officer
+off_transporting,OFF_TRANSPORTING,,officer
+off_delivered,OFF_DELIVERED,העצור בתא. חוזרים לשטח.,officer
+off_delivered_central,OFF_DELIVERED_CENTRAL,התאים בתחנה מלאים. העברנו אותו לכלא המרכזי.,officer
+off_tail_stopped,OFF_TAIL_STOPPED,במעקב שקט. הוא עצר. לא שם לב אלינו.,officer
+off_tail_report,OFF_TAIL_REPORT,במעקב שקט. הוא ממשיך.,officer
+off_found_man,OFF_FOUND_MAN,,officer
+off_room_clear,OFF_ROOM_CLEAR,,officer
+off_building_clear,OFF_BUILDING_CLEAR,הבניין נקי. אין אף אחד בפנים.,officer
+off_building_clue,OFF_BUILDING_CLUE,הבניין נקי. מצאנו משהו.,officer
+off_camera_on,OFF_CAMERA_ON,המצלמה מחוברת.,officer
+off_camera_fixed,OFF_CAMERA_FIXED,המצלמה שוב משדרת.,officer
+off_camera_no_money,OFF_CAMERA_NO_MONEY,אין כסף בקופה למצלמה הזאת.,officer
+off_say_wound_light,OFF_SAY_WOUND_LIGHT,הוא קיבל מכה ביד. יושב רגע וחוזר לעבודה.,officer
+off_say_wound_ambulance,OFF_SAY_WOUND_AMBULANCE,שוטר נפגע! הוא בהכרה. צריך אמבולנס.,officer
+off_ambulance_eta,OFF_AMBULANCE_ETA,אמבולנס בדרך.,dispatch
+off_tow_eta,OFF_TOW_ETA,גרר בדרך.,dispatch
+off_tow_no_money,OFF_TOW_NO_MONEY,,dispatch
+off_towed,OFF_TOWED,,dispatch
+off_backup_sent,OFF_BACKUP_SENT,קיבלתי. שולח יחידה.,dispatch
+off_backup_sent_two,OFF_BACKUP_SENT_TWO,קיבלתי. שולח שתי יחידות.,dispatch
+off_no_units_next,OFF_NO_UNITS_NEXT,אין לי יחידות פנויות עכשיו.,dispatch
+off_surround_partners,OFF_SURROUND_PARTNERS,,rafi
+off_plate_stolen,OFF_PLATE_STOLEN,הרכב דווח כגנוב.,dispatch
+off_plate_clean,OFF_PLATE_CLEAN,הלוחית נקייה. אין עליה כלום.,dispatch
+off_plate_unreadable,OFF_PLATE_UNREADABLE,אני לא מצליח לקרוא את הלוחית. תתקרב קצת.,dispatch
+off_drone_eta,OFF_DRONE_ETA,הרחפן ממריא.,dispatch
+off_drone_moved,OFF_DRONE_MOVED,,dispatch
+off_drone_too_far,OFF_DRONE_TOO_FAR,,dispatch
+off_heli_none,OFF_HELI_NONE,,dispatch
+off_rep_done_stolen_car,OFF_REP_DONE_STOLEN_CAR,,officer
+off_rep_done_wanted_man,OFF_REP_DONE_WANTED_MAN,,officer
+off_rep_done_open_door,OFF_REP_DONE_OPEN_DOOR,,officer
+off_rep_done_crowd,OFF_REP_DONE_CROWD,,officer
+off_rep_done_accident,OFF_REP_DONE_ACCIDENT,,officer
+off_rep_done_gang_kid,OFF_REP_DONE_GANG_KID,,officer
+off_rep_done_criminal_car,OFF_REP_DONE_CRIMINAL_CAR,,officer
+off_rep_failed,OFF_REP_FAILED,,officer
+off_rep_continue,OFF_REP_CONTINUE,,officer
+off_rep_acts,OFF_REP_ACTS,,officer
+off_rep_better,OFF_REP_BETTER,הרובע שקט היום. אנשים יושבים בחוץ.,officer
+off_rep_kids_play,OFF_REP_KIDS_PLAY,הבנים במגרש ביקשו שננפנף להם. נפנפנו.,officer
+off_rep_cone,OFF_REP_CONE,מישהו השאיר קונוס באמצע הכביש. הזזנו.,officer
+off_rep_crossing,OFF_REP_CROSSING,"עוצרים רגע, עוזרים לקשיש לחצות.",officer
+off_day_off_thanks,OFF_DAY_OFF_THANKS,,officer
+off_day_off_no,OFF_DAY_OFF_NO,,officer
+off_transfer_stays,OFF_TRANSFER_STAYS,,officer
+off_transfer_goes,OFF_TRANSFER_GOES,,officer
+off_moment_thanks,OFF_MOMENT_THANKS,,officer
+off_moment_birthday,OFF_MOMENT_BIRTHDAY,לכל היחידות: יש לנו היום יום הולדת בתחנה. מזל טוב!,dispatch
+off_moment_treat,OFF_MOMENT_TREAT,,officer
+off_moment_gruff,OFF_MOMENT_GRUFF,התקשר תושב. הוא אומר שאחד השוטרים דיבר אליו לא יפה.,dispatch
+off_moment_clue,OFF_MOMENT_CLUE,,officer
+off_moment_find,OFF_MOMENT_FIND,,officer
+off_moment_intro,OFF_MOMENT_INTRO,מתייצב לתפקיד. מתרגש קצת.,officer
+off_moment_back,OFF_MOMENT_BACK,חזרתי מבית החולים. מתגעגעים לעבודה.,officer
+off_moment_rank,OFF_MOMENT_RANK,לכל היחידות: יש לנו עלייה בדרגה. כל הכבוד!,dispatch
+off_moment_left,OFF_MOMENT_LEFT,הוא עזב את התחנה. נתגעגע אליו.,dispatch
+off_moment_hospital,OFF_MOMENT_HOSPITAL,דוקטור לוי התקשר. השוטר בסדר.,dispatch
+off_brief_open,OFF_BRIEF_OPEN,,dispatch
+off_brief_night_quiet,OFF_BRIEF_NIGHT_QUIET,,dispatch
+off_brief_night_busy,OFF_BRIEF_NIGHT_BUSY,בלילה היו לנו כמה קריאות.,dispatch
+off_brief_district,OFF_BRIEF_DISTRICT,הנה המצב בשכונות.,dispatch
+off_brief_hospital,OFF_BRIEF_HOSPITAL,יש לנו שוטרים בבית החולים.,dispatch
+off_brief_spy,OFF_BRIEF_SPY,,dispatch
+off_brief_rain,OFF_BRIEF_RAIN,,dispatch
+off_brief_close,OFF_BRIEF_CLOSE,,dispatch
+off_chat_1a,OFF_CHAT_1A,,officer
+off_chat_1b,OFF_CHAT_1B,,officer
+off_chat_2a,OFF_CHAT_2A,,officer
+off_chat_2b,OFF_CHAT_2B,,officer
+off_chat_3a,OFF_CHAT_3A,,officer
+off_chat_3b,OFF_CHAT_3B,,officer
+off_chat_4a,OFF_CHAT_4A,,officer
+off_chat_4b,OFF_CHAT_4B,,officer
+off_chat_5a,OFF_CHAT_5A,,officer
+off_chat_5b,OFF_CHAT_5B,,officer
+off_chat_6a,OFF_CHAT_6A,,officer
+off_chat_6b,OFF_CHAT_6B,,officer
+off_chat_7a,OFF_CHAT_7A,,officer
+off_chat_7b,OFF_CHAT_7B,,officer
+off_chat_8a,OFF_CHAT_8A,,officer
+off_chat_8b,OFF_CHAT_8B,,officer
+off_brief_hospital_one,OFF_BRIEF_HOSPITAL_ONE,,dispatch
+off_sq_ready,OFF_SQ_READY,מוכנים. מחכים לך.,officer
+off_sq_moving,OFF_SQ_MOVING,בדרך.,officer
+off_sq_in_place,OFF_SQ_IN_PLACE,בעמדה. ממתינים לפקודה שלך.,officer
+off_sq_entering,OFF_SQ_ENTERING,נכנסים.,officer
+off_sq_room,OFF_SQ_ROOM,"חדר נקי, ממשיכים.",officer
+off_sq_clear,OFF_SQ_CLEAR,המקום נקי.,officer
+off_sq_found,OFF_SQ_FOUND,מצאנו. בואו לראות.,officer
+off_sq_contact,OFF_SQ_CONTACT,יש תנועה בפנים!,officer
+off_sq_help_wait,OFF_SQ_HELP_WAIT,,officer
+off_sq_thanks_help,OFF_SQ_THANKS_HELP,,officer
+off_sq_arrested,OFF_SQ_ARRESTED,כולם אזוקים.,officer
+off_sq_locked,OFF_SQ_LOCKED,"הדלת נעולה, ושקט בפנים. מחכים לך.",officer
+off_sq_wounded,OFF_SQ_WOUNDED,"מישהו קיבל מכה. הוא בסדר, יושב בצד.",officer
+off_sq_fell_back,OFF_SQ_FELL_BACK,נסוגנו לרכבים. צריך עוד אנשים.,officer
+off_sq_intercepted,OFF_SQ_INTERCEPTED,עצרנו אותם. אין נפגעים.,officer
+off_sq_escaped,OFF_SQ_ESCAPED,"הם חמקו לנו. מצטער, המפקד.",officer
+off_sq_line,OFF_SQ_LINE,,officer
+off_sq_all_clear,OFF_SQ_ALL_CLEAR,,officer
+call_s_pickpocket_calls,CALL_S_PICKPOCKET_CALLS,,resident
+call_s_thanks,CALL_S_THANKS,,resident
+call_s_neighbour_there,CALL_S_NEIGHBOUR_THERE,,resident
+call_s_siren_warned,CALL_S_SIREN_WARNED,,rafi
+call_s_villa_owner,CALL_S_VILLA_OWNER,,resident
+call_s_nothing_here,CALL_S_NOTHING_HERE,,rafi
+call_s_found_him,CALL_S_FOUND_HIM,,meir
+call_s_car_back,CALL_S_CAR_BACK,,resident
+call_s_bag_victim,CALL_S_BAG_VICTIM,,resident
+call_s_fight_witness_left,CALL_S_FIGHT_WITNESS_LEFT,,resident
+call_s_fight_witness_right,CALL_S_FIGHT_WITNESS_RIGHT,,resident
+call_s_shots_witness,CALL_S_SHOTS_WITNESS,,resident
+call_s_shots_partner,CALL_S_SHOTS_PARTNER,,meir
+call_s_alarm_cat,CALL_S_ALARM_CAT,,rafi
+call_s_accident_driver,CALL_S_ACCIDENT_DRIVER,,resident
+call_s_ambulance_comes,CALL_S_AMBULANCE_COMES,,dispatch
+call_s_ambulance_took,CALL_S_AMBULANCE_TOOK,,dispatch
+call_s_thanks_weak,CALL_S_THANKS_WEAK,,resident
+call_s_road_clear,CALL_S_ROAD_CLEAR,,rafi
+call_s_reckless_gone,CALL_S_RECKLESS_GONE,,dispatch
+call_s_reckless_sorry,CALL_S_RECKLESS_SORRY,,resident
+call_s_race_partner,CALL_S_RACE_PARTNER,,meir
+call_s_fire_man,CALL_S_FIRE_MAN,,resident
+call_s_engine_comes,CALL_S_ENGINE_COMES,,dispatch
+call_s_fire_out,CALL_S_FIRE_OUT,,resident
+call_s_elder_ill,CALL_S_ELDER_ILL,,resident
+call_s_elder_breathes,CALL_S_ELDER_BREATHES,,resident
+call_s_elder_lost,CALL_S_ELDER_LOST,,resident
+call_s_elder_home,CALL_S_ELDER_HOME,,resident
+call_s_scam_old,CALL_S_SCAM_OLD,,resident
+call_s_scam_messenger,CALL_S_SCAM_MESSENGER,,suspect
+call_s_scam_runs,CALL_S_SCAM_RUNS,,suspect
+call_s_scam_thanks,CALL_S_SCAM_THANKS,,resident
+call_s_graffiti_partner,CALL_S_GRAFFITI_PARTNER,,rafi
+call_s_lens_clean,CALL_S_LENS_CLEAN,,dispatch
+call_s_noise_laugh,CALL_S_NOISE_LAUGH,,resident
+call_s_noise_sorry,CALL_S_NOISE_SORRY,,resident
+call_s_noise_thanks,CALL_S_NOISE_THANKS,,resident
+call_s_object_partner,CALL_S_OBJECT_PARTNER,,rafi
+call_s_expert_comes,CALL_S_EXPERT_COMES,,dispatch
+call_s_object_safe,CALL_S_OBJECT_SAFE,,dispatch
+call_s_object_owner,CALL_S_OBJECT_OWNER,,resident
+call_s_technician_comes,CALL_S_TECHNICIAN_COMES,,dispatch
+call_s_light_good,CALL_S_LIGHT_GOOD,,rafi
+call_s_light_fixed,CALL_S_LIGHT_FIXED,,dispatch
+call_s_truck_bad,CALL_S_TRUCK_BAD,,suspect
+call_s_truck_good,CALL_S_TRUCK_GOOD,,resident
+call_s_truck_clean,CALL_S_TRUCK_CLEAN,,rafi
+call_s_truck_found,CALL_S_TRUCK_FOUND,,rafi
+call_s_boat_partner,CALL_S_BOAT_PARTNER,,rafi
+call_s_boat_comes,CALL_S_BOAT_COMES,,rafi
+call_s_boat_crates,CALL_S_BOAT_CRATES,,meir
+call_s_animal_farmer,CALL_S_ANIMAL_FARMER,,resident
+call_s_animal_calm,CALL_S_ANIMAL_CALM,,meir
+call_s_animal_thanks,CALL_S_ANIMAL_THANKS,,resident
+off_call_failed,OFF_CALL_FAILED,,dispatch
+off_call_helped,OFF_CALL_HELPED,,dispatch
+dispatch_announce_pickpocket,DISPATCH_ANNOUNCE_PICKPOCKET,,dispatch
+dispatch_partner_pickpocket_1,DISPATCH_PARTNER_PICKPOCKET_1,,rafi
+dispatch_partner_pickpocket_2,DISPATCH_PARTNER_PICKPOCKET_2,,meir
+dispatch_announce_villa_burglary,DISPATCH_ANNOUNCE_VILLA_BURGLARY,,dispatch
+dispatch_partner_villa_burglary_1,DISPATCH_PARTNER_VILLA_BURGLARY_1,,rafi
+dispatch_partner_villa_burglary_2,DISPATCH_PARTNER_VILLA_BURGLARY_2,,meir
+dispatch_announce_bag_snatch,DISPATCH_ANNOUNCE_BAG_SNATCH,,dispatch
+dispatch_partner_bag_snatch_1,DISPATCH_PARTNER_BAG_SNATCH_1,,rafi
+dispatch_partner_bag_snatch_2,DISPATCH_PARTNER_BAG_SNATCH_2,,meir
+dispatch_announce_shots_heard,DISPATCH_ANNOUNCE_SHOTS_HEARD,,dispatch
+dispatch_partner_shots_heard_1,DISPATCH_PARTNER_SHOTS_HEARD_1,,rafi
+dispatch_partner_shots_heard_2,DISPATCH_PARTNER_SHOTS_HEARD_2,,meir
+dispatch_announce_alarm,DISPATCH_ANNOUNCE_ALARM,,dispatch
+dispatch_partner_alarm_1,DISPATCH_PARTNER_ALARM_1,,rafi
+dispatch_partner_alarm_2,DISPATCH_PARTNER_ALARM_2,,meir
+dispatch_announce_accident,DISPATCH_ANNOUNCE_ACCIDENT,,dispatch
+dispatch_partner_accident_1,DISPATCH_PARTNER_ACCIDENT_1,,rafi
+dispatch_partner_accident_2,DISPATCH_PARTNER_ACCIDENT_2,,meir
+dispatch_announce_reckless_driver,DISPATCH_ANNOUNCE_RECKLESS_DRIVER,,dispatch
+dispatch_partner_reckless_driver_1,DISPATCH_PARTNER_RECKLESS_DRIVER_1,,rafi
+dispatch_partner_reckless_driver_2,DISPATCH_PARTNER_RECKLESS_DRIVER_2,,meir
+dispatch_announce_illegal_race,DISPATCH_ANNOUNCE_ILLEGAL_RACE,,dispatch
+dispatch_partner_illegal_race_1,DISPATCH_PARTNER_ILLEGAL_RACE_1,,rafi
+dispatch_partner_illegal_race_2,DISPATCH_PARTNER_ILLEGAL_RACE_2,,meir
+dispatch_announce_unit_needs_help,DISPATCH_ANNOUNCE_UNIT_NEEDS_HELP,,dispatch
+dispatch_partner_unit_needs_help_1,DISPATCH_PARTNER_UNIT_NEEDS_HELP_1,,rafi
+dispatch_partner_unit_needs_help_2,DISPATCH_PARTNER_UNIT_NEEDS_HELP_2,,meir
+dispatch_announce_fire,DISPATCH_ANNOUNCE_FIRE,,dispatch
+dispatch_partner_fire_1,DISPATCH_PARTNER_FIRE_1,,rafi
+dispatch_partner_fire_2,DISPATCH_PARTNER_FIRE_2,,meir
+dispatch_announce_lost_child,DISPATCH_ANNOUNCE_LOST_CHILD,,dispatch
+dispatch_partner_lost_child_1,DISPATCH_PARTNER_LOST_CHILD_1,,rafi
+dispatch_partner_lost_child_2,DISPATCH_PARTNER_LOST_CHILD_2,,meir
+dispatch_announce_elderly_help,DISPATCH_ANNOUNCE_ELDERLY_HELP,,dispatch
+dispatch_partner_elderly_help_1,DISPATCH_PARTNER_ELDERLY_HELP_1,,rafi
+dispatch_partner_elderly_help_2,DISPATCH_PARTNER_ELDERLY_HELP_2,,meir
+dispatch_announce_elder_scam,DISPATCH_ANNOUNCE_ELDER_SCAM,,dispatch
+dispatch_partner_elder_scam_1,DISPATCH_PARTNER_ELDER_SCAM_1,,rafi
+dispatch_partner_elder_scam_2,DISPATCH_PARTNER_ELDER_SCAM_2,,meir
+dispatch_announce_graffiti,DISPATCH_ANNOUNCE_GRAFFITI,,dispatch
+dispatch_partner_graffiti_1,DISPATCH_PARTNER_GRAFFITI_1,,rafi
+dispatch_partner_graffiti_2,DISPATCH_PARTNER_GRAFFITI_2,,meir
+dispatch_announce_night_noise,DISPATCH_ANNOUNCE_NIGHT_NOISE,,dispatch
+dispatch_partner_night_noise_1,DISPATCH_PARTNER_NIGHT_NOISE_1,,rafi
+dispatch_partner_night_noise_2,DISPATCH_PARTNER_NIGHT_NOISE_2,,meir
+dispatch_announce_suspicious_object,DISPATCH_ANNOUNCE_SUSPICIOUS_OBJECT,,dispatch
+dispatch_partner_suspicious_object_1,DISPATCH_PARTNER_SUSPICIOUS_OBJECT_1,,rafi
+dispatch_partner_suspicious_object_2,DISPATCH_PARTNER_SUSPICIOUS_OBJECT_2,,meir
+dispatch_announce_broken_light,DISPATCH_ANNOUNCE_BROKEN_LIGHT,,dispatch
+dispatch_partner_broken_light_1,DISPATCH_PARTNER_BROKEN_LIGHT_1,,rafi
+dispatch_partner_broken_light_2,DISPATCH_PARTNER_BROKEN_LIGHT_2,,meir
+dispatch_announce_suspicious_truck,DISPATCH_ANNOUNCE_SUSPICIOUS_TRUCK,,dispatch
+dispatch_partner_suspicious_truck_1,DISPATCH_PARTNER_SUSPICIOUS_TRUCK_1,,rafi
+dispatch_partner_suspicious_truck_2,DISPATCH_PARTNER_SUSPICIOUS_TRUCK_2,,meir
+dispatch_announce_suspicious_boat,DISPATCH_ANNOUNCE_SUSPICIOUS_BOAT,,dispatch
+dispatch_partner_suspicious_boat_1,DISPATCH_PARTNER_SUSPICIOUS_BOAT_1,,rafi
+dispatch_partner_suspicious_boat_2,DISPATCH_PARTNER_SUSPICIOUS_BOAT_2,,meir
+dispatch_announce_animal_on_road,DISPATCH_ANNOUNCE_ANIMAL_ON_ROAD,,dispatch
+dispatch_partner_animal_on_road_1,DISPATCH_PARTNER_ANIMAL_ON_ROAD_1,,rafi
+dispatch_partner_animal_on_road_2,DISPATCH_PARTNER_ANIMAL_ON_ROAD_2,,meir
+off_road_south_1_1,OFF_ROAD_SOUTH_1_1,,meir
+off_road_south_1_2,OFF_ROAD_SOUTH_1_2,,rafi
+off_road_south_1_3,OFF_ROAD_SOUTH_1_3,,meir
+off_road_south_2_1,OFF_ROAD_SOUTH_2_1,,rafi
+off_road_south_2_2,OFF_ROAD_SOUTH_2_2,,meir
+off_road_south_2_3,OFF_ROAD_SOUTH_2_3,,rafi
+off_road_south_3_1,OFF_ROAD_SOUTH_3_1,,rafi
+off_road_south_3_2,OFF_ROAD_SOUTH_3_2,,meir
+off_road_market_1_1,OFF_ROAD_MARKET_1_1,,meir
+off_road_market_1_2,OFF_ROAD_MARKET_1_2,,rafi
+off_road_market_1_3,OFF_ROAD_MARKET_1_3,,meir
+off_road_market_2_1,OFF_ROAD_MARKET_2_1,,rafi
+off_road_market_2_2,OFF_ROAD_MARKET_2_2,,meir
+off_road_industry_1_1,OFF_ROAD_INDUSTRY_1_1,,rafi
+off_road_industry_1_2,OFF_ROAD_INDUSTRY_1_2,,meir
+off_road_industry_1_3,OFF_ROAD_INDUSTRY_1_3,,rafi
+off_road_industry_2_1,OFF_ROAD_INDUSTRY_2_1,,meir
+off_road_industry_2_2,OFF_ROAD_INDUSTRY_2_2,,rafi
+off_road_harbor_1_1,OFF_ROAD_HARBOR_1_1,,rafi
+off_road_harbor_1_2,OFF_ROAD_HARBOR_1_2,,meir
+off_road_harbor_2_1,OFF_ROAD_HARBOR_2_1,,meir
+off_road_harbor_2_2,OFF_ROAD_HARBOR_2_2,,rafi
+off_road_harbor_2_3,OFF_ROAD_HARBOR_2_3,,meir
+off_road_downtown_1_1,OFF_ROAD_DOWNTOWN_1_1,,meir
+off_road_downtown_1_2,OFF_ROAD_DOWNTOWN_1_2,,rafi
+off_road_downtown_2_1,OFF_ROAD_DOWNTOWN_2_1,,rafi
+off_road_downtown_2_2,OFF_ROAD_DOWNTOWN_2_2,,meir
+off_road_downtown_2_3,OFF_ROAD_DOWNTOWN_2_3,,rafi
+off_road_hill_1_1,OFF_ROAD_HILL_1_1,,meir
+off_road_hill_1_2,OFF_ROAD_HILL_1_2,,rafi
+off_road_hill_2_1,OFF_ROAD_HILL_2_1,,rafi
+off_road_hill_2_2,OFF_ROAD_HILL_2_2,,meir
+off_road_outskirts_1_1,OFF_ROAD_OUTSKIRTS_1_1,,rafi
+off_road_outskirts_1_2,OFF_ROAD_OUTSKIRTS_1_2,,meir
+off_road_outskirts_2_1,OFF_ROAD_OUTSKIRTS_2_1,,meir
+off_road_outskirts_2_2,OFF_ROAD_OUTSKIRTS_2_2,,meir
+off_road_outskirts_2_3,OFF_ROAD_OUTSKIRTS_2_3,,rafi
+off_road_night_1,OFF_ROAD_NIGHT_1,,meir
+off_road_night_2,OFF_ROAD_NIGHT_2,,rafi
+off_road_rain_1,OFF_ROAD_RAIN_1,,rafi
+off_road_rain_2,OFF_ROAD_RAIN_2,,meir
+off_road_rain_3,OFF_ROAD_RAIN_3,,rafi
+off_road_cold_1,OFF_ROAD_COLD_1,,rafi
+off_road_cold_2,OFF_ROAD_COLD_2,,meir
+off_road_close_1,OFF_ROAD_CLOSE_1,,meir
+off_road_close_2,OFF_ROAD_CLOSE_2,,rafi
+off_road_brothers_1,OFF_ROAD_BROTHERS_1,,rafi
+off_road_brothers_2,OFF_ROAD_BROTHERS_2,,meir
+off_road_brothers_3,OFF_ROAD_BROTHERS_3,,rafi
+off_word_arrest_rafi_0,OFF_WORD_ARREST_RAFI_0,,rafi
+off_word_arrest_rafi_1,OFF_WORD_ARREST_RAFI_1,,rafi
+off_word_arrest_rafi_2,OFF_WORD_ARREST_RAFI_2,,rafi
+off_word_arrest_rafi_3,OFF_WORD_ARREST_RAFI_3,,rafi
+off_word_arrest_meir_0,OFF_WORD_ARREST_MEIR_0,,meir
+off_word_arrest_meir_1,OFF_WORD_ARREST_MEIR_1,,meir
+off_word_arrest_meir_2,OFF_WORD_ARREST_MEIR_2,,meir
+off_word_arrest_meir_3,OFF_WORD_ARREST_MEIR_3,,meir
+off_word_alone_rafi,OFF_WORD_ALONE_RAFI,,rafi
+off_word_alone_meir,OFF_WORD_ALONE_MEIR,,meir
+off_word_surrendered_rafi,OFF_WORD_SURRENDERED_RAFI,,rafi
+off_tier_rafi_0,OFF_TIER_RAFI_0,,rafi
+off_tier_rafi_1,OFF_TIER_RAFI_1,,rafi
+off_tier_rafi_2,OFF_TIER_RAFI_2,,rafi
+off_tier_rafi_3,OFF_TIER_RAFI_3,,rafi
+off_tier_meir_0,OFF_TIER_MEIR_0,,meir
+off_tier_meir_1,OFF_TIER_MEIR_1,,meir
+off_tier_meir_2,OFF_TIER_MEIR_2,,meir
+off_tier_meir_3,OFF_TIER_MEIR_3,,meir
+off_hint_rafi,OFF_HINT_RAFI,,rafi
+off_hint_meir,OFF_HINT_MEIR,,meir
+off_rafi_camera,OFF_RAFI_CAMERA,,rafi
+off_rafi_scan_nothing,OFF_RAFI_SCAN_NOTHING,,rafi
+off_rafi_scan_one,OFF_RAFI_SCAN_ONE,,rafi
+off_rafi_no_witness,OFF_RAFI_NO_WITNESS,,rafi
+off_rafi_witness_tip,OFF_RAFI_WITNESS_TIP,,rafi
+off_rafi_witness_nothing,OFF_RAFI_WITNESS_NOTHING,,rafi
+off_meir_no_dog,OFF_MEIR_NO_DOG,,meir
+off_meir_nobody,OFF_MEIR_NOBODY,,meir
+off_meir_not_armed,OFF_MEIR_NOT_ARMED,,meir
+off_meir_no_scent,OFF_MEIR_NO_SCENT,,meir
+off_meir_found,OFF_MEIR_FOUND,,meir
+off_meir_pet_1,OFF_MEIR_PET_1,,meir
+off_meir_pet_2,OFF_MEIR_PET_2,,meir
+off_meir_pet_3,OFF_MEIR_PET_3,,meir
+radio_ack_coming_rafi,RADIO_ACK_COMING_RAFI,,rafi
+radio_ack_coming_meir,RADIO_ACK_COMING_MEIR,,meir
+radio_ack_coming_rafi_warm,RADIO_ACK_COMING_RAFI_WARM,,rafi
+radio_ack_coming_meir_warm,RADIO_ACK_COMING_MEIR_WARM,,meir
+radio_ack_guarding_rafi,RADIO_ACK_GUARDING_RAFI,,rafi
+radio_ack_guarding_meir,RADIO_ACK_GUARDING_MEIR,,meir
+radio_ack_holding_rafi,RADIO_ACK_HOLDING_RAFI,,rafi
+radio_ack_holding_meir,RADIO_ACK_HOLDING_MEIR,,meir
+radio_ack_covering_rafi,RADIO_ACK_COVERING_RAFI,,rafi
+radio_ack_covering_meir,RADIO_ACK_COVERING_MEIR,,meir
+radio_ack_arrest_rafi,RADIO_ACK_ARREST_RAFI,,rafi
+radio_ack_arrest_meir,RADIO_ACK_ARREST_MEIR,,meir
+radio_ack_onway_rafi,RADIO_ACK_ONWAY_RAFI,,rafi
+radio_ack_onway_meir,RADIO_ACK_ONWAY_MEIR,,meir
+radio_ack_return_station_rafi,RADIO_ACK_RETURN_STATION_RAFI,,rafi
+radio_ack_return_station_meir,RADIO_ACK_RETURN_STATION_MEIR,,meir
+radio_ack_thanks_rafi,RADIO_ACK_THANKS_RAFI,,rafi
+radio_ack_thanks_meir,RADIO_ACK_THANKS_MEIR,,meir
+radio_ack_cold_rafi,RADIO_ACK_COLD_RAFI,,rafi
+radio_ack_cold_meir,RADIO_ACK_COLD_MEIR,,meir
+off_clip_saved,OFF_CLIP_SAVED,הקטע מהמצלמה נשמר כראיה.,dispatch

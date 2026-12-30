@@ -15,6 +15,8 @@ const DELIVER_KMH: float = 18.0
 ## A cuffed man nobody takes is picked up by a unit after this time, or when the player is this far.
 const PICKUP_AFTER_S: float = 150.0
 const PICKUP_FAR_M: float = 70.0
+const UNIT_NEAR_M: float = 60.0
+const UNIT_LIMIT_S: float = 300.0
 const DISTRICT_ANY: int = 0
 
 var link: StationLink = null
@@ -162,12 +164,25 @@ func _check_waiting(delta: float) -> void:
 			continue
 		if man is Suspect and (man as Suspect).mode == Suspect.Mode.ESCORTED:
 			continue
+		if _waiting_s[record_id] < UNIT_LIMIT_S and _is_unit_busy_with(man):
+			continue
 		if not far:
 			# In front of the player's eyes nobody disappears: he waits until the player turns away.
 			var eye: Camera3D = get_viewport().get_camera_3d()
 			if eye != null and eye.is_position_in_frustum(man.global_position):
 				continue
 		send_unit(record_id)
+
+
+## A real unit (officers area) works on this man or beside him: it takes him itself.
+func _is_unit_busy_with(man: Node3D) -> bool:
+	var office: OfficerWorld = OfficerWorld.find(get_tree())
+	if office == null:
+		return false
+	for unit: PoliceUnit in office.sim.force.units:
+		if unit.task != null and (unit.task.get_target() == man or unit.position.distance_to(man.global_position) < UNIT_NEAR_M):
+			return true
+	return false
 
 
 ## A unit takes a man from the street (radio command, or he waited too long).

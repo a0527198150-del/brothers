@@ -308,6 +308,8 @@ func _update_live() -> void:
 
 ## Status line on the scene: arrests so far, or what to do with the boy.
 func get_on_scene_text(dispatch_call: DispatchCall) -> String:
+	if not dispatch_call.hint_key.is_empty():
+		return tr(dispatch_call.hint_key).format(dispatch_call.hint_args)
 	if dispatch_call.suspects_count <= 0:
 		return tr("DISPATCH_CARD_ON_SCENE_EMPTY")
 	if dispatch_call.type != null and dispatch_call.type.kid_call:
@@ -356,6 +358,9 @@ func _find_wall(node: Node) -> MonitorWall:
 func _on_call_closed(dispatch_call: DispatchCall) -> void:
 	if dispatch_call.outcome == DispatchCall.OUTCOME_DECLINED:
 		return
+	# A unit's call, or one that waited in vain: Shalom and the unit say it on the radio, no card.
+	if dispatch_call.unit_id != &"" or not dispatch_call.by_player:
+		return
 	show_result(get_result_title_key(dispatch_call), dispatch_call.result, get_result_color(dispatch_call))
 
 
@@ -368,6 +373,8 @@ static func get_result_title_key(dispatch_call: DispatchCall) -> String:
 			return "DISPATCH_CARD_RESULT_ESCAPED"
 		DispatchCall.OUTCOME_CANCELLED:
 			return "DISPATCH_CARD_RESULT_CANCELLED"
+		DispatchCall.OUTCOME_FAILED:
+			return "OFF_CARD_RESULT_FAILED"
 	if dispatch_call.talked_count > 0 and dispatch_call.arrested_count == 0:
 		return "DISPATCH_CARD_RESULT_KID"
 	if bool(dispatch_call.result.get("clean", false)):
@@ -441,8 +448,8 @@ func _on_street_crime(info: Dictionary) -> void:
 	title_label.modulate = COLOR_WARN
 	var street_id: StringName = info.get("street_id", &"") as StringName
 	var street_name: String = ""
-	if director != null and director.layout != null:
-		street_name = tr(str(director.layout.get_street(street_id).get("name_key", "")))
+	if director != null and street_id != &"":
+		street_name = director.get_street_name(street_id)
 	place_label.text = tr("DISPATCH_STREET_CRIME_PLACE").format({"street": street_name})
 	place_label.visible = not street_name.is_empty()
 	still.visible = false

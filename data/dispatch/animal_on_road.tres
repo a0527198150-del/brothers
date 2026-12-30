@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="DispatchCallType" format=3]
+
+[ext_resource type="Script" path="res://data/dispatch/dispatch_call_type.gd" id="1_dctyp"]
+
+[resource]
+script = ExtResource("1_dctyp")
+id = &"animal_on_road"
+name_key = "DISPATCH_TYPE_ANIMAL_ON_ROAD"
+announce_key = "DISPATCH_ANNOUNCE_ANIMAL_ON_ROAD"
+camera_what_key = "DISPATCH_WHAT_ANIMAL_ON_ROAD"
+detail_key = "DISPATCH_DETAIL_ANIMAL_ON_ROAD"
+xp_min = 50
+xp_max = 50
+money_min = 100
+money_max = 100
+suspects_min = 0
+suspects_max = 0
+suspect_type = &"petty"
+surrender_chance = 0.00
+armed_chance = 0.0
+armed_min_rank = 3
+min_rank = 1
+kid_call = false
+flee_on_arrival = false
+base_weight = 1.0
+time_weights = Array[float]([1.00, 1.00, 1.00, 1.00])
+tier_weights = Array[float]([0.60, 0.80, 1.00, 1.00, 0.60])
+district_weights = Array[float]([0.25, 0.25, 0.25, 0.25, 0.25, 1.00, 1.00])
+rain_factor = 1.0
+fog_factor = 1.2
+is_crime = false
+time_limit_s = 240.0
+place_kinds = Array[StringName]([&"building"])
+place_mode = &"street"
+scene = &"animal_on_road"
+partner_line_keys = Array[String](["DISPATCH_PARTNER_ANIMAL_ON_ROAD_1", "DISPATCH_PARTNER_ANIMAL_ON_ROAD_2"])
+partner_speakers = Array[StringName]([&"rafi", &"meir"])
+number = 24
+priority = 3
+unit_skill = &"discipline"
+unit_difficulty = 2.0
+unit_work_s = 40.0
+ignored = {&"spawn": &"accident"}

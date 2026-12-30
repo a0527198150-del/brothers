@@ -166,7 +166,7 @@ func _build_combat() -> void:
 
 
 func _build_body() -> void:
-	var look: HumanLook = HumanLook.random_suspect(rng)
+	var look: HumanLook = config["look"] as HumanLook if config.get("look") is HumanLook else HumanLook.random_suspect(rng)
 	var shape: CapsuleShape3D = CapsuleShape3D.new()
 	shape.radius = CAPSULE_RADIUS
 	shape.height = look.height_m
@@ -175,6 +175,7 @@ func _build_body() -> void:
 	collision.shape = shape
 	collision.position = Vector3(0.0, look.height_m * 0.5, 0.0)
 	add_child(collision)
+	KerbWalk.allow(self, CAPSULE_RADIUS)
 	model = HumanModel.new()
 	model.name = "Model"
 	model.look = look
@@ -866,6 +867,14 @@ static func get_car_door_point(car: Node3D) -> Vector3:
 	return car.global_transform * Vector3(1.4, 0.0, 0.4)
 
 
+## Gets into [param car] at once and drives off (a scene that starts with the car already running).
+func enter_getaway_car(car: Node3D) -> void:
+	if car == null or mode == Mode.DRIVING or arrestable.is_arrested():
+		return
+	vehicle = car
+	_enter_getaway_car()
+
+
 func _enter_getaway_car() -> void:
 	mode = Mode.DRIVING
 	visible = false
@@ -915,6 +924,15 @@ func leave_car(at: Vector3, gives_up: bool) -> void:
 	var officer: Node3D = _nearest_officer()
 	if officer != null:
 		_threat_origin = officer.global_position
+
+
+## Police stand at his car after it stopped (end of the road, out of fuel, rammed): he gets out, hands up or running.
+func get_out_of_car() -> void:
+	var driver: GetawayDriver = vehicle.get_node_or_null("GetawayDriver") as GetawayDriver if vehicle != null and is_instance_valid(vehicle) else null
+	if driver != null and driver.active:
+		driver.force_stop()
+	if mode == Mode.DRIVING:
+		_on_car_stopped(&"blocked")
 
 
 func _on_car_stopped(reason: StringName) -> void:

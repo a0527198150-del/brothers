@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="DispatchCallType" format=3]
+
+[ext_resource type="Script" path="res://data/dispatch/dispatch_call_type.gd" id="1_dctyp"]
+
+[resource]
+script = ExtResource("1_dctyp")
+id = &"unit_needs_help"
+name_key = "DISPATCH_TYPE_UNIT_NEEDS_HELP"
+announce_key = "DISPATCH_ANNOUNCE_UNIT_NEEDS_HELP"
+camera_what_key = "DISPATCH_WHAT_UNIT_NEEDS_HELP"
+detail_key = "DISPATCH_DETAIL_UNIT_NEEDS_HELP"
+xp_min = 200
+xp_max = 200
+money_min = 300
+money_max = 300
+suspects_min = 0
+suspects_max = 0
+suspect_type = &"petty"
+surrender_chance = 0.35
+armed_chance = 0.0
+armed_min_rank = 3
+min_rank = 4
+kid_call = false
+flee_on_arrival = false
+base_weight = 1.0
+time_weights = Array[float]([1.00, 1.00, 1.00, 1.00])
+tier_weights = Array[float]([1.00, 1.00, 1.00, 0.80, 0.00])
+district_weights = Array[float]([1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00])
+rain_factor = 1.0
+fog_factor = 1.0
+is_crime = true
+time_limit_s = 210.0
+place_kinds = Array[StringName]([&"building"])
+place_mode = &"street"
+scene = &"unit_needs_help"
+partner_line_keys = Array[String](["DISPATCH_PARTNER_UNIT_NEEDS_HELP_1", "DISPATCH_PARTNER_UNIT_NEEDS_HELP_2"])
+partner_speakers = Array[StringName]([&"rafi", &"meir"])
+number = 13
+priority = 1
+unit_skill = &"driving"
+unit_difficulty = 5.0
+unit_work_s = 40.0
+ignored = {&"wound": 1}

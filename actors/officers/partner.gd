@@ -54,6 +54,7 @@ const COMMAND_OFFICER_DOWN: StringName = &"officer_down"
 const GRAVITY: float = 9.8
 const TURN_RATE: float = 8.0
 const CAPSULE_RADIUS: float = 0.32
+const TRAIL_FROM_M: float = 4.0
 const FOLLOW_BACK_M: float = 2.2
 const FOLLOW_SIDE_M: float = 1.6
 const FOLLOW_SLACK_M: float = 1.2
@@ -66,6 +67,8 @@ const OFFICER_DOWN_SPEED_BONUS: float = 1.2
 const SHOUT_RANGE_M: float = 12.0
 const TACKLE_REACH_M: float = 1.8
 const CUFF_REACH_M: float = 1.3
+const REACH_OVER_M: float = 1.1
+const REACH_AFTER_S: float = 2.5
 const RUNNER_NOTICE_M: float = 25.0
 const COMBAT_NOTICE_M: float = 25.0
 const COVER_SEARCH_M: float = 8.0
@@ -88,12 +91,16 @@ const STATION_LOCATION: StringName = &"loc_station_door"
 
 var partner_id: StringName = PartnerProfile.RAFI
 var profile: PartnerProfile
+## False for officers of a unit (UnitOfficer): not in the partners' group, the unit commander gives him orders.
+var is_partner: bool = true
 var model: HumanModel
 var health: HealthComponent
 var radio_identity: RadioIdentity
 var perception: PerceptionComponent
 ## Cover, shooting at arms and legs, first aid, injuries (actors/officers/combat/).
 var combat: PartnerCombat
+## Trust effects and the special abilities of Rafi and Meir (null for other officers).
+var skills: PartnerSkills = null
 var runner: BTRunner
 var lod: AILod
 var steering: AISteering = AISteering.new()
@@ -101,6 +108,7 @@ var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 ## Current order and its data.
 var order: StringName = ORDER_FOLLOW
+var _trail: FollowTrail = FollowTrail.new()
 var order_position: Vector3 = Vector3.ZERO
 var order_target: Node3D = null
 var order_done: bool = false
@@ -139,6 +147,7 @@ var _cover_replan_s: float = 0.0
 var _crouch: bool = false
 var _flank_shouted: bool = false
 var _cuff_target: ArrestableComponent = null
+var _reach_s: float = 0.0
 var _well_done_hour: int = -999
 
 
@@ -148,9 +157,11 @@ func setup(id: StringName) -> void:
 
 
 func _ready() -> void:
-	profile = PartnerProfile.for_id(partner_id)
+	if profile == null:
+		profile = PartnerProfile.for_id(partner_id)
 	add_to_group(GROUP)
-	add_to_group(PARTNERS_GROUP)
+	if is_partner:
+		add_to_group(PARTNERS_GROUP)
 	collision_layer = Constants.PHYSICS_LAYER_CHARACTERS
 	collision_mask = Constants.PHYSICS_LAYER_WORLD | Constants.PHYSICS_LAYER_VEHICLES
 	_facing_yaw = rotation.y
@@ -159,7 +170,7 @@ func _ready() -> void:
 	lod = AILod.new(rng.randf() * Constants.AI_NEAR_TICK_S)
 	_build_body()
 	_build_brain()
-	if is_instance_valid(RadioSystem) and not RadioSystem.command_issued.is_connected(_on_command_issued):
+	if is_partner and is_instance_valid(RadioSystem) and not RadioSystem.command_issued.is_connected(_on_command_issued):
 		RadioSystem.command_issued.connect(_on_command_issued)
 		if not RadioSystem.unit_info.has(partner_id):
 			RadioSystem.register_unit(partner_id, profile.call_sign_key, profile.name_key, &"partner", profile.pitch)
@@ -179,6 +190,7 @@ func _build_body() -> void:
 	collision.shape = shape
 	collision.position = Vector3(0.0, profile.look.height_m * 0.5, 0.0)
 	add_child(collision)
+	KerbWalk.allow(self, CAPSULE_RADIUS)
 	model = HumanModel.new()
 	model.name = "Model"
 	model.look = profile.look
@@ -203,6 +215,11 @@ func _build_body() -> void:
 	combat.name = "Combat"
 	combat.setup(self)
 	add_child(combat)
+	if is_partner and (partner_id == PartnerProfile.RAFI or partner_id == PartnerProfile.MEIR):
+		skills = PartnerSkills.new()
+		skills.name = "Skills"
+		add_child(skills)
+		skills.setup(self)
 
 
 # --- brain ----------------------------------------------------------------------------------------------
@@ -215,6 +232,7 @@ func _build_brain() -> void:
 	root.add(_branch("board", func(_bb: BTBlackboard) -> bool: return order == ORDER_BOARD, _act_board))
 	root.add(_branch("aid", func(_bb: BTBlackboard) -> bool: return _should_give_aid(), _act_aid))
 	root.add(_branch("cover", func(_bb: BTBlackboard) -> bool: return _should_take_cover(), _act_cover))
+	root.add(_branch("skill", func(_bb: BTBlackboard) -> bool: return skills != null and skills.job != &"", _act_skill))
 	var orders: BTSelector = BTSelector.new("orders")
 	orders.add(_branch("arrest", func(_bb: BTBlackboard) -> bool: return order == ORDER_ARREST or order == ORDER_PURSUE, _act_arrest))
 	orders.add(_branch("transport", func(_bb: BTBlackboard) -> bool: return order == ORDER_TRANSPORT, _act_transport))
@@ -279,11 +297,14 @@ func give_order(order_id: StringName, at: Vector3 = Vector3.ZERO, target: Node3D
 	order_position = at
 	order_target = target
 	order_done = false
+	if skills != null:
+		skills.stop()
 	_reported_arrival = false
 	_work_left_s = 0.0
 	_search_points.clear()
 	_flank_shouted = false
 	_cuff_target = null
+	_reach_s = 0.0
 	_crouch = order_id == ORDER_WAIT_SIGNAL or order_id == ORDER_NEUTRALIZE
 	steering.clear()
 	runner.reset()
@@ -312,7 +333,10 @@ func _on_command_issued(recipient_id: StringName, command_id: StringName, mark_i
 		return
 	if not is_addressed(recipient_id):
 		return
-	handle_command(command_id, mark_index)
+	if skills != null:
+		skills.receive(command_id, mark_index)
+	else:
+		handle_command(command_id, mark_index)
 
 
 ## Carries out a wheel command (the ack line was already said by RadioSystem).
@@ -336,6 +360,11 @@ func handle_command(command_id: StringName, mark_index: int) -> void:
 		ORDER_FOLLOW, ORDER_MOVE_TO, ORDER_HOLD, ORDER_GUARD, ORDER_WAIT_SIGNAL, ORDER_ROADBLOCK, ORDER_SEARCH_BUILDING, \
 				ORDER_FLANK, ORDER_BREACH, ORDER_PICK_LOCK, ORDER_RETURN_PATROL, ORDER_RETURN_STATION:
 			give_order(command_id, at, target)
+		_:
+			if skills != null and skills.knows(command_id):
+				if command_id == PartnerSkills.SCAN or command_id == PartnerSkills.WITNESS:
+					give_order(ORDER_FOLLOW)
+				skills.start(command_id, at, target)
 
 
 ## The node of a marked target id: a suspect (suspect_id), a kid, or any node in group "markable".
@@ -367,9 +396,27 @@ func _act_follow(_bb: BTBlackboard, delta: float) -> int:
 		_stop()
 		_face(facing)
 		return BTNode.Status.RUNNING
-	var speed: float = profile.run_speed if _flat_distance(player.global_position, global_position) > FOLLOW_RUN_M else profile.walk_speed * 1.4
+	var behind: float = _flat_distance(player.global_position, global_position)
+	var speed: float = profile.run_speed if behind > FOLLOW_RUN_M else profile.walk_speed * 1.4
+	var way: Array[Vector3] = _trail.get_way(self, player.global_position, delta, [get_rid()])
+	if way.size() > 1 and behind > TRAIL_FROM_M:
+		# A wall between them: after him the way he went.
+		var hop: Vector3 = _trail.get_hop(global_position, way, delta)
+		if hop != Vector3.INF:
+			global_position = hop + Vector3.UP * 0.1
+		_desired_velocity = FollowTrail.get_velocity(global_position, way, speed)
+		if _desired_velocity == Vector3.ZERO:
+			steering.waypoints = way
+			_desired_velocity = steering.desired_velocity(self, speed, delta, [get_rid()])
+		_face(_desired_velocity)
+		return BTNode.Status.RUNNING
 	_walk_to(slot, speed, delta, true)
 	return BTNode.Status.RUNNING
+
+
+## Scanning, talking to a witness (PartnerSkills).
+func _act_skill(_bb: BTBlackboard, delta: float) -> int:
+	return BTNode.Status.RUNNING if skills.work(delta) else BTNode.Status.FAILURE
 
 
 func _act_go_to(_bb: BTBlackboard, delta: float) -> int:
@@ -412,7 +459,9 @@ func _act_arrest(_bb: BTBlackboard, delta: float) -> int:
 				comp.receive_shout(global_position, true)
 				return BTNode.Status.RUNNING
 		ArrestableComponent.State.KNEELING, ArrestableComponent.State.DOWN:
-			if distance <= CUFF_REACH_M:
+			# Something low between them (a bumper, a kerb stone): after a moment he reaches over it.
+			_reach_s = _reach_s + delta if distance <= CUFF_REACH_M + REACH_OVER_M else 0.0
+			if distance <= CUFF_REACH_M or _reach_s > REACH_AFTER_S:
 				_stop()
 				_cuff(comp, delta, suspect)
 				return BTNode.Status.RUNNING
@@ -602,7 +651,7 @@ func _act_cover(_bb: BTBlackboard, delta: float) -> int:
 	_stop()
 	model.crouching = true
 	_face(fighter.global_position - global_position)
-	if order == ORDER_COVER_ME and not hold_fire:
+	if (order == ORDER_COVER_ME or (skills != null and skills.covers_by_himself())) and not hold_fire:
 		try_suppress(fighter)
 	return BTNode.Status.RUNNING
 

@@ -7,6 +7,10 @@ extends Control
 
 signal waypoint_set(world_position: Vector3)
 signal waypoint_cleared
+## T on the map (up on the pad): a mark for the next order stands there.
+signal marked(world_position: Vector3, mark_index: int)
+## A left click without dragging (or A on the pad while pick_mode is on).
+signal point_clicked(world_position: Vector3)
 
 const MARKER_RADIUS: float = 10.0
 const PLAYER_RADIUS: float = 9.0
@@ -29,7 +33,11 @@ var settings: MapSettings = null
 var probe: MapWorldProbe = null
 var projection: MapProjection = MapProjection.new()
 ## Shows the centre cross (pad mode: A sets the waypoint there).
+const OPEN_LOTS: Array[String] = ["court", "yard", "park", "plaza", "parking", "quay", "pier", "dock", "lot"]
+
 var show_cross: bool = false
+## Someone waits for a point (an order to a unit): A gives the point of the cross instead of a waypoint.
+var pick_mode: bool = false
 
 var _dragging: bool = false
 var _drag_moved: float = 0.0
@@ -111,6 +119,12 @@ func toggle_waypoint_at(map_point: Vector2) -> void:
 	queue_redraw()
 
 
+## Ground point of the world under [param map_point] (pixels of this view).
+func get_world_point(map_point: Vector2) -> Vector3:
+	var at: Vector2 = projection.map_to_world(map_point)
+	return Vector3(at.x, 0.0, at.y)
+
+
 func _process(delta: float) -> void:
 	if not is_visible_in_tree() or settings == null:
 		return
@@ -122,8 +136,26 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 
+## Puts a mark (A, B, C) at [param map_point]: a house when a building stands there, else the ground (T on the map).
+func mark_at(map_point: Vector2) -> int:
+	var at: Vector3 = get_world_point(map_point)
+	var kind: StringName = &"ground"
+	for layout: DistrictLayout in painter.layouts:
+		for lot: Dictionary in layout.lots:
+			if not OPEN_LOTS.has(str(lot.get("kind", ""))) and (lot.get("rect", Rect2()) as Rect2).has_point(Vector2(at.x, at.z)):
+				kind = &"building"
+	var index: int = RadioSystem.place_mark(at, &"", kind)
+	marked.emit(at, index)
+	return index
+
+
 func _gui_input(event: InputEvent) -> void:
 	if settings == null:
+		return
+	if event.is_action_pressed(&"mark"):
+		var from_mouse: bool = event is InputEventKey and Rect2(Vector2.ZERO, size).has_point(get_local_mouse_position())
+		mark_at(get_local_mouse_position() if from_mouse else size * 0.5)
+		accept_event()
 		return
 	if event is InputEventMouseButton:
 		var button: InputEventMouseButton = event as InputEventMouseButton
@@ -134,6 +166,8 @@ func _gui_input(event: InputEvent) -> void:
 			_zoom_at(button.position, 1.0 / settings.zoom_step)
 			accept_event()
 		elif button.button_index == MOUSE_BUTTON_LEFT:
+			if not button.pressed and _dragging and _drag_moved < DRAG_THRESHOLD_PX:
+				point_clicked.emit(get_world_point(button.position))
 			_dragging = button.pressed
 			_drag_moved = 0.0
 			if button.pressed:
@@ -156,12 +190,19 @@ func _gui_input(event: InputEvent) -> void:
 			KEY_EQUAL, KEY_PLUS, KEY_KP_ADD:
 				zoom_by(settings.zoom_step)
 				accept_event()
+			KEY_ENTER, KEY_KP_ENTER:
+				if pick_mode:
+					point_clicked.emit(get_world_point(size * 0.5))
+					accept_event()
 			KEY_MINUS, KEY_KP_SUBTRACT:
 				zoom_by(1.0 / settings.zoom_step)
 				accept_event()
 	elif event is InputEventJoypadButton and event.is_pressed():
 		var pad: InputEventJoypadButton = event as InputEventJoypadButton
-		if pad.button_index == JOY_BUTTON_A:
+		if pad.button_index == JOY_BUTTON_A and pick_mode:
+			point_clicked.emit(get_world_point(size * 0.5))
+			accept_event()
+		elif pad.button_index == JOY_BUTTON_A:
 			toggle_waypoint_at(size * 0.5)
 			accept_event()
 

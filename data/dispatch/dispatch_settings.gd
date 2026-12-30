@@ -18,12 +18,19 @@ extends Resource
 @export var tutorial_retry_s: float = 8.0
 ## Seconds after the flag turns on (or after loading) before the first random call.
 @export var first_call_delay_s: float = 45.0
-## Mean seconds between two calls at crime 100 by day.
-@export var base_interval_s: float = 180.0
-## Random spread of an interval (0.35 = +/-35 %).
-@export var interval_jitter: float = 0.35
-## Share of the call rate that remains at crime 0 (light calls only).
-@export var crime_rate_min_factor: float = 0.3
+## Real minutes between two calls by crime tier (partC): controlled 3, dangerous 5, recovering 8, almost clean 12, clean 15.
+@export var clock_minutes: Array[float] = [3.0, 5.0, 8.0, 12.0, 15.0]
+## Open calls at the same time in the city (partC: 3); an urgent one pushes the least urgent waiting call out.
+@export var max_open_calls: int = 3
+## Seconds after a "no" until the dispatcher sends a free unit by himself (partC: 20).
+@export var auto_send_s: float = 20.0
+## Chance that an ignored reckless driver, traffic light or animal ends in an accident call. [proposal]
+@export var follow_up_chance: float = 0.35
+@export var follow_up_delay_s: float = 45.0
+## A unit gets this share of a call's money for the station (partC: half).
+@export var unit_money_share: float = 0.5
+## Random spread of an interval (0.2 = +/-20 %).
+@export var interval_jitter: float = 0.2
 ## Calls come this much more often at night (partA: x1.5).
 @export var night_rate_factor: float = 1.5
 ## Seconds to wait before trying again when no call could be made (no place, player outside the district).

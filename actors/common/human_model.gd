@@ -10,7 +10,8 @@ signal footstep(left_foot: bool)
 
 enum Pose { LOCOMOTION, HANDS_UP, KNEEL_HANDS_ON_HEAD, KNEEL_CUFFED, STAND_CUFFED, PRONE, PRONE_CUFFED,
 		SIT_WOUNDED, LUNGE, KNEEL_WORK, STAND_WORK, SHOUT, CRAWL,
-		SIT_CELL, SIT_TALK }
+		SIT_CELL, SIT_TALK,
+		SIT_RIDE, DIRECT_TRAFFIC, LEAN, TALK, SIT_BENCH }
 
 const HIPS: int = HumanMeshBuilder.Bone.HIPS
 const SPINE: int = HumanMeshBuilder.Bone.SPINE
@@ -214,6 +215,40 @@ func animate(delta: float, snap: bool = false) -> void:
 			_pose_sit_indoors(false)
 		Pose.SIT_TALK:
 			_pose_sit_indoors(true)
+		Pose.SIT_RIDE:
+			_pose_sit(68.0, 16.0)
+			_rot(ARM_L, 48.0, 0.0, -10.0)
+			_rot(ARM_R, 48.0, 0.0, 10.0)
+			_rot(FOREARM_L, 28.0, 0.0, 0.0)
+			_rot(FOREARM_R, 28.0, 0.0, 0.0)
+			_rot(SPINE, -10.0, 0.0, 0.0)
+		Pose.DIRECT_TRAFFIC:
+			# One palm up to stop a lane, the other arm waves the next one through.
+			_pose_stand_idle()
+			_rot(ARM_L, 88.0, 0.0, -8.0)
+			_rot(HAND_L, 65.0, 0.0, 0.0)
+			_rot(ARM_R, 10.0, 0.0, 82.0)
+			_rot(FOREARM_R, 40.0 + 40.0 * sin(_time * 4.2), 0.0, 0.0)
+		Pose.LEAN:
+			_pose_stand_idle()
+			_rot(SPINE, 7.0, 0.0, 0.0)
+			_rot(THIGH_L, 14.0, 0.0, -2.0)
+			_rot(SHIN_L, -20.0, 0.0, 0.0)
+			_rot(ARM_L, 24.0, 0.0, 14.0)
+			_rot(ARM_R, 24.0, 0.0, -14.0)
+			_rot(FOREARM_L, 82.0, 0.0, 34.0)
+			_rot(FOREARM_R, 82.0, 0.0, -34.0)
+		Pose.TALK:
+			_pose_stand_idle()
+			_rot(ARM_R, 22.0 + 14.0 * sin(_time * 2.6), 0.0, 14.0)
+			_rot(FOREARM_R, 62.0 + 18.0 * sin(_time * 2.6 + 0.7), 0.0, 0.0)
+			_rot(HEAD, 3.0 * sin(_time * 1.9), 0.0, 0.0)
+		Pose.SIT_BENCH:
+			_pose_sit(84.0, 6.0)
+			_rot(ARM_L, 34.0, 0.0, -4.0)
+			_rot(ARM_R, 34.0, 0.0, 4.0)
+			_rot(FOREARM_L, 40.0, 0.0, 0.0)
+			_rot(FOREARM_R, 40.0, 0.0, 0.0)
 	if overlay != 0:
 		_target = HumanOverlay.apply(_target, overlay, aim_pitch_deg, overlay_t)
 	_apply(delta, snap)
@@ -357,6 +392,15 @@ func _body_prone() -> void:
 	_rot(THIGH_L, 0.0, 0.0, -5.0)
 	_rot(THIGH_R, 0.0, 0.0, 5.0)
 	_hips_offset_target = Vector3(0.0, -0.8 * _scale, 0.0)
+
+
+## Sitting legs: thighs forward by [param thigh_deg], spread by [param spread_deg] (astride a motorcycle, a bench).
+func _pose_sit(thigh_deg: float, spread_deg: float) -> void:
+	_rot(THIGH_L, thigh_deg, 0.0, -spread_deg)
+	_rot(THIGH_R, thigh_deg, 0.0, spread_deg)
+	_rot(SHIN_L, -thigh_deg, 0.0, 0.0)
+	_rot(SHIN_R, -thigh_deg, 0.0, 0.0)
+	_hips_offset_target = Vector3(0.0, -0.42 * _scale, 0.0)
 
 
 func _pose_sit_wounded() -> void:

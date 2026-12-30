@@ -9,7 +9,6 @@ signal watcher_changed
 signal case_closed(camera_id: StringName, result: StringName)
 
 const UNIT: StringName = &"camera_watcher"
-const FORCE_PATH: String = "res://core/officers/officer_force.gd"
 const SKILL: StringName = &"investigation"
 const DEFAULT_SKILL: int = 5
 const BASE_CHANCE: float = 0.16
@@ -42,17 +41,9 @@ func set_seed(value: int) -> void:
 ## Men who may sit there: {"id", "name", "skill"}.
 static func get_candidates() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
-	if ResourceLoader.exists(FORCE_PATH):
-		var force: Object = (load(FORCE_PATH) as GDScript).call(&"shared")
-		for officer: Object in force.get(&"officers"):
-			if bool(officer.call(&"is_available")):
-				result.append({"id": int(officer.get(&"id")), "name": str(officer.call(&"get_full_name")), "skill": int(officer.call(&"get_skill", SKILL))})
-		return result
-	var roster: OfficerRoster = OfficerRoster.load_from_game_state()
-	for entry: Dictionary in roster.officers:
-		if OfficerRoster.get_status(entry, TimeWeather.day) == OfficerRoster.STATUS_ON_DUTY:
-			var keys: Array[String] = OfficerRoster.get_name_keys(entry)
-			result.append({"id": StationData.i(entry["id"]), "name": "%s %s" % [StationData.text(keys[0]), StationData.text(keys[1])], "skill": StationData.i(entry["id"]) % 5 + 3})
+	for officer: Officer in OfficerForce.shared().officers:
+		if officer.is_available():
+			result.append({"id": officer.id, "name": officer.get_full_name(), "skill": officer.get_skill(SKILL)})
 	return result
 
 
@@ -77,12 +68,9 @@ func release() -> void:
 
 
 func _leave_patrol(id: int) -> void:
-	if not ResourceLoader.exists(FORCE_PATH):
-		return
-	var force: Object = (load(FORCE_PATH) as GDScript).call(&"shared")
-	var officer: Object = force.call(&"get_officer", id)
-	if officer != null and force.has_method(&"remove_from_unit"):
-		force.call(&"remove_from_unit", officer)
+	var officer: Officer = OfficerForce.shared().get_officer(id)
+	if officer != null:
+		OfficerForce.shared().remove_from_unit(officer)
 
 
 func is_on_duty() -> bool:

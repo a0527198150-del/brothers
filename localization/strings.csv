@@ -1208,12 +1208,12 @@ DISPATCH_PARTNER_SHOPLIFTING_1,"גנב חנויות בורח מהר. אם הוא
 DISPATCH_PARTNER_SHOPLIFTING_2,תסתכל על הידיים שלו. מה שהוא לקח עוד אצלו.
 DISPATCH_TYPE_STREET_FIGHT,קטטה ברחוב
 DISPATCH_ANNOUNCE_STREET_FIGHT,"נשר 1, כאן מוקד. דיווח על קטטה. שני בחורים מתקוטטים על המדרכה."
-DISPATCH_DETAIL_STREET_FIGHT,שני בחורים מתקוטטים. מפרידים ביניהם ועוצרים את שניהם.
+DISPATCH_DETAIL_STREET_FIGHT,"שני בחורים מתקוטטים. מפרידים, שואלים מי התחיל, ועוצרים רק אותו."
 DISPATCH_PARTNER_STREET_FIGHT_1,"קטטה. קודם מפרידים, אחר כך שואלים מי התחיל."
 DISPATCH_PARTNER_STREET_FIGHT_2,תצעק חזק. בקטטה אף אחד לא שומע בפעם הראשונה.
 DISPATCH_TYPE_CAR_THEFT,גניבת רכב
-DISPATCH_ANNOUNCE_CAR_THEFT,"נשר 1, כאן מוקד. מישהו מנסה לפרוץ לרכב חונה."
-DISPATCH_DETAIL_CAR_THEFT,חשוד מנסה לפרוץ לרכב שלא שלו.
+DISPATCH_ANNOUNCE_CAR_THEFT,"נשר 1, כאן מוקד. גונבים רכב מהרחוב, ברגע זה."
+DISPATCH_DETAIL_CAR_THEFT,רכב נגנב עכשיו מהרחוב. עוצרים את הרכב ואת הגנב.
 DISPATCH_PARTNER_CAR_THEFT_1,גנבי רכב לא מחכים. סע מהר.
 DISPATCH_PARTNER_CAR_THEFT_2,תתקרב מהצד. שלא יראה אותך מגיע.
 DISPATCH_TYPE_BURGLARY,פריצה בזמן אמת
@@ -1528,8 +1528,8 @@ MAP_LEGEND_UNIT,יחידה
 MAP_LEGEND_WAYPOINT,יעד
 MAP_LEGEND_CAMERA,מצלמה
 MAP_DISTRICT_CLOSED,עוד לא נפתח
-MAP_HINT_MOUSE,קליק ימני – יעד · גלגלת – זום · גרירה – הזזה
-MAP_HINT_PAD,A – יעד באמצע · סטיק ימני – זום · סטיק שמאלי – הזזה
+MAP_HINT_MOUSE,קליק ימני – יעד · T – סימון לפקודה · גלגלת – זום · גרירה – הזזה
+MAP_HINT_PAD,A – יעד באמצע · חץ למעלה – סימון לפקודה · סטיק ימני – זום · סטיק שמאלי – הזזה
 MAP_HINT_CLOSE,{key} – סגירה
 MAP_CENTER_ON_ME,אליי
 MAP_CLEAR_WAYPOINT,מחק יעד
@@ -4096,3 +4096,886 @@ STAT_DISTRICTS_CLEAN,שכונות נקיות
 STAT_DONATED,תרומות לתחנה
 STAT_DISTANCE_KM,קילומטרים בניידת
 CAM_WALL_TITLE_ROOM,חדר המצלמות
+DISPATCH_AT_PLACE,המקום: {place}. אתה לוקח? עבור.
+OFF_SIGN_PATROL,סיור {n}
+OFF_SIGN_MOTORCYCLE,אופנוע {n}
+OFF_SIGN_K9,כלב {n}
+OFF_SIGN_DETECTIVE,בלש {n}
+OFF_SIGN_SPECIAL,סער {n}
+OFF_SIGN_SEA,ים {n}
+OFF_SIGN_AIR,עיט {n}
+OFF_SIGN_DRONE,רחפן {n}
+OFF_KIND_PATROL,ניידת סיור
+OFF_KIND_MOTORCYCLE,אופנוע
+OFF_KIND_K9,כלבן
+OFF_KIND_DETECTIVE,בלשים
+OFF_KIND_SPECIAL,יחידה מיוחדת
+OFF_KIND_SEA,צוות ימי
+OFF_KIND_AIR,צוות אוויר
+OFF_KIND_DRONE,מפעיל רחפן
+OFF_SKILL_DRIVING,נהיגה
+OFF_SKILL_SHOOTING,קליעה
+OFF_SKILL_FITNESS,כושר
+OFF_SKILL_INVESTIGATION,חקירה
+OFF_SKILL_DISCIPLINE,משמעת
+OFF_TRAIT_CAREFUL,זהיר
+OFF_TRAIT_BRAVE,אמיץ
+OFF_TRAIT_FUNNY,מצחיק
+OFF_TRAIT_QUIET,שקט
+OFF_TRAIT_STRICT,קפדן
+OFF_TRAIT_WARM,חם
+OFF_TRAIT_STUBBORN,עקשן
+OFF_WOUND_LIGHT,פצוע קל
+OFF_WOUND_HURT,פצוע
+OFF_WOUND_BAD,פצוע קשה
+OFF_TRUST_TIER_0,קר
+OFF_TRUST_TIER_1,רגיל
+OFF_TRUST_TIER_2,קרוב
+OFF_TRUST_TIER_3,כמו אחים
+OFF_LOG_HIRED,גויס לתחנה.
+OFF_LOG_HIRED_FREE,נבחר מרשימת האקדמיה והגיע עם הדרגה שלך.
+OFF_LOG_RANK,עלה לדרגת {rank_key}.
+OFF_LOG_PRAISE,"קיבל ""כל הכבוד"" מהמפקד."
+OFF_LOG_ARREST,עצר חשוד. {place}
+OFF_LOG_ARREST_CLEAN,עצר חשוד. מעצר נקי. {place}
+OFF_LOG_CALL_OK,טיפל בקריאה: {call_key}. {place}
+OFF_LOG_CALL_BAD,קריאה שלא הצליחה: {call_key}. {place}
+OFF_LOG_TRAINED,סיים אימון: {skill_key} עלה בנקודה.
+OFF_LOG_COURSE,חזר מקורס.
+OFF_LOG_WOUNDED,נפצע: {level_key}. נסע לבית החולים.
+OFF_LOG_BACK,חזר מבית החולים.
+OFF_LOG_ROADBLOCK,החזיק מחסום בצומת. החשוד נעצר.
+OFF_MOTTO_1,גדלתי ברובע הדרומי. אני רוצה שהוא יהיה שקט.
+OFF_MOTTO_2,אבא שלי נהג באוטובוס. הוא לימד אותי סבלנות בכביש.
+OFF_MOTTO_3,אני לא מדבר הרבה. אני שם לב.
+OFF_MOTTO_4,מי שרץ מהר מגיע ראשון. אני רץ מהר.
+OFF_MOTTO_5,"סדר, דיוק ודפוס נקי. ככה עובדים."
+OFF_MOTTO_6,"תן לי ניידת ומפה, ואני אסתדר."
+OFF_MOTTO_7,שמעתי מה עשיתם בתחנה הזאת. אני רוצה להיות חלק מזה.
+OFF_MOTTO_8,פעם עזרו לי כשהייתי ילד. עכשיו תורי.
+OFF_MOTTO_9,אני אוהב לילות. בלילה רואים מי באמת שומר.
+OFF_MOTTO_10,תמיד יש לי בדיחה. גם בשלוש בבוקר.
+OFF_MOTTO_11,עבדתי במוסך חמש שנים. כל רעש במנוע מספר לי משהו.
+OFF_MOTTO_12,"אם אמרתי שאני נשאר בעמדה, אני נשאר."
+OFF_MOTTO_13,אח שלי אמר שאני לא אעבור את המבחן. עברתי.
+OFF_MOTTO_14,אנשים מדברים איתי. לא יודע למה. זה עוזר.
+OFF_MOTTO_15,"אני מתאמן כל בוקר בשש. מי שרוצה, שיצטרף."
+OFF_MOTTO_16,תחנה טובה היא קודם כל אנשים טובים.
+OFF_BLOCK_NO_QUOTA_YET,אפשר לגייס רק מדרגה {rank} – {name}
+OFF_BLOCK_QUOTA_FULL,המכסה מלאה בדרגה הזו
+OFF_BLOCK_NOT_ON_LIST,הוא כבר לא ברשימה
+OFF_BLOCK_NO_FREE_PICK,אין כרגע מקום בחינם
+OFF_BLOCK_NO_ROOM,צריך לבנות קודם: {room}
+OFF_BLOCK_NO_VEHICLE,אין רכב פנוי מהסוג הזה
+OFF_BLOCK_RANK_TOO_LOW,נפתח מדרגה {rank} – {name}
+OFF_BLOCK_SKILL_TOO_LOW,צריך {skill} {n} לפחות
+OFF_BLOCK_BUSY,הוא לא פנוי עכשיו
+OFF_BLOCK_SKILL_MAX,הכישור כבר בשיא
+OFF_BLOCK_ALREADY_DONE,כבר עשה את זה
+OFF_BLOCK_NOT_ENOUGH_MONEY,אין מספיק כסף בקופת התחנה
+OFF_STATUS_READY,בתפקיד
+OFF_STATUS_ARRIVING,יגיע מחר בבוקר
+OFF_STATUS_TRAINING,באימון: {skill}
+OFF_STATUS_COURSE,בקורס – עוד {days} ימים
+OFF_STATUS_COURSE_ONE,בקורס – חוזר מחר
+OFF_STATUS_HOSPITAL,בבית החולים – עוד {days} ימים
+OFF_STATUS_HOSPITAL_ONE,בבית החולים – חוזר מחר
+OFF_STATUS_DAY_OFF,ביום חופש
+OFF_STATE_STATION,בתחנה
+OFF_STATE_PATROL,בסיור
+OFF_STATE_EN_ROUTE,בדרך
+OFF_STATE_ON_SCENE,במקום
+OFF_STATE_TRANSPORT,מסיע עצור
+OFF_STATE_RETURNING,חוזר לתחנה
+OFF_STATE_HOLD,ממתין
+OFF_STATE_FOLLOW,איתך
+OFF_STATE_OUT,לא פעיל
+OFF_STATE_RESTING,נח בתחנה
+OFF_VEHICLE_LOANER_CRUISER,ניידת ישנה בהשאלה
+OFF_FIRST_1,יונתן
+OFF_FIRST_2,אבי
+OFF_FIRST_3,דוד
+OFF_FIRST_4,משה
+OFF_FIRST_5,נתן
+OFF_FIRST_6,אורי
+OFF_FIRST_7,בני
+OFF_FIRST_8,עמית
+OFF_FIRST_9,גיל
+OFF_FIRST_10,אליה
+OFF_FIRST_11,יעקב
+OFF_FIRST_12,אהרן
+OFF_FIRST_13,מנחם
+OFF_FIRST_14,ברוך
+OFF_FIRST_15,אליעזר
+OFF_FIRST_16,שלמה
+OFF_FIRST_17,יהודה
+OFF_FIRST_18,אריה
+OFF_FIRST_19,זאב
+OFF_FIRST_20,יואב
+OFF_FIRST_21,איתן
+OFF_FIRST_22,דניאל
+OFF_FIRST_23,מיכאל
+OFF_FIRST_24,רון
+OFF_FIRST_25,אסף
+OFF_FIRST_26,אדם
+OFF_FIRST_27,עידו
+OFF_FIRST_28,נדב
+OFF_FIRST_29,צבי
+OFF_FIRST_30,חנן
+OFF_FIRST_31,אלון
+OFF_FIRST_32,גדעון
+OFF_FIRST_33,עמוס
+OFF_FIRST_34,בועז
+OFF_FIRST_35,שי
+OFF_FIRST_36,יואל
+OFF_FIRST_37,מתן
+OFF_FIRST_38,רועי
+OFF_FIRST_39,יצחק
+OFF_FIRST_40,הלל
+OFF_LAST_1,לאנג
+OFF_LAST_2,רוזן
+OFF_LAST_3,קופר
+OFF_LAST_4,פישר
+OFF_LAST_5,ברנט
+OFF_LAST_6,מייסון
+OFF_LAST_7,פרקר
+OFF_LAST_8,סטון
+OFF_LAST_9,הנסן
+OFF_LAST_10,ברנס
+OFF_LAST_11,וובר
+OFF_LAST_12,קולינס
+OFF_LAST_13,שרמן
+OFF_LAST_14,בלום
+OFF_LAST_15,גרנט
+OFF_LAST_16,הופר
+OFF_LAST_17,לורנס
+OFF_LAST_18,נורמן
+OFF_LAST_19,אוונס
+OFF_LAST_20,פוסטר
+OFF_LAST_21,גולד
+OFF_LAST_22,הנדרסון
+OFF_LAST_23,ורנר
+OFF_LAST_24,קמפבל
+OFF_LAST_25,ספנסר
+OFF_LAST_26,ווסט
+OFF_LAST_27,בראון
+OFF_LAST_28,קנדל
+OFF_LAST_29,שפרד
+OFF_LAST_30,טיילור
+OFF_LAST_31,וויט
+OFF_LAST_32,אנדרסון
+OFF_LAST_33,מקסוול
+OFF_LAST_34,לינק
+OFF_LAST_35,רובין
+OFF_LAST_36,הדסון
+OFF_LOG_WHEN,"יום {day}, {time} –"
+OFF_PAGE_ROSTER,השוטרים
+OFF_PAGE_ACADEMY,רשימת האקדמיה
+OFF_PAGE_UNITS,יחידות
+OFF_PAGE_PARTNERS,השותפים
+OFF_NO_UNIT,בלי יחידה
+OFF_STAR,★ בוגר מצטיין
+OFF_CARD_FACTS,גיל {age} · {trait} · התמחות: {kind}
+OFF_CANDIDATE_FACTS,גיל {age} · {trait} · רוצה: {kind}
+OFF_MOOD,מצב רוח
+OFF_ENERGY,אנרגיה
+OFF_XP,ניסיון
+OFF_TRUST,אמון
+OFF_SKILL_POINTS,עלה בדרגה! אפשר לחזק {n} כישורים:
+OFF_TRAIN,אימון
+OFF_TRAIN_NOTE,"אימון: 4 משמרות של 6 שעות לנקודה, במקום סיור. קורס חוץ: 3 ימים, 2 נקודות."
+OFF_TRAIN_STARTED,{name} התחיל אימון: {skill}
+OFF_COURSE,קורס {price}
+OFF_COURSE_STARTED,{name} יצא לקורס. הוא יחזור בעוד 3 ימים.
+OFF_STOP_TRAINING,להפסיק את האימון
+OFF_CALL_HOSPITAL,לצלצל אליו לבית החולים
+OFF_LEARN,התמחות: {kind} ({price})
+OFF_DAY_OFF,לתת יום חופש
+OFF_TRANSFER,להעביר לתחנה אחרת
+OFF_TRANSFERRED,{name} נפרד מכולם בלחיצת יד ועבר לתחנה אחרת.
+OFF_NO_ACTIONS,אין פעולות עד שיחזור.
+OFF_STATS,מעצרים: {arrests} · נקיים: {clean} · קריאות: {calls} · משימות: {missions}
+OFF_ACADEMY_NOTE,האקדמיה שולחת רשימה חדשה בתחילת כל שבוע. שוטר שגויס מגיע מחר בבוקר.
+OFF_ACADEMY_FREE,הדרגה שלך נותנת שוטרים בחינם. נשארו לבחירה: {n}
+OFF_PICK_FREE,לבחור אותו (בחינם)
+OFF_HIRE,לגייס – {price}
+OFF_UNITS_EMPTY,"עוד אין יחידות. שוטרים שמגיעים מסתדרים בניידות לבד, בזוגות."
+OFF_CREW_AIR,טייס ותצפיתן
+OFF_CREW_NONE,אין צוות
+OFF_VETERAN,צמד מנוסה
+OFF_RESERVE,כוננות בתחנה
+OFF_DISTRICT_BUTTON,מסייר ב: {district}
+OFF_VEHICLE_BUTTON,רכב: {vehicle}
+OFF_REST,לשלוח לנוח
+OFF_SHOW_ON_MAP,להראות במפה
+OFF_CLOSE_UNIT,לפרק את היחידה
+OFF_NO_OTHER_VEHICLE,אין רכב פנוי אחר ליחידה הזו
+OFF_NEW_UNIT,"יחידה חדשה: בוחרים סוג, ואז שוטרים"
+OFF_CREATE_UNIT,להקים יחידה
+OFF_UNIT_READY,{unit} מוכנה לצאת.
+OFF_PARTNER_FULL_RAFI,"רפאל ""רפי"" אדלר – הבלש"
+OFF_PARTNER_FULL_MEIR,"מאיר ""הטנק"" בן-דוד – הנהג והכלבן"
+OFF_PARTNER_SKILLS_RAFI,"סורק ראיות מהר, פותח מנעול ב-6 שניות, מוציא צילום ממצלמה פרטית תוך 20 שניות, מדבר עם עדים."
+OFF_PARTNER_SKILLS_MEIR,"נהג מרדפים, פורץ דלת במכה אחת, חזק במעצר גוף לגוף. רעם הכלב תמיד איתו."
+OFF_TRUST_EFFECT_0,הוא עונה לאט ובקרירות. מעצרים נקיים ועזרה מחזירים את האמון.
+OFF_TRUST_EFFECT_1,עובד איתך כרגיל.
+OFF_TRUST_EFFECT_2,מגיב מהר ומכסה אותך גם בלי פקודה.
+OFF_TRUST_EFFECT_3,מציע דרכים בעצמו ונותן רמז זהב במשימות קשות.
+OFF_COMPANIONS,מי יוצא איתך?
+OFF_COMPANION_BOTH,שניהם
+OFF_COMPANION_RAFI,רק רפי
+OFF_COMPANION_MEIR,רק מאיר
+OFF_COMPANION_NONE,לבד
+RADIO_CMD_SEND_DOG,שלח את רעם
+RADIO_CMD_DOG_SEARCH,"רעם, חפש"
+RADIO_CMD_SCAN_AREA,סרוק את האזור
+RADIO_CMD_TALK_WITNESS,דבר עם העד
+RADIO_ACK_SEND_DOG,"רעם, תפוס!"
+RADIO_ACK_DOG_SEARCH,"רעם, חפש! נו, מה אתה מסתכל עליי? חפש!"
+RADIO_ACK_SCAN_AREA,סורק. אל תזיזו כלום.
+RADIO_ACK_TALK_WITNESS,אני מדבר איתו. בשקט.
+RADIO_NO_CONTACT,"{player}, חזור, לא שמעתי. יש הפרעות."
+RADIO_NO_CONTACT_NOTICE,אין קליטה כאן
+RADIO_LOG_FILTER_UNITS,כל היחידות
+RADIO_WHEEL_DISTANCE,{m} מ׳
+RADIO_LOG_SHOW_PLACE,להראות במפה איפה היחידה הייתה
+OFF_CAR_POLICE,משטרה
+OFF_CAR_K9,יחידת כלבנים
+OFF_CAR_AMBULANCE,אמבולנס
+OFF_CAR_FIRE,כבאות והצלה
+OFF_CAR_CITY,עיריית טרומדוור
+OFF_CAR_EXPERT,מומחה חבלה
+OFF_TIME_SOON,פחות מדקה
+OFF_TIME_ONE,דקה
+OFF_TIME_TWO,שתי דקות
+OFF_TIME_MANY,{n} דקות
+OFF_DIR_NORTH,צפונה
+OFF_DIR_SOUTH,דרומה
+OFF_DIR_EAST,מזרחה
+OFF_DIR_WEST,מערבה
+OFF_DIR_HERE,במקום
+OFF_ACK_ETA,"כאן {unit}. קיבלתי, בדרך. {time}."
+OFF_ACK_HOLD,"{player}, כאן {unit}. ממתין במקום."
+OFF_ACK_STATION,"כאן {unit}. קיבלתי, חוזר לתחנה."
+OFF_ACK_PATROL,כאן {unit}. חוזר לסיור.
+OFF_SLIPPED,"{player}, החלקתי. אני בסדר, הניידת תקועה."
+OFF_STILL_STUCK,כאן {unit}. הניידת עוד תקועה. גרר היה עוזר.
+OFF_NO_CREW,{unit} לא זמין. אין לו צוות עכשיו.
+OFF_BUSY,"כאן {unit}. שלילי, אני {what}. מתפנה בעוד {time}. עבור."
+OFF_CANT,"כאן {unit}. שלילי, את זה אני לא יכול לעשות מכאן."
+OFF_REQ_SURE,"{player}, כאן {unit}. לוודא: ""{what}"". אתה בטוח?"
+OFF_THANKS,"תודה, המפקד! ממשיכים."
+OFF_HOLDING_FIRE,"כאן {unit}. קיבלתי, לא יורים בלי פקודה."
+OFF_TASK_CALL,באמצע קריאה
+OFF_TASK_TRANSPORT,עם עצור בדרך לתחנה
+OFF_TASK_SQUAD,בצוות של המבצע
+OFF_IN_PLACE,"כאן {unit}, במקום."
+OFF_ON_SCENE,"כאן {unit}, במקום. יוצאים מהרכב."
+OFF_GUARDING,כאן {unit}. שומרים על המקום. אף אחד לא נכנס ולא יוצא.
+OFF_ALL_COVERED,כל היציאות מכוסות. אף אחד לא יוצא מהבניין.
+OFF_BACK_ON_PATROL,{unit} חוזר לסיור שגרתי. {district}.
+OFF_AT_DOOR,"כאן {unit}, בעמדה ליד הדלת."
+OFF_DOOR_OPEN,הדלת פתוחה. נכנסים.
+OFF_BACKUP_HERE,"{player}, כאן {unit}. אנחנו איתך."
+OFF_WITH_YOU,"כאן {unit}. אחריך, המפקד."
+OFF_LOST_TARGET,"שלילי, אין קשר עין. איבדתי אותו ליד {place}."
+OFF_ON_FOOT,הוא ברגל! אני אחריו.
+OFF_ROADBLOCK_SET,{unit} במחסום. {place}.
+OFF_SPIKES_SET,דוקרנים פרוסים. {place}.
+OFF_SPIKES_HIT,הוא עלה על הדוקרנים! הרכב מאט.
+OFF_BLOCK_STOPPED,הוא עצר מולנו! יוצאים אליו.
+OFF_LEAVES_BLOCK,הוא בורח! אני עוזב את המחסום ונוסע אחריו!
+OFF_BROKE_THROUGH,הוא עבר את המחסום! פונה {dir}.
+OFF_REQ_CHASE_CAR,"{player}, כאן {unit}. לעזוב את המחסום ולרדוף אחריו?"
+OFF_REQ_PIT,"{player}, כאן {unit}. הכביש פנוי. לדחוף אותו מהכביש?"
+OFF_PIT_DONE,הסטתי אותו! הרכב עומד.
+OFF_CHASE_REPORT,"כאן {unit}. אני אחריו, {place}, נוסע {dir}."
+OFF_CAR_STOPPED,הרכב עצר. ניגשים אל הנהג.
+OFF_CAR_CLEAN,"בדקתי את הנהג. הניירות בסדר, משחרר אותו."
+OFF_CAR_EMPTY,הרכב ריק. הוא הספיק לברוח.
+OFF_CUFFED_TRANSPORT,החשוד אזוק. אין נפגעים. מעביר לתחנה.
+OFF_CUFFED_NO_SEAT,"החשוד אזוק. אין לי מקום ברכב, צריך הסעה."
+OFF_QUIET_LEAVING,כאן {unit}. שקט כאן. חוזרים לסיור.
+OFF_NO_PRISONER,כאן {unit}. אין כאן עצור להסיע.
+OFF_TRANSPORTING,העצור ברכב. נוסעים לתחנה.
+OFF_DELIVERED,כאן {unit}. העצור בתא. חוזרים לשטח.
+OFF_DELIVERED_CENTRAL,כאן {unit}. התאים בתחנה מלאים. העברנו אותו לכלא המרכזי.
+OFF_TAIL_STOPPED,כאן {unit}. במעקב שקט. הוא עצר. {place}. לא שם לב אלינו.
+OFF_TAIL_REPORT,"כאן {unit}. במעקב שקט. {place}, ממשיך {dir}."
+OFF_FOUND_MAN,מצאתי אותו! הוא מתחבא כאן.
+OFF_ROOM_CLEAR,חדר נקי.
+OFF_BUILDING_CLEAR,כאן {unit}. הבניין נקי. אין אף אחד בפנים.
+OFF_BUILDING_CLUE,"כאן {unit}. הבניין נקי. מצאנו משהו, שולחים ללוח הראיות."
+OFF_CAMERA_ON,כאן {unit}. המצלמה מחוברת.
+OFF_CAMERA_FIXED,כאן {unit}. המצלמה שוב משדרת.
+OFF_CAMERA_NO_MONEY,כאן {unit}. אין כסף בקופה למצלמה הזאת.
+OFF_SAY_WOUND_LIGHT,{officer} קיבל מכה ביד. יושב רגע וחוזר לעבודה.
+OFF_SAY_WOUND_AMBULANCE,"שוטר נפגע! {officer}, {place}. הוא בהכרה. צריך אמבולנס."
+OFF_AMBULANCE_ETA,אמבולנס בדרך. {time}.
+OFF_TOW_ETA,גרר בדרך. {time}.
+OFF_TOW_NO_MONEY,אין כסף בקופה לגרר.
+OFF_TOWED,הגרר לקח את הרכב למגרש התחנה.
+OFF_BACKUP_SENT,"{player}, קיבלתי. שולח את {a}. {time}."
+OFF_BACKUP_SENT_TWO,"{player}, קיבלתי. שולח את {a} ואת {b}. {time}."
+OFF_NO_UNITS_NEXT,"{player}, אין לי יחידות פנויות. {unit} מתפנה בעוד {time}."
+OFF_SURROUND_PARTNERS,אין יחידות פנויות. אנחנו נכסה מה שאפשר.
+OFF_PLATE_ASK,"מוקד, תבדוק לי לוחית {plate}. עבור."
+OFF_PLATE_STOLEN,"{player}, הרכב דווח כגנוב לפני {days}. לוחית {plate}."
+OFF_PLATE_CLEAN,"{player}, הלוחית {plate} נקייה. אין עליה כלום."
+OFF_PLATE_UNREADABLE,"{player}, אני לא מצליח לקרוא את הלוחית. תתקרב קצת."
+OFF_DRONE_ETA,הרחפן ממריא. {time}.
+OFF_DRONE_MOVED,הרחפן עובר לסימון החדש.
+OFF_DRONE_TOO_FAR,זה רחוק מדי לרחפן שבתא המטען. צריך חדר רחפנים בתחנה.
+OFF_DRONE_HERE,הרחפן באוויר. {place}. התמונה במפה.
+OFF_DRONE_BATTERY,הסוללה של הרחפן נגמרת. מחזירים אותו.
+OFF_HELI_ETA,"{unit}, קיבלנו. באוויר. {time}."
+OFF_HELI_HERE,כאן {unit}. מעל {place}.
+OFF_HELI_MOVED,כאן {unit}. עוברים לסימון החדש.
+OFF_HELI_LEAVES,"כאן {unit}. הדלק נגמר, חוזרים למנחת."
+OFF_HELI_NONE,"אין לנו מסוק, המפקד. עדיין."
+OFF_AIR_HAS_HIM,כאן {unit}. יש לי אותו. {place}.
+OFF_AIR_SEEN,נראה מהאוויר
+OFF_REP_STOLEN_CAR,"{player}, כאן {unit}. רכב חשוד, {place}. הלוחית נראית לי מזויפת. מבקש אישור לעצור אותו."
+OFF_REP_WANTED_MAN,"{player}, כאן {unit}. אני רואה מישהו מרשימת המבוקשים. {place}. לעצור?"
+OFF_REP_OPEN_DOOR,"{player}, כאן {unit}. דלת פרוצה, {place}. מבקש אישור להיכנס ולבדוק."
+OFF_REP_CROWD,"{player}, כאן {unit}. יש התקהלות ב{place}, נראה כמו ריב. מבקש אישור לפזר. עבור."
+OFF_REP_ACCIDENT,"{player}, כאן {unit}. תאונה קלה, {place}. לעצור ולכוון תנועה?"
+OFF_REP_GANG_KID,"{player}, כאן {unit}. ילד מהכנופיה מסתובב לבד, {place}. לקחת אותו למועדון לגבריאל?"
+OFF_REP_CRIMINAL_CAR,"{player}, כאן {unit}. רכב של הכנופיה, {place}. לבדוק את תא המטען?"
+OFF_REP_DONE_STOLEN_CAR,"הרכב באמת גנוב. הנהג אזוק, הרכב בדרך למגרש."
+OFF_REP_DONE_WANTED_MAN,החשוד אזוק. אין נפגעים.
+OFF_REP_DONE_OPEN_DOOR,הבית ריק. סגרנו את הדלת והשארנו פתק לבעל הבית.
+OFF_REP_DONE_CROWD,הם נרגעו והתפזרו. הכל שקט.
+OFF_REP_DONE_ACCIDENT,הרכבים זזו הצידה. התנועה זורמת.
+OFF_REP_DONE_GANG_KID,"הילד במועדון, אצל גבריאל. הוא ביקש סליחה."
+OFF_REP_DONE_CRIMINAL_CAR,מצאנו סחורה מזויפת בתא המטען. שני עצורים.
+OFF_REP_FAILED,"הוא ברח לנו בסמטה. מצטער, המפקד."
+OFF_REP_CONTINUE,"קיבלתי, ממשיך בסיור."
+OFF_REP_ACTS,אין תשובה? אני נכנס בינתיים.
+OFF_REP_BETTER,"{player}, הרובע שקט היום. אנשים יושבים בחוץ."
+OFF_REP_KIDS_PLAY,כאן {unit}. הבנים במגרש ביקשו שננפנף להם. נפנפנו.
+OFF_REP_CONE,כאן {unit}. מישהו השאיר קונוס באמצע הכביש. הזזנו.
+OFF_REP_CROSSING,"כאן {unit}. עוצרים רגע, עוזרים לקשיש לחצות."
+OFF_REQ_REST,"{player}, {unit} מסיים משמרת. מבקש לחזור לתחנה."
+OFF_REQ_BREAK,"המפקד, כאן {unit}. אנחנו גמורים. מבקשים הפסקה."
+OFF_REQ_DAY_OFF,"המפקד, {officer} מבקש יום חופש. לאשר?"
+OFF_DAY_OFF_THANKS,"תודה, המפקד. מחר אני חוזר עם כוחות."
+OFF_DAY_OFF_NO,"הבנתי, המפקד. ממשיך."
+OFF_REQ_TRANSFER,"המפקד, {officer} מבקש לעבור לתחנה אחרת. לדבר איתו ולבקש שיישאר?"
+OFF_TRANSFER_STAYS,אתה יודע מה? אני נשאר. תודה שדיברת איתי.
+OFF_TRANSFER_GOES,"תודה על הכל, המפקד. אני צריך התחלה חדשה."
+OFF_MOMENT_THANKS,"המפקד, רציתי להגיד: טוב לעבוד כאן. זהו. סוף."
+OFF_MOMENT_BIRTHDAY,לכל היחידות: ל{officer} יש היום יום הולדת. מזל טוב!
+OFF_MOMENT_TREAT,הבאתי עוגיות לחדר הצוות. מי שמאחר מפסיד.
+OFF_MOMENT_GRUFF,"{player}, התקשר תושב. הוא אומר ש{officer} דיבר אליו לא יפה."
+OFF_MOMENT_CLUE,"המפקד, מצאנו קצה חוט בתיק ישן. הוא בלוח הראיות."
+OFF_MOMENT_FIND,הכלב סימן משהו מאחורי מכולה. סחורה גנובה. הכסף בקופה.
+OFF_MOMENT_INTRO,"{player}, כאן {officer}. מתייצב לתפקיד. מתרגש קצת."
+OFF_MOMENT_BACK,כאן {officer}. חזרתי מבית החולים. מתגעגעים לעבודה.
+OFF_MOMENT_RANK,לכל היחידות: {officer} עלה לדרגת {rank}. כל הכבוד!
+OFF_MOMENT_LEFT,{officer} עזב את התחנה. נתגעגע אליו.
+OFF_MOMENT_HOSPITAL,"{player}, ד""ר לוי התקשר. {officer} בסדר, יחזור בעוד {days}."
+OFF_HOSPITAL_VISIT,באת לבקר? זה עושה לי טוב. תגיד לכולם שאני חוזר בקרוב.
+OFF_BRIEF_OPEN,"בוקר טוב לכל היחידות. כאן מוקד, תדרוך הבוקר."
+OFF_BRIEF_NIGHT_QUIET,הלילה היה שקט. כל הכבוד לכולם.
+OFF_BRIEF_NIGHT_BUSY,בלילה טיפלנו ב-{done} קריאות. {missed} נשארו פתוחות.
+OFF_BRIEF_DISTRICT,{district}: {tier}. {n} יחידות בסיור.
+OFF_BRIEF_HOSPITAL,{n} שוטרים עדיין בבית החולים.
+OFF_BRIEF_SPY,הגיע דיווח מהמרגלים. הוא בטאבלט.
+OFF_BRIEF_RAIN,גשם היום. סעו לאט.
+OFF_BRIEF_CLOSE,סוף תדרוך. שמרו על עצמכם.
+OFF_CHAT_1A,אתה רואה אותו?
+OFF_CHAT_1B,"חיובי, הוא בצד שלך."
+OFF_CHAT_2A,מי לוקח קפה היום?
+OFF_CHAT_2B,"אני. שניים בלי סוכר, כרגיל."
+OFF_CHAT_3A,אמרתי לך לפנות ימינה.
+OFF_CHAT_3B,אמרת שמאלה. שמעתי טוב.
+OFF_CHAT_4A,הכביש ליד התחנה שוב חסום?
+OFF_CHAT_4B,"שלילי. עברתי שם לפני דקה, פתוח."
+OFF_CHAT_5A,שקט אצלך?
+OFF_CHAT_5B,שקט. כמעט משעמם. שיישאר ככה.
+OFF_CHAT_6A,ראית את המשחק של הבנים במגרש?
+OFF_CHAT_6B,ראיתי. המגן שלהם יותר טוב ממני.
+OFF_CHAT_7A,הרמזור הזה לוקח שעה.
+OFF_CHAT_7B,סבלנות. אנחנו דוגמה.
+OFF_CHAT_8A,מישהו השאיר לי פנס בניידת. של מי?
+OFF_CHAT_8B,"שלי. אל תיגע, הוא חדש."
+OFF_DAYS_ONE,יום
+OFF_DAYS_TWO,יומיים
+OFF_DAYS_MANY,{n} ימים
+OFF_BRIEF_HOSPITAL_ONE,שוטר אחד עדיין בבית החולים.
+OFF_BRIEF_DISTRICT_ONE,{district}: {tier}. יחידה אחת בסיור.
+OFF_BRIEF_DISTRICT_NONE,{district}: {tier}. אין שם סיור שלנו.
+OFF_TIER_0,בשליטת הפשע
+OFF_TIER_1,מסוכן
+OFF_TIER_2,מתאושש
+OFF_TIER_3,כמעט נקי
+OFF_TIER_4,נקי
+OFF_TEAM_SIGN,צוות {n}
+OFF_TEAM_A,א׳
+OFF_TEAM_B,ב׳
+OFF_TEAM_C,ג׳
+OFF_TEAM_D,ד׳
+OFF_TEAM_UNIT,{team} – {site}
+OFF_SQ_READY,כאן {unit}. מוכנים. מחכים לך.
+OFF_SQ_MOVING,כאן {unit}. בדרך אל {site}.
+OFF_SQ_IN_PLACE,"כאן {unit}, בעמדה. {site}. ממתינים לפקודה שלך."
+OFF_SQ_ENTERING,כאן {unit}. נכנסים. {site}.
+OFF_SQ_ROOM,"{site}. חדר נקי, ממשיכים."
+OFF_SQ_CLEAR,{site} נקי.
+OFF_SQ_FOUND,{site}. מצאנו. בואו לראות.
+OFF_SQ_CONTACT,"{site}, יש תנועה! {n} אנשים בפנים."
+OFF_SQ_HELP,"{player}, כאן {unit}. {site}, נתקלים בהתנגדות. מבקש תגבורת."
+OFF_SQ_HELP_WAIT,קיבלתי. מחזיקים מעמד.
+OFF_SQ_THANKS_HELP,התגבורת כאן! מתקדמים.
+OFF_SQ_ARRESTED,{site}. כולם אזוקים. {n} עצורים.
+OFF_SQ_LOCKED,"{site}. הדלת נעולה, ושקט בפנים. מחכים לך."
+OFF_SQ_WOUNDED,"{officer} קיבל מכה. הוא בסדר, יושב בצד."
+OFF_SQ_FELL_BACK,{site}. נסוגנו לרכבים. צריך עוד אנשים.
+OFF_SQ_INTERCEPTED,כאן {unit}. עצרנו אותם. אין נפגעים.
+OFF_SQ_ESCAPED,"כאן {unit}. הם חמקו לנו. מצטער, המפקד."
+OFF_SQ_LINE,השורה סגורה. אף אחד לא עובר כאן.
+OFF_SQ_ALL_CLEAR,כל הצוותים: סיימנו. אין אף אחד בפנים.
+CALL_COLOR_RED,אדום
+CALL_COLOR_BLUE,כחול
+CALL_COLOR_GREEN,ירוק
+CALL_COLOR_WHITE,לבן
+CALL_COLOR_BLACK,שחור
+CALL_HAT_CAP,כובע מצחייה
+CALL_HAT_KNIT,כובע גרב
+CALL_HAT_FLAT,כובע שטוח
+CALL_BOY_NAME_1,יונתן
+CALL_BOY_NAME_2,איתן
+CALL_BOY_NAME_3,אלון
+CALL_BOY_NAME_4,נדב
+CALL_BOY_NAME_5,עומר
+CALL_TAPE_TEXT,משטרה – לא לעבור
+CALL_PROMPT_TALK,לדבר
+CALL_H_PICKPOCKET_ASK,לדבר עם האיש שהארנק שלו נעלם
+CALL_H_PICKPOCKET_FIND,"למצוא בקהל: מעיל {color}, {hat}. לעצור אותו"
+CALL_H_WALLET_BACK,להחזיר את הארנק לבעליו
+CALL_H_BURGLARY,הפורצים כאן. לעצור אותם
+CALL_H_VILLA_SEARCH,לחפש בחצר: לבדוק מאחורי השיחים
+CALL_H_CAR_THEFT,"רכב {color}, לוחית {plate}. לעצור את הרכב ואת הגנב"
+CALL_H_BAG_CHASE,לתפוס את החוטף
+CALL_H_BAG_TAKE,להרים את התיק
+CALL_H_BAG_BACK,להחזיר את התיק לבעליו
+CALL_H_FIGHT_SPLIT,להפריד: לצעוק [G] או להיכנס ביניהם
+CALL_H_FIGHT_ASK,לשאול את העד מי התחיל
+CALL_H_FIGHT_ARREST,לעצור רק את מי שהתחיל
+CALL_H_SHOTS,חמוש מסתתר בסביבה. להתקדם ממחסה למחסה ולצעוק מרחוק
+CALL_H_ALARM,"לבדוק דלת, חלון וחצר אחורית – {n} מתוך 3"
+CALL_H_ALARM_RUN,הוא בורח! לעצור אותו
+CALL_H_ACCIDENT_CONES,לסגור את הנתיב בקונוסים משני הצדדים
+CALL_H_ACCIDENT_AID,"עזרה ראשונה לפצועים, צילום הזירה והכוונת תנועה"
+CALL_H_ACCIDENT_REST,לצלם את הזירה ולכוון תנועה עד שהאמבולנס יוצא
+CALL_H_RECKLESS_FOLLOW,לנסוע אחריו עם סירנה עד שהוא עוצר בצד
+CALL_H_RECKLESS_TALK,לגשת לנהג ולקחת ממנו את הרישיון
+CALL_H_RACE,לעצור את שני הנהגים. כדאי לחסום את הרחוב משני הצדדים
+CALL_H_JOIN_CHASE,להצטרף למרדף ולעצור את הרכב
+CALL_H_FIRE_PEOPLE,להוציא את האנשים מהבניין ולסגור את הרחוב
+CALL_H_FIRE_WATER,לפתוח את ברז הכיבוי בשביל הכבאים
+CALL_H_FIRE_WAIT,להחזיק את האנשים רחוק עד שהכבאים מסיימים
+CALL_H_CHILD_FATHER,לדבר עם האבא
+CALL_H_CHILD_ASK,לשאול את האנשים ברחוב אם ראו את {name}
+CALL_H_CHILD_LOOK,לחפש את {name}: {dir} מכאן
+CALL_H_CHILD_THERE,{name} כאן. לדבר איתו בנחת
+CALL_H_CHILD_BACK,ללכת עם {name} בחזרה לאבא שלו
+CALL_H_ELDER_TALK,לשאול את האיש המבוגר מה שלומו
+CALL_H_ELDER_STAY,להישאר לידו עד שהאמבולנס מגיע
+CALL_H_ELDER_WALK,"ללוות אותו הביתה, לאט"
+CALL_H_SCAM_WARN,לדבר עם האיש המבוגר לפני שהשליח מגיע
+CALL_H_SCAM_WAIT,להמתין בצד. השליח בדרך
+CALL_H_SCAM_ARREST,השליח כאן. לעצור אותו עם המעטפה
+CALL_H_GRAFFITI,לעצור את שני המרססים
+CALL_H_GRAFFITI_LENS,לנקות את עדשת המצלמה
+CALL_H_NOISE,לבקש מהחבורה להנמיך
+CALL_H_NOISE_WARN,הם צוחקים. להזהיר אותם
+CALL_H_NOISE_OFF,לכבות את הרמקול
+CALL_H_OBJECT_PEOPLE,להרחיק אנשים מהתיק – {n} מתוך 3
+CALL_H_OBJECT_TAPE,לסגור את המקום בסרט
+CALL_H_OBJECT_EXPERT,להמתין למומחה. לא להתקרב לתיק
+CALL_H_OBJECT_RETURN,זה תיק ששכחו. להחזיר אותו לבעליו
+CALL_H_LIGHT,לעמוד באמצע הצומת ולכוון את התנועה
+CALL_H_LIGHT_WAIT,לכוון תנועה עד שהטכנאי מתקן את הרמזור
+CALL_H_TRUCK_PAPERS,לבקש מהנהג את תעודות המשלוח
+CALL_H_TRUCK_CARGO,לבדוק את תא המטען
+CALL_H_TRUCK_ARREST,סחורה מוברחת. לעצור את הנהג ואת העוזר
+CALL_H_BOAT_SIGNAL,לסמן לסירה בפנס מקצה הרציף
+CALL_H_BOAT_COMES,הסירה מתקרבת לרציף
+CALL_H_BOAT_ARREST,לעצור את איש הסירה
+CALL_H_ANIMAL_STOP,לעצור את התנועה לפני החיה
+CALL_H_ANIMAL_SLOW,"להתקרב אליה לאט, בלי לרוץ, ולתפוס את החבל"
+CALL_H_ANIMAL_LEAD,להוביל אותה אל החקלאי בצד הדרך
+CALL_P_TALK,לדבר
+CALL_P_GIVE_WALLET,להחזיר את הארנק
+CALL_P_LOOK_BEHIND,לבדוק מאחורי השיח
+CALL_P_TAKE_BAG,להרים את התיק
+CALL_P_GIVE_BAG,להחזיר את התיק
+CALL_P_SPLIT,להפריד ביניהם
+CALL_P_ASK_WHO,לשאול מי התחיל
+CALL_P_CHECK_DOOR,לבדוק את הדלת
+CALL_P_CHECK_WINDOW,לבדוק את החלון
+CALL_P_CHECK_YARD,לבדוק את החצר האחורית
+CALL_P_CONES,להעמיד קונוסים
+CALL_P_FIRST_AID,עזרה ראשונה
+CALL_P_PHOTO,לצלם את הזירה
+CALL_P_DIRECT,לכוון תנועה
+CALL_P_LICENCE,לקחת רישיון ולרשום דוח
+CALL_P_GET_OUT,להוציא אותו החוצה
+CALL_P_CLOSE_STREET,לסגור את הרחוב
+CALL_P_HYDRANT,לפתוח את ברז הכיבוי
+CALL_P_ASK_BOY,לשאול אם ראה את הילד
+CALL_P_TALK_BOY,לדבר עם הילד
+CALL_P_STAY,להישאר לידו
+CALL_P_WIPE_LENS,לנקות את העדשה
+CALL_P_ASK_QUIET,לבקש להנמיך
+CALL_P_WARN,להזהיר אותם
+CALL_P_TURN_OFF,לכבות את הרמקול
+CALL_P_MOVE_BACK,לבקש ממנו להתרחק
+CALL_P_TAPE,לסגור בסרט
+CALL_P_PAPERS,לבקש תעודות
+CALL_P_CARGO,לפתוח את תא המטען
+CALL_P_SIGNAL,לסמן לסירה בפנס
+CALL_P_STOP_TRAFFIC,לעצור את התנועה
+CALL_P_ROPE,לתפוס את החבל
+CALL_S_PICKPOCKET_CALLS,שוטר! פה! הארנק שלי נעלם!
+CALL_S_PICKPOCKET,"מישהו נתקע בי, והארנק נעלם. היה לו מעיל {color} ו{hat}. הוא עוד כאן, בקהל!"
+CALL_S_THANKS,"תודה, המפקד. לא האמנתי שמישהו יחזיר לי אותו."
+CALL_S_NEIGHBOUR_THERE,"הם שם, ליד הדלת! שמעתי זכוכית נשברת!"
+CALL_S_SIREN_WARNED,הם שמעו את הסירנה מרחוק והסתלקו. בפעם הבאה נכבה אותה לפני הפינה.
+CALL_S_VILLA_OWNER,"השכן שלי בחוץ לארץ, ויש אור של פנס בחצר שלו. הם מאחורי השיחים."
+CALL_S_NOTHING_HERE,כאן אין אף אחד. ממשיכים.
+CALL_S_FOUND_HIM,הנה הוא! הוא רץ!
+CALL_S_CAR_OWNER,"זה הרכב שלי! {color}, לוחית {plate}. הוא נסע ישר!"
+CALL_S_CAR_BACK,הרכב שלי! ועוד שלם. תודה לכם.
+CALL_S_BAG_VICTIM,התיק שלי! הוא משך לי אותו מהכתף ורץ!
+CALL_S_FIGHT_WITNESS_LEFT,ראיתי הכול. מי שעומד עכשיו משמאל דחף ראשון. השני רק הגן על עצמו.
+CALL_S_FIGHT_WITNESS_RIGHT,ראיתי הכול. מי שעומד עכשיו מימין דחף ראשון. השני רק הגן על עצמו.
+CALL_S_SHOTS_WITNESS,שמענו יריות מאחורי המכוניות! אנחנו לא יוצאים מהבית.
+CALL_S_SHOTS_PARTNER,"לאט. קודם מחסה, אחר כך צועקים. אולי הוא יוותר בלי ירייה."
+CALL_S_ALARM_CAT,חתול. הוא קפץ על המדף והפעיל את האזעקה. סוגרים בנחת.
+CALL_S_ACCIDENT_DRIVER,"הוא נכנס בי בצומת! אני בסדר, אבל הנהג השני מחזיק את היד."
+CALL_S_AMBULANCE_COMES,אמבולנס בדרך אליכם. תפנו לו נתיב.
+CALL_S_AMBULANCE_TOOK,האמבולנס לקח אותו. הוא מדבר ומרגיש טוב יותר.
+CALL_S_THANKS_WEAK,תודה... כבר קצת יותר טוב.
+CALL_S_ROAD_CLEAR,הכביש פתוח. ברחוב הזה יזכרו שמישהו בא.
+CALL_S_RECKLESS_GONE,איבדנו אותו. רשמתי את הלוחית. הדוח יגיע אליו הביתה.
+CALL_S_RECKLESS_SORRY,מיהרתי. אתה צודק. זה לא שווה את זה.
+CALL_S_RACE_PARTNER,"אם ניכנס מצד אחד, הם יברחו מהצד השני. תקרא למחסום."
+CALL_S_UNIT_HELP,"כאן {unit}, אנחנו במרדף וצריכים עזרה! מי קרוב?"
+CALL_S_UNIT_THANKS,"כאן {unit}. תודה, המפקד. לבד לא היינו עוצרים אותו."
+CALL_S_FIRE_MAN,יש אש בחנות! יש שם עוד שניים בפנים!
+CALL_S_ENGINE_COMES,"כבאית בדרך. תפנו לה את הרחוב, ותפתחו את הברז אם אפשר."
+CALL_S_FIRE_OUT,"האש כבתה. כולם בחוץ, אף אחד לא נפגע. עבודה יפה, המשטרה."
+CALL_S_CHILD_FATHER,"הבן שלי, {name}! הסתובבתי לרגע, והוא נעלם. הוא בן שמונה, עם חולצה כחולה."
+CALL_S_CHILD_SEEN_1,"ילד לבד? כן, הוא הלך {dir}, לפני כמה דקות."
+CALL_S_CHILD_SEEN_2,ראיתי ילד שהסתכל בחלונות של החנויות. הוא המשיך {dir}.
+CALL_S_CHILD_SEEN_3,"היה פה ילד קטן, קצת מבוהל. נראה לי שהוא יושב {dir} מכאן."
+CALL_S_CHILD_BOY,אתה שוטר אמיתי? הלכתי לאיבוד... אבא שלי כועס?
+CALL_S_CHILD_HOME,{name}! תודה. תודה רבה לך.
+CALL_S_ELDER_ILL,הסתובב לי הראש. אני רק יושב רגע... תישאר איתי?
+CALL_S_ELDER_BREATHES,נושם. כן. טוב שיש מי שבא.
+CALL_S_ELDER_LOST,"הלכתי לקנות לחם, והרחוב נראה לי אחר. הבית שלי פה קרוב, אני חושב."
+CALL_S_ELDER_HOME,"הנה הדלת שלי. שנים לא דפק פה שוטר עם חיוך. תודה, בחור."
+CALL_S_SCAM_OLD,"אמרו לי בטלפון שהכסף שלי בסכנה, ושיבוא שליח לקחת אותו לשמירה. זה לא נכון?"
+CALL_S_SCAM_MESSENGER,"שלום, באתי מהבנק. המעטפה מוכנה?"
+CALL_S_SCAM_RUNS,משטרה?! אני רק שליח!
+CALL_S_SCAM_THANKS,כל החסכונות שלי היו במעטפה. אתה יודע מה עשית בשבילי?
+CALL_S_GRAFFITI_PARTNER,שני גדולים עם ספריי. אלה כבר לא ילדים. עוצרים.
+CALL_S_LENS_CLEAN,יש תמונה מהמצלמה. נקייה וברורה. תודה.
+CALL_S_NOISE_LAUGH,"תירגע, המפקד. עוד שיר אחד."
+CALL_S_NOISE_SORRY,"טוב, טוב. לא ידענו שזה מפריע. כבר מכבים."
+CALL_S_NOISE_THANKS,תודה! סוף סוף אפשר לישון!
+CALL_S_OBJECT_PARTNER,תיק לבד באמצע הרחוב. אולי שכחו אותו. לא נוגעים עד שבודקים.
+CALL_S_EXPERT_COMES,"המומחה בדרך. תשמרו מרחק, ואל תיגעו בתיק."
+CALL_S_OBJECT_SAFE,"המומחה סיים: ספרים, סנדוויץ' ומטרייה. סתם תיק ששכחו."
+CALL_S_OBJECT_OWNER,זה שלי! שכחתי אותו כשעליתי לאוטובוס. סליחה על כל המהומה.
+CALL_S_TECHNICIAN_COMES,הרמזור התקלקל. טכנאי של העירייה בדרך. עד אז – הידיים שלך.
+CALL_S_LIGHT_GOOD,יפה. הם מקשיבים לך. ככה מחזיקים צומת.
+CALL_S_LIGHT_FIXED,הטכנאי סיים. הרמזור עובד. הצומת חוזר לעצמו.
+CALL_S_TRUCK_BAD,תעודות? הן... נשארו במשרד. זה סתם חלקי חילוף.
+CALL_S_TRUCK_GOOD,"הכול כאן, מסודר. רק הפנסים נשרפו לי בדרך."
+CALL_S_TRUCK_CLEAN,"התעודות מתאימות לארגזים. שיתקן את הפנסים, ושייסע בשלום."
+CALL_S_TRUCK_FOUND,"ארגזים בלי שום תעודה, וחותמות מזויפות. זו הברחה."
+CALL_S_BOAT_PARTNER,סירה בלי אורות. דייג אמיתי מדליק פנס. תסמן לו מקצה הרציף.
+CALL_S_BOAT_COMES,הוא ראה את הפנס. הוא מגיע אלינו.
+CALL_S_BOAT_CRATES,ארגזים מתחת לברזנט. בלי סחורה של דגים.
+CALL_S_ANIMAL_FARMER,"היא יצאה לי מהגדר! תזהר, היא נבהלת אם רצים אליה!"
+CALL_S_ANIMAL_CALM,יפה. לאט. היא הולכת אחריך כמו רעם.
+CALL_S_ANIMAL_THANKS,תודה! אני כבר מתקן את הגדר. מגיע לכם ארגז תפוחים.
+OFF_CALL_ALL_UNITS,"מוקד לכל היחידות: {type}, {place}. מי פנוי?"
+OFF_CALL_NOBODY_CAME,מוקד: {type} – אף אחד לא הגיע. רושם את זה.
+OFF_CALL_TAKEN,כאן {unit}. לוקחים את זה. {time}.
+OFF_CALL_DONE,כאן {unit}. {type} – טופל. חוזרים לסיור. עבור.
+OFF_CALL_NOT_DONE,"כאן {unit}. {type} – לא הספקנו. מצטערים, המפקד."
+OFF_CALL_FAILED,"נשר 1, הקריאה נסגרה בלי תוצאה. קורה. ממשיכים."
+OFF_CALL_HELPED,"נשר 1, קיבלתי שהכול בסדר. התושבים מודים לך. סוף."
+DISPATCH_TYPE_PICKPOCKET,כייס
+DISPATCH_ANNOUNCE_PICKPOCKET,"נשר 1, כאן מוקד. כייס עובד בקהל ליד החנויות. לאיש אחד כבר חסר ארנק."
+DISPATCH_DETAIL_PICKPOCKET,"כייס בתוך קהל. שואלים את הנפגע איך הוא נראה, ומוצאים אותו."
+DISPATCH_WHAT_PICKPOCKET,כייס בקהל
+DISPATCH_PARTNER_PICKPOCKET_1,כייס אף פעם לא עומד לבד. תחפש את מי שלא מסתכל על החנות.
+DISPATCH_PARTNER_PICKPOCKET_2,קודם מדברים עם מי שנפגע. הוא ראה יותר ממה שהוא חושב.
+DISPATCH_TYPE_VILLA_BURGLARY,פריצה לווילה
+DISPATCH_ANNOUNCE_VILLA_BURGLARY,"נשר 1, כאן מוקד. פריצה לווילה בגבעה. בעל הבית לא נמצא."
+DISPATCH_DETAIL_VILLA_BURGLARY,פורצים בחצר של וילה. מחפשים מאחורי השיחים עם פנס.
+DISPATCH_WHAT_VILLA_BURGLARY,פריצה לווילה
+DISPATCH_PARTNER_VILLA_BURGLARY_1,בגבעה יש גדרות ושיחים. הם יודעים להסתתר. גם אנחנו יודעים לחפש.
+DISPATCH_PARTNER_VILLA_BURGLARY_2,פנס נמוך. מסתכלים על הנעליים מתחת לשיח.
+DISPATCH_TYPE_BAG_SNATCH,חטיפת תיק
+DISPATCH_ANNOUNCE_BAG_SNATCH,"נשר 1, כאן מוקד. חטפו תיק מעובר אורח. החוטף רץ ברגל."
+DISPATCH_DETAIL_BAG_SNATCH,חוטף תיקים בורח ברגל. תופסים אותו ומחזירים את התיק.
+DISPATCH_WHAT_BAG_SNATCH,חטיפת תיק
+DISPATCH_PARTNER_BAG_SNATCH_1,הוא רץ עם תיק ביד. זה מאט אותו.
+DISPATCH_PARTNER_BAG_SNATCH_2,"אם הוא זורק את התיק, קודם אותו, אחר כך את התיק."
+DISPATCH_TYPE_SHOTS_HEARD,יריות נשמעו
+DISPATCH_ANNOUNCE_SHOTS_HEARD,"נשר 1, כאן מוקד. תושבים מדווחים על יריות. לא לגשת לבד. זהירות."
+DISPATCH_DETAIL_SHOTS_HEARD,יריות נשמעו. ייתכן שיש חמוש. מתקרבים ממחסה למחסה.
+DISPATCH_WHAT_SHOTS_HEARD,אדם חמוש ברחוב
+DISPATCH_PARTNER_SHOTS_HEARD_1,"יריות. אפוד סגור, ועומדים מאחורי משהו קשה."
+DISPATCH_PARTNER_SHOTS_HEARD_2,הוא מפחד לא פחות ממך. קול חזק ורגוע.
+DISPATCH_TYPE_ALARM,אזעקה בחנות
+DISPATCH_ANNOUNCE_ALARM,"נשר 1, כאן מוקד. אזעקה פועלת בחנות סגורה. צריך לבדוק."
+DISPATCH_DETAIL_ALARM,"אזעקה בחנות סגורה. בודקים דלת, חלון וחצר אחורית."
+DISPATCH_WHAT_ALARM,אזעקה בחנות
+DISPATCH_PARTNER_ALARM_1,רוב האזעקות הן רוח או חתול. אבל לא כולן.
+DISPATCH_PARTNER_ALARM_2,"אתה מקדימה, אני מאחורה. ככה אף אחד לא חומק."
+DISPATCH_TYPE_ACCIDENT,תאונת דרכים
+DISPATCH_ANNOUNCE_ACCIDENT,"נשר 1, כאן מוקד. תאונה בין שני רכבים. יש פצועים קל. אמבולנס יוצא."
+DISPATCH_DETAIL_ACCIDENT,"תאונה. סוגרים נתיב, עוזרים לפצועים, ומכוונים תנועה."
+DISPATCH_WHAT_ACCIDENT,תאונת דרכים
+DISPATCH_PARTNER_ACCIDENT_1,"תאונה. קודם מגינים על המקום, אחר כך עוזרים."
+DISPATCH_PARTNER_ACCIDENT_2,תעמיד את הקונוסים רחוק. שיראו אותם בזמן.
+DISPATCH_TYPE_RECKLESS_DRIVER,נהג פרוע
+DISPATCH_ANNOUNCE_RECKLESS_DRIVER,"נשר 1, כאן מוקד. נהג פרוע דוהר ברחוב ועובר באדום."
+DISPATCH_DETAIL_RECKLESS_DRIVER,"נהג דוהר. נוסעים אחריו עם סירנה עד שהוא עוצר, ורושמים דוח."
+DISPATCH_WHAT_RECKLESS_DRIVER,נהג פרוע
+DISPATCH_PARTNER_RECKLESS_DRIVER_1,"לא נוגעים בו. סירנה, מרחק, וסבלנות."
+DISPATCH_PARTNER_RECKLESS_DRIVER_2,"כשהוא עוצר, תיגש מאחור, בצד של הנהג."
+DISPATCH_TYPE_ILLEGAL_RACE,מרוץ לא חוקי
+DISPATCH_ANNOUNCE_ILLEGAL_RACE,"נשר 1, כאן מוקד. מרוץ לילה ברחוב. שני רכבים וקהל."
+DISPATCH_DETAIL_ILLEGAL_RACE,שני נהגים מתחרים ברחוב בלילה. עוצרים את שניהם.
+DISPATCH_WHAT_ILLEGAL_RACE,מרוץ רכבים
+DISPATCH_PARTNER_ILLEGAL_RACE_1,"מרוץ לילה. הם מהירים, אבל הרחוב לא ארוך."
+DISPATCH_PARTNER_ILLEGAL_RACE_2,אחד ייבהל ואחד יברח. תתכונן לשני.
+DISPATCH_TYPE_UNIT_NEEDS_HELP,יחידה צריכה עזרה
+DISPATCH_ANNOUNCE_UNIT_NEEDS_HELP,"נשר 1, כאן מוקד. ניידת במרדף מבקשת עזרה! מי שקרוב – לשם!"
+DISPATCH_DETAIL_UNIT_NEEDS_HELP,ניידת שלנו במרדף וצריכה עזרה. מצטרפים ועוצרים את הרכב.
+DISPATCH_WHAT_UNIT_NEEDS_HELP,ניידת במרדף
+DISPATCH_PARTNER_UNIT_NEEDS_HELP_1,אנשים שלנו. זזים.
+DISPATCH_PARTNER_UNIT_NEEDS_HELP_2,תן לה מקום. אנחנו חוסמים מהצד.
+DISPATCH_TYPE_FIRE,שריפה
+DISPATCH_ANNOUNCE_FIRE,"נשר 1, כאן מוקד. שריפה בחזית של חנות. כבאית יוצאת. יש אנשים בפנים."
+DISPATCH_DETAIL_FIRE,"שריפה. מוציאים אנשים, סוגרים את הרחוב, ופותחים ברז לכבאים."
+DISPATCH_WHAT_FIRE,שריפה
+DISPATCH_PARTNER_FIRE_1,"אש. אנשים קודם, רחוב אחר כך."
+DISPATCH_PARTNER_FIRE_2,"לא נכנסים עמוק. קוראים להם, והם יוצאים אליך."
+DISPATCH_TYPE_LOST_CHILD,ילד הלך לאיבוד
+DISPATCH_ANNOUNCE_LOST_CHILD,"נשר 1, כאן מוקד. ילד הלך לאיבוד. האבא מחכה ליד החנות."
+DISPATCH_DETAIL_LOST_CHILD,"ילד הלך לאיבוד. שואלים אנשים ברחוב, מוצאים אותו, ומחזירים לאבא."
+DISPATCH_WHAT_LOST_CHILD,אבא שמחפש את הבן שלו
+DISPATCH_PARTNER_LOST_CHILD_1,ילד. עוזבים הכול.
+DISPATCH_PARTNER_LOST_CHILD_2,תרד לגובה שלו כשאתה מדבר איתו. זה עוזר.
+DISPATCH_TYPE_ELDERLY_HELP,עזרה לקשיש
+DISPATCH_ANNOUNCE_ELDERLY_HELP,"נשר 1, כאן מוקד. איש מבוגר יושב על המדרכה ולא מרגיש טוב."
+DISPATCH_DETAIL_ELDERLY_HELP,איש מבוגר צריך עזרה. מדברים איתו ונשארים לידו.
+DISPATCH_WHAT_ELDERLY_HELP,איש מבוגר שצריך עזרה
+DISPATCH_PARTNER_ELDERLY_HELP_1,לא כל קריאה היא גנב. זאת הקריאה החשובה של היום.
+DISPATCH_PARTNER_ELDERLY_HELP_2,תן לו זמן לדבר. לפעמים זה כל מה שחסר.
+DISPATCH_TYPE_ELDER_SCAM,עוקץ של קשיש
+DISPATCH_ANNOUNCE_ELDER_SCAM,"נשר 1, כאן מוקד. קשיש קיבל שיחה חשודה. שליח בדרך לקחת ממנו כסף."
+DISPATCH_DETAIL_ELDER_SCAM,נוכל בדרך לקחת כסף מאיש מבוגר. מגיעים לפניו.
+DISPATCH_WHAT_ELDER_SCAM,נוכל ליד בית
+DISPATCH_PARTNER_ELDER_SCAM_1,מי שמרמה זקנים – אותו אני רוצה לעצור בעצמי.
+DISPATCH_PARTNER_ELDER_SCAM_2,בלי סירנה. שהשליח יחשוב שהכול כרגיל.
+DISPATCH_TYPE_GRAFFITI,ריסוס קירות
+DISPATCH_ANNOUNCE_GRAFFITI,"נשר 1, כאן מוקד. שני מבוגרים מרססים קיר, וגם את המצלמה."
+DISPATCH_DETAIL_GRAFFITI,שני מבוגרים מרססים קיר ומצלמה. עוצרים אותם ומנקים את העדשה.
+DISPATCH_WHAT_GRAFFITI,ריסוס על קיר
+DISPATCH_PARTNER_GRAFFITI_1,הם מסמנים קירות בשביל הכנופיה. זה לא ציור.
+DISPATCH_PARTNER_GRAFFITI_2,אחד מהם שמר על הפינה. הוא ירוץ ראשון.
+DISPATCH_TYPE_NIGHT_NOISE,רעש בלילה
+DISPATCH_ANNOUNCE_NIGHT_NOISE,"נשר 1, כאן מוקד. רעש חזק מתחת לחלונות. השכנים לא ישנים."
+DISPATCH_DETAIL_NIGHT_NOISE,מוזיקה חזקה בלילה. מבקשים יפה שיכבו.
+DISPATCH_WHAT_NIGHT_NOISE,רעש ברחוב
+DISPATCH_PARTNER_NIGHT_NOISE_1,הם לא פושעים. מדברים יפה.
+DISPATCH_PARTNER_NIGHT_NOISE_2,תתחיל בבקשה. אזהרה תמיד אפשר אחר כך.
+DISPATCH_TYPE_SUSPICIOUS_OBJECT,חפץ חשוד
+DISPATCH_ANNOUNCE_SUSPICIOUS_OBJECT,"נשר 1, כאן מוקד. תיק עזוב במקום עם הרבה אנשים. צריך להרחיק אותם."
+DISPATCH_DETAIL_SUSPICIOUS_OBJECT,"תיק בלי בעלים. מרחיקים אנשים, סוגרים בסרט, וממתינים למומחה."
+DISPATCH_WHAT_SUSPICIOUS_OBJECT,תיק עזוב
+DISPATCH_PARTNER_SUSPICIOUS_OBJECT_1,ברוב הפעמים זה תיק ששכחו. בכל הפעמים בודקים.
+DISPATCH_PARTNER_SUSPICIOUS_OBJECT_2,"קול רגוע. אם אתה רגוע, גם הם."
+DISPATCH_TYPE_BROKEN_LIGHT,רמזור מקולקל
+DISPATCH_ANNOUNCE_BROKEN_LIGHT,"נשר 1, כאן מוקד. רמזור התקלקל בצומת. הפקק כבר ארוך."
+DISPATCH_DETAIL_BROKEN_LIGHT,רמזור מקולקל. מכוונים את התנועה בידיים עד שהטכנאי מתקן.
+DISPATCH_WHAT_BROKEN_LIGHT,רמזור מקולקל
+DISPATCH_PARTNER_BROKEN_LIGHT_1,פעם עמדתי שלוש שעות בצומת כזה. בגשם.
+DISPATCH_PARTNER_BROKEN_LIGHT_2,"תעמוד באמצע, שיראו אותך מכל הצדדים."
+DISPATCH_TYPE_SUSPICIOUS_TRUCK,משאית חשודה
+DISPATCH_ANNOUNCE_SUSPICIOUS_TRUCK,"נשר 1, כאן מוקד. משאית בלי אורות עומדת ליד מחסן."
+DISPATCH_DETAIL_SUSPICIOUS_TRUCK,משאית בלי אורות. בודקים תעודות ותא מטען.
+DISPATCH_WHAT_SUSPICIOUS_TRUCK,משאית חשודה
+DISPATCH_PARTNER_SUSPICIOUS_TRUCK_1,משאית שלא רוצה שיראו אותה. בוא נראה אותה.
+DISPATCH_PARTNER_SUSPICIOUS_TRUCK_2,אתה מדבר עם הנהג. אני בצד השני.
+DISPATCH_TYPE_SUSPICIOUS_BOAT,סירה חשודה
+DISPATCH_ANNOUNCE_SUSPICIOUS_BOAT,"נשר 1, כאן מוקד. סירה בלי אורות מול הרציף."
+DISPATCH_DETAIL_SUSPICIOUS_BOAT,סירה בלי אורות. מסמנים לה להגיע לרציף ובודקים.
+DISPATCH_WHAT_SUSPICIOUS_BOAT,סירה חשודה
+DISPATCH_PARTNER_SUSPICIOUS_BOAT_1,סירה בחושך. דייג לא מתבייש באור שלו.
+DISPATCH_PARTNER_SUSPICIOUS_BOAT_2,תישאר רחוק מהקצה עד שהיא נקשרת.
+DISPATCH_TYPE_ANIMAL_ON_ROAD,חיה על הכביש
+DISPATCH_ANNOUNCE_ANIMAL_ON_ROAD,"נשר 1, כאן מוקד. חיה גדולה עומדת באמצע הכביש. הנהגים צופרים."
+DISPATCH_DETAIL_ANIMAL_ON_ROAD,"חיה על הכביש. עוצרים תנועה ומובילים אותה הצידה, בלי לרוץ."
+DISPATCH_WHAT_ANIMAL_ON_ROAD,חיה על הכביש
+DISPATCH_PARTNER_ANIMAL_ON_ROAD_1,רעם יאהב את זה.
+DISPATCH_PARTNER_ANIMAL_ON_ROAD_2,לאט. חיה מרגישה אם אתה לחוץ.
+OFF_CARD_RESULT_FAILED,הקריאה נסגרה בלי תוצאה
+RADIO_CMD_TAKE_CALL,קחו את הקריאה
+OFF_ROAD_SOUTH_1_1,פה אכלתי את הפלאפל הכי טוב בחיים שלי.
+OFF_ROAD_SOUTH_1_2,פה גם קיבלת את קלקול הקיבה הכי גרוע בחיים שלך.
+OFF_ROAD_SOUTH_1_3,היה שווה.
+OFF_ROAD_SOUTH_2_1,גדלתי שני רחובות מפה. כל פנס כזה עבד פעם.
+OFF_ROAD_SOUTH_2_2,אז נדליק אותם שוב. אחד אחד.
+OFF_ROAD_SOUTH_2_3,"אתה לא יודע להחליף נורה, מאיר."
+OFF_ROAD_SOUTH_3_1,יש אנשים ברובע שהפסיקו להחליק מבט כשאנחנו עוברים. שמתם לב?
+OFF_ROAD_SOUTH_3_2,אחד אפילו נופף. החזרתי לו צפירה. קצרה!
+OFF_ROAD_MARKET_1_1,אתם מריחים? זה ניסים. לחמניות חמות.
+OFF_ROAD_MARKET_1_2,אנחנו בסיור.
+OFF_ROAD_MARKET_1_3,סיור עובר ליד מאפייה. זה הכול.
+OFF_ROAD_MARKET_2_1,בשוק הזה כל דוכן רואה את כל הדוכנים. מישהו תמיד יודע.
+OFF_ROAD_MARKET_2_2,הבעיה היא לגרום לו לדבר. בשביל זה יש לנו אותך.
+OFF_ROAD_INDUSTRY_1_1,ארבעים ושבעה מחסנים. בשלושים ואחד מהם אף אחד לא עובד. אז למה יש להם חשמל?
+OFF_ROAD_INDUSTRY_1_2,ספרת אותם?
+OFF_ROAD_INDUSTRY_1_3,פעמיים.
+OFF_ROAD_INDUSTRY_2_1,רעם לא אוהב את הריח פה. גם אני לא.
+OFF_ROAD_INDUSTRY_2_2,זה דיו. דיו של דפוס. תזכרו את זה.
+OFF_ROAD_HARBOR_1_1,אתה יודע לשחות?
+OFF_ROAD_HARBOR_1_2,אני יודע לצוף. זה מספיק.
+OFF_ROAD_HARBOR_2_1,פעם ניסיתי לדוג פה. תפסתי נעל.
+OFF_ROAD_HARBOR_2_2,ראיה.
+OFF_ROAD_HARBOR_2_3,"זו הייתה הנעל שלי, רפי."
+OFF_ROAD_DOWNTOWN_1_1,שלושה רמזורים ברצף אדום. העיר הזאת צוחקת עליי.
+OFF_ROAD_DOWNTOWN_1_2,היא מלמדת אותך סבלנות. לאט מאוד.
+OFF_ROAD_DOWNTOWN_2_1,פה כולם בחליפות. קשה יותר לזהות מי הגנב.
+OFF_ROAD_DOWNTOWN_2_2,תסתכל על הנעליים. גנב תמיד עם נעליים שאפשר לרוץ בהן.
+OFF_ROAD_DOWNTOWN_2_3,זה באמת לא טיפשי.
+OFF_ROAD_HILL_1_1,פה אפילו פחי האשפה נראים יקרים.
+OFF_ROAD_HILL_1_2,"וגם פה מתקשרים אלינו בלילה. אותו פחד, גדר גבוהה יותר."
+OFF_ROAD_HILL_2_1,הירידה הזאת מתפתלת. בגשם אני לא רוצה לרדת אותה איתך.
+OFF_ROAD_HILL_2_2,בגשם אני בכלל אמן.
+OFF_ROAD_OUTSKIRTS_1_1,אתה שקט. רוצה לדבר על זה?
+OFF_ROAD_OUTSKIRTS_1_2,לא. אולי אחר כך.
+OFF_ROAD_OUTSKIRTS_2_1,בכביש הזה נסעתי פעם מהר. הכי מהר. וחבר שלי יצא מפה עם רגל שבורה.
+OFF_ROAD_OUTSKIRTS_2_2,באותו לילה הלכתי לאקדמיה.
+OFF_ROAD_OUTSKIRTS_2_3,טוב שהלכת.
+OFF_ROAD_NIGHT_1,אתם יודעים מה טוב במשמרת לילה? אין פקקים.
+OFF_ROAD_NIGHT_2,ומה לא טוב? כל השאר.
+OFF_ROAD_RAIN_1,כביש רטוב. תשמור מרחק כפול.
+OFF_ROAD_RAIN_2,"רעם מנער את עצמו בדיוק עליך, ואתה דואג לכביש?"
+OFF_ROAD_RAIN_3,גם על זה אני דואג.
+OFF_ROAD_COLD_1,אפשר לומר משהו? אנחנו לא תמיד מבינים מה אתה רוצה מאיתנו.
+OFF_ROAD_COLD_2,תגיד לנו קודם. לא אחר כך.
+OFF_ROAD_CLOSE_1,"אתם יודעים, לא היה לי צוות כזה אף פעם."
+OFF_ROAD_CLOSE_2,"מאיר, תסתכל על הכביש."
+OFF_ROAD_BROTHERS_1,יש לי בדיחה.
+OFF_ROAD_BROTHERS_2,לרפי יש בדיחה. תעצרו את הניידת.
+OFF_ROAD_BROTHERS_3,שכחתי אותה.
+OFF_WORD_ARREST_RAFI_0,נעצר. אני רושם.
+OFF_WORD_ARREST_RAFI_1,נקי. בלי ירייה אחת. כך צריך.
+OFF_WORD_ARREST_RAFI_2,יפה. ראיתי מאיפה באת. לא היה לו לאן ללכת.
+OFF_WORD_ARREST_RAFI_3,"אני כותב ""מעצר נקי"" ומחייך. אל תספר למאיר."
+OFF_WORD_ARREST_MEIR_0,טוב. הלאה.
+OFF_WORD_ARREST_MEIR_1,ככה עוצרים! מהר ובלי שטויות.
+OFF_WORD_ARREST_MEIR_2,ראית את הפרצוף שלו? לא הבין מה קרה לו!
+OFF_WORD_ARREST_MEIR_3,"אחי, אתה עושה לי חשק לעבוד. רעם, תן לו כיף."
+OFF_WORD_ALONE_RAFI,נשארתי שם לבד. בפעם הבאה תגיד לי קודם.
+OFF_WORD_ALONE_MEIR,נסעת? באמת נסעת? אני עוד הייתי באמצע!
+OFF_WORD_SURRENDERED_RAFI,הוא כבר הרים ידיים. זה לא אנחנו.
+OFF_TIER_RAFI_0,אני עושה את העבודה שלי. לא יותר מזה כרגע.
+OFF_TIER_RAFI_1,בסדר. מתחילים להבין אחד את השני.
+OFF_TIER_RAFI_2,אני כבר יודע לאן אתה הולך לפני שאתה זז. אני מכסה.
+OFF_TIER_RAFI_3,"אם אתה נתקע, תסתכל עליי. בדרך כלל יש לי רעיון."
+OFF_TIER_MEIR_0,"אני פה. אבל משהו מציק לי, ואתה יודע מה."
+OFF_TIER_MEIR_1,"יאללה, מתקדמים. ביחד."
+OFF_TIER_MEIR_2,מהיום אני בצד שלך גם בלי שתבקש.
+OFF_TIER_MEIR_3,"אתה אח. נגמר. מה שתצטרך, אני שם."
+OFF_HINT_RAFI,רגע. הייתי מתחיל שם. סימנתי לך.
+OFF_HINT_MEIR,אתה רוצה רעיון? לשם. סימנתי. אל תגיד לרפי שחשבתי.
+OFF_RAFI_CAMERA,יש פה מצלמה של חנות. הוא נראה בה: הלך {dir}. סימנתי אותו.
+OFF_RAFI_SCAN_NOTHING,סרקתי. אין כאן כלום. גם זה ממצא.
+OFF_RAFI_SCAN_ONE,מצאתי משהו שלא ראינו קודם. סימנתי.
+OFF_RAFI_SCAN_FOUND,מצאתי {n} דברים. סימנתי את הקרובים.
+OFF_RAFI_NO_WITNESS,אין כאן עם מי לדבר.
+OFF_RAFI_WITNESS_TIP,הוא דיבר. מישהו מסתובב פה ליד רכבים. סימנתי לך איפה.
+OFF_RAFI_WITNESS_NOTHING,הוא אומר שלא ראה כלום. ככה אומרים כשמפחדים.
+OFF_MEIR_NO_DOG,רעם לא איתי כרגע.
+OFF_MEIR_NOBODY,אין לו אחרי מי לרוץ.
+OFF_MEIR_NOT_ARMED,יש לו נשק ביד. את רעם אני לא שולח.
+OFF_MEIR_NO_SCENT,"רעם מריח, מסתובב, ויושב. אין פה אף אחד."
+OFF_MEIR_SCENT,יש לו ריח! {dir}. תישאר אחריו.
+OFF_MEIR_FOUND,מצא! כלב טוב. תסתכלו לשם.
+OFF_P_PET,ללטף את רעם
+OFF_MEIR_PET_1,"הוא אוהב אותך. הוא אוהב את כולם, אבל אותך קצת יותר."
+OFF_MEIR_PET_2,מאחורי האוזן השמאלית. כן. עכשיו יש לך חבר לכל החיים.
+OFF_MEIR_PET_3,"די, די. הוא עוד ישכח שהוא עובד פה."
+STAGE_MEIR_NOT_SENDING_RAAM,מאיר: את רעם לא שולחים אחרי ילדים.
+RADIO_ACK_COMING_RAFI,אחריך.
+RADIO_ACK_COMING_MEIR,צמוד אליך!
+RADIO_ACK_COMING_RAFI_WARM,תמיד אחריך.
+RADIO_ACK_COMING_MEIR_WARM,"לאן שתלך, אחי!"
+RADIO_ACK_GUARDING_RAFI,מחזיק. רואה את הכניסה.
+RADIO_ACK_GUARDING_MEIR,אף אחד לא עובר פה.
+RADIO_ACK_HOLDING_RAFI,מחזיק כאן. אל תשכח אותי.
+RADIO_ACK_HOLDING_MEIR,עומד. כמו קיר.
+RADIO_ACK_COVERING_RAFI,מכסה. לך.
+RADIO_ACK_COVERING_MEIR,"רוץ, אני פה!"
+RADIO_ACK_ARREST_RAFI,אני ניגש אליו. בשקט.
+RADIO_ACK_ARREST_MEIR,הוא שלי!
+RADIO_ACK_ONWAY_RAFI,זז.
+RADIO_ACK_ONWAY_MEIR,כבר שם!
+RADIO_ACK_RETURN_STATION_RAFI,בדרך.
+RADIO_ACK_RETURN_STATION_MEIR,"רק שנייה, רעם מחפש משהו."
+RADIO_ACK_THANKS_RAFI,תודה. רשמתי לעצמי.
+RADIO_ACK_THANKS_MEIR,"שמעת, רעם? אמרו לנו כל הכבוד!"
+RADIO_ACK_COLD_RAFI,קיבלתי.
+RADIO_ACK_COLD_MEIR,שמעתי.
+OFF_SITE_TEST,מחסן {n}
+OFF_SQ_NEED_YOU,"{player}, כאן {unit}. לא מצליחים להיכנס ל{site}. צריך אותך כאן."
+OFF_KIT,ציוד בניידת ({count}):
+OFF_KIT_FULL,אין עוד מקום בניידת. צריך להוציא משהו קודם.
+OFF_PAGE_CALLS,קריאות
+OFF_MAP_UNITS,היחידות שלי
+OFF_MAP_NO_UNITS,אין יחידות בשטח
+OFF_MAP_CHOOSE,לבחור מה לעשות
+OFF_MAP_TAP,{what}: ללחוץ במפה
+OFF_MAP_WITH_YOU,איתך
+OFF_MAP_SENT,{unit}: {what} – נשלח בקשר
+OFF_MAP_NOT_SENT,{unit}: הפקודה לא עברה
+OFF_CALLS_CLOSED,המוקד עוד לא פועל
+OFF_CALLS_OPEN,קריאות פתוחות: {count}
+OFF_CALLS_NONE,אין קריאות פתוחות. שלום יקרא לך.
+OFF_CALLS_LAST,קריאות אחרונות
+OFF_CALLS_NO_HISTORY,עוד לא היו קריאות
+OFF_CALLS_TAKE,אני לוקח
+OFF_CALLS_GIVE,לתת ליחידה
+OFF_CALLS_NO_UNITS,אין יחידה פנויה לקריאה הזאת
+OFF_CALLS_CHANCE_0,לא בטוח שיצליחו
+OFF_CALLS_CHANCE_1,סיכוי טוב
+OFF_CALLS_CHANCE_2,סיכוי גבוה
+OFF_CALLS_STATE_OFFERED,מחכה לתשובה שלך
+OFF_CALLS_STATE_WAITING,"מחכה ליחידה, עוד {time}"
+OFF_CALLS_STATE_UNIT,אצל {unit}
+OFF_CALLS_STATE_YOURS,אצלך
+OFF_CALLS_END_GOOD,טופלה
+OFF_CALLS_END_BAD,לא הצליח
+OFF_CALLS_END_CANCELLED,בוטלה
+OFF_CALLS_TAKEN,הקריאה שלך. יש סימן במפה.
+OFF_CALLS_GIVEN,הקריאה עברה אל {unit}
+OFF_CALLS_CANT,אי אפשר כרגע
+TABLET_CALL_STATE_WAITING,מחכה ליחידה
+TABLET_CALL_STATE_UNIT,אצל יחידה
+TABLET_CALL_END_FAILED,נסגרה בלי תוצאה
+OFF_MAP_MARKED,סימון {letter} על המפה. עכשיו אפשר לתת פקודה בקשר.
+OFF_CLIP_SAVED,הקטע מהמצלמה נשמר כראיה.

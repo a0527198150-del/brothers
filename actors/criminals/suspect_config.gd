@@ -14,6 +14,7 @@ extends RefCounted
 ##   home_district: int        district index (CrimeSystem); -1 = unknown
 ##   severe_crime, professional: bool   partE §3.2 facts
 ##   position: Vector3, yaw: float      where he stands (radians, 0 = facing -Z)
+##   look: HumanLook           a fixed look (a man somebody described)
 ##   look_seed: int            0 = random look (men only: HumanLook.random_suspect)
 ##   vehicle: Node3D           his getaway car (else the nearest node in group "suspect_vehicles")
 ##   items: Array[String]      what a search finds (mission item ids, e.g. "black_notebook")

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="DispatchCallType" format=3]
+
+[ext_resource type="Script" path="res://data/dispatch/dispatch_call_type.gd" id="1_dctyp"]
+
+[resource]
+script = ExtResource("1_dctyp")
+id = &"illegal_race"
+name_key = "DISPATCH_TYPE_ILLEGAL_RACE"
+announce_key = "DISPATCH_ANNOUNCE_ILLEGAL_RACE"
+camera_what_key = "DISPATCH_WHAT_ILLEGAL_RACE"
+detail_key = "DISPATCH_DETAIL_ILLEGAL_RACE"
+xp_min = 200
+xp_max = 200
+money_min = 400
+money_max = 400
+suspects_min = 0
+suspects_max = 0
+suspect_type = &"petty"
+surrender_chance = 0.50
+armed_chance = 0.0
+armed_min_rank = 3
+min_rank = 4
+kid_call = false
+flee_on_arrival = false
+base_weight = 1.0
+time_weights = Array[float]([0.05, 0.60, 1.20, 0.60])
+tier_weights = Array[float]([1.00, 1.00, 1.00, 0.80, 0.00])
+district_weights = Array[float]([0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 1.00])
+rain_factor = 0.2
+fog_factor = 0.5
+is_crime = true
+time_limit_s = 270.0
+place_kinds = Array[StringName]([&"building"])
+place_mode = &"street"
+scene = &"illegal_race"
+partner_line_keys = Array[String](["DISPATCH_PARTNER_ILLEGAL_RACE_1", "DISPATCH_PARTNER_ILLEGAL_RACE_2"])
+partner_speakers = Array[StringName]([&"rafi", &"meir"])
+number = 12
+priority = 2
+unit_skill = &"driving"
+unit_difficulty = 6.0
+unit_work_s = 50.0
+ignored = {&"crime": 2}

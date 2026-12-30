@@ -17,6 +17,9 @@ const REQUEST_WIDTH: float = 400.0
 const LOG_SIZE: Vector2 = Vector2(940.0, 560.0)
 const NOTICE_SECONDS: float = 2.5
 const PANEL_ALPHA: float = 0.78
+const BEEP_GAP_S: float = 0.28
+const BEEP_PATH: String = "res://audio/radio/radio_beep.wav"
+const STATIC_PATH: String = "res://audio/sfx/radio_static.wav"
 
 var wheel: RadioWheel = null
 var subtitle_panel: PanelContainer = null
@@ -39,6 +42,10 @@ var _wheel_pressed_s: float = -1.0
 var _saved_time_scale: float = 1.0
 var _notice_left_s: float = 0.0
 var _filter_ids: Array[StringName] = []
+var _beeps_left: int = 0
+var _beep_wait_s: float = 0.0
+var _beep: AudioStreamPlayer = null
+var _static: AudioStreamPlayer = null
 
 
 func _ready() -> void:
@@ -60,10 +67,42 @@ func _ready() -> void:
 	RadioSystem.request_timer_changed.connect(_on_request_timer)
 	RadioSystem.command_rejected.connect(_on_command_rejected)
 	RadioSystem.log_added.connect(_on_log_added)
+	RadioSystem.beeps_requested.connect(func(count: int) -> void:
+		_beeps_left = count
+		_beep_wait_s = 0.0)
+	_beep = _make_player(BEEP_PATH, -8.0)
+	_static = _make_player(STATIC_PATH, -14.0)
+
+
+func _make_player(path: String, volume_db: float) -> AudioStreamPlayer:
+	var sound: AudioStreamPlayer = AudioStreamPlayer.new()
+	sound.bus = Constants.BUS_RADIO
+	sound.volume_db = volume_db
+	if ResourceLoader.exists(path):
+		sound.stream = load(path) as AudioStream
+	add_child(sound)
+	return sound
+
+
+## The dispatcher's beeps, one after the other, and static under a line with poor reception.
+func _update_radio_sounds(real_delta: float) -> void:
+	if _beeps_left > 0:
+		_beep_wait_s -= real_delta
+		if _beep_wait_s <= 0.0:
+			_beeps_left -= 1
+			_beep_wait_s = BEEP_GAP_S
+			_beep.play()
+	var noisy: bool = subtitle_panel.visible and float(RadioSystem.current_message.get("reception", 1.0)) < RadioSystem.POOR_RECEPTION
+	if noisy != _static.playing:
+		if noisy:
+			_static.play()
+		else:
+			_static.stop()
 
 
 func _process(delta: float) -> void:
 	var real_delta: float = delta / maxf(Engine.time_scale, 0.01)
+	_update_radio_sounds(real_delta)
 	if _wheel_pressed_s >= 0.0 and not wheel.is_open:
 		_wheel_pressed_s += real_delta
 		if _wheel_pressed_s >= Constants.INPUT_HOLD_THRESHOLD_S:
@@ -369,10 +408,7 @@ func _on_log_added(_entry: Dictionary) -> void:
 
 func _add_feed_line(entry: Dictionary) -> void:
 	var label: RichTextLabel = _make_rich(Constants.UI_FONT_SIZE_SMALL)
-	var text: String = tr(str(entry["text_key"]))
-	var args: Dictionary = entry["args"] as Dictionary
-	if not args.is_empty():
-		text = text.format(args)
+	var text: String = RadioSystem.get_entry_text(entry)
 	label.text = format_line(entry["speaker_id"] as StringName, text, str(entry.get("time_text", "")))
 	label.custom_minimum_size = Vector2(FEED_WIDTH, 0.0)
 	feed_box.add_child(label)
@@ -420,6 +456,8 @@ func _rebuild_filter() -> void:
 	_filter_ids.clear()
 	log_filter.add_item(tr("RADIO_LOG_FILTER_ALL"))
 	_filter_ids.append(&"")
+	log_filter.add_item(tr("RADIO_LOG_FILTER_UNITS"))
+	_filter_ids.append(&"kind:units")
 	for entry: Dictionary in RadioSystem.log_entries:
 		var speaker: StringName = entry["speaker_id"] as StringName
 		if not _filter_ids.has(speaker):
@@ -448,4 +486,26 @@ func _rebuild_log() -> void:
 		label.text = format_line(entry["speaker_id"] as StringName, text, str(entry["time_text"]))
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		log_rows.add_child(label)
+		if entry.get("position") is Vector3:
+			_make_row_clickable(label, entry["position"] as Vector3)
 	log_scroll.call_deferred(&"set_v_scroll", 1000000)
+
+
+## A log line of a unit shows on the map where it was at that moment (partD): click it.
+func _make_row_clickable(label: RichTextLabel, at: Vector3) -> void:
+	label.mouse_filter = Control.MOUSE_FILTER_STOP
+	label.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	label.tooltip_text = tr("RADIO_LOG_SHOW_PLACE")
+	label.gui_input.connect(func(event: InputEvent) -> void:
+		var click: InputEventMouseButton = event as InputEventMouseButton
+		if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+			show_place_on_map(at))
+
+
+## Closes the log and opens the tablet's map at [param at].
+func show_place_on_map(at: Vector3) -> void:
+	if log_panel.visible:
+		toggle_log()
+	var tablet: Node = get_tree().get_first_node_in_group(&"police_tablet")
+	if tablet != null and tablet.has_method(&"show_map_point"):
+		tablet.call(&"show_map_point", at)

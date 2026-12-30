@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="DispatchCallType" format=3]
+
+[ext_resource type="Script" path="res://data/dispatch/dispatch_call_type.gd" id="1_dctyp"]
+
+[resource]
+script = ExtResource("1_dctyp")
+id = &"night_noise"
+name_key = "DISPATCH_TYPE_NIGHT_NOISE"
+announce_key = "DISPATCH_ANNOUNCE_NIGHT_NOISE"
+camera_what_key = "DISPATCH_WHAT_NIGHT_NOISE"
+detail_key = "DISPATCH_DETAIL_NIGHT_NOISE"
+xp_min = 50
+xp_max = 50
+money_min = 100
+money_max = 100
+suspects_min = 0
+suspects_max = 0
+suspect_type = &"petty"
+surrender_chance = 0.00
+armed_chance = 0.0
+armed_min_rank = 3
+min_rank = 1
+kid_call = false
+flee_on_arrival = false
+base_weight = 1.0
+time_weights = Array[float]([0.00, 0.20, 1.20, 0.20])
+tier_weights = Array[float]([0.60, 0.80, 1.00, 1.00, 0.00])
+district_weights = Array[float]([1.00, 0.25, 0.25, 0.25, 1.00, 0.25, 0.25])
+rain_factor = 0.3
+fog_factor = 1.0
+is_crime = false
+time_limit_s = 270.0
+place_kinds = Array[StringName]([&"building"])
+place_mode = &"lot"
+scene = &"night_noise"
+partner_line_keys = Array[String](["DISPATCH_PARTNER_NIGHT_NOISE_1", "DISPATCH_PARTNER_NIGHT_NOISE_2"])
+partner_speakers = Array[StringName]([&"rafi", &"meir"])
+number = 19
+priority = 3
+unit_skill = &"discipline"
+unit_difficulty = 2.0
+unit_work_s = 25.0
+ignored = {&"trust": -1}

@@ -53,6 +53,10 @@ static func get_trust_events(dispatch_call: DispatchCall, fast_response_s: float
 		events.append(&"youth_club_activity")
 	if dispatch_call.get_incident_count(&"life_saved") > 0 or get_bonus_ids(dispatch_call).has(&"shot_prevented"):
 		events.append(&"harm_prevented")
+	if good or dispatch_call.suspects_count == 0:
+		for event_id: StringName in dispatch_call.solved_trust:
+			if not events.has(event_id):
+				events.append(event_id)
 	for i: int in dispatch_call.get_incident_count(&"civilian_hurt"):
 		events.append(&"pedestrian_hit")
 	for i: int in dispatch_call.get_incident_count(&"unjustified_shot"):

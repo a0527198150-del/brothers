@@ -59,6 +59,29 @@ const PERIOD_DAWN: int = 3
 @export var partner_speakers: Array[StringName] = []
 
 
+## Number in the plan's table of 24 call types (partC); 0 = an extra kind.
+@export var number: int = 0
+## 1 (three beeps, red) .. 3 (one beep, yellow).
+@export_range(1, 3) var priority: int = 3
+## False for calls that also come in a clean district (lost child, accident, fire, traffic light).
+@export var is_crime: bool = true
+## Weight by district (CrimeSystem index 0..6); empty = the same everywhere, 0 = never there.
+@export var district_weights: Array[float] = []
+## Weight factor in rain, and in fog or a storm.
+@export var rain_factor: float = 1.0
+@export var fog_factor: float = 1.0
+## Where it happens: &"lot" (in front of a building of place_kinds), &"street" (on the road), &"junction", &"water" (a quay).
+@export var place_mode: StringName = &"lot"
+## Scene of the call (CallScenes id); &"" = the suspects alone.
+@export var scene: StringName = &""
+## What happens when nobody comes: {crime: +n, trust: -n, spawn: a call type that may follow, wound: 1 = an officer is hurt}.
+@export var ignored: Dictionary = {}
+## How a patrol unit does it: the skill that decides, how hard it is (0..10), seconds of work.
+@export var unit_skill: StringName = &"discipline"
+@export var unit_difficulty: float = 4.0
+@export var unit_work_s: float = 30.0
+
+
 ## Weight of this type for [param tier] (0..4), [param hour] (0..24) and the player's [param rank];
 ## 0 when the rank is too low.
 func get_weight(tier: int, hour: float, rank: int) -> float:
@@ -86,3 +109,15 @@ static func period_of_hour(hour: float) -> int:
 	if h >= Constants.DUSK_START_HOUR and h < Constants.DUSK_END_HOUR:
 		return PERIOD_DUSK
 	return PERIOD_NIGHT
+
+
+## Weight with the place and the weather: [param district] (CrimeSystem index), rain, fog or storm.
+func get_place_factor(district: int, rain: bool, fog: bool) -> float:
+	var factor: float = 1.0
+	if not district_weights.is_empty() and district >= 0:
+		factor *= district_weights[clampi(district, 0, district_weights.size() - 1)]
+	if rain:
+		factor *= rain_factor
+	if fog:
+		factor *= fog_factor
+	return factor

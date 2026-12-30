@@ -79,6 +79,10 @@ func open() -> void:
 	for i: int in recipients.size():
 		if recipients[i]["id"] == last_recipient:
 			recipient_index = i
+	# partD: aiming at an officer before opening the wheel chooses his unit.
+	for i: int in recipients.size():
+		if RadioSystem.aimed_unit != &"" and recipients[i]["id"] == RadioSystem.aimed_unit:
+			recipient_index = i
 	is_open = true
 	visible = true
 	command_index = -1
@@ -187,8 +191,10 @@ func _rebuild() -> void:
 	_command_labels.clear()
 	var bold: Font = UIManager.get_font(&"ui_bold") if is_instance_valid(UIManager) else null
 	for entry: Dictionary in recipients:
-		var label: Label = _make_label(bold, 19)
-		label.text = tr(str(entry["label_key"]))
+		var label: Label = _make_label(bold, 19 if recipients.size() <= 8 else 16)
+		label.text = _recipient_text(entry)
+		if RadioSystem.FIELD_UNIT_KINDS.has(RadioSystem.get_speaker_kind(entry["id"] as StringName)):
+			label.add_theme_color_override(&"font_color", RadioSystem.get_speaker_color(entry["id"] as StringName).lerp(Color.WHITE, 0.45))
 		_recipient_labels.append(label)
 	for entry: Dictionary in commands:
 		var label: Label = _make_label(bold, 17)
@@ -199,6 +205,16 @@ func _rebuild() -> void:
 	_layout_labels()
 	_refresh_labels()
 	queue_redraw()
+
+
+## Name of an outer segment; a unit shows its call sign and how far it is ("patrol 12 / 400 m").
+func _recipient_text(entry: Dictionary) -> String:
+	if not entry.has("label"):
+		return tr(str(entry["label_key"]))
+	var distance: float = float(entry.get("distance", -1.0))
+	if distance < 0.0:
+		return str(entry["label"])
+	return "%s\n%s" % [entry["label"], tr("RADIO_WHEEL_DISTANCE").format({"m": roundi(distance / 10.0) * 10})]
 
 
 func _make_label(font: Font, font_size: int) -> Label:
@@ -256,7 +272,8 @@ func _refresh_labels() -> void:
 		_command_labels[i].modulate = Constants.UI_COLOR_TEXT if not needs_mark else COLOR_DISABLED_TEXT
 	if recipients.is_empty():
 		return
-	var target_text: String = tr(str(recipients[recipient_index]["label_key"]))
+	var target: Dictionary = recipients[recipient_index]
+	var target_text: String = str(target["label"]) if target.has("label") else tr(str(target["label_key"]))
 	if commands.is_empty():
 		_center_title.text = target_text
 		_center_sub.text = tr("RADIO_WHEEL_NO_COMMANDS")

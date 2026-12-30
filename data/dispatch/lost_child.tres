@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="DispatchCallType" format=3]
+
+[ext_resource type="Script" path="res://data/dispatch/dispatch_call_type.gd" id="1_dctyp"]
+
+[resource]
+script = ExtResource("1_dctyp")
+id = &"lost_child"
+name_key = "DISPATCH_TYPE_LOST_CHILD"
+announce_key = "DISPATCH_ANNOUNCE_LOST_CHILD"
+camera_what_key = "DISPATCH_WHAT_LOST_CHILD"
+detail_key = "DISPATCH_DETAIL_LOST_CHILD"
+xp_min = 120
+xp_max = 120
+money_min = 200
+money_max = 200
+suspects_min = 0
+suspects_max = 0
+suspect_type = &"petty"
+surrender_chance = 0.00
+armed_chance = 0.0
+armed_min_rank = 3
+min_rank = 1
+kid_call = false
+flee_on_arrival = false
+base_weight = 1.0
+time_weights = Array[float]([1.00, 0.40, 0.00, 0.20])
+tier_weights = Array[float]([0.60, 0.80, 1.00, 1.20, 1.50])
+district_weights = Array[float]([0.50, 1.00, 0.50, 0.50, 1.00, 0.50, 0.50])
+rain_factor = 0.6
+fog_factor = 0.6
+is_crime = false
+time_limit_s = 270.0
+place_kinds = Array[StringName]([&"building"])
+place_mode = &"lot"
+scene = &"lost_child"
+partner_line_keys = Array[String](["DISPATCH_PARTNER_LOST_CHILD_1", "DISPATCH_PARTNER_LOST_CHILD_2"])
+partner_speakers = Array[StringName]([&"rafi", &"meir"])
+number = 15
+priority = 2
+unit_skill = &"investigation"
+unit_difficulty = 3.0
+unit_work_s = 60.0
+ignored = {&"trust": -5}

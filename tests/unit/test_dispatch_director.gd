@@ -177,8 +177,9 @@ func test_call_after_first_delay_and_no_costs_nothing() -> void:
 	RadioSystem.answer_request(false)
 	assert_eq(director.offered_call, null, "gone after N")
 	assert_eq(director.active_call, null)
-	assert_eq(director.history[0], dispatch_call, "in the calls list")
-	assert_eq(dispatch_call.outcome, DispatchCall.OUTCOME_DECLINED)
+	assert_eq(dispatch_call.state, DispatchCall.STATE_WAITING, "it waits for another unit (partC)")
+	assert_true(director.waiting_calls.has(dispatch_call), "in the open calls")
+	assert_eq(director.count_open_calls(), 1)
 	assert_eq(RankSystem.xp, xp, "no XP change")
 	assert_eq(EconomySystem.station_funds, funds, "no money change")
 	assert_near(CrimeSystem.crime[SOUTH], crime, 0.001, "no crime change")
@@ -270,7 +271,7 @@ func test_accepted_call_that_runs_out_raises_crime() -> void:
 	assert_eq(director.active_call, null, "closed")
 	assert_eq(dispatch_call.outcome, DispatchCall.OUTCOME_EXPIRED)
 	assert_near(CrimeSystem.crime[SOUTH], 62.0, 0.001, "unanswered call +2")
-	assert_near(CrimeSystem.trust[SOUTH] - trust, -1.0, 0.001, "trust -1")
+	assert_near(CrimeSystem.trust[SOUTH] - trust, -3.0, 0.001, "a burglary nobody came to: trust -3 (partC table)")
 	assert_eq(int(dispatch_call.result["xp"]), 0)
 	assert_true(_said_keys().has("DISPATCH_RESULT_EXPIRED"))
 
@@ -278,7 +279,7 @@ func test_accepted_call_that_runs_out_raises_crime() -> void:
 func test_suspects_who_get_away() -> void:
 	_make()
 	CrimeSystem.set_crime(SOUTH, 60.0)
-	var dispatch_call: DispatchCall = director.force_call(&"car_theft")
+	var dispatch_call: DispatchCall = director.force_call(&"shoplifting")
 	if not assert_not_null(dispatch_call):
 		return
 	_accept_and_arrive()
@@ -287,7 +288,7 @@ func test_suspects_who_get_away() -> void:
 	if not assert_not_null(thief):
 		return
 	thief.set_manual_step(true)
-	assert_eq(thief.arrestable.state, ArrestableComponent.State.FLEEING, "a car thief runs when the police arrive")
+	assert_eq(thief.arrestable.state, ArrestableComponent.State.FLEEING, "a shoplifter runs when the police arrive")
 	thief.global_position = world.get_player_position() + Vector3(0.0, 0.0, director.settings.escape_distance_m + 10.0)
 	var xp: int = RankSystem.xp
 	_tick(director.settings.escape_grace_s + 1.0)
@@ -397,7 +398,7 @@ func test_stand_in_boy_talk_gives_the_youth_club_trust() -> void:
 func test_stand_in_suspect_escape_rule() -> void:
 	_make()
 	world.use_ai_actors = false
-	var dispatch_call: DispatchCall = director.force_call(&"car_theft")
+	var dispatch_call: DispatchCall = director.force_call(&"shoplifting")
 	if not assert_not_null(dispatch_call):
 		return
 	_accept_and_arrive()
@@ -451,7 +452,7 @@ func test_crime_a_camera_reports_becomes_a_call() -> void:
 	assert_true(_said_keys().has(dispatch_call.type.announce_key), "Shalom announces it")
 	RadioSystem.answer_request(false)
 	assert_eq(director.offered_call, null, "declined")
-	assert_eq(dispatch_call.outcome, DispatchCall.OUTCOME_DECLINED)
+	assert_eq(dispatch_call.state, DispatchCall.STATE_WAITING, "waits for a unit")
 	assert_false(_said_keys().has("DISPATCH_DECLINE_ACK"), "the camera request answers for itself")
 
 
@@ -572,14 +573,14 @@ func test_criminal_car_stopped() -> void:
 
 func test_a_story_mission_cancels_the_call() -> void:
 	_make()
-	var dispatch_call: DispatchCall = director.force_call(&"street_fight")
+	var dispatch_call: DispatchCall = director.force_call(&"protection_money")
 	if not assert_not_null(dispatch_call):
 		return
 	_accept_and_arrive()
-	assert_eq(world.spawned.size(), 2, "two fighters")
-	var fighter: Suspect = world.spawned[0] as Suspect
-	if fighter != null:
-		fighter.shot_fired.emit(fighter, fighter.global_position, world.get_player_position(), false)
+	assert_eq(world.spawned.size(), 2, "two thugs")
+	var thug: Suspect = world.spawned[0] as Suspect
+	if thug != null:
+		thug.shot_fired.emit(thug, thug.global_position, world.get_player_position(), false)
 		assert_eq(dispatch_call.get_incident_count(&"shot_fired"), 1, "his shot is an incident of the call")
 	var xp: int = RankSystem.xp
 	MissionManager.mission_started.emit(&"m_1_1")
@@ -587,6 +588,68 @@ func test_a_story_mission_cancels_the_call() -> void:
 	assert_eq(dispatch_call.outcome, DispatchCall.OUTCOME_CANCELLED)
 	assert_eq(RankSystem.xp, xp, "no reward")
 	assert_true(_said_keys().has("DISPATCH_RESULT_CANCELLED"), "Shalom takes the call back")
+
+
+## partC: an ignored call costs what its row in the table says, nothing on the easy level.
+func test_ignored_calls_cost_by_the_table() -> void:
+	_make()
+	var difficulty: int = GameState.difficulty
+	director.next_call_s = 9999.0
+	CrimeSystem.set_crime(SOUTH, 60.0)
+	var fire: DispatchCall = _call_at_lot(&"fire", director.layout.lots[0].get("id", &"") as StringName)
+	assert_true(director.queue_for_units(fire))
+	GameState.difficulty = 1
+	var trust: float = CrimeSystem.trust[SOUTH]
+	_tick(fire.time_limit_s + 2.0, 2.0)
+	assert_eq(fire.outcome, DispatchCall.OUTCOME_EXPIRED, "nobody came")
+	assert_near(CrimeSystem.trust[SOUTH] - trust, -5.0, 0.001, "a fire nobody came to: trust -5")
+	assert_near(CrimeSystem.crime[SOUTH], 60.0, 0.001, "a fire is not a crime")
+	assert_true(_said_keys().has("OFF_CALL_NOBODY_CAME"))
+	GameState.difficulty = 0
+	trust = CrimeSystem.trust[SOUTH]
+	var other: DispatchCall = _call_at_lot(&"fire", director.layout.lots[0].get("id", &"") as StringName)
+	assert_near(director.apply_ignored(other), 0.0, 0.001)
+	assert_near(CrimeSystem.trust[SOUTH], trust, 0.001, "nothing on the easy level")
+	GameState.difficulty = 1
+	var driver: DispatchCall = _call_at_lot(&"reckless_driver", director.layout.lots[0].get("id", &"") as StringName)
+	director.settings.follow_up_chance = 1.0
+	director.apply_ignored(driver)
+	director.next_call_s = 9999.0
+	assert_eq(director._follow_ups.size(), 1, "an accident follows the driver nobody stopped")
+	_tick(director.settings.follow_up_delay_s + 2.0, 2.0)
+	if assert_not_null(director.offered_call, "the accident is called in"):
+		assert_eq(director.offered_call.get_type_id(), &"accident")
+	GameState.difficulty = difficulty
+
+
+func test_three_open_calls_at_most() -> void:
+	_make()
+	var lot: StringName = director.layout.lots[0].get("id", &"") as StringName
+	for i: int in 3:
+		assert_true(director.queue_for_units(_call_at_lot(&"broken_light", lot)), "call %d fits" % i)
+	assert_false(director.queue_for_units(_call_at_lot(&"broken_light", lot)), "a fourth quiet call doesn't")
+	assert_true(director.queue_for_units(_call_at_lot(&"fire", lot)), "an urgent one pushes a quiet one out")
+	assert_eq(director.count_open_calls(), 3)
+	assert_false(director.can_generate(), "no new call while three are open")
+
+
+func test_open_calls_survive_a_save() -> void:
+	_make()
+	var lot: StringName = director.layout.lots[0].get("id", &"") as StringName
+	var waiting: DispatchCall = _call_at_lot(&"lost_child", lot)
+	director.queue_for_units(waiting)
+	_tick(20.0, 1.0)
+	director.store_open_calls()
+	var saved: Variant = JSON.parse_string(JSON.stringify(GameState.get_flag(&"dispatch_open_calls", [])))
+	GameState.set_flag(&"dispatch_open_calls", saved)
+	var left: float = waiting.wait_left_s
+	director.waiting_calls.clear()
+	director.restore_open_calls()
+	if assert_eq(director.waiting_calls.size(), 1, "the call is back"):
+		var back: DispatchCall = director.waiting_calls[0]
+		assert_eq(back.get_type_id(), &"lost_child")
+		assert_near(back.wait_left_s, left, 0.1, "with its time left")
+		assert_near(back.position.distance_to(waiting.position), 0.0, 0.1, "at its place")
 
 
 func test_incidents_and_armed_surrender() -> void:

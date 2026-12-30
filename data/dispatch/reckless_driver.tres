@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="DispatchCallType" format=3]
+
+[ext_resource type="Script" path="res://data/dispatch/dispatch_call_type.gd" id="1_dctyp"]
+
+[resource]
+script = ExtResource("1_dctyp")
+id = &"reckless_driver"
+name_key = "DISPATCH_TYPE_RECKLESS_DRIVER"
+announce_key = "DISPATCH_ANNOUNCE_RECKLESS_DRIVER"
+camera_what_key = "DISPATCH_WHAT_RECKLESS_DRIVER"
+detail_key = "DISPATCH_DETAIL_RECKLESS_DRIVER"
+xp_min = 100
+xp_max = 100
+money_min = 200
+money_max = 200
+suspects_min = 0
+suspects_max = 0
+suspect_type = &"petty"
+surrender_chance = 0.00
+armed_chance = 0.0
+armed_min_rank = 3
+min_rank = 2
+kid_call = false
+flee_on_arrival = false
+base_weight = 1.0
+time_weights = Array[float]([0.20, 1.20, 1.20, 0.40])
+tier_weights = Array[float]([1.00, 1.00, 1.00, 1.00, 0.00])
+district_weights = Array[float]([1.00, 0.50, 0.50, 1.00, 0.50, 0.50, 1.00])
+rain_factor = 0.7
+fog_factor = 0.7
+is_crime = true
+time_limit_s = 240.0
+place_kinds = Array[StringName]([&"building"])
+place_mode = &"street"
+scene = &"reckless_driver"
+partner_line_keys = Array[String](["DISPATCH_PARTNER_RECKLESS_DRIVER_1", "DISPATCH_PARTNER_RECKLESS_DRIVER_2"])
+partner_speakers = Array[StringName]([&"rafi", &"meir"])
+number = 11
+priority = 2
+unit_skill = &"driving"
+unit_difficulty = 5.0
+unit_work_s = 40.0
+ignored = {&"spawn": &"accident"}

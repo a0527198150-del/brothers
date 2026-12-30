@@ -4,16 +4,14 @@
 
 [resource]
 script = ExtResource("1_dsset")
-call_type_paths = Array[String](["res://data/dispatch/blocked_driveway.tres", "res://data/dispatch/shoplifting.tres", "res://data/dispatch/street_fight.tres", "res://data/dispatch/car_theft.tres", "res://data/dispatch/burglary.tres", "res://data/dispatch/illegal_weapon.tres", "res://data/dispatch/counterfeit_sale.tres", "res://data/dispatch/smuggling_handoff.tres", "res://data/dispatch/graffiti_kid.tres", "res://data/dispatch/suspicious_vehicle.tres", "res://data/dispatch/protection_money.tres", "res://data/dispatch/store_robbery.tres"])
+call_type_paths = Array[String](["res://data/dispatch/blocked_driveway.tres", "res://data/dispatch/shoplifting.tres", "res://data/dispatch/pickpocket.tres", "res://data/dispatch/burglary.tres", "res://data/dispatch/villa_burglary.tres", "res://data/dispatch/car_theft.tres", "res://data/dispatch/bag_snatch.tres", "res://data/dispatch/street_fight.tres", "res://data/dispatch/shots_heard.tres", "res://data/dispatch/alarm.tres", "res://data/dispatch/accident.tres", "res://data/dispatch/reckless_driver.tres", "res://data/dispatch/illegal_race.tres", "res://data/dispatch/unit_needs_help.tres", "res://data/dispatch/fire.tres", "res://data/dispatch/lost_child.tres", "res://data/dispatch/elderly_help.tres", "res://data/dispatch/elder_scam.tres", "res://data/dispatch/graffiti.tres", "res://data/dispatch/graffiti_kid.tres", "res://data/dispatch/night_noise.tres", "res://data/dispatch/suspicious_object.tres", "res://data/dispatch/broken_light.tres", "res://data/dispatch/suspicious_truck.tres", "res://data/dispatch/suspicious_boat.tres", "res://data/dispatch/animal_on_road.tres", "res://data/dispatch/illegal_weapon.tres", "res://data/dispatch/counterfeit_sale.tres", "res://data/dispatch/smuggling_handoff.tres", "res://data/dispatch/suspicious_vehicle.tres", "res://data/dispatch/protection_money.tres", "res://data/dispatch/store_robbery.tres"])
 feature_flag = &"unlock_dispatch_calls"
 tutorial_event_id = &"call_accepted"
 tutorial_type_id = &"blocked_driveway"
 tutorial_street_id = &"street_6"
 tutorial_retry_s = 8.0
 first_call_delay_s = 45.0
-base_interval_s = 180.0
-interval_jitter = 0.35
-crime_rate_min_factor = 0.3
+interval_jitter = 0.2
 night_rate_factor = 1.5
 retry_s = 20.0
 min_distance_m = 120.0
@@ -39,14 +37,34 @@ camera_what_to_type = {
 "CAM_WHAT_CAR_BREAK_IN": &"car_theft",
 "CAM_WHAT_FIGHT": &"street_fight",
 "CAM_WHAT_SHOP_THEFT": &"shoplifting",
+"DISPATCH_WHAT_ACCIDENT": &"accident",
+"DISPATCH_WHAT_ALARM": &"alarm",
+"DISPATCH_WHAT_ANIMAL_ON_ROAD": &"animal_on_road",
+"DISPATCH_WHAT_BAG_SNATCH": &"bag_snatch",
+"DISPATCH_WHAT_BROKEN_LIGHT": &"broken_light",
 "DISPATCH_WHAT_BURGLARY": &"burglary",
 "DISPATCH_WHAT_COUNTERFEIT_SALE": &"counterfeit_sale",
+"DISPATCH_WHAT_ELDERLY_HELP": &"elderly_help",
+"DISPATCH_WHAT_ELDER_SCAM": &"elder_scam",
+"DISPATCH_WHAT_FIRE": &"fire",
+"DISPATCH_WHAT_GRAFFITI": &"graffiti",
 "DISPATCH_WHAT_GRAFFITI_KID": &"graffiti_kid",
+"DISPATCH_WHAT_ILLEGAL_RACE": &"illegal_race",
 "DISPATCH_WHAT_ILLEGAL_WEAPON": &"illegal_weapon",
+"DISPATCH_WHAT_LOST_CHILD": &"lost_child",
+"DISPATCH_WHAT_NIGHT_NOISE": &"night_noise",
+"DISPATCH_WHAT_PICKPOCKET": &"pickpocket",
 "DISPATCH_WHAT_PROTECTION_MONEY": &"protection_money",
+"DISPATCH_WHAT_RECKLESS_DRIVER": &"reckless_driver",
+"DISPATCH_WHAT_SHOTS_HEARD": &"shots_heard",
 "DISPATCH_WHAT_SMUGGLING_HANDOFF": &"smuggling_handoff",
 "DISPATCH_WHAT_STORE_ROBBERY": &"store_robbery",
-"DISPATCH_WHAT_SUSPICIOUS_VEHICLE": &"suspicious_vehicle"
+"DISPATCH_WHAT_SUSPICIOUS_BOAT": &"suspicious_boat",
+"DISPATCH_WHAT_SUSPICIOUS_OBJECT": &"suspicious_object",
+"DISPATCH_WHAT_SUSPICIOUS_TRUCK": &"suspicious_truck",
+"DISPATCH_WHAT_SUSPICIOUS_VEHICLE": &"suspicious_vehicle",
+"DISPATCH_WHAT_UNIT_NEEDS_HELP": &"unit_needs_help",
+"DISPATCH_WHAT_VILLA_BURGLARY": &"villa_burglary"
 }
 camera_default_type_id = &"suspicious_vehicle"
 street_crime_enabled = true

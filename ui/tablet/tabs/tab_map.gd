@@ -31,9 +31,12 @@ func refresh() -> void:
 	view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	add_child(view)
 	view.setup(context.painter, context.map_settings, context.probe)
+	UnitOrdersPanel.attach(self, view)
 	view.waypoint_set.connect(func(_p: Vector3) -> void:
 		notice_requested.emit(tr("MAP_WAYPOINT_SET"))
 		_update_buttons())
+	view.marked.connect(func(_p: Vector3, index: int) -> void:
+		notice_requested.emit(tr("OFF_MAP_MARKED").format({"letter": ["A", "B", "C"][clampi(index, 0, 2)]})))
 	view.waypoint_cleared.connect(func() -> void:
 		notice_requested.emit(tr("MAP_WAYPOINT_CLEARED"))
 		_update_buttons())
@@ -71,7 +74,7 @@ func live_update() -> void:
 	if view == null:
 		return
 	var pad: bool = GameState.last_input_device == "pad"
-	view.show_cross = pad
+	view.show_cross = pad or view.pick_mode
 	_hint.text = tr("MAP_HINT_PAD") if pad else tr("MAP_HINT_MOUSE")
 	_update_buttons()
 
