@@ -155,6 +155,8 @@ static func _lamp(entry: CastEntry) -> Node3D:
 	glow.emission_energy_multiplier = 1.4
 	bulb.material_override = glow
 	bulb.position.y = 0.05
+	# with({"bulb": false}): only the light, where a lamp of the street or the house already hangs.
+	bulb.visible = bool(entry.params.get("bulb", true))
 	root.add_child(bulb)
 	if entry.params.has("windows"):
 		bulb.mesh = _window_mesh(entry.params["windows"] as Array, entry.params.get("window_size", WINDOW_SIZE) as Vector2)

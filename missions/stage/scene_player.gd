@@ -200,6 +200,12 @@ func stop() -> void:
 
 
 ## The map, the panels and the marks go away for the scene; subtitles and the pause menu stay.
+## The displays of the game away and back again (a small game lies on the screen).
+func set_hud_shown(on: bool) -> void:
+	if not is_playing():
+		_show_hud(on)
+
+
 func _show_hud(on: bool) -> void:
 	if on:
 		for layer: CanvasLayer in _hidden:

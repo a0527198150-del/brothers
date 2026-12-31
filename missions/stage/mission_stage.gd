@@ -574,6 +574,8 @@ func open_minigame(game_id: StringName, settings: Dictionary, done: Callable) ->
 	if _minigame == null:
 		return false
 	lock_input(&"minigame", true)
+	scenes.set_hud_shown(false)
+	world.player.prompts_hidden = true
 	hud.add_child(_minigame)
 	_minigame.finished.connect(func(success: bool) -> void:
 		_close_minigame()
@@ -934,6 +936,8 @@ func _close_minigame() -> void:
 	if _minigame != null:
 		_minigame.queue_free()
 		_minigame = null
+		scenes.set_hud_shown(true)
+		world.player.prompts_hidden = false
 	lock_input(&"minigame", false)
 
 

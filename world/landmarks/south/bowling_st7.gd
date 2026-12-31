@@ -73,7 +73,7 @@ func _build_landmark() -> void:
 	k.room(&"machines", Rect2(-X, Z1, X - 16.2, Z0 - Z1), {"floor": &"in_floor_concrete", "wall": &"in_block", "ceiling": &"in_concrete", "level": 0.3, "day": 0.0})
 	k.opening(&"door", Vector2(9.0, Z0), 1.9, {"id": &"front", "style": &"glass", "door_kind": LandmarkDoor.Kind.DOUBLE, "h": 2.3, "locked": true})
 	for x: float in [4.4, 13.6]:
-		k.opening(&"shopfront", Vector2(x, Z0), 4.6, {"sill": 0.5, "h": 2.4})
+		k.opening(&"shopfront", Vector2(x, Z0), 4.6, {"sill": 0.5, "h": 2.4, "glass": &"in_glass_clear"})
 	k.opening(&"door", Vector2(12.0, Z1), 1.2, {"id": &"back", "style": &"metal_rust", "locked": true})
 	k.opening(&"door", Vector2(-16.2, -9.4), 1.1, {"id": &"machines", "style": &"metal"})
 	for q: int in LANES:

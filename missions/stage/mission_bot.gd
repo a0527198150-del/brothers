@@ -387,6 +387,8 @@ func walk_to(point: Vector3, reach: float = REACH_M, run: bool = true, sneak: bo
 			best_m = INF
 			continue
 		player.set_view(atan2(-way.x, -way.z), -0.1)
+		if sneak and not player.crouching:
+			player.set_crouching(true)
 		_hold(&"move_forward", true)
 		_hold(&"sprint", run and not sneak and _flat(next) > 2.0)
 		# No nearer to the next corner for a while: jump, search again, and at last a little help.
@@ -943,6 +945,50 @@ func photo(id: StringName) -> void:
 		await frames(2)
 		Input.action_release(&"fire")
 		await frames(25))
+
+
+## Photographs a target from where he stands (a window, a roof): zooms in with the wheel, one picture. False when it
+## is not in it.
+func photo_from_here(id: StringName, zoom_steps: int = 5) -> bool:
+	var index: int = _step_index
+	var node: Node3D = stage.actor(id)
+	if node == null:
+		return false
+	release_all()
+	await _wait_until_free()
+	if not stage.tools.is_open():
+		await press_action(&"evidence_camera")
+		for i: int in zoom_steps:
+			var wheel: InputEventMouseButton = InputEventMouseButton.new()
+			wheel.button_index = MOUSE_BUTTON_WHEEL_UP
+			wheel.pressed = true
+			Input.parse_input_event(wheel)
+			await frames(1)
+	for i: int in 12:
+		if step_over(index) or not is_instance_valid(node):
+			break
+		look_at(node.global_position + Vector3.UP * (0.0 if node.has_meta(&"size") else 1.1))
+		await get_tree().physics_frame
+	if scene_shot_s > 1.0:
+		await wait(1.0)
+	var eye: Camera3D = stage.tools.get_eye()
+	var fov: float = eye.fov
+	var distance: float = eye.global_position.distance_to(node.global_position) if is_instance_valid(node) else 0.0
+	await press_action(&"fire")
+	await frames(25)
+	stage.tools.close_view()
+	if not stage.tools.photos.has(id):
+		print("  bot: %s is not in the picture (%.0f m away, lens %.0f degrees)" % [id, distance, fov])
+		return false
+	return true
+
+
+## One short press of a key.
+func press_action(action: StringName) -> void:
+	Input.action_press(action)
+	await frames(2)
+	Input.action_release(action)
+	await frames(1)
 
 
 func _aim_and(id: StringName, tool_action: StringName, act: Callable) -> void:

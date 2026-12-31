@@ -17,7 +17,7 @@ const LIMIT_S: float = 1500.0
 const SETTLE_FRAMES: int = 20
 const SHOT_S: float = 1.6
 ## Save and load in the middle of a mission: "<id>~<step>".
-const RELOADS: Array[StringName] = [&"m_0_3~gear", &"m_1_1~tracks", &"m_1_3~escort"]
+const RELOADS: Array[StringName] = [&"m_0_3~gear", &"m_1_1~tracks", &"m_1_3~escort", &"m_1_6~faces"]
 const RELOAD_WAIT_FRAMES: int = 45
 
 var _missions: Array[StringName] = []

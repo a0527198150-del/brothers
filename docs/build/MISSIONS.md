@@ -312,7 +312,7 @@ the shot starts, `.on_camera(id)` = through a street camera of `data/cameras/`, 
 (titles `STAGE_CHAPTER_n`, `STAGE_CHAPTER_n_SUB`); the player skips with Space. Keep them under 20 seconds. Two rules of film: something
 moves in every shot, and the camera stands at eye height or clearly above it.
 
-**Small games** (`ui/minigames/<id>_minigame.gd`, extends `Minigame`): `lock` `{"pins": 3}`, `cable` `{"cables": 5}`, `serials` `{"items": [...], "enough": 3}` (things against a list, events `item_matched`; see `m_1_5.gd`) and the ones the
+**Small games** (`ui/minigames/<id>_minigame.gd`, extends `Minigame`): `lock` `{"pins": 3}`, `cable` `{"cables": 5}`, `serials` `{"items": [...], "enough": 3}` (things against a list, events `item_matched`; see `m_1_5.gd`), `microphone` `{"talk": "m16_door", "at": 0.66, "drift": 0.1, "others": [...], "notes": {5: "KEY"}}` (a directional microphone turned like a radio dial; see `m_1_6.gd`) and the ones the
 minigame area adds. `minigame()` opens with the step, `minigame_at(point, …)` with E at a use point. Leaving with Esc is no failure.
 
 ## 7. Texts, lines, voices
@@ -362,7 +362,7 @@ that stands still for four minutes fails with its step, the hint and who is wher
 
 He knows every step type. Where your mission needs more, write `autoplay(bot, step_id)`: do the special thing and return `true` (step
 done by you) or `false` (now his own way). Useful: `await bot.walk_to(point, reach, run, sneak)`, `walk_to_place(name)`, `use(id)`,
-`talk(id)`, `photo(id)`, `mark(id)`, `spot(id)`, `arrest(id)`, `take_down(id)`, `search(id)`, `take_shortcut(id)`, `drive_to(point)`,
+`talk(id)`, `photo(id)`, `photo_from_here(id)` (zooms in, does not walk), `press_action(&"flashlight")`, `mark(id)`, `spot(id)`, `arrest(id)`, `take_down(id)`, `search(id)`, `take_shortcut(id)`, `drive_to(point)`,
 `command(who, order, place)`, `run_course([places])` (roofs and fences: jumps over gaps, climbs, takes a ladder after a fall), `wait(s)`, `until(func, s)`, `wait_for(event, subject, s)`; before a choice `bot.answers[&"step"] = &"answer"`.
 Give every branch a variant:
 ```gdscript

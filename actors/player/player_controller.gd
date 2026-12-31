@@ -71,6 +71,8 @@ const SPRINT_FORWARD_DOT: float = 0.2
 @export var look: HumanLook
 ## Read the keyboard / mouse / pad (off for tests and cut-scenes).
 @export var input_enabled: bool = true
+## No "[E] ..." on the screen (a small game lies on it).
+var prompts_hidden: bool = false
 ## Capture the mouse for looking around.
 @export var capture_mouse: bool = true
 ## Make the over-the-shoulder camera the current camera.
@@ -1000,6 +1002,9 @@ func _scan_targets() -> void:
 					if not shout_key.is_empty():
 						action = ACTION_SHOUT
 						key = shout_key
+	if prompts_hidden:
+		action = NO_ACTION
+		key = ""
 	if action != _prompt_action or key != _prompt_key:
 		_prompt_action = action
 		_prompt_key = key

@@ -7,6 +7,7 @@ const MAX_RANGE_M: float = 120.0
 const THUMB_SIZE: Vector2i = Vector2i(256, 144)
 const PERSON_HEIGHT_M: float = 1.78
 const MIN_GOOD_PERSON: int = 45
+const MAX_PANES: int = 4
 
 
 ## {subjects: Array[StringName] best first, quality: int, good: ids that reach their minimum}.
@@ -25,6 +26,12 @@ static func judge(player: Node3D, camera: Camera3D, _zoom: float, blur: float) -
 		var thing: Node3D = node as Node3D
 		if thing != null and thing.is_visible_in_tree():
 			_score(player, camera, thing, PlayerGear._id_of(thing), thing.global_position + Vector3.UP * 0.8, 1.6, MIN_GOOD_PERSON, blur, found)
+	# What a mission wants photographed (MissionScript.photo_target).
+	for node: Node in tree.get_nodes_in_group(&"stage_photo"):
+		var wanted: Node3D = node as Node3D
+		if wanted != null and wanted.is_visible_in_tree():
+			var id: StringName = StringName(str(wanted.get_meta(&"cast_id", wanted.name)))
+			_score(player, camera, wanted, id, wanted.global_position, float(wanted.get_meta(&"size", 1.0)), MIN_GOOD_PERSON, blur, found)
 	found.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["quality"]) > int(b["quality"]))
 	var subjects: Array[StringName] = []
 	var good: Array[StringName] = []
@@ -62,12 +69,29 @@ static func _score(player: Node3D, camera: Camera3D, node: Node3D, id: StringNam
 		var point: Vector3 = center + Vector3.UP * height * part
 		var to_point: Vector3 = point - camera.global_position
 		# Stop a little before it, so the desk it lies on does not hide it.
-		if Ballistics.has_line(space, camera.global_position, point - to_point.normalized() * 0.12, exclude, true):
+		if _has_view(space, camera.global_position, point - to_point.normalized() * 0.12, exclude):
 			visible_share += 1.0 / 3.0
 	var fill: float = height / maxf(2.0 * at.z * tan(deg_to_rad(camera.fov) * 0.5), 0.001)
 	var quality: int = CombatMath.photo_quality(fill, Vector2(at.x, at.y).length() / 1.2, visible_share, blur, get_light(player))
 	if quality > 0:
 		out.append({"id": id, "quality": quality, "min": minimum})
+
+
+## Like Ballistics.has_line with smoke, but a picture is also taken through the panes and bars of a building
+## (InteriorKit.SEE_THROUGH_LAYER).
+static func _has_view(space: PhysicsDirectSpaceState3D, from: Vector3, to: Vector3, exclude: Array[RID]) -> bool:
+	if SmokeCloud.is_between(from, to):
+		return false
+	var skipped: Array[RID] = exclude.duplicate()
+	for i: int in MAX_PANES:
+		var hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, Ballistics.MASK_COVER, skipped))
+		if hit.is_empty():
+			return true
+		var pane: StaticBody3D = hit["collider"] as StaticBody3D
+		if pane == null or pane.collision_layer != InteriorKit.SEE_THROUGH_LAYER:
+			return false
+		skipped.append(hit["rid"] as RID)
+	return false
 
 
 ## Light for photos 0..1: day 1, night 0.35 (street lamps), the torch helps.

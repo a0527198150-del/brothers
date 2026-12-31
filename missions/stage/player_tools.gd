@@ -314,9 +314,11 @@ func _judge_photo(lens: Camera3D) -> Array[StringName]:
 
 
 func _photo_candidates() -> Array[Node3D]:
-	var list: Array[Node3D] = _candidates()
+	# The things first: a man in the same picture may end the step, and its checkpoint must know of them already.
+	var list: Array[Node3D] = []
 	for node: Node in get_tree().get_nodes_in_group(&"stage_photo"):
 		list.append(node as Node3D)
+	list.append_array(_candidates())
 	return list
 
 

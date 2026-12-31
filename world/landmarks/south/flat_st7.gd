@@ -100,7 +100,7 @@ func _plan(s: int, k: InteriorKit) -> Array:
 	k.room(&"bedroom", BEDROOM, {"floor": &"in_floor_wood_old", "wall": &"in_plaster_old", "ceiling": &"in_ceiling_old", "level": 0.35, "day": 0.1, "lamp": InteriorKit.LAMP_WARM})
 	k.opening(&"door", Vector2(-1.6, -4.4), 1.1, {"id": &"flat", "style": &"wood_dark"})
 	k.opening(&"gap", Vector2(-5.2, -6.4), 1.2, {"h": 2.1})
-	k.opening(&"window", Vector2(-5.2, 0.0), 1.9, {"sill": 0.85, "h": 1.6, "glass": &"in_glass_clear"})
+	k.opening(&"window", Vector2(-4.9, 0.0), 3.3, {"sill": 0.8, "h": 1.7, "glass": &"in_glass_clear"})
 	return [LIVING, BEDROOM]
 
 
@@ -120,7 +120,7 @@ func _furnish(s: int, k: InteriorKit, house: StairHouse) -> void:
 func _flat(k: InteriorKit) -> void:
 	k.enter(&"living")
 	k.lamp(&"bulb", Vector2(-5.2, -3.4), {"energy": 0.6})
-	k.put_wall(&"curtains", &"front", -5.2, {"w": 2.4, "color": Color(0.35, 0.33, 0.27)})
+	k.put_wall(&"curtains", &"front", -4.9, {"w": 4.6, "color": Color(0.35, 0.33, 0.27)})
 	k.put(&"dust_sheet", Vector3(-7.9, 0.0, -4.4), PI * 0.5, {"w": 1.9, "d": 0.9, "h": 0.8})
 	k.put(&"chair", Vector3(-6.6, 0.0, -0.9), PI + 0.4, {})
 	k.put(&"crate", Vector3(-3.9, 0.0, -0.75), 0.05, {"s": Vector3(0.6, 0.6, 0.5), "cover": false})
@@ -162,7 +162,7 @@ func _loose_step(s: int, at: Vector3) -> void:
 
 func _on_step(who: Node3D, s: int) -> void:
 	var body: CharacterBody3D = who as CharacterBody3D
-	if body == null or Vector2(body.velocity.x, body.velocity.z).length() < CREAK_SPEED_MPS:
+	if body == null or body.get(&"crouching") == true or Vector2(body.velocity.x, body.velocity.z).length() < CREAK_SPEED_MPS:
 		return
 	KitServices.play_at(self, "res://audio/sfx/floor_creak.wav", body.global_position, 20.0)
 	creaked.emit(s)

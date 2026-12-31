@@ -112,6 +112,10 @@ func _exit_tree() -> void:
 	RadioSystem.reception = 1.0
 	RadioSystem.aimed_unit = &""
 	for id: StringName in _known.keys():
+		# The next world registers its own officers; those of this one must not answer there.
+		RadioSystem.unregister_unit(id)
+		RadioSystem.unit_positions.erase(id)
+		CameraSystem.unit_positions.erase(id)
 		MapMarkers.remove_marker(StringName(MARKER % id))
 
 
