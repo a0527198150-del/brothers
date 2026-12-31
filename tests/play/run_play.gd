@@ -9,6 +9,7 @@ extends SceneTree
 ##   --verbose                   every step the bot takes
 ##   --from=chase --until=notebook   only a part: jumps to the first step, stops before the second (while you write)
 ##   --shots=/tmp/shots          a picture at every step (needs a screen: xvfb-run, no --headless)
+##   --every=3                   with --shots: also one every 3 seconds of play (chases, jumps)
 ##   --state                     the full world state when a mission hangs or fails
 ## Exit code 0 = all passed. A mission that hangs is reported with its step, the place of the player and what is on stage.
 
@@ -23,6 +24,7 @@ var _missions: Array[StringName] = []
 var _verbose: bool = false
 var _dump: bool = false
 var _shots_dir: String = ""
+var _every_s: float = 0.0
 var _from: StringName = &""
 var _until: StringName = &""
 var _passed: int = 0
@@ -61,6 +63,8 @@ func _read_args() -> void:
 		elif arg.begins_with("--shots="):
 			_shots_dir = arg.trim_prefix("--shots=")
 			DirAccess.make_dir_recursive_absolute(_shots_dir)
+		elif arg.begins_with("--every="):
+			_every_s = arg.trim_prefix("--every=").to_float()
 		elif arg.begins_with("--from="):
 			_from = StringName(arg.trim_prefix("--from="))
 		elif arg.begins_with("--until="):
@@ -136,6 +140,8 @@ func _play(full_name: StringName) -> void:
 	while bool(bot.get("is_playing")) and float(ticks) / float(Engine.physics_ticks_per_second) < LIMIT_S:
 		await physics_frame
 		ticks += 1
+		if _every_s > 0.0 and not _shots_dir.is_empty() and ticks % maxi(1, int(_every_s * float(Engine.physics_ticks_per_second))) == 0:
+			_picture(StringName("t%03d" % int(float(ticks) / float(Engine.physics_ticks_per_second))), world, id, 0)
 		if _until != &"" and (manager.call(&"get_current_step_id") as StringName) == _until:
 			bot.call(&"stop")
 			manager.call(&"abandon_mission")

@@ -27,6 +27,8 @@ const FLOOR_M: float = 2.4
 const LADDERS_GROUP: StringName = &"landmark_ladders"
 const LADDER_M: float = 45.0
 const LADDER_S: float = 20.0
+const COURSE_REACH_M: float = 1.4
+const EDGE_M: float = 0.75
 const STUCK_JUMP_S: float = 1.2
 const REPEAT_S: float = 1.0
 const TACKLE_M: float = 1.9
@@ -53,6 +55,8 @@ var hold_tackle_m: float = 0.0
 var scene_shot_s: float = 0.4
 ## How often he had to be helped over an obstacle.
 var helped: int = 0
+## How often he fell from a course and climbed up again (run_course).
+var falls: int = 0
 ## What he answers in ask() steps: step id -> answer id (default the first), and in yes_no() steps: step id -> bool.
 var answers: Dictionary = {}
 ## The way through the mission that is tried (MissionScript.variants()), &"" = the normal one.
@@ -438,6 +442,71 @@ func _find_way(point: Vector3, reach: float = 1.2) -> void:
 		_way = grid.find_path(player.global_position, Vector3(point.x, player.global_position.y, point.z), maxf(1.2, reach * 0.8))
 	if _way.is_empty() and verbose:
 		print("    no way found from %s to %s" % [player.global_position.snappedf(0.1), point.snappedf(0.1)])
+
+
+## Runs along places over roofs and fences (parkour): straight to each one, jumps where the ground ends or something low
+## stands in the way, and climbs back with a ladder when he fell. [param enough] = stop when it says true.
+func run_course(place_ids: Array[StringName], enough: Callable = Callable()) -> void:
+	var index: int = _step_index
+	for place_id: StringName in place_ids:
+		var point: Vector3 = MissionManager.get_location_position(place_id) if MissionManager.has_location(place_id) else stage.place_position(place_id)
+		var best_m: float = INF
+		var waited_s: float = 0.0
+		while not _is_stopped and MissionManager.has_active_mission() and _step_s < STEP_LIMIT_S and _flat(point) > COURSE_REACH_M:
+			if enough.is_valid() and bool(enough.call()):
+				release_all()
+				return
+			await get_tree().physics_frame
+			if player.mode != PlayerController.Mode.NORMAL or not player.input_enabled:
+				continue
+			if player.is_on_floor() and point.y - player.global_position.y > FLOOR_M:
+				release_all()
+				falls += 1
+				if not await _take_ladder(point) and not await _take_any_ladder(point):
+					helped += 1
+					_put(point)
+				best_m = INF
+				continue
+			var way: Vector3 = point - player.global_position
+			way.y = 0.0
+			player.set_view(atan2(-way.x, -way.z), -0.1)
+			_hold(&"move_forward", true)
+			_hold(&"sprint", true)
+			_hold(&"jump", player.is_on_floor() and _must_jump(way.normalized()) and not Input.is_action_pressed(&"jump"))
+			waited_s = 0.0 if way.length() < best_m - 0.1 else waited_s + get_physics_process_delta_time()
+			best_m = minf(best_m, way.length())
+			if waited_s > STUCK_S:
+				helped += 1
+				if verbose:
+					print("    helped on the course at %s on the way to %s%s" % [player.global_position.snappedf(0.1), place_id, _touching()])
+				_put(point)
+				best_m = INF
+	if MissionManager.step_index == index or not MissionManager.has_active_mission():
+		release_all()
+
+
+## The ground ends in front of him, or something up to the chest stands there.
+func _must_jump(way: Vector3) -> bool:
+	var space: PhysicsDirectSpaceState3D = stage.get_world_3d().direct_space_state
+	var feet: Vector3 = player.global_position
+	var ahead: Vector3 = feet + way * EDGE_M
+	var down: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(ahead + Vector3.UP * 0.6, ahead + Vector3.DOWN * 3.0, Constants.PHYSICS_LAYER_WORLD)
+	if space.intersect_ray(down).is_empty():
+		return true
+	var low: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(feet + Vector3.UP * 0.3, feet + Vector3.UP * 0.3 + way * EDGE_M, Constants.PHYSICS_LAYER_WORLD)
+	return not space.intersect_ray(low).is_empty()
+
+
+## The nearest ladder up when none ends beside the point itself (the rest of the way is a course again).
+func _take_any_ladder(point: Vector3) -> bool:
+	var best: Node3D = null
+	for node: Node in get_tree().get_nodes_in_group(LADDERS_GROUP):
+		var ladder: Node3D = node as Node3D
+		var foot: Vector3 = ladder.call(&"get_bottom")
+		if absf(foot.y - player.global_position.y) < FLOOR_M * 1.5 and float((ladder.call(&"get_top") as Vector3).y) > point.y - FLOOR_M \
+				and (best == null or _flat(foot) < _flat(best.call(&"get_bottom") as Vector3)):
+			best = ladder
+	return best != null and await _take_ladder(best.call(&"get_top") as Vector3)
 
 
 ## Another floor or a roof: takes the cast climb that leads there or the stairs, else is put there.

@@ -145,7 +145,7 @@ func test_world_has_the_places_and_their_locations() -> void:
 	await get_tree().physics_frame
 	var m: LandmarkManager = LandmarkManager.find(get_tree())
 	assert_not_null(m, "the world brings a LandmarkManager")
-	assert_eq(m.get_ids().size(), LandmarksSouthQuarter.ENTRIES.size(), "all places of the district")
+	assert_eq(m.get_ids().size(), LandmarksSouthQuarter.ENTRIES.size() + LandmarksOldMarket.ENTRIES.size(), "all places of the city's districts")
 	for id: StringName in [&"loc_grocery", &"loc_warehouse_st9_back", &"loc_roof_st9", &"loc_garage_st11_inside", &"loc_warehouse_st9_office", &"loc_house_st11_boss_room", &"loc_station_basement",
 			&"loc_station_room_office"]:
 		assert_true(MissionManager.get_location_position(id) != Vector3.ZERO, "location %s" % id)

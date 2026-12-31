@@ -9,6 +9,8 @@ extends CharacterBody3D
 ## Origin at the feet. Kids are never targeted by F (their ArrestableComponent refuses it).
 
 ## G was pressed: every ArrestableComponent within [param radius_m] already got receive_shout().
+## He fell deep, got up again and limps for a few seconds (nobody gets hurt by a fall).
+signal stumbled(fall_m: float)
 signal shouted(origin: Vector3, radius_m: float, line_key: String, kneel_command: bool)
 ## F tackle finished (success = the suspect is down).
 signal tackle_attempted(target: Node3D, success: bool)
@@ -96,6 +98,8 @@ var peeking: bool = false
 var next_cover: Array[Vector3] = []
 ## Walks a prisoner by the arm: no running (partE §3.3).
 var escorting: bool = false
+## Seconds he still limps after a deep fall.
+var limp_left_s: float = 0.0
 
 var _rig: Node3D
 var _pitch_node: Node3D
@@ -132,6 +136,8 @@ var _silent_s: float = 0.0
 var _cover_path: Array[Vector3] = []
 var _cover_run_s: float = 0.0
 var _arm_length: float = 0.0
+## Highest point since he last stood on the ground (INF = he stands).
+var _fall_from_y: float = INF
 
 
 func _ready() -> void:
@@ -142,6 +148,7 @@ func _ready() -> void:
 	if look == null:
 		look = HumanLook.police_officer()
 	rng.randomize()
+	add_to_group(&"player")
 	collision_layer = Constants.PHYSICS_LAYER_CHARACTERS
 	collision_mask = Constants.PHYSICS_LAYER_WORLD | Constants.PHYSICS_LAYER_VEHICLES
 	_build_body()
@@ -658,6 +665,9 @@ func _move_normal(delta: float) -> void:
 	elif crouching:
 		speed = tuning.crouch_speed
 	speed *= gear.get_speed_factor()
+	if limp_left_s > 0.0:
+		limp_left_s -= delta
+		speed *= tuning.limp_speed_factor
 	if gear.view_mode != PlayerGear.View.NONE:
 		speed *= 0.5
 	if in_cover and (peeking or _peek_back):
@@ -690,6 +700,7 @@ func _move_normal(delta: float) -> void:
 		velocity.y -= tuning.gravity * delta
 	move_and_slide()
 	StepClimb.climb(self, target_velocity)
+	_watch_fall()
 	if in_cover:
 		_cover_point = global_position + (_cover_point - global_position).project(_cover_normal)
 	var flat_speed: float = Vector2(velocity.x, velocity.z).length()
@@ -703,6 +714,20 @@ func _move_normal(delta: float) -> void:
 	model.move_speed = flat_speed * (0.6 if in_cover else 1.0)
 	if turned_to_view and flat_speed > 0.2 and Vector3(velocity.x, 0.0, velocity.z).dot(get_facing()) < -0.3:
 		model.move_speed = -model.move_speed
+
+
+## A deep fall ends on the ground: down for a moment, then he limps.
+func _watch_fall() -> void:
+	if not is_on_floor():
+		_fall_from_y = global_position.y if _fall_from_y == INF else maxf(_fall_from_y, global_position.y)
+		return
+	var fall_m: float = 0.0 if _fall_from_y == INF else _fall_from_y - global_position.y
+	_fall_from_y = INF
+	if fall_m < tuning.stumble_fall_m or mode != Mode.NORMAL:
+		return
+	limp_left_s = tuning.limp_s
+	_set_mode(Mode.FALLEN, tuning.stumble_s)
+	stumbled.emit(fall_m)
 
 
 func _move_wounded(delta: float) -> void:
@@ -786,15 +811,25 @@ func _try_climb() -> bool:
 	var height: float = top.y - global_position.y
 	if height < tuning.climb_min_height or height > tuning.climb_max_height:
 		return false
+	var lands_at: Vector3 = Vector3(hit_point.x, top.y + 0.05, hit_point.z) + facing * (tuning.capsule_radius + 0.35)
+	if _is_way_barred(Vector3(global_position.x, top.y + 0.9, global_position.z), lands_at + Vector3.UP * 0.85):
+		return false
 	_climb_total_s = tuning.climb_time_s
 	_climb_first_leg = 0.55
 	_climb_from = global_position
 	_climb_top = Vector3(global_position.x, top.y + 0.05, global_position.z)
-	_climb_to = Vector3(hit_point.x, top.y + 0.05, hit_point.z) + facing * (tuning.capsule_radius + 0.35)
+	_climb_to = lands_at
 	_facing_yaw = atan2(-facing.x, -facing.z)
 	_leave_cover()
 	_set_mode(Mode.CLIMBING, tuning.climb_time_s)
 	return true
+
+
+## Bars, glass or the guard of a roof's edge behind the obstacle: he would climb into nothing.
+func _is_way_barred(from: Vector3, to: Vector3) -> bool:
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, to, Constants.PHYSICS_LAYER_WORLD | Constants.PHYSICS_LAYER_VEHICLES)
+	query.exclude = [get_rid()]
+	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
 
 ## Climbs a ladder (landmarks): from here straight to [param via] (the first [param first_leg] of the time), then to

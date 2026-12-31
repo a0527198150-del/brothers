@@ -87,6 +87,8 @@
 		"fox_man": {"name_key": "CHAR_FOX_MAN", "kind": "suspect", "pitch": 1.0, "base": "suspect", "look": {"shirt": "#eceef1", "pants": "#141519", "jacket": "#141519", "hat": "none"}},
 		"hill_guard": {"name_key": "CHAR_HILL_GUARD", "kind": "suspect", "pitch": 1.0, "base": "suspect", "look": {"shirt": "#b9bec4", "pants": "#7f858c", "jacket": "#9aa0a7", "hat": "ball_cap", "hat_color": "#6b7178"}},
 		"racer": {"name_key": "CHAR_RACER", "kind": "suspect", "pitch": 1.0, "base": "suspect", "look": {"shirt": "#17171a", "pants": "#1d1d22", "jacket": "#4b2a63", "hat": "none"}},
-		"shadow_man": {"name_key": "CHAR_SHADOW_MAN", "kind": "suspect", "pitch": 1.0, "base": "suspect", "look": {"shirt": "#131316", "pants": "#131316", "jacket": "#19191d", "hat": "knit_cap", "hat_color": "#0f0f12"}}
+		"shadow_man": {"name_key": "CHAR_SHADOW_MAN", "kind": "suspect", "pitch": 1.0, "base": "suspect", "look": {"shirt": "#131316", "pants": "#131316", "jacket": "#19191d", "hat": "knit_cap", "hat_color": "#0f0f12"}},
+		"barber": {"name_key": "CHAR_BARBER", "kind": "civilian", "pitch": 0.94, "base": "civilian", "look": {"height": 1.7, "build": 0.6, "skin": 1, "hair": "short", "hair_color": "#8d8a84", "shirt": "#e6e8ea", "pants": "#2b2f36", "jacket": "#dfe4e8", "hat": "none"}},
+		"franco": {"name_key": "CHAR_FRANCO", "kind": "suspect", "pitch": 0.86, "look": {"height": 1.78, "build": 1.0, "skin": 0, "hair": "short", "hair_color": "#2b2420", "beard": "stubble", "shirt": "#7a2f2a", "pants": "#2a2622", "jacket": "#4a3a2c", "hat": "none"}}
 	}
 }

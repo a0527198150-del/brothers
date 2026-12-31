@@ -192,6 +192,25 @@ def range_shots():
     return x
 
 
+def glass_crack():
+    x = silence(0.45)
+    for q, at in enumerate([0.0, 0.05, 0.11, 0.24]):
+        add(x, click(70 + q, 3100.0 + 500.0 * q, 0.08), at, 1.0 - 0.18 * q)
+        add(x, tones(0.12, [(4200.0 + 610.0 * q, 0.5, 1.0), (6900.0 + 300.0 * q, 0.3, 0.6)], 0.02), at, 0.5)
+    return x
+
+
+def glass_break():
+    r = random.Random(77)
+    x = silence(1.5)
+    add(x, decay(biquad(noise(0.4, 78), "hp", 2600.0), 0.07, 0.0005), 0.0, 1.2)
+    for q in range(34):
+        at = r.uniform(0.0, 1.0) ** 1.6 * 1.2
+        f = r.uniform(2400.0, 8200.0)
+        add(x, tones(0.25, [(f, 0.6, 1.0), (f * 1.47, 0.35, 0.6)], r.uniform(0.02, 0.06)), at, 0.5 * (1.1 - at * 0.7))
+    return x
+
+
 def dog_bark():
     x = silence(1.3)
     for q, t in enumerate((0.0, 0.36, 0.86)):
@@ -215,6 +234,7 @@ SOUNDS = {
     "door_wood": (door_wood, 0.6), "door_metal": (door_metal, 0.7), "door_slide": (door_slide, 0.55), "door_roller": (door_roller, 0.7),
     "door_vault": (door_vault, 0.8), "door_breach": (door_breach, 0.95), "door_lock": (door_lock, 0.5), "floor_creak": (floor_creak, 0.6),
     "lift_ding": (lift_ding, 0.5), "ladder_step": (ladder_step, 0.45), "range_shots": (range_shots, 0.6), "dog_bark": (dog_bark, 0.7),
+    "glass_crack": (glass_crack, 0.5), "glass_break": (glass_break, 0.75),
 }
 
 

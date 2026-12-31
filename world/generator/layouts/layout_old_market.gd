@@ -24,6 +24,7 @@ static func build(seed_value: int = SEED) -> DistrictLayout:
 	LayoutKit.street_z(lay, "market_border", "CITY_ST_TAILORS", X_BORDER, 1545.0, 2447.0, 6.0, {"surface": "asphalt_old", "sidewalk": 3.0})
 	LayoutKit.street_x(lay, "market_quay", "CITY_ST_RIVER_QUAY", 1545.0, 480.0, X_BORDER, 6.0, {"surface": "cobble", "speed_kmh": 30.0})
 	LayoutKit.street_z(lay, "market_quay_link", "CITY_ST_WEAVERS", 480.0, 1545.0, 1627.0, 6.0, {"surface": "cobble", "speed_kmh": 30.0})
+	LayoutKit.call_extra(lay, LayoutKit.landmark_list_path(lay), &"apply_lots")
 	var xs: Array[StringName] = [&"market_ave_480", &"market_ave_760", &"market_border"]
 	var o: Dictionary = {"depth": 18.0, "min_w": 9.0, "max_w": 17.0, "center": "yard", "center_options": {"clutter": true}}
 	LayoutKit.fill_grid(lay, xs, zs, o)

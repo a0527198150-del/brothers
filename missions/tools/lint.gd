@@ -35,6 +35,13 @@ func _run() -> void:
 	for id: StringName in ids:
 		var lines: Array[String] = lint.call(&"check", id)
 		if world != null:
+			# The buildings of the mission stand, so that people inside them have a floor.
+			var places: Node = world.get_tree().get_first_node_in_group(&"landmark_manager")
+			for landmark_id: StringName in lint.call(&"get_landmarks", id):
+				if places != null and bool(places.call(&"has_landmark", landmark_id)):
+					places.call(&"require", landmark_id, true)
+			await physics_frame
+			await physics_frame
 			lines.append_array(lint.call(&"check_world", id, world))
 		count += lines.size()
 		for line: String in lines:
