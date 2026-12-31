@@ -238,6 +238,20 @@ func resolve_quality_level() -> int:
 	return Constants.QUALITY_DEFAULT
 
 
+## The hardware check calls this at its end: [param level] is what QUALITY_AUTO stands for from now on. A level the
+## player chose himself stays. Applied by the caller (apply_graphics) when it was the automatic one.
+func save_auto_level(level: int) -> Error:
+	var cfg: ConfigFile = ConfigFile.new()
+	var err: Error = cfg.load(path)
+	if err != OK and err != ERR_FILE_NOT_FOUND:
+		return err
+	cfg.set_value(SECTION_GRAPHICS, KEY_AUTO_LEVEL, clampi(level, Constants.QUALITY_LOW, Constants.QUALITY_HIGH))
+	var dir: String = path.get_base_dir()
+	if not dir.is_empty() and not DirAccess.dir_exists_absolute(dir):
+		DirAccess.make_dir_recursive_absolute(dir)
+	return cfg.save(path)
+
+
 ## Graphics group: quality preset, then the player's own 3D scale and fps cap on top, shadows, V-Sync, window.
 func apply_graphics(tree: SceneTree) -> void:
 	var game_state: Node = _autoload(tree, &"GameState")

@@ -6,8 +6,8 @@ extends RefCounted
 ## Values marked "proposal" are ours (not decided in the plan) and are tuned after the family's stage-0 report.
 
 # --- Version / locale -------------------------------------------------------------------------------
-const GAME_VERSION: String = "0.1.0"
-const BUILD_STAGE: int = 0
+const GAME_VERSION: String = "0.2.0"
+const BUILD_STAGE: int = 1
 const GAME_LOCALE: String = "he"
 
 # --- Scene paths (stage 0). The menu, world and tool agents may move these; keep the constant names. ------

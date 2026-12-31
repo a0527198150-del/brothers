@@ -1,13 +1,17 @@
-#!/bin/sh
-# Builds dist/TrumdorPolice_stageN_vX.Y.zip from a fresh export. Usage: tools/release/make_zip.sh stage0 0.1
-set -e
+#!/bin/bash
+# Builds dist/TrumdorPolice_stageN_vX.Y.zip from a fresh export. Usage: tools/release/make_zip.sh stage1 0.2 [--quick]
+# Before the zip: unit tests, content check, and the exported pack itself (every mission with the bot, tools/ci/play_pack.sh).
+# --quick leaves out the unit tests and the missions (only when they just passed on this very commit).
+set -eu
 cd "$(dirname "$0")/../.."
 godot --headless --path . --import
-godot --headless --path . -s res://tests/run_tests.gd
 python3 tools/content_check.py
-mkdir -p build dist /tmp/trumdor_pkg
+mkdir -p build dist
 godot --headless --path . --export-release "Windows Desktop" build/TrumdorPolice.exe
-rm -rf /tmp/trumdor_pkg/*
-cp build/TrumdorPolice.exe tools/release/*.txt tools/release/*.bat /tmp/trumdor_pkg/
-python3 -c "import zipfile,os,sys;z=zipfile.ZipFile(sys.argv[1],'w',zipfile.ZIP_DEFLATED,compresslevel=9);[z.write(os.path.join('/tmp/trumdor_pkg',f),f) for f in sorted(os.listdir('/tmp/trumdor_pkg'))];z.close()" "dist/TrumdorPolice_$1_v$2.zip"
+godot --headless --path . --export-pack "Windows Desktop" build/game.pck
+if [ "${3:-}" != "--quick" ]; then
+	tools/ci/test_parallel.sh 4
+	tools/ci/play_pack.sh build/game.pck 3 all
+fi
+python3 tools/release/pack_zip.py "dist/TrumdorPolice_$1_v$2.zip"
 sha256sum "dist/TrumdorPolice_$1_v$2.zip"

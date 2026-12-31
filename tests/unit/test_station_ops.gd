@@ -316,3 +316,20 @@ func test_autoload_is_in_the_save_file() -> void:
 	for pair: Array in SaveSystem.SECTIONS:
 		sections.append(str(pair[1]))
 	assert_true(sections.has("StationOps") and sections.has("CaseFiles"))
+
+
+## The combat bus outlives every world: a bridge that is gone must not count for the next one.
+func test_a_closed_world_no_longer_counts_lives_saved() -> void:
+	var bus: CombatBus = CombatBus.get_bus()
+	for i: int in 3:
+		var bridge: CombatBridge = CombatBridge.new()
+		bridge.setup(null)
+		if i < 2:
+			bridge.free()
+		else:
+			bus.life_saved.emit(null)
+			bus.shot_prevented.emit(null)
+			bridge.free()
+	bus.life_saved.emit(null)
+	assert_eq(StationOps.stats.get_value(&"lives_saved"), 1)
+	assert_eq(StationOps.stats.get_value(&"shootings_prevented"), 1)

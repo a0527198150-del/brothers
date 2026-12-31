@@ -955,6 +955,7 @@ func _check_district() -> void:
 	var now: int = get_district_at(get_player_position())
 	if now != district:
 		district = now
+		hud.show_district(district)
 		district_changed.emit(district)
 
 

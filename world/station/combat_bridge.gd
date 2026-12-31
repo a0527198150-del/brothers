@@ -26,13 +26,23 @@ func setup(station_link: StationLink) -> void:
 	var bus: Object = (load(BUS_PATH) as GDScript).call(&"get_bus")
 	_hook(bus, &"trace_collected", on_trace)
 	_hook(bus, &"photo_taken", on_photo)
-	_hook(bus, &"life_saved", func(_suspect: Variant) -> void: StationOps.stats.add(&"lives_saved"))
-	_hook(bus, &"shot_prevented", func(_suspect: Variant) -> void: StationOps.stats.add(&"shootings_prevented"))
+	# Methods, not lambdas: the bus outlives this node, and a lambda without self stays connected (it counted twice in the
+	# next world, and Godot crashed at exit when the bus was freed after the script).
+	_hook(bus, &"life_saved", _on_life_saved)
+	_hook(bus, &"shot_prevented", _on_shot_prevented)
 
 
 static func _hook(bus: Object, signal_name: StringName, target: Callable) -> void:
 	if bus != null and bus.has_signal(signal_name):
 		bus.connect(signal_name, target)
+
+
+func _on_life_saved(_suspect: Variant) -> void:
+	StationOps.stats.add(&"lives_saved")
+
+
+func _on_shot_prevented(_suspect: Variant) -> void:
+	StationOps.stats.add(&"shootings_prevented")
 
 
 ## A trace was put in a bag. Returns the id of the evidence ("" when it is of no use for a case).

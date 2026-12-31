@@ -49,6 +49,8 @@ static func _mesh_for(state: StringName) -> ArrayMesh:
 			mb.add_box(&"st_flag_blue", Transform3D(Basis.IDENTITY, Vector3(0.0, 0.0, -0.215)), Vector3(0.2, 0.18, 0.012), Color(0.4, 0.4, 0.4), false)
 		_:
 			mb.add_box(&"st_yellow", Transform3D(Basis.IDENTITY, Vector3(0.0, 0.115, 0.0)), Vector3(0.24, 0.03, 0.44), Color.WHITE, false)
-	var mesh: ArrayMesh = StationMaterials.commit(mb, "Head", false).mesh as ArrayMesh
+	var made: MeshInstance3D = StationMaterials.commit(mb, "Head", false)
+	var mesh: ArrayMesh = made.mesh as ArrayMesh
+	made.free()
 	_meshes[state] = mesh
 	return mesh
