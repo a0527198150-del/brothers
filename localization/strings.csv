@@ -5236,7 +5236,6 @@ LM_SIGN_FISH,דגים טריים
 LM_SIGN_KEYS,מפתחות ומנעולים
 LM_ROOF_UP,לטפס לגג
 CHAR_BARBER,הספר
-CHAR_FRANCO,לואי פרנקו
 MISSION_1_4_TITLE,המרדף על הגגות
 MISSION_1_4_PLACE,"עליית הגג מעל המספרה ברחוב 2, ומשם הגגות הצמודים של השוק הישן"
 MISSION_1_4_TIME,יום
@@ -5297,3 +5296,120 @@ DLG_M14_WATCH_1,שעון יפה. על הגב יש חותם של משכון.
 DLG_M14_WATCH_2,מצאתי אותו.
 DLG_M14_WATCH_3,כן. על היד של מישהו.
 DLG_M14_OUTRO_1,"נשר 1, כאן מוקד. הספר מרחוב 2 מוסר תודה. הוא מחפש דייר חדש לעלייה, כזה שיוצא בדלת. סוף."
+LM_SIGN_PAWN,משכון פרנקו
+LM_NEON_PAWN,קונים
+LM_PAWN_RULE,"בלי שאלות, בלי החזרות"
+CHAR_WATCHMAKER,גרשון השען
+CHAR_MUSICIAN,אמנון הנגן
+CHAR_CARPENTER,נחום הנגר
+MINIGAME_SERIALS_TITLE,המספרים על המדף
+MINIGAME_SERIALS_HELP,מה מכאן נמצא ברשימת התלונות? חיצים או עכבר לבחור · [{use}] זה מהרשימה · [{leave}] לתת סימן
+MINIGAME_SERIALS_NUMBER,מס׳ {n}
+MINIGAME_SERIALS_ROW,"{thing}, מספר {n}"
+MINIGAME_SERIALS_ROW_FOUND,נמצא! {thing} {n}: {owner}
+MINIGAME_SERIALS_WRONG,המספר הזה לא ברשימה. פרנקו מרים את הראש.
+MINIGAME_SERIALS_RIGHT,זה מהרשימה!
+MINIGAME_SERIALS_ENOUGH,"מספיק לתיק. אפשר לתת סימן, או לחפש גם את השאר"
+MINIGAME_SERIALS_SUSPECTS,פרנקו: ״מה יש שם כל כך הרבה לבדוק?״
+MISSION_1_5_TITLE,חנות המשכון
+MISSION_1_5_PLACE,"״משכון פרנקו״, רחוב התבלינים בשוק הישן"
+MISSION_1_5_TIME,יום
+MISSION_1_5_WEATHER,בהיר
+MISSION_1_5_SOURCE,הגובה הגבוה מהגגות. על השעון שנפל לו יש חותם של משכון.
+MISSION_1_5_SUSPECTS,"לואי ״ביג לו״ פרנקו, בעל החנות. קונה בלי לשאול שאלות."
+MISSION_1_5_GEAR,"בגדים אזרחיים, שעון של רפי עם סימן בפנים, רשימת התלונות בטאבלט."
+MISSION_1_5_TEAM,"רפי (מעבר לרחוב), מאיר ורעם (הדלת האחורית)."
+MISSION_1_5_NOTE,״מספר אחד זה מקרה. שלושה מספרים זה תיק.״
+MISSION_1_5_UNLOCK,"1.6, משימת שותף – רפי 2. מצלמה ישנה אחת נשארת בלי בעלים."
+MISSION_1_5_OBJ_LEAD,לשמוע מהגובה איפה מכר את השעונים
+MISSION_1_5_OBJ_SELL,למכור לפרנקו את השעון המסומן
+MISSION_1_5_OBJ_GOODS,למצוא על המדף סחורה מרשימת התלונות
+MISSION_1_5_OBJ_FRANCO,לעצור את פרנקו ולהציל את הפנקס
+MISSION_1_5_OPT_ALL_SIX,למצוא את כל 6 החפצים מהרשימה
+MISSION_1_5_OPT_DRY,להציל את הפנקס יבש
+MISSION_1_5_HINT_CELL,גש לתאים בתחנה ודבר עם הגובה דרך הסורג [E]
+MISSION_1_5_HINT_CONFESS,הוא מתחיל לדבר
+MISSION_1_5_HINT_RAFI,[E] דבר עם רפי בחדר הצוות
+MISSION_1_5_HINT_CLOTHES,"החלף לבגדים אזרחיים, בארון בחדר הצוות"
+MISSION_1_5_HINT_DRIVE,סע לרחוב התבלינים בשוק הישן
+MISSION_1_5_HINT_ENTER,"[E] פתח את הדלת וגש לדלפק, כמו לקוח"
+MISSION_1_5_HINT_FRANCO,[E] דבר עם פרנקו
+MISSION_1_5_HINT_DOUBT,פרנקו לא אוהב ניירות. נסה תשובה אחרת
+MISSION_1_5_HINT_BOUGHT,"הוא קונה, בלי שאלות"
+MISSION_1_5_HINT_FOLLOW,"לך אחרי פרנקו לחדר האחורי, דרך המעבר מימין לדלפק"
+MISSION_1_5_HINT_GOODS,[E] השווה את המספרים על המדף לרשימת התלונות
+MISSION_1_5_HINT_SIGN,אתה נותן את הסימן
+MISSION_1_5_HINT_SINK,"עצור את פרנקו לפני שהפנקס במים! [G] צעק, [F] הפל"
+MISSION_1_5_HINT_WET,הפנקס נרטב
+MISSION_1_5_HINT_CUFF,אזוק את פרנקו (החזק F)
+MISSION_1_5_HINT_BOOK,[E] קח את הפנקס של פרנקו
+MISSION_1_5_PROMPT_CLOTHES,ללבוש בגדים אזרחיים
+MISSION_1_5_PROMPT_SHELF,להשוות מספרים לרשימה
+MISSION_1_5_SCORE_WET,חצי מהפנקס נמחק במים
+MISSION_1_5_SCORE_LOOKED,פרנקו שם לב שאתה מסתכל יותר מדי
+MISSION_1_5_FAIL_BOOK,הפנקס במים
+MISSION_1_5_SCENE_TITLE,בבוקר שאחרי
+MISSION_1_5_SCENE_SUB,לובי התחנה
+MISSION_1_5_CHOICE_PRESS,השעון שנפל לך. מה הוא יספר לנו?
+MISSION_1_5_CHOICE_PRESS_STAMP,על הגב יש חותם של משכון. אני יודע לקרוא.
+MISSION_1_5_CHOICE_PRESS_OTHERS,כמה עוד שעונים כאלה היו לך?
+MISSION_1_5_CHOICE_PRESS_WATER,קח מים. ותחשוב רגע.
+MISSION_1_5_CHOICE_PRICE,פרנקו הופך את השעון: ״ומאיפה זה הגיע?״
+MISSION_1_5_CHOICE_PRICE_MATTER,זה משנה?
+MISSION_1_5_CHOICE_PRICE_FOUND,מצאתי אותו.
+MISSION_1_5_CHOICE_PRICE_RECEIPT,יש לי קבלה בבית.
+MISSION_1_5_THING_WATCH,שעון כיס
+MISSION_1_5_THING_RADIO,רדיו ישן
+MISSION_1_5_THING_DRILL,מקדחה
+MISSION_1_5_THING_CAMERA,מצלמה ישנה
+MISSION_1_5_THING_TRUMPET,חצוצרה
+MISSION_1_5_THING_LAPTOP,מחשב נייד
+MISSION_1_5_THING_GLASSES,משקפת
+MISSION_1_5_OWNER_WATCH,גרשון השען
+MISSION_1_5_OWNER_DRILL,נחום הנגר
+MISSION_1_5_OWNER_TRUMPET,אמנון הנגן
+MISSION_1_5_OWNER_LAPTOP,ליאור הסטודנט
+MISSION_1_5_OWNER_RADIO,אברהם נהג המונית
+MISSION_1_5_OWNER_GLASSES,דב צופה הציפורים
+DLG_M15_INTRO_1,"נשר 1, כאן מוקד. הדייר מהעלייה בתא, והוא רוצה לדבר. עבור."
+DLG_M15_CELL_1,כמה זמן אני יושב פה?
+DLG_M15_CELL_2,תלוי כמה זמן ייקח לך לספר על השעון.
+DLG_M15_PRESS_STAMP_1,אז כבר קראתם. בסדר. בסדר.
+DLG_M15_PRESS_OTHERS_1,"הרבה. אני לא סופר, אני רץ."
+DLG_M15_PRESS_WATER_1,תודה. אתה השוטר הראשון שנותן לי משהו חוץ ממרדף.
+DLG_M15_CONFESS_1,מכרתי הכול לפרנקו. ביג לו. המשכון ברחוב התבלינים.
+DLG_M15_CONFESS_2,הוא לא שואל מאיפה. הוא שואל רק כמה.
+DLG_M15_CONFESS_3,ואם אני אשאל אותו?
+DLG_M15_CONFESS_4,הוא יגיד שהוא לא קונה כלום. והוא קונה הכול.
+DLG_M15_RAFI_1,"קח. שעון של הסבא שלי. סימנתי אותו בפנים, מתחת למכסה."
+DLG_M15_RAFI_2,ובטאבלט רשימה: שישה דברים שנגנבו בשוק. לכל אחד יש מספר סידורי.
+DLG_M15_RAFI_3,מספר אחד זה מקרה. שלושה מספרים זה תיק.
+DLG_M15_RAFI_4,ואת השעון אני רוצה בחזרה.
+DLG_M15_WAY_1,בגדים אזרחיים! כמעט לא רואים שאתה שוטר.
+DLG_M15_WAY_2,רואים. הוא הולך כמו שוטר. תכופף קצת את הגב.
+DLG_M15_POSTS_1,"נשר 1, כאן נשר 2. אני מעבר לרחוב. כשתגיד ״אני לוקח הכול״, אנחנו נכנסים."
+DLG_M15_POSTS_2,ואני ורעם בדלת האחורית. משם אף אחד לא יוצא. סוף.
+DLG_M15_FRANCO_1,"פתוח, פתוח. מסתכלים, לא נוגעים."
+DLG_M15_FRANCO_2,אני לא קונה. אני מוכר.
+DLG_M15_FRANCO_3,עוד יותר טוב. תן לראות.
+DLG_M15_PRICE_MATTER_1,לי? אף פעם.
+DLG_M15_PRICE_FOUND_1,בטח. השוק מלא אנשים שמוצאים דברים.
+DLG_M15_DOUBT_1,"קבלה? אצלי לא אוהבים ניירות. ספר לי את זה שוב, אחרת."
+DLG_M15_BOUGHT_1,ארבעים דולר. בלי שם ובלי נייר. רק שורה קטנה בפנקס שלי.
+DLG_M15_BOUGHT_2,יש לך עוד סחורה כזאת?
+DLG_M15_BOUGHT_3,למי ששואל יפה יש חדר מאחור. בוא.
+DLG_M15_SIGN_1,אני לוקח הכול.
+DLG_M15_SIGN_2,הכול?!
+DLG_M15_SIGN_3,הכול. גם אותך. משטרת טרומדוור.
+DLG_M15_RUN_1,הפנקס!
+DLG_M15_RUN_2,הוא רץ אל הדלפק! אל תיתן לו להגיע לכיור!
+DLG_M15_TAP_1,"נו, תימחק כבר! תימחק!"
+DLG_M15_WET_1,"מאוחר מדי, שוטר. הדיו כבר בביוב."
+DLG_M15_WET_2,נשאר חצי פנקס. גם זה יותר ממה שהוא רצה לתת.
+DLG_M15_BOOK_1,"כל סחורה, תאריך ומחיר. ובסוף כל שורה האות ט׳. מישהו לוקח חלק מהכול."
+DLG_M15_BOOK_2,והמצלמה הישנה מהמדף לא ברשימה. מישהו עוד לא התלונן עליה.
+DLG_M15_OWNER_WATCH_1,ארבעים שנה אני מתקן שעונים של אחרים. את שלי כבר לא קיוויתי לראות. תודה.
+DLG_M15_OWNER_DRILL_1,"במקדחה הזאת בניתי את המיטות של כל הבנים שלי. תודה, המפקד."
+DLG_M15_OWNER_TRUMPET_1,הערב אני מנגן ברחוב הנחושת. בחינם. כל התחנה מוזמנת!
+DLG_M15_OUTRO_1,"נשר 1, כאן מוקד. שישה תיקי תלונה נסגרו ביום אחד. בלוח שלי נהיה פתאום מקום. סוף."
+MISSION_1_5_HINT_DOOR,גש לדלת של ״משכון פרנקו״

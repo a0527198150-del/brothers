@@ -38,6 +38,7 @@ func set_route(route: Array) -> void:
 	var suspect: Suspect = actor as Suspect
 	if suspect != null and not _points.is_empty():
 		suspect.flee_point_provider = _next_point
+		suspect.knows_his_way = true
 
 
 ## He runs now (also when nobody shouted).
@@ -52,6 +53,7 @@ func end() -> void:
 	var suspect: Suspect = actor as Suspect
 	if suspect != null and is_instance_valid(suspect):
 		suspect.flee_point_provider = Callable()
+		suspect.knows_his_way = false
 
 
 func tick(delta: float) -> void:
@@ -81,6 +83,7 @@ func tick(delta: float) -> void:
 
 
 func _advance(suspect: Suspect) -> void:
+	suspect.knows_his_way = _index + 1 < _points.size()
 	stage.report(&"route_point", StringName("%s:%s" % [entry.id, _places[_index]]))
 	_index += 1
 	suspect.steering.clear()

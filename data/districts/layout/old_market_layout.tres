@@ -129,6 +129,14 @@ lots = Array[Dictionary]([{
 "landmark": &"market_roofs",
 "rect": Rect2(878.5, 1554.5, 100, 62)
 }, {
+"facing": 0.0,
+"floors_max": 0,
+"floors_min": 0,
+"id": &"lot_pawn_shop",
+"kind": &"landmark",
+"landmark": &"pawn_shop",
+"rect": Rect2(498, 1924.5, 16, 20)
+}, {
 "facing": 3.141592653589793,
 "id": &"market_ave_480_market_street_1_n_0",
 "kind": &"building",
@@ -506,16 +514,6 @@ lots = Array[Dictionary]([{
 "rect": Rect2(734.5044, 1801.5, 14.6955805, 16.835339)
 }, {
 "facing": 0.0,
-"id": &"market_ave_480_market_street_2_s_0",
-"kind": &"building",
-"rect": Rect2(490.8, 1929.5238, 8.494285, 14.976217)
-}, {
-"facing": 0.0,
-"id": &"market_ave_480_market_street_2_s_1",
-"kind": &"building",
-"rect": Rect2(499.8943, 1926.7338, 15.454609, 17.76627)
-}, {
-"facing": 0.0,
 "id": &"market_ave_480_market_street_2_s_2",
 "kind": &"building",
 "rect": Rect2(515.9489, 1927.4937, 10.033009, 17.006311)
@@ -634,11 +632,6 @@ lots = Array[Dictionary]([{
 "id": &"market_ave_480_market_street_2_w_6",
 "kind": &"building",
 "rect": Rect2(490.5, 1895.9066, 14.400366, 10.966839)
-}, {
-"facing": -1.5707963267948966,
-"id": &"market_ave_480_market_street_2_w_7",
-"kind": &"building",
-"rect": Rect2(490.5, 1907.4735, 15.011784, 17.226517)
 }, {
 "facing": 1.5707963267948966,
 "id": &"market_ave_480_market_street_2_e_0",
@@ -4582,6 +4575,13 @@ landmarks = Array[Dictionary]([{
 "script": "res://world/landmarks/market/market_roofs.gd",
 "slab": false,
 "yaw": 0.0
+}, {
+"district": 1,
+"id": &"pawn_shop",
+"position": Vector3(506, 0, 1944.5),
+"script": "res://world/landmarks/market/pawn_shop.gd",
+"slab": false,
+"yaw": 0.0
 }])
 cameras = Array[Dictionary]([{
 "fov_deg": 62.0,
@@ -4613,4 +4613,9 @@ cameras = Array[Dictionary]([{
 "id": &"market_red_line_station",
 "position": Vector3(340, 6, 1800),
 "target": Vector3(370, 1, 1791)
+}])
+locations = Array[Dictionary]([{
+"id": &"loc_pawn_shop",
+"position": Vector3(501.4, 0.16, 1946),
+"provided_by": "landmarks"
 }])

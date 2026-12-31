@@ -1344,6 +1344,12 @@ func _spawn_suspect(entry: CastEntry, at: Transform3D) -> Node3D:
 			config[key] = p[key]
 	if p.has("choice") and p["choice"] == &"surrender":
 		config["may_flee_on_approach"] = false
+	# A named man is booked under his own name and stays in custody (partC 5א).
+	var known_as: Dictionary = (p.get("arrest_info", {}) as Dictionary).duplicate(true)
+	if not CharacterCatalog.get_entry(entry.model).has("base") and CharacterCatalog.has(entry.model):
+		known_as.merge({"name_key": CharacterCatalog.get_name_key(entry.model), "important": true})
+	if not known_as.is_empty():
+		config["arrest_info"] = known_as
 	var route: Array[Vector3] = []
 	for item: Variant in p.get("car_route", []) as Array:
 		route.append(place_position(StringName(str(item))))

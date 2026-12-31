@@ -47,14 +47,18 @@ static func create(game_id: StringName) -> Minigame:
 
 ## Shows the game. settings are the game's own (difficulty, seed ...).
 func open(settings: Dictionary = {}) -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	# The boards are drawn with plain coordinates; in the mirrored (Hebrew) layout they would slide out of the panel.
+	layout_direction = Control.LAYOUT_DIRECTION_LTR
+	# With the offsets: it may already be in the tree, and then the anchors alone keep its size of nothing.
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var shade: ColorRect = ColorRect.new()
 	shade.color = Color(0.0, 0.0, 0.0, 0.45)
-	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(shade)
 	var panel: Panel = Panel.new()
+	panel.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	panel.custom_minimum_size = PANEL_SIZE
 	panel.set_anchors_preset(Control.PRESET_CENTER)
 	panel.offset_left = -PANEL_SIZE.x * 0.5
@@ -73,9 +77,10 @@ func open(settings: Dictionary = {}) -> void:
 	_status = _add_label(panel, 24, &"ui_bold", GOOD_COLOR, PANEL_SIZE.y - 52.0)
 	board = Control.new()
 	board.name = "Board"
-	board.position = Vector2(30.0, 108.0)
-	board.size = PANEL_SIZE - Vector2(60.0, 174.0)
+	board.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	panel.add_child(board)
+	board.size = PANEL_SIZE - Vector2(60.0, 174.0)
+	board.position = Vector2(30.0, 108.0)
 	_build(settings)
 	_title.text = tr(title_key)
 	_help.text = tr(help_key).format({"use": GameState.get_action_prompt(&"interact"), "leave": GameState.get_action_prompt(&"pause")})
@@ -88,10 +93,12 @@ func _add_label(parent: Control, font_size: int, font: StringName, color: Color,
 	label.add_theme_font_size_override(&"font_size", font_size)
 	label.add_theme_color_override(&"font_color", color)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.position = Vector2(20.0, y)
-	label.size = Vector2(PANEL_SIZE.x - 40.0, 34.0)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.layout_direction = Control.LAYOUT_DIRECTION_LTR
+	label.text_direction = Control.TEXT_DIRECTION_RTL
 	parent.add_child(label)
+	label.size = Vector2(PANEL_SIZE.x - 40.0, 34.0)
+	label.position = Vector2(20.0, y)
 	return label
 
 

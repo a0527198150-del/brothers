@@ -826,9 +826,11 @@ func _step_towards(at: Vector3, delta: float, run: bool) -> void:
 	var open_share: float = stage.get_world_3d().direct_space_state.cast_motion(query)[0]
 	var next: Vector3 = at
 	if open_share < 0.95:
-		if _search_s <= 0.0 or _way.is_empty() or _way[-1].distance_to(at) > 4.0:
+		if _search_s <= 0.0 or not _way.is_empty() and _way[-1].distance_to(at) > 4.0:
 			_search_s = SEARCH_EVERY_S
-			_way = WalkGrid.new(stage.get_world_3d().direct_space_state).find_path(player.global_position, at, 2.0)
+			var grid: WalkGrid = WalkGrid.new(stage.get_world_3d().direct_space_state)
+			grid.passable = StageWays.get_open_doors(get_tree(), true)
+			_way = grid.find_path(player.global_position, at, 2.0)
 		while _way.size() > 1 and _flat(_way[0]) < 0.5:
 			_way.remove_at(0)
 		if not _way.is_empty():
@@ -836,6 +838,15 @@ func _step_towards(at: Vector3, delta: float, run: bool) -> void:
 	else:
 		_way = PackedVector3Array()
 	var way: Vector3 = next - player.global_position
+	var door: Node3D = _closed_door_ahead(way)
+	if door != null:
+		# He stops at a shut door and opens it.
+		_hold(&"sprint", false)
+		_hold(&"move_forward", false)
+		look_at((door.get(&"interactable") as Node3D).global_position)
+		_hold(&"interact", Engine.get_physics_frames() % 8 < 4)
+		return
+	_hold(&"interact", false)
 	player.set_view(atan2(-way.x, -way.z), -0.1)
 	_hold(&"move_forward", true)
 	_hold(&"sprint", run)
@@ -1026,6 +1037,9 @@ func solve_minigame(at: StringName = &"") -> void:
 	if stage.get_minigame() == null and at != &"":
 		await use(at)
 	await frames(4)
+	if scene_shot_s > 1.0:
+		# Pictures are taken: the board stays a moment.
+		await wait(2.4)
 	var left_s: float = 60.0
 	while not step_over(index) and left_s > 0.0:
 		var game: Minigame = stage.get_minigame()

@@ -9,7 +9,10 @@ const DISTRICT: int = 1
 
 const ENTRIES: Array[Dictionary] = [
 	{"id": &"market_roofs", "script": DIR + "market_roofs.gd", "position": Vector3(928.5, 0.0, 1616.5), "yaw": 0.0, "district": DISTRICT},
+	{"id": &"pawn_shop", "script": DIR + "pawn_shop.gd", "position": Vector3(506.0, 0.0, 1944.5), "yaw": 0.0, "district": DISTRICT},
 ]
+## Location ids other systems know -> [landmark, spot] (the camera point over the pawn shop).
+const ALIASES: Dictionary = {&"loc_pawn_shop": [&"pawn_shop", &"door"]}
 
 
 ## Entry by id (empty = none).
@@ -28,3 +31,7 @@ static func apply_lots(lay: DistrictLayout) -> void:
 		var d: Dictionary = e.duplicate()
 		d["slab"] = false
 		lay.landmarks.append(d)
+	for alias: StringName in ALIASES:
+		var e2: Dictionary = get_entry(ALIASES[alias][0] as StringName)
+		var spots: Dictionary = (load(str(e2["script"])) as GDScript).call(&"get_spots")
+		LayoutKit.location(lay, String(alias), LandmarksSouthQuarter.entry_transform(e2) * (spots[ALIASES[alias][1]] as Vector3), "landmarks")

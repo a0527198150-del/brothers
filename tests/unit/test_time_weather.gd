@@ -59,6 +59,8 @@ func test_night_toggle() -> void:
 
 
 func test_rain_wets_the_road_slowly() -> void:
+	# A test before this one may have left clouds, and after rain the clouds come back.
+	TimeWeather.set_weather(TimeWeather.Weather.CLEAR, 0.0)
 	TimeWeather.set_wetness_immediate(0.0)
 	TimeWeather.set_rain(true)
 	assert_near(TimeWeather.wetness, 0.0, 0.0001, "not wet at once")

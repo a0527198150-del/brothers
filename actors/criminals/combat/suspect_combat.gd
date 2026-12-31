@@ -982,6 +982,8 @@ func _decide_running() -> void:
 		return
 	var distance: float = _flat(officer.global_position, suspect.global_position)
 	var morale: int = get_morale()
+	if suspect.knows_his_way and not limps:
+		return
 	if distance > RUNNER_CATCH_M or not (limps or suspect.is_cornered(officer.global_position)):
 		return
 	if morale < _tuning.morale_flee:

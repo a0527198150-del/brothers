@@ -312,7 +312,7 @@ the shot starts, `.on_camera(id)` = through a street camera of `data/cameras/`, 
 (titles `STAGE_CHAPTER_n`, `STAGE_CHAPTER_n_SUB`); the player skips with Space. Keep them under 20 seconds. Two rules of film: something
 moves in every shot, and the camera stands at eye height or clearly above it.
 
-**Small games** (`ui/minigames/<id>_minigame.gd`, extends `Minigame`): `lock` `{"pins": 3}`, `cable` `{"cables": 5}` and the ones the
+**Small games** (`ui/minigames/<id>_minigame.gd`, extends `Minigame`): `lock` `{"pins": 3}`, `cable` `{"cables": 5}`, `serials` `{"items": [...], "enough": 3}` (things against a list, events `item_matched`; see `m_1_5.gd`) and the ones the
 minigame area adds. `minigame()` opens with the step, `minigame_at(point, …)` with E at a use point. Leaving with Esc is no failure.
 
 ## 7. Texts, lines, voices

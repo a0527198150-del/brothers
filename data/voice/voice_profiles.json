@@ -95,6 +95,8 @@
 		"shadow_man": {"pitch": 1.0, "speed": 1.1},
 		"tall_collector": {"pitch": 0.95, "speed": 1.1},
 		"barber": {"pitch": 0.94, "speed": 0.95},
-		"franco": {"pitch": 0.86, "speed": 0.95}
+		"old_watchmaker": {"pitch": 0.92, "speed": 0.9},
+		"musician": {"pitch": 1.02, "speed": 1.05},
+		"carpenter": {"pitch": 0.9, "speed": 1.0}
 	}
 }

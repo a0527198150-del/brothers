@@ -87,6 +87,8 @@ var escort_officer: Node3D = null
 var vehicle: Node3D = null
 ## Optional world hook: func(from: Vector3, threat: Vector3) -> Vector3 (a sidewalk / street point to run to).
 var flee_point_provider: Callable = Callable()
+## He knows his way out (a mission's route): a narrow door on it is no dead end, he does not feel cornered.
+var knows_his_way: bool = false
 ## Optional: what he does while nobody bothers him (a guard's round, MissionStage): func(think_delta: float) -> void;
 ## it moves him with set_desired_velocity() and face().
 var idle_behaviour: Callable = Callable()

@@ -89,6 +89,8 @@
 		"racer": {"name_key": "CHAR_RACER", "kind": "suspect", "pitch": 1.0, "base": "suspect", "look": {"shirt": "#17171a", "pants": "#1d1d22", "jacket": "#4b2a63", "hat": "none"}},
 		"shadow_man": {"name_key": "CHAR_SHADOW_MAN", "kind": "suspect", "pitch": 1.0, "base": "suspect", "look": {"shirt": "#131316", "pants": "#131316", "jacket": "#19191d", "hat": "knit_cap", "hat_color": "#0f0f12"}},
 		"barber": {"name_key": "CHAR_BARBER", "kind": "civilian", "pitch": 0.94, "base": "civilian", "look": {"height": 1.7, "build": 0.6, "skin": 1, "hair": "short", "hair_color": "#8d8a84", "shirt": "#e6e8ea", "pants": "#2b2f36", "jacket": "#dfe4e8", "hat": "none"}},
-		"franco": {"name_key": "CHAR_FRANCO", "kind": "suspect", "pitch": 0.86, "look": {"height": 1.78, "build": 1.0, "skin": 0, "hair": "short", "hair_color": "#2b2420", "beard": "stubble", "shirt": "#7a2f2a", "pants": "#2a2622", "jacket": "#4a3a2c", "hat": "none"}}
+		"old_watchmaker": {"name_key": "CHAR_WATCHMAKER", "kind": "civilian", "pitch": 0.92, "base": "civilian", "look": {"height": 1.68, "build": 0.4, "skin": 0, "hair": "short", "hair_color": "#c9c6c0", "beard": "short", "shirt": "#e4e0d4", "pants": "#3a3530", "jacket": "#5a4a3a", "hat": "none"}},
+		"musician": {"name_key": "CHAR_MUSICIAN", "kind": "civilian", "pitch": 1.02, "base": "civilian", "look": {"height": 1.8, "build": 0.4, "skin": 2, "hair": "curly", "hair_color": "#1c1612", "shirt": "#f0efe8", "pants": "#1c1d22", "jacket": "#27304a", "hat": "none"}},
+		"carpenter": {"name_key": "CHAR_CARPENTER", "kind": "civilian", "pitch": 0.9, "base": "civilian", "look": {"height": 1.82, "build": 0.9, "skin": 1, "hair": "short", "hair_color": "#4a3524", "beard": "stubble", "shirt": "#9a5a34", "pants": "#3b4a5c", "hat": "ball_cap", "hat_color": "#3f5a3c"}}
 	}
 }
